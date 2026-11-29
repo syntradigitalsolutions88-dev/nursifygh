@@ -48,7 +48,7 @@ export default function ChatWidget() {
                     role: "ai",
                     id: "initial",
                     text: user
-                        ? "Greetings. I am your NursifyGH Chief Clinical Examiner. I can assist you with advanced pathophysiology, NMC exam preparation, drug calculations, and NANDA care plans. How may I assist you today?"
+                        ? "Greetings. I am your NursifyGH Nursify AI. I can assist you with advanced pathophysiology, NMC exam preparation, drug calculations, and NANDA care plans. How may I assist you today?"
                         : "Welcome to **NursifyGH**! Ask me about our **AI Nursing & Science Tutor**, **NMC CBT Simulator**, **Interactive Clinical Case Studies**, **Flashcards**, pricing, or test me with any science or nursing question."
                 }
             ])
@@ -158,7 +158,7 @@ export default function ChatWidget() {
     const didDragRef = useRef(false)
 
     const clampPos = (x: number, y: number) => {
-        const width = 142
+        const width = 152
         const height = 52
         const margin = 12
         const maxX = Math.max(margin, window.innerWidth - width - margin)
@@ -231,7 +231,7 @@ export default function ChatWidget() {
 
     return (
         <>
-            {/* Draggable High-Contrast Chief Clinical Examiner Pill */}
+            {/* Draggable High-Contrast Nursify AI Pill */}
             <button
                 type="button"
                 onPointerDown={handleBubblePointerDown}
@@ -247,8 +247,8 @@ export default function ChatWidget() {
                 className={`fixed ${
                     bubblePos ? "" : "bottom-24 right-4 lg:bottom-8 lg:right-8"
                 } z-50 h-13 px-4 rounded-full bg-gradient-to-r from-[#047857] to-[#065f46] text-white ring-2 ring-white shadow-[0_10px_28px_rgba(4,120,87,0.45)] hover:from-[#059669] hover:to-[#047857] flex items-center gap-2.5 cursor-grab active:cursor-grabbing select-none transition-transform hover:scale-105 active:scale-95 print:hidden`}
-                aria-label="Toggle or drag Chief Clinical Examiner"
-                title="Tap to ask Chief AI · Drag to move anywhere"
+                aria-label="Toggle or drag Nursify AI"
+                title="Tap to ask Nursify AI · Drag to move anywhere"
             >
                 {isOpen ? (
                     <>
@@ -267,7 +267,7 @@ export default function ChatWidget() {
                             </svg>
                             <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-white" />
                         </span>
-                        <span className="text-xs font-extrabold tracking-wide whitespace-nowrap">Chief AI</span>
+                        <span className="text-xs font-extrabold tracking-wide whitespace-nowrap">Nursify AI</span>
                     </>
                 )}
             </button>
@@ -289,7 +289,7 @@ export default function ChatWidget() {
                                 AI
                             </div>
                             <div className="min-w-0">
-                                <p className="text-sm font-bold">Chief Clinical Examiner</p>
+                                <p className="text-sm font-bold">Nursify AI</p>
                                 <div className="flex items-center gap-1.5">
                                     <span className={`h-2 w-2 rounded-full ${isLoading ? "bg-amber-400 animate-pulse" : "bg-green-400"}`} />
                                     <p className="text-[11px] text-brand-100 font-medium">
@@ -313,7 +313,7 @@ export default function ChatWidget() {
                                 type="button"
                                 onClick={() => setIsOpen(false)}
                                 className="p-2 text-white bg-white/15 hover:bg-white/25 rounded-lg transition-colors"
-                                title="Close Chief Clinical Examiner"
+                                title="Close Nursify AI"
                                 aria-label="Close chat"
                             >
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-4 w-4">

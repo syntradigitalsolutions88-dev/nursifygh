@@ -1357,7 +1357,7 @@ export default function AiTutorPage() {
                             <span>Speak, upload a photo, or type anything</span>
                         </div>
 
-                        <div className="flex items-stretch gap-2">
+                        <div className="rounded-2xl border-2 border-slate-300 bg-white shadow-sm focus-within:border-brand-600 focus-within:ring-4 focus-within:ring-brand-500/15 transition-all overflow-hidden">
                             <input
                                 ref={fileInputRef}
                                 type="file"
@@ -1366,33 +1366,51 @@ export default function AiTutorPage() {
                                 className="hidden"
                             />
 
-                            <button
-                                type="button"
-                                onClick={() => fileInputRef.current?.click()}
-                                title="Upload or snap any picture, screenshot, error, or document"
-                                className="shrink-0 rounded-xl border border-slate-300 bg-slate-50 px-3 flex items-center justify-center text-slate-700 hover:border-brand-600 hover:text-brand-700 transition-colors"
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    className="h-5 w-5"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
-                                    />
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
-                                    />
-                                </svg>
-                            </button>
+                            <textarea
+                                rows={4}
+                                value={prompt}
+                                onChange={(e) => setPrompt(e.target.value)}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter" && !e.shiftKey && window.innerWidth >= 768) {
+                                        e.preventDefault()
+                                        askTutor(prompt)
+                                    }
+                                }}
+                                placeholder={
+                                    attachedImage
+                                        ? "Optional: ask a specific question about this picture..."
+                                        : executiveMode
+                                        ? "Ask your Personal Executive AI anything (code, business, HIM, exams, writing)..."
+                                        : dept.placeholder
+                                }
+                                className="w-full min-h-[112px] max-h-56 resize-y rounded-t-2xl border-0 bg-white px-4 pt-3.5 pb-2.5 text-[15px] leading-relaxed text-slate-900 placeholder:text-slate-500 focus:outline-none"
+                            />
 
-                            <button
+                            <div className="flex items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/80 px-3 py-2">
+                                <div className="flex items-center gap-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => fileInputRef.current?.click()}
+                                        title="Upload or snap any picture, past question, or diagram"
+                                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-brand-600 hover:text-brand-700 transition-colors"
+                                    >
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            className="h-4 w-4"
+                                        >
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
+                                            />
+                                            <circle cx="12" cy="13" r="3" />
+                                        </svg>
+                                        <span>Photo</span>
+                                    </button>
+                                    <button
                                 type="button"
                                 onClick={startVoiceDictation}
                                 title="Speak to your AI Assistant"
@@ -1416,30 +1434,12 @@ export default function AiTutorPage() {
                                     />
                                 </svg>
                             </button>
+                                </div>
 
-                            <textarea
-                                rows={3}
-                                value={prompt}
-                                onChange={(e) => setPrompt(e.target.value)}
-                                onKeyDown={(e) => {
-                                    if (e.key === "Enter" && !e.shiftKey && window.innerWidth >= 768) {
-                                        e.preventDefault()
-                                        askTutor(prompt)
-                                    }
-                                }}
-                                placeholder={
-                                    attachedImage
-                                        ? "Optional: ask a specific question about this picture..."
-                                        : executiveMode
-                                        ? "Ask your Personal Executive AI anything (code, business, HIM, exams, writing)..."
-                                        : dept.placeholder
-                                }
-                                className="flex-1 min-w-0 min-h-[84px] max-h-44 resize-y rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] leading-relaxed text-slate-900 placeholder:text-slate-500 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
-                            />
-
-                            <Button type="submit" disabled={sending || (!prompt.trim() && !attachedImage)}>
-                                {sending ? "Working..." : "Send"}
-                            </Button>
+                                <Button type="submit" disabled={sending || (!prompt.trim() && !attachedImage)}>
+                                    {sending ? "Working..." : "Send →"}
+                                </Button>
+                            </div>
                         </div>
                     </form>
                 </div>
