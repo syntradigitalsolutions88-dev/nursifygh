@@ -158,8 +158,9 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
     const didDragRef = useRef(false)
 
     const clampPos = (x: number, y: number) => {
-        const width = compact ? 104 : 136
-        const height = compact ? 34 : 46
+        const size = compact ? 44 : 52
+        const width = size
+        const height = size
         const margin = 12
         const maxX = Math.max(margin, window.innerWidth - width - margin)
         const maxY = Math.max(margin, window.innerHeight - height - margin)
@@ -231,7 +232,7 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
 
     return (
         <>
-            {/* Draggable High-Contrast Nursify AI Pill */}
+            {/* Draggable Circular Nursify AI Stethoscope Button */}
             <button
                 type="button"
                 onPointerDown={handleBubblePointerDown}
@@ -246,29 +247,25 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
                 }
                 className={`fixed ${
                     bubblePos ? "" : "bottom-24 right-4 lg:bottom-8 lg:right-8"
-                } z-50 ${compact ? "h-8 px-2.5 gap-1.5" : "h-11 px-3.5 gap-2"} rounded-full bg-gradient-to-r from-[#047857] to-[#065f46] text-white ring-2 ring-white shadow-[0_6px_16px_rgba(4,120,87,0.38)] hover:from-[#059669] hover:to-[#047857] flex items-center cursor-grab active:cursor-grabbing select-none transition-transform hover:scale-105 active:scale-95 print:hidden`}
+                } z-50 ${
+                    compact ? "h-11 w-11" : "h-13 w-13"
+                } rounded-full bg-gradient-to-br from-[#059669] to-[#064e3b] text-white ring-2 ring-white shadow-[0_8px_22px_rgba(4,120,87,0.42)] hover:from-[#10b981] hover:to-[#047857] flex items-center justify-center cursor-grab active:cursor-grabbing select-none transition-transform hover:scale-105 active:scale-95 print:hidden`}
                 aria-label="Toggle or drag Nursify AI"
-                title="Tap to ask Nursify AI · Drag to move anywhere"
+                title="Tap to open Nursify AI · Drag to move anywhere"
             >
                 {isOpen ? (
-                    <>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className="h-4 w-4 shrink-0">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                        <span className={`${compact ? "text-[10px]" : "text-xs"} font-extrabold tracking-wide whitespace-nowrap`}>Close AI</span>
-                    </>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className={compact ? "h-5 w-5" : "h-6 w-6"}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
                 ) : (
-                    <>
-                        <span className={`relative flex ${compact ? "h-5 w-5" : "h-7 w-7"} shrink-0 items-center justify-center rounded-full bg-white text-[#064e3b] shadow-sm`}>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={compact ? "h-3 w-3" : "h-4 w-4"}>
-                                <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
-                                <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
-                                <circle cx="20" cy="10" r="2" />
-                            </svg>
-                            <span className={`absolute -top-0.5 -right-0.5 ${compact ? "h-2 w-2 ring-1" : "h-2.5 w-2.5 ring-2"} rounded-full bg-amber-400 ring-white`} />
-                        </span>
-                        <span className="text-[11px] font-extrabold tracking-wide whitespace-nowrap">Nursify AI</span>
-                    </>
+                    <span className={`relative flex ${compact ? "h-7 w-7" : "h-9 w-9"} items-center justify-center rounded-full bg-white text-[#064e3b] shadow-sm`}>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={compact ? "h-4 w-4" : "h-5 w-5"}>
+                            <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+                            <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+                            <circle cx="20" cy="10" r="2" />
+                        </svg>
+                        <span className={`absolute -top-0.5 -right-0.5 ${compact ? "h-2 w-2 ring-1" : "h-2.5 w-2.5 ring-2"} rounded-full bg-amber-400 ring-white`} />
+                    </span>
                 )}
             </button>
 
