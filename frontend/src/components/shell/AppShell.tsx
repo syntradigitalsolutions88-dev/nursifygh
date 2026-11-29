@@ -461,7 +461,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <FeedbackButton />
                 <OnboardingTour />
             </div>
-            <ChatWidget />
+            <ChatWidget compact />
         </div>
     )
 }
