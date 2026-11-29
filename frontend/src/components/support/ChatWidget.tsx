@@ -158,10 +158,11 @@ export default function ChatWidget() {
     const didDragRef = useRef(false)
 
     const clampPos = (x: number, y: number) => {
-        const size = 56
+        const width = 142
+        const height = 52
         const margin = 12
-        const maxX = Math.max(margin, window.innerWidth - size - margin)
-        const maxY = Math.max(margin, window.innerHeight - size - margin)
+        const maxX = Math.max(margin, window.innerWidth - width - margin)
+        const maxY = Math.max(margin, window.innerHeight - height - margin)
         return {
             x: Math.min(Math.max(margin, x), maxX),
             y: Math.min(Math.max(margin, y), maxY),
@@ -230,7 +231,7 @@ export default function ChatWidget() {
 
     return (
         <>
-            {/* Draggable Chief Clinical Examiner Bubble */}
+            {/* Draggable High-Contrast Chief Clinical Examiner Pill */}
             <button
                 type="button"
                 onPointerDown={handleBubblePointerDown}
@@ -244,21 +245,30 @@ export default function ChatWidget() {
                         : { touchAction: "none" }
                 }
                 className={`fixed ${
-                    bubblePos ? "" : "bottom-28 right-4 lg:bottom-8 lg:right-8"
-                } z-50 h-14 w-14 rounded-full bg-brand-700 text-white shadow-xl hover:bg-brand-800 flex items-center justify-center cursor-grab active:cursor-grabbing select-none transition-transform hover:scale-105 active:scale-95 print:hidden`}
+                    bubblePos ? "" : "bottom-24 right-4 lg:bottom-8 lg:right-8"
+                } z-50 h-13 px-4 rounded-full bg-gradient-to-r from-[#047857] to-[#065f46] text-white ring-2 ring-white shadow-[0_10px_28px_rgba(4,120,87,0.45)] hover:from-[#059669] hover:to-[#047857] flex items-center gap-2.5 cursor-grab active:cursor-grabbing select-none transition-transform hover:scale-105 active:scale-95 print:hidden`}
                 aria-label="Toggle or drag Chief Clinical Examiner"
-                title="Tap to chat · Drag to move anywhere"
+                title="Tap to ask Chief AI · Drag to move anywhere"
             >
                 {isOpen ? (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-6 w-6">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
+                    <>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className="h-5 w-5 shrink-0">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                        <span className="text-xs font-extrabold tracking-wide whitespace-nowrap">Close AI</span>
+                    </>
                 ) : (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
-                        <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
-                        <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
-                        <circle cx="20" cy="10" r="2" />
-                    </svg>
+                    <>
+                        <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#064e3b] shadow-sm">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-4.5 w-4.5">
+                                <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+                                <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+                                <circle cx="20" cy="10" r="2" />
+                            </svg>
+                            <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-white" />
+                        </span>
+                        <span className="text-xs font-extrabold tracking-wide whitespace-nowrap">Chief AI</span>
+                    </>
                 )}
             </button>
 
