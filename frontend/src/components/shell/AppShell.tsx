@@ -341,22 +341,22 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-brand-700">
                                 Clinical &amp; Ward Practice
                             </p>
-                            <div className="grid grid-cols-2 gap-2">
+                            <div className="grid grid-cols-2 gap-2.5">
                                 {[
-                                    { label: "Clinical Cases", to: "/cases", icon: <CasesIcon /> },
-                                    { label: "Clinicals Logbook", to: "/clinicals", icon: <ClinicalsIcon /> },
-                                    { label: "Care Plans", to: "/careplans", icon: <CarePlansIcon /> },
-                                    { label: "Master Care Plans", to: "/library", icon: <LibraryIcon /> },
-                                    { label: "Pharmacology", to: "/pharmacology", icon: <PharmaIcon /> },
-                                    { label: "Smart Revision", to: "/revision", icon: <RevisionIcon /> },
+                                    { label: "Clinical Cases", to: "/cases", img: "/images/features/cases.svg", cardBg: "bg-sky-50/70 border-sky-200/80" },
+                                    { label: "Clinicals Logbook", to: "/clinicals", img: "/images/features/clinicals.svg", cardBg: "bg-teal-50/70 border-teal-200/80" },
+                                    { label: "Care Plans", to: "/careplans", img: "/images/features/careplans.svg", cardBg: "bg-emerald-50/70 border-emerald-200/80" },
+                                    { label: "Master Care Plans", to: "/library", img: "/images/features/library.svg", cardBg: "bg-violet-50/70 border-violet-200/80" },
+                                    { label: "Pharmacology", to: "/pharmacology", img: "/images/features/pharmacology.svg", cardBg: "bg-rose-50/70 border-rose-200/80" },
+                                    { label: "Smart Revision", to: "/revision", img: "/images/features/revision.svg", cardBg: "bg-amber-50/70 border-amber-200/80" },
                                 ].map((tool) => (
                                     <Link
                                         key={tool.to}
                                         to={tool.to}
                                         onClick={() => setMoreOpen(false)}
-                                        className="flex items-center gap-2.5 rounded-xl border border-border bg-surface-subtle/60 px-3 py-2.5 text-xs font-semibold text-on-surface hover:bg-brand-50 hover:text-brand-800"
+                                        className={`flex items-center gap-2.5 rounded-xl border ${tool.cardBg} px-2.5 py-2 text-xs font-bold text-on-surface shadow-xs hover:shadow-sm transition-all`}
                                     >
-                                        <span className="text-brand-700 shrink-0">{tool.icon}</span>
+                                        <img src={tool.img} alt={tool.label} className="h-9 w-9 shrink-0 rounded-lg shadow-xs" />
                                         <span className="truncate">{tool.label}</span>
                                     </Link>
                                 ))}
@@ -367,22 +367,22 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-on-surface-muted">
                                 Progress, Community &amp; Account
                             </p>
-                            <div className="grid grid-cols-2 gap-2">
+                            <div className="grid grid-cols-2 gap-2.5">
                                 {[
-                                    { label: "Analytics", to: "/analytics", icon: <AnalyticsIcon /> },
-                                    { label: "Study Planner", to: "/study-planner", icon: <PlannerIcon /> },
-                                    { label: "Leaderboard", to: "/leaderboard", icon: <TrophyIcon /> },
-                                    { label: "My Submissions", to: "/my-submissions", icon: <SubmissionsIcon /> },
-                                    { label: "Ambassador", to: "/ambassador", icon: <AmbassadorIcon /> },
-                                    { label: "Profile", to: "/profile", icon: <ProfileIcon /> },
+                                    { label: "Analytics", to: "/analytics", img: "/images/features/analytics.svg", cardBg: "bg-blue-50/70 border-blue-200/80" },
+                                    { label: "Study Planner", to: "/study-planner", img: "/images/features/planner.svg", cardBg: "bg-indigo-50/70 border-indigo-200/80" },
+                                    { label: "Leaderboard", to: "/leaderboard", img: "/images/features/leaderboard.svg", cardBg: "bg-amber-50/70 border-amber-200/80" },
+                                    { label: "My Submissions", to: "/my-submissions", img: "/images/features/submissions.svg", cardBg: "bg-cyan-50/70 border-cyan-200/80" },
+                                    { label: "Ambassador", to: "/ambassador", img: "/images/features/ambassador.svg", cardBg: "bg-pink-50/70 border-pink-200/80" },
+                                    { label: "Profile", to: "/profile", img: "/images/features/profile.svg", cardBg: "bg-slate-100/80 border-slate-200" },
                                 ].map((tool) => (
                                     <Link
                                         key={tool.to}
                                         to={tool.to}
                                         onClick={() => setMoreOpen(false)}
-                                        className="flex items-center gap-2.5 rounded-xl border border-border bg-white px-3 py-2.5 text-xs font-semibold text-on-surface hover:bg-brand-50 hover:text-brand-800"
+                                        className={`flex items-center gap-2.5 rounded-xl border ${tool.cardBg} px-2.5 py-2 text-xs font-bold text-on-surface shadow-xs hover:shadow-sm transition-all`}
                                     >
-                                        <span className="text-on-surface-muted shrink-0">{tool.icon}</span>
+                                        <img src={tool.img} alt={tool.label} className="h-9 w-9 shrink-0 rounded-lg shadow-xs" />
                                         <span className="truncate">{tool.label}</span>
                                     </Link>
                                 ))}

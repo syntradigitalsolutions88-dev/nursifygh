@@ -299,60 +299,74 @@ export default function DashboardPage() {
                         )}
 
                         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-                            <Link to="/courses" className="group rounded-xl border border-emerald-200/80 bg-white p-5 hover:border-emerald-400 hover:shadow-md transition-all flex items-start gap-3.5">
-                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 group-hover:scale-105 transition-transform">
-                                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
-                                </span>
-                                <div>
-                                    <h3 className="font-semibold text-on-surface group-hover:text-emerald-700">All Courses &amp; Quizzes</h3>
-                                    <p className="text-xs text-slate-600 mt-1">Semester past questions &amp; rationales</p>
-                                </div>
-                            </Link>
-                            <Link to="/cases" className="group rounded-xl border border-sky-200/80 bg-white p-5 hover:border-sky-400 hover:shadow-md transition-all flex items-start gap-3.5">
-                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700 group-hover:scale-105 transition-transform">
-                                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-                                </span>
-                                <div>
-                                    <h3 className="font-semibold text-on-surface group-hover:text-sky-700">Clinical Case Studies</h3>
-                                    <p className="text-xs text-slate-600 mt-1">Patient scenarios, vitals &amp; AI Tutor</p>
-                                </div>
-                            </Link>
-                            <Link to="/pharmacology" className="group rounded-xl border border-rose-200/80 bg-white p-5 hover:border-rose-400 hover:shadow-md transition-all flex items-start gap-3.5">
-                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-700 group-hover:scale-105 transition-transform">
-                                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
-                                </span>
-                                <div>
-                                    <h3 className="font-semibold text-on-surface group-hover:text-rose-700">Pharmacology &amp; Dosage</h3>
-                                    <p className="text-xs text-slate-600 mt-1">Drug monographs, calculator &amp; drills</p>
-                                </div>
-                            </Link>
-                            <Link to="/revision" className="group rounded-xl border border-amber-200/80 bg-white p-5 hover:border-amber-400 hover:shadow-md transition-all flex items-start gap-3.5">
-                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700 group-hover:scale-105 transition-transform">
-                                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
-                                </span>
-                                <div>
-                                    <h3 className="font-semibold text-on-surface group-hover:text-amber-700">Flashcards &amp; Revision</h3>
-                                    <p className="text-xs text-slate-600 mt-1">Spaced-repetition active recall</p>
-                                </div>
-                            </Link>
-                            <Link to="/clinicals" className="group rounded-xl border border-teal-200/80 bg-white p-5 hover:border-teal-400 hover:shadow-md transition-all flex items-start gap-3.5">
-                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-700 group-hover:scale-105 transition-transform">
-                                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" /></svg>
-                                </span>
-                                <div>
-                                    <h3 className="font-semibold text-on-surface group-hover:text-teal-700">Clinical Logbook</h3>
-                                    <p className="text-xs text-slate-600 mt-1">Track procedures &amp; export PDF</p>
-                                </div>
-                            </Link>
-                            <Link to="/study-planner" className="group rounded-xl border border-indigo-200/80 bg-white p-5 hover:border-indigo-400 hover:shadow-md transition-all flex items-start gap-3.5">
-                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 group-hover:scale-105 transition-transform">
-                                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                                </span>
-                                <div>
-                                    <h3 className="font-semibold text-on-surface group-hover:text-indigo-700">Study Planner &amp; Stats</h3>
-                                    <p className="text-xs text-slate-600 mt-1">Exam countdown &amp; study blocks</p>
-                                </div>
-                            </Link>
+                            {[
+                                {
+                                    to: "/courses",
+                                    title: "All Courses & Quizzes",
+                                    desc: "Semester past questions & rationales",
+                                    img: "/images/features/courses.svg",
+                                    border: "border-emerald-200 hover:border-emerald-400",
+                                    hover: "group-hover:text-emerald-700",
+                                },
+                                {
+                                    to: "/cases",
+                                    title: "Clinical Case Studies",
+                                    desc: "Patient scenarios, vitals & AI Tutor",
+                                    img: "/images/features/cases.svg",
+                                    border: "border-sky-200 hover:border-sky-400",
+                                    hover: "group-hover:text-sky-700",
+                                },
+                                {
+                                    to: "/pharmacology",
+                                    title: "Pharmacology & Dosage",
+                                    desc: "Drug monographs, calculator & drills",
+                                    img: "/images/features/pharmacology.svg",
+                                    border: "border-rose-200 hover:border-rose-400",
+                                    hover: "group-hover:text-rose-700",
+                                },
+                                {
+                                    to: "/revision",
+                                    title: "Flashcards & Revision",
+                                    desc: "Spaced-repetition active recall",
+                                    img: "/images/features/revision.svg",
+                                    border: "border-amber-200 hover:border-amber-400",
+                                    hover: "group-hover:text-amber-700",
+                                },
+                                {
+                                    to: "/clinicals",
+                                    title: "Clinical Logbook",
+                                    desc: "Track procedures & export PDF",
+                                    img: "/images/features/clinicals.svg",
+                                    border: "border-teal-200 hover:border-teal-400",
+                                    hover: "group-hover:text-teal-700",
+                                },
+                                {
+                                    to: "/study-planner",
+                                    title: "Study Planner & Stats",
+                                    desc: "Exam countdown & study blocks",
+                                    img: "/images/features/planner.svg",
+                                    border: "border-indigo-200 hover:border-indigo-400",
+                                    hover: "group-hover:text-indigo-700",
+                                },
+                            ].map((card) => (
+                                <Link
+                                    key={card.to}
+                                    to={card.to}
+                                    className={`group rounded-2xl border ${card.border} bg-white p-4 hover:shadow-md transition-all flex items-center gap-3.5`}
+                                >
+                                    <img
+                                        src={card.img}
+                                        alt={card.title}
+                                        className="h-13 w-13 shrink-0 rounded-xl shadow-sm group-hover:scale-105 transition-transform"
+                                    />
+                                    <div className="min-w-0">
+                                        <h3 className={`font-bold text-sm text-on-surface ${card.hover} transition-colors`}>
+                                            {card.title}
+                                        </h3>
+                                        <p className="text-xs text-slate-600 mt-0.5 line-clamp-2">{card.desc}</p>
+                                    </div>
+                                </Link>
+                            ))}
                         </div>
 
                         <div className="rounded-xl border border-brand-200 bg-brand-50/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
