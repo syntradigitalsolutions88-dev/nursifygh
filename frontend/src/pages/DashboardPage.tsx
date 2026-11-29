@@ -90,6 +90,12 @@ export default function DashboardPage() {
                             {formatProgram(user.program)} • {user.level_display}
                         </p>
                         <div className="mt-4 flex flex-wrap items-center gap-3">
+                            <Link
+                                to="/ai-tutor"
+                                className="inline-flex items-center gap-2 rounded-lg bg-white hover:bg-emerald-50 px-4 py-2 text-sm font-bold !text-[#064e3b] shadow-sm transition-colors"
+                            >
+                                Ask AI Tutor
+                            </Link>
                             
                             <button
                                 type="button"
