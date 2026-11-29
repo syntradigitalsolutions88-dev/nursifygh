@@ -32,7 +32,7 @@ export default function PublicPlanDetailPage() {
             return data
         },
         onSuccess: (newPlan) => navigate(`/careplans/${newPlan.id}`),
-        onError: () => alert("Couldn't copy this plan. Please try again."),
+        onError: (err: any) => alert(err?.response?.data?.detail || "Couldn't copy this plan. Please try again."),
     })
 
     const rateMutation = useMutation({

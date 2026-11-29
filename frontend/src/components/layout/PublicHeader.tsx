@@ -3,7 +3,6 @@ import { Link } from "react-router-dom"
 import Button from "../ui/Button"
 import Logo from "../ui/Logo"
 import { useAuth } from "../../contexts/AuthContext"
-import ChatWidget from "../support/ChatWidget" // ← NEW
 
 /**
  * Header used on public pages (Help Center, Contact, About, Privacy, Terms).
@@ -55,7 +54,6 @@ export default function PublicHeader() {
             </header>
 
             {/* Renders the floating chat bubble on all public pages */}
-            <ChatWidget />
         </>
     )
 }

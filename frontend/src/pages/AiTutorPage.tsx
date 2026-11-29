@@ -1417,10 +1417,16 @@ export default function AiTutorPage() {
                                 </svg>
                             </button>
 
-                            <input
-                                type="text"
+                            <textarea
+                                rows={3}
                                 value={prompt}
                                 onChange={(e) => setPrompt(e.target.value)}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter" && !e.shiftKey && window.innerWidth >= 768) {
+                                        e.preventDefault()
+                                        askTutor(prompt)
+                                    }
+                                }}
                                 placeholder={
                                     attachedImage
                                         ? "Optional: ask a specific question about this picture..."
@@ -1428,7 +1434,7 @@ export default function AiTutorPage() {
                                         ? "Ask your Personal Executive AI anything (code, business, HIM, exams, writing)..."
                                         : dept.placeholder
                                 }
-                                className="flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] text-slate-900 placeholder:text-slate-500 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                                className="flex-1 min-w-0 min-h-[84px] max-h-44 resize-y rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] leading-relaxed text-slate-900 placeholder:text-slate-500 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                             />
 
                             <Button type="submit" disabled={sending || (!prompt.trim() && !attachedImage)}>

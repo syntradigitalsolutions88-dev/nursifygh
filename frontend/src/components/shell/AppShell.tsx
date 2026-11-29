@@ -5,7 +5,6 @@ import { useAuth } from "../../contexts/AuthContext"
 import Avatar from "../ui/Avatar"
 import Badge from "../ui/Badge"
 import Logo from "../ui/Logo"
-import ChatWidget from "../support/ChatWidget"
 import OnboardingTour from "../OnboardingTour"
 import NotificationBell from "../notifications/NotificationBell"
 import UnreadBroadcastBanner from "../notifications/UnreadBroadcastBanner"
@@ -443,7 +442,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             {/* CHAT, FEEDBACK & TOUR - HIDDEN ON PRINT */}
             <div className="print:hidden">
                 <FeedbackButton />
-                <ChatWidget />
                 <OnboardingTour />
             </div>
         </div>

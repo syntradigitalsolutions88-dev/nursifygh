@@ -94,8 +94,8 @@ def fork_from_plan(
         raise CarePlanForkError(
             "Cannot fork a plan that is not public. Only public plans can be copied."
         )
-    if source.student_id == student.id:
-        raise CarePlanForkError("You cannot fork your own plan — edit it directly.")
+    if source.student_id == student.id and not student.is_staff:
+        raise CarePlanForkError("This is already your own care plan — open it under My Care Plans to edit directly.")
 
     plan = CarePlan.objects.create(
         student=student,

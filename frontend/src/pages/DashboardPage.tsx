@@ -1,4 +1,3 @@
-import StudentNotificationInbox from "../components/StudentNotificationInbox"
 import { Link } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
 import { buildAiTutorUrl } from "../utils/tutorPrompt"
@@ -91,12 +90,7 @@ export default function DashboardPage() {
                             {formatProgram(user.program)} • {user.level_display}
                         </p>
                         <div className="mt-4 flex flex-wrap items-center gap-3">
-                            <Link
-                                to="/ai-tutor"
-                                className="inline-flex items-center gap-2 rounded-lg bg-white text-brand-900 hover:bg-brand-50 px-4 py-2 text-sm font-bold transition-colors shadow-sm"
-                            >
-                                Ask AI Tutor
-                            </Link>
+                            
                             <button
                                 type="button"
                                 onClick={() => setQuickRefOpen(true)}
@@ -136,8 +130,6 @@ export default function DashboardPage() {
                             <p className="text-2xl font-bold !text-white">{totalAttempts}</p>
                             <p className="text-xs text-emerald-100 !text-emerald-100 font-medium">Quizzes Completed</p>
                         </div>
-
-                <StudentNotificationInbox />
                     </div>
                 </div>
 

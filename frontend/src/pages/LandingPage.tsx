@@ -3,7 +3,6 @@ import { Link } from "react-router-dom"
 import Badge from "../components/ui/Badge"
 import Button from "../components/ui/Button"
 import Logo from "../components/ui/Logo"
-import ChatWidget from "../components/support/ChatWidget"
 import PwaInstallPrompt from "../components/PwaInstallPrompt"
 
 const features = [
@@ -320,8 +319,6 @@ export default function LandingPage() {
 </div>
 
       </footer>
-
-            <ChatWidget />
 
             {/* PWA Install Prompt - Floating for Landing Page */}
             <PwaInstallPrompt variant="floating" />
