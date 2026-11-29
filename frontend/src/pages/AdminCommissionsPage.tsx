@@ -489,7 +489,7 @@ export default function AdminCommissionsPage() {
         } else if (presetKey === "ambassador_invite") {
             setManualSubject(`Earn Passive Income as a NursifyGH Campus Ambassador, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Since you're already part of NursifyGH (${appUrl}), would you like to earn steady passive income while helping your classmates pass? Join our NursifyGH Campus Ambassador Program—you get your own personal referral link/code, and every time a course mate or friend subscribes through you, you earn automatic cash commissions! Open "Ambassador" in your menu or reply here and we'll activate your referral code right away.`
+                `Hi ${firstName}! Since you're already part of NursifyGH (${appUrl}), would you like to earn steady passive income while helping your classmates pass? Join our NursifyGH Campus Ambassador Program—you get your own personal referral link/code, and every time a course mate or friend subscribes through you, you earn GHS 5.00 cash commission per paid student (across Levels 100, 200, 300 & 400)! Open "Ambassador" in your menu or reply here and we'll activate your referral code right away.`
             )
         } else if (presetKey === "ambassador_boost") {
             setManualSubject(`Ambassador Tip: Grow Your Passive Income This Week, ${firstName}`)
@@ -499,7 +499,7 @@ export default function AdminCommissionsPage() {
         } else if (presetKey === "tiktok_post") {
             setManualSubject("Ready-to-Post TikTok / WhatsApp Status Caption for NursifyGH")
             setManualMessage(
-                `Studying nursing or midwifery in Ghana? Try NursifyGH for 11,900+ past questions, 60-question CBT mock exams, OSCE checklists, NANDA care plans & an AI Tutor that solves question photos! Built for RGN, RM, RPN, CHN, NAC & NAP.\n\nStart free here: ${appUrl}\n\n#NursifyGH #NursingGhana #MidwiferyGhana #GhanaNursingStudents #NMCGhana #StudyTokGH`
+                `Studying nursing or midwifery in Ghana (Level 100, 200, 300 or 400)? Try NursifyGH for semester quizzes, 11,900+ past questions, CBT mocks, OSCE checklists, NANDA care plans & an AI Tutor that solves question photos! Built for RGN, RM, RPN, CHN, NAC & NAP.\n\nStart free here: ${appUrl}\n\n#NursifyGH #NursingGhana #MidwiferyGhana #GhanaNursingStudents #NMCGhana #StudyTokGH`
             )
         } else if (presetKey === "group_admin") {
             setManualSubject("Respectful Introduction — NursifyGH Student Study Resource")
