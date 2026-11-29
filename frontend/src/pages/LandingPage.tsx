@@ -1,3 +1,4 @@
+import ChatWidget from "../components/support/ChatWidget"
 import { Link } from "react-router-dom"
 
 import Badge from "../components/ui/Badge"
@@ -322,6 +323,7 @@ export default function LandingPage() {
 
             {/* PWA Install Prompt - Floating for Landing Page */}
             <PwaInstallPrompt variant="floating" />
+            <ChatWidget />
         </div>
     )
 }
