@@ -158,8 +158,8 @@ export default function ChatWidget() {
     const didDragRef = useRef(false)
 
     const clampPos = (x: number, y: number) => {
-        const width = 152
-        const height = 52
+        const width = 126
+        const height = 42
         const margin = 12
         const maxX = Math.max(margin, window.innerWidth - width - margin)
         const maxY = Math.max(margin, window.innerHeight - height - margin)
@@ -246,28 +246,28 @@ export default function ChatWidget() {
                 }
                 className={`fixed ${
                     bubblePos ? "" : "bottom-24 right-4 lg:bottom-8 lg:right-8"
-                } z-50 h-13 px-4 rounded-full bg-gradient-to-r from-[#047857] to-[#065f46] text-white ring-2 ring-white shadow-[0_10px_28px_rgba(4,120,87,0.45)] hover:from-[#059669] hover:to-[#047857] flex items-center gap-2.5 cursor-grab active:cursor-grabbing select-none transition-transform hover:scale-105 active:scale-95 print:hidden`}
+                } z-50 h-10 px-3 rounded-full bg-gradient-to-r from-[#047857] to-[#065f46] text-white ring-2 ring-white shadow-[0_8px_20px_rgba(4,120,87,0.4)] hover:from-[#059669] hover:to-[#047857] flex items-center gap-2 cursor-grab active:cursor-grabbing select-none transition-transform hover:scale-105 active:scale-95 print:hidden`}
                 aria-label="Toggle or drag Nursify AI"
                 title="Tap to ask Nursify AI · Drag to move anywhere"
             >
                 {isOpen ? (
                     <>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className="h-5 w-5 shrink-0">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className="h-4 w-4 shrink-0">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                         </svg>
-                        <span className="text-xs font-extrabold tracking-wide whitespace-nowrap">Close AI</span>
+                        <span className="text-[11px] font-extrabold tracking-wide whitespace-nowrap">Close AI</span>
                     </>
                 ) : (
                     <>
-                        <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#064e3b] shadow-sm">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-4.5 w-4.5">
+                        <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[#064e3b] shadow-sm">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
                                 <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
                                 <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
                                 <circle cx="20" cy="10" r="2" />
                             </svg>
                             <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-white" />
                         </span>
-                        <span className="text-xs font-extrabold tracking-wide whitespace-nowrap">Nursify AI</span>
+                        <span className="text-[11px] font-extrabold tracking-wide whitespace-nowrap">Nursify AI</span>
                     </>
                 )}
             </button>

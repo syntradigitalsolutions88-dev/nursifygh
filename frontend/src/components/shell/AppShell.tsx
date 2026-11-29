@@ -413,20 +413,36 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
             <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-border bg-white/95 backdrop-blur-sm print:hidden">
                 <div className="grid grid-cols-6">
-                    {mobileNavItems.map((item) => (
-                        <NavLink
-                            key={item.to}
-                            to={item.to}
-                            end={item.end}
-                            onClick={() => setMoreOpen(false)}
-                            className={({ isActive }) =>
-                                `flex flex-col items-center justify-center gap-1 py-2 px-1 text-[10px] font-semibold transition-colors ${isActive && !moreOpen ? "text-brand-700" : "text-on-surface-muted hover:text-on-surface"}`
-                            }
-                        >
-                            {item.icon}
-                            <span className="truncate max-w-full">{item.label}</span>
-                        </NavLink>
-                    ))}
+                    {mobileNavItems.map((item) => {
+                        const tabColor =
+                            item.to === "/ai-tutor"
+                                ? "text-indigo-600"
+                                : item.to === "/cbt-simulator"
+                                ? "text-amber-600"
+                                : item.to === "/courses"
+                                ? "text-sky-600"
+                                : item.to === "/theory-practical"
+                                ? "text-rose-600"
+                                : "text-emerald-700"
+                        return (
+                            <NavLink
+                                key={item.to}
+                                to={item.to}
+                                end={item.end}
+                                onClick={() => setMoreOpen(false)}
+                                className={({ isActive }) =>
+                                    `flex flex-col items-center justify-center gap-1 py-2 px-1 text-[10px] font-semibold transition-colors ${
+                                        isActive && !moreOpen
+                                            ? "text-brand-700 bg-brand-50/70"
+                                            : `${tabColor} opacity-85 hover:opacity-100`
+                                    }`
+                                }
+                            >
+                                {item.icon}
+                                <span className="truncate max-w-full">{item.label}</span>
+                            </NavLink>
+                        )
+                    })}
                     <button
                         type="button"
                         onClick={() => setMoreOpen((prev) => !prev)}
