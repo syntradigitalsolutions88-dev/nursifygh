@@ -256,3 +256,41 @@ LOGGING = {
     "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "verbose"}},
     "root": {"handlers": ["console"], "level": "INFO"},
 }
+
+# === NURSIFYGH PRODUCTION SECURITY & RATE-LIMIT HARDENING ===
+import os as _sec_os
+
+# Cap upload payload size at 6 MB (protects AI photo solver from giant uploads)
+DATA_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
+FILE_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
+
+# Enforce strict HTTPS, HSTS, and secure cookies whenever DEBUG is False (Render production)
+if not globals().get("DEBUG", False):
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = _sec_os.environ.get("SECURE_SSL_REDIRECT", "True").lower() == "true"
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_BROWSER_XSS_FILTER = True
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    X_FRAME_OPTIONS = "DENY"
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+
+# Rate-limit anonymous and authenticated API requests (blocks brute-force & AI credit drain)
+_rf = globals().get("REST_FRAMEWORK", {})
+_rf.setdefault(
+    "DEFAULT_THROTTLE_CLASSES",
+    [
+        "rest_framework.throttling.AnonRateThrottle",
+        "rest_framework.throttling.UserRateThrottle",
+    ],
+)
+_rf.setdefault(
+    "DEFAULT_THROTTLE_RATES",
+    {
+        "anon": "40/minute",
+        "user": "120/minute",
+    },
+)
+REST_FRAMEWORK = _rf
