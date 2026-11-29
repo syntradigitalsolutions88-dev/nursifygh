@@ -1,3 +1,4 @@
+import ChatWidget from "../support/ChatWidget"
 import { useState } from "react"
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom"
 
@@ -444,6 +445,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <FeedbackButton />
                 <OnboardingTour />
             </div>
+            <ChatWidget />
         </div>
     )
 }
