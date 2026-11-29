@@ -99,6 +99,13 @@ export default function DashboardPage() {
                             
                             <button
                                 type="button"
+                                onClick={() => window.dispatchEvent(new Event("open-onboarding-tour"))}
+                                className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 px-3.5 py-2 text-sm font-bold !text-amber-100 transition-colors"
+                            >
+                                How to Use App
+                            </button>
+                            <button
+                                type="button"
                                 onClick={() => setQuickRefOpen(true)}
                                 className="inline-flex items-center gap-2 rounded-lg bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-200/40 px-4 py-2 text-sm font-bold !text-white transition-colors"
                             >

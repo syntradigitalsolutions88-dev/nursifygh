@@ -411,7 +411,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 </div>
             )}
 
-            <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-border bg-white/95 backdrop-blur-sm print:hidden">
+            <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t-2 border-brand-200 bg-white shadow-[0_-4px_16px_rgba(0,0,0,0.06)] print:hidden">
                 <div className="grid grid-cols-6">
                     {mobileNavItems.map((item) => {
                         const tabColor =
