@@ -134,6 +134,88 @@ export default function ChatWidget() {
         sendMessage(input)
     }
 
+    // Draggable floating bubble state (top/down/left/right with localStorage persistence)
+    const [bubblePos, setBubblePos] = useState<{ x: number; y: number } | null>(() => {
+        try {
+            const saved = localStorage.getItem("nursify_chief_ai_pos")
+            if (saved) {
+                const parsed = JSON.parse(saved)
+                if (typeof parsed?.x === "number" && typeof parsed?.y === "number") {
+                    return parsed
+                }
+            }
+        } catch {}
+        return null
+    })
+    const dragStateRef = useRef<{
+        pointerId: number
+        startX: number
+        startY: number
+        origX: number
+        origY: number
+        moved: boolean
+    } | null>(null)
+    const didDragRef = useRef(false)
+
+    const clampPos = (x: number, y: number) => {
+        const size = 56
+        const margin = 12
+        const maxX = Math.max(margin, window.innerWidth - size - margin)
+        const maxY = Math.max(margin, window.innerHeight - size - margin)
+        return {
+            x: Math.min(Math.max(margin, x), maxX),
+            y: Math.min(Math.max(margin, y), maxY),
+        }
+    }
+
+    const handleBubblePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect()
+        dragStateRef.current = {
+            pointerId: e.pointerId,
+            startX: e.clientX,
+            startY: e.clientY,
+            origX: rect.left,
+            origY: rect.top,
+            moved: false,
+        }
+        didDragRef.current = false
+        e.currentTarget.setPointerCapture(e.pointerId)
+    }
+
+    const handleBubblePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+        const st = dragStateRef.current
+        if (!st || st.pointerId !== e.pointerId) return
+        const dx = e.clientX - st.startX
+        const dy = e.clientY - st.startY
+        if (!st.moved && Math.hypot(dx, dy) < 6) return
+        st.moved = true
+        didDragRef.current = true
+        const next = clampPos(st.origX + dx, st.origY + dy)
+        setBubblePos(next)
+    }
+
+    const handleBubblePointerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
+        const st = dragStateRef.current
+        if (!st || st.pointerId !== e.pointerId) return
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+            e.currentTarget.releasePointerCapture(e.pointerId)
+        }
+        if (st.moved && bubblePos) {
+            try {
+                localStorage.setItem("nursify_chief_ai_pos", JSON.stringify(bubblePos))
+            } catch {}
+        }
+        dragStateRef.current = null
+    }
+
+    const handleBubbleClick = () => {
+        if (didDragRef.current) {
+            didDragRef.current = false
+            return
+        }
+        setIsOpen((prev) => !prev)
+    }
+
     const copyToClipboard = (text: string, id: string) => {
         navigator.clipboard.writeText(text)
         setCopiedId(id)
@@ -148,11 +230,24 @@ export default function ChatWidget() {
 
     return (
         <>
-            {/* FIXED: Moved button up to prevent overlapping form fields */}
+            {/* Draggable Chief Clinical Examiner Bubble */}
             <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="fixed bottom-28 right-4 lg:bottom-8 lg:right-8 z-50 h-14 w-14 rounded-full bg-brand-700 text-white shadow-xl hover:bg-brand-800 flex items-center justify-center transition-all hover:scale-105 active:scale-95 print:hidden"
-                aria-label="Toggle Chat"
+                type="button"
+                onPointerDown={handleBubblePointerDown}
+                onPointerMove={handleBubblePointerMove}
+                onPointerUp={handleBubblePointerUp}
+                onPointerCancel={handleBubblePointerUp}
+                onClick={handleBubbleClick}
+                style={
+                    bubblePos
+                        ? { left: `${bubblePos.x}px`, top: `${bubblePos.y}px`, touchAction: "none" }
+                        : { touchAction: "none" }
+                }
+                className={`fixed ${
+                    bubblePos ? "" : "bottom-28 right-4 lg:bottom-8 lg:right-8"
+                } z-50 h-14 w-14 rounded-full bg-brand-700 text-white shadow-xl hover:bg-brand-800 flex items-center justify-center cursor-grab active:cursor-grabbing select-none transition-transform hover:scale-105 active:scale-95 print:hidden`}
+                aria-label="Toggle or drag Chief Clinical Examiner"
+                title="Tap to chat · Drag to move anywhere"
             >
                 {isOpen ? (
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-6 w-6">
@@ -168,8 +263,12 @@ export default function ChatWidget() {
             {/* Chat Window */}
             {isOpen && (
                 <div
-                    className="fixed bottom-44 right-4 lg:bottom-24 lg:right-8 z-50 w-[calc(100vw-2rem)] max-w-md rounded-2xl border border-border bg-white shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200 print:hidden"
-                    style={{ height: "min(600px, calc(100vh - 12rem))" }}
+                    className={`fixed ${
+                        bubblePos && bubblePos.y < window.innerHeight / 2
+                            ? "top-24"
+                            : "bottom-28 lg:bottom-24"
+                    } right-4 lg:right-8 z-50 w-[calc(100vw-2rem)] max-w-md rounded-2xl border border-border bg-white shadow-2xl flex flex-col overflow-hidden animate-in fade-in duration-200 print:hidden`}
+                    style={{ height: "min(560px, calc(100vh - 11rem))" }}
                 >
                     {/* Header */}
                     <div className="shrink-0 bg-gradient-to-r from-brand-900 via-brand-800 to-brand-900 px-4 py-3 text-white flex items-center justify-between shadow-sm z-10">
