@@ -17,7 +17,7 @@ from .managers import UserManager
 
 # FIX: Commission amount in one place. If the Semester Pass price changes,
 # adjust this constant (or pull from settings.SEMESTER_PASS_COMMISSION_AMOUNT).
-COMMISSION_AMOUNT_GHS = "4.50"
+COMMISSION_AMOUNT_GHS = "5.00"
 
 
 class StudentLevel(models.IntegerChoices):

@@ -196,6 +196,33 @@ OUTPUT FORMAT: Return ONLY valid JSON matching this exact schema (no markdown, n
 class RegistrationRateThrottle(AnonRateThrottle):
     scope = "registration"
 
+
+
+def _ensure_ambassador_invite_notification(user):
+    """Ensure non-ambassador students receive an automatic in-app alert about the GHS 5.00 Ambassador Program."""
+    try:
+        if not user or getattr(user, "is_staff", False) or getattr(user, "is_superuser", False):
+            return
+        if getattr(user, "is_ambassador", False):
+            return
+        title = "Earn GHS 5.00 Per Friend — Join the Ambassador Program"
+        exists = UserNotification.objects.filter(user=user, title=title).exists()
+        if not exists:
+            UserNotification.objects.create(
+                user=user,
+                title=title,
+                message=(
+                    "Did you know you can earn GHS 5.00 passive income for every classmate or friend who subscribes on NursifyGH? "
+                    "Activate your free referral link & code in 1 second—once a referred friend signs up and completes payment, GHS 5.00 is credited to you automatically!"
+                ),
+                notification_type="FEATURE",
+                action_url="/ambassador",
+                action_label="Join & Get Link",
+            )
+    except Exception:
+        logger.exception("Failed creating ambassador invite notification for %s", getattr(user, "email", ""))
+
+
 class RegisterView(generics.CreateAPIView):
     serializer_class = UserRegistrationSerializer
     permission_classes = (permissions.AllowAny,)
@@ -203,6 +230,7 @@ class RegisterView(generics.CreateAPIView):
 
     def perform_create(self, serializer):
         user = serializer.save()
+        _ensure_ambassador_invite_notification(user)
         try:
             send_welcome_email(to=user.email, full_name=user.full_name)
         except Exception:
@@ -1211,7 +1239,7 @@ def ai_chat_proxy(request):
         "rationales, and one-click Ask AI Tutor about this case stage support.\n"
         "- Flashcards & Revision (/revision): Active-recall study decks for rapid exam prep.\n"
         "- AI Nursing Care Plans & Clinical Logbook: Structured NANDA-style care planning and clinical skills logging.\n"
-        "- Ambassador Program: 15% recurring referral commission for student ambassadors."
+        "- Ambassador Program: GHS 5.00 commission per paid student referral (referred student must subscribe & pay before commission unlocks; minimum GHS 10.00 cleared payout)."
     )
 
     if mode == "student":
@@ -1362,6 +1390,7 @@ class NotificationFeedView(APIView):
 
     def get(self, request):
         user = request.user
+        _ensure_ambassador_invite_notification(user)
         now = timezone.now()
 
         broadcasts = BroadcastNotification.objects.filter(is_active=True).filter(

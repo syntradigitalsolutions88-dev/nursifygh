@@ -48,6 +48,13 @@ function getCountdownText(msLeft: number): string {
 export default function DashboardPage() {
     const { user } = useAuth()
     const [quickRefOpen, setQuickRefOpen] = useState(false)
+    const [hideAmbassadorBanner, setHideAmbassadorBanner] = useState(() => {
+        try {
+            return sessionStorage.getItem("nursify_hide_amb_banner_v1") === "1"
+        } catch {
+            return false
+        }
+    })
 
     const [, setTick] = useState(0)
     useEffect(() => {
@@ -78,6 +85,50 @@ export default function DashboardPage() {
             <div className="space-y-6 max-w-6xl mx-auto pb-10">
 
                 <PwaInstallPrompt />
+
+                {/* Automatic Ambassador Program Alert Banner for Non-Ambassadors */}
+                {!user.is_ambassador && !hideAmbassadorBanner && (
+                    <div className="rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 via-yellow-50 to-emerald-50 p-4 sm:p-5 shadow-sm relative">
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setHideAmbassadorBanner(true)
+                                try {
+                                    sessionStorage.setItem("nursify_hide_amb_banner_v1", "1")
+                                } catch {
+                                    // ignore
+                                }
+                            }}
+                            aria-label="Dismiss ambassador notice"
+                            className="absolute top-3 right-3 rounded-lg p-1 text-slate-400 hover:bg-black/5 hover:text-slate-700 text-xs font-bold"
+                        >
+                            ✕
+                        </button>
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pr-6">
+                            <div className="flex items-start gap-3">
+                                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white font-black text-base shadow-sm">
+                                    ₵5
+                                </div>
+                                <div>
+                                    <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-200/80 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-950">
+                                        Student Passive Income Alert
+                                    </div>
+                                    <h2 className="mt-1 text-base sm:text-lg font-bold text-slate-900">
+                                        Earn GHS 5.00 for every classmate you invite to NursifyGH!
+                                    </h2>
+                                    <p className="mt-0.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                        Activate your free Ambassador link in 1 second. Share it with your study group—when a referred friend signs up and pays for their pass, <strong>GHS 5.00</strong> is credited to your balance!
+                                    </p>
+                                </div>
+                            </div>
+                            <Link to="/ambassador" className="shrink-0">
+                                <Button size="md" className="!bg-brand-800 hover:!bg-brand-900 !text-white font-bold w-full sm:w-auto">
+                                    Get My Referral Link →
+                                </Button>
+                            </Link>
+                        </div>
+                    </div>
+                )}
 
                 {/* Hero */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl bg-[#064e3b] bg-gradient-to-r from-brand-900 via-brand-800 to-brand-900 p-6 lg:p-8 !text-white shadow-xl relative overflow-hidden">
