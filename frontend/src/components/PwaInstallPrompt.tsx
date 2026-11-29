@@ -149,7 +149,7 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
                             <div className="space-y-3.5 text-left">
                                 <div className="flex items-start gap-3">
                                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-100 font-bold text-xs text-brand-800">1</span>
-                                    <p className="text-sm text-gray-700">Open <strong>nursifygh.com</strong> in <strong>Safari</strong>.</p>
+                                    <p className="text-sm text-gray-700">Open <strong>https://nursifygh.vercel.app</strong> in <strong>Safari</strong>.</p>
                                 </div>
                                 <div className="flex items-start gap-3">
                                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-100 font-bold text-xs text-brand-800">2</span>

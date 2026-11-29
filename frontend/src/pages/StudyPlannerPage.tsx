@@ -13,7 +13,7 @@ interface StudyBlock {
     courseOrTopic: string
     daySlot: string
     durationMinutes: number
-    track: "RGN" | "RM" | "RPN" | "CHN"
+    track: "RGN" | "RM" | "RPN" | "CHN" | "NAC" | "NAP"
     completed: boolean
 }
 
@@ -131,7 +131,7 @@ export default function StudyPlannerPage() {
     const [courseOrTopic, setCourseOrTopic] = useState("")
     const [daySlot, setDaySlot] = useState("Evening (20:00 – 21:00)")
     const [durationMinutes, setDurationMinutes] = useState("60")
-    const [track, setTrack] = useState<"RGN" | "RM" | "RPN" | "CHN">("RGN")
+    const [track, setTrack] = useState<"RGN" | "RM" | "RPN" | "CHN" | "NAC" | "NAP">("RGN")
     const [notice, setNotice] = useState<{ variant: "info" | "warning"; text: string } | null>(null)
 
     useEffect(() => {
@@ -328,7 +328,7 @@ export default function StudyPlannerPage() {
                             <select
                                 value={track}
                                 onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
-                                    setTrack(e.target.value as "RGN" | "RM" | "RPN" | "CHN")
+                                    setTrack(e.target.value as "RGN" | "RM" | "RPN" | "CHN" | "NAC" | "NAP")
                                 }
                                 className="w-full rounded-xl border border-border bg-white px-3 py-2 text-sm text-on-surface"
                             >
@@ -336,6 +336,8 @@ export default function StudyPlannerPage() {
                                 <option value="RM">RM (Midwifery)</option>
                                 <option value="RPN">RPN (Psychiatric Nursing)</option>
                                 <option value="CHN">CHN (Community Health)</option>
+                                <option value="NAC">NAC (Nurse Assistant Clinical)</option>
+                                <option value="NAP">NAP (Nurse Assistant Preventive)</option>
                             </select>
                         </div>
                     </div>

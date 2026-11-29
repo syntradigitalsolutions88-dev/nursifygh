@@ -164,9 +164,9 @@ export default function AdminCommissionsPage() {
 
     const [manualGroupFilter, setManualGroupFilter] = useState<"all" | "paid" | "trial" | "ambassadors">("all")
     const [manualSelectedUserId, setManualSelectedUserId] = useState<string>("")
-    const [manualSubject, setManualSubject] = useState("Payment Confirmed — Account Activated")
+    const [manualSubject, setManualSubject] = useState("Welcome to the NursifyGH Family!")
     const [manualMessage, setManualMessage] = useState(
-        "Hello! Your payment on NursifyGH has been confirmed and your study account is now active. You can log in and start studying right away."
+        "Hi there! Welcome to NursifyGH (https://nursifygh.vercel.app) — we're glad to have you with us. Explore your free trial quizzes, AI Tutor Photo Solver, OSCE checklists, and NANDA care plans anytime!"
     )
     const [manualCopiedNote, setManualCopiedNote] = useState<string | null>(null)
     const [sentUserIds, setSentUserIds] = useState<string[]>(() => {
@@ -449,45 +449,92 @@ export default function AdminCommissionsPage() {
         return digits
     }
 
-    function applyManualPreset(presetKey: "welcome" | "push_sub" | "rgn_trial" | "ambassadors" | "payment" | "technical" | "renewal") {
+    function applyManualPreset(
+        presetKey:
+            | "warm_welcome"
+            | "free_trial"
+            | "share_friends"
+            | "ambassador_invite"
+            | "ambassador_boost"
+            | "tiktok_post"
+            | "group_admin"
+            | "exam_tip"
+            | "push_sub"
+            | "rgn_trial"
+            | "payment"
+            | "technical"
+            | "renewal"
+    ) {
         const usersList = data?.users || []
         const chosen = usersList.find((u) => String(u.id) === manualSelectedUserId) || usersList[0]
-        const firstName = (chosen?.full_name || "Student").trim().split(/\s+/)[0] || "Student"
+        const firstName = (chosen?.full_name || "Friend").trim().split(/\s+/)[0] || "Friend"
+        const refCode = (chosen as (AdminUserRow & { referral_code?: string | null }) | undefined)?.referral_code
+        const appUrl = "https://nursifygh.vercel.app"
 
-        if (presetKey === "welcome") {
-            setManualSubject(`Welcome to NursifyGH, ${firstName} — Subscribe & Install the App`)
+        if (presetKey === "warm_welcome") {
+            setManualSubject(`Welcome to the NursifyGH Family, ${firstName}!`)
             setManualMessage(
-                `Welcome to NursifyGH, ${firstName}! Your account is ready—install NursifyGH on your phone home screen for one-tap study anytime, and subscribe on the platform (payment number: ${SUBSCRIBE_PAYMENT_PHONE}) to unlock full past questions, flashcards, and exam tools.`
+                `Hi ${firstName}! Welcome to NursifyGH — we're genuinely glad to have you with us. Take your time exploring the platform at ${appUrl}: try the past question quizzes, AI Tutor (you can snap any question photo!), OSCE checklists, and NANDA care plans during your free access. No pressure at all—if you ever need help navigating anything, just reply here. Wishing you the very best in your studies and clinicals!`
+            )
+        } else if (presetKey === "free_trial") {
+            setManualSubject(`Your Free NursifyGH Study Access Is Live, ${firstName}`)
+            setManualMessage(
+                `Hello ${firstName}! Just checking in to make sure you're enjoying your free access on NursifyGH (${appUrl}). Whether you're in RGN, RM, RPN, CHN, NAC, or NAP, you can test the 60-question CBT simulator, pharmacology dosage drills, and AI Tutor right on your phone—and tap "Install App" so it opens like a native app with low data. Happy studying!`
+            )
+        } else if (presetKey === "share_friends") {
+            setManualSubject(`Study Smarter Together — Invite Your Course Mates to NursifyGH`)
+            setManualMessage(
+                `Hi ${firstName}! Revision is always easier when your study group and ward mates are on the same page. Feel free to share NursifyGH (${appUrl}) with your classmates in RGN, RM, RPN, CHN, NAC, or NAP so they can also practice past questions, OSCE checklists, and care plans ahead of exams. Together we pass!`
+            )
+        } else if (presetKey === "ambassador_invite") {
+            setManualSubject(`Earn Passive Income as a NursifyGH Campus Ambassador, ${firstName}`)
+            setManualMessage(
+                `Hi ${firstName}! Since you're already part of NursifyGH (${appUrl}), would you like to earn steady passive income while helping your classmates pass? Join our NursifyGH Campus Ambassador Program—you get your own personal referral link/code, and every time a course mate or friend subscribes through you, you earn automatic cash commissions! Open "Ambassador" in your menu or reply here and we'll activate your referral code right away.`
+            )
+        } else if (presetKey === "ambassador_boost") {
+            setManualSubject(`Ambassador Tip: Grow Your Passive Income This Week, ${firstName}`)
+            setManualMessage(
+                `Hi ${firstName}! Keep sharing your NursifyGH referral link${refCode ? ` (Code: ${refCode})` : ""} in your class WhatsApp groups, study circles, and TikTok/WhatsApp status (${appUrl}). Tell mates to try the free trial and install the app on their home screen first—once they experience the CBT mock exams and AI Tutor, subscriptions follow naturally and your passive commission grows!`
+            )
+        } else if (presetKey === "tiktok_post") {
+            setManualSubject("Ready-to-Post TikTok / WhatsApp Status Caption for NursifyGH")
+            setManualMessage(
+                `Studying nursing or midwifery in Ghana? Try NursifyGH for 11,900+ past questions, 60-question CBT mock exams, OSCE checklists, NANDA care plans & an AI Tutor that solves question photos! Built for RGN, RM, RPN, CHN, NAC & NAP.\n\nStart free here: ${appUrl}\n\n#NursifyGH #NursingGhana #MidwiferyGhana #GhanaNursingStudents #NMCGhana #StudyTokGH`
+            )
+        } else if (presetKey === "group_admin") {
+            setManualSubject("Respectful Introduction — NursifyGH Student Study Resource")
+            setManualMessage(
+                `Hello Admin, I hope you're doing well. My name is Divine Abraham, creator of NursifyGH (${appUrl}), a study companion built for Ghanaian nursing and midwifery trainees across RGN, RM, RPN, CHN, NAC, and NAP with past questions, OSCE checklists, and care plan tools. I wanted to reach out respectfully first to ask if there are any group guidelines I should follow before sharing helpful study tips with members. Thank you for managing the community!`
+            )
+        } else if (presetKey === "exam_tip") {
+            setManualSubject(`Quick Exam & Ward Tip from NursifyGH, ${firstName}`)
+            setManualMessage(
+                `Hi ${firstName}! Quick study tip for this week: spend 15 minutes a day on the timed CBT Simulator and Pharmacology Dosage Calculator on NursifyGH (${appUrl})—practicing under real countdown timing builds speed and confidence before exam week. Keep pushing, future nurse/midwife!`
             )
         } else if (presetKey === "push_sub") {
-            setManualSubject(`Unlock Full NursifyGH Access & Install on Your Phone, ${firstName}`)
+            setManualSubject(`Unlock Unlimited NursifyGH Access Anytime You're Ready, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Don't leave your exam prep half-done—install NursifyGH on your phone for quick daily revision and subscribe right on the platform via ${SUBSCRIBE_PAYMENT_PHONE} so you study without limits. Questions? Reach ${OUTREACH_SENDER_PHONE}.`
+                `Hi ${firstName}! Whenever you're ready to unlock unlimited access to all 11,900+ past questions, full CBT mocks, AI Tutor, and care plans on ${appUrl}, you can activate your pass directly on the platform (payment line: ${SUBSCRIBE_PAYMENT_PHONE}). Also install the app on your phone home screen for instant 1-tap revision!`
             )
         } else if (presetKey === "rgn_trial") {
-            setManualSubject(`Level 300 RGN Trial — Test NursifyGH on Your Phone, ${firstName}`)
+            setManualSubject(`Test NursifyGH Free on Your Phone, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Your NursifyGH Level 300 RGN trial is live—test the courses, 60-question CBT simulator, clinical case studies, pharmacology drills, flashcards, and AI Tutor right on your phone! For trial/app support message ${OUTREACH_SENDER_PHONE}; for subscription/payment help message ${SUBSCRIBE_PAYMENT_PHONE}.`
-            )
-        } else if (presetKey === "ambassadors") {
-            setManualSubject(`NursifyGH Ambassador Boost — Drive Subscriptions & App Installs`)
-            setManualMessage(
-                `Hi ${firstName}! Keep pushing your NursifyGH referral code—encourage classmates to install the app on their phone for daily study and subscribe on the platform via ${SUBSCRIBE_PAYMENT_PHONE}. Need support? Message ${OUTREACH_SENDER_PHONE}.`
+                `Hi ${firstName}! Your NursifyGH trial is ready at ${appUrl} — test the courses, 60-question CBT simulator, clinical case studies, pharmacology drills, flashcards, and AI Tutor right on your phone! Need any walkthrough help? Message ${OUTREACH_SENDER_PHONE}.`
             )
         } else if (presetKey === "payment") {
             setManualSubject("Payment Confirmed — Your NursifyGH Account Is Active!")
             setManualMessage(
-                `Hi ${firstName}, your payment to ${SUBSCRIBE_PAYMENT_PHONE} is confirmed and your NursifyGH account is now active! Log in to start practicing now, and install NursifyGH on your phone for instant access before every study session.`
+                `Hi ${firstName}, your payment to ${SUBSCRIBE_PAYMENT_PHONE} is confirmed and your NursifyGH account (${appUrl}) is now active! Log in to start practicing now, and tap "Install App" to add NursifyGH to your phone home screen for instant access.`
             )
         } else if (presetKey === "technical") {
             setManualSubject("Quick NursifyGH Update — We've Got You Covered")
             setManualMessage(
-                `Hi ${firstName}, we're smoothing out a brief technical issue on NursifyGH so your study sessions stay fast and reliable. Keep NursifyGH installed on your phone for quick access, and message ${OUTREACH_SENDER_PHONE} if you need help.`
+                `Hi ${firstName}, we've rolled out speed and usability upgrades on NursifyGH (${appUrl}) so your study sessions stay fast and smooth. Refresh your app/browser to get the latest version, and message ${OUTREACH_SENDER_PHONE} anytime if you need help.`
             )
         } else {
-            setManualSubject("Keep Your NursifyGH Study Streak Going — Renew Today")
+            setManualSubject("Keep Your NursifyGH Study Streak Going, " + firstName)
             setManualMessage(
-                `Hi ${firstName}, stay sharp for your exams without interruption! Renew your NursifyGH subscription on the platform via ${SUBSCRIBE_PAYMENT_PHONE} and keep the app installed on your phone for daily practice. Support: ${OUTREACH_SENDER_PHONE}.`
+                `Hi ${firstName}, stay sharp for your upcoming assessments and clinicals! You can renew your NursifyGH access anytime at ${appUrl} (payment line: ${SUBSCRIBE_PAYMENT_PHONE}) and keep the app installed on your phone for daily practice. Support: ${OUTREACH_SENDER_PHONE}.`
             )
         }
         setManualCopiedNote(null)
@@ -812,31 +859,73 @@ export default function AdminCommissionsPage() {
                                             <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
                                                 <button
                                                     type="button"
-                                                    onClick={() => applyManualPreset("welcome")}
-                                                    className="rounded-xl border border-brand-300 bg-brand-50 px-2.5 py-2 text-[11px] font-bold text-brand-900 hover:bg-brand-100 text-center"
+                                                    onClick={() => applyManualPreset("warm_welcome")}
+                                                    className="rounded-xl border border-emerald-300 bg-emerald-50 px-2.5 py-2 text-[11px] font-bold text-emerald-900 hover:bg-emerald-100 text-center"
                                                 >
-                                                    Welcome &amp; Subscribe
+                                                    Warm Welcome (Free)
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => applyManualPreset("free_trial")}
+                                                    className="rounded-xl border border-teal-300 bg-teal-50 px-2.5 py-2 text-[11px] font-bold text-teal-900 hover:bg-teal-100 text-center"
+                                                >
+                                                    Free Trial Explorer
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => applyManualPreset("share_friends")}
+                                                    className="rounded-xl border border-sky-300 bg-sky-50 px-2.5 py-2 text-[11px] font-bold text-sky-900 hover:bg-sky-100 text-center"
+                                                >
+                                                    Share With Friends
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => applyManualPreset("ambassador_invite")}
+                                                    className="rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-2 text-[11px] font-bold text-amber-950 hover:bg-amber-100 text-center"
+                                                >
+                                                    Passive Income (Join)
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => applyManualPreset("ambassador_boost")}
+                                                    className="rounded-xl border border-indigo-300 bg-indigo-50 px-2.5 py-2 text-[11px] font-bold text-indigo-900 hover:bg-indigo-100 text-center"
+                                                >
+                                                    Ambassador Boost
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => applyManualPreset("tiktok_post")}
+                                                    className="rounded-xl border border-pink-300 bg-pink-50 px-2.5 py-2 text-[11px] font-bold text-pink-900 hover:bg-pink-100 text-center"
+                                                >
+                                                    TikTok / Status Post
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => applyManualPreset("group_admin")}
+                                                    className="rounded-xl border border-slate-300 bg-slate-100 px-2.5 py-2 text-[11px] font-bold text-slate-900 hover:bg-slate-200 text-center"
+                                                >
+                                                    Group Admin Intro
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => applyManualPreset("exam_tip")}
+                                                    className="rounded-xl border border-cyan-300 bg-cyan-50 px-2.5 py-2 text-[11px] font-bold text-cyan-900 hover:bg-cyan-100 text-center"
+                                                >
+                                                    Exam &amp; Ward Tip
                                                 </button>
                                                 <button
                                                     type="button"
                                                     onClick={() => applyManualPreset("push_sub")}
                                                     className="rounded-xl border border-purple-300 bg-purple-50 px-2.5 py-2 text-[11px] font-bold text-purple-900 hover:bg-purple-100 text-center"
                                                 >
-                                                    Motivate Subscribe + App
+                                                    Gentle Upgrade + App
                                                 </button>
                                                 <button
                                                     type="button"
                                                     onClick={() => applyManualPreset("rgn_trial")}
-                                                    className="rounded-xl border border-teal-300 bg-teal-50 px-2.5 py-2 text-[11px] font-bold text-teal-900 hover:bg-teal-100 text-center"
+                                                    className="rounded-xl border border-brand-300 bg-brand-50 px-2.5 py-2 text-[11px] font-bold text-brand-900 hover:bg-brand-100 text-center"
                                                 >
-                                                    Level 300 RGN Trial
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => applyManualPreset("ambassadors")}
-                                                    className="rounded-xl border border-indigo-300 bg-indigo-50 px-2.5 py-2 text-[11px] font-bold text-indigo-900 hover:bg-indigo-100 text-center"
-                                                >
-                                                    Motivate Ambassadors
+                                                    Test App Trial
                                                 </button>
                                                 <button
                                                     type="button"
@@ -848,14 +937,14 @@ export default function AdminCommissionsPage() {
                                                 <button
                                                     type="button"
                                                     onClick={() => applyManualPreset("technical")}
-                                                    className="rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-2 text-[11px] font-bold text-amber-900 hover:bg-amber-100 text-center"
+                                                    className="rounded-xl border border-orange-300 bg-orange-50 px-2.5 py-2 text-[11px] font-bold text-orange-900 hover:bg-orange-100 text-center"
                                                 >
-                                                    Technical Issue
+                                                    App Update / Support
                                                 </button>
                                                 <button
                                                     type="button"
                                                     onClick={() => applyManualPreset("renewal")}
-                                                    className="rounded-xl border border-sky-300 bg-sky-50 px-2.5 py-2 text-[11px] font-bold text-sky-900 hover:bg-sky-100 text-center"
+                                                    className="rounded-xl border border-blue-300 bg-blue-50 px-2.5 py-2 text-[11px] font-bold text-blue-900 hover:bg-blue-100 text-center"
                                                 >
                                                     Renewal Reminder
                                                 </button>

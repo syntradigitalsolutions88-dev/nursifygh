@@ -215,3 +215,39 @@ class AdminStudentActivityOverviewView(APIView):
             "login_history": login_history,
             "user_actions": user_actions,
         })
+
+    def post(self, request):
+        if not (request.user.is_staff or request.user.is_superuser):
+            return Response({"detail": "Staff or administrator access required."}, status=403)
+
+        action = (request.data.get("action") or "").strip()
+        LoginLog = _model("accounts", "UserLoginLog")
+        ActivityLog = _model("accounts", "UserActivityLog")
+
+        if action == "delete_login" and LoginLog:
+            log_id = request.data.get("id")
+            deleted, _ = LoginLog.objects.filter(pk=log_id).delete()
+            return Response({"deleted": deleted})
+
+        if action == "clear_staff_logins" and LoginLog:
+            deleted, _ = LoginLog.objects.filter(Q(user__is_staff=True) | Q(user__is_superuser=True)).delete()
+            return Response({"deleted": deleted})
+
+        if action == "clear_all_logins" and LoginLog:
+            deleted, _ = LoginLog.objects.all().delete()
+            return Response({"deleted": deleted})
+
+        if action == "delete_activity" and ActivityLog:
+            act_id = request.data.get("id")
+            deleted, _ = ActivityLog.objects.filter(pk=act_id).delete()
+            return Response({"deleted": deleted})
+
+        if action == "clear_staff_activity" and ActivityLog:
+            deleted, _ = ActivityLog.objects.filter(Q(user__is_staff=True) | Q(user__is_superuser=True)).delete()
+            return Response({"deleted": deleted})
+
+        if action == "clear_all_activity" and ActivityLog:
+            deleted, _ = ActivityLog.objects.all().delete()
+            return Response({"deleted": deleted})
+
+        return Response({"detail": "Unsupported action."}, status=400)

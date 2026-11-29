@@ -94,6 +94,21 @@ export default function AdminStudentActivityPage() {
   const logins = data?.login_history || []
   const actions = data?.user_actions || []
 
+  const [cleaningLog, setCleaningLog] = useState(false)
+
+  async function handleLogCleanup(action: string, id?: number, confirmText?: string) {
+    if (confirmText && !window.confirm(confirmText)) return
+    setCleaningLog(true)
+    try {
+      await api.post("/accounts/admin/student-activity/", id ? { action, id } : { action })
+      await loadActivity()
+    } catch {
+      alert("Could not remove log entry. Please try again.")
+    } finally {
+      setCleaningLog(false)
+    }
+  }
+
   return (
     <AppShell>
       <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
@@ -179,8 +194,28 @@ export default function AdminStudentActivityPage() {
 
             {/* Login History */}
             <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-              <div className="px-4 py-3 border-b border-slate-200 font-semibold text-slate-900">
-                Recent User Logins
+              <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-slate-900">Recent User Logins</span>
+                {logins.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={cleaningLog}
+                      onClick={() => handleLogCleanup("clear_staff_logins")}
+                      className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900 hover:bg-amber-100 disabled:opacity-50"
+                    >
+                      Remove Admin Logins
+                    </button>
+                    <button
+                      type="button"
+                      disabled={cleaningLog}
+                      onClick={() => handleLogCleanup("clear_all_logins", undefined, "Clear all recorded login history?")}
+                      className="rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-800 hover:bg-rose-100 disabled:opacity-50"
+                    >
+                      Clear All
+                    </button>
+                  </div>
+                )}
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
@@ -190,6 +225,7 @@ export default function AdminStudentActivityPage() {
                       <th className="py-2.5 px-4">Program</th>
                       <th className="py-2.5 px-4">IP Address</th>
                       <th className="py-2.5 px-4">Logged In At</th>
+                      <th className="py-2.5 px-3 text-right">Remove</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -204,10 +240,21 @@ export default function AdminStudentActivityPage() {
                         <td className="py-2.5 px-4 text-xs text-slate-500">
                           {l.logged_in_at ? new Date(l.logged_in_at).toLocaleString() : "-"}
                         </td>
+                        <td className="py-2.5 px-3 text-right">
+                          <button
+                            type="button"
+                            disabled={cleaningLog}
+                            onClick={() => handleLogCleanup("delete_login", l.id)}
+                            className="rounded-md border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100 disabled:opacity-50"
+                            title="Delete this login entry"
+                          >
+                            Delete
+                          </button>
+                        </td>
                       </tr>
                     ))}
                     {logins.length === 0 && (
-                      <tr><td colSpan={4} className="py-4 px-4 text-slate-500">No login events recorded yet.</td></tr>
+                      <tr><td colSpan={5} className="py-4 px-4 text-slate-500">No login events recorded yet.</td></tr>
                     )}
                   </tbody>
                 </table>
@@ -216,8 +263,28 @@ export default function AdminStudentActivityPage() {
 
             {/* What Users Do */}
             <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-              <div className="px-4 py-3 border-b border-slate-200 font-semibold text-slate-900">
-                What Users Do (Activity Log)
+              <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-slate-900">What Users Do (Activity Log)</span>
+                {actions.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={cleaningLog}
+                      onClick={() => handleLogCleanup("clear_staff_activity")}
+                      className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900 hover:bg-amber-100 disabled:opacity-50"
+                    >
+                      Remove Admin Activity
+                    </button>
+                    <button
+                      type="button"
+                      disabled={cleaningLog}
+                      onClick={() => handleLogCleanup("clear_all_activity", undefined, "Clear all user activity logs?")}
+                      className="rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-800 hover:bg-rose-100 disabled:opacity-50"
+                    >
+                      Clear All
+                    </button>
+                  </div>
+                )}
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
@@ -227,6 +294,7 @@ export default function AdminStudentActivityPage() {
                       <th className="py-2.5 px-4">Action</th>
                       <th className="py-2.5 px-4">Details</th>
                       <th className="py-2.5 px-4">When</th>
+                      <th className="py-2.5 px-3 text-right">Remove</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -241,10 +309,21 @@ export default function AdminStudentActivityPage() {
                         <td className="py-2.5 px-4 text-xs text-slate-500">
                           {a.created_at ? new Date(a.created_at).toLocaleString() : "-"}
                         </td>
+                        <td className="py-2.5 px-3 text-right">
+                          <button
+                            type="button"
+                            disabled={cleaningLog}
+                            onClick={() => handleLogCleanup("delete_activity", a.id)}
+                            className="rounded-md border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100 disabled:opacity-50"
+                            title="Delete this activity entry"
+                          >
+                            Delete
+                          </button>
+                        </td>
                       </tr>
                     ))}
                     {actions.length === 0 && (
-                      <tr><td colSpan={4} className="py-4 px-4 text-slate-500">No user actions recorded yet.</td></tr>
+                      <tr><td colSpan={5} className="py-4 px-4 text-slate-500">No user actions recorded yet.</td></tr>
                     )}
                   </tbody>
                 </table>
