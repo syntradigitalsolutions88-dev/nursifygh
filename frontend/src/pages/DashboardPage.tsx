@@ -46,9 +46,7 @@ function getCountdownText(msLeft: number): string {
 }
 
 export default function DashboardPage() {
-    const { user, refreshUser } = useAuth()
-    const queryClient = useQueryClient()
-    const [isRefreshing, setIsRefreshing] = useState(false)
+    const { user } = useAuth()
     const [quickRefOpen, setQuickRefOpen] = useState(false)
     const [hideAmbassadorBanner, setHideAmbassadorBanner] = useState(() => {
         try {
