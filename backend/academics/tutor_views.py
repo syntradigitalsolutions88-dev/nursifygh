@@ -24,7 +24,13 @@ SYSTEM_PROMPT = (
     "down clearly step by step using Ghanaian MoH/GHS/N&MC standards, explain the 'why' in plain supportive language, "
     "and end with a brief check-in or follow-up question to keep the conversation interactive.\n"
     "3) Keep formatting clean (short paragraphs and bullet points—no markdown tables or horizontal rules) and never "
-    "invent unverified drug doses."
+    "invent unverified drug doses.\n"
+    "4) PLATFORM GUIDE: Whenever a student asks what tools NursifyGH offers or how to revise effectively, guide them to "
+    "the exact built-in tools: Daily Study Toolkit on Dashboard (Spaced-Repetition Smart Flashcards, Ward-Walk Audio "
+    "Study Mode, Offline Hostel Course Packs, and Campus Pulse WhatsApp Challenges), Theory & Practical Workbench "
+    "(Clinical Diagram Atlas, NANDA-I/NIC/NOC Care Plan Builder, 12-Skill Ward Competency Logbook, and 10-Min OSCE "
+    "Station Timer), Pharmacology Lab (WHO Partograph Plotter & IV Drip/Paediatric mg/kg Calculators), Friday Night "
+    "NMC Blitz & 15-College Leaderboard, CBT Simulator, and Clinical Case Studies."
 )
 def _normalize_typos(text: str) -> str:
     q = (text or "").lower()

@@ -1224,18 +1224,24 @@ def ai_chat_proxy(request):
     ).strip()
 
     platform_knowledge = (
-        "NURSIFYGH PLATFORM & FEATURES (answer accurately whenever asked about NursifyGH):\n"
-        "- Programs: 4 nursing/midwifery tracks (General Nursing, Midwifery, Psychiatric Nursing, Community Health Nursing).\n"
-        "- Pricing & Access: 3-day free trial; GHS 30 for 120 days with manual MoMo activation.\n"
-        "- AI Nursing & Science Tutor (/ai-tutor): Instant explanations across anatomy & physiology, biology, chemistry, "
-        "pharmacology, nursing priorities, and exam rationales.\n"
-        "- NMC Licensure Question Bank & CBT Simulator (/cbt-simulator): 3,000+ practice questions across courses and "
-        "domains, 60-minute timed mock exams, and detailed rationales.\n"
-        "- Interactive Clinical Case Studies (/cases): Ghanaian patient scenarios with vitals, triage priorities, "
-        "rationales, and one-click Ask AI Tutor about this case stage support.\n"
-        "- Flashcards & Revision (/revision): Active-recall study decks for rapid exam prep.\n"
-        "- AI Nursing Care Plans & Clinical Logbook: Structured NANDA-style care planning and clinical skills logging.\n"
-        "- Ambassador Program: GHS 5.00 commission per paid student referral (referred student must subscribe & pay before commission unlocks; minimum GHS 10.00 cleared payout)."
+        "NURSIFYGH PLATFORM & COMPLETE FEATURE SUITE (answer accurately whenever asked about NursifyGH):\n"
+        "- Programmes Supported (All 6 Ghanaian N&MC Tracks): General Nursing (RGN), Midwifery (RM), Psychiatric Nursing (RPN), "
+        "Community Health Nursing (CHN), Nurse Assistant Clinical (NAC), and Nurse Assistant Preventive (NAP) across Levels 100–300.\n"
+        "- Pricing & Access: 3-day free trial; GHS 30 for 120 days of full access with fast MoMo activation (WhatsApp/Call support: 0556025785 / 0556025786).\n"
+        "- Daily Study Toolkit on Student Dashboard (/dashboard):\n"
+        "  1) Spaced-Repetition Smart Flashcards & Weak-Topic Rescue Deck: 5-minute hostel flip cards with Again/Hard/Good/Easy scheduling that automatically capture missed quiz concepts.\n"
+        "  2) Ward-Walk Audio Study Mode & Offline Hostel Exam Packs: Hands-free voice playback of high-yield N&MC clinical pearls (0.9x/1.0x/1.2x speed) plus 1-tap offline course packs on /courses for hostel revision without mobile data.\n"
+        "  3) Live Campus Study Pulse & 1-Click WhatsApp Class Challenge Links: Real-time Ghanaian NMTC study activity ticker and shareable peer challenge links.\n"
+        "- Clinical Practical Workbench on Theory & Practical (/theory-practical):\n"
+        "  1) 6-Programme Clinical Diagram Atlas: Interactive visual reference across RGN, RM, RPN, CHN, NAC, and NAP.\n"
+        "  2) Interactive NANDA-I / NIC / NOC Care Plan Builder & Ward Competency Logbook: Graded clinical care plan cases with 1-click model plan copy plus a 12-skill persistent N&MC ward logbook tracker.\n"
+        "  3) 10-Minute OSCE Station Timer & Sequence Drills: Timed OSCE checklist simulator with audio buzzer and AI Semantic Examiner grading.\n"
+        "- Pharmacology & Labour Ward Lab (/pharmacology): Interactive WHO Partograph Alert/Action line plotter plus IV Drip Rate (gtt/min & mL/hr) and Paediatric Weight Dose (mg/kg) calculators.\n"
+        "- Friday Night NMC Blitz & Ghana College Leaderboard (/leaderboard): 3-minute 10-question national speed sprint comparing 15 Ghanaian Nursing & Midwifery Training Colleges across regions.\n"
+        "- NMC Licensure Question Bank & CBT Simulator (/courses & /cbt-simulator): Thousands of scenario MCQs with instant rationales, 60-minute timed mock exams, and one-click Question Issue Flagging.\n"
+        "- AI Nursing & Science Tutor (/ai-tutor): Photo solver, voice input, and step-by-step clinical/science tutoring tailored to all 6 N&MC programmes.\n"
+        "- Interactive Clinical Case Studies (/cases): Ghanaian hospital scenarios with vitals, ABCDE triage priorities, and stage-by-stage AI coaching.\n"
+        "- Ambassador Program: GHS 5.00 commission per paid student referral (minimum GHS 10.00 cleared payout)."
     )
 
     if mode == "student":

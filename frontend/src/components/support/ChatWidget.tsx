@@ -12,16 +12,16 @@ interface Message {
 }
 
 const STUDENT_PROMPTS = [
-    "What are the priority interventions for a patient with severe pre-eclampsia?",
-    "Explain the mechanism of action of Metformin.",
-    "Test my NMC knowledge on Maternal Health.",
-    "What new study tools are available on NursifyGH?",
+    "Show me all the new study tools on NursifyGH (Flashcards, Audio, Care Plans & Blitz).",
+    "What are the priority interventions for severe pre-eclampsia?",
+    "Walk me through WHO Partograph Alert vs Action lines & IV drip rate math.",
+    "Quiz me with 3 N&MC clinical scenario MCQs with rationales.",
 ]
 
 const PUBLIC_PROMPTS = [
-    "What features does NursifyGH offer for nursing students?",
-    "Explain what a gland is (endocrine vs. exocrine).",
-    "How do the Clinical Case Studies and AI Tutor work?",
+    "What new study features does NursifyGH offer for all 6 nursing programmes?",
+    "How do Offline Hostel Packs, Ward-Walk Audio, and Smart Flashcards work?",
+    "Tell me about the NANDA-I Care Plan Builder, OSCE Timer & Friday NMC Blitz.",
     "How much does NursifyGH cost and how do I start a free trial?",
 ]
 
@@ -48,8 +48,8 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
                     role: "ai",
                     id: "initial",
                     text: user
-                        ? "Greetings. I am your NursifyGH Nursify AI. I can assist you with advanced pathophysiology, NMC exam preparation, drug calculations, and NANDA care plans. How may I assist you today?"
-                        : "Welcome to **NursifyGH**! Ask me about our **AI Nursing & Science Tutor**, **NMC CBT Simulator**, **Interactive Clinical Case Studies**, **Flashcards**, pricing, or test me with any science or nursing question."
+                        ? "Akwaaba! I am your **NursifyGH AI Mentor**. Ask me any N&MC clinical question, dosage/Partograph math, NANDA-I care plan, or ask how to use **Smart Flashcards**, **Ward-Walk Audio**, **Offline Hostel Packs**, the **OSCE Timer**, or **Friday Night NMC Blitz**."
+                        : "Welcome to **NursifyGH**! Supporting all **6 Ghanaian N&MC programmes** (RGN, RM, RPN, CHN, NAC, NAP). Ask about **Smart Flashcards**, **Ward-Walk Audio & Offline Packs**, **NANDA-I Care Plan Builder**, **WHO Partograph Lab**, **Friday Night NMC Blitz**, pricing, or test me with any nursing/science question!"
                 }
             ])
         }
