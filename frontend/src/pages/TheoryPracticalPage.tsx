@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import AppShell from "../components/shell/AppShell"
+import OsceStationSimulator from "../components/OsceStationSimulator"
+import ClinicalDiagramsAtlas from "../components/ClinicalDiagramsAtlas"
 import api from "../api/client"
 import {
     THEORY_PRACTICAL_BANK,
@@ -1182,6 +1184,11 @@ export default function TheoryPracticalPage() {
                         )}
                     </div>
                 )}
+            </div>
+
+                <div className="mt-8 pt-6 border-t border-border space-y-8">
+                <OsceStationSimulator />
+                <ClinicalDiagramsAtlas />
             </div>
         </AppShell>
     )

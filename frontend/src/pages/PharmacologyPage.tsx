@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import { buildAiTutorUrl } from "../utils/tutorPrompt"
 import { useMemo, useState } from "react"
 import AppShell from "../components/shell/AppShell"
+import PartographDosageSim from "../components/PartographDosageSim"
 import Alert from "../components/ui/Alert"
 import Badge from "../components/ui/Badge"
 import Button from "../components/ui/Button"
@@ -1317,6 +1318,9 @@ export default function PharmacologyPage() {
                         </div>
                     </div>
                 )}
+            </div>
+            <div className="mt-8 pt-6 border-t border-border">
+                <PartographDosageSim />
             </div>
         </AppShell>
     )
