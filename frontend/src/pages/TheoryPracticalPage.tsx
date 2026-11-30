@@ -3,6 +3,7 @@ import { Link } from "react-router-dom"
 import AppShell from "../components/shell/AppShell"
 import OsceStationSimulator from "../components/OsceStationSimulator"
 import ClinicalDiagramsAtlas from "../components/ClinicalDiagramsAtlas"
+import CarePlanLogbookSuite from "../components/CarePlanLogbookSuite"
 import api from "../api/client"
 import {
     THEORY_PRACTICAL_BANK,
@@ -522,6 +523,7 @@ export default function TheoryPracticalPage() {
                 <div className="mt-3 flex flex-wrap gap-2">
                     <a href="#clinical-diagrams-atlas" className="rounded-lg border border-brand-300 bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-800 hover:bg-brand-100">📊 Jump to Diagrams Atlas</a>
                     <a href="#osce-station-simulator" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-50">⏱ Jump to OSCE Timer</a>
+                    <a href="#care-plan-logbook" className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100">📋 Jump to Care Plan &amp; Logbook</a>
                 </div>
                             <p className="mt-1 text-sm text-slate-700 sm:text-sm">
                                 Write full-sentence answers in your own words across RGN, RM, RPN, CHN, NAC, and NAP. Our AI Examiner recognizes clinical synonyms, awards partial credit, and shows the official N&amp;MC marking scheme.
@@ -1192,6 +1194,9 @@ export default function TheoryPracticalPage() {
 
                 <div id="clinical-diagrams-atlas" className="mt-8 pt-6 border-t border-border space-y-8">
                     <ClinicalDiagramsAtlas />
+                    <div id="care-plan-logbook">
+                        <CarePlanLogbookSuite />
+                    </div>
                     <div id="osce-station-simulator">
                         <OsceStationSimulator />
                     </div>
