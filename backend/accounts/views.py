@@ -316,34 +316,30 @@ class PasswordResetRequestView(APIView):
                 frontend_origin = getattr(settings, "FRONTEND_ORIGIN", "https://nursifygh.vercel.app").rstrip("/")
                 reset_url = f"{frontend_origin}/reset-password?uid={uid}&token={token}"
 
-                resend_key = getattr(settings, "RESEND_API_KEY", "")
-                if resend_key:
-                    requests.post(
-                        "https://api.resend.com/emails",
-                        headers={
-                            "Authorization": f"Bearer {resend_key}",
-                            "Content-Type": "application/json",
-                        },
-                        json={
-                            "from": getattr(settings, "DEFAULT_FROM_EMAIL", "NursifyGH <onboarding@resend.dev>"),
-                            "to": [user.email],
-                            "subject": "Reset your NursifyGH password",
-                            "text": f"Hi {user.full_name},\n\nWe received a request to reset your NursifyGH password.\n\nClick here to reset: {reset_url}\n\nThis link expires in 60 minutes.\n\n— The NursifyGH team",
-                        },
-                        timeout=10,
-                    )
-                else:
-                    send_mail(
-                        subject="Reset your NursifyGH password",
-                        message=(
-                            f"Hi {user.full_name},\n\n"
-                            "We received a request to reset your NursifyGH password.\n\n"
-                            f"Click here: {reset_url}\n\n"
-                            "This link expires in 60 minutes.\n\n— The NursifyGH team"
-                        ),
-                        from_email=settings.DEFAULT_FROM_EMAIL,
-                        recipient_list=[user.email],
-                        fail_silently=False,
+                from . import email_service as _email_service
+                sent = _email_service.send_email(
+                    to=user.email,
+                    subject="Reset your NursifyGH password",
+                    text=(
+                        f"Hi {user.full_name},\n\n"
+                        "We received a request to reset your NursifyGH password.\n\n"
+                        f"Click here to reset: {reset_url}\n\n"
+                        "This link expires in 60 minutes.\n\n— The NursifyGH team"
+                    ),
+                    html=(
+                        f"<div style=\"font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;\">"
+                        f"<p>Hi {user.full_name},</p>"
+                        f"<p>We received a request to reset your NursifyGH password.</p>"
+                        f"<p><a href=\"{reset_url}\" style=\"display:inline-block;background:#047857;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold;\">Reset Password</a></p>"
+                        f"<p style=\"color:#64748b;font-size:13px;\">This link expires in 60 minutes.</p>"
+                        f"<p>— The NursifyGH team</p></div>"
+                    ),
+                )
+                if not sent:
+                    logger.error(
+                        "Resend rejected password reset email for %s: %s",
+                        user.email,
+                        _email_service.LAST_EMAIL_ERROR,
                     )
             except Exception as exc:
                 logger.exception("Password reset email failed for %s: %s", email, exc)
