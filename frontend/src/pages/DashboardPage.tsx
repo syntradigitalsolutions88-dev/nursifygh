@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { useQuery } from "@tanstack/react-query"
 import { buildAiTutorUrl } from "../utils/tutorPrompt"
 import { useEffect, useState } from "react"
 
@@ -147,29 +147,7 @@ export default function DashboardPage() {
                             >
                                 Ask AI Tutor
                             </Link>
-                            <button
-                                type="button"
-                                onClick={async () => {
-                                    if (isRefreshing) return
-                                    setIsRefreshing(true)
-                                    try {
-                                        await Promise.all([
-                                            refreshUser(),
-                                            queryClient.invalidateQueries(),
-                                        ])
-                                    } finally {
-                                        setIsRefreshing(false)
-                                    }
-                                }}
-                                disabled={isRefreshing}
-                                className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 hover:bg-white/20 px-4 py-2 text-sm font-bold !text-white shadow-sm transition-colors disabled:opacity-60"
-                                title="Refresh dashboard and subscription status"
-                            >
-                                <span className={isRefreshing ? "inline-block animate-spin" : "inline-block"}>↻</span>
-                                {isRefreshing ? "Refreshing..." : "Refresh"}
-                            </button>
-                            
-                            <button
+<button
                                 type="button"
                                 onClick={() => window.dispatchEvent(new Event("open-onboarding-tour"))}
                                 className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 px-3.5 py-2 text-sm font-bold !text-amber-100 transition-colors"

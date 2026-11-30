@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query"
 import ChatWidget from "../support/ChatWidget"
 import { useState } from "react"
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom"
