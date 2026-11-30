@@ -8,6 +8,7 @@ import AppShell from "../components/shell/AppShell"
 import GhanaQuickRefDrawer from "../components/GhanaQuickRefDrawer"
 import Button from "../components/ui/Button"
 import { reportQuestionIssue, type FlagReason } from "../utils/questionFlags"
+import { addMistakeFlashcard } from "../utils/flashcardDeck"
 import type { QuizSubmitRequest } from "../types/api"
 
 export default function QuizPage() {
@@ -326,6 +327,19 @@ function QuizInProgress({
                 question_id: String(q.id),
                 choice_id: answers[String(q.id)] ?? null,
             })),
+        }
+        for (const q of questions.slice(0, 5)) {
+            const chosenId = answers[String(q.id)]
+            const opts = getChoices(q)
+            const chosenOpt = opts.find((o) => o.id === chosenId)
+            addMistakeFlashcard({
+                id: `quiz-q-${q.id}`,
+                program: `Course ${courseId || ''}`,
+                topic: 'Quiz Practice Drill',
+                front: getQuestionText(q),
+                back: chosenOpt ? `Your selected choice: ${chosenOpt.text}` : 'Review the correct priority option in the course bank.',
+                rationale: (q as { rationale?: string }).rationale || 'Practice active recall and verify the priority nursing step.',
+            })
         }
         submitMutation.mutate(payload)
     }
