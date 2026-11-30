@@ -222,7 +222,7 @@ export default function SubscribePage() {
     }
 
     if (info?.pending) {
-        const waConfirmUrl = `https://wa.me/233556025785?text=${encodeURIComponent(
+        const waConfirmUrl = `https://wa.me/233556025786?text=${encodeURIComponent(
             `Hello NursifyGH, I just submitted my GHS ${amountGhs} MoMo payment for ${user.email}. Transaction ID: ${info.pending.manual_reference}`
         )}`
         return (
@@ -450,7 +450,7 @@ export default function SubscribePage() {
                             <span>120 Days Access</span>
                             <span>•</span>
                             <a
-                                href="https://wa.me/233556025785"
+                                href="https://wa.me/233556025786"
                                 target="_blank"
                                 rel="noreferrer"
                                 className="font-semibold text-brand-700 hover:underline"

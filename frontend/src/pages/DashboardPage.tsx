@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { buildAiTutorUrl } from "../utils/tutorPrompt"
 import { useEffect, useState } from "react"
 
@@ -46,7 +46,9 @@ function getCountdownText(msLeft: number): string {
 }
 
 export default function DashboardPage() {
-    const { user } = useAuth()
+    const { user, refreshUser } = useAuth()
+    const queryClient = useQueryClient()
+    const [isRefreshing, setIsRefreshing] = useState(false)
     const [quickRefOpen, setQuickRefOpen] = useState(false)
     const [hideAmbassadorBanner, setHideAmbassadorBanner] = useState(() => {
         try {
@@ -147,6 +149,27 @@ export default function DashboardPage() {
                             >
                                 Ask AI Tutor
                             </Link>
+                            <button
+                                type="button"
+                                onClick={async () => {
+                                    if (isRefreshing) return
+                                    setIsRefreshing(true)
+                                    try {
+                                        await Promise.all([
+                                            refreshUser(),
+                                            queryClient.invalidateQueries(),
+                                        ])
+                                    } finally {
+                                        setIsRefreshing(false)
+                                    }
+                                }}
+                                disabled={isRefreshing}
+                                className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 hover:bg-white/20 px-4 py-2 text-sm font-bold !text-white shadow-sm transition-colors disabled:opacity-60"
+                                title="Refresh dashboard and subscription status"
+                            >
+                                <span className={isRefreshing ? "inline-block animate-spin" : "inline-block"}>↻</span>
+                                {isRefreshing ? "Refreshing..." : "Refresh"}
+                            </button>
                             
                             <button
                                 type="button"
