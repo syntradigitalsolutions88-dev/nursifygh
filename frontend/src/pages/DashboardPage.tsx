@@ -13,6 +13,7 @@ import WeakAreasCard from "../components/WeakAreasCard"
 import DailyReviewQueueCard from "../components/DailyReviewQueueCard"
 import GhanaQuickRefDrawer from "../components/GhanaQuickRefDrawer"
 import PwaInstallPrompt from "../components/PwaInstallPrompt"
+import WardWalkAudioPlayer from "../components/WardWalkAudioPlayer"
 
 function getGreeting(): string {
     const hour = new Date().getHours()
@@ -478,6 +479,10 @@ export default function DashboardPage() {
                     </div>
                 </div>
             </div>
+
+                <div className="mt-6">
+                    <WardWalkAudioPlayer />
+                </div>
 
             <GhanaQuickRefDrawer open={quickRefOpen} onClose={() => setQuickRefOpen(false)} />
         </AppShell>

@@ -2,7 +2,8 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
 
-import { listCourses } from "../api/courses"
+import { getSmartQuizQuestions, listCourses } from "../api/courses"
+import { listOfflinePacks, saveOfflineCoursePack } from "../utils/offlineExamPack"
 import { useAuth } from "../contexts/AuthContext"
 import AppShell from "../components/shell/AppShell"
 import Button from "../components/ui/Button"
@@ -221,6 +222,9 @@ function StatCard({
 }
 
 function CourseCard({ course, isAdmin }: { course: Course; isAdmin?: boolean }) {
+  const [downloadingId, setDownloadingId] = useState<string | null>(null)
+  const [savedIds, setSavedIds] = useState<Record<string, number>>(() => Object.fromEntries(listOfflinePacks().map((p) => [p.courseId, p.questionCount])))
+
   const hasContent = course.question_count > 0
   const className = `group block w-full min-w-0 rounded-xl border p-4 sm:p-5 transition-all ${
     hasContent
@@ -262,9 +266,36 @@ function CourseCard({ course, isAdmin }: { course: Course; isAdmin?: boolean }) 
       )}
 
       {hasContent ? (
-        <p className="mt-4 text-xs font-semibold text-brand-600 group-hover:text-brand-700">
-          Practice now -&gt;
-        </p>
+        <div className="mt-4 flex items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-brand-600 group-hover:text-brand-700">Practice now -&gt;</span>
+          <button
+            type="button"
+            onClick={async (e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              setDownloadingId(String(course.id))
+              try {
+                const res = await getSmartQuizQuestions(String(course.id))
+                saveOfflineCoursePack({
+                  courseId: String(course.id),
+                  courseCode: course.code,
+                  courseTitle: course.title,
+                  questions: res.questions || [],
+                })
+                setSavedIds((prev) => ({ ...prev, [String(course.id)]: (res.questions || []).length }))
+              } finally {
+                setDownloadingId(null)
+              }
+            }}
+            className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:border-brand-500 hover:text-brand-700"
+          >
+            {downloadingId === String(course.id)
+              ? "Caching..."
+              : savedIds[String(course.id)]
+              ? `✓ Offline (${savedIds[String(course.id)]})`
+              : "⬇ Save Offline"}
+          </button>
+        </div>
       ) : (
         <p className="mt-4 text-xs font-medium text-on-surface-muted">
           Content arriving this semester

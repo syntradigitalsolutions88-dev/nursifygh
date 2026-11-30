@@ -1,4 +1,5 @@
 import api from "./client"
+import { loadOfflinePackQuestions, saveOfflineCoursePack } from "../utils/offlineExamPack"
 import type {
     Course,
     CourseDetail,
@@ -67,10 +68,29 @@ export async function getSmartQuizQuestions(
     if (options?.mode) params.set("mode", options.mode)
     if (options?.focusQuestion) params.set("focus_question", options.focusQuestion)
     const query = params.toString()
-    const { data } = await api.get<SmartQuizResponse>(
-        `/academics/courses/${courseId}/questions/${query ? `?${query}` : ""}`,
-    )
-    return data
+    try {
+        const { data } = await api.get<SmartQuizResponse>(
+            `/academics/courses/${courseId}/questions/${query ? `?${query}` : ""}`,
+        )
+        if (Array.isArray(data?.questions) && data.questions.length > 0) {
+            saveOfflineCoursePack({
+                courseId,
+                questions: data.questions,
+            })
+        }
+        return data
+    } catch (err) {
+        const cached = loadOfflinePackQuestions(courseId)
+        if (cached.length > 0) {
+            return {
+                questions: cached,
+                total: cached.length,
+                unseen_count: cached.length,
+                seen_count: 0,
+            }
+        }
+        throw err
+    }
 }
 
 // ─── Daily Review Queue endpoint ────────────────────────────────
