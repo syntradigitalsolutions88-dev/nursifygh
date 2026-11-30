@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query"
 import { api } from "../api/client"
 import { useAuth } from "../contexts/AuthContext"
 import AppShell from "../components/shell/AppShell"
+import FridayNmcBlitz from "../components/FridayNmcBlitz"
 
 interface LeaderboardEntry {
     rank: number
@@ -198,6 +199,8 @@ export default function LeaderboardPage() {
                         )}
                     </div>
                 )}
+
+                <FridayNmcBlitz />
             </div>
         </AppShell>
     )
