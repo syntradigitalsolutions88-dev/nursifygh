@@ -14,6 +14,7 @@ import DailyReviewQueueCard from "../components/DailyReviewQueueCard"
 import GhanaQuickRefDrawer from "../components/GhanaQuickRefDrawer"
 import PwaInstallPrompt from "../components/PwaInstallPrompt"
 import WardWalkAudioPlayer from "../components/WardWalkAudioPlayer"
+import CampusStudyPulse from "../components/CampusStudyPulse"
 
 function getGreeting(): string {
     const hour = new Date().getHours()
@@ -480,7 +481,8 @@ export default function DashboardPage() {
                 </div>
             </div>
 
-                <div className="mt-6">
+                <div className="mt-6 space-y-5">
+                    <CampusStudyPulse />
                     <WardWalkAudioPlayer />
                 </div>
 

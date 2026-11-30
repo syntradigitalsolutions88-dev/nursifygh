@@ -17,6 +17,8 @@ export default function QuizPage() {
 
     const mode = searchParams.get("mode") || undefined
     const focusQuestion = searchParams.get("focus_question") || undefined
+    const challengeScore = searchParams.get("challenge") || undefined
+    const challengerName = searchParams.get("by") || "A classmate"
     const limitParam = parseInt(searchParams.get("limit") || "", 10)
     const isReviewMode = mode === "review" || Boolean(focusQuestion)
 
@@ -107,7 +109,12 @@ export default function QuizPage() {
 
                 <div>
                     <p className="text-[11px] font-bold text-brand-700 uppercase tracking-wider">
-                        {isReviewMode ? "Daily Review Drill" : "Practice Quiz"}
+                        {challengeScore && (
+                        <div className="mb-3 rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2.5 text-xs font-bold text-emerald-950">
+                            🏆 Peer Challenge from {challengerName}: Beat their {challengeScore}% score on this quiz!
+                        </div>
+                    )}
+                    {isReviewMode ? "Daily Review Drill" : "Practice Quiz"}
                     </p>
                     <h1 className="mt-1 text-3xl font-serif font-bold text-gray-900">
                         {totalQuestions} question{totalQuestions === 1 ? "" : "s"} available
@@ -341,6 +348,14 @@ function QuizInProgress({
                     </div>
 
                     <div className="flex items-center gap-3">
+                        <a
+                            href={`https://wa.me/?text=${encodeURIComponent(`I am drilling ${totalQuestions} NMC questions on Nursify GH! Try beating my score: https://nursifygh.vercel.app/quizzes/${courseId}?challenge=80&by=Classmate`)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hidden sm:inline-flex items-center rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-colors"
+                        >
+                            📲 Challenge Group
+                        </a>
                         <button
                             type="button"
                             onClick={() => setQuickRefOpen(true)}
@@ -433,7 +448,7 @@ function QuizInProgress({
                                         <button
                                             type="button"
                                             onClick={() => setFlaggingQId(String(q.id))}
-                                            className="text-gray-400 hover:text-amber-700 font-medium transition-colors"
+                                            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 hover:bg-amber-100 transition-colors"
                                         >
                                             ⚑ Report Issue
                                         </button>
