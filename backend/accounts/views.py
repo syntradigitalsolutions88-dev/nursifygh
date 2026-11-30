@@ -316,22 +316,48 @@ class PasswordResetRequestView(APIView):
                 frontend_origin = getattr(settings, "FRONTEND_ORIGIN", "https://nursifygh.vercel.app").rstrip("/")
                 reset_url = f"{frontend_origin}/reset-password?uid={uid}&token={token}"
 
+                brevo_key = getattr(settings, "BREVO_API_KEY", "")
                 resend_key = getattr(settings, "RESEND_API_KEY", "")
-                if resend_key:
-                    requests.post(
-                        "https://api.resend.com/emails",
+                email_text = (
+                    f"Hi {user.full_name},\n\n"
+                    "We received a request to reset your NursifyGH password.\n\n"
+                    f"Click here to reset: {reset_url}\n\n"
+                    "This link expires in 60 minutes.\n\n— The NursifyGH team"
+                )
+                sent = False
+                if brevo_key:
+                    resp = requests.post(
+                        "https://api.brevo.com/v3/smtp/email",
                         headers={
-                            "Authorization": f"Bearer {resend_key}",
-                            "Content-Type": "application/json"
+                            "api-key": brevo_key,
+                            "Content-Type": "application/json",
+                            "Accept": "application/json",
                         },
                         json={
-                            "from": "NursifyGH <onboarding@resend.dev>",
-                            "to": [user.email],
+                            "sender": {"name": "NursifyGH", "email": "syntradigitalsolutions88@gmail.com"},
+                            "to": [{"email": user.email, "name": user.full_name or user.email}],
                             "subject": "Reset your NursifyGH password",
-                            "text": f"Hi {user.full_name},\n\nWe received a request to reset your NursifyGH password.\n\nClick here to reset: {reset_url}\n\nThis link expires in 60 minutes.\n\n— The NursifyGH team",
+                            "textContent": email_text,
                         },
                         timeout=10,
                     )
+                    sent = resp.status_code in (200, 201, 202)
+                if not sent and resend_key:
+                    resp = requests.post(
+                        "https://api.resend.com/emails",
+                        headers={
+                            "Authorization": f"Bearer {resend_key}",
+                            "Content-Type": "application/json",
+                        },
+                        json={
+                            "from": getattr(settings, "DEFAULT_FROM_EMAIL", "NursifyGH <onboarding@resend.dev>"),
+                            "to": [user.email],
+                            "subject": "Reset your NursifyGH password",
+                            "text": email_text,
+                        },
+                        timeout=10,
+                    )
+                    sent = resp.status_code in (200, 201, 202)
                 else:
                     send_mail(
                         subject="Reset your NursifyGH password",
