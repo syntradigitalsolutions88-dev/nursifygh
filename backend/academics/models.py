@@ -486,6 +486,13 @@ class TheoryPracticalControlConfig(models.Model):
     theory_mode_enabled = models.BooleanField(default=True)
     practical_mode_enabled = models.BooleanField(default=True)
     sequence_drill_enabled = models.BooleanField(default=True)
+    smart_flashcards_enabled = models.BooleanField(default=True)
+    ward_audio_enabled = models.BooleanField(default=True)
+    campus_pulse_enabled = models.BooleanField(default=True)
+    friday_blitz_enabled = models.BooleanField(default=True)
+    care_plan_builder_enabled = models.BooleanField(default=True)
+    partograph_lab_enabled = models.BooleanField(default=True)
+    osce_timer_enabled = models.BooleanField(default=True)
     enabled_programs = models.CharField(
         max_length=64,
         default="RGN,RM,RPN,CHN,NAC,NAP",
@@ -519,6 +526,13 @@ class TheoryPracticalControlConfig(models.Model):
             "theory_mode_enabled": self.theory_mode_enabled,
             "practical_mode_enabled": self.practical_mode_enabled,
             "sequence_drill_enabled": self.sequence_drill_enabled,
+            "smart_flashcards_enabled": self.smart_flashcards_enabled,
+            "ward_audio_enabled": self.ward_audio_enabled,
+            "campus_pulse_enabled": self.campus_pulse_enabled,
+            "friday_blitz_enabled": self.friday_blitz_enabled,
+            "care_plan_builder_enabled": self.care_plan_builder_enabled,
+            "partograph_lab_enabled": self.partograph_lab_enabled,
+            "osce_timer_enabled": self.osce_timer_enabled,
             "enabled_programs": self.programs_list(),
             "enabled_programs_csv": self.enabled_programs,
             "default_theory_minutes": self.default_theory_minutes,
@@ -561,3 +575,123 @@ class TheoryPracticalAttemptLog(models.Model):
         ordering = ["-created_at"]
         verbose_name = "Theory & Practical Activity Log"
         verbose_name_plural = "Theory & Practical Activity Logs"
+
+
+class StudentQuestionFlag(models.Model):
+    """Student-reported question quality or answer key flags for admin triage."""
+
+    STATUS_OPEN = "OPEN"
+    STATUS_RESOLVED = "RESOLVED"
+    STATUS_DISMISSED = "DISMISSED"
+    STATUS_CHOICES = [
+        (STATUS_OPEN, "Open"),
+        (STATUS_RESOLVED, "Resolved"),
+        (STATUS_DISMISSED, "Dismissed"),
+    ]
+
+    user = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="question_flags",
+    )
+    question_id = models.CharField(max_length=64, db_index=True)
+    course_code = models.CharField(max_length=32, blank=True, default="")
+    question_preview = models.CharField(max_length=255)
+    reason = models.CharField(max_length=80)
+    note = models.TextField(blank=True, default="")
+    status = models.CharField(max_length=16, choices=STATUS_CHOICES, default=STATUS_OPEN, db_index=True)
+    resolved_by = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="resolved_question_flags",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Student Question Flag"
+        verbose_name_plural = "Student Question Flags"
+
+    def __str__(self):
+        return f"[{self.status}] {self.course_code or self.question_id} - {self.reason}"
+
+
+class NmcBlitzAttempt(models.Model):
+    """Stores Friday Night NMC Blitz sprint scores and Ghanaian college standings."""
+
+    user = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.CASCADE,
+        related_name="blitz_attempts",
+    )
+    college_name = models.CharField(max_length=140, db_index=True)
+    region = models.CharField(max_length=64, blank=True, default="")
+    score = models.PositiveIntegerField(default=0)
+    total_questions = models.PositiveIntegerField(default=10)
+    percentage = models.PositiveIntegerField(default=0)
+    seconds_taken = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-score", "seconds_taken", "-created_at"]
+        verbose_name = "NMC Blitz Sprint Attempt"
+        verbose_name_plural = "NMC Blitz Sprint Attempts"
+
+    def __str__(self):
+        return f"{self.college_name} ({self.score}/{self.total_questions})"
+
+
+class WardAudioPearl(models.Model):
+    """Admin-managed hands-free audio revision pearls for Ward-Walk Audio Mode."""
+
+    category = models.CharField(max_length=80, default="Clinical Pearl")
+    title = models.CharField(max_length=160)
+    script = models.TextField()
+    program = models.CharField(max_length=32, default="ALL")
+    sort_order = models.PositiveIntegerField(default=10)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["sort_order", "-created_at"]
+        verbose_name = "Ward-Walk Audio Pearl"
+        verbose_name_plural = "Ward-Walk Audio Pearls"
+
+    def __str__(self):
+        return f"{self.category}: {self.title}"
+
+
+class StudentToolkitActivity(models.Model):
+    """Tracks student usage of Care Plan Builder, Ward Competency Logbook, and Flashcards."""
+
+    TOOL_CARE_PLAN = "CARE_PLAN"
+    TOOL_LOGBOOK = "LOGBOOK"
+    TOOL_FLASHCARD = "FLASHCARD"
+    TOOL_OFFLINE_PACK = "OFFLINE_PACK"
+    TOOL_CHOICES = [
+        (TOOL_CARE_PLAN, "NANDA-I Care Plan"),
+        (TOOL_LOGBOOK, "Ward Competency Logbook"),
+        (TOOL_FLASHCARD, "Smart Flashcards"),
+        (TOOL_OFFLINE_PACK, "Offline Hostel Pack"),
+    ]
+
+    user = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.CASCADE,
+        related_name="toolkit_activities",
+    )
+    tool_type = models.CharField(max_length=24, choices=TOOL_CHOICES, db_index=True)
+    summary = models.CharField(max_length=220)
+    score_value = models.PositiveIntegerField(default=0)
+    max_value = models.PositiveIntegerField(default=10)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Student Toolkit Activity"
+        verbose_name_plural = "Student Toolkit Activities"

@@ -11,8 +11,12 @@ from .models import (
     Question,
     QuizAnswer,
     QuizAttempt,
+    NmcBlitzAttempt,
+    StudentQuestionFlag,
+    StudentToolkitActivity,
     TheoryPracticalAttemptLog,
     TheoryPracticalControlConfig,
+    WardAudioPearl,
 )
 
 
@@ -128,6 +132,13 @@ class TheoryPracticalControlConfigAdmin(admin.ModelAdmin):
                     "theory_mode_enabled",
                     "practical_mode_enabled",
                     "sequence_drill_enabled",
+                    "smart_flashcards_enabled",
+                    "ward_audio_enabled",
+                    "campus_pulse_enabled",
+                    "friday_blitz_enabled",
+                    "care_plan_builder_enabled",
+                    "partograph_lab_enabled",
+                    "osce_timer_enabled",
                 )
             },
         ),
@@ -165,4 +176,47 @@ class TheoryPracticalAttemptLogAdmin(admin.ModelAdmin):
     )
     list_filter = ("program", "mode", "passed", "ai_graded", "created_at")
     search_fields = ("user__email", "user__full_name", "scenario_title", "scenario_id")
+    readonly_fields = ("created_at",)
+
+
+@admin.register(StudentQuestionFlag)
+class StudentQuestionFlagAdmin(admin.ModelAdmin):
+    list_display = ("status", "course_code", "question_id", "reason", "user", "created_at")
+    list_filter = ("status", "reason", "created_at")
+    search_fields = ("question_id", "course_code", "question_preview", "note", "user__email")
+    readonly_fields = ("created_at", "updated_at")
+    actions = ["mark_resolved", "mark_dismissed"]
+
+    @admin.action(description="Mark selected flags as Resolved")
+    def mark_resolved(self, request, queryset):
+        count = queryset.update(status=StudentQuestionFlag.STATUS_RESOLVED, resolved_by=request.user)
+        self.message_user(request, f"Marked {count} flag(s) resolved.", messages.SUCCESS)
+
+    @admin.action(description="Dismiss selected flags")
+    def mark_dismissed(self, request, queryset):
+        count = queryset.update(status=StudentQuestionFlag.STATUS_DISMISSED, resolved_by=request.user)
+        self.message_user(request, f"Dismissed {count} flag(s).", messages.WARNING)
+
+
+@admin.register(NmcBlitzAttempt)
+class NmcBlitzAttemptAdmin(admin.ModelAdmin):
+    list_display = ("college_name", "region", "user", "score", "total_questions", "percentage", "seconds_taken", "created_at")
+    list_filter = ("region", "college_name", "created_at")
+    search_fields = ("college_name", "user__email", "user__full_name")
+    readonly_fields = ("created_at",)
+
+
+@admin.register(WardAudioPearl)
+class WardAudioPearlAdmin(admin.ModelAdmin):
+    list_display = ("title", "category", "program", "sort_order", "is_active", "created_at")
+    list_filter = ("is_active", "program", "category")
+    search_fields = ("title", "category", "script")
+    list_editable = ("sort_order", "is_active")
+
+
+@admin.register(StudentToolkitActivity)
+class StudentToolkitActivityAdmin(admin.ModelAdmin):
+    list_display = ("user", "tool_type", "summary", "score_value", "max_value", "created_at")
+    list_filter = ("tool_type", "created_at")
+    search_fields = ("user__email", "user__full_name", "summary")
     readonly_fields = ("created_at",)

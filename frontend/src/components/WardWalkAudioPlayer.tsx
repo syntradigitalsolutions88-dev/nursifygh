@@ -1,202 +1,181 @@
 import { useEffect, useState } from "react"
-import { Link } from "react-router-dom"
-import { listOfflinePacks, type OfflineCoursePack } from "../utils/offlineExamPack"
+import { listOfflinePacks } from "../utils/offlineExamPack"
+import api from "../api/client"
 
-interface AudioPearl {
+interface AudioTrack {
     id: string
     category: string
     title: string
     script: string
 }
 
-const WARD_WALK_PEARLS: AudioPearl[] = [
+const DEFAULT_AUDIO_TRACKS: AudioTrack[] = [
     {
-        id: "p1",
-        category: "Maternal & Midwifery",
-        title: "Magnesium Sulfate Toxicity & Antidote",
-        script: "In severe pre-eclampsia and eclampsia, monitor respiratory rate at least 16 breaths per minute, urine output at least 30 millilitres per hour, and patellar deep tendon reflexes before each magnesium sulfate dose. If toxicity occurs, stop magnesium sulfate immediately and give 10 millilitres of 10 percent calcium gluconate intravenously slowly.",
+        id: "pph-active",
+        category: "Midwifery & Emergency",
+        title: "Active Management of Third Stage of Labour (AMTSL)",
+        script:
+            "Active management of the third stage of labour prevents postpartum haemorrhage. Step one: administer 10 international units of Oxytocin intramuscularly within one minute of birth after ruling out a second twin. Step two: apply controlled cord traction during uterine contraction with counter-traction above the symphysis pubis. Step three: perform uterine massage immediately after placental delivery and check uterine tone every 15 minutes for the first two hours.",
     },
     {
-        id: "p2",
-        category: "Emergency Pharmacology",
-        title: "High-Alert Drug Antidotes",
-        script: "Memorize these high-yield antidotes: Naloxone reverses opioid respiratory depression. Flumazenil reverses benzodiazepines. Protamine sulfate reverses heparin. Vitamin K reverses warfarin. Acetylcysteine protects the liver in paracetamol overdose, and atropine treats organophosphate poisoning.",
+        id: "sepsis-hour1",
+        category: "Medical-Surgical & Critical Care",
+        title: "Sepsis Hour-1 Bundle & Early Recognition",
+        script:
+            "In adult sepsis, act within the first hour. Measure serum lactate, obtain two sets of blood cultures before starting antimicrobials, administer broad-spectrum intravenous antibiotics, and infuse 30 millilitres per kilogram of crystalloid fluid rapidly for hypotension or lactate at or above 4 millimoles per litre. Monitor urine output targeting at least 0.5 millilitres per kilogram per hour.",
     },
     {
-        id: "p3",
+        id: "rpn-lithium",
         category: "Psychiatric Nursing (RPN)",
-        title: "Neuroleptic Malignant Syndrome vs Acute Dystonia",
-        script: "Acute dystonia presents early with painful muscle spasms, torticollis, or oculogyric crisis and is treated rapidly with anticholinergics like benztropine. Neuroleptic malignant syndrome is a life-threatening emergency marked by lead-pipe rigidity, high fever, autonomic instability, and elevated creatine kinase; stop the antipsychotic immediately and begin aggressive cooling and hydration.",
+        title: "Lithium Carbonate Toxicity & Therapeutic Window",
+        script:
+            "Lithium has a narrow therapeutic serum range of 0.6 to 1.2 milliequivalents per litre. Levels above 1.5 indicate toxicity. Early signs include coarse hand tremors, persistent diarrhoea, vomiting, drowsiness, and ataxia. Maintain consistent daily sodium and fluid intake because dehydration or thiazide diuretics precipitate acute lithium toxicity.",
     },
     {
-        id: "p4",
-        category: "Paediatric & IMNCI",
-        title: "IMNCI Diarrhoea Dehydration Plans",
-        script: "Under IMNCI, a child with no signs of dehydration receives Plan A home care with extra fluids and zinc. Two or more signs of some dehydration such as sunken eyes, restless drinking, or slow skin pinch require Plan B supervised ORS over 4 hours. Lethargy, inability to drink, or very slow skin pinch over 2 seconds requires urgent Plan C intravenous resuscitation.",
-    },
-    {
-        id: "p5",
-        category: "Medical-Surgical & Lab Values",
-        title: "Critical Electrolyte & Vital Thresholds",
-        script: "Normal serum potassium is 3.5 to 5.0 millimoles per litre; never administer potassium chloride as an undiluted IV push. Normal serum sodium is 135 to 145 millimoles per litre. Normal adult fasting blood glucose is 3.9 to 5.5 millimoles per litre, and normal fetal heart rate is 110 to 160 beats per minute.",
+        id: "chn-epi",
+        category: "Community Health (CHN / NAP)",
+        title: "Ghana EPI Cold-Chain & Vaccine Vial Monitor Rules",
+        script:
+            "Store routine Expanded Programme on Immunization vaccines between plus 2 and plus 8 degrees Celsius. Never freeze Pentavalent, Pneumococcal, Rotavirus, Tetanus-Diphtheria, or Inactivated Polio vaccines. Always check the Vaccine Vial Monitor before administration: use only Stage 1 and Stage 2 vials where the inner square is lighter than the outer circle.",
     },
 ]
 
 export default function WardWalkAudioPlayer() {
-    const [index, setIndex] = useState(0)
-    const [isPlaying, setIsPlaying] = useState(false)
-    const [rate, setRate] = useState<number>(1.0)
-    const [isOnline, setIsOnline] = useState<boolean>(() => navigator.onLine)
-    const [offlinePacks, setOfflinePacks] = useState<OfflineCoursePack[]>(() => listOfflinePacks())
+    const [tracks, setTracks] = useState<AudioTrack[]>(DEFAULT_AUDIO_TRACKS)
+    const [activeIndex, setActiveIndex] = useState(0)
+    const [speaking, setSpeaking] = useState(false)
+    const [rate, setRate] = useState(1.0)
+    const offlinePacks = listOfflinePacks()
 
     useEffect(() => {
-        const syncStatus = () => {
-            setIsOnline(navigator.onLine)
-            setOfflinePacks(listOfflinePacks())
-        }
-        window.addEventListener("online", syncStatus)
-        window.addEventListener("offline", syncStatus)
+        api.get("/academics/study-suite-sync/")
+            .then((res) => {
+                const remote = res.data?.audio_pearls
+                if (Array.isArray(remote) && remote.length > 0) {
+                    const mapped: AudioTrack[] = remote.map((r: { id: number; category: string; title: string; script: string }) => ({
+                        id: `db-${r.id}`,
+                        category: r.category,
+                        title: r.title,
+                        script: r.script,
+                    }))
+                    setTracks([...mapped, ...DEFAULT_AUDIO_TRACKS])
+                }
+            })
+            .catch(() => {})
+    }, [])
+
+    const currentTrack = tracks[activeIndex % tracks.length] || DEFAULT_AUDIO_TRACKS[0]
+    const supported = typeof window !== "undefined" && "speechSynthesis" in window
+
+    useEffect(() => {
         return () => {
-            window.removeEventListener("online", syncStatus)
-            window.removeEventListener("offline", syncStatus)
-            window.speechSynthesis?.cancel()
+            if (typeof window !== "undefined" && "speechSynthesis" in window) {
+                window.speechSynthesis.cancel()
+            }
         }
     }, [])
 
-    const currentPearl = WARD_WALK_PEARLS[index]
-
-    function speakCurrent(nextIdx = index, nextRate = rate) {
-        if (!("speechSynthesis" in window)) return
+    function playTrack(idx: number, playbackRate = rate) {
+        if (!supported) return
         window.speechSynthesis.cancel()
-        const pearl = WARD_WALK_PEARLS[nextIdx]
-        const utter = new SpeechSynthesisUtterance(`${pearl.category}. ${pearl.title}. ${pearl.script}`)
-        utter.rate = nextRate
-        utter.onend = () => {
-            if (nextIdx + 1 < WARD_WALK_PEARLS.length) {
-                setIndex(nextIdx + 1)
-                speakCurrent(nextIdx + 1, nextRate)
-            } else {
-                setIsPlaying(false)
-            }
-        }
-        utter.onerror = () => setIsPlaying(false)
-        setIsPlaying(true)
-        window.speechSynthesis.speak(utter)
+        const track = tracks[idx % tracks.length]
+        const utterance = new SpeechSynthesisUtterance(`${track.category}. ${track.title}. ${track.script}`)
+        utterance.rate = playbackRate
+        utterance.pitch = 1.0
+        utterance.onend = () => setSpeaking(false)
+        utterance.onerror = () => setSpeaking(false)
+        setActiveIndex(idx % tracks.length)
+        setSpeaking(true)
+        window.speechSynthesis.speak(utterance)
     }
 
-    function togglePlay() {
-        if (isPlaying) {
-            window.speechSynthesis?.cancel()
-            setIsPlaying(false)
-        } else {
-            speakCurrent(index, rate)
-        }
+    function stopAudio() {
+        if (!supported) return
+        window.speechSynthesis.cancel()
+        setSpeaking(false)
     }
 
     return (
-        <section className="rounded-2xl border border-border bg-white p-5 shadow-sm space-y-4">
+        <section className="rounded-2xl border border-border bg-white p-5 sm:p-6 shadow-sm space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <div className="flex items-center gap-2">
                         <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-700">
-                            🎧 Ward-Walk Audio Mode
+                            🎧 Ward-Walk Audio &amp; Offline Ready
                         </span>
-                        <span
-                            className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                                isOnline ? "bg-emerald-50 text-emerald-700" : "bg-amber-100 text-amber-900"
-                            }`}
-                        >
-                            {isOnline ? "Online + Auto-Caching" : "Offline Hostel Mode Active"}
-                        </span>
+                        {offlinePacks.length > 0 && (
+                            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
+                                {offlinePacks.length} Offline Course Pack{offlinePacks.length === 1 ? "" : "s"} Saved
+                            </span>
+                        )}
                     </div>
                     <h2 className="mt-1 text-base font-bold text-on-surface">
-                        Hands-Free Clinical Pearls &amp; Offline Hostel Packs
+                        Hands-Free Clinical Audio Revision
                     </h2>
+                    <p className="text-sm text-gray-600">
+                        Listen to high-yield NMC clinical pearls with earphones while walking to the ward or hostel.
+                    </p>
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                    {[0.9, 1.0, 1.2].map((r) => (
+                    {[0.9, 1.0, 1.2].map((spd) => (
                         <button
-                            key={r}
+                            key={spd}
                             type="button"
                             onClick={() => {
-                                setRate(r)
-                                if (isPlaying) speakCurrent(index, r)
+                                setRate(spd)
+                                if (speaking) playTrack(activeIndex, spd)
                             }}
-                            className={`rounded-lg px-2 py-1 text-xs font-bold ${
-                                rate === r
-                                    ? "bg-brand-primary text-white"
-                                    : "border border-border bg-surface-subtle text-on-surface"
+                            className={`rounded-lg px-2.5 py-1.5 text-xs font-bold border ${
+                                rate === spd
+                                    ? "border-brand-600 bg-brand-600 text-white"
+                                    : "border-gray-200 bg-gray-50 text-gray-700 hover:bg-gray-100"
                             }`}
                         >
-                            {r}x
+                            {spd}x
                         </button>
                     ))}
                 </div>
             </div>
 
-            {/* Active Audio Card */}
-            <div className="rounded-xl border border-brand-200 bg-gradient-to-r from-brand-50/80 to-slate-50 p-4 space-y-3">
-                <div className="flex items-center justify-between text-xs font-bold text-brand-800">
-                    <span>
-                        Track {index + 1}/{WARD_WALK_PEARLS.length} • {currentPearl.category}
-                    </span>
-                    <span>{isPlaying ? "Speaking aloud..." : "Ready for hands-free listening"}</span>
+            <div className="rounded-xl border border-brand-200 bg-brand-50/50 p-4 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
+                            {currentTrack.category}
+                        </p>
+                        <p className="text-base font-bold text-gray-900">{currentTrack.title}</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        {!speaking ? (
+                            <button
+                                type="button"
+                                onClick={() => playTrack(activeIndex)}
+                                disabled={!supported}
+                                className="rounded-xl bg-brand-700 px-4 py-2 text-sm font-black text-white shadow hover:bg-brand-800 disabled:opacity-50"
+                            >
+                                ▶ Listen Now
+                            </button>
+                        ) : (
+                            <button
+                                type="button"
+                                onClick={stopAudio}
+                                className="rounded-xl bg-rose-600 px-4 py-2 text-sm font-black text-white shadow hover:bg-rose-700"
+                            >
+                                ⏹ Stop Audio
+                            </button>
+                        )}
+                        <button
+                            type="button"
+                            onClick={() => playTrack((activeIndex + 1) % tracks.length)}
+                            disabled={!supported}
+                            className="rounded-xl border border-gray-300 bg-white px-3.5 py-2 text-sm font-bold text-gray-800 hover:bg-gray-50"
+                        >
+                            Next ⏭
+                        </button>
+                    </div>
                 </div>
-                <p className="text-sm font-black text-gray-900">{currentPearl.title}</p>
-                <p className="text-sm text-gray-700 leading-relaxed">{currentPearl.script}</p>
-
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                    <button
-                        type="button"
-                        onClick={() => {
-                            const prev = (index - 1 + WARD_WALK_PEARLS.length) % WARD_WALK_PEARLS.length
-                            setIndex(prev)
-                            if (isPlaying) speakCurrent(prev, rate)
-                        }}
-                        className="rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm font-bold text-gray-700 hover:bg-gray-50"
-                    >
-                        ← Prev
-                    </button>
-                    <button
-                        type="button"
-                        onClick={togglePlay}
-                        className="rounded-lg bg-brand-700 px-4 py-2 text-sm font-black text-white hover:bg-brand-800"
-                    >
-                        {isPlaying ? "⏸ Pause Audio" : "▶ Play Ward-Walk Audio"}
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => {
-                            const next = (index + 1) % WARD_WALK_PEARLS.length
-                            setIndex(next)
-                            if (isPlaying) speakCurrent(next, rate)
-                        }}
-                        className="rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm font-bold text-gray-700 hover:bg-gray-50"
-                    >
-                        Next →
-                    </button>
-                </div>
-            </div>
-
-            {/* Offline Hostel Exam Packs Strip */}
-            <div className="rounded-xl border border-gray-200 bg-gray-50/70 p-3.5 flex flex-wrap items-center justify-between gap-3">
-                <div className="text-xs">
-                    <span className="font-bold text-gray-900">
-                        Offline Hostel Packs Saved: {offlinePacks.length} course{offlinePacks.length === 1 ? "" : "s"}
-                    </span>
-                    <p className="text-gray-500 mt-0.5">
-                        {offlinePacks.length > 0
-                            ? `Ready without internet: ${offlinePacks.slice(0, 3).map((p) => `${p.courseCode} (${p.questionCount} Qs)`).join(", ")}`
-                            : "Download any course pack on the Courses page to revise offline at night when hostel data drops."}
-                    </p>
-                </div>
-                <Link
-                    to="/courses"
-                    className="rounded-lg border border-brand-300 bg-white px-3.5 py-2 text-sm font-bold text-brand-700 hover:bg-brand-50"
-                >
-                    Manage Offline Packs →
-                </Link>
+                <p className="text-sm text-gray-700 leading-relaxed">{currentTrack.script}</p>
             </div>
         </section>
     )

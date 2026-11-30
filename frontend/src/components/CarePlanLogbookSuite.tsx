@@ -1,3 +1,4 @@
+import api from "../api/client"
 import { useState } from "react"
 
 interface CarePlanCase {
@@ -180,6 +181,7 @@ export default function CarePlanLogbookSuite() {
             const next = prev.includes(skill) ? prev.filter((s) => s !== skill) : [...prev, skill]
             try {
                 localStorage.setItem(LOGBOOK_STORAGE_KEY, JSON.stringify(next))
+                if (!prev.includes(skill)) { api.post("/academics/study-suite-sync/", { event_type: "TOOLKIT_ACTIVITY", tool_type: "LOGBOOK", summary: `Signed off: ${skill}`, score_value: next.length, max_value: WARD_COMPETENCIES.length }).catch(() => {}) }
             } catch {
                 // Ignore
             }
@@ -339,7 +341,7 @@ export default function CarePlanLogbookSuite() {
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                     <button
                         type="button"
-                        onClick={() => setGraded(true)}
+                        onClick={() => { setGraded(true); api.post("/academics/study-suite-sync/", { event_type: "TOOLKIT_ACTIVITY", tool_type: "CARE_PLAN", summary: `${activeCase.program}: ${activeCase.title}`, score_value: totalScore, max_value: 10 }).catch(() => {}) }}
                         className="rounded-xl bg-brand-700 px-5 py-2.5 text-sm sm:text-base font-black text-white shadow hover:bg-brand-800"
                     >
                         Grade My Care Plan (10 Marks)

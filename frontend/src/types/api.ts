@@ -6,6 +6,8 @@ export type StudentLevel = 100 | 200 | 300
 export type NursingProgram = "GENERAL" | "MIDWIFERY" | "PSYCHIATRIC" | "COMMUNITY" | "NAC" | "NAP"
 
 export interface User {
+    is_staff?: boolean
+    is_superuser?: boolean
     id: string
     email: string
     full_name: string

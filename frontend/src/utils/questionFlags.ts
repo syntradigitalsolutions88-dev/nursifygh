@@ -56,11 +56,12 @@ export async function reportQuestionIssue(params: {
     saveQuestionFlags([newItem, ...existing])
 
     try {
-        await api.post("/academics/flags/", {
+        await api.post("/academics/study-suite-sync/", {
+            event_type: "FLAG_QUESTION",
             question_id: params.questionId,
-            course_id: params.courseId,
+            course_code: params.courseId,
             reason: params.reason,
-            question_text: params.questionText,
+            question_preview: params.questionText,
         })
     } catch {
         // Local queue already persisted for admin review

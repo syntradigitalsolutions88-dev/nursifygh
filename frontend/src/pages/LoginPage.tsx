@@ -25,8 +25,13 @@ export default function LoginPage() {
         setError(null)
         setSubmitting(true)
         try {
-            await login({ email, password })
-            navigate(from, { replace: true })
+            const loggedInUser = await login({ email, password })
+            const hasExplicitFrom = Boolean((location.state as { from?: string } | null)?.from)
+            if (!hasExplicitFrom && (loggedInUser?.is_staff || loggedInUser?.is_superuser)) {
+                navigate("/admin-control", { replace: true })
+            } else {
+                navigate(from, { replace: true })
+            }
         } catch (err) {
             if (err instanceof AxiosError) {
                 if (err.response?.status === 401) {

@@ -6,7 +6,14 @@ from .cases_views import (
     SubmitCaseStageView,
 )
 
-from .tutor_views import GradeScriptView, TheoryPracticalActivityAdminView, TheoryPracticalControlView, TutorCoachView
+from .tutor_views import (
+    GradeScriptView,
+    StudySuiteSyncView,
+    SuperAdminCommandCenterView,
+    TheoryPracticalActivityAdminView,
+    TheoryPracticalControlView,
+    TutorCoachView,
+)
 
 from .revision_views import (
     DailyReviewQueueView,
@@ -61,4 +68,6 @@ urlpatterns = [
     path("grade-script/", GradeScriptView.as_view(), name="grade-script"),
     path("tp-control/", TheoryPracticalControlView.as_view(), name="tp-control"),
     path("tp-admin-overview/", TheoryPracticalActivityAdminView.as_view(), name="tp-admin-overview"),
+    path("study-suite-sync/", StudySuiteSyncView.as_view(), name="study-suite-sync"),
+    path("admin-command-center/", SuperAdminCommandCenterView.as_view(), name="admin-command-center"),
 ]

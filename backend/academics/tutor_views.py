@@ -849,7 +849,7 @@ class TheoryPracticalControlView(APIView):
             "ai_examiner_enabled",
             "theory_mode_enabled",
             "practical_mode_enabled",
-            "sequence_drill_enabled",
+            "sequence_drill_enabled", "smart_flashcards_enabled", "ward_audio_enabled", "campus_pulse_enabled", "friday_blitz_enabled", "care_plan_builder_enabled", "partograph_lab_enabled", "osce_timer_enabled",
         ):
             if bool_field in d:
                 setattr(cfg, bool_field, bool(d[bool_field]))
@@ -938,3 +938,273 @@ class TheoryPracticalActivityAdminView(APIView):
             },
             status=status.HTTP_200_OK,
         )
+
+
+class StudySuiteSyncView(APIView):
+    """Public/authenticated sync endpoint for student study suites (flags, Blitz, audio pearls, toolkit logs)."""
+
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        from django.db.models import Avg, Count, Sum
+        from .models import NmcBlitzAttempt, TheoryPracticalControlConfig, WardAudioPearl
+
+        cfg = TheoryPracticalControlConfig.get_solo()
+        pearls = list(
+            WardAudioPearl.objects.filter(is_active=True)
+            .order_by("sort_order", "-created_at")
+            .values("id", "category", "title", "script", "program")
+        )
+        college_rows = list(
+            NmcBlitzAttempt.objects.values("college_name", "region")
+            .annotate(
+                attempts=Count("id"),
+                total_points=Sum("score"),
+                avg_pct=Avg("percentage"),
+            )
+            .order_by("-total_points", "-avg_pct")[:20]
+        )
+        return Response(
+            {
+                "config": cfg.to_dict(),
+                "audio_pearls": pearls,
+                "college_standings": [
+                    {
+                        "college_name": r["college_name"],
+                        "region": r["region"],
+                        "attempts": r["attempts"],
+                        "total_points": r["total_points"] or 0,
+                        "avg_pct": round(r["avg_pct"] or 0),
+                    }
+                    for r in college_rows
+                ],
+            },
+            status=status.HTTP_200_OK,
+        )
+
+    def post(self, request):
+        from .models import NmcBlitzAttempt, StudentQuestionFlag, StudentToolkitActivity
+
+        d = request.data or {}
+        event_type = str(d.get("event_type") or "").strip().upper()
+        user = request.user if request.user and request.user.is_authenticated else None
+
+        if event_type == "FLAG_QUESTION":
+            flag = StudentQuestionFlag.objects.create(
+                user=user,
+                question_id=str(d.get("question_id") or "")[:64],
+                course_code=str(d.get("course_code") or "")[:32],
+                question_preview=str(d.get("question_preview") or "Question report")[:255],
+                reason=str(d.get("reason") or "General review")[:80],
+                note=str(d.get("note") or "")[:1000],
+            )
+            return Response({"ok": True, "id": flag.id}, status=status.HTTP_201_CREATED)
+
+        if event_type == "BLITZ_ATTEMPT" and user:
+            score = int(d.get("score") or 0)
+            total = max(1, int(d.get("total_questions") or 10))
+            attempt = NmcBlitzAttempt.objects.create(
+                user=user,
+                college_name=str(d.get("college_name") or "Independent Candidate")[:140],
+                region=str(d.get("region") or "")[:64],
+                score=score,
+                total_questions=total,
+                percentage=min(100, round((score / total) * 100)),
+                seconds_taken=max(0, int(d.get("seconds_taken") or 0)),
+            )
+            return Response({"ok": True, "id": attempt.id}, status=status.HTTP_201_CREATED)
+
+        if event_type == "TOOLKIT_ACTIVITY" and user:
+            act = StudentToolkitActivity.objects.create(
+                user=user,
+                tool_type=str(d.get("tool_type") or "CARE_PLAN")[:24],
+                summary=str(d.get("summary") or "Completed clinical activity")[:220],
+                score_value=max(0, int(d.get("score_value") or 0)),
+                max_value=max(1, int(d.get("max_value") or 10)),
+            )
+            return Response({"ok": True, "id": act.id}, status=status.HTTP_201_CREATED)
+
+        return Response({"ok": False, "detail": "Ignored or authentication required."}, status=status.HTTP_200_OK)
+
+
+class SuperAdminCommandCenterView(APIView):
+    """Master oversight endpoint uniting all student tools, flags, Blitz standings, audio pearls & users."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        if not (request.user.is_staff or request.user.is_superuser):
+            return Response({"detail": "Administrator access required."}, status=status.HTTP_403_FORBIDDEN)
+
+        from django.contrib.auth import get_user_model
+        from django.db.models import Avg, Count, Sum
+        from .models import (
+            Course,
+            Flashcard,
+            NmcBlitzAttempt,
+            Question,
+            QuizAttempt,
+            StudentQuestionFlag,
+            StudentToolkitActivity,
+            TheoryPracticalAttemptLog,
+            TheoryPracticalControlConfig,
+            WardAudioPearl,
+        )
+
+        User = get_user_model()
+        cfg = TheoryPracticalControlConfig.get_solo()
+
+        flags = [
+            {
+                "id": f.id,
+                "question_id": f.question_id,
+                "course_code": f.course_code,
+                "question_preview": f.question_preview,
+                "reason": f.reason,
+                "note": f.note,
+                "status": f.status,
+                "student_email": f.user.email if f.user else "Anonymous",
+                "created_at": f.created_at.isoformat(),
+            }
+            for f in StudentQuestionFlag.objects.select_related("user")[:50]
+        ]
+
+        blitz_attempts = [
+            {
+                "id": b.id,
+                "student_name": getattr(b.user, "full_name", "") or b.user.email,
+                "student_email": b.user.email,
+                "college_name": b.college_name,
+                "region": b.region,
+                "score": b.score,
+                "total_questions": b.total_questions,
+                "percentage": b.percentage,
+                "seconds_taken": b.seconds_taken,
+                "created_at": b.created_at.isoformat(),
+            }
+            for b in NmcBlitzAttempt.objects.select_related("user")[:40]
+        ]
+
+        college_board = list(
+            NmcBlitzAttempt.objects.values("college_name", "region")
+            .annotate(attempts=Count("id"), total_points=Sum("score"), avg_pct=Avg("percentage"))
+            .order_by("-total_points", "-avg_pct")[:15]
+        )
+
+        audio_pearls = list(
+            WardAudioPearl.objects.all()
+            .order_by("sort_order", "-created_at")
+            .values("id", "category", "title", "script", "program", "sort_order", "is_active")
+        )
+
+        toolkit_logs = [
+            {
+                "id": t.id,
+                "student_name": getattr(t.user, "full_name", "") or t.user.email,
+                "student_email": t.user.email,
+                "tool_type": t.tool_type,
+                "summary": t.summary,
+                "score_value": t.score_value,
+                "max_value": t.max_value,
+                "created_at": t.created_at.isoformat(),
+            }
+            for t in StudentToolkitActivity.objects.select_related("user")[:40]
+        ]
+
+        recent_students = [
+            {
+                "id": str(u.id),
+                "full_name": getattr(u, "full_name", "") or u.email.split("@")[0],
+                "email": u.email,
+                "program": getattr(u, "program", "RGN"),
+                "is_staff": bool(u.is_staff or u.is_superuser),
+                "has_active_subscription": bool(getattr(u, "has_active_subscription", False)),
+                "date_joined": u.date_joined.isoformat() if getattr(u, "date_joined", None) else "",
+            }
+            for u in User.objects.order_by("-date_joined")[:30]
+        ]
+
+        return Response(
+            {
+                "config": cfg.to_dict(),
+                "summary": {
+                    "total_users": User.objects.count(),
+                    "staff_users": User.objects.filter(is_staff=True).count(),
+                    "total_courses": Course.objects.count(),
+                    "total_questions": Question.objects.count(),
+                    "total_quiz_attempts": QuizAttempt.objects.count(),
+                    "total_tp_attempts": TheoryPracticalAttemptLog.objects.count(),
+                    "open_flags": StudentQuestionFlag.objects.filter(status="OPEN").count(),
+                    "total_flags": StudentQuestionFlag.objects.count(),
+                    "blitz_attempts": NmcBlitzAttempt.objects.count(),
+                    "toolkit_activities": StudentToolkitActivity.objects.count(),
+                    "db_flashcards": Flashcard.objects.count(),
+                    "active_audio_pearls": WardAudioPearl.objects.filter(is_active=True).count(),
+                },
+                "flags": flags,
+                "blitz_attempts": blitz_attempts,
+                "college_board": [
+                    {
+                        "college_name": r["college_name"],
+                        "region": r["region"],
+                        "attempts": r["attempts"],
+                        "total_points": r["total_points"] or 0,
+                        "avg_pct": round(r["avg_pct"] or 0),
+                    }
+                    for r in college_board
+                ],
+                "audio_pearls": audio_pearls,
+                "toolkit_logs": toolkit_logs,
+                "recent_students": recent_students,
+            },
+            status=status.HTTP_200_OK,
+        )
+
+    def post(self, request):
+        if not (request.user.is_staff or request.user.is_superuser):
+            return Response({"detail": "Administrator access required."}, status=status.HTTP_403_FORBIDDEN)
+
+        from .models import NmcBlitzAttempt, StudentQuestionFlag, WardAudioPearl
+
+        d = request.data or {}
+        action = str(d.get("action") or "").strip().upper()
+
+        if action == "RESOLVE_FLAG":
+            flag_id = d.get("flag_id")
+            new_status = str(d.get("status") or "RESOLVED").upper()
+            if new_status not in ("OPEN", "RESOLVED", "DISMISSED"):
+                new_status = "RESOLVED"
+            StudentQuestionFlag.objects.filter(id=flag_id).update(status=new_status, resolved_by=request.user)
+            return Response({"ok": True}, status=status.HTTP_200_OK)
+
+        if action == "DELETE_BLITZ":
+            NmcBlitzAttempt.objects.filter(id=d.get("blitz_id")).delete()
+            return Response({"ok": True}, status=status.HTTP_200_OK)
+
+        if action == "CREATE_AUDIO_PEARL":
+            title = str(d.get("title") or "").strip()
+            script = str(d.get("script") or "").strip()
+            if not title or not script:
+                return Response({"detail": "Title and audio script are required."}, status=status.HTTP_400_BAD_REQUEST)
+            pearl = WardAudioPearl.objects.create(
+                category=str(d.get("category") or "Clinical Pearl").strip()[:80],
+                title=title[:160],
+                script=script,
+                program=str(d.get("program") or "ALL").strip()[:32],
+                sort_order=int(d.get("sort_order") or 10),
+                is_active=True,
+            )
+            return Response({"ok": True, "id": pearl.id}, status=status.HTTP_201_CREATED)
+
+        if action == "TOGGLE_AUDIO_PEARL":
+            pearl = WardAudioPearl.objects.filter(id=d.get("pearl_id")).first()
+            if pearl:
+                pearl.is_active = not pearl.is_active
+                pearl.save(update_fields=["is_active"])
+            return Response({"ok": True}, status=status.HTTP_200_OK)
+
+        if action == "DELETE_AUDIO_PEARL":
+            WardAudioPearl.objects.filter(id=d.get("pearl_id")).delete()
+            return Response({"ok": True}, status=status.HTTP_200_OK)
+
+        return Response({"detail": "Unknown admin action."}, status=status.HTTP_400_BAD_REQUEST)
