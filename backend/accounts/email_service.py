@@ -1,9 +1,12 @@
-"""Email sending via Resend."""
+"""Email sending via Brevo (primary when BREVO_API_KEY is set) or Resend."""
 
 from __future__ import annotations
 
+import json
 import logging
 import os
+import urllib.error
+import urllib.request
 
 import resend
 from django.conf import settings
@@ -12,8 +15,12 @@ logger = logging.getLogger(__name__)
 LAST_EMAIL_ERROR: str = ""
 
 
+def _get_brevo_api_key() -> str | None:
+    return (os.getenv("BREVO_API_KEY") or getattr(settings, "BREVO_API_KEY", "") or "").strip() or None
+
+
 def _get_api_key() -> str | None:
-    return os.getenv("RESEND_API_KEY") or getattr(settings, "RESEND_API_KEY", None) or None
+    return (os.getenv("RESEND_API_KEY") or getattr(settings, "RESEND_API_KEY", "") or "").strip() or None
 
 
 def _get_sender() -> tuple[str, str]:
@@ -28,15 +35,60 @@ def _get_sender() -> tuple[str, str]:
     if "@" in raw:
         return ("NursifyGH", raw)
 
-    return ("NursifyGH", "noreply@nursifygh.com")
+    return ("NursifyGH", "syntradigitalsolutions88@gmail.com")
+
+
+def _send_via_brevo(api_key: str, to: str, subject: str, html: str, text: str | None = None) -> bool:
+    global LAST_EMAIL_ERROR
+    sender_name, sender_email = _get_sender()
+    payload: dict = {
+        "sender": {"name": sender_name, "email": sender_email},
+        "to": [{"email": to}],
+        "subject": subject,
+        "htmlContent": html,
+    }
+    if text:
+        payload["textContent"] = text
+
+    req = urllib.request.Request(
+        "https://api.brevo.com/v3/smtp/email",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "accept": "application/json",
+            "api-key": api_key,
+            "content-type": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+            data = json.loads(body) if body else {}
+            msg_id = data.get("messageId")
+            LAST_EMAIL_ERROR = ""
+            logger.info("Email sent to %s via Brevo (from=%s, id=%s)", to, sender_email, msg_id)
+            return True
+    except urllib.error.HTTPError as exc:
+        err_body = exc.read().decode("utf-8", errors="replace")
+        LAST_EMAIL_ERROR = f"Brevo HTTP {exc.code}: {err_body}"
+        logger.error("Failed to send email via Brevo to %s (from=%s): %s", to, sender_email, LAST_EMAIL_ERROR)
+        return False
+    except Exception as exc:
+        LAST_EMAIL_ERROR = f"Brevo error: {exc}"
+        logger.error("Failed to send email via Brevo to %s (from=%s): %s", to, sender_email, exc)
+        return False
 
 
 def send_email(to: str, subject: str, html: str, text: str | None = None) -> bool:
-    api_key = _get_api_key()
     global LAST_EMAIL_ERROR
+    brevo_key = _get_brevo_api_key()
+    if brevo_key:
+        return _send_via_brevo(brevo_key, to, subject, html, text)
+
+    api_key = _get_api_key()
     if not api_key:
-        LAST_EMAIL_ERROR = "RESEND_API_KEY is missing on server"
-        logger.warning("RESEND_API_KEY is missing — cannot send email to %s", to)
+        LAST_EMAIL_ERROR = "Neither BREVO_API_KEY nor RESEND_API_KEY is set on server"
+        logger.warning("No email API key configured — cannot send email to %s", to)
         return False
 
     resend.api_key = api_key
@@ -55,6 +107,7 @@ def send_email(to: str, subject: str, html: str, text: str | None = None) -> boo
     try:
         resp = resend.Emails.send(params)
         msg_id = resp.get("id") if isinstance(resp, dict) else getattr(resp, "id", None)
+        LAST_EMAIL_ERROR = ""
         logger.info("Email sent to %s via Resend (from=%s, id=%s)", to, sender_email, msg_id)
         return True
     except Exception as exc:
