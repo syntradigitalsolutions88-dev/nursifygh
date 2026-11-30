@@ -1262,6 +1262,17 @@ export default function AiTutorPage() {
                                             >
                                                 {isSaved ? `Saved in ${activeScopeKey} ✓` : `Save to ${activeScopeKey}`}
                                             </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            const focus = m.topicHint || m.framework || "this topic"
+                                                            askTutor(`Generate 10 similar NMC-style multiple-choice exam questions (4 options A-D, clearly stated correct answer, and brief clinical rationale) based on: ${focus}`)
+                                                        }}
+                                                        disabled={sending}
+                                                        className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700 hover:bg-brand-100 transition-colors"
+                                                    >
+                                                        +10 Similar MCQs
+                                                    </button>
 
                                             <button
                                                 type="button"
@@ -1409,6 +1420,17 @@ export default function AiTutorPage() {
                                             <circle cx="12" cy="13" r="3" />
                                         </svg>
                                         <span>Photo</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            const base = prompt.trim() || "Explain this nursing/midwifery topic clearly like a Ghanaian NMTC lecturer step-by-step with exam pearls."
+                                            askTutor(`Explain like an experienced Ghanaian NMTC lecturer (clear steps, clinical priorities, common exam traps): ${base}`)
+                                        }}
+                                        disabled={sending}
+                                        className="inline-flex items-center gap-1 rounded-xl border border-brand-200 bg-brand-50/70 px-2.5 py-2 text-xs font-semibold text-brand-800 hover:bg-brand-100 transition-colors"
+                                    >
+                                        <span>Lecturer Mode</span>
                                     </button>
                                     <button
                                 type="button"
