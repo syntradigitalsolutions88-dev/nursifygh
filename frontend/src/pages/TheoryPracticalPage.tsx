@@ -218,6 +218,7 @@ function gradePracticalSequence(scenario: PracticalScenario, selectedIds: string
 }
 
 export default function TheoryPracticalPage() {
+    const [activeToolTab, setActiveToolTab] = useState<"diagrams" | "careplan" | "osce">("diagrams")
     const [programFilter, setProgramFilter] = useState<"ALL" | ProgramCode>("ALL")
     const [typeFilter, setTypeFilter] = useState<"ALL" | "THEORY" | "PRACTICAL">("ALL")
     const [searchQuery, setSearchQuery] = useState("")
@@ -520,11 +521,7 @@ export default function TheoryPracticalPage() {
                             <h1 className="mt-2 text-xl font-bold text-slate-900 sm:text-2xl">
                                 Theory &amp; Practical Exam Simulator
                             </h1>
-                <div className="mt-3 flex flex-wrap gap-2">
-                    <a href="#clinical-diagrams-atlas" className="rounded-lg border border-brand-300 bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-800 hover:bg-brand-100">📊 Jump to Diagrams Atlas</a>
-                    <a href="#osce-station-simulator" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-50">⏱ Jump to OSCE Timer</a>
-                    <a href="#care-plan-logbook" className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100">📋 Jump to Care Plan &amp; Logbook</a>
-                </div>
+
                             <p className="mt-1 text-sm text-slate-700 sm:text-sm">
                                 Write full-sentence answers in your own words across RGN, RM, RPN, CHN, NAC, and NAP. Our AI Examiner recognizes clinical synonyms, awards partial credit, and shows the official N&amp;MC marking scheme.
                             </p>
@@ -1192,13 +1189,54 @@ export default function TheoryPracticalPage() {
                 )}
             </div>
 
-                <div id="clinical-diagrams-atlas" className="mt-8 pt-6 border-t border-border space-y-8">
-                    <ClinicalDiagramsAtlas />
-                    <div id="care-plan-logbook">
-                        <CarePlanLogbookSuite />
+                <div id="practical-workbench" className="mt-8 pt-6 border-t border-border space-y-5">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <div>
+                            <h2 className="text-lg font-black text-gray-900">Clinical Practical Workbench</h2>
+                            <p className="text-sm text-gray-600">Select one practical tool at a time for focused ward and OSCE revision.</p>
+                        </div>
                     </div>
-                    <div id="osce-station-simulator">
-                        <OsceStationSimulator />
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 rounded-xl border border-gray-200 bg-white p-1.5 shadow-xs">
+                        <button
+                            type="button"
+                            onClick={() => setActiveToolTab("diagrams")}
+                            className={`rounded-lg px-4 py-2.5 text-sm font-bold transition ${
+                                activeToolTab === "diagrams"
+                                    ? "bg-brand-700 text-white shadow-xs"
+                                    : "text-gray-700 hover:bg-gray-100"
+                            }`}
+                        >
+                            📊 Clinical Diagrams Atlas
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setActiveToolTab("careplan")}
+                            className={`rounded-lg px-4 py-2.5 text-sm font-bold transition ${
+                                activeToolTab === "careplan"
+                                    ? "bg-brand-700 text-white shadow-xs"
+                                    : "text-gray-700 hover:bg-gray-100"
+                            }`}
+                        >
+                            📋 Care Plan &amp; Logbook
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setActiveToolTab("osce")}
+                            className={`rounded-lg px-4 py-2.5 text-sm font-bold transition ${
+                                activeToolTab === "osce"
+                                    ? "bg-brand-700 text-white shadow-xs"
+                                    : "text-gray-700 hover:bg-gray-100"
+                            }`}
+                        >
+                            ⏱ OSCE Station Timer
+                        </button>
+                    </div>
+
+                    <div>
+                        {activeToolTab === "diagrams" && <ClinicalDiagramsAtlas />}
+                        {activeToolTab === "careplan" && <CarePlanLogbookSuite />}
+                        {activeToolTab === "osce" && <OsceStationSimulator />}
                     </div>
                 </div>
         </AppShell>

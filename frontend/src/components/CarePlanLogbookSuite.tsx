@@ -223,13 +223,13 @@ export default function CarePlanLogbookSuite() {
             <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-sm space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4">
                     <div>
-                        <span className="inline-block rounded-full bg-brand-50 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-brand-700">
+                        <span className="inline-block rounded-full bg-brand-50 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-brand-700">
                             NANDA-I • NIC • NOC Practical Builder
                         </span>
                         <h2 className="mt-1 text-lg sm:text-xl font-black text-gray-900">
                             Interactive Nursing Care Plan Workspace
                         </h2>
-                        <p className="text-xs text-gray-500 mt-0.5">
+                        <p className="text-sm text-gray-600 mt-0.5">
                             Build and grade a structured care plan against NMC practical marking rubrics.
                         </p>
                     </div>
@@ -240,7 +240,7 @@ export default function CarePlanLogbookSuite() {
                                 key={c.id}
                                 type="button"
                                 onClick={() => switchCase(c.id)}
-                                className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                                className={`rounded-xl px-3.5 py-2 text-sm font-bold transition ${
                                     c.id === activeCase.id
                                         ? "bg-brand-700 text-white"
                                         : "border border-gray-300 bg-gray-50 text-gray-700 hover:bg-gray-100"
@@ -271,7 +271,7 @@ export default function CarePlanLogbookSuite() {
                                 key={opt}
                                 type="button"
                                 onClick={() => setSelectedNanda(idx)}
-                                className={`w-full text-left rounded-xl border p-3 text-xs sm:text-sm transition ${
+                                className={`w-full text-left rounded-xl border p-3 text-sm sm:text-base transition ${
                                     selectedNanda === idx
                                         ? "border-brand-600 bg-brand-50 font-semibold text-brand-950"
                                         : "border-gray-200 bg-white text-gray-700 hover:border-brand-300"
@@ -294,7 +294,7 @@ export default function CarePlanLogbookSuite() {
                             return (
                                 <label
                                     key={item.text}
-                                    className={`flex items-start gap-3 rounded-xl border p-3 text-xs sm:text-sm cursor-pointer transition ${
+                                    className={`flex items-start gap-3 rounded-xl border p-3 text-sm sm:text-base cursor-pointer transition ${
                                         checked
                                             ? "border-brand-600 bg-brand-50/70 text-gray-900 font-medium"
                                             : "border-gray-200 bg-white text-gray-700 hover:border-brand-300"
@@ -324,7 +324,7 @@ export default function CarePlanLogbookSuite() {
                                 key={opt}
                                 type="button"
                                 onClick={() => setSelectedNoc(idx)}
-                                className={`w-full text-left rounded-xl border p-3 text-xs sm:text-sm transition ${
+                                className={`w-full text-left rounded-xl border p-3 text-sm sm:text-base transition ${
                                     selectedNoc === idx
                                         ? "border-brand-600 bg-brand-50 font-semibold text-brand-950"
                                         : "border-gray-200 bg-white text-gray-700 hover:border-brand-300"
@@ -340,7 +340,7 @@ export default function CarePlanLogbookSuite() {
                     <button
                         type="button"
                         onClick={() => setGraded(true)}
-                        className="rounded-xl bg-brand-700 px-5 py-2.5 text-xs sm:text-sm font-black text-white shadow hover:bg-brand-800"
+                        className="rounded-xl bg-brand-700 px-5 py-2.5 text-sm sm:text-base font-black text-white shadow hover:bg-brand-800"
                     >
                         Grade My Care Plan (10 Marks)
                     </button>
@@ -380,7 +380,7 @@ export default function CarePlanLogbookSuite() {
                         <h3 className="text-base font-black text-gray-900">
                             NMC Ward Competency &amp; Practical Logbook Tracker
                         </h3>
-                        <p className="text-xs text-gray-500 mt-0.5">
+                        <p className="text-sm text-gray-600 mt-0.5">
                             Check off clinical procedures you have rehearsed or signed off on the ward.
                         </p>
                     </div>
@@ -412,7 +412,7 @@ export default function CarePlanLogbookSuite() {
                                 }`}
                             >
                                 <span
-                                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[11px] font-black ${
+                                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-xs font-black ${
                                         done ? "bg-emerald-600 text-white" : "border border-gray-300 bg-white text-transparent"
                                     }`}
                                 >

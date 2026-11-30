@@ -33,13 +33,13 @@ export default function SmartFlashcardDeck() {
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">
+                        <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-bold text-indigo-700">
                             🧠 5-Min Hostel Spaced-Repetition Deck
                         </span>
-                        <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+                        <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-800">
                             {dueCards.length} Due Now
                         </span>
-                        <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+                        <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
                             {masteredCount}/{deck.length} Scheduled
                         </span>
                     </div>
@@ -70,7 +70,7 @@ export default function SmartFlashcardDeck() {
                         : "border-slate-200 bg-gradient-to-br from-slate-50 to-white hover:border-brand-300"
                 }`}
             >
-                <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider">
+                <div className="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider">
                     <span className={flipped ? "text-brand-700" : "text-slate-500"}>
                         {flipped ? "✓ Priority Answer & Rationale" : `Clinical Prompt • ${currentCard.topic}`}
                     </span>
@@ -88,7 +88,7 @@ export default function SmartFlashcardDeck() {
                         <p className="whitespace-pre-line text-sm font-black text-brand-950 leading-relaxed">
                             {currentCard.back}
                         </p>
-                        <p className="rounded-xl bg-white/90 border border-brand-200 p-3 text-xs text-gray-700 leading-relaxed">
+                        <p className="rounded-xl bg-white/90 border border-brand-200 p-3 text-sm text-gray-700 leading-relaxed">
                             <span className="font-bold text-brand-800">NMC Rationale: </span>
                             {currentCard.rationale}
                         </p>
@@ -111,28 +111,28 @@ export default function SmartFlashcardDeck() {
                         <button
                             type="button"
                             onClick={() => handleRate("AGAIN")}
-                            className="rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-900 hover:bg-rose-100"
+                            className="rounded-xl border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-sm font-bold text-rose-900 hover:bg-rose-100"
                         >
                             Again (Now)
                         </button>
                         <button
                             type="button"
                             onClick={() => handleRate("HARD")}
-                            className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100"
+                            className="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-sm font-bold text-amber-900 hover:bg-amber-100"
                         >
                             Hard (12h)
                         </button>
                         <button
                             type="button"
                             onClick={() => handleRate("GOOD")}
-                            className="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900 hover:bg-emerald-100"
+                            className="rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2.5 text-sm font-bold text-emerald-900 hover:bg-emerald-100"
                         >
                             Good (2d)
                         </button>
                         <button
                             type="button"
                             onClick={() => handleRate("EASY")}
-                            className="rounded-xl border border-brand-300 bg-brand-50 px-3 py-2 text-xs font-bold text-brand-900 hover:bg-brand-100"
+                            className="rounded-xl border border-brand-300 bg-brand-50 px-3.5 py-2.5 text-sm font-bold text-brand-900 hover:bg-brand-100"
                         >
                             Easy (5d)
                         </button>

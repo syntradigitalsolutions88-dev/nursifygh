@@ -68,7 +68,7 @@ export default function CampusStudyPulse() {
                 <div className="flex items-start gap-3 min-w-0">
                     <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500 animate-ping" />
                     <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                        <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-800">
                             <span>Live Campus Study Pulse</span>
                             <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] text-emerald-900">
                                 {active.timeAgo}
@@ -92,7 +92,7 @@ export default function CampusStudyPulse() {
                     <button
                         type="button"
                         onClick={handleCopyLink}
-                        className="rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs font-bold text-gray-700 hover:bg-gray-50"
+                        className="rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm font-bold text-gray-700 hover:bg-gray-50"
                     >
                         {copied ? "✓ Link Copied" : "Copy Invite"}
                     </button>

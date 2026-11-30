@@ -52,7 +52,7 @@ export default function PartographDosageSim() {
             <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <span className="inline-block rounded-full bg-brand-50 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-brand-700">
+                        <span className="inline-block rounded-full bg-brand-50 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-brand-700">
                             Clinical Calculation &amp; Monitoring Suite
                         </span>
                         <h2 className="mt-1 text-lg sm:text-xl font-black text-gray-900">
@@ -94,7 +94,7 @@ export default function PartographDosageSim() {
             <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-sm space-y-5">
                 <div className="border-b border-gray-100 pb-3">
                     <h3 className="text-base font-black text-gray-900">1. Active-Phase Partograph Plotter</h3>
-                    <p className="text-xs text-gray-500 mt-0.5">
+                    <p className="text-sm text-gray-600 mt-0.5">
                         Active phase begins at 4 cm cervical dilatation. Alert Line rises at 1 cm/hr; Action Line sits 4 hours to the right.
                     </p>
                 </div>
@@ -217,7 +217,7 @@ export default function PartographDosageSim() {
                         <span>{triageTitle}</span>
                         <span>Alert Target: {alertTargetCm} cm • Action Target: {actionTargetCm} cm</span>
                     </div>
-                    <p className="text-xs sm:text-sm leading-relaxed">{triageGuidance}</p>
+                    <p className="text-sm sm:text-base leading-relaxed">{triageGuidance}</p>
                 </div>
             </div>
 
@@ -226,7 +226,7 @@ export default function PartographDosageSim() {
                 <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
                     <div className="border-b border-gray-100 pb-3">
                         <h3 className="text-base font-black text-gray-900">2. IV Drip Rate Calculator</h3>
-                        <p className="text-xs text-gray-500 mt-0.5">
+                        <p className="text-sm text-gray-600 mt-0.5">
                             Compute exact drops per minute (gtt/min) and hourly infusion rate (mL/hr).
                         </p>
                     </div>
@@ -280,7 +280,7 @@ export default function PartographDosageSim() {
                 <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
                     <div className="border-b border-gray-100 pb-3">
                         <h3 className="text-base font-black text-gray-900">3. Paediatric Weight Dose &amp; Vial Draw</h3>
-                        <p className="text-xs text-gray-500 mt-0.5">
+                        <p className="text-sm text-gray-600 mt-0.5">
                             Calculate ordered milligram dose and exact syringe volume to draw up.
                         </p>
                     </div>

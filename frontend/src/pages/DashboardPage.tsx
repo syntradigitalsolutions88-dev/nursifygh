@@ -13,9 +13,7 @@ import WeakAreasCard from "../components/WeakAreasCard"
 import DailyReviewQueueCard from "../components/DailyReviewQueueCard"
 import GhanaQuickRefDrawer from "../components/GhanaQuickRefDrawer"
 import PwaInstallPrompt from "../components/PwaInstallPrompt"
-import WardWalkAudioPlayer from "../components/WardWalkAudioPlayer"
-import CampusStudyPulse from "../components/CampusStudyPulse"
-import SmartFlashcardDeck from "../components/SmartFlashcardDeck"
+import StudentStudyHub from "../components/StudentStudyHub"
 
 function getGreeting(): string {
     const hour = new Date().getHours()
@@ -482,10 +480,8 @@ export default function DashboardPage() {
                 </div>
             </div>
 
-                <div className="mt-6 space-y-5">
-                    <CampusStudyPulse />
-                    <SmartFlashcardDeck />
-                    <WardWalkAudioPlayer />
+                <div className="mt-6">
+                    <StudentStudyHub />
                 </div>
 
             <GhanaQuickRefDrawer open={quickRefOpen} onClose={() => setQuickRefOpen(false)} />

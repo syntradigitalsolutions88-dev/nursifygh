@@ -98,11 +98,11 @@ export default function WardWalkAudioPlayer() {
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <div className="flex items-center gap-2">
-                        <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-700">
+                        <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-700">
                             🎧 Ward-Walk Audio Mode
                         </span>
                         <span
-                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                            className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                                 isOnline ? "bg-emerald-50 text-emerald-700" : "bg-amber-100 text-amber-900"
                             }`}
                         >
@@ -144,7 +144,7 @@ export default function WardWalkAudioPlayer() {
                     <span>{isPlaying ? "Speaking aloud..." : "Ready for hands-free listening"}</span>
                 </div>
                 <p className="text-sm font-black text-gray-900">{currentPearl.title}</p>
-                <p className="text-xs text-gray-700 leading-relaxed">{currentPearl.script}</p>
+                <p className="text-sm text-gray-700 leading-relaxed">{currentPearl.script}</p>
 
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                     <button
@@ -154,14 +154,14 @@ export default function WardWalkAudioPlayer() {
                             setIndex(prev)
                             if (isPlaying) speakCurrent(prev, rate)
                         }}
-                        className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-bold text-gray-700 hover:bg-gray-50"
+                        className="rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm font-bold text-gray-700 hover:bg-gray-50"
                     >
                         ← Prev
                     </button>
                     <button
                         type="button"
                         onClick={togglePlay}
-                        className="rounded-lg bg-brand-700 px-4 py-1.5 text-xs font-black text-white hover:bg-brand-800"
+                        className="rounded-lg bg-brand-700 px-4 py-2 text-sm font-black text-white hover:bg-brand-800"
                     >
                         {isPlaying ? "⏸ Pause Audio" : "▶ Play Ward-Walk Audio"}
                     </button>
@@ -172,7 +172,7 @@ export default function WardWalkAudioPlayer() {
                             setIndex(next)
                             if (isPlaying) speakCurrent(next, rate)
                         }}
-                        className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-bold text-gray-700 hover:bg-gray-50"
+                        className="rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm font-bold text-gray-700 hover:bg-gray-50"
                     >
                         Next →
                     </button>
@@ -193,7 +193,7 @@ export default function WardWalkAudioPlayer() {
                 </div>
                 <Link
                     to="/courses"
-                    className="rounded-lg border border-brand-300 bg-white px-3 py-1.5 text-xs font-bold text-brand-700 hover:bg-brand-50"
+                    className="rounded-lg border border-brand-300 bg-white px-3.5 py-2 text-sm font-bold text-brand-700 hover:bg-brand-50"
                 >
                     Manage Offline Packs →
                 </Link>
