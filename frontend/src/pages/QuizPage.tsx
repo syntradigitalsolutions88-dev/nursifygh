@@ -7,6 +7,7 @@ import { useAuth } from "../contexts/AuthContext"
 import AppShell from "../components/shell/AppShell"
 import GhanaQuickRefDrawer from "../components/GhanaQuickRefDrawer"
 import Button from "../components/ui/Button"
+import { reportQuestionIssue, type FlagReason } from "../utils/questionFlags"
 import type { QuizSubmitRequest } from "../types/api"
 
 export default function QuizPage() {
@@ -260,6 +261,8 @@ function QuizInProgress({
 }) {
     const navigate = useNavigate()
     const queryClient = useQueryClient()
+    const [flaggingQId, setFlaggingQId] = useState<string | null>(null)
+    const [flaggedMap, setFlaggedMap] = useState<Record<string, string>>({})
     const [answers, setAnswers] = useState<Record<string, string>>({})
     const [submitError, setSubmitError] = useState<string | null>(null)
     const [quickRefOpen, setQuickRefOpen] = useState(false)
@@ -397,6 +400,44 @@ function QuizInProgress({
                                             </label>
                                         )
                                     })}
+                                </div>
+                                <div className="mt-3 pt-2.5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    {flaggedMap[String(q.id)] ? (
+                                        <span className="text-emerald-700 font-semibold">✓ Flagged ({flaggedMap[String(q.id)]}) — sent to admin review queue</span>
+                                    ) : flaggingQId === String(q.id) ? (
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                            <span className="text-gray-500 font-medium">Select issue:</span>
+                                            {(["Typo / Grammar", "Ambiguous Answer Key", "Duplicate Question", "Out of NMC Syllabus"] as FlagReason[]).map((reason) => (
+                                                <button
+                                                    key={reason}
+                                                    type="button"
+                                                    onClick={async () => {
+                                                        await reportQuestionIssue({
+                                                            questionId: String(q.id),
+                                                            courseId: String(courseId || ""),
+                                                            questionText: String((q as { text?: string; stem?: string }).text || (q as { stem?: string }).stem || "Quiz Question"),
+                                                            reason,
+                                                            reportedBy: "Student",
+                                                        })
+                                                        setFlaggedMap((prev) => ({ ...prev, [String(q.id)]: reason }))
+                                                        setFlaggingQId(null)
+                                                    }}
+                                                    className="rounded-md border border-amber-300 bg-amber-50 px-2 py-1 text-[11px] font-semibold text-amber-900 hover:bg-amber-100"
+                                                >
+                                                    {reason}
+                                                </button>
+                                            ))}
+                                            <button type="button" onClick={() => setFlaggingQId(null)} className="text-gray-400 hover:text-gray-600 px-1">Cancel</button>
+                                        </div>
+                                    ) : (
+                                        <button
+                                            type="button"
+                                            onClick={() => setFlaggingQId(String(q.id))}
+                                            className="text-gray-400 hover:text-amber-700 font-medium transition-colors"
+                                        >
+                                            ⚑ Report Issue
+                                        </button>
+                                    )}
                                 </div>
                             </div>
                         )

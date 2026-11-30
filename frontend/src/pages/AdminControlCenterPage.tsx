@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import AppShell from "../components/shell/AppShell"
+import AdminFlagTriageQueue from "../components/AdminFlagTriageQueue"
 import api from "../api/client"
 
 interface ControlConfig {
@@ -397,6 +398,10 @@ export default function AdminControlCenterPage() {
                         </div>
                     )}
                 </div>
+            </div>
+
+            <div className="mt-8">
+                <AdminFlagTriageQueue />
             </div>
         </AppShell>
     )
