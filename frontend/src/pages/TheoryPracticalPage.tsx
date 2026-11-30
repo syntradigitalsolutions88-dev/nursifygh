@@ -519,6 +519,10 @@ export default function TheoryPracticalPage() {
                             <h1 className="mt-2 text-xl font-bold text-slate-900 sm:text-2xl">
                                 Theory &amp; Practical Exam Simulator
                             </h1>
+                <div className="mt-3 flex flex-wrap gap-2">
+                    <a href="#clinical-diagrams-atlas" className="rounded-lg border border-brand-300 bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-800 hover:bg-brand-100">📊 Jump to Diagrams Atlas</a>
+                    <a href="#osce-station-simulator" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-50">⏱ Jump to OSCE Timer</a>
+                </div>
                             <p className="mt-1 text-sm text-slate-700 sm:text-sm">
                                 Write full-sentence answers in your own words across RGN, RM, RPN, CHN, NAC, and NAP. Our AI Examiner recognizes clinical synonyms, awards partial credit, and shows the official N&amp;MC marking scheme.
                             </p>
@@ -1186,10 +1190,12 @@ export default function TheoryPracticalPage() {
                 )}
             </div>
 
-                <div className="mt-8 pt-6 border-t border-border space-y-8">
-                <OsceStationSimulator />
-                <ClinicalDiagramsAtlas />
-            </div>
+                <div id="clinical-diagrams-atlas" className="mt-8 pt-6 border-t border-border space-y-8">
+                    <ClinicalDiagramsAtlas />
+                    <div id="osce-station-simulator">
+                        <OsceStationSimulator />
+                    </div>
+                </div>
         </AppShell>
     )
 }
