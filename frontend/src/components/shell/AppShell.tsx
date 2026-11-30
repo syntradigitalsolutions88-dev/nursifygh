@@ -86,7 +86,9 @@ const mobileNavItems: NavItem[] = [
 ]
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
-    const { user, logout } = useAuth()
+    const { user, logout, refreshUser } = useAuth()
+    const queryClient = useQueryClient()
+    const [isRefreshing, setIsRefreshing] = useState(false)
     const navigate = useNavigate()
     const location = useLocation()
     const [profileOpen, setProfileOpen] = useState(false)
@@ -239,6 +241,36 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             )}
 
                             <NotificationBell />
+
+                            <button
+                                type="button"
+                                onClick={async () => {
+                                    if (isRefreshing) return
+                                    setIsRefreshing(true)
+                                    try {
+                                        await Promise.all([
+                                            refreshUser(),
+                                            queryClient.invalidateQueries(),
+                                        ])
+                                    } finally {
+                                        setIsRefreshing(false)
+                                    }
+                                }}
+                                disabled={isRefreshing}
+                                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface transition-colors disabled:opacity-60"
+                                aria-label="Refresh page data"
+                                title="Refresh page data and subscription status"
+                            >
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.75"
+                                    className={`h-5 w-5 ${isRefreshing ? "animate-spin text-brand-600" : ""}`}
+                                >
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                            </button>
 
                             <Link to="/support" className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface" aria-label="Help & Support" title="Help & Support">
                                 <HelpIcon />
