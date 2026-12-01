@@ -91,6 +91,7 @@ export default function RegisterPage() {
             } catch {
                 // ignore storage errors
             }
+            try { sessionStorage.setItem("nursify_just_registered", "1") } catch {}
             navigate("/dashboard", { replace: true })
         } catch (err) {
             if (err instanceof AxiosError) {
