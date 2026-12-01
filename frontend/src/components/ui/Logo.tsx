@@ -18,19 +18,20 @@ export default function Logo({
     const iconSize = size === "sm" ? 28 : size === "lg" ? 48 : 36
     const textSize =
         size === "sm"
-            ? "text-lg"
+            ? "text-[15px] min-[390px]:text-lg"
             : size === "lg"
                 ? "text-3xl"
                 : "text-xl"
 
     return (
-        <div className={`inline-flex items-center gap-2.5 ${className}`}>
+        <div className={`inline-flex shrink-0 items-center gap-1.5 sm:gap-2.5 ${className}`}>
             <svg
                 width={iconSize}
                 height={iconSize}
                 viewBox="0 0 40 40"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
+                className="shrink-0"
                 aria-hidden="true"
             >
                 {/* Rounded background */}

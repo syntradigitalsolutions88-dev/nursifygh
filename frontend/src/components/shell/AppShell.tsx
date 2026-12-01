@@ -232,8 +232,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <div className="lg:pl-60 print:pl-0">
                 {/* HEADER - HIDDEN ON PRINT */}
                 <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur-sm border-b border-border print:hidden">
-                    <div className="flex items-center justify-between px-4 py-3 lg:px-8 lg:py-4">
-                        <div className="lg:hidden">
+                    <div className="flex items-center justify-between gap-1.5 px-2.5 py-2.5 sm:px-4 sm:py-3 lg:px-8 lg:py-4">
+                        <div className="lg:hidden shrink-0">
                             <Link to="/dashboard" aria-label="Dashboard">
                                 <Logo size="sm" />
                             </Link>
@@ -248,7 +248,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                 <p className="text-caption text-on-surface-muted">NursifyGH</p>
                             )}
                         </div>
-                        <div className="flex items-center gap-2 relative">
+                        <div className="flex items-center gap-1 sm:gap-2 shrink-0 relative">
                             {!user.has_active_subscription && (
                                 <Link to="/subscribe" className="hidden sm:block">
                                     <Badge variant="brand">
@@ -275,7 +275,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                     }
                                 }}
                                 disabled={isRefreshing}
-                                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface transition-colors disabled:opacity-60"
+                                className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface transition-colors disabled:opacity-60"
                                 aria-label="Refresh page data"
                                 title="Refresh page data and subscription status"
                             >
@@ -293,7 +293,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             <button
                                 type="button"
                                 onClick={() => setMoreOpen((prev) => !prev)}
-                                className="lg:hidden inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-colors"
+                                className="lg:hidden inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-colors"
                             >
                                 <span>Tools</span>
                             </button>
@@ -304,7 +304,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
                             <button
                                 onClick={() => setProfileOpen(!profileOpen)}
-                                className="flex items-center gap-2 rounded-full border border-border bg-white pl-1.5 pr-3 py-1.5 hover:bg-surface-subtle hover:border-brand-300 transition-all shadow-sm"
+                                className="flex items-center gap-1 sm:gap-2 rounded-full border border-border bg-white pl-1 pr-2 py-1 sm:pl-1.5 sm:pr-3 sm:py-1.5 hover:bg-surface-subtle hover:border-brand-300 transition-all shadow-sm"
                                 aria-label="User menu"
                             >
                                 <Avatar name={user.full_name} size="sm" />
