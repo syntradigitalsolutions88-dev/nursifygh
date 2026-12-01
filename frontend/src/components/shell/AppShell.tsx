@@ -290,6 +290,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                 </svg>
                             </button>
 
+                            <button
+                                type="button"
+                                onClick={() => setMoreOpen((prev) => !prev)}
+                                className="lg:hidden inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-colors"
+                            >
+                                <span>Tools</span>
+                            </button>
+
                             <Link to="/support" className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface" aria-label="Help & Support" title="Help & Support">
                                 <HelpIcon />
                             </Link>
@@ -385,6 +393,34 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             >
                                 Close
                             </button>
+                        </div>
+
+                        <div>
+                            <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+                                New Study &amp; Ward Tools
+                            </p>
+                            <div className="grid grid-cols-2 gap-2.5">
+                                {[
+                                    { label: "Smart Flashcards", to: "/dashboard?toolkit=flashcards", img: "/images/features/revision.svg", cardBg: "bg-emerald-50/80 border-emerald-200" },
+                                    { label: "Ward Audio & Offline", to: "/dashboard?toolkit=audio_offline", img: "/images/features/courses.svg", cardBg: "bg-sky-50/80 border-sky-200" },
+                                    { label: "Campus Pulse & Share", to: "/dashboard?toolkit=campus_pulse", img: "/images/features/leaderboard.svg", cardBg: "bg-amber-50/80 border-amber-200" },
+                                    { label: "Clinical Diagrams", to: "/theory-practical?tool=diagrams", img: "/images/features/cases.svg", cardBg: "bg-indigo-50/80 border-indigo-200" },
+                                    { label: "Care Plan & Logbook", to: "/theory-practical?tool=careplan", img: "/images/features/careplans.svg", cardBg: "bg-teal-50/80 border-teal-200" },
+                                    { label: "10-Min OSCE Timer", to: "/theory-practical?tool=osce", img: "/images/features/clinicals.svg", cardBg: "bg-rose-50/80 border-rose-200" },
+                                    { label: "Partograph & IV Lab", to: "/pharmacology?lab=partograph", img: "/images/features/pharmacology.svg", cardBg: "bg-purple-50/80 border-purple-200" },
+                                    { label: "Friday NMC Blitz", to: "/leaderboard?blitz=1", img: "/images/features/analytics.svg", cardBg: "bg-orange-50/80 border-orange-200" },
+                                ].map((tool) => (
+                                    <Link
+                                        key={tool.to}
+                                        to={tool.to}
+                                        onClick={() => setMoreOpen(false)}
+                                        className={`flex items-center gap-2 rounded-xl border ${tool.cardBg} px-2.5 py-2 text-xs font-bold text-on-surface shadow-xs hover:shadow-sm transition-all`}
+                                    >
+                                        <img src={tool.img} alt={tool.label} className="h-8 w-8 shrink-0 rounded-lg shadow-xs" />
+                                        <span className="leading-tight">{tool.label}</span>
+                                    </Link>
+                                ))}
+                            </div>
                         </div>
 
                         <div>
