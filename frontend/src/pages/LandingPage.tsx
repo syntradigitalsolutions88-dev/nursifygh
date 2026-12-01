@@ -232,9 +232,13 @@ export default function LandingPage() {
                                     "Thousands of NMC-style questions",
                                     "Detailed rationales for every answer",
                                     "Unlimited 60-minute mock exams",
-                                    "Program-specific Clinical Logbook",
-                                    "AI-assisted NANDA Care Plans",
-                                      "24/7 AI Nursing & Science Tutor",
+                                    "Spaced-Repetition Smart Flashcards & Weak-Topic Rescue",
+                                    "Ward-Walk Audio Mode & Offline Hostel Exam Packs",
+                                    "6-Programme Clinical Diagram Atlas & 10-Min OSCE Timer",
+                                    "Interactive NANDA-I Care Plan Builder & Ward Logbook",
+                                    "WHO Partograph Plotter & IV Drip / Paediatric Dose Lab",
+                                    "Friday Night NMC Blitz & Ghana College Leaderboard",
+                                    "24/7 AI Nursing & Science Tutor (Photo Solver + Voice)",
                                 ].map((item) => (
                                     <li key={item} className="flex items-start gap-3 text-sm font-medium text-gray-700">
                                         <div className="rounded-full bg-brand-100 p-1 mt-0.5">
@@ -256,6 +260,60 @@ export default function LandingPage() {
                                 Free to register · Pay when you're ready to study
                             </p>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <section className="py-20 bg-slate-50 border-t border-gray-200">
+                <div className="container-page">
+                    <div className="max-w-3xl mx-auto text-center mb-12">
+                        <span className="inline-block rounded-full bg-brand-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-800">
+                            New N&amp;MC Study &amp; Ward Tools
+                        </span>
+                        <h2 className="mt-3 text-3xl font-bold text-gray-900 tracking-tight">
+                            Everything You Need for Hostel Revision &amp; Clinical Ward Rounds
+                        </h2>
+                        <p className="mt-3 text-base text-gray-600">
+                            Built specifically for Ghanaian RGN, RM, RPN, CHN, NAC, and NAP students—accessible in one tap from the Study &amp; Ward Tools menu.
+                        </p>
+                    </div>
+
+                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                        {[
+                            {
+                                badge: "Daily Recall",
+                                title: "Smart Flashcards & Rescue Deck",
+                                desc: "5-minute hostel flip cards that automatically capture your missed quiz questions for spaced repetition.",
+                            },
+                            {
+                                badge: "Data-Free Study",
+                                title: "Ward-Walk Audio & Offline Packs",
+                                desc: "Listen to spoken clinical pearls on your walk to the ward and save full course packs for offline hostel study.",
+                            },
+                            {
+                                badge: "OSCE & Ward Prep",
+                                title: "NANDA-I Care Plans & Logbook",
+                                desc: "Build graded NANDA-I/NIC/NOC care plans, browse 6-programme clinical diagrams, and track 12 ward skills.",
+                            },
+                            {
+                                badge: "Labour & Speed",
+                                title: "WHO Partograph & Friday Blitz",
+                                desc: "Plot Alert/Action lines, calculate IV drip & paediatric doses, and compete for your nursing college in the 3-min Blitz.",
+                            },
+                        ].map((card) => (
+                            <div key={card.title} className="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs flex flex-col justify-between">
+                                <div>
+                                    <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
+                                        {card.badge}
+                                    </span>
+                                    <h3 className="mt-3 text-lg font-bold text-gray-900">{card.title}</h3>
+                                    <p className="mt-2 text-sm text-gray-600 leading-relaxed">{card.desc}</p>
+                                </div>
+                                <Link to="/register" className="mt-5 inline-flex items-center text-sm font-bold text-brand-700 hover:text-brand-800">
+                                    Try it free →
+                                </Link>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>

@@ -1,4 +1,5 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { useSearchParams } from "react-router-dom"
 import SmartFlashcardDeck from "./SmartFlashcardDeck"
 import WardWalkAudioPlayer from "./WardWalkAudioPlayer"
 import CampusStudyPulse from "./CampusStudyPulse"
@@ -8,7 +9,19 @@ import { listOfflinePacks } from "../utils/offlineExamPack"
 type HubTab = "flashcards" | "audio_offline" | "campus_pulse"
 
 export default function StudentStudyHub() {
+    const [searchParams] = useSearchParams()
+    const sectionRef = useRef<HTMLElement>(null)
     const [activeTab, setActiveTab] = useState<HubTab>("flashcards")
+
+    useEffect(() => {
+        const tk = searchParams.get("toolkit")
+        if (tk === "flashcards" || tk === "audio_offline" || tk === "campus_pulse") {
+            setActiveTab(tk)
+            setTimeout(() => {
+                sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+            }, 80)
+        }
+    }, [searchParams])
     const dueCount = loadFlashcardDeck().filter((c) => c.dueAt <= Date.now()).length
     const offlineCount = listOfflinePacks().length
 
@@ -19,7 +32,7 @@ export default function StudentStudyHub() {
     ]
 
     return (
-        <section className="rounded-2xl border border-gray-200 bg-slate-50/70 p-4 sm:p-5 space-y-4">
+        <section ref={sectionRef} id="daily-study-toolkit" className="scroll-mt-20 rounded-2xl border border-gray-200 bg-slate-50/70 p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <h2 className="text-base sm:text-lg font-black text-gray-900">

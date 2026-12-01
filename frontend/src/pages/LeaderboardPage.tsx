@@ -1,3 +1,5 @@
+import { useEffect } from "react"
+import { useSearchParams } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
 import { api } from "../api/client"
 import { useAuth } from "../contexts/AuthContext"
@@ -38,6 +40,14 @@ function formatProgramLabel(program?: string, programDisplay?: string): string {
 }
 
 export default function LeaderboardPage() {
+    const [searchParams] = useSearchParams()
+    useEffect(() => {
+        if (searchParams.get("blitz") === "1") {
+            setTimeout(() => {
+                document.getElementById("friday-nmc-blitz")?.scrollIntoView({ behavior: "smooth", block: "start" })
+            }, 100)
+        }
+    }, [searchParams])
     const { user } = useAuth()
     const { data, isLoading, isError } = useQuery({
         queryKey: ["leaderboard"],
@@ -200,7 +210,7 @@ export default function LeaderboardPage() {
                     </div>
                 )}
 
-                <FridayNmcBlitz />
+                <div id="friday-nmc-blitz" className="scroll-mt-20"><FridayNmcBlitz /></div>
             </div>
         </AppShell>
     )

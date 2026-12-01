@@ -1,3 +1,5 @@
+import { useEffect } from "react"
+import { useSearchParams } from "react-router-dom"
 import { Link } from "react-router-dom"
 import { buildAiTutorUrl } from "../utils/tutorPrompt"
 import { useMemo, useState } from "react"
@@ -470,6 +472,14 @@ function buildRandomDrill(): DrillProblem {
 }
 
 export default function PharmacologyPage() {
+    const [searchParams] = useSearchParams()
+    useEffect(() => {
+        if (searchParams.get("lab") === "partograph") {
+            setTimeout(() => {
+                document.getElementById("partograph-dosage-lab")?.scrollIntoView({ behavior: "smooth", block: "start" })
+            }, 100)
+        }
+    }, [searchParams])
     const [tab, setTab] = useState<ActiveTab>("guide")
     const [search, setSearch] = useState("")
 
@@ -1320,7 +1330,7 @@ export default function PharmacologyPage() {
                 )}
             </div>
             <div className="mt-8 pt-6 border-t border-border">
-                <PartographDosageSim />
+                <div id="partograph-dosage-lab" className="scroll-mt-20"><PartographDosageSim /></div>
             </div>
         </AppShell>
     )

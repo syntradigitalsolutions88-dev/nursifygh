@@ -53,6 +53,19 @@ const sidebarGroups: Array<{ title: string; items: NavItem[] }> = [
         ],
     },
     {
+        title: "Study & Ward Tools",
+        items: [
+            { label: "Smart Flashcards", to: "/dashboard?toolkit=flashcards", icon: <RevisionIcon /> },
+            { label: "Ward Audio & Offline", to: "/dashboard?toolkit=audio_offline", icon: <CoursesIcon /> },
+            { label: "Campus Pulse & Share", to: "/dashboard?toolkit=campus_pulse", icon: <TrophyIcon /> },
+            { label: "Clinical Diagrams Atlas", to: "/theory-practical?tool=diagrams", icon: <CasesIcon /> },
+            { label: "Care Plan & Logbook", to: "/theory-practical?tool=careplan", icon: <CarePlansIcon /> },
+            { label: "10-Min OSCE Timer", to: "/theory-practical?tool=osce", icon: <TheoryOsceIcon /> },
+            { label: "Partograph & IV Drip Lab", to: "/pharmacology?lab=partograph", icon: <PharmaIcon /> },
+            { label: "Friday NMC Blitz", to: "/leaderboard?blitz=1", icon: <SimulatorIcon /> },
+        ],
+    },
+    {
         title: "Clinical Practice",
         items: [
             { label: "Clinical Cases", to: "/cases", icon: <CasesIcon /> },
@@ -100,9 +113,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     const authUser = user as (typeof user & { is_staff?: boolean; is_superuser?: boolean })
     const isStaff = Boolean(authUser.is_staff || authUser.is_superuser)
 
-    const currentNav = allNavItems.find((item) =>
-        item.end ? location.pathname === item.to : location.pathname.startsWith(item.to)
-    )
+    const currentNav = allNavItems.find((item) => {
+        const [itemPath, itemQuery] = item.to.split("?")
+        if (itemQuery) {
+            return location.pathname === itemPath && location.search.includes(itemQuery)
+        }
+        return item.end ? location.pathname === itemPath : location.pathname.startsWith(itemPath)
+    })
 
     function handleLogout() {
         logout()

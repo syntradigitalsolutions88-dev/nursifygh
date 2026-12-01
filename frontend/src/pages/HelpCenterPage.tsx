@@ -27,6 +27,49 @@ export default function HelpCenterPage() {
                     </div>
                 </div>
 
+                {/* New Study & Ward Tools Guide */}
+                <div className="mt-12 rounded-2xl border border-brand-200 bg-white p-6 sm:p-8 shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                        <div>
+                            <span className="inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-700">
+                                Quick Platform Walkthrough
+                            </span>
+                            <h2 className="mt-1.5 text-xl font-bold text-gray-900">
+                                How to Use NursifyGH&apos;s New Study &amp; Ward Tools
+                            </h2>
+                        </div>
+                        <Link to="/register" className="rounded-xl bg-brand-700 px-4 py-2 text-xs font-bold text-white hover:bg-brand-800">
+                            Start Free 3-Day Trial →
+                        </Link>
+                    </div>
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+                        <div className="rounded-xl border border-gray-200 bg-slate-50 p-4">
+                            <div className="font-bold text-gray-900">1. Smart Flashcards &amp; Audio</div>
+                            <p className="mt-1 text-xs text-gray-600 leading-relaxed">
+                                Open <strong>Study &amp; Ward Tools</strong> in the sidebar to flip spaced-repetition cards or play hands-free Ward-Walk audio pearls while commuting.
+                            </p>
+                        </div>
+                        <div className="rounded-xl border border-gray-200 bg-slate-50 p-4">
+                            <div className="font-bold text-gray-900">2. Offline Hostel Packs</div>
+                            <p className="mt-1 text-xs text-gray-600 leading-relaxed">
+                                Save any course pack on <strong>Courses</strong> to revise full NMC rationales in your hostel even when mobile data is off.
+                            </p>
+                        </div>
+                        <div className="rounded-xl border border-gray-200 bg-slate-50 p-4">
+                            <div className="font-bold text-gray-900">3. Care Plans, Diagrams &amp; OSCE</div>
+                            <p className="mt-1 text-xs text-gray-600 leading-relaxed">
+                                Use the <strong>Clinical Practical Workbench</strong> to explore 6-programme diagrams, grade NANDA-I care plans, and run the 10-min OSCE timer.
+                            </p>
+                        </div>
+                        <div className="rounded-xl border border-gray-200 bg-slate-50 p-4">
+                            <div className="font-bold text-gray-900">4. Partograph &amp; NMC Blitz</div>
+                            <p className="mt-1 text-xs text-gray-600 leading-relaxed">
+                                Plot WHO Partograph Alert/Action lines in <strong>Pharmacology</strong> and sprint for your nursing college in the <strong>Friday Night NMC Blitz</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
                 {/* Categories */}
                 <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {HELP_CATEGORIES.map((cat) => {

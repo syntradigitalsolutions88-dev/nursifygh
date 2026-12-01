@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router-dom"
 import { useEffect, useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import AppShell from "../components/shell/AppShell"
@@ -218,7 +219,18 @@ function gradePracticalSequence(scenario: PracticalScenario, selectedIds: string
 }
 
 export default function TheoryPracticalPage() {
+    const [searchParams] = useSearchParams()
     const [activeToolTab, setActiveToolTab] = useState<"diagrams" | "careplan" | "osce">("diagrams")
+
+    useEffect(() => {
+        const tool = searchParams.get("tool")
+        if (tool === "diagrams" || tool === "careplan" || tool === "osce") {
+            setActiveToolTab(tool)
+            setTimeout(() => {
+                document.getElementById("clinical-practical-workbench")?.scrollIntoView({ behavior: "smooth", block: "start" })
+            }, 100)
+        }
+    }, [searchParams])
     const [programFilter, setProgramFilter] = useState<"ALL" | ProgramCode>("ALL")
     const [typeFilter, setTypeFilter] = useState<"ALL" | "THEORY" | "PRACTICAL">("ALL")
     const [searchQuery, setSearchQuery] = useState("")
