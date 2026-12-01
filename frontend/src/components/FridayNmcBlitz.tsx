@@ -16,21 +16,58 @@ interface BlitzQuestion {
 }
 
 const GHANA_NURSING_COLLEGES: CollegeStanding[] = [
+    // Greater Accra
     { college: "Korle Bu NMTC", region: "Greater Accra", activeCandidates: 164, baseAccuracy: 85 },
-    { college: "Kumasi NMTC (KATH)", region: "Ashanti", activeCandidates: 152, baseAccuracy: 83 },
-    { college: "Holy Family NMTC, Berekum", region: "Bono", activeCandidates: 118, baseAccuracy: 82 },
-    { college: "NMTC Tamale", region: "Northern", activeCandidates: 124, baseAccuracy: 81 },
-    { college: "37 Military Hospital Nursing & Midwifery College", region: "Greater Accra", activeCandidates: 110, baseAccuracy: 81 },
-    { college: "NMTC Cape Coast", region: "Central", activeCandidates: 105, baseAccuracy: 80 },
+    { college: "37 Military Hospital NMTC", region: "Greater Accra", activeCandidates: 110, baseAccuracy: 81 },
     { college: "Pantang Nurses Training College", region: "Greater Accra", activeCandidates: 94, baseAccuracy: 79 },
-    { college: "Sunyani NMTC", region: "Bono", activeCandidates: 91, baseAccuracy: 79 },
-    { college: "NMTC Ho", region: "Volta", activeCandidates: 88, baseAccuracy: 78 },
-    { college: "NMTC Koforidua", region: "Eastern", activeCandidates: 86, baseAccuracy: 78 },
-    { college: "NMTC Bolgatanga", region: "Upper East", activeCandidates: 79, baseAccuracy: 77 },
-    { college: "Midwifery Training School, Kumasi", region: "Ashanti", activeCandidates: 75, baseAccuracy: 80 },
+    { college: "Ridge (Greater Accra Regional) NMTC", region: "Greater Accra", activeCandidates: 88, baseAccuracy: 79 },
+    { college: "Tema General Hospital NMTC", region: "Greater Accra", activeCandidates: 76, baseAccuracy: 78 },
+    // Ashanti
+    { college: "Kumasi NMTC (KATH)", region: "Ashanti", activeCandidates: 152, baseAccuracy: 83 },
+    { college: "Midwifery Training School, Kumasi", region: "Ashanti", activeCandidates: 82, baseAccuracy: 80 },
+    { college: "NMTC Mampong-Ashanti", region: "Ashanti", activeCandidates: 74, baseAccuracy: 78 },
+    { college: "Agogo Presbyterian NMTC", region: "Ashanti", activeCandidates: 79, baseAccuracy: 80 },
+    { college: "NMTC Tepa", region: "Ashanti", activeCandidates: 64, baseAccuracy: 76 },
+    { college: "Offinso Midwifery Training School", region: "Ashanti", activeCandidates: 58, baseAccuracy: 76 },
+    // Bono, Bono East & Ahafo
+    { college: "Holy Family NMTC, Berekum", region: "Bono", activeCandidates: 122, baseAccuracy: 83 },
+    { college: "Sunyani NMTC", region: "Bono", activeCandidates: 96, baseAccuracy: 80 },
+    { college: "NMTC Seikwa", region: "Bono", activeCandidates: 61, baseAccuracy: 76 },
+    { college: "Holy Family NMTC, Techiman", region: "Bono East", activeCandidates: 84, baseAccuracy: 79 },
+    { college: "Kintampo College of Health & Well-Being", region: "Bono East", activeCandidates: 92, baseAccuracy: 80 },
+    { college: "Goaso Midwifery Training School", region: "Ahafo", activeCandidates: 59, baseAccuracy: 76 },
+    { college: "NMTC Dadiesoaba", region: "Ahafo", activeCandidates: 54, baseAccuracy: 75 },
+    // Central
+    { college: "NMTC Cape Coast", region: "Central", activeCandidates: 105, baseAccuracy: 80 },
+    { college: "Ankaful Psychiatric Nurses Training College", region: "Central", activeCandidates: 86, baseAccuracy: 79 },
+    { college: "Winneba Community Health NMTC", region: "Central", activeCandidates: 78, baseAccuracy: 78 },
     { college: "NMTC Dunkwa-on-Offin", region: "Central", activeCandidates: 68, baseAccuracy: 76 },
-    { college: "NMTC Oda", region: "Eastern", activeCandidates: 64, baseAccuracy: 76 },
-    { college: "NMTC Tepa", region: "Ashanti", activeCandidates: 62, baseAccuracy: 75 },
+    // Eastern
+    { college: "NMTC Koforidua", region: "Eastern", activeCandidates: 89, baseAccuracy: 79 },
+    { college: "Atibie NMTC (Kwahu)", region: "Eastern", activeCandidates: 73, baseAccuracy: 78 },
+    { college: "NMTC Oda", region: "Eastern", activeCandidates: 66, baseAccuracy: 76 },
+    { college: "Holy Family NMTC, Nkawkaw", region: "Eastern", activeCandidates: 71, baseAccuracy: 77 },
+    // Volta & Oti
+    { college: "NMTC Ho", region: "Volta", activeCandidates: 91, baseAccuracy: 79 },
+    { college: "Midwifery Training School, Hohoe", region: "Volta", activeCandidates: 67, baseAccuracy: 77 },
+    { college: "NMTC Keta", region: "Volta", activeCandidates: 63, baseAccuracy: 76 },
+    { college: "Jasikan Midwifery Training School", region: "Oti", activeCandidates: 52, baseAccuracy: 75 },
+    // Northern, Savannah & North East
+    { college: "NMTC Tamale", region: "Northern", activeCandidates: 126, baseAccuracy: 81 },
+    { college: "Yendi College of Health Sciences", region: "Northern", activeCandidates: 72, baseAccuracy: 77 },
+    { college: "Damongo NMTC", region: "Savannah", activeCandidates: 61, baseAccuracy: 76 },
+    { college: "Nalerigu College of Nursing & Midwifery", region: "North East", activeCandidates: 77, baseAccuracy: 78 },
+    // Upper East & Upper West
+    { college: "NMTC Bolgatanga", region: "Upper East", activeCandidates: 83, baseAccuracy: 78 },
+    { college: "Bawku Presbyterian NMTC", region: "Upper East", activeCandidates: 74, baseAccuracy: 78 },
+    { college: "Navrongo Community Health NMTC", region: "Upper East", activeCandidates: 69, baseAccuracy: 77 },
+    { college: "NMTC Wa", region: "Upper West", activeCandidates: 81, baseAccuracy: 78 },
+    { college: "Jirapa NMTC", region: "Upper West", activeCandidates: 76, baseAccuracy: 78 },
+    { college: "Lawra NMTC", region: "Upper West", activeCandidates: 58, baseAccuracy: 75 },
+    // Western & Western North
+    { college: "Sekondi NMTC", region: "Western", activeCandidates: 87, baseAccuracy: 79 },
+    { college: "Tarkwa Midwifery Training School", region: "Western", activeCandidates: 65, baseAccuracy: 77 },
+    { college: "Sefwi Wiawso NMTC", region: "Western North", activeCandidates: 62, baseAccuracy: 76 },
 ]
 
 const BLITZ_DRILL_QUESTIONS: BlitzQuestion[] = [
@@ -130,6 +167,9 @@ export default function FridayNmcBlitz() {
         return saved.includes("Yamfo") ? "Holy Family NMTC, Berekum" : saved
     })
     const [regionFilter, setRegionFilter] = useState<string>("ALL")
+    const [schoolPickerOpen, setSchoolPickerOpen] = useState(false)
+    const [schoolQuery, setSchoolQuery] = useState("")
+    const [showAllStandings, setShowAllStandings] = useState(false)
     const [blitzActive, setBlitzActive] = useState(false)
     const [qIndex, setQIndex] = useState(0)
     const [selectedOpt, setSelectedOpt] = useState<number | null>(null)
@@ -284,23 +324,23 @@ export default function FridayNmcBlitz() {
                             ))}
                         </select>
 
-                        <select
-                            value={selectedCampus}
-                            onChange={(e) => handleCampusChange(e.target.value)}
-                            aria-label="Select your nursing or midwifery college"
-                            className="rounded-xl border border-gray-300 bg-gray-50 px-3 py-1.5 text-xs font-semibold text-gray-800"
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setSchoolQuery("")
+                                setSchoolPickerOpen(true)
+                            }}
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-brand-300 bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-800 hover:bg-brand-100 transition"
                         >
-                            {GHANA_NURSING_COLLEGES.map((c) => (
-                                <option key={c.college} value={c.college}>
-                                    My School: {c.college}
-                                </option>
-                            ))}
-                        </select>
+                            <span>🏫 {selectedCampus}</span>
+                            <span className="text-brand-600">Change</span>
+                        </button>
                     </div>
                 </div>
 
+                {/* Compact Top 8 Standings (with Your School pinned if outside Top 8) */}
                 <div className="divide-y divide-gray-100 rounded-xl border border-gray-200 overflow-hidden">
-                    {standings.map((row, index) => {
+                    {(showAllStandings ? standings : standings.slice(0, 8)).map((row, index) => {
                         const isMine = row.college === selectedCampus
                         return (
                             <div
@@ -333,6 +373,91 @@ export default function FridayNmcBlitz() {
                         )
                     })}
                 </div>
+
+                {standings.length > 8 && (
+                    <div className="flex items-center justify-between pt-1">
+                        <span className="text-xs text-gray-500">
+                            Showing {showAllStandings ? standings.length : 8} of {standings.length} accredited colleges
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => setShowAllStandings((prev) => !prev)}
+                            className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-bold text-brand-700 hover:bg-brand-50"
+                        >
+                            {showAllStandings ? "Show Top 8 Only ↑" : `View All ${standings.length} Colleges ↓`}
+                        </button>
+                    </div>
+                )}
+
+                {/* Searchable Region-Grouped School Picker Modal */}
+                {schoolPickerOpen && (
+                    <div
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+                        onClick={() => setSchoolPickerOpen(false)}
+                    >
+                        <div
+                            className="w-full max-w-lg rounded-2xl border border-gray-200 bg-white shadow-2xl overflow-hidden flex flex-col max-h-[82vh]"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <div className="flex items-center justify-between border-b border-gray-100 bg-brand-900 px-5 py-3.5 text-white">
+                                <div>
+                                    <p className="text-[11px] font-bold uppercase tracking-wider text-brand-200">
+                                        All 16 Regions · {GHANA_NURSING_COLLEGES.length} Colleges
+                                    </p>
+                                    <h4 className="text-base font-extrabold !text-white">Select Your Nursing / Midwifery College</h4>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => setSchoolPickerOpen(false)}
+                                    className="rounded-lg bg-white/15 px-2.5 py-1 text-xs font-bold text-white hover:bg-white/25"
+                                >
+                                    ✕
+                                </button>
+                            </div>
+                            <div className="p-3.5 border-b border-gray-100 bg-slate-50">
+                                <input
+                                    type="text"
+                                    value={schoolQuery}
+                                    onChange={(e) => setSchoolQuery(e.target.value)}
+                                    placeholder="Type college name or region (e.g. Berekum, Kumasi, Tamale, Ho)..."
+                                    autoFocus
+                                    className="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2 text-sm text-gray-900 focus:border-brand-600 focus:outline-none"
+                                />
+                            </div>
+                            <div className="flex-1 overflow-y-auto divide-y divide-gray-100">
+                                {GHANA_NURSING_COLLEGES.filter((c) => {
+                                    const q = schoolQuery.trim().toLowerCase()
+                                    return !q || c.college.toLowerCase().includes(q) || c.region.toLowerCase().includes(q)
+                                }).map((c) => {
+                                    const active = c.college === selectedCampus
+                                    return (
+                                        <button
+                                            key={c.college}
+                                            type="button"
+                                            onClick={() => {
+                                                handleCampusChange(c.college)
+                                                setSchoolPickerOpen(false)
+                                            }}
+                                            className={`w-full flex items-center justify-between px-4 py-3 text-left transition ${
+                                                active ? "bg-brand-50 text-brand-900" : "hover:bg-gray-50 text-gray-900"
+                                            }`}
+                                        >
+                                            <div>
+                                                <div className="text-sm font-bold">{c.college}</div>
+                                                <div className="text-xs text-gray-500">{c.region} Region · {c.activeCandidates} active students</div>
+                                            </div>
+                                            {active && (
+                                                <span className="rounded-full bg-brand-700 px-2.5 py-0.5 text-[11px] font-bold text-white">
+                                                    Selected
+                                                </span>
+                                            )}
+                                        </button>
+                                    )
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                )}
             </div>
         </section>
     )

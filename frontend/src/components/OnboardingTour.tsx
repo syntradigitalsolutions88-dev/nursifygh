@@ -87,10 +87,46 @@ const STEPS = [
         cta: "Open Care Plans →",
     },
     {
-        title: "Logbook, Flashcards & Study Planner",
-        badge: "Everything in 'More' + Ghana Quick Ref",
+        title: "Smart Flashcards & Rescue Deck",
+        badge: "New · Daily Study Toolkit",
         description:
-            "Track ward procedures (exportable to PDF), review spaced-repetition flashcards, count down to exams, and open Ghana Quick Reference anytime!",
+            "Flip 5-minute spaced-repetition hostel cards. Every quiz question you miss is automatically captured for targeted active recall.",
+        img: "/images/features/revision.svg",
+        path: "/dashboard?toolkit=flashcards",
+        cta: "Open Smart Flashcards →",
+    },
+    {
+        title: "Ward-Walk Audio & Offline Hostel Packs",
+        badge: "New · Zero-Data Revision",
+        description:
+            "Listen to spoken N&MC clinical pearls on your walk to the ward (0.9x–1.2x speed) or save full course packs for offline hostel study.",
+        img: "/images/features/courses.svg",
+        path: "/dashboard?toolkit=audio_offline",
+        cta: "Open Ward Audio & Offline →",
+    },
+    {
+        title: "6-Programme Diagrams & 10-Min OSCE Timer",
+        badge: "New · Clinical Practical Workbench",
+        description:
+            "Study labelled clinical diagrams across all 6 programmes, build NANDA-I care plans, and drill OSCE checklists against a 10-minute timer.",
+        img: "/images/features/clinicals.svg",
+        path: "/theory-practical?tool=diagrams",
+        cta: "Open Clinical Diagrams →",
+    },
+    {
+        title: "WHO Partograph & Friday Night NMC Blitz",
+        badge: "New · Labour Ward & College Standings",
+        description:
+            "Plot cervical dilatation against Alert/Action lines, check paediatric mg/kg doses, and sprint for your nursing college in the 3-min NMC Blitz!",
+        img: "/images/features/leaderboard.svg",
+        path: "/leaderboard?blitz=1",
+        cta: "Join Friday NMC Blitz →",
+    },
+    {
+        title: "Study Planner & Ghana Pocket Reference",
+        badge: "Everything in 'More' + Legal & EPI Guide",
+        description:
+            "Count down to exam day, log ward procedures for PDF export, and tap 'Ghana Quick Ref' anytime for Health Acts, EPI schedules, and antidotes.",
         img: "/images/features/planner.svg",
         path: "/study-planner",
         cta: "Open Study Planner →",
