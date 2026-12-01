@@ -319,6 +319,10 @@ export default function DashboardPage() {
 
                 <WeakAreasCard />
 
+                <div className="mb-6">
+                    <StudentStudyHub />
+                </div>
+
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div className="lg:col-span-2 space-y-6">
                         {lastAttempt ? (
@@ -480,9 +484,7 @@ export default function DashboardPage() {
                 </div>
             </div>
 
-                <div className="mt-6">
-                    <StudentStudyHub />
-                </div>
+
 
             <GhanaQuickRefDrawer open={quickRefOpen} onClose={() => setQuickRefOpen(false)} />
         </AppShell>

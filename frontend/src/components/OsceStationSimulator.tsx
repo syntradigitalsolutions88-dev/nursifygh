@@ -232,7 +232,7 @@ export default function OsceStationSimulator() {
                         onClick={() => selectStation(s.id)}
                         className={`rounded-xl border px-3 py-2 text-left text-xs transition ${
                             s.id === station.id
-                                ? "border-brand-primary bg-brand-primary text-white font-semibold"
+                                ? "border-brand-primary bg-brand-700 hover:bg-brand-800 text-white font-semibold"
                                 : "border-border bg-white text-on-surface hover:bg-surface-subtle"
                         }`}
                     >
@@ -248,7 +248,7 @@ export default function OsceStationSimulator() {
             <div className="rounded-2xl border border-border bg-white p-5 shadow-sm space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
                     <div>
-                        <span className="inline-block rounded-full bg-brand-primary/10 px-2.5 py-0.5 text-xs font-bold text-brand-primary">
+                        <span className="inline-block rounded-full bg-brand-700 hover:bg-brand-800/10 px-2.5 py-0.5 text-xs font-bold text-brand-primary">
                             {station.programs}
                         </span>
                         <h3 className="mt-1 text-base font-bold text-on-surface">{station.title}</h3>
@@ -268,7 +268,7 @@ export default function OsceStationSimulator() {
                             <button
                                 type="button"
                                 onClick={() => setRunning((r) => !r)}
-                                className="rounded-lg bg-brand-primary px-3 py-1.5 text-xs font-semibold text-white hover:opacity-95"
+                                className="rounded-lg bg-brand-700 hover:bg-brand-800 px-3 py-1.5 text-xs font-semibold text-white hover:opacity-95"
                             >
                                 {running ? "Pause" : "Start"}
                             </button>
@@ -336,7 +336,7 @@ export default function OsceStationSimulator() {
                     <button
                         type="button"
                         onClick={() => setSubmitted(true)}
-                        className="rounded-xl bg-brand-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:opacity-95"
+                        className="rounded-xl bg-brand-700 hover:bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:opacity-95"
                     >
                         Grade OSCE Station
                     </button>

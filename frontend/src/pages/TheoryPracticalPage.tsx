@@ -1,3 +1,4 @@
+import PaywallGate from "../components/PaywallGate"
 import { useSearchParams } from "react-router-dom"
 import { useEffect, useMemo, useState } from "react"
 import { Link } from "react-router-dom"
@@ -227,7 +228,7 @@ export default function TheoryPracticalPage() {
         if (tool === "diagrams" || tool === "careplan" || tool === "osce") {
             setActiveToolTab(tool)
             setTimeout(() => {
-                document.getElementById("clinical-practical-workbench")?.scrollIntoView({ behavior: "smooth", block: "start" })
+                document.getElementById("practical-workbench")?.scrollIntoView({ behavior: "smooth", block: "start" })
             }, 100)
         }
     }, [searchParams])
@@ -516,6 +517,7 @@ export default function TheoryPracticalPage() {
 
     return (
         <AppShell>
+            <PaywallGate feature="Theory & Practical OSCE Simulator" description="Practice structured N&MC theory questions, OSCE checklists, clinical diagrams, and NANDA-I care plans with instant AI grading.">
             <div className="mx-auto max-w-4xl space-y-5 pb-16">
                 {/* Header & Exam Clock */}
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
@@ -1251,6 +1253,7 @@ export default function TheoryPracticalPage() {
                         {activeToolTab === "osce" && <OsceStationSimulator />}
                     </div>
                 </div>
+            </PaywallGate>
         </AppShell>
     )
 }

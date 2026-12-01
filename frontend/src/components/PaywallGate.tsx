@@ -9,11 +9,16 @@ interface PaywallGateProps {
 }
 
 const PASS_HIGHLIGHTS = [
-    "6,000+ NMC Questions & Rationales (RGN · RM · RPN · CHN)",
-    "Unlimited 60-Minute Timed CBT Mock Simulations",
-    "24/7 Chief AI Nursing & Science Tutor",
-    "AI NANDA Care Plans & NMC Licensure Print Format",
-    "Interactive Ward Case Studies & Clinical Logbook",
+    "All 6 N&MC Programmes (RGN · RM · RPN · CHN · NAC · NAP) across Levels 100–300",
+    "Unlimited 60-Minute Timed CBT Mock Exams & Scenario Rationales",
+    "Theory & Practical OSCE Simulator with AI Semantic Examiner Grading",
+    "Spaced-Repetition Smart Flashcards & Missed-Question Rescue Deck",
+    "Ward-Walk Audio Study Mode & Offline Hostel Course Packs",
+    "6-Programme Clinical Diagram Atlas & 10-Minute OSCE Station Timer",
+    "Interactive NANDA-I Care Plan Builder & 12-Skill Ward Competency Logbook",
+    "WHO Partograph Plotter & IV Drip / Paediatric mg/kg Dosage Lab",
+    "Friday Night NMC Blitz & Ghana Nursing College Leaderboard",
+    "24/7 Chief AI Nursing & Science Tutor (Photo Solver + Voice)",
 ]
 
 export default function PaywallGate({ feature, description, children }: PaywallGateProps) {
