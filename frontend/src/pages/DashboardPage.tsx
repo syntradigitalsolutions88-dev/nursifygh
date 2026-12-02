@@ -2,12 +2,14 @@ import { Link } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
 
-import { getQuizHistory, listCourses } from "../api/courses"
+import { getDailyReviewQueue, getQuizHistory, listCourses } from "../api/courses"
 import { useAuth } from "../contexts/AuthContext"
 import AppShell from "../components/shell/AppShell"
 import Button from "../components/ui/Button"
+import ExamCountdown from "../components/ExamCountdown"
 import GhanaQuickRefDrawer from "../components/GhanaQuickRefDrawer"
 import PwaInstallPrompt from "../components/PwaInstallPrompt"
+import StudentStudyHub from "../components/StudentStudyHub"
 import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
 
 function getGreeting(): string {
@@ -71,6 +73,12 @@ export default function DashboardPage() {
         enabled: !!user?.has_active_subscription,
     })
 
+    const { data: reviewData } = useQuery({
+        queryKey: ["daily-review-queue"],
+        queryFn: () => getDailyReviewQueue(10),
+        enabled: !!user,
+    })
+
     if (!user) return null
 
     const firstName = user.full_name.split(" ")[0]
@@ -88,6 +96,12 @@ export default function DashboardPage() {
             : 0
     const lastAttempt = history?.[0]
 
+    const dueCount = reviewData?.due_count ?? 0
+    const missedCount = reviewData?.missed_questions_count ?? 0
+    const dueCardsCount = reviewData?.due_flashcards_count ?? 0
+    const streakDays = reviewData?.streak_days ?? 0
+    const topCourseId = reviewData?.recommended_course_id
+
     const myLevelCourses = (allCourses || []).filter(
         (c) =>
             String(c.program).toUpperCase() === String(user.program).toUpperCase() &&
@@ -103,13 +117,15 @@ export default function DashboardPage() {
 
     return (
         <AppShell>
-            <div className="max-w-4xl mx-auto space-y-5 pb-12">
+            <div className="max-w-5xl mx-auto space-y-5 pb-12">
                 <PwaInstallPrompt />
 
                 {/* Minimal Staff Bar (Only visible to Admin) */}
                 {isStaff && (
                     <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs shadow-2xs">
-                        <span className="font-semibold text-slate-500">Admin</span>
+                        <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
+                            Admin Workspace
+                        </span>
                         <div className="flex items-center gap-2">
                             <Link
                                 to="/admin-control"
@@ -127,100 +143,135 @@ export default function DashboardPage() {
                     </div>
                 )}
 
-                {/* Clean Editorial Header */}
-                <header className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xs space-y-5">
-                    <div className="flex items-start justify-between gap-3">
-                        <div>
-                            <p className="text-xs font-medium text-slate-500">
-                                {getGreeting()} • {formatProgram(user.program)}
-                            </p>
-                            <h1 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-                                {firstName}
-                            </h1>
-                            <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-md bg-teal-50 border border-teal-200/80 px-2.5 py-0.5 text-xs font-semibold text-teal-800">
-                                <span className="h-1.5 w-1.5 rounded-full bg-teal-600" />
-                                {user.level_display}
+                {/* Modern Layered Clinical-Teal Hero Card */}
+                <header className="rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/60 p-5 sm:p-7 shadow-sm relative overflow-hidden">
+                    <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-teal-400/10 blur-2xl" />
+
+                    <div className="relative z-10 space-y-5">
+                        {/* Identity & Utility Pills */}
+                        <div className="flex items-start justify-between gap-3">
+                            <div>
+                                <div className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-emerald-200/80 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 shadow-2xs">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                                    {formatProgram(user.program)} • {user.level_display}
+                                </div>
+                                <p className="mt-2 text-xs font-medium text-slate-500">
+                                    {getGreeting()},
+                                </p>
+                                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
+                                    {firstName}
+                                </h1>
+                            </div>
+
+                            <div className="flex items-center gap-2 shrink-0">
+                                <button
+                                    type="button"
+                                    onClick={() => setQuickRefOpen(true)}
+                                    className="rounded-xl border border-emerald-200 bg-white/90 hover:bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900 shadow-2xs transition-colors"
+                                >
+                                    Quick Ref
+                                </button>
+                                <Link
+                                    to="/profile"
+                                    className="rounded-xl border border-slate-200 bg-white/90 hover:bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 shadow-2xs transition-colors"
+                                >
+                                    Profile
+                                </Link>
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-2 shrink-0">
-                            <button
-                                type="button"
-                                onClick={() => setQuickRefOpen(true)}
-                                className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors"
-                            >
-                                Quick Ref
-                            </button>
-                            <Link
-                                to="/profile"
-                                className="rounded-lg border border-slate-200 bg-white hover:bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors"
-                            >
-                                Profile
-                            </Link>
-                        </div>
-                    </div>
-
-                    {/* Unified 3-Metric Strip */}
-                    <div className="grid grid-cols-3 divide-x divide-slate-200 rounded-xl border border-slate-200 bg-slate-50/70 py-3">
-                        <div className="px-3 sm:px-4">
-                            <p className="text-[11px] font-medium text-slate-500">Readiness</p>
-                            <p className="mt-0.5 text-xl sm:text-2xl font-bold text-slate-900">
-                                {readinessScore}
-                                <span className="text-xs font-semibold text-slate-400">%</span>
-                            </p>
-                        </div>
-                        <div className="px-3 sm:px-4">
-                            <p className="text-[11px] font-medium text-slate-500">Avg. Score</p>
-                            <p className="mt-0.5 text-xl sm:text-2xl font-bold text-teal-700">
-                                {averageScore}
-                                <span className="text-xs font-semibold text-teal-500">%</span>
-                            </p>
-                        </div>
-                        <div className="px-3 sm:px-4">
-                            <p className="text-[11px] font-medium text-slate-500">Quizzes</p>
-                            <p className="mt-0.5 text-xl sm:text-2xl font-bold text-slate-900">
-                                {totalAttempts}
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* Focused Primary Action Row */}
-                    {user.has_active_subscription && (
-                        <div className="flex flex-col sm:flex-row gap-2.5">
-                            {lastAttempt ? (
-                                <Link
-                                    to={`/quizzes/${lastAttempt.course_id}`}
-                                    className="flex-1 rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-3 text-white transition-colors flex items-center justify-between gap-3"
-                                >
-                                    <div className="min-w-0">
-                                        <p className="text-[11px] font-medium text-teal-100">
-                                            Continue • {lastAttempt.course_code} ({lastAttempt.score_percentage}%)
-                                        </p>
-                                        <p className="text-sm font-bold truncate">
-                                            {lastAttempt.course_title}
-                                        </p>
-                                    </div>
-                                    <span className="text-xs font-bold shrink-0 bg-white/15 px-2.5 py-1 rounded-lg">
-                                        Resume →
+                        {/* Centerpiece Readiness Ring + Live Metrics */}
+                        <div className="rounded-2xl border border-emerald-100 bg-white/90 backdrop-blur-xs p-4 shadow-2xs flex items-center justify-between gap-4">
+                            <div className="flex items-center gap-3.5">
+                                <div className="relative h-16 w-16 shrink-0">
+                                    <svg className="h-full w-full -rotate-90" viewBox="0 0 36 36">
+                                        <path
+                                            className="text-slate-100"
+                                            strokeWidth="3.8"
+                                            stroke="currentColor"
+                                            fill="none"
+                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                        />
+                                        <path
+                                            className="text-teal-600 transition-all duration-700 ease-out"
+                                            strokeDasharray={`${readinessScore}, 100`}
+                                            strokeWidth="3.8"
+                                            strokeLinecap="round"
+                                            stroke="currentColor"
+                                            fill="none"
+                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                        />
+                                    </svg>
+                                    <span className="absolute inset-0 flex items-center justify-center text-sm font-black text-slate-900">
+                                        {readinessScore}%
                                     </span>
-                                </Link>
-                            ) : (
-                                <Link
-                                    to="/courses"
-                                    className="flex-1 rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-3 text-center text-sm font-bold text-white transition-colors"
-                                >
-                                    Start {user.level_display} Quiz →
-                                </Link>
-                            )}
+                                </div>
+                                <div>
+                                    <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
+                                        Exam Readiness
+                                    </p>
+                                    <p className="text-xs text-slate-500 mt-0.5">
+                                        {totalAttempts > 0
+                                            ? `${totalAttempts} quizzes completed`
+                                            : "Take a quiz to build score"}
+                                    </p>
+                                </div>
+                            </div>
 
-                            <Link
-                                to="/cbt-simulator"
-                                className="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-4 py-3 text-center text-sm font-semibold text-slate-800 transition-colors shrink-0 flex items-center justify-center"
-                            >
-                                60-Q CBT Mock
-                            </Link>
+                            <div className="flex items-center gap-4 sm:gap-6 border-l border-slate-100 pl-4">
+                                <div>
+                                    <p className="text-[11px] font-semibold text-slate-500">Avg. Score</p>
+                                    <p className="text-lg sm:text-xl font-black text-slate-900">
+                                        {averageScore}%
+                                    </p>
+                                </div>
+                                <div>
+                                    <p className="text-[11px] font-semibold text-slate-500">Streak</p>
+                                    <p className="text-lg sm:text-xl font-black text-amber-600">
+                                        {streakDays}d
+                                    </p>
+                                </div>
+                            </div>
                         </div>
-                    )}
+
+                        {/* Primary Study Action Row */}
+                        {user.has_active_subscription && (
+                            <div className="flex flex-col sm:flex-row gap-2.5">
+                                {lastAttempt ? (
+                                    <Link
+                                        to={`/quizzes/${lastAttempt.course_id}`}
+                                        className="flex-1 rounded-2xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 px-4 py-3.5 text-white shadow-sm transition-all flex items-center justify-between gap-3"
+                                    >
+                                        <div className="min-w-0">
+                                            <p className="text-[11px] font-semibold text-emerald-100">
+                                                Continue • {lastAttempt.course_code} ({lastAttempt.score_percentage}%)
+                                            </p>
+                                            <p className="text-sm font-bold truncate">
+                                                {lastAttempt.course_title}
+                                            </p>
+                                        </div>
+                                        <span className="text-xs font-extrabold shrink-0 bg-white/15 px-3 py-1.5 rounded-xl">
+                                            Resume →
+                                        </span>
+                                    </Link>
+                                ) : (
+                                    <Link
+                                        to="/courses"
+                                        className="flex-1 rounded-2xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 px-4 py-3.5 text-center text-sm font-extrabold text-white shadow-sm transition-all"
+                                    >
+                                        Start {user.level_display} Quiz →
+                                    </Link>
+                                )}
+
+                                <Link
+                                    to="/cbt-simulator"
+                                    className="rounded-2xl border border-emerald-200 bg-white hover:bg-emerald-50/70 px-4 py-3.5 text-center text-sm font-extrabold text-emerald-950 shadow-2xs transition-colors shrink-0 flex items-center justify-center"
+                                >
+                                    60-Q CBT Mock
+                                </Link>
+                            </div>
+                        )}
+                    </div>
                 </header>
 
                 {/* Trial / Expiry Alert (Only shown when <= 7 days remaining) */}
@@ -238,7 +289,7 @@ export default function DashboardPage() {
 
                             return (
                                 <div
-                                    className={`rounded-xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                                    className={`rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                                         isUrgent
                                             ? "border-red-200 bg-red-50 text-red-900"
                                             : "border-amber-200 bg-amber-50 text-amber-950"
@@ -274,7 +325,7 @@ export default function DashboardPage() {
 
                 {/* Expired Subscription Prompt */}
                 {!user.has_active_subscription && (
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
+                    <div className="rounded-2xl border border-slate-200 bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
                         <div>
                             <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
                                 Semester Pass • GHS 30
@@ -292,20 +343,67 @@ export default function DashboardPage() {
                     </div>
                 )}
 
-                {/* Your Level Courses (Compact Scannable List) */}
+                {/* Compact Active Recall + Exam Countdown Row */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3">
+                        <div>
+                            <div className="flex items-center justify-between gap-2">
+                                <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+                                    Active Recall Queue
+                                </span>
+                                <span className="text-xs font-bold text-slate-500">
+                                    {dueCount} due
+                                </span>
+                            </div>
+                            <h2 className="mt-2 text-base font-bold text-slate-900">
+                                {dueCount > 0
+                                    ? `${missedCount} missed Qs • ${dueCardsCount} due cards`
+                                    : "All caught up on missed questions!"}
+                            </h2>
+                            <p className="text-xs text-slate-500 mt-0.5">
+                                Missed questions stay queued until you master them.
+                            </p>
+                        </div>
+
+                        <div className="flex items-center gap-2 pt-1">
+                            {topCourseId ? (
+                                <Link
+                                    to={`/quizzes/${topCourseId}?mode=review&limit=5`}
+                                    className="rounded-xl bg-teal-700 hover:bg-teal-800 px-3.5 py-2 text-xs font-bold text-white transition-colors"
+                                >
+                                    Drill Weakest (5 Qs) →
+                                </Link>
+                            ) : (
+                                <Link
+                                    to="/courses"
+                                    className="rounded-xl bg-teal-700 hover:bg-teal-800 px-3.5 py-2 text-xs font-bold text-white transition-colors"
+                                >
+                                    Start 5-Q Warmup →
+                                </Link>
+                            )}
+                        </div>
+                    </div>
+
+                    <ExamCountdown />
+                </div>
+
+                {/* Student Studio: Ward Walk Audio, Smart Flashcards & Campus Pulse */}
+                <StudentStudyHub />
+
+                {/* Your Level Courses (Strictly filtered to user's Program & Level) */}
                 {user.has_active_subscription && myLevelCourses.length > 0 && (
-                    <section className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
+                    <section className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
                         <div className="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <h2 className="text-base font-bold text-slate-900">
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                    Your Curriculum
+                                </span>
+                                <h2 className="text-base sm:text-lg font-bold text-slate-900">
                                     {user.level_display} Courses
                                 </h2>
-                                <p className="text-xs text-slate-500">
-                                    {formatProgram(user.program)} • {myLevelCourses.length} courses
-                                </p>
                             </div>
 
-                            <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-0.5">
+                            <div className="flex items-center gap-1 rounded-xl bg-slate-100 p-1">
                                 {[
                                     { key: "ALL", label: "All" },
                                     { key: "1", label: "Sem 1" },
@@ -315,7 +413,7 @@ export default function DashboardPage() {
                                         key={tab.key}
                                         type="button"
                                         onClick={() => setCourseSemFilter(tab.key as "ALL" | "1" | "2")}
-                                        className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
+                                        className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
                                             courseSemFilter === tab.key
                                                 ? "bg-white text-slate-900 shadow-2xs"
                                                 : "text-slate-600 hover:text-slate-900"
@@ -327,33 +425,31 @@ export default function DashboardPage() {
                             </div>
                         </div>
 
-                        <div className="divide-y divide-slate-100">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-px sm:bg-slate-100">
                             {filteredMyCourses.slice(0, 4).map((course) => (
                                 <Link
                                     key={course.id}
                                     to={`/quizzes/${course.id}`}
-                                    className="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-slate-50 transition-colors"
+                                    className="bg-white flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-emerald-50/40 transition-colors"
                                 >
                                     <div className="min-w-0">
                                         <div className="flex items-center gap-2">
-                                            <span className="text-xs font-bold text-teal-700">
+                                            <span className="rounded bg-teal-50 px-1.5 py-0.5 text-[11px] font-bold text-teal-800">
                                                 {course.code}
                                             </span>
                                             <span className="text-[11px] text-slate-400">
-                                                • {course.semester_display}
+                                                {course.semester_display}
                                             </span>
                                         </div>
-                                        <p className="text-sm font-semibold text-slate-900 truncate mt-0.5">
+                                        <p className="text-sm font-semibold text-slate-900 truncate mt-1">
                                             {course.title}
                                         </p>
                                     </div>
-                                    <div className="flex items-center gap-3 shrink-0">
-                                        <span className="text-xs text-slate-500 hidden sm:inline">
+                                    <div className="flex items-center gap-2 shrink-0">
+                                        <span className="text-[11px] font-medium text-slate-500">
                                             {course.question_count} Qs
                                         </span>
-                                        <span className="text-xs font-bold text-teal-700">
-                                            Practice →
-                                        </span>
+                                        <span className="text-xs font-bold text-teal-700">→</span>
                                     </div>
                                 </Link>
                             ))}
@@ -361,21 +457,21 @@ export default function DashboardPage() {
 
                         <div className="px-5 py-3 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between">
                             <span className="text-xs text-slate-500">
-                                Showing {Math.min(4, filteredMyCourses.length)} of {filteredMyCourses.length}
+                                {formatProgram(user.program)}
                             </span>
                             <Link
                                 to="/courses"
                                 className="text-xs font-bold text-teal-700 hover:text-teal-900"
                             >
-                                All {myLevelCourses.length} courses →
+                                View all {myLevelCourses.length} courses →
                             </Link>
                         </div>
                     </section>
                 )}
 
-                {/* Recent Quiz Activity (Clean 3-Row Card) */}
+                {/* Recent Quiz Scores (Clean 3-Row Card) */}
                 {history && history.length > 0 && (
-                    <section className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
+                    <section className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
                         <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
                             <h2 className="text-sm font-bold text-slate-900">Recent Scores</h2>
                             <Link to="/courses" className="text-xs font-semibold text-teal-700 hover:underline">
@@ -403,7 +499,7 @@ export default function DashboardPage() {
                                             </p>
                                         </div>
                                         <span
-                                            className={`shrink-0 rounded-md px-2 py-0.5 text-xs font-bold ${
+                                            className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold ${
                                                 passed
                                                     ? "bg-emerald-50 text-emerald-700"
                                                     : "bg-red-50 text-red-600"
@@ -420,19 +516,19 @@ export default function DashboardPage() {
 
                 {/* Subtle Student Referral Strip */}
                 {!user.is_ambassador && !hideAmbassadorBanner && (
-                    <div className="rounded-2xl border border-slate-200 bg-white px-5 py-4 flex items-center justify-between gap-3 shadow-2xs">
+                    <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50/70 to-white px-5 py-4 flex items-center justify-between gap-3 shadow-2xs">
                         <div className="min-w-0">
                             <p className="text-sm font-bold text-slate-900">
                                 Earn GHS 5.00 per referred classmate
                             </p>
-                            <p className="text-xs text-slate-500 truncate">
+                            <p className="text-xs text-slate-600 truncate">
                                 Share your NursifyGH invite link with your study group.
                             </p>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
                             <Link
                                 to="/ambassador"
-                                className="rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800"
+                                className="rounded-xl bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-bold text-white"
                             >
                                 Get Link
                             </Link>
