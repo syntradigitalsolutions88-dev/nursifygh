@@ -19,26 +19,26 @@ interface NavItem {
     end?: boolean
 }
 
-function DashboardIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg> }
-function CoursesIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg> }
-function TrophyIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg> }
-function ClinicalsIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg> }
-function CarePlansIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" /></svg> }
-function TheoryOsceIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" /></svg> }
-function LibraryIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" /></svg> }
-function SubmissionsIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg> }
-function ProfileIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM5.001 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg> }
-function AmbassadorIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg> }
-function HelpIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" /></svg> }
+function DashboardIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg> }
+function CoursesIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg> }
+function TrophyIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg> }
+function ClinicalsIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg> }
+function CarePlansIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" /></svg> }
+function TheoryOsceIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" /></svg> }
+function LibraryIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" /></svg> }
+function SubmissionsIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg> }
+function ProfileIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM5.001 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg> }
+function AmbassadorIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg> }
+function HelpIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" /></svg> }
 function SubscribeIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" /></svg> }
-function RevisionIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg> }
-function CasesIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg> }
-function PharmaIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg> }
-function AnalyticsIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg> }
-function PlannerIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg> }
-function SimulatorIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> }
-function TutorIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /><path d="M12 8v4M10 10h4" /></svg> }
-function BellIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg> }
+function RevisionIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg> }
+function CasesIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg> }
+function PharmaIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg> }
+function AnalyticsIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg> }
+function PlannerIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg> }
+function SimulatorIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> }
+function TutorIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /><path d="M12 8v4M10 10h4" /></svg> }
+function BellIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg> }
 
 const sidebarGroups: Array<{ title: string; items: NavItem[] }> = [
     {
@@ -378,79 +378,63 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
             {/* MOBILE NAV & ORGANIZED STUDY TOOLS DRAWER - HIDDEN ON PRINT */}
             {moreOpen && (
-                <div className="lg:hidden fixed inset-0 z-40 print:hidden">
-                    <div className="fixed inset-0 bg-black/40" onClick={() => setMoreOpen(false)} />
-                    <div className="fixed bottom-16 inset-x-0 z-50 rounded-t-2xl border-t border-border bg-white p-4 shadow-2xl max-h-[78vh] overflow-y-auto space-y-4">
-                        <div className="flex items-center justify-between pb-2.5 border-b border-border">
+                <div
+                    className="lg:hidden fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-[1px] flex flex-col justify-end print:hidden"
+                    onClick={() => setMoreOpen(false)}
+                >
+                    <div
+                        className="rounded-t-3xl bg-white px-4 pt-3 pb-24 max-h-[82vh] overflow-y-auto shadow-2xl border-t border-slate-200 space-y-4"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="mx-auto h-1.5 w-12 rounded-full bg-slate-200" />
+                        <div className="flex items-center justify-between">
                             <div>
-                                <p className="text-sm font-bold text-on-surface">Clinical &amp; Study Tools</p>
-                                <p className="text-[11px] text-on-surface-muted">Quick access to ward, revision &amp; progress features</p>
+                                <h3 className="text-base font-extrabold text-slate-900">
+                                    Clinical &amp; Study Tools
+                                </h3>
+                                <p className="text-xs text-slate-500">
+                                    Ward practice, revision &amp; account tools
+                                </p>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => setMoreOpen(false)}
-                                className="rounded-lg bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-on-surface-muted hover:text-on-surface"
+                                className="rounded-xl bg-slate-100 hover:bg-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700"
                             >
                                 Close
                             </button>
                         </div>
 
                         <div>
-                            <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                                New Study &amp; Ward Tools
-                            </p>
-                            <div className="grid grid-cols-2 gap-2.5">
-                                {[
-                                    { label: "Smart Flashcards", to: "/dashboard?toolkit=flashcards", img: "/images/features/revision.svg", cardBg: "bg-emerald-50/80 border-emerald-200" },
-                                    { label: "Ward Audio & Offline", to: "/dashboard?toolkit=audio_offline", img: "/images/features/courses.svg", cardBg: "bg-sky-50/80 border-sky-200" },
-                                    { label: "Campus Pulse & Share", to: "/dashboard?toolkit=campus_pulse", img: "/images/features/leaderboard.svg", cardBg: "bg-amber-50/80 border-amber-200" },
-                                    { label: "Clinical Diagrams", to: "/theory-practical?tool=diagrams", img: "/images/features/cases.svg", cardBg: "bg-indigo-50/80 border-indigo-200" },
-                                    { label: "Care Plan & Logbook", to: "/theory-practical?tool=careplan", img: "/images/features/careplans.svg", cardBg: "bg-teal-50/80 border-teal-200" },
-                                    { label: "10-Min OSCE Timer", to: "/theory-practical?tool=osce", img: "/images/features/clinicals.svg", cardBg: "bg-rose-50/80 border-rose-200" },
-                                    { label: "Partograph & IV Lab", to: "/pharmacology?lab=partograph", img: "/images/features/pharmacology.svg", cardBg: "bg-purple-50/80 border-purple-200" },
-                                    { label: "Friday NMC Blitz", to: "/leaderboard?blitz=1", img: "/images/features/analytics.svg", cardBg: "bg-orange-50/80 border-orange-200" },
-                                ].map((tool) => (
-                                    <Link
-                                        key={tool.to}
-                                        to={tool.to}
-                                        onClick={() => setMoreOpen(false)}
-                                        className={`flex items-center gap-2 rounded-xl border ${tool.cardBg} px-2.5 py-2 text-xs font-bold text-on-surface shadow-xs hover:shadow-sm transition-all`}
-                                    >
-                                        <img src={tool.img} alt={tool.label} className="h-8 w-8 shrink-0 rounded-lg shadow-xs" />
-                                        <span className="leading-tight">{tool.label}</span>
-                                    </Link>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div>
-                            <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-brand-700">
+                            <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                                 Clinical &amp; Ward Practice
                             </p>
                             <div className="grid grid-cols-2 gap-2.5">
                                 {[
                                     { label: "Clinical Cases", to: "/cases", img: "/images/features/cases.svg", cardBg: "bg-sky-50/70 border-sky-200/80" },
-                                    { label: "Clinicals Logbook", to: "/clinicals", img: "/images/features/clinicals.svg", cardBg: "bg-teal-50/70 border-teal-200/80" },
+                                    { label: "Logbook", to: "/clinicals", img: "/images/features/clinicals.svg", cardBg: "bg-teal-50/70 border-teal-200/80" },
                                     { label: "Care Plans", to: "/careplans", img: "/images/features/careplans.svg", cardBg: "bg-emerald-50/70 border-emerald-200/80" },
-                                    { label: "Master Care Plans", to: "/library", img: "/images/features/library.svg", cardBg: "bg-violet-50/70 border-violet-200/80" },
+                                    { label: "Care Library", to: "/library", img: "/images/features/library.svg", cardBg: "bg-violet-50/70 border-violet-200/80" },
                                     { label: "Pharmacology", to: "/pharmacology", img: "/images/features/pharmacology.svg", cardBg: "bg-rose-50/70 border-rose-200/80" },
                                     { label: "Smart Revision", to: "/revision", img: "/images/features/revision.svg", cardBg: "bg-amber-50/70 border-amber-200/80" },
+                                    { label: "10-Min OSCE", to: "/theory-practical?tool=osce", img: "/images/features/clinicals.svg", cardBg: "bg-rose-50/70 border-rose-200/80" },
+                                    { label: "Ward Audio", to: "/dashboard?toolkit=audio_offline", img: "/images/features/courses.svg", cardBg: "bg-cyan-50/70 border-cyan-200/80" },
                                 ].map((tool) => (
                                     <Link
                                         key={tool.to}
                                         to={tool.to}
                                         onClick={() => setMoreOpen(false)}
-                                        className={`flex items-center gap-2.5 rounded-xl border ${tool.cardBg} px-2.5 py-2 text-xs font-bold text-on-surface shadow-xs hover:shadow-sm transition-all`}
+                                        className={`flex items-center gap-2.5 rounded-xl border ${tool.cardBg} px-3 py-2.5 text-xs font-bold text-slate-900 shadow-2xs hover:shadow-xs transition-all`}
                                     >
-                                        <img src={tool.img} alt={tool.label} className="h-9 w-9 shrink-0 rounded-lg shadow-xs" />
-                                        <span className="truncate">{tool.label}</span>
+                                        <img src={tool.img} alt={tool.label} className="h-9 w-9 shrink-0 rounded-lg" />
+                                        <span className="leading-snug">{tool.label}</span>
                                     </Link>
                                 ))}
                             </div>
                         </div>
 
                         <div>
-                            <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-on-surface-muted">
+                            <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                                 Progress, Community &amp; Account
                             </p>
                             <div className="grid grid-cols-2 gap-2.5">
@@ -458,7 +442,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                     { label: "Analytics", to: "/analytics", img: "/images/features/analytics.svg", cardBg: "bg-blue-50/70 border-blue-200/80" },
                                     { label: "Study Planner", to: "/study-planner", img: "/images/features/planner.svg", cardBg: "bg-indigo-50/70 border-indigo-200/80" },
                                     { label: "Leaderboard", to: "/leaderboard", img: "/images/features/leaderboard.svg", cardBg: "bg-amber-50/70 border-amber-200/80" },
-                                    { label: "My Submissions", to: "/my-submissions", img: "/images/features/submissions.svg", cardBg: "bg-cyan-50/70 border-cyan-200/80" },
+                                    { label: "Submissions", to: "/my-submissions", img: "/images/features/submissions.svg", cardBg: "bg-cyan-50/70 border-cyan-200/80" },
                                     { label: "Ambassador", to: "/ambassador", img: "/images/features/ambassador.svg", cardBg: "bg-pink-50/70 border-pink-200/80" },
                                     { label: "Profile", to: "/profile", img: "/images/features/profile.svg", cardBg: "bg-slate-100/80 border-slate-200" },
                                 ].map((tool) => (
@@ -466,10 +450,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                         key={tool.to}
                                         to={tool.to}
                                         onClick={() => setMoreOpen(false)}
-                                        className={`flex items-center gap-2.5 rounded-xl border ${tool.cardBg} px-2.5 py-2 text-xs font-bold text-on-surface shadow-xs hover:shadow-sm transition-all`}
+                                        className={`flex items-center gap-2.5 rounded-xl border ${tool.cardBg} px-3 py-2.5 text-xs font-bold text-slate-900 shadow-2xs hover:shadow-xs transition-all`}
                                     >
-                                        <img src={tool.img} alt={tool.label} className="h-9 w-9 shrink-0 rounded-lg shadow-xs" />
-                                        <span className="truncate">{tool.label}</span>
+                                        <img src={tool.img} alt={tool.label} className="h-9 w-9 shrink-0 rounded-lg" />
+                                        <span className="leading-snug">{tool.label}</span>
                                     </Link>
                                 ))}
                                 {isStaff && (
@@ -487,7 +471,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                         setMoreOpen(false)
                                         window.dispatchEvent(new Event("open-feedback-modal"))
                                     }}
-                                    className="col-span-2 rounded-xl border border-brand-200 bg-brand-50/70 px-3 py-2.5 text-center text-xs font-semibold text-brand-800 hover:bg-brand-100"
+                                    className="col-span-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-center text-xs font-semibold text-slate-700 hover:bg-slate-100"
                                 >
                                     Send Suggestion or Feedback
                                 </button>
@@ -497,7 +481,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 </div>
             )}
 
-            <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t-2 border-brand-200 bg-white shadow-[0_-4px_16px_rgba(0,0,0,0.06)] print:hidden">
+            <nav className="lg:hidden fixed bottom-0 inset-x-0 z-50 border-t border-slate-200 bg-white/95 backdrop-blur-xs shadow-[0_-4px_16px_rgba(0,0,0,0.06)] pb-[env(safe-area-inset-bottom)] print:hidden">
                 <div className="grid grid-cols-6">
                     {mobileNavItems.map((item) => {
                         const tabColor =
@@ -517,27 +501,29 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                 end={item.end}
                                 onClick={() => setMoreOpen(false)}
                                 className={({ isActive }) =>
-                                    `flex flex-col items-center justify-center gap-1 py-2 px-1 text-[10px] font-semibold transition-colors ${
+                                    `flex flex-col items-center justify-center gap-1 py-2.5 px-1 text-[11px] font-bold transition-colors ${
                                         isActive && !moreOpen
-                                            ? "text-brand-700 bg-brand-50/70"
-                                            : `${tabColor} opacity-85 hover:opacity-100`
+                                            ? "text-brand-700 bg-brand-50/80"
+                                            : `${tabColor} opacity-90 hover:opacity-100`
                                     }`
                                 }
                             >
                                 {item.icon}
-                                <span className="truncate max-w-full">{item.label}</span>
+                                <span className="truncate max-w-full leading-tight">{item.label}</span>
                             </NavLink>
                         )
                     })}
                     <button
                         type="button"
                         onClick={() => setMoreOpen((prev) => !prev)}
-                        className={`flex flex-col items-center justify-center gap-1 py-2 px-1 text-[10px] font-semibold transition-colors ${moreOpen ? "text-brand-700" : "text-on-surface-muted hover:text-on-surface"}`}
+                        className={`flex flex-col items-center justify-center gap-1 py-2.5 px-1 text-[11px] font-bold transition-colors ${
+                            moreOpen ? "text-brand-700 bg-brand-50/80" : "text-slate-600 hover:text-slate-900"
+                        }`}
                     >
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-6 w-6">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                         </svg>
-                        <span>More</span>
+                        <span className="leading-tight">More</span>
                     </button>
                 </div>
             </nav>
@@ -547,7 +533,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <FeedbackButton />
                 <OnboardingTour />
             </div>
-            <ChatWidget compact />
+            {!moreOpen && <ChatWidget compact />}
         </div>
     )
 }
