@@ -50,6 +50,41 @@
       window.__deferredInstallPrompt = null;
       window.dispatchEvent(new Event('nursify:app-installed'));
     });
+
+    // Auto-recover if a new Vercel deployment invalidates cached CSS/JS chunks
+    (function () {
+      var KEY = 'nursify_asset_recover_ts';
+      function recoverFromStaleBuild() {
+        try {
+          var last = Number(sessionStorage.getItem(KEY) || '0');
+          if (Date.now() - last < 30000) return;
+          sessionStorage.setItem(KEY, String(Date.now()));
+        } catch (e) {}
+        if ('caches' in window) {
+          caches.keys().then(function (names) {
+            return Promise.all(names.map(function (n) { return caches.delete(n); }));
+          }).finally(function () {
+            window.location.reload();
+          });
+        } else {
+          window.location.reload();
+        }
+      }
+
+      window.addEventListener('error', function (event) {
+        var target = event && event.target;
+        if (target && (target.tagName === 'LINK' || target.tagName === 'SCRIPT')) {
+          var url = target.href || target.src || '';
+          if (url.indexOf('/assets/') !== -1) {
+            recoverFromStaleBuild();
+          }
+        }
+      }, true);
+
+      window.addEventListener('vite:preloadError', function () {
+        recoverFromStaleBuild();
+      });
+    })();
   </script>
 </head>
 

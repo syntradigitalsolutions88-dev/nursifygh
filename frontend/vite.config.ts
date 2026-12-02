@@ -11,6 +11,7 @@ export default defineConfig({
       workbox: {
         skipWaiting: true,
         clientsClaim: true,
+        cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
       registerType: 'autoUpdate',
@@ -38,7 +39,7 @@ export default defineConfig({
   ],
   build: {
     // Forces Vite to use PostCSS/Tailwind instead of its broken native minifier
-    cssMinify: false, 
+    cssMinify: false,
     minify: false,
   }
 })
