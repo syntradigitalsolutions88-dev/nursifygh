@@ -7,6 +7,15 @@ import App from "./App"
 import { AuthProvider } from "./contexts/AuthContext"
 import "./index.css"
 
+if ("serviceWorker" in navigator) {
+  let refreshing = false
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (refreshing) return
+    refreshing = true
+    window.location.reload()
+  })
+}
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {

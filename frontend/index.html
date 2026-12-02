@@ -94,6 +94,17 @@
       window.addEventListener('vite:preloadError', function () {
         recoverFromStaleBuild();
       });
+
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          try {
+            var bodyMargin = window.getComputedStyle(document.body).margin;
+            if (bodyMargin && bodyMargin !== '0px') {
+              recoverFromStaleBuild();
+            }
+          } catch (e) {}
+        }, 120);
+      });
     })();
   </script>
 </head>
