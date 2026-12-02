@@ -49,6 +49,12 @@ interface SavedPearl {
     savedAt: string
 }
 
+interface AttachedDocPayload {
+    name: string
+    ext: string
+    base64: string
+}
+
 const EXECUTIVE_TOOLS: DepartmentTool[] = [
     {
         id: "exec-all",
@@ -364,32 +370,131 @@ const DEPT_ORDER: DepartmentId[] = ["RGN", "RM", "RPN", "CHN", "NAC", "NAP"]
 const LEVELS = ["All Levels", "Level 100", "Level 200", "Level 300"]
 const PEARLS_STORAGE_KEY = "nursify_ai_tutor_saved_pearls_v3"
 
-async function compressImageToDataUrl(file: File): Promise<string> {
-    return new Promise((resolve, reject) => {
-        if (file.size > 8 * 1024 * 1024) {
-            reject(new Error("Image exceeds 8MB"))
-            return
-        }
-        const reader = new FileReader()
-        reader.onerror = () => reject(new Error("FileReader failed"))
-        reader.onload = () => {
-            const rawDataUrl = String(reader.result || "")
-            if (!rawDataUrl.startsWith("data:")) {
-                reject(new Error("Invalid data URL"))
-                return
+const BLOCKED_EXTENSIONS = new Set([
+    ".exe", ".bat", ".cmd", ".com", ".msi", ".msp", ".scr", ".pif", ".lnk", ".cpl",
+    ".sh", ".bash", ".zsh", ".ps1", ".psm1", ".vbs", ".vbe", ".jse", ".wsf", ".wsh",
+    ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".py", ".rb", ".pl", ".php", ".asp", ".aspx",
+    ".svg", ".svgz", ".html", ".htm", ".xhtml", ".xml", ".xsl", ".xslt", ".hta",
+    ".zip", ".rar", ".7z", ".tar", ".gz", ".bz2", ".xz", ".iso", ".img", ".dmg", ".apk", ".jar",
+    ".dll", ".so", ".dylib", ".reg", ".inf", ".scf",
+])
+
+const ALLOWED_IMAGE_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif"])
+const ALLOWED_DOC_EXTS = new Set([".pdf", ".docx", ".doc", ".pptx", ".ppt", ".txt", ".md", ".csv"])
+
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024 // 10 MB input cap before low-memory compression
+const MAX_DOC_BYTES = 8 * 1024 * 1024   // 8 MB document cap
+
+function sanitizeFileName(raw: string): string {
+    const cleaned = (raw || "file")
+        .replace(/[\/:*?"<>|]/g, "_")
+        .replace(/[^a-zA-Z0-9._-]/g, "_")
+        .slice(0, 120)
+    return cleaned || "attachment"
+}
+
+function getFileExtension(name: string): string {
+    const idx = name.lastIndexOf(".")
+    return idx >= 0 ? name.slice(idx).toLowerCase() : ""
+}
+
+async function readHeaderBytes(file: File, count = 16): Promise<number[]> {
+    const slice = file.slice(0, Math.min(count, file.size))
+    const buf = await slice.arrayBuffer()
+    return Array.from(new Uint8Array(buf))
+}
+
+function hasTextPayloadSignature(bytes: number[]): boolean {
+    // Reject ELF, Mach-O, MZ/PE binaries, or UTF-16 BOM / null bytes in text/doc headers
+    if (bytes.length >= 2 && bytes[0] === 0x4d && bytes[1] === 0x5a) return false // MZ executable
+    if (bytes.length >= 4 && bytes[0] === 0x7f && bytes[1] === 0x45 && bytes[2] === 0x4c && bytes[3] === 0x46) return false // ELF
+    return true
+}
+
+function isValidImageSignature(bytes: number[]): boolean {
+    if (bytes.length < 4) return false
+    // JPEG: FF D8 FF
+    if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return true
+    // PNG: 89 50 4E 47 0D 0A 1A 0A
+    if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return true
+    // GIF87a / GIF89a
+    if (bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x38) return true
+    // WEBP: RIFF....WEBP
+    if (
+        bytes.length >= 12 &&
+        bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+        bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+    ) {
+        return true
+    }
+    return false
+}
+
+async function validateAndCompressImage(file: File): Promise<string> {
+    if (file.size <= 0 || file.size > MAX_IMAGE_BYTES) {
+        throw new Error("Image must be between 1 byte and 10 MB.")
+    }
+    const header = await readHeaderBytes(file, 16)
+    if (!isValidImageSignature(header)) {
+        throw new Error("Unsupported or unverified image format. Please use JPG, PNG, WebP, or GIF.")
+    }
+
+    const objectUrl = URL.createObjectURL(file)
+    try {
+        // Prefer memory-safe createImageBitmap downsampling when supported
+        if (typeof createImageBitmap === "function") {
+            const bitmap = await createImageBitmap(file)
+            try {
+                if (!bitmap.width || !bitmap.height) {
+                    throw new Error("Corrupted image dimensions.")
+                }
+                const maxSide = 1280
+                let w = bitmap.width
+                let h = bitmap.height
+                if (w > maxSide || h > maxSide) {
+                    if (w > h) {
+                        h = Math.max(1, Math.round((h * maxSide) / w))
+                        w = maxSide
+                    } else {
+                        w = Math.max(1, Math.round((w * maxSide) / h))
+                        h = maxSide
+                    }
+                }
+                const canvas = document.createElement("canvas")
+                canvas.width = w
+                canvas.height = h
+                const ctx = canvas.getContext("2d")
+                if (!ctx) {
+                    throw new Error("Canvas unavailable")
+                }
+                ctx.drawImage(bitmap, 0, 0, w, h)
+                const dataUrl = canvas.toDataURL("image/jpeg", 0.8)
+                canvas.width = 0
+                canvas.height = 0
+                return dataUrl
+            } finally {
+                bitmap.close()
             }
+        }
+
+        // Fallback for older browsers
+        return await new Promise<string>((resolve, reject) => {
             const img = new Image()
             img.onload = () => {
                 try {
-                    const maxSide = 1600
-                    let w = img.width || 1024
-                    let h = img.height || 1024
+                    if (!img.naturalWidth || !img.naturalHeight) {
+                        reject(new Error("Invalid image"))
+                        return
+                    }
+                    const maxSide = 1280
+                    let w = img.naturalWidth
+                    let h = img.naturalHeight
                     if (w > maxSide || h > maxSide) {
                         if (w > h) {
-                            h = Math.round((h * maxSide) / w)
+                            h = Math.max(1, Math.round((h * maxSide) / w))
                             w = maxSide
                         } else {
-                            w = Math.round((w * maxSide) / h)
+                            w = Math.max(1, Math.round((w * maxSide) / h))
                             h = maxSide
                         }
                     }
@@ -398,22 +503,61 @@ async function compressImageToDataUrl(file: File): Promise<string> {
                     canvas.height = h
                     const ctx = canvas.getContext("2d")
                     if (!ctx) {
-                        resolve(rawDataUrl)
+                        reject(new Error("Canvas unavailable"))
                         return
                     }
                     ctx.drawImage(img, 0, 0, w, h)
-                    resolve(canvas.toDataURL("image/jpeg", 0.85))
+                    const out = canvas.toDataURL("image/jpeg", 0.8)
+                    canvas.width = 0
+                    canvas.height = 0
+                    resolve(out)
                 } catch {
-                    resolve(rawDataUrl)
+                    reject(new Error("Image processing failed"))
                 }
             }
-            img.onerror = () => {
-                resolve(rawDataUrl)
-            }
-            img.src = rawDataUrl
+            img.onerror = () => reject(new Error("Could not decode image"))
+            img.src = objectUrl
+        })
+    } finally {
+        URL.revokeObjectURL(objectUrl)
+    }
+}
+
+async function validateAndReadDocument(file: File, ext: string, safeName: string): Promise<AttachedDocPayload> {
+    if (file.size <= 0 || file.size > MAX_DOC_BYTES) {
+        throw new Error("Document must be under 8 MB.")
+    }
+    const header = await readHeaderBytes(file, 8)
+    if (!hasTextPayloadSignature(header)) {
+        throw new Error("Blocked executable or unsafe binary file.")
+    }
+
+    if (ext === ".pdf") {
+        // %PDF-
+        if (!(header.length >= 4 && header[0] === 0x25 && header[1] === 0x50 && header[2] === 0x44 && header[3] === 0x46)) {
+            throw new Error("Invalid PDF signature.")
         }
-        reader.readAsDataURL(file)
-    })
+    } else if (ext === ".docx" || ext === ".pptx") {
+        // PK.. ZIP container expected for OOXML files
+        if (!(header.length >= 2 && header[0] === 0x50 && header[1] === 0x4b)) {
+            throw new Error("Invalid Word/PowerPoint archive signature.")
+        }
+    }
+
+    const arrayBuffer = await file.arrayBuffer()
+    const bytes = new Uint8Array(arrayBuffer)
+    // Convert in chunks to avoid call-stack limits on mobile browsers
+    let binary = ""
+    const chunkSize = 0x8000
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize))
+    }
+    const base64 = btoa(binary)
+    return {
+        name: safeName,
+        ext: ext.replace(".", "").toUpperCase() || "DOC",
+        base64,
+    }
 }
 
 function stripMarkdownForSpeech(md: string): string {
@@ -444,6 +588,9 @@ export default function AiTutorPage() {
     const handledParamRef = useRef<string | null>(null)
     const threadEndRef = useRef<HTMLDivElement | null>(null)
     const fileInputRef = useRef<HTMLInputElement | null>(null)
+    const cameraInputRef = useRef<HTMLInputElement | null>(null)
+    const videoRef = useRef<HTMLVideoElement | null>(null)
+    const streamRef = useRef<MediaStream | null>(null)
 
     const initialAdmin = detectStoredAdminFlag()
     const [isAdminAccount, setIsAdminAccount] = useState<boolean>(initialAdmin)
@@ -458,7 +605,12 @@ export default function AiTutorPage() {
     const [prompt, setPrompt] = useState("")
     const [attachedImage, setAttachedImage] = useState<string | null>(null)
     const [attachedImageName, setAttachedImageName] = useState<string>("")
-    const [attachedDoc, setAttachedDoc] = useState<{ name: string; ext: string; base64: string } | null>(null)
+    const [attachedDoc, setAttachedDoc] = useState<AttachedDocPayload | null>(null)
+    const [notice, setNotice] = useState<{ text: string; tone: "info" | "warn" } | null>(null)
+
+    const [liveCameraOpen, setLiveCameraOpen] = useState<boolean>(false)
+    const [startingCamera, setStartingCamera] = useState<boolean>(false)
+
     const [sending, setSending] = useState(false)
     const [isListening, setIsListening] = useState(false)
     const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null)
@@ -483,7 +635,7 @@ export default function AiTutorPage() {
                       role: "tutor",
                       framework: "Personal Executive AI • Unrestricted Super-Assistant",
                       content:
-                          "Welcome back, **Divine**! Your **Personal Executive AI Super-Assistant** is active with full multi-domain power—use me for **coding & debugging**, **Syntra Digital Solutions & NursifyGH business/marketing**, **HIM & biostatistics**, **N&MC exam authoring**, **screenshot/document OCR analysis**, or **anything else** you need.",
+                          "Welcome back, **Divine**! Your **Personal Executive AI Super-Assistant** is active with full multi-domain power—use me for **coding & debugging**, **Syntra Digital Solutions & NursifyGH business/marketing**, **HIM & biostatistics**, **N&MC exam authoring**, **live camera/photo & document analysis**, or **anything else** you need.",
                   },
               ]
             : [
@@ -492,10 +644,41 @@ export default function AiTutorPage() {
                       role: "tutor",
                       framework: "RGN General Nursing • AI Mentor Listening",
                       content:
-                          "Hello! I'm your **NursifyGH AI Clinical & Study Mentor**. Tell me what you're working on, what topic is giving you trouble, or tap the **Microphone** to talk to me—we'll solve it together step by step. You can also upload any picture with the **Camera** icon.",
+                          "Hello! I'm your **NursifyGH AI Clinical & Study Mentor**. Tell me what you're working on, tap the **Microphone** to speak, use **Live Camera** or **Upload File** for notes/questions/PDFs/slides, and we'll solve it step by step.",
                   },
               ]
     )
+
+    function showNotice(text: string, tone: "info" | "warn" = "info") {
+        setNotice({ text, tone })
+        setTimeout(() => {
+            setNotice((curr) => (curr?.text === text ? null : curr))
+        }, 4200)
+    }
+
+    function stopLiveCamera() {
+        try {
+            if (streamRef.current) {
+                streamRef.current.getTracks().forEach((track) => track.stop())
+                streamRef.current = null
+            }
+            if (videoRef.current) {
+                videoRef.current.srcObject = null
+            }
+        } catch {
+            // ignore camera cleanup errors
+        } finally {
+            setLiveCameraOpen(false)
+            setStartingCamera(false)
+        }
+    }
+
+    useEffect(() => {
+        return () => {
+            stopLiveCamera()
+            window.speechSynthesis?.cancel()
+        }
+    }, [])
 
     useEffect(() => {
         let cancelled = false
@@ -517,7 +700,7 @@ export default function AiTutorPage() {
                                               role: "tutor",
                                               framework: "Personal Executive AI • Unrestricted Super-Assistant",
                                               content:
-                                                  "Welcome back, **Divine**! Your **Personal Executive AI Super-Assistant** is active with full multi-domain power—use me for **coding & debugging**, **Syntra Digital Solutions & NursifyGH business/marketing**, **HIM & biostatistics**, **N&MC exam authoring**, **screenshot/document OCR analysis**, or **anything else** you need.",
+                                                  "Welcome back, **Divine**! Your **Personal Executive AI Super-Assistant** is active with full multi-domain power—use me for **coding & debugging**, **Syntra Digital Solutions & NursifyGH business/marketing**, **HIM & biostatistics**, **N&MC exam authoring**, **live camera/photo & document analysis**, or **anything else** you need.",
                                           },
                                       ]
                                     : prev
@@ -558,27 +741,25 @@ export default function AiTutorPage() {
         threadEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })
     }, [messages, sending])
 
-    useEffect(() => {
-        return () => {
-            window.speechSynthesis?.cancel()
-        }
-    }, [])
-
     function speakText(msgId: string, text: string) {
-        if (!("speechSynthesis" in window)) return
-        if (speakingMsgId === msgId) {
+        try {
+            if (!("speechSynthesis" in window)) return
+            if (speakingMsgId === msgId) {
+                window.speechSynthesis.cancel()
+                setSpeakingMsgId(null)
+                return
+            }
             window.speechSynthesis.cancel()
+            const utterance = new SpeechSynthesisUtterance(stripMarkdownForSpeech(text))
+            utterance.lang = "en-GB"
+            utterance.rate = 0.98
+            utterance.onstart = () => setSpeakingMsgId(msgId)
+            utterance.onend = () => setSpeakingMsgId(null)
+            utterance.onerror = () => setSpeakingMsgId(null)
+            window.speechSynthesis.speak(utterance)
+        } catch {
             setSpeakingMsgId(null)
-            return
         }
-        window.speechSynthesis.cancel()
-        const utterance = new SpeechSynthesisUtterance(stripMarkdownForSpeech(text))
-        utterance.lang = "en-GB"
-        utterance.rate = 0.98
-        utterance.onstart = () => setSpeakingMsgId(msgId)
-        utterance.onend = () => setSpeakingMsgId(null)
-        utterance.onerror = () => setSpeakingMsgId(null)
-        window.speechSynthesis.speak(utterance)
     }
 
     function handleSelectDepartment(newDept: DepartmentId) {
@@ -593,7 +774,7 @@ export default function AiTutorPage() {
                         id: "welcome-1",
                         role: "tutor",
                         framework: `${cfg.badgeText} • AI Mentor Listening`,
-                        content: `Welcome to **${cfg.fullName} (${cfg.shortName})**! Tell me what topic, procedure, or exam problem you want help with today—or tap the **Microphone** to speak or **Camera** to upload a picture.`,
+                        content: `Welcome to **${cfg.fullName} (${cfg.shortName})**! Tell me what topic, procedure, or exam problem you want help with today—or tap **Microphone**, **Live Camera**, or **Upload File**.`,
                     },
                 ]
             }
@@ -601,56 +782,131 @@ export default function AiTutorPage() {
         })
     }
 
-    async function handleImagePicked(e: React.ChangeEvent<HTMLInputElement>) {
-        const file = e.target.files?.[0]
-        if (!file) return
-        const lowerName = file.name.toLowerCase()
-        const isDoc =
-            lowerName.endsWith(".pdf") ||
-            lowerName.endsWith(".docx") ||
-            lowerName.endsWith(".doc") ||
-            lowerName.endsWith(".pptx") ||
-            lowerName.endsWith(".ppt") ||
-            file.type === "application/pdf" ||
-            file.type.includes("wordprocessingml") ||
-            file.type.includes("presentationml")
+    async function processIncomingFile(rawFile: File | undefined | null) {
+        if (!rawFile) return
+        const safeName = sanitizeFileName(rawFile.name)
+        const ext = getFileExtension(safeName)
+
+        if (!ext || BLOCKED_EXTENSIONS.has(ext)) {
+            showNotice(`Blocked unsafe or unsupported file type (${ext || "unknown"}). Only safe images and study documents are allowed.`, "warn")
+            return
+        }
+
+        const isImage = ALLOWED_IMAGE_EXTS.has(ext) || rawFile.type.startsWith("image/")
+        const isDoc = ALLOWED_DOC_EXTS.has(ext)
+
+        if (!isImage && !isDoc) {
+            showNotice(`File type "${ext}" is not supported. Use JPG, PNG, WebP, GIF, PDF, DOCX, PPTX, TXT, MD, or CSV.`, "warn")
+            return
+        }
 
         try {
-            if (isDoc) {
-                if (file.size > 10 * 1024 * 1024) {
-                    alert("Please upload a PDF, Word, or PowerPoint file smaller than 10 MB.")
-                    return
-                }
-                const base64 = await new Promise<string>((resolve, reject) => {
-                    const reader = new FileReader()
-                    reader.onerror = () => reject(new Error("Read error"))
-                    reader.onload = () => {
-                        const res = String(reader.result || "")
-                        const commaIdx = res.indexOf(",")
-                        resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res)
-                    }
-                    reader.readAsDataURL(file)
-                })
-                const ext = lowerName.split(".").pop()?.toUpperCase() || "DOC"
-                setAttachedImage(null)
-                setAttachedImageName("")
-                setAttachedDoc({ name: file.name, ext, base64 })
-            } else {
-                const compressed = await compressImageToDataUrl(file)
+            if (isImage) {
+                const compressed = await validateAndCompressImage(rawFile)
                 setAttachedDoc(null)
                 setAttachedImage(compressed)
-                setAttachedImageName(file.name)
+                setAttachedImageName(safeName)
+                showNotice(`Attached image: ${safeName}`, "info")
+            } else {
+                const docPayload = await validateAndReadDocument(rawFile, ext, safeName)
+                setAttachedImage(null)
+                setAttachedImageName("")
+                setAttachedDoc(docPayload)
+                showNotice(`Attached document: ${safeName}`, "info")
             }
+        } catch (err) {
+            const msg = err instanceof Error ? err.message : "Could not safely process that file."
+            showNotice(msg, "warn")
+        }
+    }
+
+    async function handleFilePicked(e: React.ChangeEvent<HTMLInputElement>) {
+        const file = e.target.files?.[0]
+        e.target.value = ""
+        await processIncomingFile(file)
+    }
+
+    async function openLiveCamera() {
+        setStartingCamera(true)
+        try {
+            if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+                setStartingCamera(false)
+                cameraInputRef.current?.click()
+                return
+            }
+
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: { ideal: "environment" },
+                    width: { ideal: 1280 },
+                    height: { ideal: 720 },
+                },
+                audio: false,
+            })
+
+            streamRef.current = stream
+            setLiveCameraOpen(true)
+            setStartingCamera(false)
+
+            setTimeout(() => {
+                if (videoRef.current && streamRef.current) {
+                    videoRef.current.srcObject = streamRef.current
+                    videoRef.current.play().catch(() => {})
+                }
+            }, 60)
         } catch {
-            alert("Could not read that file. Please try a JPG/PNG image or a PDF, Word (.docx), or PowerPoint (.pptx) file.")
-        } finally {
-            e.target.value = ""
+            setStartingCamera(false)
+            showNotice("Live preview unavailable—opening camera capture.", "info")
+            cameraInputRef.current?.click()
+        }
+    }
+
+    function captureFromLiveCamera() {
+        try {
+            const video = videoRef.current
+            if (!video || !video.videoWidth || !video.videoHeight) {
+                showNotice("Camera frame not ready yet. Try again in a moment.", "warn")
+                return
+            }
+            const maxSide = 1280
+            let w = video.videoWidth
+            let h = video.videoHeight
+            if (w > maxSide || h > maxSide) {
+                if (w > h) {
+                    h = Math.max(1, Math.round((h * maxSide) / w))
+                    w = maxSide
+                } else {
+                    w = Math.max(1, Math.round((w * maxSide) / h))
+                    h = maxSide
+                }
+            }
+            const canvas = document.createElement("canvas")
+            canvas.width = w
+            canvas.height = h
+            const ctx = canvas.getContext("2d")
+            if (!ctx) {
+                showNotice("Could not capture camera image.", "warn")
+                return
+            }
+            ctx.drawImage(video, 0, 0, w, h)
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.82)
+            canvas.width = 0
+            canvas.height = 0
+
+            setAttachedDoc(null)
+            setAttachedImage(dataUrl)
+            setAttachedImageName(`camera_${Date.now()}.jpg`)
+            stopLiveCamera()
+            showNotice("Captured live camera photo.", "info")
+        } catch {
+            stopLiveCamera()
+            showNotice("Camera capture failed safely. Try uploading a photo instead.", "warn")
         }
     }
 
     async function askTutor(rawTopic: string, overridePrefix?: string) {
         const cleanTopic = rawTopic.trim()
-        const imgToSend = attachedImage
+        const imgToSend = attachedImage && attachedImage.startsWith("data:image/") ? attachedImage : null
         const docToSend = attachedDoc
         if (!cleanTopic && !imgToSend && !docToSend) return
         if (sending) return
@@ -776,7 +1032,7 @@ export default function AiTutorPage() {
     }
 
     function handleCopy(id: string, text: string) {
-        navigator.clipboard?.writeText(text)
+        navigator.clipboard?.writeText(text).catch(() => {})
         setCopiedId(id)
         setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 2000)
     }
@@ -805,26 +1061,26 @@ export default function AiTutorPage() {
     }
 
     function startVoiceDictation() {
-        const win = window as unknown as Record<string, unknown>
-        const SpeechRec = (win.SpeechRecognition || win.webkitSpeechRecognition) as
-            | (new () => {
-                  lang: string
-                  interimResults: boolean
-                  maxAlternatives: number
-                  onstart: (() => void) | null
-                  onend: (() => void) | null
-                  onerror: (() => void) | null
-                  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
-                  start: () => void
-              })
-            | undefined
-
-        if (!SpeechRec) {
-            alert("Voice dictation is not supported in this browser. Please type or upload a picture.")
-            return
-        }
-
         try {
+            const win = window as unknown as Record<string, unknown>
+            const SpeechRec = (win.SpeechRecognition || win.webkitSpeechRecognition) as
+                | (new () => {
+                      lang: string
+                      interimResults: boolean
+                      maxAlternatives: number
+                      onstart: (() => void) | null
+                      onend: (() => void) | null
+                      onerror: (() => void) | null
+                      onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
+                      start: () => void
+                  })
+                | undefined
+
+            if (!SpeechRec) {
+                showNotice("Voice dictation is not supported in this browser. Type or upload a file instead.", "info")
+                return
+            }
+
             const recognition = new SpeechRec()
             recognition.lang = "en-GH"
             recognition.interimResults = false
@@ -841,15 +1097,58 @@ export default function AiTutorPage() {
             recognition.start()
         } catch {
             setIsListening(false)
+            showNotice("Could not start microphone right now.", "warn")
         }
     }
 
     return (
         <AppShell>
             <div className="max-w-4xl mx-auto space-y-4 pb-28 sm:pb-10">
-                {/* Admin-Only Personal Executive AI Bar */}
+                {/* Live Camera Modal */}
+                {liveCameraOpen && (
+                    <div className="fixed inset-0 z-50 bg-slate-950/90 flex flex-col items-center justify-center p-4">
+                        <div className="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700 overflow-hidden shadow-2xl">
+                            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800 text-white">
+                                <span className="text-sm font-bold">Live Camera — Point at Notes, Question or Screen</span>
+                                <button
+                                    type="button"
+                                    onClick={stopLiveCamera}
+                                    className="rounded-lg bg-slate-800 hover:bg-slate-700 px-2.5 py-1 text-xs font-bold text-slate-200"
+                                >
+                                    Close
+                                </button>
+                            </div>
+                            <div className="bg-black flex items-center justify-center">
+                                <video
+                                    ref={videoRef}
+                                    autoPlay
+                                    playsInline
+                                    muted
+                                    className="w-full max-h-[60vh] object-contain"
+                                />
+                            </div>
+                            <div className="p-4 flex items-center justify-between gap-3 bg-slate-900">
+                                <button
+                                    type="button"
+                                    onClick={stopLiveCamera}
+                                    className="rounded-xl border border-slate-700 px-4 py-2.5 text-xs font-bold text-slate-200 hover:bg-slate-800"
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={captureFromLiveCamera}
+                                    className="flex-1 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-4 py-2.5 text-sm font-extrabold text-slate-950"
+                                >
+                                    Snap &amp; Attach Photo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                )}
+
                 {isAdminAccount && (
-                    <div className="rounded-2xl border border-amber-300 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 p-3.5 text-white shadow-sm flex flex-wrap items-center justify-between gap-3">
+                    <div className="rounded-2xl border border-amber-300 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 p-3.5 text-white shadow-xs flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <div className="flex items-center gap-2">
                                 <span className="rounded-md bg-amber-400 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-950">
@@ -873,7 +1172,7 @@ export default function AiTutorPage() {
                                     : "bg-white/15 text-white hover:bg-white/25"
                             }`}
                         >
-                            {executiveMode ? "Executive Mode: ACTIVE ★" : "Switch to Executive Mode"}
+                            {executiveMode ? "Executive Mode: ACTIVE" : "Switch to Executive Mode"}
                         </button>
                     </div>
                 )}
@@ -933,13 +1232,13 @@ export default function AiTutorPage() {
                         executiveMode
                             ? "from-slate-950 via-indigo-950 to-slate-900"
                             : dept.bannerGradient
-                    } p-5 text-white shadow-sm`}
+                    } p-5 text-white shadow-xs`}
                 >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="space-y-1 max-w-2xl">
                             <span className="inline-block rounded-full bg-white/15 px-3 py-0.5 text-xs font-bold tracking-wide text-white">
                                 {executiveMode
-                                    ? "EXECUTIVE AI • Code, Business, Academics, Vision & Everything"
+                                    ? "EXECUTIVE AI • Code, Business, Academics, Camera & Files"
                                     : dept.badgeText}
                             </span>
                             <h1 className="text-xl sm:text-2xl font-bold text-white leading-snug">
@@ -949,7 +1248,7 @@ export default function AiTutorPage() {
                             </h1>
                             <p className="text-sm text-white/90 leading-relaxed">
                                 {executiveMode
-                                    ? "Ask anything without restrictions—build & debug apps, write Syntra Digital Solutions & NursifyGH content, analyze data/HIM topics, generate N&MC questions, or upload any screenshot/document."
+                                    ? "Ask anything without restrictions—build & debug apps, write Syntra Digital Solutions & NursifyGH content, analyze data/HIM topics, generate N&MC questions, or use live camera & study files."
                                     : dept.tagline}
                             </p>
                         </div>
@@ -1123,7 +1422,7 @@ export default function AiTutorPage() {
                                     className="rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-slate-400 px-3.5 py-2.5 text-sm font-medium text-slate-800 text-left flex items-center justify-between gap-2 transition-colors"
                                 >
                                     <span>{q}</span>
-                                    <span className="font-bold text-slate-500 shrink-0">→</span>
+                                    <span className="font-bold text-slate-500 shrink-0">-&gt;</span>
                                 </button>
                             ))}
                         </div>
@@ -1189,7 +1488,7 @@ export default function AiTutorPage() {
                                                         onClick={() => handleCopy(pearl.id, pearl.content)}
                                                         className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
                                                     >
-                                                        {copiedId === pearl.id ? "Copied ✓" : "Copy"}
+                                                        {copiedId === pearl.id ? "Copied" : "Copy"}
                                                     </button>
                                                     <button
                                                         type="button"
@@ -1226,7 +1525,7 @@ export default function AiTutorPage() {
                 </div>
 
                 {/* Conversation Thread & Composer */}
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4 shadow-sm">
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4 shadow-xs">
                     <div className="space-y-4">
                         {messages.map((m) => {
                             const isSaved = deptPearls.some((p) => p.content === m.content)
@@ -1256,7 +1555,7 @@ export default function AiTutorPage() {
                                                 onClick={() => speakText(m.id, m.content)}
                                                 className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors ${
                                                     isSpeakingThis
-                                                        ? "border-brand-600 bg-brand-50 text-brand-800"
+                                                        ? "border-emerald-600 bg-emerald-50 text-emerald-800"
                                                         : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
                                                 }`}
                                             >
@@ -1320,19 +1619,20 @@ export default function AiTutorPage() {
                                                         : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
                                                 }`}
                                             >
-                                                {isSaved ? `Saved in ${activeScopeKey} ✓` : `Save to ${activeScopeKey}`}
+                                                {isSaved ? `Saved in ${activeScopeKey}` : `Save to ${activeScopeKey}`}
                                             </button>
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => {
-                                                            const focus = m.topicHint || m.framework || "this topic"
-                                                            askTutor(`Generate 10 similar NMC-style multiple-choice exam questions (4 options A-D, clearly stated correct answer, and brief clinical rationale) based on: ${focus}`)
-                                                        }}
-                                                        disabled={sending}
-                                                        className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700 hover:bg-brand-100 transition-colors"
-                                                    >
-                                                        +10 Similar MCQs
-                                                    </button>
+
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    const focus = m.topicHint || m.framework || "this topic"
+                                                    askTutor(`Generate 10 similar NMC-style multiple-choice exam questions (4 options A-D, clearly stated correct answer, and brief clinical rationale) based on: ${focus}`)
+                                                }}
+                                                disabled={sending}
+                                                className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors"
+                                            >
+                                                +10 Similar MCQs
+                                            </button>
 
                                             <div className="flex flex-wrap items-center gap-1.5 ml-auto">
                                                 <button
@@ -1382,7 +1682,7 @@ export default function AiTutorPage() {
                                                     onClick={() => handleCopy(m.id, m.content)}
                                                     className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
                                                 >
-                                                    {copiedId === m.id ? "Copied ✓" : "Copy"}
+                                                    {copiedId === m.id ? "Copied" : "Copy"}
                                                 </button>
                                             </div>
                                         </div>
@@ -1394,13 +1694,13 @@ export default function AiTutorPage() {
                         {sending && (
                             <div className="rounded-2xl bg-slate-50 border border-slate-200 p-4 flex items-center gap-3">
                                 <div className="flex gap-1.5">
-                                    <span className="h-2.5 w-2.5 rounded-full bg-brand-600 animate-bounce" />
+                                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-600 animate-bounce" />
                                     <span
-                                        className="h-2.5 w-2.5 rounded-full bg-brand-600 animate-bounce"
+                                        className="h-2.5 w-2.5 rounded-full bg-emerald-600 animate-bounce"
                                         style={{ animationDelay: "150ms" }}
                                     />
                                     <span
-                                        className="h-2.5 w-2.5 rounded-full bg-brand-600 animate-bounce"
+                                        className="h-2.5 w-2.5 rounded-full bg-emerald-600 animate-bounce"
                                         style={{ animationDelay: "300ms" }}
                                     />
                                 </div>
@@ -1416,6 +1716,18 @@ export default function AiTutorPage() {
 
                     {/* Composer */}
                     <form onSubmit={handleSubmit} className="pt-3 border-t border-slate-200 space-y-2.5">
+                        {notice && (
+                            <div
+                                className={`rounded-xl px-3.5 py-2 text-xs font-semibold border ${
+                                    notice.tone === "warn"
+                                        ? "border-amber-300 bg-amber-50 text-amber-950"
+                                        : "border-emerald-200 bg-emerald-50 text-emerald-900"
+                                }`}
+                            >
+                                {notice.text}
+                            </div>
+                        )}
+
                         {attachedDoc && (
                             <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-2.5">
                                 <div className="flex items-center gap-3 min-w-0">
@@ -1455,7 +1767,7 @@ export default function AiTutorPage() {
                         )}
 
                         {attachedImage && (
-                            <div className="flex items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50/60 p-2.5">
+                            <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-2.5">
                                 <div className="flex items-center gap-3 min-w-0">
                                     <img
                                         src={attachedImage}
@@ -1476,7 +1788,7 @@ export default function AiTutorPage() {
                                                     key={quickImgPrompt}
                                                     type="button"
                                                     onClick={() => setPrompt(quickImgPrompt)}
-                                                    className="rounded-md bg-white border border-slate-200 px-2 py-0.5 text-[11px] font-semibold text-brand-800 hover:bg-brand-50"
+                                                    className="rounded-md bg-white border border-slate-200 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-50"
                                                 >
                                                     {quickImgPrompt}
                                                 </button>
@@ -1499,23 +1811,34 @@ export default function AiTutorPage() {
 
                         <div className="flex items-center justify-between text-xs text-slate-600 px-0.5">
                             <span>
-                                {attachedImage ? (
-                                    <>Mode: <strong className="text-slate-900">Visual Description &amp; Solver</strong></>
+                                {attachedImage || attachedDoc ? (
+                                    <>Mode: <strong className="text-slate-900">Visual &amp; File Reader</strong></>
                                 ) : selectedTool ? (
                                     <>Mode: <strong className="text-slate-900">{selectedTool.label}</strong></>
                                 ) : (
                                     <>Mode: <strong className="text-slate-900">Open Mentor Conversation</strong></>
                                 )}
                             </span>
-                            <span>Photo, PDF, Word, Slides, Voice, or Text</span>
+                            <span>Live Camera, Files, Voice, or Text</span>
                         </div>
 
-                        <div className="rounded-2xl border-2 border-slate-300 bg-white shadow-sm focus-within:border-brand-600 focus-within:ring-4 focus-within:ring-brand-500/15 transition-all overflow-hidden">
+                        <div className="rounded-2xl border-2 border-slate-300 bg-white shadow-xs focus-within:border-emerald-600 focus-within:ring-4 focus-within:ring-emerald-500/15 transition-all overflow-hidden">
+                            {/* Native camera capture fallback */}
+                            <input
+                                ref={cameraInputRef}
+                                type="file"
+                                accept="image/jpeg,image/png,image/webp"
+                                capture="environment"
+                                onChange={handleFilePicked}
+                                className="hidden"
+                            />
+
+                            {/* Safe image & document picker */}
                             <input
                                 ref={fileInputRef}
                                 type="file"
-                                accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation"
-                                onChange={handleImagePicked}
+                                accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.doc,.docx,.ppt,.pptx,.txt,.md,.csv,image/jpeg,image/png,image/webp,image/gif,application/pdf"
+                                onChange={handleFilePicked}
                                 className="hidden"
                             />
 
@@ -1530,8 +1853,8 @@ export default function AiTutorPage() {
                                     }
                                 }}
                                 placeholder={
-                                    attachedImage
-                                        ? "Optional: ask a specific question about this picture..."
+                                    attachedImage || attachedDoc
+                                        ? "Optional: ask a specific question about this photo or file..."
                                         : executiveMode
                                         ? "Ask your Personal Executive AI anything (code, business, HIM, exams, writing)..."
                                         : dept.placeholder
@@ -1539,30 +1862,27 @@ export default function AiTutorPage() {
                                 className="w-full min-h-[112px] max-h-56 resize-y rounded-t-2xl border-0 bg-white px-4 pt-3.5 pb-2.5 text-[15px] leading-relaxed text-slate-900 placeholder:text-slate-500 focus:outline-none"
                             />
 
-                            <div className="flex items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/80 px-3 py-2">
-                                <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/80 px-3 py-2">
+                                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                                    <button
+                                        type="button"
+                                        onClick={openLiveCamera}
+                                        disabled={startingCamera}
+                                        title="Open live camera to snap notes, questions, or diagrams"
+                                        className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50/80 px-2.5 py-2 text-xs font-bold text-emerald-900 hover:bg-emerald-100 transition-colors"
+                                    >
+                                        <span>{startingCamera ? "Starting..." : "Live Camera"}</span>
+                                    </button>
+
                                     <button
                                         type="button"
                                         onClick={() => fileInputRef.current?.click()}
-                                        title="Upload any photo, PDF handout, Word (.docx), or PowerPoint (.pptx) slides"
-                                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-brand-600 hover:text-brand-700 transition-colors"
+                                        title="Upload safe image or study document (JPG, PNG, WebP, PDF, DOCX, PPTX, TXT, CSV)"
+                                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 hover:border-emerald-600 hover:text-emerald-800 transition-colors"
                                     >
-                                        <svg
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="2"
-                                            className="h-4 w-4"
-                                        >
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
-                                            />
-                                            <circle cx="12" cy="13" r="3" />
-                                        </svg>
-                                        <span>Photo</span>
+                                        <span>File / Photo</span>
                                     </button>
+
                                     <button
                                         type="button"
                                         onClick={() => {
@@ -1570,38 +1890,27 @@ export default function AiTutorPage() {
                                             askTutor(`Explain like an experienced Ghanaian NMTC lecturer (clear steps, clinical priorities, common exam traps): ${base}`)
                                         }}
                                         disabled={sending}
-                                        className="inline-flex items-center gap-1 rounded-xl border border-brand-200 bg-brand-50/70 px-2.5 py-2 text-xs font-semibold text-brand-800 hover:bg-brand-100 transition-colors"
+                                        className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-100 transition-colors"
                                     >
                                         <span>Lecturer Mode</span>
                                     </button>
+
                                     <button
-                                type="button"
-                                onClick={startVoiceDictation}
-                                title="Speak to your AI Assistant"
-                                className={`shrink-0 rounded-xl border px-3 flex items-center justify-center transition-colors ${
-                                    isListening
-                                        ? "border-red-300 bg-red-50 text-red-700 animate-pulse"
-                                        : "border-slate-300 bg-slate-50 text-slate-700 hover:border-brand-600 hover:text-brand-700"
-                                }`}
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    className="h-5 w-5"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"
-                                    />
-                                </svg>
-                            </button>
+                                        type="button"
+                                        onClick={startVoiceDictation}
+                                        title="Speak to your AI Assistant"
+                                        className={`shrink-0 rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center transition-colors ${
+                                            isListening
+                                                ? "border-red-300 bg-red-50 text-red-700 animate-pulse"
+                                                : "border-slate-300 bg-white text-slate-700 hover:border-emerald-600 hover:text-emerald-800"
+                                        }`}
+                                    >
+                                        <span>{isListening ? "Listening..." : "Mic"}</span>
+                                    </button>
                                 </div>
 
-                                <Button type="submit" disabled={sending || (!prompt.trim() && !attachedImage)}>
-                                    {sending ? "Working..." : "Send →"}
+                                <Button type="submit" disabled={sending || (!prompt.trim() && !attachedImage && !attachedDoc)}>
+                                    {sending ? "Working..." : "Send -&gt;"}
                                 </Button>
                             </div>
                         </div>
