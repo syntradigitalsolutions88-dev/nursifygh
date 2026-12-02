@@ -22,7 +22,7 @@ interface AttachedDoc {
 
 const STUDENT_PROMPTS = [
     "Show me all the new study tools on NursifyGH (Flashcards, Audio, Care Plans & Blitz).",
-    "What are the priority interventions for severe pre-eclampsia?",
+    "",
     "Walk me through WHO Partograph Alert vs Action lines & IV drip rate math.",
     "Quiz me with 3 N&MC clinical scenario MCQs with rationales.",
 ]
@@ -232,6 +232,13 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
         setStatusMsg(msg)
         setTimeout(() => setStatusMsg((prev) => (prev === msg ? null : prev)), 3500)
     }
+
+    useEffect(() => {
+        try {
+            localStorage.removeItem("nursify_chat_messages")
+            sessionStorage.removeItem("nursify_chat_messages")
+        } catch {}
+    }, [])
 
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
