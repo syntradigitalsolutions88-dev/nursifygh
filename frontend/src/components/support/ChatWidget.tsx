@@ -82,7 +82,7 @@ async function compressLowMemImage(file: File): Promise<string> {
             const bmp = await createImageBitmap(file)
             try {
                 if (!bmp.width || !bmp.height) throw new Error("Invalid image.")
-                const maxDim = 960
+                const maxDim = 720
                 let w = bmp.width
                 let h = bmp.height
                 if (w > maxDim || h > maxDim) {
@@ -100,7 +100,7 @@ async function compressLowMemImage(file: File): Promise<string> {
                 const ctx = canvas.getContext("2d")
                 if (!ctx) throw new Error("Canvas unavailable.")
                 ctx.drawImage(bmp, 0, 0, w, h)
-                const out = canvas.toDataURL("image/jpeg", 0.72)
+                const out = canvas.toDataURL("image/jpeg", 0.62)
                 canvas.width = 0
                 canvas.height = 0
                 return out
@@ -112,7 +112,7 @@ async function compressLowMemImage(file: File): Promise<string> {
             const img = new Image()
             img.onload = () => {
                 try {
-                    const maxDim = 960
+                    const maxDim = 720
                     let w = img.naturalWidth || 800
                     let h = img.naturalHeight || 800
                     if (w > maxDim || h > maxDim) {
@@ -133,7 +133,7 @@ async function compressLowMemImage(file: File): Promise<string> {
                         return
                     }
                     ctx.drawImage(img, 0, 0, w, h)
-                    const out = canvas.toDataURL("image/jpeg", 0.72)
+                    const out = canvas.toDataURL("image/jpeg", 0.62)
                     canvas.width = 0
                     canvas.height = 0
                     resolve(out)

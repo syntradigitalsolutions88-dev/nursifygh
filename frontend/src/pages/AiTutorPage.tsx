@@ -448,7 +448,7 @@ async function validateAndCompressImage(file: File): Promise<string> {
                 if (!bitmap.width || !bitmap.height) {
                     throw new Error("Corrupted image dimensions.")
                 }
-                const maxSide = 960
+                const maxSide = 720
                 let w = bitmap.width
                 let h = bitmap.height
                 if (w > maxSide || h > maxSide) {
@@ -468,7 +468,7 @@ async function validateAndCompressImage(file: File): Promise<string> {
                     throw new Error("Canvas unavailable")
                 }
                 ctx.drawImage(bitmap, 0, 0, w, h)
-                const dataUrl = canvas.toDataURL("image/jpeg", 0.72)
+                const dataUrl = canvas.toDataURL("image/jpeg", 0.62)
                 canvas.width = 0
                 canvas.height = 0
                 return dataUrl
@@ -486,7 +486,7 @@ async function validateAndCompressImage(file: File): Promise<string> {
                         reject(new Error("Invalid image"))
                         return
                     }
-                    const maxSide = 960
+                    const maxSide = 720
                     let w = img.naturalWidth
                     let h = img.naturalHeight
                     if (w > maxSide || h > maxSide) {
@@ -507,7 +507,7 @@ async function validateAndCompressImage(file: File): Promise<string> {
                         return
                     }
                     ctx.drawImage(img, 0, 0, w, h)
-                    const out = canvas.toDataURL("image/jpeg", 0.72)
+                    const out = canvas.toDataURL("image/jpeg", 0.62)
                     canvas.width = 0
                     canvas.height = 0
                     resolve(out)
@@ -827,7 +827,9 @@ export default function AiTutorPage() {
     }
 
     async function openLiveCamera() {
-        setStartingCamera(true)
+        setStartingCamera(false)
+        cameraInputRef.current?.click()
+        return
         try {
             if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
                 setStartingCamera(false)
@@ -868,7 +870,7 @@ export default function AiTutorPage() {
                 showNotice("Camera frame not ready yet. Try again in a moment.", "warn")
                 return
             }
-            const maxSide = 960
+            const maxSide = 720
             let w = video.videoWidth
             let h = video.videoHeight
             if (w > maxSide || h > maxSide) {
@@ -889,7 +891,7 @@ export default function AiTutorPage() {
                 return
             }
             ctx.drawImage(video, 0, 0, w, h)
-            const dataUrl = canvas.toDataURL("image/jpeg", 0.72)
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.62)
             canvas.width = 0
             canvas.height = 0
 
