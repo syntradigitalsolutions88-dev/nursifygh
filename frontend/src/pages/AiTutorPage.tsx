@@ -430,6 +430,25 @@ function isValidImageSignature(bytes: number[]): boolean {
     return false
 }
 
+function formatCaptureError(err: unknown, sourceLabel = "file"): string {
+    const raw = err instanceof Error ? `${err.name} ${err.message}` : String(err || "")
+    const lower = raw.toLowerCase()
+    if (
+        lower.includes("quota") ||
+        lower.includes("storage") ||
+        lower.includes("memory") ||
+        lower.includes("out of memory") ||
+        lower.includes("notreadableerror") ||
+        lower.includes("could not start video source")
+    ) {
+        return `Device storage or memory is low to process this ${sourceLabel}. Free up a little space, choose a smaller photo/file, or type your question directly.`
+    }
+    if (lower.includes("notallowederror") || lower.includes("permission")) {
+        return `Camera or file access was blocked. Check browser permissions or choose an existing image/document from your device.`
+    }
+    return `Could not read this ${sourceLabel}. It may be too large or unsupported—try a smaller image/PDF/Word file or type your question.`
+}
+
 async function validateAndCompressImage(file: File): Promise<string> {
     if (file.size <= 0 || file.size > MAX_IMAGE_BYTES) {
         throw new Error("Image must be between 1 byte and 10 MB.")
@@ -815,7 +834,7 @@ export default function AiTutorPage() {
                 showNotice(`Attached document: ${safeName}`, "info")
             }
         } catch (err) {
-            const msg = err instanceof Error ? err.message : "Could not safely process that file."
+            const msg = formatCaptureError(err, "file or camera photo")
             showNotice(msg, "warn")
         }
     }
