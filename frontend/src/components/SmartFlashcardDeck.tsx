@@ -49,7 +49,7 @@ export default function SmartFlashcardDeck() {
                 </div>
 
                 <span className="text-xs font-semibold text-on-surface-muted">
-                    Card {safeIndex + 1} of {activePool.length} • {currentCard.program}
+                    Card {safeIndex + 1} of {activePool.length} • {/^[0-9a-f-]{20,}$/i.test(String(currentCard.program || "")) ? "N&MC High-Yield" : (currentCard.program || "Clinical Deck")}
                 </span>
             </div>
 
@@ -72,7 +72,7 @@ export default function SmartFlashcardDeck() {
             >
                 <div className="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider">
                     <span className={flipped ? "text-brand-700" : "text-slate-500"}>
-                        {flipped ? "✓ Priority Answer & Rationale" : `Clinical Prompt • ${currentCard.topic}`}
+                        {flipped ? "✓ Priority Answer & Rationale" : `Clinical Prompt • ${/^[0-9a-f-]{20,}$/i.test(String(currentCard.topic || "")) ? "Active Recall" : currentCard.topic}`}
                     </span>
                     <span className="rounded-md bg-white px-2 py-0.5 text-slate-600 border border-slate-200">
                         {flipped ? "Tap to show prompt" : "Tap card to reveal answer"}

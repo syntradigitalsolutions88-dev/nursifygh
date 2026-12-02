@@ -117,10 +117,10 @@ export default function DashboardPage() {
 
     return (
         <AppShell>
-            <div className="max-w-5xl mx-auto space-y-5 pb-12">
+            <div className="max-w-5xl mx-auto space-y-5 pb-14">
                 <PwaInstallPrompt />
 
-                {/* Minimal Staff Bar (Only visible to Admin) */}
+                {/* Minimal Admin Bar */}
                 {isStaff && (
                     <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs shadow-2xs">
                         <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
@@ -143,47 +143,51 @@ export default function DashboardPage() {
                     </div>
                 )}
 
-                {/* Modern Layered Clinical-Teal Hero Card */}
+                {/* Flagship Clinical Command Hero */}
                 <header className="rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/60 p-5 sm:p-7 shadow-sm relative overflow-hidden">
-                    <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-teal-400/10 blur-2xl" />
+                    <div className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full bg-teal-400/10 blur-2xl" />
 
                     <div className="relative z-10 space-y-5">
-                        {/* Identity & Utility Pills */}
-                        <div className="flex items-start justify-between gap-3">
-                            <div>
-                                <div className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-emerald-200/80 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 shadow-2xs">
-                                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                        {/* Top Row: Program Badge + Compact Actions */}
+                        <div className="flex items-center justify-between gap-2">
+                            <div className="inline-flex items-center gap-1.5 rounded-full bg-white border border-emerald-200/80 px-3 py-1 text-[11px] font-bold text-emerald-900 shadow-2xs truncate">
+                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
+                                <span className="truncate">
                                     {formatProgram(user.program)} • {user.level_display}
-                                </div>
-                                <p className="mt-2 text-xs font-medium text-slate-500">
-                                    {getGreeting()},
-                                </p>
-                                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
-                                    {firstName}
-                                </h1>
+                                </span>
                             </div>
 
-                            <div className="flex items-center gap-2 shrink-0">
+                            <div className="flex items-center gap-1.5 shrink-0">
                                 <button
                                     type="button"
                                     onClick={() => setQuickRefOpen(true)}
-                                    className="rounded-xl border border-emerald-200 bg-white/90 hover:bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900 shadow-2xs transition-colors"
+                                    className="rounded-xl border border-emerald-200 bg-white hover:bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-900 shadow-2xs transition-colors"
                                 >
                                     Quick Ref
                                 </button>
                                 <Link
                                     to="/profile"
-                                    className="rounded-xl border border-slate-200 bg-white/90 hover:bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 shadow-2xs transition-colors"
+                                    className="rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-700 shadow-2xs transition-colors"
                                 >
                                     Profile
                                 </Link>
                             </div>
                         </div>
 
-                        {/* Centerpiece Readiness Ring + Live Metrics */}
-                        <div className="rounded-2xl border border-emerald-100 bg-white/90 backdrop-blur-xs p-4 shadow-2xs flex items-center justify-between gap-4">
-                            <div className="flex items-center gap-3.5">
-                                <div className="relative h-16 w-16 shrink-0">
+                        {/* Greeting */}
+                        <div>
+                            <p className="text-xs font-semibold text-slate-500">
+                                {getGreeting()},
+                            </p>
+                            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
+                                {firstName}
+                            </h1>
+                        </div>
+
+                        {/* Readiness Ring + Performance Metrics Card */}
+                        <div className="rounded-2xl border border-emerald-100 bg-white/95 p-4 shadow-2xs flex items-center justify-between gap-3">
+                            <div className="flex items-center gap-3">
+                                <div className="relative h-15 w-15 shrink-0">
                                     <svg className="h-full w-full -rotate-90" viewBox="0 0 36 36">
                                         <path
                                             className="text-slate-100"
@@ -202,32 +206,30 @@ export default function DashboardPage() {
                                             d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                                         />
                                     </svg>
-                                    <span className="absolute inset-0 flex items-center justify-center text-sm font-black text-slate-900">
+                                    <span className="absolute inset-0 flex items-center justify-center text-xs font-black text-slate-900">
                                         {readinessScore}%
                                     </span>
                                 </div>
                                 <div>
-                                    <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
-                                        Exam Readiness
+                                    <p className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                        Readiness
                                     </p>
                                     <p className="text-xs text-slate-500 mt-0.5">
-                                        {totalAttempts > 0
-                                            ? `${totalAttempts} quizzes completed`
-                                            : "Take a quiz to build score"}
+                                        {totalAttempts} {totalAttempts === 1 ? "quiz" : "quizzes"}
                                     </p>
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-4 sm:gap-6 border-l border-slate-100 pl-4">
+                            <div className="flex items-center gap-4 sm:gap-6 border-l border-slate-100 pl-3 sm:pl-5">
                                 <div>
                                     <p className="text-[11px] font-semibold text-slate-500">Avg. Score</p>
-                                    <p className="text-lg sm:text-xl font-black text-slate-900">
+                                    <p className="text-base sm:text-xl font-black text-slate-900">
                                         {averageScore}%
                                     </p>
                                 </div>
                                 <div>
                                     <p className="text-[11px] font-semibold text-slate-500">Streak</p>
-                                    <p className="text-lg sm:text-xl font-black text-amber-600">
+                                    <p className="text-base sm:text-xl font-black text-amber-600">
                                         {streakDays}d
                                     </p>
                                 </div>
@@ -274,7 +276,7 @@ export default function DashboardPage() {
                     </div>
                 </header>
 
-                {/* Trial / Expiry Alert (Only shown when <= 7 days remaining) */}
+                {/* Trial / Expiry Alert */}
                 {user.has_active_subscription &&
                     user.subscription_expires_at &&
                     (() => {
@@ -343,7 +345,7 @@ export default function DashboardPage() {
                     </div>
                 )}
 
-                {/* Compact Active Recall + Exam Countdown Row */}
+                {/* Active Recall Queue + N&MC Exam Countdown Bento Row */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3">
                         <div>
@@ -361,11 +363,11 @@ export default function DashboardPage() {
                                     : "All caught up on missed questions!"}
                             </h2>
                             <p className="text-xs text-slate-500 mt-0.5">
-                                Missed questions stay queued until you master them.
+                                Missed questions stay queued until you answer them right.
                             </p>
                         </div>
 
-                        <div className="flex items-center gap-2 pt-1">
+                        <div className="flex flex-wrap items-center gap-2 pt-1">
                             {topCourseId ? (
                                 <Link
                                     to={`/quizzes/${topCourseId}?mode=review&limit=5`}
@@ -381,16 +383,22 @@ export default function DashboardPage() {
                                     Start 5-Q Warmup →
                                 </Link>
                             )}
+                            <Link
+                                to="/ai-tutor"
+                                className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 transition-colors"
+                            >
+                                Ask AI Tutor
+                            </Link>
                         </div>
                     </div>
 
                     <ExamCountdown />
                 </div>
 
-                {/* Student Studio: Ward Walk Audio, Smart Flashcards & Campus Pulse */}
+                {/* Student Studio: Cards, Ward Audio & Campus Pulse */}
                 <StudentStudyHub />
 
-                {/* Your Level Courses (Strictly filtered to user's Program & Level) */}
+                {/* Your Level Curriculum */}
                 {user.has_active_subscription && myLevelCourses.length > 0 && (
                     <section className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
                         <div className="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
@@ -469,7 +477,7 @@ export default function DashboardPage() {
                     </section>
                 )}
 
-                {/* Recent Quiz Scores (Clean 3-Row Card) */}
+                {/* Recent Quiz Scores */}
                 {history && history.length > 0 && (
                     <section className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
                         <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
@@ -514,7 +522,7 @@ export default function DashboardPage() {
                     </section>
                 )}
 
-                {/* Subtle Student Referral Strip */}
+                {/* Student Referral Strip */}
                 {!user.is_ambassador && !hideAmbassadorBanner && (
                     <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50/70 to-white px-5 py-4 flex items-center justify-between gap-3 shadow-2xs">
                         <div className="min-w-0">
@@ -551,7 +559,7 @@ export default function DashboardPage() {
                     </div>
                 )}
 
-                {/* Compact Official Student WhatsApp Community */}
+                {/* Official Student WhatsApp Community */}
                 <WhatsAppCommunityBanner compact showWelcomeModal />
             </div>
 
