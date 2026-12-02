@@ -38,6 +38,7 @@ export default function AdminNotificationsPage() {
   const [targetProgram, setTargetProgram] = useState("")
   const [targetLevel, setTargetLevel] = useState<string>("")
   const [targetPaidOnly, setTargetPaidOnly] = useState(false)
+  const [audienceSegment, setAudienceSegment] = useState<"all" | "past_inactive">("all")
   const [actionUrl, setActionUrl] = useState("")
   const [actionLabel, setActionLabel] = useState("")
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({})
@@ -109,6 +110,7 @@ export default function AdminNotificationsPage() {
         target_program: targetProgram,
         target_level: targetLevel ? Number(targetLevel) : null,
         target_paid_only: targetPaidOnly,
+        audience_segment: audienceSegment,
         action_url: actionUrl.trim() && !actionUrl.trim().startsWith("/") && !actionUrl.trim().startsWith("http") ? `/${actionUrl.trim()}` : actionUrl.trim(),
         action_label: actionLabel.trim(),
       })
@@ -182,6 +184,40 @@ export default function AdminNotificationsPage() {
                   <button type="button" disabled={generatingAi} onClick={handleGenerateAi} className="rounded-xl bg-emerald-700 px-3 py-2 text-xs font-semibold text-white">
                     {generatingAi ? "..." : "Draft"}
                   </button>
+                </div>
+                <div className="pt-1 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold text-slate-700">Audience Segment</span>
+                    <div className="inline-flex rounded-lg border border-emerald-200 bg-white p-0.5 text-[11px] font-bold">
+                      <button
+                        type="button"
+                        onClick={() => setAudienceSegment("all")}
+                        className={`rounded-md px-2.5 py-0.5 transition-colors ${
+                          audienceSegment === "all"
+                            ? "bg-emerald-700 text-white"
+                            : "text-slate-600 hover:text-slate-900"
+                        }`}
+                      >
+                        All Users
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAudienceSegment("past_inactive")}
+                        className={`rounded-md px-2.5 py-0.5 transition-colors ${
+                          audienceSegment === "past_inactive"
+                            ? "bg-amber-600 text-white"
+                            : "text-slate-600 hover:text-slate-900"
+                        }`}
+                      >
+                        Past / Inactive Users
+                      </button>
+                    </div>
+                  </div>
+                  <p className="text-[10px] text-slate-500">
+                    {audienceSegment === "past_inactive"
+                      ? "Targeting past / inactive users — ideal for WhatsApp group invites & comeback check-ins."
+                      : "Targeting all matching registered users."}
+                  </p>
                 </div>
                 {templates.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 pt-1">
