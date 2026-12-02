@@ -437,6 +437,17 @@ export default function AdminCommissionsPage() {
             `Try asking for "feedback", "growth ideas", "who subscribed", "trial users", "who to pay", or a student/school/code name.`
         )
     }
+    const DEFAULT_WA_GROUP_URL = "https://chat.whatsapp.com/nursifygh-study-lounge"
+    const WA_GROUP_STORAGE_KEY = "nursifygh_manual_wa_group_url"
+    const [manualWaGroupUrl, setManualWaGroupUrl] = useState<string>(() => {
+        try {
+            const saved = localStorage.getItem(WA_GROUP_STORAGE_KEY)
+            return saved && saved.trim() ? saved.trim() : DEFAULT_WA_GROUP_URL
+        } catch {
+            return DEFAULT_WA_GROUP_URL
+        }
+    })
+    const activeGroupLink = (manualWaGroupUrl || DEFAULT_WA_GROUP_URL).trim() || DEFAULT_WA_GROUP_URL
     const OUTREACH_SENDER_PHONE = "0556025786"
     const SUBSCRIBE_PAYMENT_PHONE = "0556025785"
 
@@ -464,6 +475,11 @@ export default function AdminCommissionsPage() {
             | "payment"
             | "technical"
             | "renewal"
+            | "wa_group_join"
+            | "past_user_reengage"
+            | "friday_blitz_post"
+            | "osce_careplan_post"
+            | "group_welcome_pin"
     ) {
         const usersList = data?.users || []
         const chosen = usersList.find((u) => String(u.id) === manualSelectedUserId) || usersList[0]
@@ -530,6 +546,31 @@ export default function AdminCommissionsPage() {
             setManualSubject("Quick NursifyGH Update — We've Got You Covered")
             setManualMessage(
                 `Hi ${firstName}, we've rolled out speed and usability upgrades on NursifyGH (${appUrl}) so your study sessions stay fast and smooth. Refresh your app/browser to get the latest version, and message ${OUTREACH_SENDER_PHONE} anytime if you need help.`
+            )
+        } else if (presetKey === "wa_group_join") {
+            setManualSubject(`Join the NursifyGH Student WhatsApp Group, ${firstName}`)
+            setManualMessage(
+                `Hi ${firstName}! We are inviting NursifyGH learners into our Student WhatsApp Group. It is a calm, zero-pressure circle for quick revision reminders, Friday Blitz alerts, and practical study tips—no noisy group chat stress, and you can mute anytime.\n\nJoin here: ${activeGroupLink}\nPlatform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
+            )
+        } else if (presetKey === "past_user_reengage") {
+            setManualSubject(`Quick Study Check-In & Group Invite for ${firstName}`)
+            setManualMessage(
+                `Hello ${firstName}! It has been a while since we last saw you on NursifyGH (${appUrl}). Whenever exams, quizzes, or clinicals come up, your account is ready for quick practice—and you can also join our WhatsApp study group for low-pressure study nudges: ${activeGroupLink}`
+            )
+        } else if (presetKey === "friday_blitz_post") {
+            setManualSubject(`Friday Blitz & Student Leaderboard — Ready to Test Yourself?`)
+            setManualMessage(
+                `Hey ${firstName}! Check your Cohort Rank on the NursifyGH Student Leaderboard and warm up for Friday Blitz at ${appUrl}. Want quick reminders when challenges drop? Join our WhatsApp study group here: ${activeGroupLink}`
+            )
+        } else if (presetKey === "osce_careplan_post") {
+            setManualSubject(`OSCE Checklists, Care Plans & AI Tutor on NursifyGH`)
+            setManualMessage(
+                `Hi ${firstName}! Preparing for ward assessments, care plans, or OSCE stations? Practice step-by-step on NursifyGH (${appUrl}) and join our WhatsApp study group for quick revision tips and updates: ${activeGroupLink}`
+            )
+        } else if (presetKey === "group_welcome_pin") {
+            setManualSubject(`Welcome Note — NursifyGH Student WhatsApp Group`)
+            setManualMessage(
+                `Welcome to the NursifyGH Student WhatsApp Group! Feel free to look around, pick up helpful study reminders and exam tips, and ask questions whenever you need clarity. There is zero pressure to post daily—read along or mute anytime. App: ${appUrl}`
             )
         } else {
             setManualSubject("Keep Your NursifyGH Study Streak Going, " + firstName)
@@ -855,6 +896,25 @@ export default function AdminCommissionsPage() {
                                                 <p className="text-xs text-on-surface-muted leading-snug">
                                                     Best daily channel: <strong className="text-emerald-700">WhatsApp</strong> from <strong className="text-on-surface">{OUTREACH_SENDER_PHONE}</strong> · Subscribe / payment line: <strong className="text-brand-800">{SUBSCRIBE_PAYMENT_PHONE}</strong>.
                                                 </p>
+                                            </div>
+                                            <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/60 p-2">
+                                                <label htmlFor="manual-wa-group-input" className="text-[11px] font-bold text-emerald-900 shrink-0">
+                                                    WhatsApp Group Link:
+                                                </label>
+                                                <input
+                                                    id="manual-wa-group-input"
+                                                    type="url"
+                                                    value={manualWaGroupUrl}
+                                                    onChange={(e) => {
+                                                        const v = e.target.value
+                                                        setManualWaGroupUrl(v)
+                                                        try {
+                                                            localStorage.setItem(WA_GROUP_STORAGE_KEY, v)
+                                                        } catch {}
+                                                    }}
+                                                    placeholder="https://chat.whatsapp.com/your-invite-code"
+                                                    className="flex-1 rounded-lg border border-emerald-300 bg-white px-2.5 py-1 text-xs text-slate-900"
+                                                />
                                             </div>
                                             <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
                                                 <button
