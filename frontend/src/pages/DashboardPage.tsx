@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
+import { useSearchParams } from "react-router-dom"
 
 import { getDailyReviewQueue, getQuizHistory, listCourses } from "../api/courses"
 import { useAuth } from "../contexts/AuthContext"
@@ -9,8 +10,14 @@ import Button from "../components/ui/Button"
 import ExamCountdown from "../components/ExamCountdown"
 import GhanaQuickRefDrawer from "../components/GhanaQuickRefDrawer"
 import PwaInstallPrompt from "../components/PwaInstallPrompt"
-import StudentStudyHub from "../components/StudentStudyHub"
+import SmartFlashcardDeck from "../components/SmartFlashcardDeck"
+import WardWalkAudioPlayer from "../components/WardWalkAudioPlayer"
+import CampusStudyPulse from "../components/CampusStudyPulse"
 import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
+import { loadFlashcardDeck } from "../utils/flashcardDeck"
+import { listOfflinePacks } from "../utils/offlineExamPack"
+
+type DashboardTab = "overview" | "courses" | "recall" | "studio"
 
 function getGreeting(): string {
     const hour = new Date().getHours()
@@ -19,12 +26,23 @@ function getGreeting(): string {
     return "Good evening"
 }
 
-function formatProgram(program: string) {
-    if (program === "PSYCHIATRIC") return "Psychiatric Nursing (RPN)"
-    if (program === "MIDWIFERY") return "Midwifery (RM)"
-    if (program === "COMMUNITY") return "Community Health (CHN)"
-    if (program === "NAC") return "Nurse Assistant Clinical (NAC)"
-    if (program === "NAP") return "Nurse Assistant Preventive (NAP)"
+function getProgramCode(program: string): string {
+    const p = String(program || "").toUpperCase()
+    if (p === "PSYCHIATRIC") return "RPN"
+    if (p === "MIDWIFERY") return "RM"
+    if (p === "COMMUNITY") return "CHN"
+    if (p === "NAC") return "NAC"
+    if (p === "NAP") return "NAP"
+    return "RGN"
+}
+
+function formatProgram(program: string): string {
+    const p = String(program || "").toUpperCase()
+    if (p === "PSYCHIATRIC") return "Psychiatric Nursing (RPN)"
+    if (p === "MIDWIFERY") return "Midwifery (RM)"
+    if (p === "COMMUNITY") return "Community Health (CHN)"
+    if (p === "NAC") return "Nurse Assistant Clinical (NAC)"
+    if (p === "NAP") return "Nurse Assistant Preventive (NAP)"
     return "General Nursing (RGN)"
 }
 
@@ -45,8 +63,11 @@ function getCountdownText(msLeft: number): string {
 
 export default function DashboardPage() {
     const { user } = useAuth()
+    const [searchParams] = useSearchParams()
+    const [activeTab, setActiveTab] = useState<DashboardTab>("overview")
     const [quickRefOpen, setQuickRefOpen] = useState(false)
     const [courseSemFilter, setCourseSemFilter] = useState<"ALL" | "1" | "2">("ALL")
+    const [studioSubTab, setStudioSubTab] = useState<"audio" | "campus" | "exam">("audio")
     const [hideAmbassadorBanner, setHideAmbassadorBanner] = useState(() => {
         try {
             return sessionStorage.getItem("nursify_hide_amb_banner_v1") === "1"
@@ -54,6 +75,19 @@ export default function DashboardPage() {
             return false
         }
     })
+
+    useEffect(() => {
+        const tk = searchParams.get("toolkit")
+        if (tk === "flashcards") {
+            setActiveTab("recall")
+        } else if (tk === "audio_offline") {
+            setActiveTab("studio")
+            setStudioSubTab("audio")
+        } else if (tk === "campus_pulse") {
+            setActiveTab("studio")
+            setStudioSubTab("campus")
+        }
+    }, [searchParams])
 
     const [, setTick] = useState(0)
     useEffect(() => {
@@ -102,6 +136,14 @@ export default function DashboardPage() {
     const streakDays = reviewData?.streak_days ?? 0
     const topCourseId = reviewData?.recommended_course_id
 
+    const localDueCards = loadFlashcardDeck().filter((c) => c.dueAt <= Date.now()).length
+    const totalRecallBadge = dueCount > 0 ? dueCount : localDueCards
+    const offlineCount = listOfflinePacks().length
+
+    const examDaysLeft = user.exam_date
+        ? Math.ceil((new Date(user.exam_date).getTime() - Date.now()) / (1000 * 3600 * 24))
+        : null
+
     const myLevelCourses = (allCourses || []).filter(
         (c) =>
             String(c.program).toUpperCase() === String(user.program).toUpperCase() &&
@@ -117,25 +159,25 @@ export default function DashboardPage() {
 
     return (
         <AppShell>
-            <div className="max-w-5xl mx-auto space-y-5 pb-14">
+            <div className="max-w-5xl mx-auto space-y-4 pb-16">
                 <PwaInstallPrompt />
 
-                {/* Minimal Admin Bar */}
+                {/* Slim Admin Strip (Staff Only) */}
                 {isStaff && (
-                    <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs shadow-2xs">
+                    <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs shadow-2xs">
                         <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
-                            Admin Workspace
+                            Admin
                         </span>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-1.5">
                             <Link
                                 to="/admin-control"
-                                className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 font-semibold text-slate-800"
+                                className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-800"
                             >
                                 Control Center
                             </Link>
                             <Link
                                 to="/admin-commissions"
-                                className="rounded-lg bg-slate-900 hover:bg-slate-800 px-2.5 py-1 font-semibold text-white"
+                                className="rounded-lg bg-slate-900 hover:bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-white"
                             >
                                 Outreach →
                             </Link>
@@ -143,61 +185,81 @@ export default function DashboardPage() {
                     </div>
                 )}
 
-                {/* Flagship Clinical Command Hero */}
-                <header className="rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/60 p-5 sm:p-7 shadow-sm relative overflow-hidden">
-                    <div className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full bg-teal-400/10 blur-2xl" />
+                {/* Executive Midnight-Slate Clinical Hero (Compact, High-Contrast, Zero Truncation) */}
+                <header className="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 p-4 sm:p-6 text-white shadow-md relative overflow-hidden">
+                    <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-emerald-500/15 blur-2xl" />
 
-                    <div className="relative z-10 space-y-5">
-                        {/* Top Row: Program Badge + Compact Actions */}
+                    <div className="relative z-10 space-y-4">
+                        {/* Top Bar: Crisp Cohort Tag + Quick Utility Pills */}
                         <div className="flex items-center justify-between gap-2">
-                            <div className="inline-flex items-center gap-1.5 rounded-full bg-white border border-emerald-200/80 px-3 py-1 text-[11px] font-bold text-emerald-900 shadow-2xs truncate">
-                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
-                                <span className="truncate">
-                                    {formatProgram(user.program)} • {user.level_display}
+                            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
+                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                                <span>
+                                    {getProgramCode(user.program)} • {user.level_display}
                                 </span>
                             </div>
 
-                            <div className="flex items-center gap-1.5 shrink-0">
+                            <div className="flex items-center gap-1.5">
                                 <button
                                     type="button"
                                     onClick={() => setQuickRefOpen(true)}
-                                    className="rounded-xl border border-emerald-200 bg-white hover:bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-900 shadow-2xs transition-colors"
+                                    className="rounded-lg border border-white/15 bg-white/10 hover:bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-slate-100 transition-colors"
                                 >
                                     Quick Ref
                                 </button>
                                 <Link
                                     to="/profile"
-                                    className="rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-700 shadow-2xs transition-colors"
+                                    className="rounded-lg border border-white/15 bg-white/10 hover:bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-slate-100 transition-colors"
                                 >
                                     Profile
                                 </Link>
                             </div>
                         </div>
 
-                        {/* Greeting */}
-                        <div>
-                            <p className="text-xs font-semibold text-slate-500">
-                                {getGreeting()},
-                            </p>
-                            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
-                                {firstName}
-                            </h1>
+                        {/* Greeting + Inline Exam Target Chip */}
+                        <div className="flex items-end justify-between gap-2">
+                            <div>
+                                <p className="text-[11px] font-medium text-slate-400">
+                                    {getGreeting()},
+                                </p>
+                                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                                    {firstName}
+                                </h1>
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setActiveTab("studio")
+                                    setStudioSubTab("exam")
+                                }}
+                                className="rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 px-2.5 py-1 text-right transition-colors"
+                            >
+                                <p className="text-[10px] uppercase tracking-wider text-slate-400">
+                                    N&amp;MC Target
+                                </p>
+                                <p className="text-xs font-bold text-emerald-300 tabular-nums">
+                                    {examDaysLeft !== null && examDaysLeft > 0
+                                        ? `${examDaysLeft}d left`
+                                        : "Set Date"}
+                                </p>
+                            </button>
                         </div>
 
-                        {/* Readiness Ring + Performance Metrics Card */}
-                        <div className="rounded-2xl border border-emerald-100 bg-white/95 p-4 shadow-2xs flex items-center justify-between gap-3">
-                            <div className="flex items-center gap-3">
-                                <div className="relative h-15 w-15 shrink-0">
+                        {/* Compact Glass Performance Bar */}
+                        <div className="rounded-xl border border-white/10 bg-white/[0.06] px-3.5 py-3 flex items-center justify-between gap-3">
+                            <div className="flex items-center gap-2.5">
+                                <div className="relative h-12 w-12 shrink-0">
                                     <svg className="h-full w-full -rotate-90" viewBox="0 0 36 36">
                                         <path
-                                            className="text-slate-100"
+                                            className="text-white/15"
                                             strokeWidth="3.8"
                                             stroke="currentColor"
                                             fill="none"
                                             d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                                         />
                                         <path
-                                            className="text-teal-600 transition-all duration-700 ease-out"
+                                            className="text-emerald-400 transition-all duration-700"
                                             strokeDasharray={`${readinessScore}, 100`}
                                             strokeWidth="3.8"
                                             strokeLinecap="round"
@@ -206,60 +268,58 @@ export default function DashboardPage() {
                                             d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                                         />
                                     </svg>
-                                    <span className="absolute inset-0 flex items-center justify-center text-xs font-black text-slate-900">
+                                    <span className="absolute inset-0 flex items-center justify-center text-[11px] font-extrabold text-white tabular-nums">
                                         {readinessScore}%
                                     </span>
                                 </div>
                                 <div>
-                                    <p className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                    <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                                         Readiness
                                     </p>
-                                    <p className="text-xs text-slate-500 mt-0.5">
+                                    <p className="text-[11px] text-slate-300 tabular-nums">
                                         {totalAttempts} {totalAttempts === 1 ? "quiz" : "quizzes"}
                                     </p>
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-4 sm:gap-6 border-l border-slate-100 pl-3 sm:pl-5">
+                            <div className="flex items-center gap-4 border-l border-white/10 pl-3.5 tabular-nums">
                                 <div>
-                                    <p className="text-[11px] font-semibold text-slate-500">Avg. Score</p>
-                                    <p className="text-base sm:text-xl font-black text-slate-900">
+                                    <p className="text-[10px] font-medium text-slate-400">Avg. Score</p>
+                                    <p className="text-base font-extrabold text-white">
                                         {averageScore}%
                                     </p>
                                 </div>
                                 <div>
-                                    <p className="text-[11px] font-semibold text-slate-500">Streak</p>
-                                    <p className="text-base sm:text-xl font-black text-amber-600">
+                                    <p className="text-[10px] font-medium text-slate-400">Streak</p>
+                                    <p className="text-base font-extrabold text-amber-400">
                                         {streakDays}d
                                     </p>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Primary Study Action Row */}
+                        {/* Split Primary Action Row */}
                         {user.has_active_subscription && (
-                            <div className="flex flex-col sm:flex-row gap-2.5">
+                            <div className="grid grid-cols-12 gap-2">
                                 {lastAttempt ? (
                                     <Link
                                         to={`/quizzes/${lastAttempt.course_id}`}
-                                        className="flex-1 rounded-2xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 px-4 py-3.5 text-white shadow-sm transition-all flex items-center justify-between gap-3"
+                                        className="col-span-8 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2.5 text-white transition-colors flex items-center justify-between gap-2"
                                     >
                                         <div className="min-w-0">
-                                            <p className="text-[11px] font-semibold text-emerald-100">
-                                                Continue • {lastAttempt.course_code} ({lastAttempt.score_percentage}%)
+                                            <p className="text-[10px] font-semibold text-emerald-100 truncate">
+                                                Resume • {lastAttempt.course_code}
                                             </p>
-                                            <p className="text-sm font-bold truncate">
+                                            <p className="text-xs font-bold truncate">
                                                 {lastAttempt.course_title}
                                             </p>
                                         </div>
-                                        <span className="text-xs font-extrabold shrink-0 bg-white/15 px-3 py-1.5 rounded-xl">
-                                            Resume →
-                                        </span>
+                                        <span className="text-xs font-extrabold shrink-0">→</span>
                                     </Link>
                                 ) : (
                                     <Link
                                         to="/courses"
-                                        className="flex-1 rounded-2xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 px-4 py-3.5 text-center text-sm font-extrabold text-white shadow-sm transition-all"
+                                        className="col-span-8 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2.5 text-center text-xs font-extrabold text-white transition-colors flex items-center justify-center"
                                     >
                                         Start {user.level_display} Quiz →
                                     </Link>
@@ -267,9 +327,9 @@ export default function DashboardPage() {
 
                                 <Link
                                     to="/cbt-simulator"
-                                    className="rounded-2xl border border-emerald-200 bg-white hover:bg-emerald-50/70 px-4 py-3.5 text-center text-sm font-extrabold text-emerald-950 shadow-2xs transition-colors shrink-0 flex items-center justify-center"
+                                    className="col-span-4 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-2.5 py-2.5 text-center text-xs font-bold text-white transition-colors flex items-center justify-center"
                                 >
-                                    60-Q CBT Mock
+                                    60-Q CBT
                                 </Link>
                             </div>
                         )}
@@ -291,32 +351,32 @@ export default function DashboardPage() {
 
                             return (
                                 <div
-                                    className={`rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                                    className={`rounded-xl border p-3.5 flex items-center justify-between gap-3 ${
                                         isUrgent
                                             ? "border-red-200 bg-red-50 text-red-900"
                                             : "border-amber-200 bg-amber-50 text-amber-950"
                                     }`}
                                 >
-                                    <div className="text-xs sm:text-sm">
+                                    <div className="text-xs">
                                         <p className="font-bold">
                                             {isTrial
                                                 ? `Free trial ends in ${countdownText}`
                                                 : `Semester Pass — ${countdownText} left`}
                                         </p>
-                                        <p className="mt-0.5 opacity-85">
-                                            Add 120 full days of access for GHS 30.
+                                        <p className="opacity-80">
+                                            120 full days for GHS 30.
                                         </p>
                                     </div>
                                     <Link to="/subscribe" className="shrink-0">
                                         <Button
                                             size="sm"
-                                            className={`!text-white ${
+                                            className={`!text-white !text-xs ${
                                                 isUrgent
                                                     ? "!bg-red-600 hover:!bg-red-700"
                                                     : "!bg-amber-600 hover:!bg-amber-700"
                                             }`}
                                         >
-                                            {isTrial ? "Activate Pass →" : "Renew Pass →"}
+                                            {isTrial ? "Activate" : "Renew"}
                                         </Button>
                                     </Link>
                                 </div>
@@ -327,91 +387,287 @@ export default function DashboardPage() {
 
                 {/* Expired Subscription Prompt */}
                 {!user.has_active_subscription && (
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+                    <div className="rounded-xl border border-slate-200 bg-white p-4 flex items-center justify-between gap-3 shadow-2xs">
                         <div>
-                            <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-teal-700">
                                 Semester Pass • GHS 30
                             </p>
-                            <h2 className="mt-1 text-lg font-bold text-slate-900">
-                                Unlock all 19,789+ NMC questions for 120 days
+                            <h2 className="text-sm font-bold text-slate-900">
+                                Unlock all 19,789+ NMC questions (120 days)
                             </h2>
-                            <p className="mt-0.5 text-xs text-slate-600">
-                                Full access to your level courses, timed CBT mocks, and AI study tutor.
-                            </p>
                         </div>
                         <Link to="/subscribe" className="shrink-0">
-                            <Button size="md">Subscribe Now →</Button>
+                            <Button size="sm">Subscribe →</Button>
                         </Link>
                     </div>
                 )}
 
-                {/* Active Recall Queue + N&MC Exam Countdown Bento Row */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3">
-                        <div>
-                            <div className="flex items-center justify-between gap-2">
-                                <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
-                                    Active Recall Queue
-                                </span>
-                                <span className="text-xs font-bold text-slate-500">
-                                    {dueCount} due
-                                </span>
-                            </div>
-                            <h2 className="mt-2 text-base font-bold text-slate-900">
-                                {dueCount > 0
-                                    ? `${missedCount} missed Qs • ${dueCardsCount} due cards`
-                                    : "All caught up on missed questions!"}
-                            </h2>
-                            <p className="text-xs text-slate-500 mt-0.5">
-                                Missed questions stay queued until you answer them right.
-                            </p>
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2 pt-1">
-                            {topCourseId ? (
-                                <Link
-                                    to={`/quizzes/${topCourseId}?mode=review&limit=5`}
-                                    className="rounded-xl bg-teal-700 hover:bg-teal-800 px-3.5 py-2 text-xs font-bold text-white transition-colors"
-                                >
-                                    Drill Weakest (5 Qs) →
-                                </Link>
-                            ) : (
-                                <Link
-                                    to="/courses"
-                                    className="rounded-xl bg-teal-700 hover:bg-teal-800 px-3.5 py-2 text-xs font-bold text-white transition-colors"
-                                >
-                                    Start 5-Q Warmup →
-                                </Link>
-                            )}
-                            <Link
-                                to="/ai-tutor"
-                                className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 transition-colors"
+                {/* 4-Tab Dashboard Workspace Menu (Progressive Disclosure — Zero Vertical Bloat) */}
+                <nav
+                    aria-label="Dashboard workspace menu"
+                    className="grid grid-cols-4 gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-2xs"
+                >
+                    {[
+                        { id: "overview", label: "Overview" },
+                        {
+                            id: "courses",
+                            label: "Courses",
+                            badge: myLevelCourses.length > 0 ? String(myLevelCourses.length) : undefined,
+                        },
+                        {
+                            id: "recall",
+                            label: "Recall",
+                            badge: totalRecallBadge > 0 ? String(totalRecallBadge) : undefined,
+                        },
+                        {
+                            id: "studio",
+                            label: "Studio",
+                            badge: offlineCount > 0 ? String(offlineCount) : undefined,
+                        },
+                    ].map((tab) => {
+                        const isActive = activeTab === tab.id
+                        return (
+                            <button
+                                key={tab.id}
+                                type="button"
+                                onClick={() => setActiveTab(tab.id as DashboardTab)}
+                                className={`flex items-center justify-center gap-1 rounded-lg py-2 px-1.5 text-xs font-bold transition-all ${
+                                    isActive
+                                        ? "bg-slate-900 text-white shadow-2xs"
+                                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                                }`}
                             >
-                                Ask AI Tutor
-                            </Link>
+                                <span>{tab.label}</span>
+                                {tab.badge && (
+                                    <span
+                                        className={`rounded-full px-1.5 py-0.2 text-[10px] font-extrabold tabular-nums ${
+                                            isActive
+                                                ? "bg-emerald-500/25 text-emerald-300"
+                                                : "bg-slate-100 text-slate-600"
+                                        }`}
+                                    >
+                                        {tab.badge}
+                                    </span>
+                                )}
+                            </button>
+                        )
+                    })}
+                </nav>
+
+                {/* =========================================================
+                    TAB 1: OVERVIEW (Clean, Airy, ~1.5 Screens Total)
+                ========================================================= */}
+                {activeTab === "overview" && (
+                    <div className="space-y-4">
+                        {/* Compact 2-Column Smart Study Triggers */}
+                        <div className="grid grid-cols-2 gap-2.5">
+                            <button
+                                type="button"
+                                onClick={() => setActiveTab("recall")}
+                                className="text-left rounded-xl border border-slate-200 bg-white hover:border-teal-300 p-3.5 shadow-2xs transition-colors flex flex-col justify-between gap-2"
+                            >
+                                <div className="flex items-center justify-between">
+                                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded">
+                                        Recall Queue
+                                    </span>
+                                    <span className="text-xs font-extrabold text-slate-900 tabular-nums">
+                                        {dueCount}
+                                    </span>
+                                </div>
+                                <div>
+                                    <p className="text-xs font-bold text-slate-900">
+                                        {missedCount} missed Qs
+                                    </p>
+                                    <p className="text-[11px] font-semibold text-teal-700 mt-0.5">
+                                        Drill weakest →
+                                    </p>
+                                </div>
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setActiveTab("studio")
+                                    setStudioSubTab("audio")
+                                }}
+                                className="text-left rounded-xl border border-slate-200 bg-white hover:border-teal-300 p-3.5 shadow-2xs transition-colors flex flex-col justify-between gap-2"
+                            >
+                                <div className="flex items-center justify-between">
+                                    <span className="text-[10px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2 py-0.5 rounded">
+                                        Ward &amp; Campus
+                                    </span>
+                                    <span className="text-xs font-extrabold text-slate-900 tabular-nums">
+                                        {offlineCount}
+                                    </span>
+                                </div>
+                                <div>
+                                    <p className="text-xs font-bold text-slate-900">
+                                        Audio &amp; Pulse
+                                    </p>
+                                    <p className="text-[11px] font-semibold text-teal-700 mt-0.5">
+                                        Open studio →
+                                    </p>
+                                </div>
+                            </button>
                         </div>
+
+                        {/* Horizontal Swipeable Level Course Shelf (Saves 60% vertical height) */}
+                        {user.has_active_subscription && myLevelCourses.length > 0 && (
+                            <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
+                                <div className="flex items-center justify-between gap-2">
+                                    <div>
+                                        <h2 className="text-sm font-bold text-slate-900">
+                                            {user.level_display} Courses
+                                        </h2>
+                                        <p className="text-[11px] text-slate-500">
+                                            {formatProgram(user.program)}
+                                        </p>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => setActiveTab("courses")}
+                                        className="text-xs font-bold text-teal-700 hover:text-teal-900"
+                                    >
+                                        All {myLevelCourses.length} →
+                                    </button>
+                                </div>
+
+                                <div className="flex gap-2.5 overflow-x-auto pb-1 snap-x snap-mandatory">
+                                    {myLevelCourses.slice(0, 6).map((course) => (
+                                        <Link
+                                            key={course.id}
+                                            to={`/quizzes/${course.id}`}
+                                            className="snap-start shrink-0 w-56 rounded-xl border border-slate-200/90 bg-slate-50/70 hover:bg-emerald-50/50 hover:border-teal-300 p-3 transition-colors flex flex-col justify-between gap-2.5"
+                                        >
+                                            <div>
+                                                <div className="flex items-center justify-between gap-1">
+                                                    <span className="rounded bg-white border border-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-teal-800">
+                                                        {course.code}
+                                                    </span>
+                                                    <span className="text-[10px] text-slate-400">
+                                                        {course.semester_display}
+                                                    </span>
+                                                </div>
+                                                <p className="mt-1.5 text-xs font-bold text-slate-900 line-clamp-2">
+                                                    {course.title}
+                                                </p>
+                                            </div>
+                                            <div className="flex items-center justify-between text-[11px]">
+                                                <span className="text-slate-500 tabular-nums">
+                                                    {course.question_count} Qs
+                                                </span>
+                                                <span className="font-bold text-teal-700">
+                                                    Start →
+                                                </span>
+                                            </div>
+                                        </Link>
+                                    ))}
+                                </div>
+                            </section>
+                        )}
+
+                        {/* Compact Recent Scores (2 Rows) */}
+                        {history && history.length > 0 && (
+                            <section className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
+                                <div className="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between">
+                                    <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                                        Recent Scores
+                                    </h2>
+                                    <Link
+                                        to="/courses"
+                                        className="text-[11px] font-bold text-teal-700 hover:underline"
+                                    >
+                                        History
+                                    </Link>
+                                </div>
+                                <div className="divide-y divide-slate-100">
+                                    {history.slice(0, 2).map((attempt) => {
+                                        const passed = parseFloat(attempt.score_percentage) >= 50
+                                        return (
+                                            <div
+                                                key={attempt.id}
+                                                className="px-4 py-2.5 flex items-center justify-between gap-3"
+                                            >
+                                                <div className="min-w-0">
+                                                    <p className="text-xs font-bold text-slate-900 truncate">
+                                                        {attempt.course_title}
+                                                    </p>
+                                                    <p className="text-[11px] text-slate-500">
+                                                        {attempt.course_code} •{" "}
+                                                        {new Date(attempt.started_at).toLocaleDateString("en-GB", {
+                                                            day: "numeric",
+                                                            month: "short",
+                                                        })}
+                                                    </p>
+                                                </div>
+                                                <span
+                                                    className={`shrink-0 rounded-md px-2 py-0.5 text-[11px] font-extrabold tabular-nums ${
+                                                        passed
+                                                            ? "bg-emerald-50 text-emerald-700"
+                                                            : "bg-red-50 text-red-600"
+                                                    }`}
+                                                >
+                                                    {attempt.score_percentage}%
+                                                </span>
+                                            </div>
+                                        )
+                                    })}
+                                </div>
+                            </section>
+                        )}
+
+                        {/* Slim Referral + Official Student WhatsApp Community */}
+                        {!user.is_ambassador && !hideAmbassadorBanner && (
+                            <div className="rounded-xl border border-amber-200/80 bg-amber-50/50 px-4 py-3 flex items-center justify-between gap-2">
+                                <p className="text-xs font-semibold text-slate-800 truncate">
+                                    Earn <span className="font-bold text-amber-800">GHS 5.00</span> per classmate referral
+                                </p>
+                                <div className="flex items-center gap-2 shrink-0">
+                                    <Link
+                                        to="/ambassador"
+                                        className="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white"
+                                    >
+                                        Invite
+                                    </Link>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setHideAmbassadorBanner(true)
+                                            try {
+                                                sessionStorage.setItem("nursify_hide_amb_banner_v1", "1")
+                                            } catch {
+                                                // ignore
+                                            }
+                                        }}
+                                        aria-label="Dismiss referral notice"
+                                        className="text-slate-400 hover:text-slate-600 text-xs"
+                                    >
+                                        ✕
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+
+                        <WhatsAppCommunityBanner compact showWelcomeModal />
                     </div>
+                )}
 
-                    <ExamCountdown />
-                </div>
-
-                {/* Student Studio: Cards, Ward Audio & Campus Pulse */}
-                <StudentStudyHub />
-
-                {/* Your Level Curriculum */}
-                {user.has_active_subscription && myLevelCourses.length > 0 && (
-                    <section className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
-                        <div className="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                {/* =========================================================
+                    TAB 2: LEVEL COURSES (Full Filterable Curriculum)
+                ========================================================= */}
+                {activeTab === "courses" && (
+                    <section className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
+                        <div className="px-4 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
-                                    Your Curriculum
-                                </span>
-                                <h2 className="text-base sm:text-lg font-bold text-slate-900">
-                                    {user.level_display} Courses
+                                <h2 className="text-sm font-bold text-slate-900">
+                                    {user.level_display} Curriculum ({filteredMyCourses.length})
                                 </h2>
+                                <p className="text-[11px] text-slate-500">
+                                    {formatProgram(user.program)}
+                                </p>
                             </div>
 
-                            <div className="flex items-center gap-1 rounded-xl bg-slate-100 p-1">
+                            <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-0.5">
                                 {[
                                     { key: "ALL", label: "All" },
                                     { key: "1", label: "Sem 1" },
@@ -421,7 +677,7 @@ export default function DashboardPage() {
                                         key={tab.key}
                                         type="button"
                                         onClick={() => setCourseSemFilter(tab.key as "ALL" | "1" | "2")}
-                                        className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
+                                        className={`rounded-md px-2.5 py-1 text-[11px] font-bold transition-colors ${
                                             courseSemFilter === tab.key
                                                 ? "bg-white text-slate-900 shadow-2xs"
                                                 : "text-slate-600 hover:text-slate-900"
@@ -433,28 +689,28 @@ export default function DashboardPage() {
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-px sm:bg-slate-100">
-                            {filteredMyCourses.slice(0, 4).map((course) => (
+                        <div className="divide-y divide-slate-100">
+                            {filteredMyCourses.map((course) => (
                                 <Link
                                     key={course.id}
                                     to={`/quizzes/${course.id}`}
-                                    className="bg-white flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-emerald-50/40 transition-colors"
+                                    className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
                                 >
                                     <div className="min-w-0">
                                         <div className="flex items-center gap-2">
-                                            <span className="rounded bg-teal-50 px-1.5 py-0.5 text-[11px] font-bold text-teal-800">
+                                            <span className="rounded bg-teal-50 px-1.5 py-0.5 text-[10px] font-bold text-teal-800">
                                                 {course.code}
                                             </span>
-                                            <span className="text-[11px] text-slate-400">
+                                            <span className="text-[10px] text-slate-400">
                                                 {course.semester_display}
                                             </span>
                                         </div>
-                                        <p className="text-sm font-semibold text-slate-900 truncate mt-1">
+                                        <p className="text-xs sm:text-sm font-semibold text-slate-900 truncate mt-0.5">
                                             {course.title}
                                         </p>
                                     </div>
                                     <div className="flex items-center gap-2 shrink-0">
-                                        <span className="text-[11px] font-medium text-slate-500">
+                                        <span className="text-[11px] text-slate-500 tabular-nums">
                                             {course.question_count} Qs
                                         </span>
                                         <span className="text-xs font-bold text-teal-700">→</span>
@@ -462,105 +718,85 @@ export default function DashboardPage() {
                                 </Link>
                             ))}
                         </div>
-
-                        <div className="px-5 py-3 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between">
-                            <span className="text-xs text-slate-500">
-                                {formatProgram(user.program)}
-                            </span>
-                            <Link
-                                to="/courses"
-                                className="text-xs font-bold text-teal-700 hover:text-teal-900"
-                            >
-                                View all {myLevelCourses.length} courses →
-                            </Link>
-                        </div>
                     </section>
                 )}
 
-                {/* Recent Quiz Scores */}
-                {history && history.length > 0 && (
-                    <section className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
-                        <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
-                            <h2 className="text-sm font-bold text-slate-900">Recent Scores</h2>
-                            <Link to="/courses" className="text-xs font-semibold text-teal-700 hover:underline">
-                                View all
-                            </Link>
-                        </div>
-                        <div className="divide-y divide-slate-100">
-                            {history.slice(0, 3).map((attempt) => {
-                                const passed = parseFloat(attempt.score_percentage) >= 50
-                                return (
-                                    <div
-                                        key={attempt.id}
-                                        className="px-5 py-3 flex items-center justify-between gap-3"
+                {/* =========================================================
+                    TAB 3: ACTIVE RECALL & FLASHCARDS
+                ========================================================= */}
+                {activeTab === "recall" && (
+                    <div className="space-y-4">
+                        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[10px] font-bold text-amber-800">
+                                    Active Recall Queue
+                                </span>
+                                <h2 className="mt-1.5 text-sm font-bold text-slate-900">
+                                    {dueCount > 0
+                                        ? `${missedCount} missed Qs • ${dueCardsCount} due flashcards`
+                                        : "All caught up on missed questions!"}
+                                </h2>
+                                <p className="text-xs text-slate-500">
+                                    Missed questions stay queued until you answer them right.
+                                </p>
+                            </div>
+
+                            <div className="flex items-center gap-2 shrink-0">
+                                {topCourseId ? (
+                                    <Link
+                                        to={`/quizzes/${topCourseId}?mode=review&limit=5`}
+                                        className="rounded-xl bg-teal-700 hover:bg-teal-800 px-3.5 py-2 text-xs font-bold text-white transition-colors"
                                     >
-                                        <div className="min-w-0">
-                                            <p className="text-sm font-semibold text-slate-900 truncate">
-                                                {attempt.course_title}
-                                            </p>
-                                            <p className="text-xs text-slate-500">
-                                                {attempt.course_code} •{" "}
-                                                {new Date(attempt.started_at).toLocaleDateString("en-GB", {
-                                                    day: "numeric",
-                                                    month: "short",
-                                                })}
-                                            </p>
-                                        </div>
-                                        <span
-                                            className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold ${
-                                                passed
-                                                    ? "bg-emerald-50 text-emerald-700"
-                                                    : "bg-red-50 text-red-600"
-                                            }`}
-                                        >
-                                            {attempt.score_percentage}%
-                                        </span>
-                                    </div>
-                                )
-                            })}
+                                        Drill Weakest (5 Qs) →
+                                    </Link>
+                                ) : (
+                                    <Link
+                                        to="/courses"
+                                        className="rounded-xl bg-teal-700 hover:bg-teal-800 px-3.5 py-2 text-xs font-bold text-white transition-colors"
+                                    >
+                                        Start 5-Q Warmup →
+                                    </Link>
+                                )}
+                            </div>
                         </div>
-                    </section>
-                )}
 
-                {/* Student Referral Strip */}
-                {!user.is_ambassador && !hideAmbassadorBanner && (
-                    <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50/70 to-white px-5 py-4 flex items-center justify-between gap-3 shadow-2xs">
-                        <div className="min-w-0">
-                            <p className="text-sm font-bold text-slate-900">
-                                Earn GHS 5.00 per referred classmate
-                            </p>
-                            <p className="text-xs text-slate-600 truncate">
-                                Share your NursifyGH invite link with your study group.
-                            </p>
-                        </div>
-                        <div className="flex items-center gap-2 shrink-0">
-                            <Link
-                                to="/ambassador"
-                                className="rounded-xl bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-bold text-white"
-                            >
-                                Get Link
-                            </Link>
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setHideAmbassadorBanner(true)
-                                    try {
-                                        sessionStorage.setItem("nursify_hide_amb_banner_v1", "1")
-                                    } catch {
-                                        // ignore
-                                    }
-                                }}
-                                aria-label="Dismiss referral notice"
-                                className="text-slate-400 hover:text-slate-600 text-xs px-1"
-                            >
-                                ✕
-                            </button>
-                        </div>
+                        <SmartFlashcardDeck />
                     </div>
                 )}
 
-                {/* Official Student WhatsApp Community */}
-                <WhatsAppCommunityBanner compact showWelcomeModal />
+                {/* =========================================================
+                    TAB 4: STUDENT STUDIO (Ward Audio, Campus Pulse & Exam Target)
+                ========================================================= */}
+                {activeTab === "studio" && (
+                    <div className="space-y-4">
+                        <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
+                            {[
+                                { id: "audio", label: "Ward Audio" },
+                                { id: "campus", label: "Campus Pulse" },
+                                { id: "exam", label: "Exam Target" },
+                            ].map((sub) => (
+                                <button
+                                    key={sub.id}
+                                    type="button"
+                                    onClick={() =>
+                                        setStudioSubTab(sub.id as "audio" | "campus" | "exam")
+                                    }
+                                    className={`rounded-lg py-1.5 px-2 text-xs font-bold transition-all ${
+                                        studioSubTab === sub.id
+                                            ? "bg-white text-slate-900 shadow-2xs"
+                                            : "text-slate-600 hover:text-slate-900"
+                                    }`}
+                                >
+                                    {sub.label}
+                                </button>
+                            ))}
+                        </div>
+
+                        {studioSubTab === "audio" && <WardWalkAudioPlayer />}
+                        {studioSubTab === "campus" && <CampusStudyPulse />}
+                        {studioSubTab === "exam" && <ExamCountdown />}
+                    </div>
+                )}
             </div>
 
             <GhanaQuickRefDrawer open={quickRefOpen} onClose={() => setQuickRefOpen(false)} />

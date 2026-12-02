@@ -246,7 +246,7 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
                         : { touchAction: "none" }
                 }
                 className={`fixed ${
-                    bubblePos ? "" : "bottom-24 right-4 lg:bottom-8 lg:right-8"
+                    bubblePos ? "" : "bottom-[72px] right-3 scale-90 opacity-95 hover:opacity-100 lg:bottom-8 lg:right-8"
                 } z-50 ${
                     compact ? "h-11 w-11" : "h-13 w-13"
                 } rounded-full bg-gradient-to-br from-[#059669] to-[#064e3b] text-white ring-2 ring-white shadow-[0_8px_22px_rgba(4,120,87,0.42)] hover:from-[#10b981] hover:to-[#047857] flex items-center justify-center cursor-grab active:cursor-grabbing select-none transition-transform hover:scale-105 active:scale-95 print:hidden`}
