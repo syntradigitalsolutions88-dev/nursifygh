@@ -9,6 +9,13 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
     const [isIOS, setIsIOS] = useState(false)
     const [isInAppBrowser, setIsInAppBrowser] = useState(false)
     const [isStandalone, setIsStandalone] = useState(false)
+    const [dismissed, setDismissed] = useState(() => {
+        try {
+            return sessionStorage.getItem("nursify_pwa_banner_dismissed_v1") === "1"
+        } catch {
+            return false
+        }
+    })
     const [showInPlaceGuide, setShowInPlaceGuide] = useState(false)
     const [postRegisterModal, setPostRegisterModal] = useState(false)
     const [copiedLink, setCopiedLink] = useState(false)
@@ -51,14 +58,13 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
         window.addEventListener("appinstalled", onInstalled)
         window.addEventListener("nursify:app-installed", onInstalled)
 
-        // Auto-open 1-tap install sheet right after a new student registers
         try {
             if (!isAppInstalled && sessionStorage.getItem("nursify_just_registered") === "1") {
                 sessionStorage.removeItem("nursify_just_registered")
                 setTimeout(() => setPostRegisterModal(true), 450)
             }
         } catch {
-            // ignore storage errors
+            // ignore
         }
 
         return () => {
@@ -68,6 +74,15 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
             window.removeEventListener("nursify:app-installed", onInstalled)
         }
     }, [])
+
+    const handleDismiss = () => {
+        setDismissed(true)
+        try {
+            sessionStorage.setItem("nursify_pwa_banner_dismissed_v1", "1")
+        } catch {
+            // ignore
+        }
+    }
 
     const triggerInstantInstall = async () => {
         const promptEvent = deferredPrompt || (window as any).__deferredInstallPrompt
@@ -84,7 +99,7 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
                 }
                 return
             } catch {
-                // fallback to in-place guide below
+                // fallback to guide
             }
         }
         setPostRegisterModal(false)
@@ -119,77 +134,92 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
 
     return (
         <>
-            {/* Dashboard App Install Card */}
-            {variant === "dashboard" && (
-                <div className="relative overflow-hidden rounded-2xl border-2 border-amber-300/80 bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#064e3b] p-4 sm:p-5 text-white shadow-lg">
-                    <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-amber-400/15 blur-2xl pointer-events-none" />
-                    <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div className="flex items-center gap-3.5">
-                            <div className="relative flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 to-brand-700 text-white shadow-md ring-2 ring-amber-300/80">
-                                <svg className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2.1" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                                </svg>
-                                <span className="absolute -top-1.5 -right-1.5 rounded-full bg-amber-400 px-1.5 py-0.5 text-[9px] font-black uppercase text-slate-950 shadow">
-                                    APP
+            {/* Sleek, Dismissible Dashboard App Install Bar */}
+            {variant === "dashboard" && !dismissed && (
+                <div className="rounded-2xl border border-emerald-200 bg-white p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-start sm:items-center gap-3 min-w-0">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 border border-teal-200 text-teal-700">
+                            <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.1" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <h3 className="font-bold text-slate-900 text-base">
+                                    Install NursifyGH App
+                                </h3>
+                                <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+                                    {hasOneTapAndroid ? "1-Tap" : "No Play Store"}
                                 </span>
                             </div>
-                            <div>
-                                <div className="flex flex-wrap items-center gap-2">
-                                    <h3 className="font-extrabold text-white text-sm sm:text-base">
-                                        Install NursifyGH App on Your Phone
-                                    </h3>
-                                    <span className="rounded-full bg-emerald-400/20 border border-emerald-300/30 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
-                                        {hasOneTapAndroid ? "Instant 1-Tap" : "Android & iPhone"}
-                                    </span>
-                                </div>
-                                <p className="text-xs text-slate-200 mt-1">
-                                    Put NursifyGH on your home screen right now—no Play Store or App Store needed, low data usage.
-                                </p>
-                            </div>
+                            <p className="text-sm text-slate-600 mt-0.5">
+                                Add to your home screen for fast access and low data usage.
+                            </p>
                         </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
                         <button
                             type="button"
                             onClick={triggerInstantInstall}
-                            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 px-4 py-2.5 text-xs sm:text-sm font-black text-slate-950 shadow-md transition-transform active:scale-95"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2.5 text-sm font-bold text-white shadow-2xs transition-colors"
                         >
-                            <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24">
+                            <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.3" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                             </svg>
-                            <span>{hasOneTapAndroid ? "Install Now (1-Tap)" : "Install App"}</span>
+                            <span>{hasOneTapAndroid ? "Install Now" : "Install App"}</span>
+                        </button>
+                        <button
+                            type="button"
+                            onClick={handleDismiss}
+                            aria-label="Dismiss install banner"
+                            className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800"
+                        >
+                            ✕
                         </button>
                     </div>
                 </div>
             )}
 
-            {/* Floating Banner Variant (Landing Page) */}
-            {variant === "floating" && (
-                <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:w-96 z-40">
-                    <div className="flex items-center justify-between gap-3 rounded-2xl bg-slate-900 p-4 shadow-2xl border border-amber-400/40">
-                        <div className="flex items-center gap-3">
+            {/* Floating Banner Variant (Landing Page Only) */}
+            {variant === "floating" && !dismissed && (
+                <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:w-96 z-50">
+                    <div className="flex items-center justify-between gap-3 rounded-2xl bg-slate-900 p-4 shadow-2xl border border-emerald-500/40">
+                        <div className="flex items-center gap-3 min-w-0">
                             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/30">
                                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                                 </svg>
                             </div>
-                            <div>
+                            <div className="min-w-0">
                                 <h3 className="font-bold text-white text-sm">Install NursifyGH App</h3>
-                                <p className="text-xs text-slate-300 mt-0.5">
-                                    {hasOneTapAndroid ? "1-tap instant install on your phone." : "Add to home screen in 2 taps."}
+                                <p className="text-xs text-slate-300 mt-0.5 truncate">
+                                    {hasOneTapAndroid ? "1-tap instant install." : "Add to home screen in 2 taps."}
                                 </p>
                             </div>
                         </div>
-                        <button
-                            type="button"
-                            onClick={triggerInstantInstall}
-                            className="shrink-0 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-black text-slate-950 hover:bg-amber-300 transition"
-                        >
-                            Install
-                        </button>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                                type="button"
+                                onClick={triggerInstantInstall}
+                                className="rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-black text-slate-950 hover:bg-amber-300 transition"
+                            >
+                                Install
+                            </button>
+                            <button
+                                type="button"
+                                onClick={handleDismiss}
+                                aria-label="Close install prompt"
+                                className="rounded-lg px-2 py-2 text-xs font-bold text-slate-400 hover:text-white"
+                            >
+                                ✕
+                            </button>
+                        </div>
                     </div>
                 </div>
             )}
 
-            {/* Automatic Post-Registration Instant Install Sheet */}
+            {/* Post-Registration Instant Install Modal */}
             {postRegisterModal && (
                 <div className="fixed inset-0 z-[105] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-xs p-4">
                     <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border-2 border-emerald-500/40 text-center relative">
@@ -205,7 +235,7 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                             </svg>
                         </div>
-                        <span className="inline-block rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">
+                        <span className="inline-block rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider text-emerald-800">
                             Account Created · 3-Day Free Trial Active
                         </span>
                         <h3 className="mt-2 text-xl font-extrabold text-gray-900">
@@ -236,7 +266,7 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
                 </div>
             )}
 
-            {/* In-Place Bottom Pointer Guide (Zero Navigation — Points Directly to Phone Toolbar) */}
+            {/* In-Place Install Guide */}
             {showInPlaceGuide && (
                 <div
                     className="fixed inset-0 z-[110] flex flex-col justify-end bg-black/65 backdrop-blur-[1px] p-3 sm:items-center sm:justify-center"
@@ -283,7 +313,7 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
                         ) : isIOS ? (
                             <div className="space-y-4">
                                 <div className="text-center">
-                                    <span className="rounded-full bg-brand-50 border border-brand-200 px-3 py-0.5 text-[11px] font-extrabold text-brand-800">
+                                    <span className="rounded-full bg-brand-50 border border-brand-200 px-3 py-0.5 text-xs font-extrabold text-brand-800">
                                         iPhone / iPad · 2 Quick Taps
                                     </span>
                                     <h3 className="mt-1.5 text-lg font-extrabold text-gray-900">
@@ -326,18 +356,11 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
                                         Done ✓
                                     </button>
                                 </div>
-
-                                {/* Visual pointer straight down to Safari's bottom Share button */}
-                                <div className="pt-1 text-center text-brand-700 animate-bounce">
-                                    <span className="inline-block rounded-full bg-brand-50 border border-brand-200 px-3 py-0.5 text-xs font-extrabold">
-                                        ↓ Tap Share (↑) right below ↓
-                                    </span>
-                                </div>
                             </div>
                         ) : (
                             <div className="space-y-4">
                                 <div className="text-center">
-                                    <span className="rounded-full bg-brand-50 border border-brand-200 px-3 py-0.5 text-[11px] font-extrabold text-brand-800">
+                                    <span className="rounded-full bg-brand-50 border border-brand-200 px-3 py-0.5 text-xs font-extrabold text-brand-800">
                                         Android · 2 Quick Taps
                                     </span>
                                     <h3 className="mt-1.5 text-lg font-extrabold text-gray-900">

@@ -2,7 +2,6 @@ import { Route, Routes } from "react-router-dom"
 
 import ProtectedRoute from "./components/ProtectedRoute"
 import PaywallGate from "./components/PaywallGate"
-import PwaInstallPrompt from "./components/PwaInstallPrompt"
 import AboutPage from "./pages/AboutPage"
 import AdminCommissionsPage from "./pages/AdminCommissionsPage"
 import AdminNotificationsPage from "./pages/AdminNotificationsPage"
@@ -258,11 +257,6 @@ export default function App() {
         } />
                       <Route path="/theory-practical" element={<TheoryPracticalPage />} />
             </Routes>
-
-      {/* Hide PWA banner when printing */}
-      <div className="print:hidden">
-        <PwaInstallPrompt />
-      </div>
     </>
   )
 }

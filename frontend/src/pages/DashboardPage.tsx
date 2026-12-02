@@ -275,7 +275,7 @@ export default function DashboardPage() {
                                     <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">
                                         Readiness
                                     </p>
-                                    <p className="text-xs sm:text-sm text-slate-300 tabular-nums">
+                                    <p className="text-sm text-slate-300 tabular-nums">
                                         {totalAttempts} {totalAttempts === 1 ? "quiz" : "quizzes"}
                                     </p>
                                 </div>
@@ -283,13 +283,13 @@ export default function DashboardPage() {
 
                             <div className="flex items-center gap-4 sm:gap-6 border-l border-white/10 pl-4 tabular-nums">
                                 <div>
-                                    <p className="text-xs font-medium text-slate-400">Avg. Score</p>
+                                    <p className="text-xs sm:text-sm font-medium text-slate-300">Avg. Score</p>
                                     <p className="text-lg sm:text-xl font-black text-white">
                                         {averageScore}%
                                     </p>
                                 </div>
                                 <div>
-                                    <p className="text-xs font-medium text-slate-400">Streak</p>
+                                    <p className="text-xs sm:text-sm font-medium text-slate-300">Streak</p>
                                     <p className="text-lg sm:text-xl font-black text-amber-400">
                                         {streakDays}d
                                     </p>
@@ -391,7 +391,7 @@ export default function DashboardPage() {
                             <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
                                 Semester Pass • GHS 30
                             </p>
-                            <h2 className="text-sm sm:text-base font-bold text-slate-900">
+                            <h2 className="text-base font-bold text-slate-900">
                                 Unlock all 19,789+ NMC questions (120 days)
                             </h2>
                         </div>
@@ -498,10 +498,10 @@ export default function DashboardPage() {
                                     </span>
                                 </div>
                                 <div>
-                                    <p className="text-sm sm:text-base font-bold text-slate-900">
+                                    <p className="text-base font-bold text-slate-900">
                                         Missed Qs &amp; Cards
                                     </p>
-                                    <p className="text-xs sm:text-sm font-semibold text-teal-700 mt-1">
+                                    <p className="text-sm font-semibold text-teal-700 mt-1">
                                         Drill weakest →
                                     </p>
                                 </div>
@@ -517,10 +517,10 @@ export default function DashboardPage() {
                                     </span>
                                 </div>
                                 <div>
-                                    <p className="text-sm sm:text-base font-bold text-slate-900">
+                                    <p className="text-base font-bold text-slate-900">
                                         Theory &amp; OSCE
                                     </p>
-                                    <p className="text-xs sm:text-sm font-semibold text-teal-700 mt-1">
+                                    <p className="text-sm font-semibold text-teal-700 mt-1">
                                         Practice guides →
                                     </p>
                                 </div>
@@ -545,10 +545,10 @@ export default function DashboardPage() {
                                     )}
                                 </div>
                                 <div>
-                                    <p className="text-sm sm:text-base font-bold text-slate-900">
+                                    <p className="text-base font-bold text-slate-900">
                                         Ward Walk Audio
                                     </p>
-                                    <p className="text-xs sm:text-sm font-semibold text-teal-700 mt-1">
+                                    <p className="text-sm font-semibold text-teal-700 mt-1">
                                         Listen hands-free →
                                     </p>
                                 </div>
@@ -568,10 +568,10 @@ export default function DashboardPage() {
                                     </span>
                                 </div>
                                 <div>
-                                    <p className="text-sm sm:text-base font-bold text-slate-900">
+                                    <p className="text-base font-bold text-slate-900">
                                         Campus Pulse
                                     </p>
-                                    <p className="text-xs sm:text-sm font-semibold text-teal-700 mt-1">
+                                    <p className="text-sm font-semibold text-teal-700 mt-1">
                                         Rank &amp; challenge →
                                     </p>
                                 </div>
@@ -615,11 +615,11 @@ export default function DashboardPage() {
                                                         {course.semester_display}
                                                     </span>
                                                 </div>
-                                                <p className="mt-2 text-sm font-bold text-slate-900 line-clamp-2">
+                                                <p className="mt-2 text-base font-bold text-slate-900 line-clamp-2">
                                                     {course.title}
                                                 </p>
                                             </div>
-                                            <div className="flex items-center justify-between text-xs sm:text-sm">
+                                            <div className="flex items-center justify-between text-sm">
                                                 <span className="text-slate-600 tabular-nums">
                                                     {course.question_count} Qs
                                                 </span>
@@ -656,10 +656,10 @@ export default function DashboardPage() {
                                                 className="px-4 sm:px-5 py-3 flex items-center justify-between gap-3"
                                             >
                                                 <div className="min-w-0">
-                                                    <p className="text-sm font-bold text-slate-900 truncate">
+                                                    <p className="text-base font-bold text-slate-900 truncate">
                                                         {attempt.course_title}
                                                     </p>
-                                                    <p className="text-xs text-slate-500 mt-0.5">
+                                                    <p className="text-sm text-slate-500 mt-0.5">
                                                         {attempt.course_code} •{" "}
                                                         {new Date(attempt.started_at).toLocaleDateString("en-GB", {
                                                             day: "numeric",
@@ -772,7 +772,7 @@ export default function DashboardPage() {
                                                 {course.semester_display}
                                             </span>
                                         </div>
-                                        <p className="text-sm sm:text-base font-bold text-slate-900 truncate mt-1">
+                                        <p className="text-base font-bold text-slate-900 truncate mt-1">
                                             {course.title}
                                         </p>
                                     </div>

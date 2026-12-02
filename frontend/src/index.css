@@ -173,33 +173,33 @@ body {
   }
 }
 
-/* ---- Comfortable Mobile & Reading Scale (Uniform 15px Chief Examiner Parity) ---- */
+/* ---- Comfortable Mobile & Reading Scale (Normal, High-Clarity Visuals) ---- */
 html {
   font-size: 16px;
 }
 
 body {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: #0f172a;
 }
 
 @layer utilities {
   .text-xs {
-    font-size: 0.78rem !important;
-    line-height: 1.25rem !important;
+    font-size: 0.84rem !important;
+    line-height: 1.32rem !important;
   }
 
   .text-sm,
   .text-body-sm {
-    font-size: 0.9rem !important;
+    font-size: 0.95rem !important;
     line-height: 1.48rem !important;
   }
 
   .text-base,
   .text-body {
-    font-size: 0.95rem !important;
-    line-height: 1.58rem !important;
+    font-size: 1.03rem !important;
+    line-height: 1.6rem !important;
   }
 }
 
@@ -209,5 +209,5 @@ body {
 input,
 textarea,
 select {
-  font-size: 0.9375rem !important;
+  font-size: 0.95rem !important;
 }
