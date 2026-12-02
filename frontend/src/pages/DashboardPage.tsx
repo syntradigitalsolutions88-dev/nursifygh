@@ -1,7 +1,6 @@
-import { Link } from "react-router-dom"
+import { Link, useSearchParams } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
-import { useSearchParams } from "react-router-dom"
 
 import { getDailyReviewQueue, getQuizHistory, listCourses } from "../api/courses"
 import { useAuth } from "../contexts/AuthContext"
@@ -159,25 +158,25 @@ export default function DashboardPage() {
 
     return (
         <AppShell>
-            <div className="max-w-5xl mx-auto space-y-4 pb-16">
+            <div className="max-w-5xl mx-auto space-y-5 pb-20">
                 <PwaInstallPrompt />
 
-                {/* Slim Admin Strip (Staff Only) */}
+                {/* Slim Admin Bar (Staff Only) */}
                 {isStaff && (
-                    <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs shadow-2xs">
-                        <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
+                    <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs shadow-2xs">
+                        <span className="font-bold text-slate-500 uppercase tracking-wider">
                             Admin
                         </span>
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-2">
                             <Link
                                 to="/admin-control"
-                                className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-800"
+                                className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800"
                             >
                                 Control Center
                             </Link>
                             <Link
                                 to="/admin-commissions"
-                                className="rounded-lg bg-slate-900 hover:bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-white"
+                                className="rounded-lg bg-slate-900 hover:bg-slate-800 px-3 py-1.5 text-xs font-bold text-white"
                             >
                                 Outreach →
                             </Link>
@@ -185,44 +184,44 @@ export default function DashboardPage() {
                     </div>
                 )}
 
-                {/* Executive Midnight-Slate Clinical Hero (Compact, High-Contrast, Zero Truncation) */}
-                <header className="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 p-4 sm:p-6 text-white shadow-md relative overflow-hidden">
-                    <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-emerald-500/15 blur-2xl" />
+                {/* Executive Midnight-Slate Clinical Hero */}
+                <header className="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 p-5 sm:p-6 text-white shadow-md relative overflow-hidden">
+                    <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-emerald-500/15 blur-2xl" />
 
                     <div className="relative z-10 space-y-4">
-                        {/* Top Bar: Crisp Cohort Tag + Quick Utility Pills */}
+                        {/* Cohort Tag + Quick Utility Pills */}
                         <div className="flex items-center justify-between gap-2">
-                            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
-                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-bold text-emerald-300">
+                                <span className="h-2 w-2 rounded-full bg-emerald-400" />
                                 <span>
                                     {getProgramCode(user.program)} • {user.level_display}
                                 </span>
                             </div>
 
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex items-center gap-2">
                                 <button
                                     type="button"
                                     onClick={() => setQuickRefOpen(true)}
-                                    className="rounded-lg border border-white/15 bg-white/10 hover:bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-slate-100 transition-colors"
+                                    className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-1.5 text-xs font-bold text-slate-100 transition-colors"
                                 >
                                     Quick Ref
                                 </button>
                                 <Link
                                     to="/profile"
-                                    className="rounded-lg border border-white/15 bg-white/10 hover:bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-slate-100 transition-colors"
+                                    className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-1.5 text-xs font-bold text-slate-100 transition-colors"
                                 >
                                     Profile
                                 </Link>
                             </div>
                         </div>
 
-                        {/* Greeting + Inline Exam Target Chip */}
-                        <div className="flex items-end justify-between gap-2">
+                        {/* Greeting + Inline Exam Target */}
+                        <div className="flex items-end justify-between gap-3">
                             <div>
-                                <p className="text-[11px] font-medium text-slate-400">
+                                <p className="text-xs sm:text-sm font-medium text-slate-300">
                                     {getGreeting()},
                                 </p>
-                                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
                                     {firstName}
                                 </h1>
                             </div>
@@ -233,23 +232,23 @@ export default function DashboardPage() {
                                     setActiveTab("studio")
                                     setStudioSubTab("exam")
                                 }}
-                                className="rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 px-2.5 py-1 text-right transition-colors"
+                                className="rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 px-3 py-1.5 text-right transition-colors"
                             >
-                                <p className="text-[10px] uppercase tracking-wider text-slate-400">
-                                    N&amp;MC Target
+                                <p className="text-xs font-medium text-slate-400">
+                                    N&amp;MC Exam
                                 </p>
-                                <p className="text-xs font-bold text-emerald-300 tabular-nums">
+                                <p className="text-xs sm:text-sm font-extrabold text-emerald-300 tabular-nums">
                                     {examDaysLeft !== null && examDaysLeft > 0
-                                        ? `${examDaysLeft}d left`
-                                        : "Set Date"}
+                                        ? `${examDaysLeft} days left`
+                                        : "Set Date →"}
                                 </p>
                             </button>
                         </div>
 
-                        {/* Compact Glass Performance Bar */}
-                        <div className="rounded-xl border border-white/10 bg-white/[0.06] px-3.5 py-3 flex items-center justify-between gap-3">
-                            <div className="flex items-center gap-2.5">
-                                <div className="relative h-12 w-12 shrink-0">
+                        {/* Performance Metrics Bar */}
+                        <div className="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3.5 flex items-center justify-between gap-3">
+                            <div className="flex items-center gap-3">
+                                <div className="relative h-14 w-14 shrink-0">
                                     <svg className="h-full w-full -rotate-90" viewBox="0 0 36 36">
                                         <path
                                             className="text-white/15"
@@ -268,30 +267,30 @@ export default function DashboardPage() {
                                             d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                                         />
                                     </svg>
-                                    <span className="absolute inset-0 flex items-center justify-center text-[11px] font-extrabold text-white tabular-nums">
+                                    <span className="absolute inset-0 flex items-center justify-center text-xs font-extrabold text-white tabular-nums">
                                         {readinessScore}%
                                     </span>
                                 </div>
                                 <div>
-                                    <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                                    <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">
                                         Readiness
                                     </p>
-                                    <p className="text-[11px] text-slate-300 tabular-nums">
+                                    <p className="text-xs sm:text-sm text-slate-300 tabular-nums">
                                         {totalAttempts} {totalAttempts === 1 ? "quiz" : "quizzes"}
                                     </p>
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-4 border-l border-white/10 pl-3.5 tabular-nums">
+                            <div className="flex items-center gap-4 sm:gap-6 border-l border-white/10 pl-4 tabular-nums">
                                 <div>
-                                    <p className="text-[10px] font-medium text-slate-400">Avg. Score</p>
-                                    <p className="text-base font-extrabold text-white">
+                                    <p className="text-xs font-medium text-slate-400">Avg. Score</p>
+                                    <p className="text-lg sm:text-xl font-black text-white">
                                         {averageScore}%
                                     </p>
                                 </div>
                                 <div>
-                                    <p className="text-[10px] font-medium text-slate-400">Streak</p>
-                                    <p className="text-base font-extrabold text-amber-400">
+                                    <p className="text-xs font-medium text-slate-400">Streak</p>
+                                    <p className="text-lg sm:text-xl font-black text-amber-400">
                                         {streakDays}d
                                     </p>
                                 </div>
@@ -300,26 +299,26 @@ export default function DashboardPage() {
 
                         {/* Split Primary Action Row */}
                         {user.has_active_subscription && (
-                            <div className="grid grid-cols-12 gap-2">
+                            <div className="grid grid-cols-12 gap-2.5">
                                 {lastAttempt ? (
                                     <Link
                                         to={`/quizzes/${lastAttempt.course_id}`}
-                                        className="col-span-8 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2.5 text-white transition-colors flex items-center justify-between gap-2"
+                                        className="col-span-8 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-4 py-3 text-white transition-colors flex items-center justify-between gap-2"
                                     >
                                         <div className="min-w-0">
-                                            <p className="text-[10px] font-semibold text-emerald-100 truncate">
+                                            <p className="text-xs font-semibold text-emerald-100 truncate">
                                                 Resume • {lastAttempt.course_code}
                                             </p>
-                                            <p className="text-xs font-bold truncate">
+                                            <p className="text-sm font-bold truncate">
                                                 {lastAttempt.course_title}
                                             </p>
                                         </div>
-                                        <span className="text-xs font-extrabold shrink-0">→</span>
+                                        <span className="text-sm font-extrabold shrink-0">→</span>
                                     </Link>
                                 ) : (
                                     <Link
                                         to="/courses"
-                                        className="col-span-8 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2.5 text-center text-xs font-extrabold text-white transition-colors flex items-center justify-center"
+                                        className="col-span-8 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white transition-colors flex items-center justify-center"
                                     >
                                         Start {user.level_display} Quiz →
                                     </Link>
@@ -327,7 +326,7 @@ export default function DashboardPage() {
 
                                 <Link
                                     to="/cbt-simulator"
-                                    className="col-span-4 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-2.5 py-2.5 text-center text-xs font-bold text-white transition-colors flex items-center justify-center"
+                                    className="col-span-4 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-3 text-center text-xs sm:text-sm font-extrabold text-white transition-colors flex items-center justify-center"
                                 >
                                     60-Q CBT
                                 </Link>
@@ -351,26 +350,26 @@ export default function DashboardPage() {
 
                             return (
                                 <div
-                                    className={`rounded-xl border p-3.5 flex items-center justify-between gap-3 ${
+                                    className={`rounded-xl border p-4 flex items-center justify-between gap-3 ${
                                         isUrgent
                                             ? "border-red-200 bg-red-50 text-red-900"
                                             : "border-amber-200 bg-amber-50 text-amber-950"
                                     }`}
                                 >
-                                    <div className="text-xs">
+                                    <div className="text-xs sm:text-sm">
                                         <p className="font-bold">
                                             {isTrial
                                                 ? `Free trial ends in ${countdownText}`
                                                 : `Semester Pass — ${countdownText} left`}
                                         </p>
-                                        <p className="opacity-80">
-                                            120 full days for GHS 30.
+                                        <p className="opacity-85">
+                                            120 full days of access for GHS 30.
                                         </p>
                                     </div>
                                     <Link to="/subscribe" className="shrink-0">
                                         <Button
                                             size="sm"
-                                            className={`!text-white !text-xs ${
+                                            className={`!text-white ${
                                                 isUrgent
                                                     ? "!bg-red-600 hover:!bg-red-700"
                                                     : "!bg-amber-600 hover:!bg-amber-700"
@@ -389,10 +388,10 @@ export default function DashboardPage() {
                 {!user.has_active_subscription && (
                     <div className="rounded-xl border border-slate-200 bg-white p-4 flex items-center justify-between gap-3 shadow-2xs">
                         <div>
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-teal-700">
+                            <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
                                 Semester Pass • GHS 30
                             </p>
-                            <h2 className="text-sm font-bold text-slate-900">
+                            <h2 className="text-sm sm:text-base font-bold text-slate-900">
                                 Unlock all 19,789+ NMC questions (120 days)
                             </h2>
                         </div>
@@ -402,10 +401,10 @@ export default function DashboardPage() {
                     </div>
                 )}
 
-                {/* 4-Tab Dashboard Workspace Menu (Progressive Disclosure — Zero Vertical Bloat) */}
+                {/* 4-Tab Dashboard Workspace Menu */}
                 <nav
                     aria-label="Dashboard workspace menu"
-                    className="grid grid-cols-4 gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-2xs"
+                    className="grid grid-cols-4 gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-2xs"
                 >
                     {[
                         { id: "overview", label: "Overview" },
@@ -431,19 +430,19 @@ export default function DashboardPage() {
                                 key={tab.id}
                                 type="button"
                                 onClick={() => setActiveTab(tab.id as DashboardTab)}
-                                className={`flex items-center justify-center gap-1 rounded-lg py-2 px-1.5 text-xs font-bold transition-all ${
+                                className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold transition-all ${
                                     isActive
                                         ? "bg-slate-900 text-white shadow-2xs"
-                                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                                        : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
                                 }`}
                             >
                                 <span>{tab.label}</span>
                                 {tab.badge && (
                                     <span
-                                        className={`rounded-full px-1.5 py-0.2 text-[10px] font-extrabold tabular-nums ${
+                                        className={`rounded-full px-1.5 py-0.5 text-xs font-extrabold tabular-nums ${
                                             isActive
                                                 ? "bg-emerald-500/25 text-emerald-300"
-                                                : "bg-slate-100 text-slate-600"
+                                                : "bg-slate-100 text-slate-700"
                                         }`}
                                     >
                                         {tab.badge}
@@ -455,31 +454,102 @@ export default function DashboardPage() {
                 </nav>
 
                 {/* =========================================================
-                    TAB 1: OVERVIEW (Clean, Airy, ~1.5 Screens Total)
+                    TAB 1: OVERVIEW (Comfortable Font Sizes + AI Tutor + Core Features)
                 ========================================================= */}
                 {activeTab === "overview" && (
                     <div className="space-y-4">
-                        {/* Compact 2-Column Smart Study Triggers */}
-                        <div className="grid grid-cols-2 gap-2.5">
+                        {/* Featured AI Clinical Tutor Card */}
+                        <Link
+                            to="/ai-tutor"
+                            className="block rounded-2xl border border-indigo-200/80 bg-gradient-to-r from-indigo-950 via-slate-900 to-teal-950 p-4 sm:p-5 text-white shadow-sm hover:shadow-md transition-all"
+                        >
+                            <div className="flex items-center justify-between gap-4">
+                                <div className="space-y-1 min-w-0">
+                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 px-2.5 py-0.5 text-xs font-bold text-indigo-200">
+                                        AI Clinical Tutor
+                                    </span>
+                                    <h2 className="text-base sm:text-lg font-extrabold text-white">
+                                        Ask Pharmacology, Care Plans &amp; Rationales
+                                    </h2>
+                                    <p className="text-xs sm:text-sm text-slate-300">
+                                        24/7 N&amp;MC exam coaching tailored to Ghana protocols.
+                                    </p>
+                                </div>
+
+                                <span className="shrink-0 rounded-xl bg-white text-slate-950 px-3.5 py-2.5 text-xs sm:text-sm font-extrabold shadow-xs">
+                                    Ask AI →
+                                </span>
+                            </div>
+                        </Link>
+
+                        {/* 2x2 Clinical & Study Features Grid */}
+                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                             <button
                                 type="button"
                                 onClick={() => setActiveTab("recall")}
-                                className="text-left rounded-xl border border-slate-200 bg-white hover:border-teal-300 p-3.5 shadow-2xs transition-colors flex flex-col justify-between gap-2"
+                                className="text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-4 shadow-2xs transition-colors flex flex-col justify-between gap-3"
                             >
-                                <div className="flex items-center justify-between">
-                                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded">
-                                        Recall Queue
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="rounded-lg bg-amber-50 border border-amber-200/80 px-2.5 py-1 text-xs font-bold text-amber-800">
+                                        Recall
                                     </span>
-                                    <span className="text-xs font-extrabold text-slate-900 tabular-nums">
+                                    <span className="text-sm font-black text-slate-900 tabular-nums">
                                         {dueCount}
                                     </span>
                                 </div>
                                 <div>
-                                    <p className="text-xs font-bold text-slate-900">
-                                        {missedCount} missed Qs
+                                    <p className="text-sm sm:text-base font-bold text-slate-900">
+                                        Missed Qs &amp; Cards
                                     </p>
-                                    <p className="text-[11px] font-semibold text-teal-700 mt-0.5">
+                                    <p className="text-xs sm:text-sm font-semibold text-teal-700 mt-1">
                                         Drill weakest →
+                                    </p>
+                                </div>
+                            </button>
+
+                            <Link
+                                to="/theory-practical"
+                                className="text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-4 shadow-2xs transition-colors flex flex-col justify-between gap-3"
+                            >
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="rounded-lg bg-rose-50 border border-rose-200/80 px-2.5 py-1 text-xs font-bold text-rose-800">
+                                        Clinical
+                                    </span>
+                                </div>
+                                <div>
+                                    <p className="text-sm sm:text-base font-bold text-slate-900">
+                                        Theory &amp; OSCE
+                                    </p>
+                                    <p className="text-xs sm:text-sm font-semibold text-teal-700 mt-1">
+                                        Practice guides →
+                                    </p>
+                                </div>
+                            </Link>
+
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setActiveTab("studio")
+                                    setStudioSubTab("audio")
+                                }}
+                                className="text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-4 shadow-2xs transition-colors flex flex-col justify-between gap-3"
+                            >
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="rounded-lg bg-teal-50 border border-teal-200/80 px-2.5 py-1 text-xs font-bold text-teal-800">
+                                        Audio
+                                    </span>
+                                    {offlineCount > 0 && (
+                                        <span className="text-xs font-bold text-slate-500 tabular-nums">
+                                            {offlineCount} saved
+                                        </span>
+                                    )}
+                                </div>
+                                <div>
+                                    <p className="text-sm sm:text-base font-bold text-slate-900">
+                                        Ward Walk Audio
+                                    </p>
+                                    <p className="text-xs sm:text-sm font-semibold text-teal-700 mt-1">
+                                        Listen hands-free →
                                     </p>
                                 </div>
                             </button>
@@ -488,76 +558,73 @@ export default function DashboardPage() {
                                 type="button"
                                 onClick={() => {
                                     setActiveTab("studio")
-                                    setStudioSubTab("audio")
+                                    setStudioSubTab("campus")
                                 }}
-                                className="text-left rounded-xl border border-slate-200 bg-white hover:border-teal-300 p-3.5 shadow-2xs transition-colors flex flex-col justify-between gap-2"
+                                className="text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-4 shadow-2xs transition-colors flex flex-col justify-between gap-3"
                             >
-                                <div className="flex items-center justify-between">
-                                    <span className="text-[10px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2 py-0.5 rounded">
-                                        Ward &amp; Campus
-                                    </span>
-                                    <span className="text-xs font-extrabold text-slate-900 tabular-nums">
-                                        {offlineCount}
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="rounded-lg bg-sky-50 border border-sky-200/80 px-2.5 py-1 text-xs font-bold text-sky-800">
+                                        Campus
                                     </span>
                                 </div>
                                 <div>
-                                    <p className="text-xs font-bold text-slate-900">
-                                        Audio &amp; Pulse
+                                    <p className="text-sm sm:text-base font-bold text-slate-900">
+                                        Campus Pulse
                                     </p>
-                                    <p className="text-[11px] font-semibold text-teal-700 mt-0.5">
-                                        Open studio →
+                                    <p className="text-xs sm:text-sm font-semibold text-teal-700 mt-1">
+                                        Rank &amp; challenge →
                                     </p>
                                 </div>
                             </button>
                         </div>
 
-                        {/* Horizontal Swipeable Level Course Shelf (Saves 60% vertical height) */}
+                        {/* Horizontal Swipeable Level Course Shelf */}
                         {user.has_active_subscription && myLevelCourses.length > 0 && (
-                            <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
+                            <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3">
                                 <div className="flex items-center justify-between gap-2">
                                     <div>
-                                        <h2 className="text-sm font-bold text-slate-900">
+                                        <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
                                             {user.level_display} Courses
                                         </h2>
-                                        <p className="text-[11px] text-slate-500">
+                                        <p className="text-xs sm:text-sm text-slate-500">
                                             {formatProgram(user.program)}
                                         </p>
                                     </div>
                                     <button
                                         type="button"
                                         onClick={() => setActiveTab("courses")}
-                                        className="text-xs font-bold text-teal-700 hover:text-teal-900"
+                                        className="text-xs sm:text-sm font-bold text-teal-700 hover:text-teal-900"
                                     >
                                         All {myLevelCourses.length} →
                                     </button>
                                 </div>
 
-                                <div className="flex gap-2.5 overflow-x-auto pb-1 snap-x snap-mandatory">
+                                <div className="flex gap-3 overflow-x-auto pb-1 snap-x snap-mandatory">
                                     {myLevelCourses.slice(0, 6).map((course) => (
                                         <Link
                                             key={course.id}
                                             to={`/quizzes/${course.id}`}
-                                            className="snap-start shrink-0 w-56 rounded-xl border border-slate-200/90 bg-slate-50/70 hover:bg-emerald-50/50 hover:border-teal-300 p-3 transition-colors flex flex-col justify-between gap-2.5"
+                                            className="snap-start shrink-0 w-64 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/50 hover:border-teal-300 p-3.5 transition-colors flex flex-col justify-between gap-3"
                                         >
                                             <div>
-                                                <div className="flex items-center justify-between gap-1">
-                                                    <span className="rounded bg-white border border-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-teal-800">
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <span className="rounded-md bg-white border border-slate-200 px-2 py-0.5 text-xs font-bold text-teal-800">
                                                         {course.code}
                                                     </span>
-                                                    <span className="text-[10px] text-slate-400">
+                                                    <span className="text-xs text-slate-500">
                                                         {course.semester_display}
                                                     </span>
                                                 </div>
-                                                <p className="mt-1.5 text-xs font-bold text-slate-900 line-clamp-2">
+                                                <p className="mt-2 text-sm font-bold text-slate-900 line-clamp-2">
                                                     {course.title}
                                                 </p>
                                             </div>
-                                            <div className="flex items-center justify-between text-[11px]">
-                                                <span className="text-slate-500 tabular-nums">
+                                            <div className="flex items-center justify-between text-xs sm:text-sm">
+                                                <span className="text-slate-600 tabular-nums">
                                                     {course.question_count} Qs
                                                 </span>
                                                 <span className="font-bold text-teal-700">
-                                                    Start →
+                                                    Practice →
                                                 </span>
                                             </div>
                                         </Link>
@@ -566,18 +633,18 @@ export default function DashboardPage() {
                             </section>
                         )}
 
-                        {/* Compact Recent Scores (2 Rows) */}
+                        {/* Recent Scores */}
                         {history && history.length > 0 && (
                             <section className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
-                                <div className="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between">
-                                    <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                                <div className="px-4 sm:px-5 py-3 border-b border-slate-100 flex items-center justify-between">
+                                    <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
                                         Recent Scores
                                     </h2>
                                     <Link
                                         to="/courses"
-                                        className="text-[11px] font-bold text-teal-700 hover:underline"
+                                        className="text-xs sm:text-sm font-bold text-teal-700 hover:underline"
                                     >
-                                        History
+                                        View all
                                     </Link>
                                 </div>
                                 <div className="divide-y divide-slate-100">
@@ -586,13 +653,13 @@ export default function DashboardPage() {
                                         return (
                                             <div
                                                 key={attempt.id}
-                                                className="px-4 py-2.5 flex items-center justify-between gap-3"
+                                                className="px-4 sm:px-5 py-3 flex items-center justify-between gap-3"
                                             >
                                                 <div className="min-w-0">
-                                                    <p className="text-xs font-bold text-slate-900 truncate">
+                                                    <p className="text-sm font-bold text-slate-900 truncate">
                                                         {attempt.course_title}
                                                     </p>
-                                                    <p className="text-[11px] text-slate-500">
+                                                    <p className="text-xs text-slate-500 mt-0.5">
                                                         {attempt.course_code} •{" "}
                                                         {new Date(attempt.started_at).toLocaleDateString("en-GB", {
                                                             day: "numeric",
@@ -601,7 +668,7 @@ export default function DashboardPage() {
                                                     </p>
                                                 </div>
                                                 <span
-                                                    className={`shrink-0 rounded-md px-2 py-0.5 text-[11px] font-extrabold tabular-nums ${
+                                                    className={`shrink-0 rounded-lg px-2.5 py-1 text-xs sm:text-sm font-extrabold tabular-nums ${
                                                         passed
                                                             ? "bg-emerald-50 text-emerald-700"
                                                             : "bg-red-50 text-red-600"
@@ -616,16 +683,16 @@ export default function DashboardPage() {
                             </section>
                         )}
 
-                        {/* Slim Referral + Official Student WhatsApp Community */}
+                        {/* Student Referral Banner */}
                         {!user.is_ambassador && !hideAmbassadorBanner && (
-                            <div className="rounded-xl border border-amber-200/80 bg-amber-50/50 px-4 py-3 flex items-center justify-between gap-2">
-                                <p className="text-xs font-semibold text-slate-800 truncate">
-                                    Earn <span className="font-bold text-amber-800">GHS 5.00</span> per classmate referral
+                            <div className="rounded-xl border border-amber-200/80 bg-amber-50/60 px-4 py-3.5 flex items-center justify-between gap-3">
+                                <p className="text-xs sm:text-sm font-semibold text-slate-800">
+                                    Earn <span className="font-extrabold text-amber-800">GHS 5.00</span> per referred classmate
                                 </p>
                                 <div className="flex items-center gap-2 shrink-0">
                                     <Link
                                         to="/ambassador"
-                                        className="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white"
+                                        className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white"
                                     >
                                         Invite
                                     </Link>
@@ -640,7 +707,7 @@ export default function DashboardPage() {
                                             }
                                         }}
                                         aria-label="Dismiss referral notice"
-                                        className="text-slate-400 hover:text-slate-600 text-xs"
+                                        className="text-slate-400 hover:text-slate-600 text-sm px-1"
                                     >
                                         ✕
                                     </button>
@@ -653,21 +720,21 @@ export default function DashboardPage() {
                 )}
 
                 {/* =========================================================
-                    TAB 2: LEVEL COURSES (Full Filterable Curriculum)
+                    TAB 2: LEVEL COURSES
                 ========================================================= */}
                 {activeTab === "courses" && (
                     <section className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
-                        <div className="px-4 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <div className="px-4 sm:px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <h2 className="text-sm font-bold text-slate-900">
+                                <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
                                     {user.level_display} Curriculum ({filteredMyCourses.length})
                                 </h2>
-                                <p className="text-[11px] text-slate-500">
+                                <p className="text-xs sm:text-sm text-slate-500">
                                     {formatProgram(user.program)}
                                 </p>
                             </div>
 
-                            <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-0.5">
+                            <div className="flex items-center gap-1 rounded-xl bg-slate-100 p-1">
                                 {[
                                     { key: "ALL", label: "All" },
                                     { key: "1", label: "Sem 1" },
@@ -677,7 +744,7 @@ export default function DashboardPage() {
                                         key={tab.key}
                                         type="button"
                                         onClick={() => setCourseSemFilter(tab.key as "ALL" | "1" | "2")}
-                                        className={`rounded-md px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                                        className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                                             courseSemFilter === tab.key
                                                 ? "bg-white text-slate-900 shadow-2xs"
                                                 : "text-slate-600 hover:text-slate-900"
@@ -694,26 +761,26 @@ export default function DashboardPage() {
                                 <Link
                                     key={course.id}
                                     to={`/quizzes/${course.id}`}
-                                    className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
+                                    className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 hover:bg-slate-50 transition-colors"
                                 >
                                     <div className="min-w-0">
                                         <div className="flex items-center gap-2">
-                                            <span className="rounded bg-teal-50 px-1.5 py-0.5 text-[10px] font-bold text-teal-800">
+                                            <span className="rounded bg-teal-50 px-2 py-0.5 text-xs font-bold text-teal-800">
                                                 {course.code}
                                             </span>
-                                            <span className="text-[10px] text-slate-400">
+                                            <span className="text-xs text-slate-500">
                                                 {course.semester_display}
                                             </span>
                                         </div>
-                                        <p className="text-xs sm:text-sm font-semibold text-slate-900 truncate mt-0.5">
+                                        <p className="text-sm sm:text-base font-bold text-slate-900 truncate mt-1">
                                             {course.title}
                                         </p>
                                     </div>
                                     <div className="flex items-center gap-2 shrink-0">
-                                        <span className="text-[11px] text-slate-500 tabular-nums">
+                                        <span className="text-xs sm:text-sm font-medium text-slate-500 tabular-nums">
                                             {course.question_count} Qs
                                         </span>
-                                        <span className="text-xs font-bold text-teal-700">→</span>
+                                        <span className="text-sm font-bold text-teal-700">→</span>
                                     </div>
                                 </Link>
                             ))}
@@ -726,17 +793,17 @@ export default function DashboardPage() {
                 ========================================================= */}
                 {activeTab === "recall" && (
                     <div className="space-y-4">
-                        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
-                                <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[10px] font-bold text-amber-800">
+                                <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-bold text-amber-800">
                                     Active Recall Queue
                                 </span>
-                                <h2 className="mt-1.5 text-sm font-bold text-slate-900">
+                                <h2 className="mt-2 text-base sm:text-lg font-extrabold text-slate-900">
                                     {dueCount > 0
                                         ? `${missedCount} missed Qs • ${dueCardsCount} due flashcards`
                                         : "All caught up on missed questions!"}
                                 </h2>
-                                <p className="text-xs text-slate-500">
+                                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
                                     Missed questions stay queued until you answer them right.
                                 </p>
                             </div>
@@ -745,14 +812,14 @@ export default function DashboardPage() {
                                 {topCourseId ? (
                                     <Link
                                         to={`/quizzes/${topCourseId}?mode=review&limit=5`}
-                                        className="rounded-xl bg-teal-700 hover:bg-teal-800 px-3.5 py-2 text-xs font-bold text-white transition-colors"
+                                        className="rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors"
                                     >
                                         Drill Weakest (5 Qs) →
                                     </Link>
                                 ) : (
                                     <Link
                                         to="/courses"
-                                        className="rounded-xl bg-teal-700 hover:bg-teal-800 px-3.5 py-2 text-xs font-bold text-white transition-colors"
+                                        className="rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors"
                                     >
                                         Start 5-Q Warmup →
                                     </Link>
@@ -769,7 +836,7 @@ export default function DashboardPage() {
                 ========================================================= */}
                 {activeTab === "studio" && (
                     <div className="space-y-4">
-                        <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
+                        <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-200 bg-slate-100 p-1">
                             {[
                                 { id: "audio", label: "Ward Audio" },
                                 { id: "campus", label: "Campus Pulse" },
@@ -781,7 +848,7 @@ export default function DashboardPage() {
                                     onClick={() =>
                                         setStudioSubTab(sub.id as "audio" | "campus" | "exam")
                                     }
-                                    className={`rounded-lg py-1.5 px-2 text-xs font-bold transition-all ${
+                                    className={`rounded-lg py-2 px-2 text-xs sm:text-sm font-bold transition-all ${
                                         studioSubTab === sub.id
                                             ? "bg-white text-slate-900 shadow-2xs"
                                             : "text-slate-600 hover:text-slate-900"
