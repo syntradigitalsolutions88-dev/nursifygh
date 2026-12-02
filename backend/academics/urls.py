@@ -12,6 +12,9 @@ from .tutor_views import (
     SuperAdminCommandCenterView,
     TheoryPracticalActivityAdminView,
     TheoryPracticalControlView,
+    LiveAiQuizBoardView,
+    LiveAiQuizGenerateView,
+    LiveAiQuizSubmitView,
     TutorCoachView,
 )
 
@@ -65,6 +68,9 @@ urlpatterns = [
     path("cases/<uuid:case_id>/", ClinicalCaseDetailView.as_view(), name="clinical-case-detail"),
     path("cases/<uuid:case_id>/answer/", SubmitCaseStageView.as_view(), name="clinical-case-answer"),
     path("tutor/", TutorCoachView.as_view(), name="tutor-coach"),
+    path("ai-quiz/generate/", LiveAiQuizGenerateView.as_view(), name="ai-quiz-generate"),
+    path("ai-quiz/submit/", LiveAiQuizSubmitView.as_view(), name="ai-quiz-submit"),
+    path("ai-quiz/arena-board/", LiveAiQuizBoardView.as_view(), name="ai-quiz-board"),
     path("grade-script/", GradeScriptView.as_view(), name="grade-script"),
     path("tp-control/", TheoryPracticalControlView.as_view(), name="tp-control"),
     path("tp-admin-overview/", TheoryPracticalActivityAdminView.as_view(), name="tp-admin-overview"),

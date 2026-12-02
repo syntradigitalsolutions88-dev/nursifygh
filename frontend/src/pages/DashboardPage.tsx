@@ -14,6 +14,7 @@ import DailyReviewQueueCard from "../components/DailyReviewQueueCard"
 import GhanaQuickRefDrawer from "../components/GhanaQuickRefDrawer"
 import PwaInstallPrompt from "../components/PwaInstallPrompt"
 import StudentStudyHub from "../components/StudentStudyHub"
+import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
 
 function getGreeting(): string {
     const hour = new Date().getHours()
@@ -266,6 +267,9 @@ export default function DashboardPage() {
                         </div>
                     </div>
                 )}
+
+                {/* Student WhatsApp Community */}
+                <WhatsAppCommunityBanner showWelcomeModal />
 
                 {/* Stats Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

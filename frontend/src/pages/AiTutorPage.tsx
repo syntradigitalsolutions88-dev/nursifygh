@@ -5,6 +5,7 @@ import AppShell from "../components/shell/AppShell"
 import Badge from "../components/ui/Badge"
 import Button from "../components/ui/Button"
 import api from "../api/client"
+import { exportAsDocx, exportAsPdf, exportAsPptx } from "../utils/documentExport"
 
 type DepartmentId = "RGN" | "RM" | "RPN" | "CHN" | "NAC" | "NAP"
 
@@ -365,35 +366,51 @@ const PEARLS_STORAGE_KEY = "nursify_ai_tutor_saved_pearls_v3"
 
 async function compressImageToDataUrl(file: File): Promise<string> {
     return new Promise((resolve, reject) => {
+        if (file.size > 8 * 1024 * 1024) {
+            reject(new Error("Image exceeds 8MB"))
+            return
+        }
         const reader = new FileReader()
-        reader.onerror = () => reject(new Error("Could not read selected image."))
+        reader.onerror = () => reject(new Error("FileReader failed"))
         reader.onload = () => {
-            const img = new Image()
-            img.onerror = () => reject(new Error("Invalid image format."))
-            img.onload = () => {
-                const maxDim = 960
-                let { width, height } = img
-                if (width > maxDim || height > maxDim) {
-                    if (width > height) {
-                        height = Math.round((height * maxDim) / width)
-                        width = maxDim
-                    } else {
-                        width = Math.round((width * maxDim) / height)
-                        height = maxDim
-                    }
-                }
-                const canvas = document.createElement("canvas")
-                canvas.width = width
-                canvas.height = height
-                const ctx = canvas.getContext("2d")
-                if (!ctx) {
-                    resolve(String(reader.result || ""))
-                    return
-                }
-                ctx.drawImage(img, 0, 0, width, height)
-                resolve(canvas.toDataURL("image/jpeg", 0.78))
+            const rawDataUrl = String(reader.result || "")
+            if (!rawDataUrl.startsWith("data:")) {
+                reject(new Error("Invalid data URL"))
+                return
             }
-            img.src = String(reader.result || "")
+            const img = new Image()
+            img.onload = () => {
+                try {
+                    const maxSide = 1600
+                    let w = img.width || 1024
+                    let h = img.height || 1024
+                    if (w > maxSide || h > maxSide) {
+                        if (w > h) {
+                            h = Math.round((h * maxSide) / w)
+                            w = maxSide
+                        } else {
+                            w = Math.round((w * maxSide) / h)
+                            h = maxSide
+                        }
+                    }
+                    const canvas = document.createElement("canvas")
+                    canvas.width = w
+                    canvas.height = h
+                    const ctx = canvas.getContext("2d")
+                    if (!ctx) {
+                        resolve(rawDataUrl)
+                        return
+                    }
+                    ctx.drawImage(img, 0, 0, w, h)
+                    resolve(canvas.toDataURL("image/jpeg", 0.85))
+                } catch {
+                    resolve(rawDataUrl)
+                }
+            }
+            img.onerror = () => {
+                resolve(rawDataUrl)
+            }
+            img.src = rawDataUrl
         }
         reader.readAsDataURL(file)
     })
@@ -441,6 +458,7 @@ export default function AiTutorPage() {
     const [prompt, setPrompt] = useState("")
     const [attachedImage, setAttachedImage] = useState<string | null>(null)
     const [attachedImageName, setAttachedImageName] = useState<string>("")
+    const [attachedDoc, setAttachedDoc] = useState<{ name: string; ext: string; base64: string } | null>(null)
     const [sending, setSending] = useState(false)
     const [isListening, setIsListening] = useState(false)
     const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null)
@@ -586,12 +604,45 @@ export default function AiTutorPage() {
     async function handleImagePicked(e: React.ChangeEvent<HTMLInputElement>) {
         const file = e.target.files?.[0]
         if (!file) return
+        const lowerName = file.name.toLowerCase()
+        const isDoc =
+            lowerName.endsWith(".pdf") ||
+            lowerName.endsWith(".docx") ||
+            lowerName.endsWith(".doc") ||
+            lowerName.endsWith(".pptx") ||
+            lowerName.endsWith(".ppt") ||
+            file.type === "application/pdf" ||
+            file.type.includes("wordprocessingml") ||
+            file.type.includes("presentationml")
+
         try {
-            const compressed = await compressImageToDataUrl(file)
-            setAttachedImage(compressed)
-            setAttachedImageName(file.name)
+            if (isDoc) {
+                if (file.size > 10 * 1024 * 1024) {
+                    alert("Please upload a PDF, Word, or PowerPoint file smaller than 10 MB.")
+                    return
+                }
+                const base64 = await new Promise<string>((resolve, reject) => {
+                    const reader = new FileReader()
+                    reader.onerror = () => reject(new Error("Read error"))
+                    reader.onload = () => {
+                        const res = String(reader.result || "")
+                        const commaIdx = res.indexOf(",")
+                        resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res)
+                    }
+                    reader.readAsDataURL(file)
+                })
+                const ext = lowerName.split(".").pop()?.toUpperCase() || "DOC"
+                setAttachedImage(null)
+                setAttachedImageName("")
+                setAttachedDoc({ name: file.name, ext, base64 })
+            } else {
+                const compressed = await compressImageToDataUrl(file)
+                setAttachedDoc(null)
+                setAttachedImage(compressed)
+                setAttachedImageName(file.name)
+            }
         } catch {
-            alert("Could not load that image. Please try another JPG or PNG photo.")
+            alert("Could not read that file. Please try a JPG/PNG image or a PDF, Word (.docx), or PowerPoint (.pptx) file.")
         } finally {
             e.target.value = ""
         }
@@ -600,12 +651,15 @@ export default function AiTutorPage() {
     async function askTutor(rawTopic: string, overridePrefix?: string) {
         const cleanTopic = rawTopic.trim()
         const imgToSend = attachedImage
-        if (!cleanTopic && !imgToSend) return
+        const docToSend = attachedDoc
+        if (!cleanTopic && !imgToSend && !docToSend) return
         if (sending) return
 
         const levelTag = !executiveMode && selectedLevel !== "All Levels" ? ` • ${selectedLevel}` : ""
         const activePrefix = overridePrefix ?? selectedTool?.promptPrefix ?? ""
-        const modeName = imgToSend
+        const modeName = docToSend
+            ? `${docToSend.ext} Document Reader`
+            : imgToSend
             ? "Visual Reader & Solver"
             : selectedTool
             ? selectedTool.label
@@ -618,7 +672,10 @@ export default function AiTutorPage() {
             : `${dept.shortName}${levelTag} • ${modeName}`
 
         const userDisplayText =
-            cleanTopic || "Describe everything in this image and explain or solve what is shown."
+            cleanTopic ||
+            (docToSend
+                ? `Uploaded ${docToSend.name} — Summarize and explain key points.`
+                : "Describe everything in this image and explain or solve what is shown.")
 
         const apiPrompt = imgToSend
             ? cleanTopic
@@ -642,6 +699,7 @@ export default function AiTutorPage() {
         setPrompt("")
         setAttachedImage(null)
         setAttachedImageName("")
+        setAttachedDoc(null)
         setSending(true)
 
         try {
@@ -658,6 +716,8 @@ export default function AiTutorPage() {
                 department: executiveMode ? "EXECUTIVE" : dept.shortName,
                 mode: executiveMode ? "executive_assistant" : "student_mentor",
                 image_data_url: imgToSend || undefined,
+                document_base64: docToSend?.base64 || undefined,
+                document_name: docToSend?.name || undefined,
                 history,
             })
 
@@ -1274,13 +1334,57 @@ export default function AiTutorPage() {
                                                         +10 Similar MCQs
                                                     </button>
 
-                                            <button
-                                                type="button"
-                                                onClick={() => handleCopy(m.id, m.content)}
-                                                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 ml-auto"
-                                            >
-                                                {copiedId === m.id ? "Copied ✓" : "Copy"}
-                                            </button>
+                                            <div className="flex flex-wrap items-center gap-1.5 ml-auto">
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        exportAsPdf(
+                                                            m.topicHint || m.framework || "NursifyGH Study Notes",
+                                                            m.framework || "NursifyGH AI Tutor",
+                                                            m.content
+                                                        )
+                                                    }
+                                                    title="Download formatted PDF study sheet"
+                                                    className="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-bold text-red-800 hover:bg-red-100"
+                                                >
+                                                    PDF
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        exportAsDocx(
+                                                            m.topicHint || m.framework || "NursifyGH Study Notes",
+                                                            m.framework || "NursifyGH AI Tutor",
+                                                            m.content
+                                                        )
+                                                    }
+                                                    title="Download Microsoft Word (.docx) document"
+                                                    className="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-800 hover:bg-blue-100"
+                                                >
+                                                    Word
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        exportAsPptx(
+                                                            m.topicHint || m.framework || "NursifyGH Lecture Slides",
+                                                            m.framework || "NursifyGH AI Tutor",
+                                                            m.content
+                                                        )
+                                                    }
+                                                    title="Download PowerPoint (.pptx) slides"
+                                                    className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-900 hover:bg-amber-100"
+                                                >
+                                                    Slides
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleCopy(m.id, m.content)}
+                                                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                                                >
+                                                    {copiedId === m.id ? "Copied ✓" : "Copy"}
+                                                </button>
+                                            </div>
                                         </div>
                                     )}
                                 </div>
@@ -1312,6 +1416,44 @@ export default function AiTutorPage() {
 
                     {/* Composer */}
                     <form onSubmit={handleSubmit} className="pt-3 border-t border-slate-200 space-y-2.5">
+                        {attachedDoc && (
+                            <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-2.5">
+                                <div className="flex items-center gap-3 min-w-0">
+                                    <div className="h-11 w-11 rounded-lg bg-emerald-700 text-white flex items-center justify-center text-xs font-black shrink-0">
+                                        {attachedDoc.ext}
+                                    </div>
+                                    <div className="min-w-0">
+                                        <p className="text-xs font-bold text-slate-900 truncate">
+                                            {attachedDoc.name}
+                                        </p>
+                                        <div className="flex flex-wrap gap-1.5 mt-1">
+                                            {[
+                                                "Summarize all key points",
+                                                "Explain simply step by step",
+                                                "Set 10 N&MC MCQs from this file",
+                                            ].map((quickDocPrompt) => (
+                                                <button
+                                                    key={quickDocPrompt}
+                                                    type="button"
+                                                    onClick={() => setPrompt(quickDocPrompt)}
+                                                    className="rounded-md bg-white border border-slate-200 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-50"
+                                                >
+                                                    {quickDocPrompt}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => setAttachedDoc(null)}
+                                    className="rounded-lg px-2 py-1 text-xs font-bold text-red-700 hover:bg-red-50 shrink-0"
+                                >
+                                    Remove
+                                </button>
+                            </div>
+                        )}
+
                         {attachedImage && (
                             <div className="flex items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50/60 p-2.5">
                                 <div className="flex items-center gap-3 min-w-0">
@@ -1365,14 +1507,14 @@ export default function AiTutorPage() {
                                     <>Mode: <strong className="text-slate-900">Open Mentor Conversation</strong></>
                                 )}
                             </span>
-                            <span>Speak, upload a photo, or type anything</span>
+                            <span>Photo, PDF, Word, Slides, Voice, or Text</span>
                         </div>
 
                         <div className="rounded-2xl border-2 border-slate-300 bg-white shadow-sm focus-within:border-brand-600 focus-within:ring-4 focus-within:ring-brand-500/15 transition-all overflow-hidden">
                             <input
                                 ref={fileInputRef}
                                 type="file"
-                                accept="image/*"
+                                accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation"
                                 onChange={handleImagePicked}
                                 className="hidden"
                             />
@@ -1402,7 +1544,7 @@ export default function AiTutorPage() {
                                     <button
                                         type="button"
                                         onClick={() => fileInputRef.current?.click()}
-                                        title="Upload or snap any picture, past question, or diagram"
+                                        title="Upload any photo, PDF handout, Word (.docx), or PowerPoint (.pptx) slides"
                                         className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-brand-600 hover:text-brand-700 transition-colors"
                                     >
                                         <svg

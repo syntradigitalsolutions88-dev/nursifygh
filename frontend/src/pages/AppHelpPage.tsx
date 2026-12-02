@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 
 import AppShell from "../components/shell/AppShell"
 import HelpSearch from "../components/support/HelpSearch"
+import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
 import {
     HELP_ARTICLES,
     HELP_CATEGORIES,
@@ -255,6 +256,8 @@ export default function AppHelpPage() {
                         ))}
                     </div>
                 </div>
+
+                <WhatsAppCommunityBanner />
 
                 <div className="rounded-xl border border-border bg-surface-subtle p-6">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

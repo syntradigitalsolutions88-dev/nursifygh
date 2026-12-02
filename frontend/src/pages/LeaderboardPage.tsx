@@ -5,6 +5,7 @@ import { api } from "../api/client"
 import { useAuth } from "../contexts/AuthContext"
 import AppShell from "../components/shell/AppShell"
 import FridayNmcBlitz from "../components/FridayNmcBlitz"
+import LiveAiQuizArena from "../components/LiveAiQuizArena"
 
 interface LeaderboardEntry {
     rank: number
@@ -82,6 +83,9 @@ export default function LeaderboardPage() {
                         {user?.level_display ? ` • ${user.level_display}` : ""}
                     </p>
                 </header>
+
+                {/* Live Anti-Cheat AI Quiz Arena */}
+                <LiveAiQuizArena />
 
                 {/* Your Personal Rank Card */}
                 {myRank && (

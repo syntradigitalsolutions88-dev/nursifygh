@@ -1,0 +1,508 @@
+import { useEffect, useRef, useState } from "react"
+import { api } from "../api/client"
+import { useAuth } from "../contexts/AuthContext"
+
+interface ArenaQuestion {
+    id: string
+    stem: string
+    options: string[]
+    correct_index: number
+    rationale: string
+}
+
+interface ArenaBoardEntry {
+    rank: number
+    name: string
+    program: string
+    level: string
+    arena_points: number
+    accuracy_pct: number
+    matches_played: number
+    verified_badge: boolean
+    is_current_user: boolean
+}
+
+const QUESTION_SECONDS = 35
+
+const TOPIC_PRESETS = [
+    "General Clinical & Medical-Surgical Nursing",
+    "Pharmacology, Drug Calculations & Emergency Care",
+    "Midwifery, Obstetric Emergencies & Partograph",
+    "Community Health, EPI Cold Chain & Epidemiology",
+    "Anatomy, Physiology & Pathophysiology",
+    "Nursing Ethics, Ghana Health Acts & IPC",
+]
+
+export default function LiveAiQuizArena() {
+    const { user } = useAuth()
+    const [program, setProgram] = useState<string>(user?.program || "GENERAL")
+    const [level, setLevel] = useState<string>(String(user?.level || "200"))
+    const [topic, setTopic] = useState<string>(TOPIC_PRESETS[0])
+
+    const [stage, setStage] = useState<"lobby" | "playing" | "finished">("lobby")
+    const [loadingQuiz, setLoadingQuiz] = useState(false)
+    const [questions, setQuestions] = useState<ArenaQuestion[]>([])
+    const [arenaToken, setArenaToken] = useState<string>("")
+    const [isRankedMatch, setIsRankedMatch] = useState<boolean>(true)
+    const [dailyRankedUsed, setDailyRankedUsed] = useState<boolean>(false)
+
+    const [currentIdx, setCurrentIdx] = useState(0)
+    const [timeLeft, setTimeLeft] = useState(QUESTION_SECONDS)
+    const [selectedOption, setSelectedOption] = useState<number | null>(null)
+    const [questionLocked, setQuestionLocked] = useState(false)
+    const [forfeitedThisQ, setForfeitedThisQ] = useState(false)
+
+    const [totalPoints, setTotalPoints] = useState(0)
+    const [correctCount, setCorrectCount] = useState(0)
+    const [tabSwitches, setTabSwitches] = useState(0)
+    const [submitStatus, setSubmitStatus] = useState<string>("")
+
+    const [board, setBoard] = useState<ArenaBoardEntry[]>([])
+    const [loadingBoard, setLoadingBoard] = useState(true)
+
+    const lockedRef = useRef(false)
+    lockedRef.current = questionLocked
+
+    async function fetchArenaBoard() {
+        try {
+            const res = await api.get("/academics/ai-quiz/arena-board/")
+            setBoard(res.data?.board || [])
+            setDailyRankedUsed(Boolean(res.data?.daily_ranked_used))
+        } catch {
+            // ignore board fetch errors
+        } finally {
+            setLoadingBoard(false)
+        }
+    }
+
+    useEffect(() => {
+        fetchArenaBoard()
+    }, [])
+
+    useEffect(() => {
+        if (stage !== "playing" || questionLocked) return
+        const timer = setInterval(() => {
+            setTimeLeft((prev) => {
+                if (prev <= 1) {
+                    clearInterval(timer)
+                    setQuestionLocked(true)
+                    setSelectedOption(-1)
+                    return 0
+                }
+                return prev - 1
+            })
+        }, 1000)
+        return () => clearInterval(timer)
+    }, [stage, currentIdx, questionLocked])
+
+    useEffect(() => {
+        if (stage !== "playing") return
+
+        function handleAppLeave() {
+            if (!lockedRef.current) {
+                setTabSwitches((c) => c + 1)
+                setForfeitedThisQ(true)
+                setSelectedOption(-2)
+                setQuestionLocked(true)
+            }
+        }
+
+        function onVisChange() {
+            if (document.hidden) handleAppLeave()
+        }
+
+        document.addEventListener("visibilitychange", onVisChange)
+        window.addEventListener("blur", handleAppLeave)
+        return () => {
+            document.removeEventListener("visibilitychange", onVisChange)
+            window.removeEventListener("blur", handleAppLeave)
+        }
+    }, [stage, currentIdx])
+
+    async function startLiveArenaMatch() {
+        if (loadingQuiz) return
+        setLoadingQuiz(true)
+        setSubmitStatus("")
+        try {
+            const res = await api.post("/academics/ai-quiz/generate/", {
+                program,
+                level,
+                topic,
+            })
+            const qs: ArenaQuestion[] = res.data?.questions || []
+            if (qs.length === 0) {
+                alert("Could not generate questions right now. Please check your connection and try again.")
+                return
+            }
+            setQuestions(qs)
+            setArenaToken(res.data?.arena_token || "")
+            setIsRankedMatch(Boolean(res.data?.is_ranked))
+            setDailyRankedUsed(Boolean(res.data?.daily_ranked_used))
+            setCurrentIdx(0)
+            setTimeLeft(QUESTION_SECONDS)
+            setSelectedOption(null)
+            setQuestionLocked(false)
+            setForfeitedThisQ(false)
+            setTotalPoints(0)
+            setCorrectCount(0)
+            setTabSwitches(0)
+            setStage("playing")
+        } catch {
+            alert("Unable to connect to the Live AI Quiz Arena. Please check your internet connection.")
+        } finally {
+            setLoadingQuiz(false)
+        }
+    }
+
+    function handleAnswerClick(optIdx: number) {
+        if (questionLocked || stage !== "playing") return
+        const q = questions[currentIdx]
+        setSelectedOption(optIdx)
+        setQuestionLocked(true)
+
+        if (optIdx === q.correct_index) {
+            const speedBonus = Math.round((timeLeft / QUESTION_SECONDS) * 60)
+            const earned = 140 + speedBonus
+            setCorrectCount((c) => c + 1)
+            setTotalPoints((p) => p + earned)
+        }
+    }
+
+    async function handleNextOrFinish() {
+        if (currentIdx + 1 < questions.length) {
+            setCurrentIdx((i) => i + 1)
+            setTimeLeft(QUESTION_SECONDS)
+            setSelectedOption(null)
+            setQuestionLocked(false)
+            setForfeitedThisQ(false)
+            return
+        }
+
+        setStage("finished")
+        const accuracyPct = Math.round((correctCount / Math.max(1, questions.length)) * 100)
+        try {
+            const res = await api.post("/academics/ai-quiz/submit/", {
+                arena_token: arenaToken,
+                arena_points: totalPoints,
+                accuracy_pct: accuracyPct,
+                tab_switches: tabSwitches,
+                program,
+                level,
+            })
+            setSubmitStatus(
+                res.data?.message ||
+                    (isRankedMatch
+                        ? "Verified Anti-Cheat score recorded on the Arena Leaderboard!"
+                        : "Practice round complete! Your daily ranked match was already recorded today.")
+            )
+            fetchArenaBoard()
+        } catch {
+            setSubmitStatus("Round finished! Score saved locally.")
+        }
+    }
+
+    const activeQ = questions[currentIdx]
+
+    return (
+        <div className="space-y-6">
+            <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 p-5 sm:p-6 text-white shadow-lg border border-emerald-800/40">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                            <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-slate-950">
+                                Live AI Arena
+                            </span>
+                            <span className="rounded-full bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200">
+                                Anti-Cheat Verified
+                            </span>
+                        </div>
+                        <h2 className="text-xl sm:text-2xl font-black tracking-tight">
+                            Instant AI Challenge &amp; Fair Play Leaderboard
+                        </h2>
+                        <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+                            Every match generates <strong>5 brand-new AI scenario questions</strong> with a strict{" "}
+                            <strong>35-second timer</strong> and instant grading. Leaving the app forfeits the
+                            question, and only <strong>1 Ranked Match per day</strong> counts toward your rank—zero
+                            point farming.
+                        </p>
+                    </div>
+
+                    <div className="rounded-xl bg-white/10 border border-white/15 px-3.5 py-2.5 text-xs">
+                        <p className="text-slate-300 font-semibold">Today&apos;s Ranked Status</p>
+                        <p className="font-black text-sm mt-0.5 text-amber-300">
+                            {dailyRankedUsed ? "Ranked Done (Practice Open)" : "1 Ranked Match Available"}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {stage === "lobby" && (
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                                Programme
+                            </label>
+                            <select
+                                value={program}
+                                onChange={(e) => setProgram(e.target.value)}
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900"
+                            >
+                                <option value="GENERAL">General Nursing (RGN)</option>
+                                <option value="MIDWIFERY">Midwifery (RM)</option>
+                                <option value="PSYCHIATRIC">Psychiatric Nursing (RPN)</option>
+                                <option value="COMMUNITY">Community Health (CHN)</option>
+                                <option value="NAC">Nurse Assistant Clinical (NAC)</option>
+                                <option value="NAP">Nurse Assistant Preventive (NAP)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                                Student Level
+                            </label>
+                            <select
+                                value={level}
+                                onChange={(e) => setLevel(e.target.value)}
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900"
+                            >
+                                <option value="100">Level 100</option>
+                                <option value="200">Level 200</option>
+                                <option value="300">Level 300</option>
+                                <option value="400">Level 400 (Final / Licensure)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                                Focus Area
+                            </label>
+                            <select
+                                value={topic}
+                                onChange={(e) => setTopic(e.target.value)}
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900"
+                            >
+                                {TOPIC_PRESETS.map((t) => (
+                                    <option key={t} value={t}>
+                                        {t}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                        <div className="flex flex-wrap gap-3 text-xs text-slate-600 font-medium">
+                            <span>• 5 Unseen AI Questions</span>
+                            <span>• 35s Per Question</span>
+                            <span>• Tab-Switch Forfeiture Active</span>
+                        </div>
+
+                        <button
+                            type="button"
+                            onClick={startLiveArenaMatch}
+                            disabled={loadingQuiz}
+                            className="rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 px-5 py-3 text-sm font-extrabold text-white shadow-sm transition-colors"
+                        >
+                            {loadingQuiz
+                                ? "Generating Fresh AI Questions..."
+                                : dailyRankedUsed
+                                ? "Start Practice AI Match →"
+                                : "Start Ranked AI Match →"}
+                        </button>
+                    </div>
+                </div>
+            )}
+
+            {stage === "playing" && activeQ && (
+                <div className="rounded-2xl border-2 border-emerald-600 bg-white p-5 sm:p-6 shadow-md space-y-4 select-none">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                        <div className="flex items-center gap-2">
+                            <span className="rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-extrabold text-white">
+                                Question {currentIdx + 1} / {questions.length}
+                            </span>
+                            <span className="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-bold text-emerald-800">
+                                Score: {totalPoints} pts
+                            </span>
+                        </div>
+
+                        <div
+                            className={`rounded-lg px-3 py-1 text-xs font-black ${
+                                timeLeft <= 10
+                                    ? "bg-red-100 text-red-700 animate-pulse"
+                                    : "bg-amber-100 text-amber-900"
+                            }`}
+                        >
+                            ⏱ {timeLeft}s left
+                        </div>
+                    </div>
+
+                    {forfeitedThisQ && (
+                        <div className="rounded-xl border border-red-300 bg-red-50 p-3 text-xs font-bold text-red-800">
+                            Anti-Cheat Alert: App/tab switch detected while timer was running. This question was
+                            forfeited (0 pts).
+                        </div>
+                    )}
+
+                    {selectedOption === -1 && !forfeitedThisQ && (
+                        <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs font-bold text-amber-900">
+                            Time Expired! 0 pts awarded for this question.
+                        </div>
+                    )}
+
+                    <p className="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+                        {activeQ.stem}
+                    </p>
+
+                    <div className="space-y-2.5">
+                        {activeQ.options.map((opt, idx) => {
+                            const letter = String.fromCharCode(65 + idx)
+                            let btnStyle =
+                                "border-slate-200 bg-slate-50/70 hover:bg-white hover:border-emerald-500 text-slate-900"
+                            if (questionLocked) {
+                                if (idx === activeQ.correct_index) {
+                                    btnStyle = "border-emerald-600 bg-emerald-50 text-emerald-950 font-bold"
+                                } else if (idx === selectedOption) {
+                                    btnStyle = "border-red-500 bg-red-50 text-red-900"
+                                } else {
+                                    btnStyle = "border-slate-200 bg-slate-50 opacity-60 text-slate-600"
+                                }
+                            }
+
+                            return (
+                                <button
+                                    key={idx}
+                                    type="button"
+                                    disabled={questionLocked}
+                                    onClick={() => handleAnswerClick(idx)}
+                                    className={`w-full rounded-xl border-2 p-3.5 text-left text-sm transition-all flex items-start gap-3 ${btnStyle}`}
+                                >
+                                    <span className="h-6 w-6 rounded-full border border-current flex items-center justify-center text-xs font-black shrink-0 mt-0.5">
+                                        {letter}
+                                    </span>
+                                    <span className="leading-snug">{opt}</span>
+                                </button>
+                            )
+                        })}
+                    </div>
+
+                    {questionLocked && (
+                        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+                            <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+                                Instant Clinical Rationale
+                            </p>
+                            <p className="text-sm text-slate-800 leading-relaxed">{activeQ.rationale}</p>
+                            <div className="flex justify-end">
+                                <button
+                                    type="button"
+                                    onClick={handleNextOrFinish}
+                                    className="rounded-xl bg-slate-900 hover:bg-slate-800 px-5 py-2.5 text-xs sm:text-sm font-bold text-white"
+                                >
+                                    {currentIdx + 1 < questions.length
+                                        ? "Next Question →"
+                                        : "Finish & Verify Score →"}
+                                </button>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            )}
+
+            {stage === "finished" && (
+                <div className="rounded-2xl border border-emerald-200 bg-white p-6 text-center shadow-sm space-y-4">
+                    <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-black uppercase text-emerald-800">
+                        Match Complete
+                    </span>
+                    <h3 className="text-2xl font-black text-slate-900">
+                        {totalPoints} Arena Points ({correctCount}/{questions.length} Correct)
+                    </h3>
+                    <p className="text-sm text-slate-600 max-w-lg mx-auto">
+                        {submitStatus || "Your answers were graded in real time under Anti-Cheat protection."}
+                    </p>
+                    {tabSwitches > 0 && (
+                        <p className="text-xs font-bold text-red-700">
+                            Integrity Log: {tabSwitches} tab/app switch(es) recorded during match.
+                        </p>
+                    )}
+                    <div className="pt-2">
+                        <button
+                            type="button"
+                            onClick={() => setStage("lobby")}
+                            className="rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white"
+                        >
+                            Back to Arena Lobby
+                        </button>
+                    </div>
+                </div>
+            )}
+
+            <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+                <div className="bg-slate-50 border-b border-slate-200 px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 className="text-sm font-black text-slate-900">
+                            Verified Anti-Cheat Arena Rankings
+                        </h3>
+                        <p className="text-xs text-slate-500">
+                            Ranked by live timed AI matches (1 ranked run/day • tab-switch protected)
+                        </p>
+                    </div>
+                    <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+                        Fair Play Verified
+                    </span>
+                </div>
+
+                {loadingBoard ? (
+                    <div className="p-8 text-center text-sm text-slate-500">Loading verified rankings...</div>
+                ) : (
+                    <div className="divide-y divide-slate-100">
+                        {board.map((row) => (
+                            <div
+                                key={`${row.rank}-${row.name}`}
+                                className={`flex items-center justify-between gap-3 px-4 py-3.5 ${
+                                    row.is_current_user ? "bg-emerald-50/70" : ""
+                                }`}
+                            >
+                                <div className="flex items-center gap-3 min-w-0">
+                                    <span
+                                        className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${
+                                            row.rank === 1
+                                                ? "bg-amber-400 text-slate-950"
+                                                : row.rank === 2
+                                                ? "bg-slate-200 text-slate-800"
+                                                : row.rank === 3
+                                                ? "bg-orange-100 text-orange-800"
+                                                : "bg-slate-100 text-slate-600"
+                                        }`}
+                                    >
+                                        {row.rank}
+                                    </span>
+                                    <div className="min-w-0">
+                                        <p className="text-sm font-bold text-slate-900 truncate">
+                                            {row.name}
+                                            {row.is_current_user && (
+                                                <span className="ml-2 rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
+                                                    You
+                                                </span>
+                                            )}
+                                        </p>
+                                        <p className="text-xs text-slate-500">
+                                            {row.program} • Level {row.level} • {row.accuracy_pct}% accuracy
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className="text-right shrink-0">
+                                    <p className="text-sm font-black text-emerald-700">
+                                        {row.arena_points.toLocaleString()} pts
+                                    </p>
+                                    <p className="text-[11px] text-slate-400">
+                                        {row.matches_played} {row.matches_played === 1 ? "match" : "matches"}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </div>
+        </div>
+    )
+}

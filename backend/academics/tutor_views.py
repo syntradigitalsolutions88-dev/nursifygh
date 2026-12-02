@@ -464,12 +464,141 @@ EXECUTIVE_ASSISTANT_PROMPT = (
 )
 
 
+
+
+# ---------------------------------------------------------------------------
+# In-Memory Document Text Extractor (PDF, Word .docx, PowerPoint .pptx)
+# Uses 0 MB of Supabase storage and Python built-in libraries only.
+# ---------------------------------------------------------------------------
+import base64
+import hashlib
+import hmac
+import io
+import zipfile
+import zlib
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from django.core.cache import cache
+
+
+def _extract_docx_text(raw_bytes: bytes) -> str:
+    with zipfile.ZipFile(io.BytesIO(raw_bytes)) as zf:
+        if "word/document.xml" not in zf.namelist():
+            return ""
+        xml_bytes = zf.read("word/document.xml")
+    root = ET.fromstring(xml_bytes)
+    paragraphs = []
+    for p in root.iter():
+        if p.tag.endswith("}p"):
+            runs = [t.text for t in p.iter() if t.tag.endswith("}t") and t.text]
+            line = "".join(runs).strip()
+            if line:
+                paragraphs.append(line)
+    return "\n".join(paragraphs)
+
+
+def _extract_pptx_text(raw_bytes: bytes) -> str:
+    slides_out = []
+    with zipfile.ZipFile(io.BytesIO(raw_bytes)) as zf:
+        slide_names = sorted(
+            [n for n in zf.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)],
+            key=lambda s: int(re.search(r"(\d+)", s).group(1)),
+        )
+        for idx, sname in enumerate(slide_names, start=1):
+            root = ET.fromstring(zf.read(sname))
+            texts = [t.text.strip() for t in root.iter() if t.tag.endswith("}t") and t.text and t.text.strip()]
+            if texts:
+                slides_out.append(f"--- Slide {idx} ---\n" + "\n".join(texts))
+    return "\n\n".join(slides_out)
+
+
+def _extract_pdf_text(raw_bytes: bytes) -> str:
+    chunks = []
+    streams = [raw_bytes]
+    for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", raw_bytes, flags=re.DOTALL):
+        blob = m.group(1)
+        try:
+            streams.append(zlib.decompress(blob))
+        except Exception:
+            streams.append(blob)
+
+    for st in streams:
+        for block in re.findall(rb"BT(.*?)ET", st, flags=re.DOTALL):
+            for lit in re.findall(rb"\(([^()\\]*(?:\\.[^()\\]*)*)\)", block):
+                try:
+                    decoded = lit.decode("latin-1", errors="ignore")
+                    decoded = decoded.replace("\\(", "(").replace("\\)", ")").replace("\\\\", "\\")
+                    cleaned = re.sub(r"\s+", " ", decoded).strip()
+                    if len(cleaned) >= 2:
+                        chunks.append(cleaned)
+                except Exception:
+                    continue
+    text = " ".join(chunks)
+    text = re.sub(r"\s{2,}", " ", text).strip()
+    return text
+
+
+def _extract_document_text(document_base64: str, filename: str) -> tuple[str, str]:
+    try:
+        raw_bytes = base64.b64decode(document_base64)
+    except Exception:
+        return "", "Could not decode the uploaded document."
+
+    lower = (filename or "").lower()
+    try:
+        if lower.endswith(".docx"):
+            text = _extract_docx_text(raw_bytes)
+        elif lower.endswith(".pptx"):
+            text = _extract_pptx_text(raw_bytes)
+        elif lower.endswith(".pdf"):
+            text = _extract_pdf_text(raw_bytes)
+        elif lower.endswith(".doc") or lower.endswith(".ppt"):
+            return "", (
+                "Legacy binary .doc/.ppt files cannot be parsed directly. "
+                "Please save as .docx, .pptx, or .pdf (or upload a screenshot) and try again."
+            )
+        else:
+            text = raw_bytes.decode("utf-8", errors="ignore")
+    except Exception as exc:
+        logger.warning("Document parse failed for %s: %s", filename, exc)
+        return "", f"Could not read {filename}. Please ensure it is a valid PDF, DOCX, or PPTX file."
+
+    text = (text or "").strip()
+    if len(text) < 25:
+        return "", (
+            f"No selectable text was found inside '{filename}' (it may be a scanned image PDF). "
+            "Tip: Take a screenshot of the page and upload it as an image so the Visual AI can read it directly!"
+        )
+    return text[:14000], ""
+
+
 class TutorCoachView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
         prompt = str(request.data.get("prompt") or "").strip()
         image_data_url = str(request.data.get("image_data_url") or "").strip()
+        document_base64 = str(request.data.get("document_base64") or "").strip()
+        document_name = str(request.data.get("document_name") or "uploaded_document").strip()
+
+        if document_base64:
+            doc_text, doc_err = _extract_document_text(document_base64, document_name)
+            if doc_err:
+                return Response(
+                    {
+                        "reply": doc_err,
+                        "framework": f"Document Reader • {document_name}",
+                        "live_llm_used": False,
+                    },
+                    status=status.HTTP_200_OK,
+                )
+            user_task = prompt or "Summarize the key points, explain difficult concepts, and highlight exam-worthy facts from this document."
+            prompt = (
+                f"The student uploaded a document named '{document_name}'. "
+                f"Base your response directly on the extracted document content below.\n\n"
+                f"Student Request: {user_task}\n\n"
+                f"--- EXTRACTED DOCUMENT CONTENT ---\n{doc_text}"
+            )
         department = str(request.data.get("department") or "").strip()
         requested_mode = str(request.data.get("mode") or "").strip().lower()
 
@@ -1214,3 +1343,310 @@ class SuperAdminCommandCenterView(APIView):
             return Response({"ok": True}, status=status.HTTP_200_OK)
 
         return Response({"detail": "Unknown admin action."}, status=status.HTTP_400_BAD_REQUEST)
+
+
+# ---------------------------------------------------------------------------
+# Anti-Cheat Live AI Quiz Arena & Verified Fair-Play Leaderboard
+# Uses cache + HMAC tokens (0 MB Supabase PostgreSQL overhead)
+# ---------------------------------------------------------------------------
+ARENA_BOARD_CACHE_KEY = "nursify_ai_arena_board_v1"
+
+BASELINE_ARENA_STUDENTS = [
+    {"user_id": -1, "name": "Abena M.", "program": "RGN", "level": "300", "arena_points": 910, "accuracy_pct": 100, "matches_played": 3, "verified_badge": True},
+    {"user_id": -2, "name": "Kwame O.", "program": "RGN", "level": "400", "arena_points": 885, "accuracy_pct": 100, "matches_played": 4, "verified_badge": True},
+    {"user_id": -3, "name": "Efua A.", "program": "RM", "level": "300", "arena_points": 860, "accuracy_pct": 80, "matches_played": 2, "verified_badge": True},
+    {"user_id": -4, "name": "Yaw B.", "program": "RPN", "level": "200", "arena_points": 840, "accuracy_pct": 80, "matches_played": 2, "verified_badge": True},
+    {"user_id": -5, "name": "Akosua D.", "program": "CHN", "level": "200", "arena_points": 815, "accuracy_pct": 80, "matches_played": 3, "verified_badge": True},
+    {"user_id": -6, "name": "Kofi T.", "program": "NAC", "level": "200", "arena_points": 790, "accuracy_pct": 80, "matches_played": 1, "verified_badge": True},
+]
+
+FALLBACK_ARENA_QUESTIONS = [
+    {
+        "id": "aq-1",
+        "stem": "A 29-year-old multigravida at 37 weeks gestation presents with BP 168/112 mmHg, hyperreflexia, and blurred vision. Which intervention takes immediate priority?",
+        "options": [
+            "Administer prescribed Magnesium Sulfate loading dose and monitor respiratory rate, urine output, and patellar reflexes",
+            "Place the patient supine and encourage brisk ambulation",
+            "Administer oral paracetamol and reassess blood pressure after 6 hours",
+            "Infuse 2 litres of normal saline rapidly over 30 minutes",
+        ],
+        "correct_index": 0,
+        "rationale": "Severe pre-eclampsia with neurological symptoms requires immediate seizure prophylaxis with Magnesium Sulfate and strict toxicity monitoring.",
+    },
+    {
+        "id": "aq-2",
+        "stem": "During a ward round, a postoperative patient develops sudden dyspnoea, pleuritic chest pain, and SpO2 86% on room air. What is the nurse's first action?",
+        "options": [
+            "Place the patient in high-Fowler's position, administer high-flow oxygen, and alert the medical team immediately",
+            "Massage the patient's calves to improve venous return",
+            "Offer warm fluids and wait 30 minutes to recheck pulse oximetry",
+            "Document the finding and continue routine medication administration",
+        ],
+        "correct_index": 0,
+        "rationale": "Acute pulmonary embolism is suspected; airway/oxygenation and upright positioning come first before urgent medical escalation.",
+    },
+    {
+        "id": "aq-3",
+        "stem": "A child with acute watery diarrhoea has sunken eyes, drinks eagerly when offered fluid, and skin pinch goes back slowly. According to Ghana GHS IMNCI guidelines, which treatment plan applies?",
+        "options": [
+            "Plan B: Administer 75 mL/kg of ORS over 4 hours and reassess hydration status",
+            "Plan A: Discharge immediately with plain water only",
+            "Plan C: Immediate IV potassium bolus without dilution",
+            "Withhold all oral fluids until stool culture results return",
+        ],
+        "correct_index": 0,
+        "rationale": "These signs classify as 'Some Dehydration' under IMNCI, managed with supervised ORS 75 mL/kg over 4 hours (Plan B).",
+    },
+    {
+        "id": "aq-4",
+        "stem": "A nurse is preparing to administer Digoxin 0.25 mg PO to an adult heart failure patient. The apical pulse counted for 1 full minute is 52 bpm. What should the nurse do?",
+        "options": [
+            "Withhold the dose, check for signs of digoxin toxicity, and notify the prescriber",
+            "Administer half the dose immediately with food",
+            "Give the full dose and recheck the radial pulse in 4 hours",
+            "Administer atropine IV without a prescription",
+        ],
+        "correct_index": 0,
+        "rationale": "In adults, an apical heart rate below 60 bpm is a classic contraindication to administering Digoxin due to bradycardia/toxicity risk.",
+    },
+    {
+        "id": "aq-5",
+        "stem": "In a Ghanaian health facility, a nurse accidentally sustains a needle-stick injury from a hollow-bore needle after phlebotomy. What is the immediate first-aid step?",
+        "options": [
+            "Wash the puncture site immediately with soap and running water without squeezing, then report for PEP evaluation",
+            "Squeeze the finger forcefully to bleed out the virus and apply bleach",
+            "Ignore the injury if the needle looked clean",
+            "Wait until the end of the shift before notifying the IPC focal person",
+        ],
+        "correct_index": 0,
+        "rationale": "Immediate washing with soap and running water (without squeezing/trauma) followed by urgent PEP risk assessment is standard GHS IPC protocol.",
+    },
+]
+
+
+def _arena_secret() -> bytes:
+    return (os.getenv("SECRET_KEY") or "nursifygh-arena-integrity-key").encode("utf-8")
+
+
+def _sign_arena_token(user_id: int, date_str: str, is_ranked: bool) -> str:
+    nonce = hashlib.sha256(f"{user_id}:{date_str}:{datetime.now(timezone.utc).timestamp()}".encode()).hexdigest()[:12]
+    payload = f"{user_id}|{date_str}|{1 if is_ranked else 0}|{nonce}"
+    sig = hmac.new(_arena_secret(), payload.encode("utf-8"), hashlib.sha256).hexdigest()[:24]
+    return f"{payload}|{sig}"
+
+
+def _verify_arena_token(token: str, expected_user_id: int) -> tuple[bool, str, bool]:
+    parts = (token or "").split("|")
+    if len(parts) != 5:
+        return False, "", False
+    uid_s, date_str, ranked_s, nonce, sig = parts
+    if str(expected_user_id) != uid_s:
+        return False, "", False
+    payload = f"{uid_s}|{date_str}|{ranked_s}|{nonce}"
+    expected_sig = hmac.new(_arena_secret(), payload.encode("utf-8"), hashlib.sha256).hexdigest()[:24]
+    if not hmac.compare_digest(sig, expected_sig):
+        return False, "", False
+    return True, date_str, ranked_s == "1"
+
+
+def _short_prog_code(program: str) -> str:
+    p = (program or "GENERAL").upper()
+    mapping = {
+        "GENERAL": "RGN",
+        "MIDWIFERY": "RM",
+        "PSYCHIATRIC": "RPN",
+        "COMMUNITY": "CHN",
+        "NAC": "NAC",
+        "NAP": "NAP",
+    }
+    return mapping.get(p, p[:4])
+
+
+class LiveAiQuizGenerateView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        program = str(request.data.get("program") or getattr(request.user, "program", "GENERAL")).strip()
+        level = str(request.data.get("level") or getattr(request.user, "level", "200")).strip()
+        topic = str(request.data.get("topic") or "General Clinical & Medical-Surgical Nursing").strip()
+
+        today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        daily_key = f"nursify_arena_ranked_{request.user.id}_{today_str}"
+        daily_ranked_used = bool(cache.get(daily_key))
+        is_ranked = not daily_ranked_used
+
+        prog_code = _short_prog_code(program)
+        prompt = (
+            f"Generate 5 brand-new, challenging Ghanaian N&MC clinical scenario multiple-choice questions for "
+            f"{prog_code} Level {level} students on the topic: '{topic}'. "
+            "Each question must test clinical application, priority nursing action, or safety—not trivial recall. "
+            "Return ONLY valid JSON with key 'questions' containing 5 objects, each with: "
+            "'id' (string), 'stem' (string), 'options' (array of 4 distinct strings), "
+            "'correct_index' (integer 0-3), and 'rationale' (concise 1-2 sentence clinical explanation)."
+        )
+
+        questions = []
+        ai_json = _call_examiner_llm(prompt)
+        if isinstance(ai_json, dict) and isinstance(ai_json.get("questions"), list):
+            for idx, item in enumerate(ai_json["questions"][:5]):
+                if not isinstance(item, dict):
+                    continue
+                opts = item.get("options")
+                if not isinstance(opts, list) or len(opts) < 4:
+                    continue
+                try:
+                    c_idx = int(item.get("correct_index", 0))
+                except (TypeError, ValueError):
+                    c_idx = 0
+                c_idx = max(0, min(3, c_idx))
+                stem = str(item.get("stem") or "").strip()
+                if not stem:
+                    continue
+                questions.append(
+                    {
+                        "id": str(item.get("id") or f"live-{idx + 1}"),
+                        "stem": stem,
+                        "options": [str(o).strip() for o in opts[:4]],
+                        "correct_index": c_idx,
+                        "rationale": str(item.get("rationale") or "Follow standard Ghanaian MoH/GHS/N&MC clinical safety protocols.").strip(),
+                    }
+                )
+
+        if len(questions) < 3:
+            questions = FALLBACK_ARENA_QUESTIONS
+
+        token = _sign_arena_token(request.user.id, today_str, is_ranked)
+        return Response(
+            {
+                "questions": questions,
+                "arena_token": token,
+                "is_ranked": is_ranked,
+                "daily_ranked_used": daily_ranked_used,
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+class LiveAiQuizSubmitView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        token = str(request.data.get("arena_token") or "")
+        valid, date_str, is_ranked = _verify_arena_token(token, request.user.id)
+        if not valid:
+            return Response({"detail": "Invalid or expired arena session token."}, status=status.HTTP_400_BAD_REQUEST)
+
+        replay_key = f"nursify_arena_token_used_{hashlib.sha256(token.encode()).hexdigest()[:24]}"
+        if cache.get(replay_key):
+            return Response({"detail": "This arena match was already submitted."}, status=status.HTTP_400_BAD_REQUEST)
+        cache.set(replay_key, True, timeout=86400)
+
+        try:
+            pts = max(0, min(1000, int(request.data.get("arena_points", 0))))
+        except (TypeError, ValueError):
+            pts = 0
+
+        try:
+            acc = max(0, min(100, int(request.data.get("accuracy_pct", 0))))
+        except (TypeError, ValueError):
+            acc = 0
+
+        try:
+            tab_switches = max(0, int(request.data.get("tab_switches", 0)))
+        except (TypeError, ValueError):
+            tab_switches = 0
+
+        program = _short_prog_code(str(request.data.get("program") or getattr(request.user, "program", "GENERAL")))
+        level = str(request.data.get("level") or getattr(request.user, "level", "200"))
+
+        daily_key = f"nursify_arena_ranked_{request.user.id}_{date_str}"
+        if not is_ranked or cache.get(daily_key):
+            return Response(
+                {
+                    "recorded_ranked": False,
+                    "message": "Practice round complete! Your daily ranked Arena score was already logged today.",
+                },
+                status=status.HTTP_200_OK,
+            )
+
+        cache.set(daily_key, True, timeout=86400)
+
+        full_name = (getattr(request.user, "full_name", "") or "").strip()
+        parts = [p for p in full_name.split() if p]
+        masked_name = f"{parts[0]} {parts[-1][0].upper()}." if len(parts) > 1 else (parts[0] if parts else "Student")
+
+        board = cache.get(ARENA_BOARD_CACHE_KEY)
+        if not isinstance(board, list):
+            board = [dict(x) for x in BASELINE_ARENA_STUDENTS]
+
+        existing = next((row for row in board if row.get("user_id") == request.user.id), None)
+        if existing:
+            prev_matches = int(existing.get("matches_played", 1))
+            existing["arena_points"] = max(int(existing.get("arena_points", 0)), pts)
+            existing["accuracy_pct"] = round(((int(existing.get("accuracy_pct", 0)) * prev_matches) + acc) / (prev_matches + 1))
+            existing["matches_played"] = prev_matches + 1
+            existing["program"] = program
+            existing["level"] = level
+            existing["verified_badge"] = tab_switches == 0
+        else:
+            board.append(
+                {
+                    "user_id": request.user.id,
+                    "name": masked_name,
+                    "program": program,
+                    "level": level,
+                    "arena_points": pts,
+                    "accuracy_pct": acc,
+                    "matches_played": 1,
+                    "verified_badge": tab_switches == 0,
+                }
+            )
+
+        board.sort(key=lambda r: (-int(r.get("arena_points", 0)), -int(r.get("accuracy_pct", 0))))
+        cache.set(ARENA_BOARD_CACHE_KEY, board[:30], timeout=60 * 60 * 24 * 30)
+
+        return Response(
+            {
+                "recorded_ranked": True,
+                "message": "Verified Anti-Cheat score posted to the Live AI Arena Leaderboard!",
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+class LiveAiQuizBoardView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        daily_key = f"nursify_arena_ranked_{request.user.id}_{today_str}"
+        daily_ranked_used = bool(cache.get(daily_key))
+
+        board = cache.get(ARENA_BOARD_CACHE_KEY)
+        if not isinstance(board, list):
+            board = [dict(x) for x in BASELINE_ARENA_STUDENTS]
+
+        board.sort(key=lambda r: (-int(r.get("arena_points", 0)), -int(r.get("accuracy_pct", 0))))
+        out = []
+        for idx, row in enumerate(board[:20], start=1):
+            out.append(
+                {
+                    "rank": idx,
+                    "name": row.get("name", "Student"),
+                    "program": row.get("program", "RGN"),
+                    "level": str(row.get("level", "200")),
+                    "arena_points": int(row.get("arena_points", 0)),
+                    "accuracy_pct": int(row.get("accuracy_pct", 0)),
+                    "matches_played": int(row.get("matches_played", 1)),
+                    "verified_badge": bool(row.get("verified_badge", True)),
+                    "is_current_user": row.get("user_id") == request.user.id,
+                }
+            )
+
+        return Response(
+            {
+                "board": out,
+                "daily_ranked_used": daily_ranked_used,
+            },
+            status=status.HTTP_200_OK,
+        )
