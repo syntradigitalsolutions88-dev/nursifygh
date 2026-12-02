@@ -525,15 +525,15 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
                 onClick={handleBubbleClick}
                 style={
                     bubblePos
-                        ? { left: `${bubblePos.x}px`, top: `${bubblePos.y}px`, right: "auto", bottom: "auto", touchAction: "none" }
+                        ? { left: 0, top: 0, right: "auto", bottom: "auto", transform: `translate3d(${bubblePos.x}px, ${bubblePos.y}px, 0)`, touchAction: "none" }
                         : { touchAction: "none" }
                 }
-                className="group fixed bottom-[78px] right-3.5 lg:bottom-6 lg:right-6 z-40 h-14 w-14 lg:h-15 lg:w-15 rounded-full bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-800 hover:from-emerald-500 hover:to-teal-700 text-white shadow-xl ring-4 ring-emerald-500/25 flex flex-col items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95"
+                className="group fixed bottom-[78px] right-3.5 lg:bottom-6 lg:right-6 z-40 h-14 w-14 lg:h-15 lg:w-15 rounded-full bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-800 hover:from-emerald-500 hover:to-teal-700 text-white shadow-xl ring-4 ring-emerald-500/25 flex flex-col items-center justify-center will-change-transform active:scale-95"
                 title="Open Nursify AI Chat"
                 aria-label="Open Nursify AI Chat"
             >
                 <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75" />
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-amber-300/40" />
                     <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-400 border-2 border-white" />
                 </span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" className="h-6 w-6">
