@@ -51,24 +51,34 @@
       window.dispatchEvent(new Event('nursify:app-installed'));
     });
 
-    // Auto-recover if a new Vercel deployment invalidates cached CSS/JS chunks
+    // Auto-recover if a stale Service Worker serves outdated CSS/JS chunks
     (function () {
-      var KEY = 'nursify_asset_recover_ts';
+      var KEY = 'nursify_sw_recover_ts';
       function recoverFromStaleBuild() {
         try {
           var last = Number(sessionStorage.getItem(KEY) || '0');
-          if (Date.now() - last < 30000) return;
+          if (Date.now() - last < 15000) return;
           sessionStorage.setItem(KEY, String(Date.now()));
         } catch (e) {}
-        if ('caches' in window) {
-          caches.keys().then(function (names) {
-            return Promise.all(names.map(function (n) { return caches.delete(n); }));
-          }).finally(function () {
-            window.location.reload();
-          });
-        } else {
-          window.location.reload();
+
+        var tasks = [];
+        if ('serviceWorker' in navigator) {
+          tasks.push(
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+              return Promise.all(regs.map(function (r) { return r.unregister(); }));
+            })
+          );
         }
+        if ('caches' in window) {
+          tasks.push(
+            caches.keys().then(function (names) {
+              return Promise.all(names.map(function (n) { return caches.delete(n); }));
+            })
+          );
+        }
+        Promise.all(tasks).finally(function () {
+          window.location.replace(window.location.pathname + '?v=' + Date.now());
+        });
       }
 
       window.addEventListener('error', function (event) {

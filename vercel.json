@@ -21,7 +21,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|pwa-|sw\\.js|workbox-|manifest\\.webmanifest|registerSW\\.js|favicon\\.svg|og-preview\\.png).*)",
+      "source": "/:path((?!assets/|pwa-|sw\\.js|workbox-|manifest\\.webmanifest|registerSW\\.js|favicon\\.svg|og-preview\\.png).*)",
       "destination": "/index.html"
     }
   ]
