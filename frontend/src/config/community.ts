@@ -2,7 +2,7 @@
 // Set VITE_WHATSAPP_GROUP_URL in Vercel Environment Variables (e.g. https://chat.whatsapp.com/YOUR_INVITE_CODE)
 // or paste your invite URL directly into DEFAULT_WHATSAPP_COMMUNITY_URL below.
 
-const DEFAULT_WHATSAPP_COMMUNITY_URL = ""
+const DEFAULT_WHATSAPP_COMMUNITY_URL = "https://chat.whatsapp.com/El828W773P2B0aF5a0lfui?s=cl&p=a&iam=2"
 
 export const WHATSAPP_COMMUNITY_URL: string = (
     import.meta.env.VITE_WHATSAPP_GROUP_URL || DEFAULT_WHATSAPP_COMMUNITY_URL
