@@ -197,7 +197,19 @@ async function readSafeDocument(file: File, ext: string, cleanName: string): Pro
 
 export default function ChatWidget({ compact = false }: { compact?: boolean }) {
     const { user } = useAuth()
-    const isAuthenticatedStudent = Boolean(user)
+    const pathname = typeof window !== "undefined" ? window.location.pathname.toLowerCase() : ""
+    const isPublicPage =
+        pathname === "/" ||
+        pathname === "" ||
+        pathname.startsWith("/landing") ||
+        pathname.startsWith("/login") ||
+        pathname.startsWith("/register") ||
+        pathname.startsWith("/about") ||
+        pathname.startsWith("/contact") ||
+        pathname.startsWith("/help") ||
+        pathname.startsWith("/privacy") ||
+        pathname.startsWith("/terms")
+    const isAuthenticatedStudent = Boolean(user) && !isPublicPage
 
     const [isOpen, setIsOpen] = useState(false)
     const [messages, setMessages] = useState<Message[]>([])
