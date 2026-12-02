@@ -382,8 +382,8 @@ const BLOCKED_EXTENSIONS = new Set([
 const ALLOWED_IMAGE_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif"])
 const ALLOWED_DOC_EXTS = new Set([".pdf", ".docx", ".doc", ".pptx", ".ppt", ".txt", ".md", ".csv"])
 
-const MAX_IMAGE_BYTES = 10 * 1024 * 1024 // 10 MB input cap before low-memory compression
-const MAX_DOC_BYTES = 8 * 1024 * 1024   // 8 MB document cap
+const MAX_IMAGE_BYTES = 6 * 1024 * 1024 // 10 MB input cap before low-memory compression
+const MAX_DOC_BYTES = 5 * 1024 * 1024   // 8 MB document cap
 
 function sanitizeFileName(raw: string): string {
     const cleaned = (raw || "file")
@@ -448,7 +448,7 @@ async function validateAndCompressImage(file: File): Promise<string> {
                 if (!bitmap.width || !bitmap.height) {
                     throw new Error("Corrupted image dimensions.")
                 }
-                const maxSide = 1280
+                const maxSide = 960
                 let w = bitmap.width
                 let h = bitmap.height
                 if (w > maxSide || h > maxSide) {
@@ -468,7 +468,7 @@ async function validateAndCompressImage(file: File): Promise<string> {
                     throw new Error("Canvas unavailable")
                 }
                 ctx.drawImage(bitmap, 0, 0, w, h)
-                const dataUrl = canvas.toDataURL("image/jpeg", 0.8)
+                const dataUrl = canvas.toDataURL("image/jpeg", 0.72)
                 canvas.width = 0
                 canvas.height = 0
                 return dataUrl
@@ -486,7 +486,7 @@ async function validateAndCompressImage(file: File): Promise<string> {
                         reject(new Error("Invalid image"))
                         return
                     }
-                    const maxSide = 1280
+                    const maxSide = 960
                     let w = img.naturalWidth
                     let h = img.naturalHeight
                     if (w > maxSide || h > maxSide) {
@@ -507,7 +507,7 @@ async function validateAndCompressImage(file: File): Promise<string> {
                         return
                     }
                     ctx.drawImage(img, 0, 0, w, h)
-                    const out = canvas.toDataURL("image/jpeg", 0.8)
+                    const out = canvas.toDataURL("image/jpeg", 0.72)
                     canvas.width = 0
                     canvas.height = 0
                     resolve(out)
@@ -868,7 +868,7 @@ export default function AiTutorPage() {
                 showNotice("Camera frame not ready yet. Try again in a moment.", "warn")
                 return
             }
-            const maxSide = 1280
+            const maxSide = 960
             let w = video.videoWidth
             let h = video.videoHeight
             if (w > maxSide || h > maxSide) {
@@ -889,7 +889,7 @@ export default function AiTutorPage() {
                 return
             }
             ctx.drawImage(video, 0, 0, w, h)
-            const dataUrl = canvas.toDataURL("image/jpeg", 0.82)
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.72)
             canvas.width = 0
             canvas.height = 0
 

@@ -1,7 +1,9 @@
 import { useState, useRef, useEffect } from "react"
 import ReactMarkdown from "react-markdown"
 
+import api from "../../api/client"
 import { useAuth } from "../../contexts/AuthContext"
+import { exportAsDocx, exportAsPdf, exportAsPptx } from "../../utils/documentExport"
 
 const API_BASE = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000/api"
 
@@ -9,6 +11,13 @@ interface Message {
     role: "user" | "ai"
     text: string
     id: string
+    imageUrl?: string
+}
+
+interface AttachedDoc {
+    name: string
+    ext: string
+    base64: string
 }
 
 const STUDENT_PROMPTS = [
@@ -25,17 +34,171 @@ const PUBLIC_PROMPTS = [
     "How much does NursifyGH cost and how do I start a free trial?",
 ]
 
+const BLOCKED_EXTS = new Set([
+    ".exe", ".bat", ".cmd", ".com", ".msi", ".scr", ".pif", ".lnk", ".sh", ".ps1",
+    ".vbs", ".js", ".mjs", ".ts", ".tsx", ".jsx", ".py", ".php", ".svg", ".html",
+    ".htm", ".xml", ".zip", ".rar", ".7z", ".tar", ".gz", ".iso", ".apk", ".dll",
+])
+const ALLOWED_IMG_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif"])
+const ALLOWED_DOC_EXTS = new Set([".pdf", ".doc", ".docx", ".ppt", ".pptx", ".txt", ".md", ".csv"])
+
+function safeFileName(name: string): string {
+    return (name || "file")
+        .replace(/[\\/:*?"<>|]/g, "_")
+        .replace(/[^a-zA-Z0-9._-]/g, "_")
+        .slice(0, 100) || "file"
+}
+
+function getExt(name: string): string {
+    const idx = name.lastIndexOf(".")
+    return idx >= 0 ? name.slice(idx).toLowerCase() : ""
+}
+
+async function readMagicHeader(file: File): Promise<number[]> {
+    const buf = await file.slice(0, 12).arrayBuffer()
+    return Array.from(new Uint8Array(buf))
+}
+
+function isSafeImageBytes(b: number[]): boolean {
+    if (b.length < 4) return false
+    if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return true // JPEG
+    if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return true // PNG
+    if (b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x38) return true // GIF
+    if (b.length >= 12 && b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return true // WEBP
+    return false
+}
+
+async function compressLowMemImage(file: File): Promise<string> {
+    if (file.size <= 0 || file.size > 6 * 1024 * 1024) {
+        throw new Error("Image must be under 6 MB.")
+    }
+    const header = await readMagicHeader(file)
+    if (!isSafeImageBytes(header)) {
+        throw new Error("Only verified JPG, PNG, WebP, or GIF images are allowed.")
+    }
+    const url = URL.createObjectURL(file)
+    try {
+        if (typeof createImageBitmap === "function") {
+            const bmp = await createImageBitmap(file)
+            try {
+                if (!bmp.width || !bmp.height) throw new Error("Invalid image.")
+                const maxDim = 960
+                let w = bmp.width
+                let h = bmp.height
+                if (w > maxDim || h > maxDim) {
+                    if (w > h) {
+                        h = Math.max(1, Math.round((h * maxDim) / w))
+                        w = maxDim
+                    } else {
+                        w = Math.max(1, Math.round((w * maxDim) / h))
+                        h = maxDim
+                    }
+                }
+                const canvas = document.createElement("canvas")
+                canvas.width = w
+                canvas.height = h
+                const ctx = canvas.getContext("2d")
+                if (!ctx) throw new Error("Canvas unavailable.")
+                ctx.drawImage(bmp, 0, 0, w, h)
+                const out = canvas.toDataURL("image/jpeg", 0.72)
+                canvas.width = 0
+                canvas.height = 0
+                return out
+            } finally {
+                bmp.close()
+            }
+        }
+        return await new Promise<string>((resolve, reject) => {
+            const img = new Image()
+            img.onload = () => {
+                try {
+                    const maxDim = 960
+                    let w = img.naturalWidth || 800
+                    let h = img.naturalHeight || 800
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.max(1, Math.round((h * maxDim) / w))
+                            w = maxDim
+                        } else {
+                            w = Math.max(1, Math.round((w * maxDim) / h))
+                            h = maxDim
+                        }
+                    }
+                    const canvas = document.createElement("canvas")
+                    canvas.width = w
+                    canvas.height = h
+                    const ctx = canvas.getContext("2d")
+                    if (!ctx) {
+                        reject(new Error("Canvas unavailable."))
+                        return
+                    }
+                    ctx.drawImage(img, 0, 0, w, h)
+                    const out = canvas.toDataURL("image/jpeg", 0.72)
+                    canvas.width = 0
+                    canvas.height = 0
+                    resolve(out)
+                } catch {
+                    reject(new Error("Could not process image."))
+                }
+            }
+            img.onerror = () => reject(new Error("Could not decode image."))
+            img.src = url
+        })
+    } finally {
+        URL.revokeObjectURL(url)
+    }
+}
+
+async function readSafeDocument(file: File, ext: string, cleanName: string): Promise<AttachedDoc> {
+    if (file.size <= 0 || file.size > 5 * 1024 * 1024) {
+        throw new Error("Study file must be under 5 MB.")
+    }
+    const header = await readMagicHeader(file)
+    if (header.length >= 2 && header[0] === 0x4d && header[1] === 0x5a) {
+        throw new Error("Executable files are blocked.")
+    }
+    if (ext === ".pdf" && !(header.length >= 4 && header[0] === 0x25 && header[1] === 0x50 && header[2] === 0x44 && header[3] === 0x46)) {
+        throw new Error("Invalid PDF file signature.")
+    }
+    if ((ext === ".docx" || ext === ".pptx") && !(header.length >= 2 && header[0] === 0x50 && header[1] === 0x4b)) {
+        throw new Error("Invalid Word/PowerPoint file signature.")
+    }
+    const bytes = new Uint8Array(await file.arrayBuffer())
+    let bin = ""
+    const step = 0x8000
+    for (let i = 0; i < bytes.length; i += step) {
+        bin += String.fromCharCode(...bytes.subarray(i, i + step))
+    }
+    return {
+        name: cleanName,
+        ext: ext.replace(".", "").toUpperCase() || "DOC",
+        base64: btoa(bin),
+    }
+}
+
 export default function ChatWidget({ compact = false }: { compact?: boolean }) {
     const { user } = useAuth()
+    const isAuthenticatedStudent = Boolean(user)
+
     const [isOpen, setIsOpen] = useState(false)
     const [messages, setMessages] = useState<Message[]>([])
     const [input, setInput] = useState("")
     const [isLoading, setIsLoading] = useState(false)
     const [isListening, setIsListening] = useState(false)
     const [copiedId, setCopiedId] = useState<string | null>(null)
+    const [attachedImage, setAttachedImage] = useState<string | null>(null)
+    const [attachedImageName, setAttachedImageName] = useState("")
+    const [attachedDoc, setAttachedDoc] = useState<AttachedDoc | null>(null)
+    const [statusMsg, setStatusMsg] = useState<string | null>(null)
 
     const messagesEndRef = useRef<HTMLDivElement>(null)
     const inputRef = useRef<HTMLInputElement>(null)
+    const fileInputRef = useRef<HTMLInputElement>(null)
+
+    const notify = (msg: string) => {
+        setStatusMsg(msg)
+        setTimeout(() => setStatusMsg((prev) => (prev === msg ? null : prev)), 3500)
+    }
 
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
@@ -47,13 +210,13 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
                 {
                     role: "ai",
                     id: "initial",
-                    text: user
-                        ? "Akwaaba! I am your **NursifyGH AI Mentor**. Ask me any N&MC clinical question, dosage/Partograph math, NANDA-I care plan, or ask how to use **Smart Flashcards**, **Ward-Walk Audio**, **Offline Hostel Packs**, the **OSCE Timer**, or **Friday Night NMC Blitz**."
-                        : "Welcome to **NursifyGH**! Supporting all **6 Ghanaian N&MC programmes** (RGN, RM, RPN, CHN, NAC, NAP). Ask about **Smart Flashcards**, **Ward-Walk Audio & Offline Packs**, **NANDA-I Care Plan Builder**, **WHO Partograph Lab**, **Friday Night NMC Blitz**, pricing, or test me with any nursing/science question!"
+                    text: isAuthenticatedStudent
+                        ? "Akwaaba! I am your **NursifyGH AI Mentor**. Ask any N&MC clinical question, dosage/Partograph math, NANDA-I care plan, or attach a study image/document and export answers as **PDF**, **Word**, or **PowerPoint**."
+                        : "Welcome to **NursifyGH**! Supporting all **6 Ghanaian N&MC programmes** (RGN, RM, RPN, CHN, NAC, NAP). Ask about **Smart Flashcards**, **Ward-Walk Audio & Offline Packs**, **NANDA-I Care Plan Builder**, **WHO Partograph Lab**, **Friday Night NMC Blitz**, or pricing!"
                 }
             ])
         }
-    }, [user, messages.length])
+    }, [isAuthenticatedStudent, messages.length])
 
     useEffect(() => {
         if (isOpen) {
@@ -61,68 +224,163 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
         }
     }, [isOpen])
 
-    const startListening = () => {
-        const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
-        if (!SpeechRecognition) {
-            alert("Voice input is not supported in your browser.")
+    useEffect(() => {
+        if (!isAuthenticatedStudent) {
+            setAttachedImage(null)
+            setAttachedImageName("")
+            setAttachedDoc(null)
+        }
+    }, [isAuthenticatedStudent])
+
+    async function handleStudentFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+        const file = e.target.files?.[0]
+        e.target.value = ""
+        if (!file || !isAuthenticatedStudent) return
+
+        const clean = safeFileName(file.name)
+        const ext = getExt(clean)
+        if (!ext || BLOCKED_EXTS.has(ext)) {
+            notify(`Blocked unsafe file (${ext || "unknown"}).`)
             return
         }
-        const recognition = new SpeechRecognition()
-        recognition.lang = "en-GB"
-        recognition.interimResults = false
-        recognition.maxAlternatives = 1
+        const isImg = ALLOWED_IMG_EXTS.has(ext) || file.type.startsWith("image/")
+        const isDoc = ALLOWED_DOC_EXTS.has(ext)
+        if (!isImg && !isDoc) {
+            notify(`Unsupported file "${ext}". Use JPG, PNG, WebP, PDF, DOCX, PPTX, TXT, or CSV.`)
+            return
+        }
 
-        recognition.onstart = () => setIsListening(true)
-        recognition.onresult = (event: any) => {
-            const speechResult = event.results[0][0].transcript
-            setInput((prev) => prev + (prev ? " " : "") + speechResult)
+        try {
+            if (isImg) {
+                const compressed = await compressLowMemImage(file)
+                setAttachedDoc(null)
+                setAttachedImage(compressed)
+                setAttachedImageName(clean)
+                notify(`Attached image: ${clean}`)
+            } else {
+                const doc = await readSafeDocument(file, ext, clean)
+                setAttachedImage(null)
+                setAttachedImageName("")
+                setAttachedDoc(doc)
+                notify(`Attached file: ${clean}`)
+            }
+        } catch (err) {
+            notify(err instanceof Error ? err.message : "Could not attach file safely.")
+        }
+    }
+
+    const startListening = () => {
+        try {
+            const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
+            if (!SpeechRecognition) {
+                notify("Voice input is not supported in this browser.")
+                return
+            }
+            const recognition = new SpeechRecognition()
+            recognition.lang = "en-GB"
+            recognition.interimResults = false
+            recognition.maxAlternatives = 1
+
+            recognition.onstart = () => setIsListening(true)
+            recognition.onresult = (event: any) => {
+                const speechResult = event.results?.[0]?.[0]?.transcript || ""
+                if (speechResult.trim()) {
+                    setInput((prev) => prev + (prev ? " " : "") + speechResult.trim())
+                }
+                setIsListening(false)
+            }
+            recognition.onerror = () => setIsListening(false)
+            recognition.onend = () => setIsListening(false)
+            recognition.start()
+        } catch {
             setIsListening(false)
         }
-        recognition.onerror = () => setIsListening(false)
-        recognition.onend = () => setIsListening(false)
-        recognition.start()
     }
 
     const sendMessage = async (text: string) => {
-        if (!text.trim() || isLoading) return
+        const cleanText = text.trim()
+        const imgPayload = isAuthenticatedStudent && attachedImage?.startsWith("data:image/") ? attachedImage : null
+        const docPayload = isAuthenticatedStudent ? attachedDoc : null
 
-        const userMsg = text.trim()
+        if ((!cleanText && !imgPayload && !docPayload) || isLoading) return
+
+        const displayText =
+            cleanText ||
+            (docPayload
+                ? `Uploaded ${docPayload.name} — Summarize and explain key points.`
+                : "Analyze this image and explain key clinical/study points.")
+
         setInput("")
-        setMessages((prev) => [...prev, { role: "user", text: userMsg, id: Date.now().toString() }])
+        setAttachedImage(null)
+        setAttachedImageName("")
+        setAttachedDoc(null)
+        setMessages((prev) => [
+            ...prev,
+            {
+                role: "user",
+                text: displayText,
+                id: Date.now().toString(),
+                imageUrl: imgPayload || undefined,
+            },
+        ])
         setIsLoading(true)
 
         try {
-            const response = await fetch(`${API_BASE}/accounts/ai-chat/`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    message: userMsg,
-                    mode: user ? "student" : "public",
-                    history: messages
-                        .filter((m) => m.id !== "initial" && m.text.trim())
-                        .slice(-6)
-                        .map((m) => ({
-                            role: m.role === "ai" ? "assistant" : "user",
-                            content: m.text,
-                        })),
-                }),
-            })
+            const historyPayload = messages
+                .filter((m) => m.id !== "initial" && m.text.trim())
+                .slice(-6)
+                .map((m) => ({
+                    role: m.role === "ai" ? "assistant" : "user",
+                    content: m.text,
+                }))
 
-            const data = await response.json()
-
-            if (data.reply) {
-                setMessages((prev) => [...prev, { role: "ai", text: data.reply, id: Date.now().toString() }])
+            if (isAuthenticatedStudent && (imgPayload || docPayload)) {
+                const res = await api.post("/academics/tutor/", {
+                    prompt:
+                        cleanText ||
+                        (docPayload
+                            ? `Summarize and explain key study points from ${docPayload.name}.`
+                            : "Describe what is in this image and explain any study/clinical points clearly."),
+                    department: user?.program || "GENERAL",
+                    mode: "student_mentor",
+                    image_data_url: imgPayload || undefined,
+                    document_base64: docPayload?.base64 || undefined,
+                    document_name: docPayload?.name || undefined,
+                    history: historyPayload,
+                })
+                const reply = res.data?.reply
+                if (reply) {
+                    setMessages((prev) => [...prev, { role: "ai", text: reply, id: (Date.now() + 1).toString() }])
+                } else {
+                    throw new Error("No reply")
+                }
             } else {
-                throw new Error("No reply")
+                const response = await fetch(`${API_BASE}/accounts/ai-chat/`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        message: displayText,
+                        mode: isAuthenticatedStudent ? "student" : "public",
+                        history: historyPayload,
+                    }),
+                })
+
+                const data = await response.json()
+
+                if (data.reply) {
+                    setMessages((prev) => [...prev, { role: "ai", text: data.reply, id: (Date.now() + 1).toString() }])
+                } else {
+                    throw new Error("No reply")
+                }
             }
-        } catch (error) {
+        } catch {
             setMessages((prev) => [
                 ...prev,
                 {
                     role: "ai",
                     text: "I apologise, but I am experiencing a temporary loss of connection. Please try again shortly.",
-                    id: Date.now().toString()
-                }
+                    id: (Date.now() + 1).toString(),
+                },
             ])
         } finally {
             setIsLoading(false)
@@ -134,7 +392,6 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
         sendMessage(input)
     }
 
-    // Draggable floating bubble state (top/down/left/right with localStorage persistence)
     const [bubblePos, setBubblePos] = useState<{ x: number; y: number } | null>(() => {
         try {
             const saved = localStorage.getItem("nursify_chief_ai_pos")
@@ -159,11 +416,9 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
 
     const clampPos = (x: number, y: number) => {
         const size = compact ? 44 : 52
-        const width = size
-        const height = size
         const margin = 12
-        const maxX = Math.max(margin, window.innerWidth - width - margin)
-        const maxY = Math.max(margin, window.innerHeight - height - margin)
+        const maxX = Math.max(margin, window.innerWidth - size - margin)
+        const maxY = Math.max(margin, window.innerHeight - size - margin)
         return {
             x: Math.min(Math.max(margin, x), maxX),
             y: Math.min(Math.max(margin, y), maxY),
@@ -192,8 +447,7 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
         if (!st.moved && Math.hypot(dx, dy) < 6) return
         st.moved = true
         didDragRef.current = true
-        const next = clampPos(st.origX + dx, st.origY + dy)
-        setBubblePos(next)
+        setBubblePos(clampPos(st.origX + dx, st.origY + dy))
     }
 
     const handleBubblePointerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -219,7 +473,7 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
     }
 
     const copyToClipboard = (text: string, id: string) => {
-        navigator.clipboard.writeText(text)
+        navigator.clipboard?.writeText(text).catch(() => {})
         setCopiedId(id)
         setTimeout(() => setCopiedId(null), 2000)
     }
@@ -232,65 +486,40 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
 
     return (
         <>
-            {/* Draggable Circular Nursify AI Stethoscope Button */}
             <button
                 type="button"
                 onPointerDown={handleBubblePointerDown}
                 onPointerMove={handleBubblePointerMove}
                 onPointerUp={handleBubblePointerUp}
-                onPointerCancel={handleBubblePointerUp}
                 onClick={handleBubbleClick}
                 style={
                     bubblePos
-                        ? { left: `${bubblePos.x}px`, top: `${bubblePos.y}px`, touchAction: "none" }
+                        ? { left: `${bubblePos.x}px`, top: `${bubblePos.y}px`, right: "auto", bottom: "auto", touchAction: "none" }
                         : { touchAction: "none" }
                 }
-                className={`fixed ${
-                    bubblePos ? "" : "bottom-[72px] right-3 scale-90 opacity-95 hover:opacity-100 lg:bottom-8 lg:right-8"
-                } z-50 ${
-                    compact ? "h-11 w-11" : "h-13 w-13"
-                } rounded-full bg-gradient-to-br from-[#059669] to-[#064e3b] text-white ring-2 ring-white shadow-[0_8px_22px_rgba(4,120,87,0.42)] hover:from-[#10b981] hover:to-[#047857] flex items-center justify-center cursor-grab active:cursor-grabbing select-none transition-transform hover:scale-105 active:scale-95 print:hidden`}
-                aria-label="Toggle or drag Nursify AI"
-                title="Tap to open Nursify AI · Drag to move anywhere"
+                className="fixed bottom-[76px] right-3.5 lg:bottom-6 lg:right-6 z-40 h-12 w-12 lg:h-13 lg:w-13 rounded-full bg-brand-700 hover:bg-brand-800 text-white shadow-lg flex items-center justify-center transition-transform active:scale-95"
+                title="Open Nursify AI"
+                aria-label="Open Nursify AI"
             >
-                {isOpen ? (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className={compact ? "h-5 w-5" : "h-6 w-6"}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                ) : (
-                    <span className={`relative flex ${compact ? "h-7 w-7" : "h-9 w-9"} items-center justify-center rounded-full bg-white text-[#064e3b] shadow-sm`}>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={compact ? "h-4 w-4" : "h-5 w-5"}>
-                            <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
-                            <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
-                            <circle cx="20" cy="10" r="2" />
-                        </svg>
-                        <span className={`absolute -top-0.5 -right-0.5 ${compact ? "h-2 w-2 ring-1" : "h-2.5 w-2.5 ring-2"} rounded-full bg-amber-400 ring-white`} />
-                    </span>
-                )}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-6 w-6">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 4.5v5a4.5 4.5 0 009 0v-5M9 14v1.5a6 6 0 0012 0V12" />
+                    <circle cx="21" cy="10.5" r="1.5" />
+                </svg>
             </button>
 
-            {/* Chat Window */}
             {isOpen && (
-                <div
-                    className={`fixed ${
-                        bubblePos && bubblePos.y < window.innerHeight / 2
-                            ? "top-24"
-                            : "bottom-28 lg:bottom-24"
-                    } right-4 lg:right-8 z-50 w-[calc(100vw-2rem)] max-w-md rounded-2xl border border-border bg-white shadow-2xl flex flex-col overflow-hidden animate-in fade-in duration-200 print:hidden`}
-                    style={{ height: "min(560px, calc(100vh - 11rem))" }}
-                >
-                    {/* Header */}
-                    <div className="shrink-0 bg-gradient-to-r from-brand-900 via-brand-800 to-brand-900 px-4 py-3 text-white flex items-center justify-between shadow-sm z-10">
-                        <div className="flex items-center gap-3">
+                <div className="fixed bottom-[76px] right-3 left-3 sm:left-auto sm:right-6 lg:bottom-6 z-50 sm:w-[400px] h-[72vh] max-h-[560px] flex flex-col rounded-2xl bg-white border border-border shadow-2xl overflow-hidden">
+                    <div className="shrink-0 bg-gradient-to-r from-brand-800 to-brand-700 px-4 py-3 text-white flex items-center justify-between">
+                        <div className="flex items-center gap-2.5 min-w-0">
                             <div className="h-10 w-10 rounded-full bg-white/20 flex items-center justify-center text-sm font-bold tracking-wide shadow-inner">
                                 AI
                             </div>
                             <div className="min-w-0">
                                 <p className="text-sm font-bold">Nursify AI</p>
                                 <div className="flex items-center gap-1.5">
-                                    <span className={`h-2 w-2 rounded-full ${isLoading ? "bg-amber-400 animate-pulse" : "bg-green-400"}`} />
+                                    <span className={`h-2 w-2 rounded-full ${isLoading ? "bg-amber-400 animate-pulse" : "bg-emerald-400"}`} />
                                     <p className="text-[11px] text-brand-100 font-medium">
-                                        {isLoading ? "Thinking..." : "Online · NMC Expert"}
+                                        {isLoading ? "Thinking..." : isAuthenticatedStudent ? "Student Chat · Files & Exports" : "Text Chat"}
                                     </p>
                                 </div>
                             </div>
@@ -320,22 +549,27 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
                         </div>
                     </div>
 
-                    {/* Messages Area */}
                     <div className="flex-1 min-h-0 p-4 overflow-y-auto bg-surface-subtle space-y-5">
                         {messages.map((msg) => (
                             <div key={msg.id} className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"}`}>
-
                                 <div
                                     className={`max-w-[88%] rounded-2xl px-4 py-3 text-[15px] leading-relaxed break-words shadow-sm ${msg.role === "user"
                                         ? "bg-brand-700 text-white rounded-br-sm whitespace-pre-wrap"
                                         : "bg-white border border-border text-gray-800 rounded-bl-sm"
                                         }`}
                                 >
+                                    {msg.imageUrl && isAuthenticatedStudent && (
+                                        <img
+                                            src={msg.imageUrl}
+                                            alt="Uploaded study visual"
+                                            className="max-h-40 rounded-lg mb-2 object-contain bg-black/10"
+                                        />
+                                    )}
                                     {msg.role === "user" ? (
                                         msg.text
                                     ) : (
                                         <div className="
-                                            [&_p]:mb-3 [&_p:last-child]:mb-0 
+                                            [&_p]:mb-3 [&_p:last-child]:mb-0
                                             [&_strong]:font-bold [&_strong]:text-gray-900
                                             [&_ul]:list-disc [&_ul]:ml-4 [&_ul]:mb-3 [&_ul]:space-y-1
                                             [&_ol]:list-decimal [&_ol]:ml-4 [&_ol]:mb-3 [&_ol]:space-y-1
@@ -349,22 +583,41 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
                                 </div>
 
                                 {msg.role === "ai" && msg.id !== "initial" && (
-                                    <button
-                                        onClick={() => copyToClipboard(msg.text, msg.id)}
-                                        className="mt-1.5 flex items-center gap-1 text-[11px] font-medium text-gray-400 hover:text-brand-600 transition-colors"
-                                    >
-                                        {copiedId === msg.id ? (
+                                    <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] font-medium text-gray-500">
+                                        <button
+                                            type="button"
+                                            onClick={() => copyToClipboard(msg.text, msg.id)}
+                                            className="hover:text-brand-600 transition-colors"
+                                        >
+                                            {copiedId === msg.id ? "Copied" : "Copy"}
+                                        </button>
+
+                                        {isAuthenticatedStudent && (
                                             <>
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                                                Copied
-                                            </>
-                                        ) : (
-                                            <>
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5"><path strokeLinecap="round" strokeLinejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-                                                Copy answer
+                                                <button
+                                                    type="button"
+                                                    onClick={() => exportAsPdf("NursifyGH AI Chat Notes", "Student AI Chat", msg.text)}
+                                                    className="rounded border border-red-200 bg-red-50 px-1.5 py-0.5 text-[10px] font-bold text-red-800 hover:bg-red-100"
+                                                >
+                                                    PDF
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => exportAsDocx("NursifyGH AI Chat Notes", "Student AI Chat", msg.text)}
+                                                    className="rounded border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-800 hover:bg-blue-100"
+                                                >
+                                                    Word
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => exportAsPptx("NursifyGH AI Chat Slides", "Student AI Chat", msg.text)}
+                                                    className="rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-900 hover:bg-amber-100"
+                                                >
+                                                    Slides
+                                                </button>
                                             </>
                                         )}
-                                    </button>
+                                    </div>
                                 )}
                             </div>
                         ))}
@@ -373,9 +626,10 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
                             <div className="pt-2">
                                 <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Try asking:</p>
                                 <div className="flex flex-col gap-2">
-                                    {(user ? STUDENT_PROMPTS : PUBLIC_PROMPTS).map((prompt, i) => (
+                                    {(isAuthenticatedStudent ? STUDENT_PROMPTS : PUBLIC_PROMPTS).map((prompt, i) => (
                                         <button
                                             key={i}
+                                            type="button"
                                             onClick={() => sendMessage(prompt)}
                                             className="text-left text-sm bg-white border border-border rounded-xl px-3 py-2.5 text-gray-700 hover:border-brand-400 hover:text-brand-700 transition-colors shadow-sm"
                                         >
@@ -398,15 +652,61 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
                         <div ref={messagesEndRef} />
                     </div>
 
-                    {/* Input Area */}
-                    <form onSubmit={handleSend} className="shrink-0 border-t border-border p-3 bg-white">
-                        <div className="flex items-end gap-2">
+                    <form onSubmit={handleSend} className="shrink-0 border-t border-border p-3 bg-white space-y-2">
+                        {statusMsg && (
+                            <p className="text-[11px] font-semibold text-brand-800 bg-brand-50 border border-brand-200 rounded-lg px-2.5 py-1">
+                                {statusMsg}
+                            </p>
+                        )}
+
+                        {isAuthenticatedStudent && (attachedImage || attachedDoc) && (
+                            <div className="flex items-center justify-between gap-2 rounded-lg border border-brand-200 bg-brand-50/70 px-2.5 py-1.5 text-xs">
+                                <span className="font-semibold text-slate-800 truncate">
+                                    {attachedDoc ? `${attachedDoc.ext}: ${attachedDoc.name}` : `Image: ${attachedImageName}`}
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setAttachedImage(null)
+                                        setAttachedImageName("")
+                                        setAttachedDoc(null)
+                                    }}
+                                    className="text-red-700 font-bold shrink-0"
+                                >
+                                    Clear
+                                </button>
+                            </div>
+                        )}
+
+                        {isAuthenticatedStudent && (
+                            <input
+                                ref={fileInputRef}
+                                type="file"
+                                accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.doc,.docx,.ppt,.pptx,.txt,.md,.csv,image/jpeg,image/png,image/webp,image/gif,application/pdf"
+                                onChange={handleStudentFileChange}
+                                className="hidden"
+                            />
+                        )}
+
+                        <div className="flex items-end gap-1.5">
+                            {isAuthenticatedStudent && (
+                                <button
+                                    type="button"
+                                    onClick={() => fileInputRef.current?.click()}
+                                    className="shrink-0 flex h-10 w-10 items-center justify-center rounded-xl bg-surface-subtle text-gray-600 hover:text-brand-700 transition-colors"
+                                    title="Attach image or study document"
+                                    aria-label="Attach file"
+                                >
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+                                    </svg>
+                                </button>
+                            )}
 
                             <button
                                 type="button"
                                 onClick={startListening}
-                                className={`shrink-0 flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${isListening ? "bg-red-100 text-red-600 animate-pulse" : "bg-surface-subtle text-gray-500 hover:text-brand-600"
-                                    }`}
+                                className={`shrink-0 flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${isListening ? "bg-red-100 text-red-600 animate-pulse" : "bg-surface-subtle text-gray-500 hover:text-brand-600"}`}
                                 title="Voice input"
                             >
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5">
@@ -419,13 +719,13 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
                                 type="text"
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
-                                placeholder="Ask a clinical question..."
+                                placeholder={isAuthenticatedStudent ? "Ask or attach a study file..." : "Ask a question..."}
                                 className="flex-1 rounded-xl border border-border bg-surface-subtle px-3.5 py-2.5 text-[15px] focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all"
                             />
 
                             <button
                                 type="submit"
-                                disabled={!input.trim() || isLoading}
+                                disabled={(!input.trim() && (!isAuthenticatedStudent || (!attachedImage && !attachedDoc))) || isLoading}
                                 className="shrink-0 flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700 text-white hover:bg-brand-800 disabled:opacity-40 transition-colors"
                             >
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5">
@@ -433,8 +733,10 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
                                 </svg>
                             </button>
                         </div>
-                        <p className="text-[10px] text-gray-400 text-center mt-2">
-                            AI can make mistakes. Always verify clinical answers.
+                        <p className="text-[10px] text-gray-400 text-center">
+                            {isAuthenticatedStudent
+                                ? "AI can make mistakes. Always verify clinical answers."
+                                : "Text chat only on public pages. Sign in to attach files or export documents."}
                         </p>
                     </form>
                 </div>
