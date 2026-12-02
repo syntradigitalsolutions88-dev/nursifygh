@@ -527,10 +527,17 @@ class LeaderboardView(APIView):
     def get(self, request):
         User = get_user_model()
 
+        target_program = str(request.query_params.get("program") or request.user.program).strip().upper()
+        raw_level = str(request.query_params.get("level") or request.user.level).strip()
+        try:
+            target_level = int(raw_level)
+        except ValueError:
+            target_level = request.user.level
+
         base_qs = (
             User.objects.filter(
-                program=request.user.program,
-                level=request.user.level,
+                program=target_program,
+                level=target_level,
                 quiz_attempts__completed_at__isnull=False
             )
             .annotate(

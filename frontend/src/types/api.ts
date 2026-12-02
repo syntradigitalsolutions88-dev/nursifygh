@@ -2,7 +2,7 @@
  * TypeScript mirrors of the backend's DRF serializers.
  */
 
-export type StudentLevel = 100 | 200 | 300
+export type StudentLevel = 100 | 200 | 300 | 400
 export type NursingProgram = "GENERAL" | "MIDWIFERY" | "PSYCHIATRIC" | "COMMUNITY" | "NAC" | "NAP"
 
 export interface User {

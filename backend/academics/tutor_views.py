@@ -1466,9 +1466,25 @@ class LiveAiQuizGenerateView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
-        program = str(request.data.get("program") or getattr(request.user, "program", "GENERAL")).strip()
-        level = str(request.data.get("level") or getattr(request.user, "level", "200")).strip()
-        topic = str(request.data.get("topic") or "General Clinical & Medical-Surgical Nursing").strip()
+        from .models import Course
+
+        program = str(request.data.get("program") or getattr(request.user, "program", "GENERAL")).strip().upper()
+        level = str(request.data.get("level") or getattr(request.user, "level", "100")).strip()
+        course_id = str(request.data.get("course_id") or "").strip()
+        course_code = str(request.data.get("course_code") or "").strip()
+        course_title = str(request.data.get("course_title") or "").strip()
+        topic = str(request.data.get("topic") or "").strip()
+
+        if course_id:
+            course_obj = Course.objects.filter(id=course_id, is_published=True).first()
+            if course_obj:
+                course_code = course_obj.code
+                course_title = course_obj.title
+
+        if course_title:
+            topic = f"{course_code} - {course_title}" if course_code else course_title
+        elif not topic:
+            topic = "Core Clinical & Nursing Foundations"
 
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         daily_key = f"nursify_arena_ranked_{request.user.id}_{today_str}"
@@ -1647,6 +1663,65 @@ class LiveAiQuizBoardView(APIView):
             {
                 "board": out,
                 "daily_ranked_used": daily_ranked_used,
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+class CurriculumCoursesByLevelView(APIView):
+    """Return published courses strictly filtered by program and level."""
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        from django.db.models import Count, Q
+        from .models import Course
+
+        program = str(
+            request.query_params.get("program")
+            or getattr(request.user, "program", "GENERAL")
+        ).strip().upper()
+        raw_level = str(
+            request.query_params.get("level")
+            or getattr(request.user, "level", "100")
+        ).strip()
+        try:
+            level_int = int(raw_level)
+        except ValueError:
+            level_int = 100
+
+        qs = (
+            Course.objects.filter(
+                is_published=True,
+                program=program,
+                level=level_int,
+            )
+            .annotate(
+                approved_count=Count(
+                    "questions",
+                    filter=Q(questions__review_status="APPROVED", questions__is_published=True),
+                    distinct=True,
+                )
+            )
+            .order_by("semester", "code")
+        )
+
+        courses = [
+            {
+                "id": str(c.id),
+                "code": c.code,
+                "title": c.title,
+                "semester": c.semester,
+                "semester_display": c.get_semester_display(),
+                "question_count": c.approved_count,
+            }
+            for c in qs
+        ]
+
+        return Response(
+            {
+                "program": program,
+                "level": level_int,
+                "courses": courses,
             },
             status=status.HTTP_200_OK,
         )

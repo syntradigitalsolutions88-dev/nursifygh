@@ -22,22 +22,35 @@ interface ArenaBoardEntry {
     is_current_user: boolean
 }
 
+interface CurriculumCourseItem {
+    id: string
+    code: string
+    title: string
+    semester: string
+    semester_display: string
+    question_count: number
+}
+
+interface LiveAiQuizArenaProps {
+    selectedProgram: string
+    selectedLevel: string
+    onProgramChange: (program: string) => void
+    onLevelChange: (level: string) => void
+}
+
 const QUESTION_SECONDS = 35
 
-const TOPIC_PRESETS = [
-    "General Clinical & Medical-Surgical Nursing",
-    "Pharmacology, Drug Calculations & Emergency Care",
-    "Midwifery, Obstetric Emergencies & Partograph",
-    "Community Health, EPI Cold Chain & Epidemiology",
-    "Anatomy, Physiology & Pathophysiology",
-    "Nursing Ethics, Ghana Health Acts & IPC",
-]
-
-export default function LiveAiQuizArena() {
+export default function LiveAiQuizArena({
+    selectedProgram,
+    selectedLevel,
+    onProgramChange,
+    onLevelChange,
+}: LiveAiQuizArenaProps) {
     const { user } = useAuth()
-    const [program, setProgram] = useState<string>(user?.program || "GENERAL")
-    const [level, setLevel] = useState<string>(String(user?.level || "200"))
-    const [topic, setTopic] = useState<string>(TOPIC_PRESETS[0])
+    const [courses, setCourses] = useState<CurriculumCourseItem[]>([])
+    const [loadingCourses, setLoadingCourses] = useState(false)
+    const [selectedCourseId, setSelectedCourseId] = useState<string>("")
+    const [semesterFilter, setSemesterFilter] = useState<string>("ALL")
 
     const [stage, setStage] = useState<"lobby" | "playing" | "finished">("lobby")
     const [loadingQuiz, setLoadingQuiz] = useState(false)
@@ -62,6 +75,35 @@ export default function LiveAiQuizArena() {
 
     const lockedRef = useRef(false)
     lockedRef.current = questionLocked
+
+    // Load ONLY the courses for the chosen Programme + Level
+    useEffect(() => {
+        let active = true
+        async function loadCoursesForCohort() {
+            setLoadingCourses(true)
+            setSemesterFilter("ALL")
+            try {
+                const res = await api.get("/academics/curriculum-courses/", {
+                    params: { program: selectedProgram, level: selectedLevel },
+                })
+                if (!active) return
+                const list: CurriculumCourseItem[] = res.data?.courses || []
+                setCourses(list)
+                setSelectedCourseId(list[0]?.id || "")
+            } catch {
+                if (active) {
+                    setCourses([])
+                    setSelectedCourseId("")
+                }
+            } finally {
+                if (active) setLoadingCourses(false)
+            }
+        }
+        loadCoursesForCohort()
+        return () => {
+            active = false
+        }
+    }, [selectedProgram, selectedLevel])
 
     async function fetchArenaBoard() {
         try {
@@ -119,15 +161,27 @@ export default function LiveAiQuizArena() {
         }
     }, [stage, currentIdx])
 
+    const visibleCourses = courses.filter((c) => {
+        if (semesterFilter === "ALL") return true
+        return String(c.semester).includes(semesterFilter)
+    })
+
+    const activeCourse =
+        visibleCourses.find((c) => c.id === selectedCourseId) ||
+        courses.find((c) => c.id === selectedCourseId) ||
+        visibleCourses[0]
+
     async function startLiveArenaMatch() {
         if (loadingQuiz) return
         setLoadingQuiz(true)
         setSubmitStatus("")
         try {
             const res = await api.post("/academics/ai-quiz/generate/", {
-                program,
-                level,
-                topic,
+                program: selectedProgram,
+                level: selectedLevel,
+                course_id: activeCourse?.id || undefined,
+                course_code: activeCourse?.code || undefined,
+                course_title: activeCourse?.title || undefined,
             })
             const qs: ArenaQuestion[] = res.data?.questions || []
             if (qs.length === 0) {
@@ -186,8 +240,8 @@ export default function LiveAiQuizArena() {
                 arena_points: totalPoints,
                 accuracy_pct: accuracyPct,
                 tab_switches: tabSwitches,
-                program,
-                level,
+                program: selectedProgram,
+                level: selectedLevel,
             })
             setSubmitStatus(
                 res.data?.message ||
@@ -204,49 +258,50 @@ export default function LiveAiQuizArena() {
     const activeQ = questions[currentIdx]
 
     return (
-        <div className="space-y-6">
-            <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 p-5 sm:p-6 text-white shadow-lg border border-emerald-800/40">
+        <div className="space-y-5">
+            {/* Compact Arena Banner */}
+            <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 p-5 text-white shadow-md border border-emerald-800/40">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-slate-950">
+                            <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-slate-950">
                                 Live AI Arena
                             </span>
-                            <span className="rounded-full bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200">
+                            <span className="rounded-full bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-0.5 text-[10px] font-bold text-emerald-200">
                                 Anti-Cheat Verified
                             </span>
                         </div>
-                        <h2 className="text-xl sm:text-2xl font-black tracking-tight">
-                            Instant AI Challenge &amp; Fair Play Leaderboard
+                        <h2 className="text-lg sm:text-xl font-black tracking-tight">
+                            Course-Specific AI Challenge
                         </h2>
-                        <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-                            Every match generates <strong>5 brand-new AI scenario questions</strong> with a strict{" "}
-                            <strong>35-second timer</strong> and instant grading. Leaving the app forfeits the
-                            question, and only <strong>1 Ranked Match per day</strong> counts toward your rank—zero
-                            point farming.
+                        <p className="text-xs text-slate-300 max-w-xl leading-relaxed">
+                            5 fresh AI scenario questions from your chosen level course • 35s timer • Leaving the app forfeits the question • 1 Ranked Match/day.
                         </p>
                     </div>
 
-                    <div className="rounded-xl bg-white/10 border border-white/15 px-3.5 py-2.5 text-xs">
-                        <p className="text-slate-300 font-semibold">Today&apos;s Ranked Status</p>
-                        <p className="font-black text-sm mt-0.5 text-amber-300">
-                            {dailyRankedUsed ? "Ranked Done (Practice Open)" : "1 Ranked Match Available"}
+                    <div className="rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-xs">
+                        <p className="text-[10px] uppercase tracking-wider text-slate-300 font-bold">
+                            Daily Ranked Slot
+                        </p>
+                        <p className="font-black text-xs sm:text-sm mt-0.5 text-amber-300">
+                            {dailyRankedUsed ? "Completed (Practice Open)" : "Available Today"}
                         </p>
                     </div>
                 </div>
             </div>
 
+            {/* Stage 1: Lobby with Strict Programme + Level + Course Picker */}
             {stage === "lobby" && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                                Programme
+                            <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">
+                                1. Programme
                             </label>
                             <select
-                                value={program}
-                                onChange={(e) => setProgram(e.target.value)}
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900"
+                                value={selectedProgram}
+                                onChange={(e) => onProgramChange(e.target.value)}
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900"
                             >
                                 <option value="GENERAL">General Nursing (RGN)</option>
                                 <option value="MIDWIFERY">Midwifery (RM)</option>
@@ -258,54 +313,116 @@ export default function LiveAiQuizArena() {
                         </div>
 
                         <div>
-                            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                                Student Level
+                            <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">
+                                2. Student Level
                             </label>
                             <select
-                                value={level}
-                                onChange={(e) => setLevel(e.target.value)}
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900"
+                                value={selectedLevel}
+                                onChange={(e) => onLevelChange(e.target.value)}
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900"
                             >
                                 <option value="100">Level 100</option>
                                 <option value="200">Level 200</option>
                                 <option value="300">Level 300</option>
-                                <option value="400">Level 400 (Final / Licensure)</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                                Focus Area
-                            </label>
-                            <select
-                                value={topic}
-                                onChange={(e) => setTopic(e.target.value)}
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900"
-                            >
-                                {TOPIC_PRESETS.map((t) => (
-                                    <option key={t} value={t}>
-                                        {t}
-                                    </option>
-                                ))}
+                                <option value="400">Level 400</option>
                             </select>
                         </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-                        <div className="flex flex-wrap gap-3 text-xs text-slate-600 font-medium">
-                            <span>• 5 Unseen AI Questions</span>
-                            <span>• 35s Per Question</span>
-                            <span>• Tab-Switch Forfeiture Active</span>
+                    {/* Level-Specific Course Selector */}
+                    <div className="space-y-2.5 pt-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <label className="block text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">
+                                3. Select Level {selectedLevel} Course ({visibleCourses.length} Available)
+                            </label>
+
+                            <div className="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg">
+                                {[
+                                    { key: "ALL", label: "All" },
+                                    { key: "1", label: "Sem 1" },
+                                    { key: "2", label: "Sem 2" },
+                                ].map((sem) => (
+                                    <button
+                                        key={sem.key}
+                                        type="button"
+                                        onClick={() => setSemesterFilter(sem.key)}
+                                        className={`rounded-md px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                                            semesterFilter === sem.key
+                                                ? "bg-white text-emerald-800 shadow-xs"
+                                                : "text-slate-600"
+                                        }`}
+                                    >
+                                        {sem.label}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        {loadingCourses ? (
+                            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center text-xs font-semibold text-slate-500">
+                                Loading Level {selectedLevel} courses...
+                            </div>
+                        ) : visibleCourses.length > 0 ? (
+                            <>
+                                <select
+                                    value={activeCourse?.id || ""}
+                                    onChange={(e) => setSelectedCourseId(e.target.value)}
+                                    className="w-full rounded-xl border-2 border-emerald-600/40 bg-emerald-50/30 px-3 py-2.5 text-sm font-bold text-slate-900"
+                                >
+                                    {visibleCourses.map((c) => (
+                                        <option key={c.id} value={c.id}>
+                                            {c.code} — {c.title} ({c.semester_display})
+                                        </option>
+                                    ))}
+                                </select>
+
+                                {/* Scrollable Course Chips for 1-Tap Selection */}
+                                <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pt-1">
+                                    {visibleCourses.map((c) => {
+                                        const isSelected = activeCourse?.id === c.id
+                                        return (
+                                            <button
+                                                key={c.id}
+                                                type="button"
+                                                onClick={() => setSelectedCourseId(c.id)}
+                                                className={`rounded-lg border px-2.5 py-1.5 text-left text-xs font-semibold transition-all ${
+                                                    isSelected
+                                                        ? "border-emerald-700 bg-emerald-700 text-white shadow-xs"
+                                                        : "border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-800"
+                                                }`}
+                                            >
+                                                <span className="font-extrabold">{c.code}</span>: {c.title}
+                                            </button>
+                                        )
+                                    })}
+                                </div>
+                            </>
+                        ) : (
+                            <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3.5 text-xs text-slate-600">
+                                No courses published yet for {selectedProgram} Level {selectedLevel} in this semester filter—the AI will generate Level {selectedLevel} core curriculum questions automatically.
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                        <div className="text-xs text-slate-600 font-semibold">
+                            {activeCourse ? (
+                                <span>
+                                    Target: <strong className="text-slate-900">{activeCourse.code} — {activeCourse.title}</strong>
+                                </span>
+                            ) : (
+                                <span>Level {selectedLevel} Core Assessment</span>
+                            )}
                         </div>
 
                         <button
                             type="button"
                             onClick={startLiveArenaMatch}
                             disabled={loadingQuiz}
-                            className="rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 px-5 py-3 text-sm font-extrabold text-white shadow-sm transition-colors"
+                            className="w-full sm:w-auto rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 px-5 py-3 text-sm font-extrabold text-white shadow-sm transition-colors"
                         >
                             {loadingQuiz
-                                ? "Generating Fresh AI Questions..."
+                                ? "Generating 5 AI Questions..."
                                 : dailyRankedUsed
                                 ? "Start Practice AI Match →"
                                 : "Start Ranked AI Match →"}
@@ -314,6 +431,7 @@ export default function LiveAiQuizArena() {
                 </div>
             )}
 
+            {/* Stage 2: Active Timed Question with Anti-Cheat */}
             {stage === "playing" && activeQ && (
                 <div className="rounded-2xl border-2 border-emerald-600 bg-white p-5 sm:p-6 shadow-md space-y-4 select-none">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
@@ -339,8 +457,7 @@ export default function LiveAiQuizArena() {
 
                     {forfeitedThisQ && (
                         <div className="rounded-xl border border-red-300 bg-red-50 p-3 text-xs font-bold text-red-800">
-                            Anti-Cheat Alert: App/tab switch detected while timer was running. This question was
-                            forfeited (0 pts).
+                            Anti-Cheat Alert: App/tab switch detected while timer was running. This question was forfeited (0 pts).
                         </div>
                     )}
 
@@ -408,6 +525,7 @@ export default function LiveAiQuizArena() {
                 </div>
             )}
 
+            {/* Stage 3: Instant Match Summary */}
             {stage === "finished" && (
                 <div className="rounded-2xl border border-emerald-200 bg-white p-6 text-center shadow-sm space-y-4">
                     <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-black uppercase text-emerald-800">
@@ -436,6 +554,7 @@ export default function LiveAiQuizArena() {
                 </div>
             )}
 
+            {/* Verified Anti-Cheat Arena Standings */}
             <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
                 <div className="bg-slate-50 border-b border-slate-200 px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -459,7 +578,7 @@ export default function LiveAiQuizArena() {
                             <div
                                 key={`${row.rank}-${row.name}`}
                                 className={`flex items-center justify-between gap-3 px-4 py-3.5 ${
-                                    row.is_current_user ? "bg-emerald-50/70" : ""
+                                    row.is_current_user || (user && row.is_current_user) ? "bg-emerald-50/70" : ""
                                 }`}
                             >
                                 <div className="flex items-center gap-3 min-w-0">
