@@ -658,6 +658,49 @@ export default function DashboardPage() {
                             ))}
                         </div>
 
+                        {/* Leaderboard & Live Arena Spotlight Card */}
+                        <div className="rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 p-4 sm:p-5 text-white shadow-sm">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                                <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+                                    <div className="h-12 w-12 rounded-2xl bg-white/10 border border-white/15 p-2 flex items-center justify-center shrink-0">
+                                        <img
+                                            src="/images/features/leaderboard.svg"
+                                            alt="Student Leaderboard"
+                                            className="h-full w-full object-contain"
+                                        />
+                                    </div>
+                                    <div className="min-w-0">
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <span className="rounded-full bg-amber-400/20 border border-amber-300/40 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-200">
+                                                Live Arena · Cohort Ranks · Friday Blitz
+                                            </span>
+                                        </div>
+                                        <h3 className="text-base sm:text-lg font-extrabold text-white mt-1">
+                                            Student Leaderboard
+                                        </h3>
+                                        <p className="text-xs sm:text-sm text-teal-100/90 mt-0.5 leading-relaxed">
+                                            Compete in Live AI Quiz Arena, check your cohort rank &amp; average score, and join Friday NMC Blitz challenges.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+                                    <Link
+                                        to="/leaderboard"
+                                        className="flex-1 sm:flex-initial text-center rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2.5 text-xs sm:text-sm transition-colors shadow-xs whitespace-nowrap"
+                                    >
+                                        Open Leaderboard -&gt;
+                                    </Link>
+                                    <Link
+                                        to="/leaderboard?blitz=1"
+                                        className="rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold px-3 py-2.5 text-xs sm:text-sm transition-colors whitespace-nowrap"
+                                    >
+                                        Friday Blitz
+                                    </Link>
+                                </div>
+                            </div>
+                        </div>
+
                         {/* Horizontal Swipeable Level Course Shelf */}
                         {user.has_active_subscription && myLevelCourses.length > 0 && (
                             <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3">
