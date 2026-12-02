@@ -95,7 +95,7 @@ const mobileNavItems: NavItem[] = [
     { label: "Home", to: "/dashboard", icon: <DashboardIcon />, end: true },
     { label: "Courses", to: "/courses", icon: <CoursesIcon /> },
     { label: "CBT Exam", to: "/cbt-simulator", icon: <SimulatorIcon /> },
-    { label: "Theory/OSCE", to: "/theory-practical", icon: <TheoryOsceIcon /> },
+    { label: "OSCE", to: "/theory-practical", icon: <TheoryOsceIcon /> },
     { label: "AI Tutor", to: "/ai-tutor", icon: <TutorIcon /> },
 ]
 

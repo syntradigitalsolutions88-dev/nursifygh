@@ -212,10 +212,10 @@ export default function DashboardPage() {
                 )}
 
                 {/* Executive Midnight-Slate Clinical Hero */}
-                <header className="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 p-5 sm:p-6 text-white shadow-md relative overflow-hidden">
+                <header className="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 p-6 sm:p-7 text-white shadow-lg relative overflow-hidden">
                     <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-emerald-500/15 blur-2xl" />
 
-                    <div className="relative z-10 space-y-4">
+                    <div className="relative z-10 space-y-5">
                         {/* Cohort Tag + Quick Utility Pills */}
                         <div className="flex items-center justify-between gap-2">
                             <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-bold text-emerald-300">
@@ -245,10 +245,10 @@ export default function DashboardPage() {
                         {/* Greeting + Inline Exam Target */}
                         <div className="flex items-end justify-between gap-3">
                             <div>
-                                <p className="text-sm font-medium text-slate-300">
+                                <p className="text-base font-medium text-emerald-200/90">
                                     {getGreeting()},
                                 </p>
-                                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                                <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white mt-0.5">
                                     {firstName}
                                 </h1>
                             </div>
@@ -435,7 +435,7 @@ export default function DashboardPage() {
                 {/* 4-Tab Dashboard Workspace Menu */}
                 <nav
                     aria-label="Dashboard workspace menu"
-                    className="grid grid-cols-4 gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-2xs"
+                    className="grid grid-cols-4 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-2xs"
                 >
                     {[
                         { id: "overview", label: "Overview" },
@@ -461,16 +461,16 @@ export default function DashboardPage() {
                                 key={tab.id}
                                 type="button"
                                 onClick={() => setActiveTab(tab.id as DashboardTab)}
-                                className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 px-2 text-sm font-bold transition-all ${
+                                className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 rounded-xl py-2.5 px-1.5 text-xs sm:text-sm font-bold transition-all ${
                                     isActive
                                         ? "bg-slate-900 text-white shadow-2xs"
                                         : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
                                 }`}
                             >
-                                <span>{tab.label}</span>
+                                <span className="leading-tight">{tab.label}</span>
                                 {tab.badge && (
                                     <span
-                                        className={`rounded-full px-1.5 py-0.5 text-xs font-extrabold tabular-nums ${
+                                        className={`rounded-full px-1.5 py-0.2 text-[11px] font-extrabold tabular-nums leading-tight ${
                                             isActive
                                                 ? "bg-emerald-500/25 text-emerald-300"
                                                 : "bg-slate-100 text-slate-700"
