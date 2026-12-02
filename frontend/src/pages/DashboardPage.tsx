@@ -499,19 +499,19 @@ export default function DashboardPage() {
                                     <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-white/10 border border-white/15 p-2 shadow-inner">
                                         <img
                                             src="/images/features/cases.svg"
-                                            alt="AI Clinical Tutor"
+                                            alt="AI Study Tutor"
                                             className="h-full w-full object-contain"
                                         />
                                     </div>
                                     <div className="space-y-1 min-w-0">
                                         <span className="inline-flex items-center rounded-full bg-indigo-500/25 border border-indigo-400/30 px-2.5 py-0.5 text-xs font-bold text-indigo-200">
-                                            AI Clinical Tutor
+                                            AI Study Tutor • All Topics
                                         </span>
                                         <h2 className="text-base sm:text-lg font-extrabold text-white leading-snug">
-                                            Pharmacology, Care Plans &amp; Rationales
+                                            Ask Anything: Exams, Rationales, Cases &amp; More
                                         </h2>
                                         <p className="text-sm text-slate-300">
-                                            24/7 N&amp;MC exam coaching for Ghana protocols.
+                                            Step-by-step explanations for N&amp;MC questions, care plans, dosage math, OSCEs, and study topics.
                                         </p>
                                     </div>
                                 </div>

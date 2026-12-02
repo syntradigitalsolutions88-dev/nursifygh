@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react"
+import { useEffect, useState, type FormEvent } from "react"
 import { Link } from "react-router-dom"
 import { AxiosError } from "axios"
 
@@ -17,6 +17,82 @@ function formatDateGB(value?: string | null): string {
     return Number.isNaN(parsed.getTime()) ? "—" : parsed.toLocaleDateString("en-GB")
 }
 
+
+function ProfileInstallCard() {
+    const [installed, setInstalled] = useState(() => {
+        try {
+            return (
+                window.matchMedia("(display-mode: standalone)").matches ||
+                Boolean((window.navigator as any).standalone) ||
+                localStorage.getItem("nursify_known_installed") === "1"
+            )
+        } catch {
+            return false
+        }
+    })
+    const [statusNote, setStatusNote] = useState<string | null>(null)
+
+    useEffect(() => {
+        const onInstalled = () => {
+            setInstalled(true)
+            try {
+                localStorage.setItem("nursify_known_installed", "1")
+            } catch {
+                // ignore
+            }
+        }
+        window.addEventListener("appinstalled", onInstalled)
+        window.addEventListener("nursify:app-installed", onInstalled)
+        return () => {
+            window.removeEventListener("appinstalled", onInstalled)
+            window.removeEventListener("nursify:app-installed", onInstalled)
+        }
+    }, [])
+
+    const handleInstallClick = async () => {
+        const promptEvent = (window as any).__deferredInstallPrompt
+        if (promptEvent && typeof promptEvent.prompt === "function") {
+            try {
+                await promptEvent.prompt()
+                const choice = await promptEvent.userChoice
+                if (choice && choice.outcome === "accepted") {
+                    ;(window as any).__deferredInstallPrompt = null
+                    setInstalled(true)
+                    try {
+                        localStorage.setItem("nursify_known_installed", "1")
+                    } catch {
+                        // ignore
+                    }
+                }
+                return
+            } catch {
+                // fallback below
+            }
+        }
+        setStatusNote("Android: tap browser menu (⋮) → Install app. iPhone: open in Safari → Share (↑) → Add to Home Screen.")
+    }
+
+    if (installed) return null
+
+    return (
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="min-w-0">
+                <p className="text-sm font-bold text-slate-900">Install NursifyGH App</p>
+                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    {statusNote || "Keep NursifyGH on your home screen for quick access."}
+                </p>
+            </div>
+            <button
+                type="button"
+                onClick={handleInstallClick}
+                className="shrink-0 rounded-xl bg-teal-700 hover:bg-teal-800 px-3.5 py-2 text-xs sm:text-sm font-bold text-white transition-colors"
+            >
+                Install App
+            </button>
+        </div>
+    )
+}
+
 export default function ProfilePage() {
     const { user } = useAuth()
     if (!user) return null
@@ -24,6 +100,7 @@ export default function ProfilePage() {
     return (
         <AppShell>
             <div className="max-w-2xl space-y-6 pb-20 sm:pb-6">
+                <ProfileInstallCard />
                 <div>
                     <h1 className="text-h1">Profile</h1>
                     <p className="mt-1 text-body-sm text-on-surface-muted">
