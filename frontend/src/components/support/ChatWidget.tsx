@@ -484,23 +484,32 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
     const handleBubblePointerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
         const st = dragStateRef.current
         if (!st || st.pointerId !== e.pointerId) return
+        const wasMoved = st.moved
         if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-            e.currentTarget.releasePointerCapture(e.pointerId)
+            try {
+                e.currentTarget.releasePointerCapture(e.pointerId)
+            } catch {}
         }
-        if (st.moved && bubblePos) {
+        if (wasMoved && bubblePos) {
             try {
                 localStorage.setItem("nursify_chief_ai_pos", JSON.stringify(bubblePos))
             } catch {}
+            didDragRef.current = true
+        } else {
+            didDragRef.current = false
+            setIsOpen((prev) => !prev)
         }
         dragStateRef.current = null
     }
 
-    const handleBubbleClick = () => {
-        if (didDragRef.current) {
-            didDragRef.current = false
+    const handleBubbleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+        if (e.detail === 0) {
+            setIsOpen((prev) => !prev)
             return
         }
-        setIsOpen((prev) => !prev)
+        if (didDragRef.current) {
+            didDragRef.current = false
+        }
     }
 
     const copyToClipboard = (text: string, id: string) => {
