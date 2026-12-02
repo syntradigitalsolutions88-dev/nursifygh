@@ -1910,7 +1910,7 @@ export default function AiTutorPage() {
                                 </div>
 
                                 <Button type="submit" disabled={sending || (!prompt.trim() && !attachedImage && !attachedDoc)}>
-                                    {sending ? "Working..." : "Send -&gt;"}
+                                    {sending ? "Working..." : "Send →"}
                                 </Button>
                             </div>
                         </div>

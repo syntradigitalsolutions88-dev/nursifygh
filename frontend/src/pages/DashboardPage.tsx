@@ -689,7 +689,7 @@ export default function DashboardPage() {
                                         to="/leaderboard"
                                         className="flex-1 sm:flex-initial text-center rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2.5 text-xs sm:text-sm transition-colors shadow-xs whitespace-nowrap"
                                     >
-                                        Open Leaderboard -&gt;
+                                        Open Leaderboard →
                                     </Link>
                                     <Link
                                         to="/leaderboard?blitz=1"
