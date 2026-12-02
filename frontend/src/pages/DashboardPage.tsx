@@ -156,6 +156,33 @@ export default function DashboardPage() {
 
     const isStaff = Boolean(user.is_staff || user.is_superuser)
 
+    const quickTools = [
+        {
+            label: "Care Plans",
+            to: "/careplans",
+            img: "/images/features/careplans.svg",
+            bg: "bg-emerald-50/80 border-emerald-200/80",
+        },
+        {
+            label: "Pharmacology",
+            to: "/pharmacology",
+            img: "/images/features/pharmacology.svg",
+            bg: "bg-rose-50/80 border-rose-200/80",
+        },
+        {
+            label: "Analytics",
+            to: "/analytics",
+            img: "/images/features/analytics.svg",
+            bg: "bg-sky-50/80 border-sky-200/80",
+        },
+        {
+            label: "Study Planner",
+            to: "/study-planner",
+            img: "/images/features/planner.svg",
+            bg: "bg-indigo-50/80 border-indigo-200/80",
+        },
+    ]
+
     return (
         <AppShell>
             <div className="max-w-5xl mx-auto space-y-5 pb-20">
@@ -218,7 +245,7 @@ export default function DashboardPage() {
                         {/* Greeting + Inline Exam Target */}
                         <div className="flex items-end justify-between gap-3">
                             <div>
-                                <p className="text-xs sm:text-sm font-medium text-slate-300">
+                                <p className="text-sm font-medium text-slate-300">
                                     {getGreeting()},
                                 </p>
                                 <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
@@ -237,7 +264,7 @@ export default function DashboardPage() {
                                 <p className="text-xs font-medium text-slate-400">
                                     N&amp;MC Exam
                                 </p>
-                                <p className="text-xs sm:text-sm font-extrabold text-emerald-300 tabular-nums">
+                                <p className="text-sm font-extrabold text-emerald-300 tabular-nums">
                                     {examDaysLeft !== null && examDaysLeft > 0
                                         ? `${examDaysLeft} days left`
                                         : "Set Date →"}
@@ -283,13 +310,17 @@ export default function DashboardPage() {
 
                             <div className="flex items-center gap-4 sm:gap-6 border-l border-white/10 pl-4 tabular-nums">
                                 <div>
-                                    <p className="text-xs sm:text-sm font-medium text-slate-300">Avg. Score</p>
+                                    <p className="text-xs sm:text-sm font-medium text-slate-300">
+                                        Avg. Score
+                                    </p>
                                     <p className="text-lg sm:text-xl font-black text-white">
                                         {averageScore}%
                                     </p>
                                 </div>
                                 <div>
-                                    <p className="text-xs sm:text-sm font-medium text-slate-300">Streak</p>
+                                    <p className="text-xs sm:text-sm font-medium text-slate-300">
+                                        Streak
+                                    </p>
                                     <p className="text-lg sm:text-xl font-black text-amber-400">
                                         {streakDays}d
                                     </p>
@@ -326,7 +357,7 @@ export default function DashboardPage() {
 
                                 <Link
                                     to="/cbt-simulator"
-                                    className="col-span-4 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-3 text-center text-xs sm:text-sm font-extrabold text-white transition-colors flex items-center justify-center"
+                                    className="col-span-4 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-3 text-center text-sm font-extrabold text-white transition-colors flex items-center justify-center"
                                 >
                                     60-Q CBT
                                 </Link>
@@ -356,7 +387,7 @@ export default function DashboardPage() {
                                             : "border-amber-200 bg-amber-50 text-amber-950"
                                     }`}
                                 >
-                                    <div className="text-xs sm:text-sm">
+                                    <div className="text-sm">
                                         <p className="font-bold">
                                             {isTrial
                                                 ? `Free trial ends in ${countdownText}`
@@ -430,7 +461,7 @@ export default function DashboardPage() {
                                 key={tab.id}
                                 type="button"
                                 onClick={() => setActiveTab(tab.id as DashboardTab)}
-                                className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold transition-all ${
+                                className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 px-2 text-sm font-bold transition-all ${
                                     isActive
                                         ? "bg-slate-900 text-white shadow-2xs"
                                         : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
@@ -454,54 +485,67 @@ export default function DashboardPage() {
                 </nav>
 
                 {/* =========================================================
-                    TAB 1: OVERVIEW (Comfortable Font Sizes + AI Tutor + Core Features)
+                    TAB 1: OVERVIEW (Illustrated Feature Cards + Normal Typography)
                 ========================================================= */}
                 {activeTab === "overview" && (
                     <div className="space-y-4">
-                        {/* Featured AI Clinical Tutor Card */}
+                        {/* Featured Illustrated AI Clinical Tutor Card */}
                         <Link
                             to="/ai-tutor"
                             className="block rounded-2xl border border-indigo-200/80 bg-gradient-to-r from-indigo-950 via-slate-900 to-teal-950 p-4 sm:p-5 text-white shadow-sm hover:shadow-md transition-all"
                         >
-                            <div className="flex items-center justify-between gap-4">
-                                <div className="space-y-1 min-w-0">
-                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 px-2.5 py-0.5 text-xs font-bold text-indigo-200">
-                                        AI Clinical Tutor
-                                    </span>
-                                    <h2 className="text-base sm:text-lg font-extrabold text-white">
-                                        Ask Pharmacology, Care Plans &amp; Rationales
-                                    </h2>
-                                    <p className="text-xs sm:text-sm text-slate-300">
-                                        24/7 N&amp;MC exam coaching tailored to Ghana protocols.
-                                    </p>
+                            <div className="flex items-center justify-between gap-3.5">
+                                <div className="flex items-center gap-3.5 min-w-0">
+                                    <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-white/10 border border-white/15 p-2 shadow-inner">
+                                        <img
+                                            src="/images/features/cases.svg"
+                                            alt="AI Clinical Tutor"
+                                            className="h-full w-full object-contain"
+                                        />
+                                    </div>
+                                    <div className="space-y-1 min-w-0">
+                                        <span className="inline-flex items-center rounded-full bg-indigo-500/25 border border-indigo-400/30 px-2.5 py-0.5 text-xs font-bold text-indigo-200">
+                                            AI Clinical Tutor
+                                        </span>
+                                        <h2 className="text-base sm:text-lg font-extrabold text-white leading-snug">
+                                            Pharmacology, Care Plans &amp; Rationales
+                                        </h2>
+                                        <p className="text-sm text-slate-300">
+                                            24/7 N&amp;MC exam coaching for Ghana protocols.
+                                        </p>
+                                    </div>
                                 </div>
 
-                                <span className="shrink-0 rounded-xl bg-white text-slate-950 px-3.5 py-2.5 text-xs sm:text-sm font-extrabold shadow-xs">
+                                <span className="shrink-0 rounded-xl bg-white text-slate-950 px-3.5 py-2.5 text-sm font-extrabold shadow-xs">
                                     Ask AI →
                                 </span>
                             </div>
                         </Link>
 
-                        {/* 2x2 Clinical & Study Features Grid */}
+                        {/* 2x2 Illustrated Clinical & Study Features Grid */}
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                             <button
                                 type="button"
                                 onClick={() => setActiveTab("recall")}
-                                className="text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-4 shadow-2xs transition-colors flex flex-col justify-between gap-3"
+                                className="text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-4 shadow-2xs transition-all flex flex-col justify-between gap-3"
                             >
                                 <div className="flex items-center justify-between gap-2">
-                                    <span className="rounded-lg bg-amber-50 border border-amber-200/80 px-2.5 py-1 text-xs font-bold text-amber-800">
-                                        Recall
-                                    </span>
-                                    <span className="text-sm font-black text-slate-900 tabular-nums">
-                                        {dueCount}
+                                    <div className="h-11 w-11 rounded-xl bg-amber-50 border border-amber-200/80 p-1.5 flex items-center justify-center shrink-0">
+                                        <img
+                                            src="/images/features/revision.svg"
+                                            alt="Active Recall"
+                                            className="h-full w-full object-contain"
+                                        />
+                                    </div>
+                                    <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-extrabold text-amber-900 tabular-nums">
+                                        {dueCount} due
                                     </span>
                                 </div>
                                 <div>
                                     <p className="text-base font-bold text-slate-900">
-                                        Missed Qs &amp; Cards
+                                        Active Recall
                                     </p>
-                                    <p className="text-sm font-semibold text-teal-700 mt-1">
+                                    <p className="text-sm font-semibold text-teal-700 mt-0.5">
                                         Drill weakest →
                                     </p>
                                 </div>
@@ -509,18 +553,25 @@ export default function DashboardPage() {
 
                             <Link
                                 to="/theory-practical"
-                                className="text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-4 shadow-2xs transition-colors flex flex-col justify-between gap-3"
+                                className="text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-4 shadow-2xs transition-all flex flex-col justify-between gap-3"
                             >
                                 <div className="flex items-center justify-between gap-2">
-                                    <span className="rounded-lg bg-rose-50 border border-rose-200/80 px-2.5 py-1 text-xs font-bold text-rose-800">
-                                        Clinical
+                                    <div className="h-11 w-11 rounded-xl bg-rose-50 border border-rose-200/80 p-1.5 flex items-center justify-center shrink-0">
+                                        <img
+                                            src="/images/features/clinicals.svg"
+                                            alt="Theory and OSCE"
+                                            className="h-full w-full object-contain"
+                                        />
+                                    </div>
+                                    <span className="rounded-full bg-rose-50 border border-rose-200 px-2.5 py-0.5 text-xs font-bold text-rose-800">
+                                        OSCE
                                     </span>
                                 </div>
                                 <div>
                                     <p className="text-base font-bold text-slate-900">
                                         Theory &amp; OSCE
                                     </p>
-                                    <p className="text-sm font-semibold text-teal-700 mt-1">
+                                    <p className="text-sm font-semibold text-teal-700 mt-0.5">
                                         Practice guides →
                                     </p>
                                 </div>
@@ -532,23 +583,27 @@ export default function DashboardPage() {
                                     setActiveTab("studio")
                                     setStudioSubTab("audio")
                                 }}
-                                className="text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-4 shadow-2xs transition-colors flex flex-col justify-between gap-3"
+                                className="text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-4 shadow-2xs transition-all flex flex-col justify-between gap-3"
                             >
                                 <div className="flex items-center justify-between gap-2">
-                                    <span className="rounded-lg bg-teal-50 border border-teal-200/80 px-2.5 py-1 text-xs font-bold text-teal-800">
-                                        Audio
-                                    </span>
+                                    <div className="h-11 w-11 rounded-xl bg-teal-50 border border-teal-200/80 p-1.5 flex items-center justify-center shrink-0">
+                                        <img
+                                            src="/images/features/courses.svg"
+                                            alt="Ward Walk Audio"
+                                            className="h-full w-full object-contain"
+                                        />
+                                    </div>
                                     {offlineCount > 0 && (
-                                        <span className="text-xs font-bold text-slate-500 tabular-nums">
+                                        <span className="rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-xs font-bold text-teal-800 tabular-nums">
                                             {offlineCount} saved
                                         </span>
                                     )}
                                 </div>
                                 <div>
                                     <p className="text-base font-bold text-slate-900">
-                                        Ward Walk Audio
+                                        Ward Audio
                                     </p>
-                                    <p className="text-sm font-semibold text-teal-700 mt-1">
+                                    <p className="text-sm font-semibold text-teal-700 mt-0.5">
                                         Listen hands-free →
                                     </p>
                                 </div>
@@ -560,22 +615,47 @@ export default function DashboardPage() {
                                     setActiveTab("studio")
                                     setStudioSubTab("campus")
                                 }}
-                                className="text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-4 shadow-2xs transition-colors flex flex-col justify-between gap-3"
+                                className="text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-4 shadow-2xs transition-all flex flex-col justify-between gap-3"
                             >
                                 <div className="flex items-center justify-between gap-2">
-                                    <span className="rounded-lg bg-sky-50 border border-sky-200/80 px-2.5 py-1 text-xs font-bold text-sky-800">
-                                        Campus
+                                    <div className="h-11 w-11 rounded-xl bg-sky-50 border border-sky-200/80 p-1.5 flex items-center justify-center shrink-0">
+                                        <img
+                                            src="/images/features/leaderboard.svg"
+                                            alt="Campus Pulse"
+                                            className="h-full w-full object-contain"
+                                        />
+                                    </div>
+                                    <span className="rounded-full bg-sky-50 border border-sky-200 px-2.5 py-0.5 text-xs font-bold text-sky-800">
+                                        NMTC
                                     </span>
                                 </div>
                                 <div>
                                     <p className="text-base font-bold text-slate-900">
                                         Campus Pulse
                                     </p>
-                                    <p className="text-sm font-semibold text-teal-700 mt-1">
+                                    <p className="text-sm font-semibold text-teal-700 mt-0.5">
                                         Rank &amp; challenge →
                                     </p>
                                 </div>
                             </button>
+                        </div>
+
+                        {/* Horizontal Illustrated Clinical Toolkit Strip */}
+                        <div className="flex gap-2.5 overflow-x-auto pb-1">
+                            {quickTools.map((tool) => (
+                                <Link
+                                    key={tool.to}
+                                    to={tool.to}
+                                    className={`shrink-0 inline-flex items-center gap-2.5 rounded-xl border ${tool.bg} px-3.5 py-2.5 text-sm font-bold text-slate-900 shadow-2xs hover:shadow-xs transition-all`}
+                                >
+                                    <img
+                                        src={tool.img}
+                                        alt={tool.label}
+                                        className="h-7 w-7 shrink-0 rounded-lg"
+                                    />
+                                    <span>{tool.label}</span>
+                                </Link>
+                            ))}
                         </div>
 
                         {/* Horizontal Swipeable Level Course Shelf */}
@@ -586,14 +666,14 @@ export default function DashboardPage() {
                                         <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
                                             {user.level_display} Courses
                                         </h2>
-                                        <p className="text-xs sm:text-sm text-slate-500">
+                                        <p className="text-sm text-slate-500">
                                             {formatProgram(user.program)}
                                         </p>
                                     </div>
                                     <button
                                         type="button"
                                         onClick={() => setActiveTab("courses")}
-                                        className="text-xs sm:text-sm font-bold text-teal-700 hover:text-teal-900"
+                                        className="text-sm font-bold text-teal-700 hover:text-teal-900"
                                     >
                                         All {myLevelCourses.length} →
                                     </button>
@@ -604,7 +684,7 @@ export default function DashboardPage() {
                                         <Link
                                             key={course.id}
                                             to={`/quizzes/${course.id}`}
-                                            className="snap-start shrink-0 w-64 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/50 hover:border-teal-300 p-3.5 transition-colors flex flex-col justify-between gap-3"
+                                            className="snap-start shrink-0 w-64 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/50 hover:border-teal-300 p-4 transition-colors flex flex-col justify-between gap-3"
                                         >
                                             <div>
                                                 <div className="flex items-center justify-between gap-2">
@@ -637,12 +717,12 @@ export default function DashboardPage() {
                         {history && history.length > 0 && (
                             <section className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
                                 <div className="px-4 sm:px-5 py-3 border-b border-slate-100 flex items-center justify-between">
-                                    <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
+                                    <h2 className="text-base font-extrabold text-slate-900">
                                         Recent Scores
                                     </h2>
                                     <Link
                                         to="/courses"
-                                        className="text-xs sm:text-sm font-bold text-teal-700 hover:underline"
+                                        className="text-sm font-bold text-teal-700 hover:underline"
                                     >
                                         View all
                                     </Link>
@@ -653,7 +733,7 @@ export default function DashboardPage() {
                                         return (
                                             <div
                                                 key={attempt.id}
-                                                className="px-4 sm:px-5 py-3 flex items-center justify-between gap-3"
+                                                className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3"
                                             >
                                                 <div className="min-w-0">
                                                     <p className="text-base font-bold text-slate-900 truncate">
@@ -668,7 +748,7 @@ export default function DashboardPage() {
                                                     </p>
                                                 </div>
                                                 <span
-                                                    className={`shrink-0 rounded-lg px-2.5 py-1 text-xs sm:text-sm font-extrabold tabular-nums ${
+                                                    className={`shrink-0 rounded-lg px-2.5 py-1 text-sm font-extrabold tabular-nums ${
                                                         passed
                                                             ? "bg-emerald-50 text-emerald-700"
                                                             : "bg-red-50 text-red-600"
@@ -686,9 +766,16 @@ export default function DashboardPage() {
                         {/* Student Referral Banner */}
                         {!user.is_ambassador && !hideAmbassadorBanner && (
                             <div className="rounded-xl border border-amber-200/80 bg-amber-50/60 px-4 py-3.5 flex items-center justify-between gap-3">
-                                <p className="text-xs sm:text-sm font-semibold text-slate-800">
-                                    Earn <span className="font-extrabold text-amber-800">GHS 5.00</span> per referred classmate
-                                </p>
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                    <img
+                                        src="/images/features/ambassador.svg"
+                                        alt="Ambassador"
+                                        className="h-8 w-8 shrink-0 rounded-lg"
+                                    />
+                                    <p className="text-sm font-semibold text-slate-800">
+                                        Earn <span className="font-extrabold text-amber-800">GHS 5.00</span> per referred classmate
+                                    </p>
+                                </div>
                                 <div className="flex items-center gap-2 shrink-0">
                                     <Link
                                         to="/ambassador"
@@ -729,7 +816,7 @@ export default function DashboardPage() {
                                 <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
                                     {user.level_display} Curriculum ({filteredMyCourses.length})
                                 </h2>
-                                <p className="text-xs sm:text-sm text-slate-500">
+                                <p className="text-sm text-slate-500">
                                     {formatProgram(user.program)}
                                 </p>
                             </div>
@@ -777,7 +864,7 @@ export default function DashboardPage() {
                                         </p>
                                     </div>
                                     <div className="flex items-center gap-2 shrink-0">
-                                        <span className="text-xs sm:text-sm font-medium text-slate-500 tabular-nums">
+                                        <span className="text-sm font-medium text-slate-500 tabular-nums">
                                             {course.question_count} Qs
                                         </span>
                                         <span className="text-sm font-bold text-teal-700">→</span>
@@ -803,7 +890,7 @@ export default function DashboardPage() {
                                         ? `${missedCount} missed Qs • ${dueCardsCount} due flashcards`
                                         : "All caught up on missed questions!"}
                                 </h2>
-                                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                                <p className="text-sm text-slate-500 mt-0.5">
                                     Missed questions stay queued until you answer them right.
                                 </p>
                             </div>
@@ -812,14 +899,14 @@ export default function DashboardPage() {
                                 {topCourseId ? (
                                     <Link
                                         to={`/quizzes/${topCourseId}?mode=review&limit=5`}
-                                        className="rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors"
+                                        className="rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2.5 text-sm font-bold text-white transition-colors"
                                     >
                                         Drill Weakest (5 Qs) →
                                     </Link>
                                 ) : (
                                     <Link
                                         to="/courses"
-                                        className="rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors"
+                                        className="rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2.5 text-sm font-bold text-white transition-colors"
                                     >
                                         Start 5-Q Warmup →
                                     </Link>
@@ -848,7 +935,7 @@ export default function DashboardPage() {
                                     onClick={() =>
                                         setStudioSubTab(sub.id as "audio" | "campus" | "exam")
                                     }
-                                    className={`rounded-lg py-2 px-2 text-xs sm:text-sm font-bold transition-all ${
+                                    className={`rounded-lg py-2 px-2 text-sm font-bold transition-all ${
                                         studioSubTab === sub.id
                                             ? "bg-white text-slate-900 shadow-2xs"
                                             : "text-slate-600 hover:text-slate-900"
