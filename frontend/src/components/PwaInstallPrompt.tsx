@@ -7,8 +7,9 @@ interface PwaInstallPromptProps {
 export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPromptProps) {
     const [deferredPrompt, setDeferredPrompt] = useState<any>(() => (window as any).__deferredInstallPrompt || null)
     const [isIOS, setIsIOS] = useState(false)
+    const [isIOSSafari, setIsIOSSafari] = useState(false)
     const [isInAppBrowser, setIsInAppBrowser] = useState(false)
-    const [isStandalone, setIsStandalone] = useState(false)
+    const [isAppInstalled, setIsAppInstalled] = useState(false)
     const [dismissed, setDismissed] = useState(() => {
         try {
             return sessionStorage.getItem("nursify_pwa_banner_dismissed_v1") === "1"
@@ -21,48 +22,131 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
     const [copiedLink, setCopiedLink] = useState(false)
 
     useEffect(() => {
-        const isAppInstalled =
-            window.matchMedia("(display-mode: standalone)").matches ||
-            Boolean((window.navigator as any).standalone)
-        setIsStandalone(isAppInstalled)
-
         const ua = window.navigator.userAgent || ""
         const uaLower = ua.toLowerCase()
-        const iosDevice = /iphone|ipad|ipod/.test(uaLower) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+        const iosDevice =
+            /iphone|ipad|ipod/.test(uaLower) ||
+            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
         setIsIOS(iosDevice)
+
+        // Detect genuine iOS Safari vs Chrome/Firefox/WhatsApp on iPhone
+        const iosSafari =
+            iosDevice &&
+            /safari/.test(uaLower) &&
+            !/crios|fxios|opios|edgios|whatsapp|fban|fbav|instagram|tiktok|bytedance|snapchat/.test(uaLower)
+        setIsIOSSafari(iosSafari)
 
         const inApp = /whatsapp|fban|fbav|instagram|tiktok|bytedance|musical_ly|snapchat|twitter|line/i.test(ua)
         setIsInAppBrowser(inApp)
+
+        const checkInstalledState = async () => {
+            // 1. Running inside the installed Home Screen app (Android & iPhone)
+            const standalone =
+                window.matchMedia("(display-mode: standalone)").matches ||
+                Boolean((window.navigator as any).standalone)
+
+            if (standalone) {
+                setIsAppInstalled(true)
+                try {
+                    localStorage.setItem("nursify_known_installed", "1")
+                } catch {
+                    // ignore
+                }
+                return true
+            }
+
+            // 2. Android Chrome: Check if WebAPK is currently installed on the phone
+            if ("getInstalledRelatedApps" in navigator) {
+                try {
+                    const related = await (navigator as any).getInstalledRelatedApps()
+                    if (Array.isArray(related) && related.length > 0) {
+                        setIsAppInstalled(true)
+                        try {
+                            localStorage.setItem("nursify_known_installed", "1")
+                        } catch {
+                            // ignore
+                        }
+                        return true
+                    } else {
+                        // App was uninstalled or lost — restore install prompt automatically!
+                        setIsAppInstalled(false)
+                        try {
+                            if (localStorage.getItem("nursify_known_installed") === "1") {
+                                localStorage.removeItem("nursify_known_installed")
+                                sessionStorage.removeItem("nursify_pwa_banner_dismissed_v1")
+                                setDismissed(false)
+                            }
+                        } catch {
+                            // ignore
+                        }
+                        return false
+                    }
+                } catch {
+                    // ignore unsupported browser error
+                }
+            }
+
+            setIsAppInstalled(false)
+            return false
+        }
+
+        checkInstalledState()
 
         if ((window as any).__deferredInstallPrompt) {
             setDeferredPrompt((window as any).__deferredInstallPrompt)
         }
 
         const onReady = () => {
+            // If beforeinstallprompt fires, Chrome confirms the app is NOT installed
+            setIsAppInstalled(false)
+            setDismissed(false)
+            try {
+                localStorage.removeItem("nursify_known_installed")
+                sessionStorage.removeItem("nursify_pwa_banner_dismissed_v1")
+            } catch {
+                // ignore
+            }
             setDeferredPrompt((window as any).__deferredInstallPrompt || null)
         }
+
         const onBeforeInstall = (e: Event) => {
             e.preventDefault()
             ;(window as any).__deferredInstallPrompt = e
-            setDeferredPrompt(e)
+            onReady()
         }
+
         const onInstalled = () => {
-            setIsStandalone(true)
+            setIsAppInstalled(true)
             setDeferredPrompt(null)
             setShowInPlaceGuide(false)
             setPostRegisterModal(false)
+            try {
+                localStorage.setItem("nursify_known_installed", "1")
+            } catch {
+                // ignore
+            }
+        }
+
+        const onVisibilityChange = () => {
+            if (document.visibilityState === "visible") {
+                checkInstalledState()
+            }
         }
 
         window.addEventListener("nursify:install-ready", onReady)
         window.addEventListener("beforeinstallprompt", onBeforeInstall)
         window.addEventListener("appinstalled", onInstalled)
         window.addEventListener("nursify:app-installed", onInstalled)
-        window.addEventListener("nursify:trigger-install", triggerInstantInstall)
+        document.addEventListener("visibilitychange", onVisibilityChange)
 
         try {
-            if (!isAppInstalled && sessionStorage.getItem("nursify_just_registered") === "1") {
+            if (sessionStorage.getItem("nursify_just_registered") === "1") {
                 sessionStorage.removeItem("nursify_just_registered")
-                setTimeout(() => setPostRegisterModal(true), 450)
+                checkInstalledState().then((installed) => {
+                    if (!installed) {
+                        setTimeout(() => setPostRegisterModal(true), 450)
+                    }
+                })
             }
         } catch {
             // ignore
@@ -73,7 +157,7 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
             window.removeEventListener("beforeinstallprompt", onBeforeInstall)
             window.removeEventListener("appinstalled", onInstalled)
             window.removeEventListener("nursify:app-installed", onInstalled)
-            window.removeEventListener("nursify:trigger-install", triggerInstantInstall)
+            document.removeEventListener("visibilitychange", onVisibilityChange)
         }
     }, [])
 
@@ -95,15 +179,19 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
                 if (choice && choice.outcome === "accepted") {
                     ;(window as any).__deferredInstallPrompt = null
                     setDeferredPrompt(null)
-                    setIsStandalone(true)
+                    setIsAppInstalled(true)
                     setPostRegisterModal(false)
                     setShowInPlaceGuide(false)
+                    try {
+                        localStorage.setItem("nursify_known_installed", "1")
+                    } catch {
+                        // ignore
+                    }
                     return
                 }
-                // User dismissed native prompt — keep prompt available without blocking modal
                 return
             } catch {
-                // Fall back to guided sheet only if native prompt throws
+                // fallback to guided sheet below
             }
         }
         setPostRegisterModal(false)
@@ -117,14 +205,14 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
 
     const saveToWhatsApp = () => {
         const text = encodeURIComponent(
-            "My NursifyGH Exam & Ward App (Open in Chrome or Safari and tap Install): https://nursifygh.vercel.app"
+            "My NursifyGH Exam & Ward App (Open in Chrome or Safari and tap Install): https://nursifygh-frontend.vercel.app"
         )
         window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer")
     }
 
     const copyAppLink = async () => {
         try {
-            await navigator.clipboard.writeText("https://nursifygh.vercel.app")
+            await navigator.clipboard.writeText(window.location.origin)
             setCopiedLink(true)
             setTimeout(() => setCopiedLink(false), 2500)
         } catch {
@@ -132,7 +220,8 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
         }
     }
 
-    if (isStandalone) return null
+    // Automatically hide whenever the phone already has the app installed
+    if (isAppInstalled) return null
 
     const hasOneTapAndroid = Boolean(deferredPrompt || (window as any).__deferredInstallPrompt)
 
@@ -155,7 +244,11 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
                                 Install NursifyGH App
                             </p>
                             <p className="text-xs text-emerald-200/90 truncate">
-                                {hasOneTapAndroid ? "1-tap home screen install" : "Fast access • Low data usage"}
+                                {hasOneTapAndroid
+                                    ? "1-tap home screen install"
+                                    : isIOS
+                                    ? "iPhone • 2 taps via Safari Share"
+                                    : "Fast access • Low data usage"}
                             </p>
                         </div>
                     </div>
@@ -196,7 +289,11 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
                             <div className="min-w-0">
                                 <h3 className="font-bold text-white text-sm">Install NursifyGH App</h3>
                                 <p className="text-xs text-slate-300 mt-0.5 truncate">
-                                    {hasOneTapAndroid ? "1-tap instant install." : "Add to home screen in 2 taps."}
+                                    {hasOneTapAndroid
+                                        ? "1-tap instant install."
+                                        : isIOS
+                                        ? "Add to iPhone Home Screen in 2 taps."
+                                        : "Add to home screen in 2 taps."}
                                 </p>
                             </div>
                         </div>
@@ -253,7 +350,11 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
                                 onClick={triggerInstantInstall}
                                 className="w-full rounded-xl bg-brand-700 hover:bg-brand-800 px-4 py-3.5 text-sm font-black text-white shadow-md transition active:scale-98"
                             >
-                                {hasOneTapAndroid ? "⚡ Install App Now (1-Tap)" : "📲 Add NursifyGH to Home Screen"}
+                                {hasOneTapAndroid
+                                    ? "⚡ Install App Now (1-Tap)"
+                                    : isIOS
+                                    ? "📲 Add to iPhone Home Screen"
+                                    : "📲 Add NursifyGH to Home Screen"}
                             </button>
 
                             <button
@@ -268,7 +369,7 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
                 </div>
             )}
 
-            {/* In-Place Install Guide */}
+            {/* In-Place Install Guide (Android + iPhone Safari / Non-Safari iOS) */}
             {showInPlaceGuide && (
                 <div
                     className="fixed inset-0 z-[110] flex flex-col justify-end bg-black/65 backdrop-blur-[1px] p-3 sm:items-center sm:justify-center"
@@ -309,8 +410,54 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
                                     onClick={copyAppLink}
                                     className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-2.5 text-xs font-bold text-gray-800"
                                 >
-                                    {copiedLink ? "✓ Link Copied!" : "Copy Link (nursifygh.vercel.app)"}
+                                    {copiedLink ? "✓ Link Copied!" : "Copy App Link"}
                                 </button>
+                            </div>
+                        ) : isIOS && !isIOSSafari ? (
+                            <div className="space-y-4">
+                                <div className="text-center">
+                                    <span className="rounded-full bg-amber-50 border border-amber-200 px-3 py-0.5 text-xs font-extrabold text-amber-900">
+                                        iPhone · Open in Safari First
+                                    </span>
+                                    <h3 className="mt-1.5 text-lg font-extrabold text-gray-900">
+                                        Install NursifyGH on Your iPhone
+                                    </h3>
+                                    <p className="text-xs text-gray-600 mt-1">
+                                        Apple only allows Home Screen app installation from <strong>Safari</strong>.
+                                    </p>
+                                </div>
+
+                                <div className="space-y-3 rounded-2xl bg-slate-50 border border-slate-200 p-4 text-sm text-gray-800">
+                                    <div className="flex items-center gap-3">
+                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-700 text-xs font-black text-white">1</span>
+                                        <p>
+                                            Tap <strong>Copy Link</strong> below and paste it into <strong>Safari</strong>.
+                                        </p>
+                                    </div>
+                                    <div className="flex items-center gap-3">
+                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-700 text-xs font-black text-white">2</span>
+                                        <p>
+                                            In Safari, tap <strong>Share (↑)</strong> at the bottom → <strong>"Add to Home Screen"</strong> → <strong>Add</strong>.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="flex gap-2">
+                                    <button
+                                        type="button"
+                                        onClick={copyAppLink}
+                                        className="flex-1 rounded-xl bg-brand-700 px-3 py-2.5 text-xs font-bold text-white"
+                                    >
+                                        {copiedLink ? "✓ Link Copied!" : "Copy Link for Safari"}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={saveToWhatsApp}
+                                        className="flex-1 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2.5 text-xs font-bold text-emerald-900"
+                                    >
+                                        💬 Save to WhatsApp
+                                    </button>
+                                </div>
                             </div>
                         ) : isIOS ? (
                             <div className="space-y-4">
@@ -331,7 +478,7 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
                                             <span className="inline-flex items-center justify-center rounded border border-gray-300 bg-white px-1.5 py-0.5 text-xs font-bold text-blue-600">
                                                 ↑
                                             </span>{" "}
-                                            at the bottom of your screen right below.
+                                            at the bottom of Safari right below.
                                         </p>
                                     </div>
                                     <div className="flex items-center gap-3">
@@ -357,6 +504,12 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
                                     >
                                         Done ✓
                                     </button>
+                                </div>
+
+                                <div className="pt-1 text-center text-brand-700 animate-bounce">
+                                    <span className="inline-block rounded-full bg-brand-50 border border-brand-200 px-3 py-0.5 text-xs font-extrabold">
+                                        ↓ Tap Share (↑) right below ↓
+                                    </span>
                                 </div>
                             </div>
                         ) : (
