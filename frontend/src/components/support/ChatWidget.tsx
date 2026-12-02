@@ -528,14 +528,21 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
                         ? { left: `${bubblePos.x}px`, top: `${bubblePos.y}px`, right: "auto", bottom: "auto", touchAction: "none" }
                         : { touchAction: "none" }
                 }
-                className="fixed bottom-[76px] right-3.5 lg:bottom-6 lg:right-6 z-40 h-12 w-12 lg:h-13 lg:w-13 rounded-full bg-brand-700 hover:bg-brand-800 text-white shadow-lg flex items-center justify-center transition-transform active:scale-95"
-                title="Open Nursify AI"
-                aria-label="Open Nursify AI"
+                className="group fixed bottom-[78px] right-3.5 lg:bottom-6 lg:right-6 z-40 h-14 w-14 lg:h-15 lg:w-15 rounded-full bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-800 hover:from-emerald-500 hover:to-teal-700 text-white shadow-xl ring-4 ring-emerald-500/25 flex flex-col items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95"
+                title="Open Nursify AI Chat"
+                aria-label="Open Nursify AI Chat"
             >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-6 w-6">
+                <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-400 border-2 border-white" />
+                </span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" className="h-6 w-6">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 4.5v5a4.5 4.5 0 009 0v-5M9 14v1.5a6 6 0 0012 0V12" />
                     <circle cx="21" cy="10.5" r="1.5" />
                 </svg>
+                <span className="text-[9px] font-black tracking-wider uppercase leading-none mt-0.5 text-emerald-50">
+                    AI
+                </span>
             </button>
 
             {isOpen && (
