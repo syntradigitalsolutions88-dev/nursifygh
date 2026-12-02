@@ -218,7 +218,7 @@ export default function DashboardPage() {
                     <div className="relative z-10 space-y-5">
                         {/* Cohort Tag + Quick Utility Pills */}
                         <div className="flex items-center justify-between gap-2">
-                            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-bold text-emerald-300">
+                            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-xs font-bold text-emerald-300 whitespace-nowrap shrink-0">
                                 <span className="h-2 w-2 rounded-full bg-emerald-400" />
                                 <span>
                                     {getProgramCode(user.program)} • {user.level_display}
@@ -229,13 +229,13 @@ export default function DashboardPage() {
                                 <button
                                     type="button"
                                     onClick={() => setQuickRefOpen(true)}
-                                    className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-1.5 text-xs font-bold text-slate-100 transition-colors"
+                                    className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-2.5 py-1.5 text-xs font-bold text-slate-100 whitespace-nowrap transition-colors"
                                 >
                                     Quick Ref
                                 </button>
                                 <Link
                                     to="/profile"
-                                    className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-1.5 text-xs font-bold text-slate-100 transition-colors"
+                                    className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-2.5 py-1.5 text-xs font-bold text-slate-100 whitespace-nowrap transition-colors"
                                 >
                                     Profile
                                 </Link>

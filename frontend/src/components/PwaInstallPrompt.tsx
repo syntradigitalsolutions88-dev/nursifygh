@@ -57,6 +57,7 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
         window.addEventListener("beforeinstallprompt", onBeforeInstall)
         window.addEventListener("appinstalled", onInstalled)
         window.addEventListener("nursify:app-installed", onInstalled)
+        window.addEventListener("nursify:trigger-install", triggerInstantInstall)
 
         try {
             if (!isAppInstalled && sessionStorage.getItem("nursify_just_registered") === "1") {
@@ -72,6 +73,7 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
             window.removeEventListener("beforeinstallprompt", onBeforeInstall)
             window.removeEventListener("appinstalled", onInstalled)
             window.removeEventListener("nursify:app-installed", onInstalled)
+            window.removeEventListener("nursify:trigger-install", triggerInstantInstall)
         }
     }, [])
 
@@ -86,20 +88,22 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
 
     const triggerInstantInstall = async () => {
         const promptEvent = deferredPrompt || (window as any).__deferredInstallPrompt
-        if (promptEvent) {
+        if (promptEvent && typeof promptEvent.prompt === "function") {
             try {
                 await promptEvent.prompt()
-                const { outcome } = await promptEvent.userChoice
-                if (outcome === "accepted") {
+                const choice = await promptEvent.userChoice
+                if (choice && choice.outcome === "accepted") {
                     ;(window as any).__deferredInstallPrompt = null
                     setDeferredPrompt(null)
                     setIsStandalone(true)
                     setPostRegisterModal(false)
                     setShowInPlaceGuide(false)
+                    return
                 }
+                // User dismissed native prompt — keep prompt available without blocking modal
                 return
             } catch {
-                // fallback to guide
+                // Fall back to guided sheet only if native prompt throws
             }
         }
         setPostRegisterModal(false)
