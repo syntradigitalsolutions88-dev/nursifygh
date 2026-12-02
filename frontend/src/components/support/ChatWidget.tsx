@@ -225,6 +225,8 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
     const messagesEndRef = useRef<HTMLDivElement>(null)
     const inputRef = useRef<HTMLInputElement>(null)
     const fileInputRef = useRef<HTMLInputElement>(null)
+    const panelRef = useRef<HTMLDivElement>(null)
+    const triggerRef = useRef<HTMLButtonElement>(null)
 
     const notify = (msg: string) => {
         setStatusMsg(msg)
@@ -250,8 +252,30 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
     }, [isAuthenticatedStudent, messages.length])
 
     useEffect(() => {
-        if (isOpen) {
-            setTimeout(() => inputRef.current?.focus(), 100)
+        if (!isOpen) return
+        const focusTimer = setTimeout(() => inputRef.current?.focus(), 100)
+
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                e.preventDefault()
+                setIsOpen(false)
+            }
+        }
+
+        const handlePointerDownOutside = (e: PointerEvent) => {
+            const target = e.target as Node | null
+            if (!target) return
+            if (panelRef.current?.contains(target)) return
+            if (triggerRef.current?.contains(target)) return
+            setIsOpen(false)
+        }
+
+        window.addEventListener("keydown", handleKeyDown)
+        document.addEventListener("pointerdown", handlePointerDownOutside)
+        return () => {
+            clearTimeout(focusTimer)
+            window.removeEventListener("keydown", handleKeyDown)
+            document.removeEventListener("pointerdown", handlePointerDownOutside)
         }
     }, [isOpen])
 
@@ -527,6 +551,7 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
     return (
         <>
             <button
+                ref={triggerRef}
                 type="button"
                 onPointerDown={handleBubblePointerDown}
                 onPointerMove={handleBubblePointerMove}
@@ -555,7 +580,12 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
             </button>
 
             {isOpen && (
-                <div className="fixed bottom-[76px] right-3 left-3 sm:left-auto sm:right-6 lg:bottom-6 z-50 sm:w-[400px] h-[72vh] max-h-[560px] flex flex-col rounded-2xl bg-white border border-border shadow-2xl overflow-hidden">
+                <div
+                    ref={panelRef}
+                    role="dialog"
+                    aria-label="Nursify AI Chat"
+                    className="fixed bottom-[76px] right-3 left-3 sm:left-auto sm:right-6 lg:bottom-6 z-50 sm:w-[400px] h-[72vh] max-h-[560px] flex flex-col rounded-2xl bg-white border border-border shadow-2xl overflow-hidden transition-opacity duration-150"
+                >
                     <div className="shrink-0 bg-gradient-to-r from-brand-800 to-brand-700 px-4 py-3 text-white flex items-center justify-between">
                         <div className="flex items-center gap-2.5 min-w-0">
                             <div className="h-10 w-10 rounded-full bg-white/20 flex items-center justify-center text-sm font-bold tracking-wide shadow-inner">
