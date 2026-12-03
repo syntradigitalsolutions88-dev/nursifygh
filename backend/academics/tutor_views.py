@@ -1,4 +1,4 @@
-from academics.ghana_health_institutions import GHANA_HEALTH_INSTITUTIONS_KB
+from academics.ghana_health_institutions import GHANA_HEALTH_INSTITUTIONS_KB, get_institution_grounding
 from django.db import models
 import logging
 import json
@@ -172,7 +172,7 @@ def _call_live_llm(
 
     payload = {
         "model": model,
-        "temperature": 0.3,
+        "temperature": 0.1 if "VERIFIED INSTITUTIONAL" in user_prompt or "VERIFIED GHANA HEALTH" in user_prompt else 0.25,
         "max_tokens": min(max_tokens, 1100) if not system_override else max_tokens,
         "frequency_penalty": 0.45,
         "presence_penalty": 0.25,
@@ -689,13 +689,15 @@ class TutorCoachView(APIView):
             )
         )
 
-        if is_school_query:
+        inst_grounding = get_institution_grounding(prompt)
+        if is_school_query or inst_grounding:
             hist = []
+            grounding_section = f"\n\n{inst_grounding}" if inst_grounding else f"\n\n{GHANA_HEALTH_INSTITUTIONS_KB}"
             enriched = (
-                f"{prompt}\n\n"
-                "[Instruction: Provide a formal, concise, direct institutional overview using the verified Ghana Health "
-                "Training Institutions knowledge base (Location & Region, Affiliation & Regulation, Programmes Offered, "
-                "and Admissions/Contact). Use one short bullet per line. Do not generate a course study plan.]"
+                f"User Question: {prompt}{grounding_section}\n\n"
+                "[Strict Instruction: Answer formally, concisely, and directly using ONLY the verified facts above. "
+                "Structure with short bullets (Location & Region, Affiliation & Regulation, Programmes Offered, "
+                "Admissions & Official Contact). Never invent phone numbers, email addresses, websites, regions, or programmes.]"
             )
         elif use_executive:
             enriched = prompt
