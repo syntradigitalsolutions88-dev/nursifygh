@@ -104,6 +104,44 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
     },
 ]
 
+async function normalizeCrestFileToJpegDataUrl(file: File, maxDim = 420): Promise<string> {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onerror = () => reject(new Error("Could not read selected logo image."))
+        reader.onload = () => {
+            const img = new Image()
+            img.onerror = () => reject(new Error("Unsupported image file. Use PNG, JPG, or WEBP."))
+            img.onload = () => {
+                let { width, height } = img
+                if (width > maxDim || height > maxDim) {
+                    if (width >= height) {
+                        height = Math.max(1, Math.round((height * maxDim) / width))
+                        width = maxDim
+                    } else {
+                        width = Math.max(1, Math.round((width * maxDim) / height))
+                        height = maxDim
+                    }
+                }
+                const canvas = document.createElement("canvas")
+                canvas.width = width
+                canvas.height = height
+                const ctx = canvas.getContext("2d")
+                if (!ctx) {
+                    reject(new Error("Canvas unavailable for image formatting."))
+                    return
+                }
+                // Fill white background so transparent PNG school crests print cleanly on white paper
+                ctx.fillStyle = "#FFFFFF"
+                ctx.fillRect(0, 0, width, height)
+                ctx.drawImage(img, 0, 0, width, height)
+                resolve(canvas.toDataURL("image/jpeg", 0.88))
+            }
+            img.src = String(reader.result || "")
+        }
+        reader.readAsDataURL(file)
+    })
+}
+
 export default function AssignmentStudioPage() {
     const { user } = useAuth()
 
@@ -145,6 +183,8 @@ export default function AssignmentStudioPage() {
     const [errorMsg, setErrorMsg] = useState<string>("")
     const [generatedContent, setGeneratedContent] = useState<string>("")
     const [copied, setCopied] = useState<boolean>(false)
+    const [crestDataUrl, setCrestDataUrl] = useState<string>("")
+    const [crestName, setCrestName] = useState<string>("")
 
     const handlePresetChange = (newId: string) => {
         setPresetId(newId)
@@ -210,6 +250,28 @@ export default function AssignmentStudioPage() {
         }
     }
 
+    const handleCrestUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0]
+        if (!file) return
+        if (file.size > 6 * 1024 * 1024) {
+            setErrorMsg("Logo image is too large (max 6 MB). Choose a smaller image.")
+            return
+        }
+        try {
+            setErrorMsg("")
+            const dataUrl = await normalizeCrestFileToJpegDataUrl(file)
+            setCrestDataUrl(dataUrl)
+            setCrestName(file.name)
+        } catch (err: unknown) {
+            setErrorMsg(err instanceof Error ? err.message : "Could not load school crest image.")
+        }
+    }
+
+    const handleRemoveCrest = () => {
+        setCrestDataUrl("")
+        setCrestName("")
+    }
+
     const buildCoverMeta = (): AssignmentCoverMeta => ({
         institution: institution.trim() || "Tertiary Health Institution",
         department: department.trim() || "Department of Health Sciences",
@@ -228,6 +290,7 @@ export default function AssignmentStudioPage() {
         citationStyle,
         fontFamily,
         lineSpacing,
+        crestDataUrl: crestDataUrl || undefined,
     })
 
     const handleCopy = async () => {
@@ -328,6 +391,51 @@ export default function AssignmentStudioPage() {
                                         placeholder="e.g. Department of General Nursing"
                                         className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
                                     />
+                                </div>
+
+                                <div className="sm:col-span-2 rounded-xl border border-dashed border-slate-300 bg-slate-50/80 p-3">
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                        <div>
+                                            <label className="block text-xs font-bold text-slate-700">
+                                                School Crest / Logo (Optional — Printed on Cover Page)
+                                            </label>
+                                            <p className="text-[11px] text-slate-500">
+                                                Upload PNG, JPG, or WEBP. Embedded directly in both Print PDF and Word (.docx).
+                                            </p>
+                                        </div>
+                                        <div className="flex items-center gap-2">
+                                            <label className="cursor-pointer rounded-lg border border-teal-700 bg-white px-3 py-1.5 text-xs font-bold text-teal-800 hover:bg-teal-50 transition">
+                                                {crestDataUrl ? "Change Crest" : "Upload Crest"}
+                                                <input
+                                                    type="file"
+                                                    accept="image/*"
+                                                    onChange={handleCrestUpload}
+                                                    className="hidden"
+                                                />
+                                            </label>
+                                            {crestDataUrl && (
+                                                <button
+                                                    type="button"
+                                                    onClick={handleRemoveCrest}
+                                                    className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100"
+                                                >
+                                                    Remove
+                                                </button>
+                                            )}
+                                        </div>
+                                    </div>
+                                    {crestDataUrl && (
+                                        <div className="mt-2.5 flex items-center gap-3">
+                                            <img
+                                                src={crestDataUrl}
+                                                alt="Selected school crest"
+                                                className="h-12 w-12 rounded-md border border-slate-200 bg-white object-contain p-0.5"
+                                            />
+                                            <span className="text-xs font-semibold text-slate-700 truncate">
+                                                {crestName || "School Crest Attached"}
+                                            </span>
+                                        </div>
+                                    )}
                                 </div>
 
                                 <div>
@@ -692,6 +800,16 @@ export default function AssignmentStudioPage() {
                                 <p className="text-[11px] text-slate-600">
                                     {programme} ({level})
                                 </p>
+
+                                {crestDataUrl && (
+                                    <div className="flex justify-center py-1">
+                                        <img
+                                            src={crestDataUrl}
+                                            alt="Cover page school logo preview"
+                                            className="h-16 w-16 object-contain rounded border border-slate-200 bg-white p-1"
+                                        />
+                                    </div>
+                                )}
 
                                 <div className="my-3 border-y border-slate-300 py-3 space-y-1.5">
                                     <p className="text-xs font-bold uppercase text-slate-900">

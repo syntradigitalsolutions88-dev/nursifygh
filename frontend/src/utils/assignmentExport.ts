@@ -1,5 +1,6 @@
 // Print-ready Institutional Assignment Exporter (.pdf, .docx, .pptx)
-// Generates formal university/health-college cover pages, typography, margins, and citations with 0 MB server storage.
+// Generates formal university/health-college cover pages (including school crest/logo),
+// typography, margins, and citations with 0 MB server storage.
 
 import { exportAsPptx } from "./documentExport"
 
@@ -26,6 +27,7 @@ export interface AssignmentCoverMeta {
     citationStyle: string
     fontFamily: "Times New Roman" | "Arial"
     lineSpacing: "1.5" | "2.0"
+    crestDataUrl?: string
 }
 
 function sanitizeFile(raw: string): string {
@@ -88,7 +90,9 @@ function crc32(bytes: Uint8Array): number {
     return (crc ^ 0xffffffff) >>> 0
 }
 
-function buildZip(files: Array<{ path: string; content: string }>, mimeType: string): Blob {
+type ZipEntry = { path: string; content: string | Uint8Array }
+
+function buildZip(files: ZipEntry[], mimeType: string): Blob {
     const encoder = new TextEncoder()
     const localParts: Uint8Array[] = []
     const centralParts: Uint8Array[] = []
@@ -96,7 +100,7 @@ function buildZip(files: Array<{ path: string; content: string }>, mimeType: str
 
     for (const f of files) {
         const nameBytes = encoder.encode(f.path)
-        const dataBytes = encoder.encode(f.content)
+        const dataBytes = typeof f.content === "string" ? encoder.encode(f.content) : f.content
         const checksum = crc32(dataBytes)
 
         const localHeader = new Uint8Array(30 + nameBytes.length)
@@ -148,6 +152,42 @@ function buildZip(files: Array<{ path: string; content: string }>, mimeType: str
     return new Blob([combined], { type: mimeType })
 }
 
+function decodeJpegDataUrl(dataUrl?: string): { bytes: Uint8Array; width: number; height: number } | null {
+    if (!dataUrl || !dataUrl.startsWith("data:image/")) return null
+    const commaIdx = dataUrl.indexOf(",")
+    if (commaIdx === -1) return null
+    const b64 = dataUrl.slice(commaIdx + 1)
+    try {
+        const binary = atob(b64)
+        const bytes = new Uint8Array(binary.length)
+        for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i)
+        }
+        // Parse SOF0/SOF2 marker (0xFFC0 / 0xFFC2) for exact pixel dimensions
+        let width = 240
+        let height = 240
+        let i = 2
+        while (i + 9 < bytes.length) {
+            if (bytes[i] !== 0xff) {
+                i++
+                continue
+            }
+            const marker = bytes[i + 1]
+            const segLen = (bytes[i + 2] << 8) | bytes[i + 3]
+            if (marker === 0xc0 || marker === 0xc2) {
+                height = (bytes[i + 5] << 8) | bytes[i + 6]
+                width = (bytes[i + 7] << 8) | bytes[i + 8]
+                break
+            }
+            if (segLen < 2) break
+            i += 2 + segLen
+        }
+        return { bytes, width: Math.max(1, width), height: Math.max(1, height) }
+    } catch {
+        return null
+    }
+}
+
 function toPdfSafe(text: string): string {
     return text
         .replace(/[•●▪]/g, "-")
@@ -192,6 +232,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     const regFont = isSerif ? "Times-Roman" : "Helvetica"
     const boldFont = isSerif ? "Times-Bold" : "Helvetica-Bold"
     const lineStep = meta.lineSpacing === "2.0" ? 21 : 17
+    const jpeg = decodeJpegDataUrl(meta.crestDataUrl)
 
     // Page 1: Formal Institutional Cover Page
     const coverOps: string[] = ["BT"]
@@ -202,35 +243,57 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         coverOps.push(`${bold ? "/F2" : "/F1"} ${size} Tf 1 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)} Tm (${escapePdf(safe)}) Tj`)
     }
 
-    let cy = 735
+    let cy = 755
     for (const line of wrapLines(meta.institution.toUpperCase(), 44)) {
-        centerLine(line, cy, true, 15)
-        cy -= 22
+        centerLine(line, cy, true, 14.5)
+        cy -= 20
+    }
+    cy -= 4
+    for (const line of wrapLines(meta.department.toUpperCase(), 50)) {
+        centerLine(line, cy, true, 11.5)
+        cy -= 17
     }
     cy -= 6
-    for (const line of wrapLines(meta.department.toUpperCase(), 50)) {
-        centerLine(line, cy, true, 12)
+    centerLine(`${meta.programme} (${meta.level})`, cy, false, 11)
+    coverOps.push("ET")
+
+    // Embed centered crest/logo if provided
+    let imgW = 0
+    let imgH = 0
+    if (jpeg) {
+        const maxSide = 86
+        const aspect = jpeg.width / jpeg.height
+        if (aspect >= 1) {
+            imgW = maxSide
+            imgH = maxSide / aspect
+        } else {
+            imgH = maxSide
+            imgW = maxSide * aspect
+        }
+        const imgX = (595 - imgW) / 2
+        const imgY = cy - imgH - 8
+        coverOps.push(`q ${imgW.toFixed(1)} 0 0 ${imgH.toFixed(1)} ${imgX.toFixed(1)} ${imgY.toFixed(1)} cm /Im1 Do Q`)
+        cy = imgY - 18
+    } else {
+        cy -= 22
+    }
+
+    coverOps.push("BT")
+    centerLine("========================================================", cy, false, 10)
+    cy -= 22
+    const courseBanner = [meta.courseCode, meta.courseTitle].filter(Boolean).join(": ") || "ACADEMIC ASSIGNMENT"
+    for (const line of wrapLines(courseBanner.toUpperCase(), 46)) {
+        centerLine(line, cy, true, 12.5)
         cy -= 18
     }
     cy -= 8
-    centerLine(`${meta.programme} (${meta.level})`, cy, false, 11.5)
-    cy -= 38
-
-    centerLine("========================================================", cy, false, 10)
-    cy -= 26
-    const courseBanner = [meta.courseCode, meta.courseTitle].filter(Boolean).join(": ") || "ACADEMIC ASSIGNMENT"
-    for (const line of wrapLines(courseBanner.toUpperCase(), 46)) {
-        centerLine(line, cy, true, 13)
-        cy -= 20
-    }
-    cy -= 14
     for (const line of wrapLines(meta.assignmentTitle, 48)) {
-        centerLine(line, cy, true, 12.5)
-        cy -= 19
+        centerLine(line, cy, true, 12)
+        cy -= 18
     }
-    cy -= 10
+    cy -= 6
     centerLine("========================================================", cy, false, 10)
-    cy -= 42
+    cy -= 28
 
     const leftMeta: string[] = []
     if (meta.submissionMode === "GROUP") {
@@ -255,8 +318,8 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
 
     for (const row of leftMeta) {
         for (const wrapped of wrapLines(row, 68)) {
-            coverOps.push(`/F2 11 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${escapePdf(wrapped)}) Tj`)
-            cy -= 20
+            coverOps.push(`/F2 10.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${escapePdf(wrapped)}) Tj`)
+            cy -= 18
         }
     }
     coverOps.push("ET")
@@ -310,13 +373,19 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         pageStreams.push(ops.join("\n"))
     })
 
-    const objects: string[] = []
+    const objects: Array<string | Uint8Array> = []
     const pageObjNums: number[] = []
     let nextId = 5
 
     for (let i = 0; i < pageStreams.length; i++) {
         pageObjNums.push(nextId)
         nextId += 2
+    }
+
+    let imgObjNum = 0
+    if (jpeg) {
+        imgObjNum = nextId
+        nextId += 1
     }
 
     objects[1] = "<< /Type /Catalog /Pages 2 0 R >>"
@@ -327,30 +396,61 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     pageStreams.forEach((stream, i) => {
         const pObj = pageObjNums[i]
         const cObj = pObj + 1
-        objects[pObj] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cObj} 0 R >>`
+        const xObjPart = i === 0 && imgObjNum ? ` /XObject << /Im1 ${imgObjNum} 0 R >>` : ""
+        objects[pObj] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xObjPart} >> /Contents ${cObj} 0 R >>`
         objects[cObj] = `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`
     })
 
-    let pdf = "%PDF-1.4\n"
-    const offsets: number[] = [0]
-    for (let id = 1; id < objects.length; id++) {
-        offsets[id] = pdf.length
-        pdf += `${id} 0 obj\n${objects[id]}\nendobj\n`
+    if (jpeg && imgObjNum) {
+        const headerStr = `<< /Type /XObject /Subtype /Image /Width ${jpeg.width} /Height ${jpeg.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.bytes.length} >>\nstream\n`
+        const footerStr = `\nendstream`
+        const hBytes = new TextEncoder().encode(headerStr)
+        const fBytes = new TextEncoder().encode(footerStr)
+        const combinedImg = new Uint8Array(hBytes.length + jpeg.bytes.length + fBytes.length)
+        combinedImg.set(hBytes, 0)
+        combinedImg.set(jpeg.bytes, hBytes.length)
+        combinedImg.set(fBytes, hBytes.length + jpeg.bytes.length)
+        objects[imgObjNum] = combinedImg
     }
-    const xrefStart = pdf.length
-    pdf += `xref\n0 ${objects.length}\n0000000000 65535 f \n`
-    for (let id = 1; id < objects.length; id++) {
-        pdf += `${String(offsets[id]).padStart(10, "0")} 00000 n \n`
-    }
-    pdf += `trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`
 
-    triggerDownload(new Blob([pdf], { type: "application/pdf" }), `${sanitizeFile(meta.courseCode || meta.assignmentTitle)}.pdf`)
+    const encoder = new TextEncoder()
+    const chunks: Uint8Array[] = [encoder.encode("%PDF-1.4\n")]
+    const offsets: number[] = [0]
+    let currentOffset = chunks[0].length
+
+    for (let id = 1; id < objects.length; id++) {
+        offsets[id] = currentOffset
+        const objStart = encoder.encode(`${id} 0 obj\n`)
+        const objBody = typeof objects[id] === "string" ? encoder.encode(objects[id] as string) : (objects[id] as Uint8Array)
+        const objEnd = encoder.encode("\nendobj\n")
+        chunks.push(objStart, objBody, objEnd)
+        currentOffset += objStart.length + objBody.length + objEnd.length
+    }
+
+    const xrefStart = currentOffset
+    let xrefStr = `xref\n0 ${objects.length}\n0000000000 65535 f \n`
+    for (let id = 1; id < objects.length; id++) {
+        xrefStr += `${String(offsets[id]).padStart(10, "0")} 00000 n \n`
+    }
+    const trailerStr = `trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`
+    chunks.push(encoder.encode(xrefStr + trailerStr))
+
+    const totalSize = chunks.reduce((s, c) => s + c.length, 0)
+    const pdfBytes = new Uint8Array(totalSize)
+    let cursor = 0
+    for (const c of chunks) {
+        pdfBytes.set(c, cursor)
+        cursor += c.length
+    }
+
+    triggerDownload(new Blob([pdfBytes], { type: "application/pdf" }), `${sanitizeFile(meta.courseCode || meta.assignmentTitle)}.pdf`)
 }
 
 export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: string) {
     const fontName = meta.fontFamily
     const lineTwips = meta.lineSpacing === "2.0" ? "480" : "360"
     const rFonts = `<w:rFonts w:ascii="${fontName}" w:hAnsi="${fontName}" w:cs="${fontName}"/>`
+    const jpeg = decodeJpegDataUrl(meta.crestDataUrl)
 
     const centerPara = (text: string, sizeHalfPts: number, bold = true, spaceAfter = 140) =>
         `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="${spaceAfter}"/></w:pPr><w:r><w:rPr>${rFonts}${bold ? "<w:b/>" : ""}<w:sz w:val="${sizeHalfPts}"/><w:szCs w:val="${sizeHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(text)}</w:t></w:r></w:p>`
@@ -358,12 +458,34 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
     const metaRow = (label: string, value: string) =>
         `<w:p><w:pPr><w:spacing w:after="120" w:line="320" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(label)}: </w:t></w:r><w:r><w:rPr>${rFonts}<w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(value)}</w:t></w:r></w:p>`
 
+    let crestBlock = ""
+    if (jpeg) {
+        // 1 inch = 914400 EMUs
+        const maxSideEmu = 1020000
+        const aspect = jpeg.width / jpeg.height
+        const cx = aspect >= 1 ? maxSideEmu : Math.round(maxSideEmu * aspect)
+        const cy = aspect >= 1 ? Math.round(maxSideEmu / aspect) : maxSideEmu
+        crestBlock =
+            `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="200"/></w:pPr>` +
+            `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">` +
+            `<wp:extent cx="${cx}" cy="${cy}"/>` +
+            `<wp:docPr id="1" name="SchoolCrest"/>` +
+            `<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">` +
+            `<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">` +
+            `<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">` +
+            `<pic:nvPicPr><pic:cNvPr id="0" name="crest.jpg"/><pic:cNvPicPr/></pic:nvPicPr>` +
+            `<pic:blipFill><a:blip r:embed="rIdCrest" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>` +
+            `<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>` +
+            `</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`
+    }
+
     const coverBlocks: string[] = [
         centerPara(meta.institution.toUpperCase(), 32, true, 120),
         centerPara(meta.department.toUpperCase(), 26, true, 100),
-        centerPara(`${meta.programme} — ${meta.level}`, 24, false, 360),
+        centerPara(`${meta.programme} — ${meta.level}`, 24, false, 200),
+        ...(crestBlock ? [crestBlock] : []),
         centerPara([meta.courseCode, meta.courseTitle].filter(Boolean).join(": ").toUpperCase(), 28, true, 180),
-        centerPara(meta.assignmentTitle, 26, true, 420),
+        centerPara(meta.assignmentTitle, 26, true, 380),
     ]
 
     if (meta.submissionMode === "GROUP") {
@@ -420,6 +542,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
+  ${jpeg ? `<Default Extension="jpg" ContentType="image/jpeg"/>` : ""}
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
 </Types>`
 
@@ -428,7 +551,11 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
 </Relationships>`
 
-    // 1-inch margins = 1440 twips on A4 (11906 x 16838)
+    const docRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${jpeg ? `<Relationship Id="rIdCrest" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/crest.jpg"/>` : ""}
+</Relationships>`
+
     const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:body>
@@ -438,12 +565,18 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
   </w:body>
 </w:document>`
 
+    const zipEntries: ZipEntry[] = [
+        { path: "[Content_Types].xml", content: contentTypes },
+        { path: "_rels/.rels", content: rels },
+        { path: "word/_rels/document.xml.rels", content: docRels },
+        { path: "word/document.xml", content: documentXml },
+    ]
+    if (jpeg) {
+        zipEntries.push({ path: "word/media/crest.jpg", content: jpeg.bytes })
+    }
+
     const blob = buildZip(
-        [
-            { path: "[Content_Types].xml", content: contentTypes },
-            { path: "_rels/.rels", content: rels },
-            { path: "word/document.xml", content: documentXml },
-        ],
+        zipEntries,
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
     )
     triggerDownload(blob, `${sanitizeFile(meta.courseCode || meta.assignmentTitle)}.docx`)
