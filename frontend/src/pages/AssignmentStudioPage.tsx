@@ -25,7 +25,7 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
         id: "cohy",
         label: "College of Health, Yamfo (CoHY / UCC Affiliated)",
         institution: "College of Health, Yamfo",
-        defaultDepartment: "Department of Health Information Management / Allied Health",
+        defaultDepartment: "Department of Nursing and Midwifery",
         citationStyle: "APA 7th Edition",
         fontFamily: "Times New Roman",
         lineSpacing: "1.5",
@@ -43,7 +43,7 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
         id: "cohk",
         label: "College of Health and Well-Being, Kintampo (CoHK)",
         institution: "College of Health and Well-Being, Kintampo",
-        defaultDepartment: "Department of Public Health & Clinical Sciences",
+        defaultDepartment: "Department of Nursing and Midwifery",
         citationStyle: "APA 7th Edition",
         fontFamily: "Times New Roman",
         lineSpacing: "1.5",
@@ -97,7 +97,7 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
         id: "custom",
         label: "Custom Institution / Other Tertiary School",
         institution: "",
-        defaultDepartment: "Department of Health Sciences",
+        defaultDepartment: "Department of Nursing and Midwifery",
         citationStyle: "APA 7th Edition",
         fontFamily: "Times New Roman",
         lineSpacing: "1.5",
@@ -624,7 +624,7 @@ ${formattedCitations.trim()}`
                                 School-Compliant Assignment &amp; Care Plan Studio
                             </h1>
                             <p className="mt-1 text-xs sm:text-sm text-teal-100/90 max-w-2xl">
-                                Build submission-ready term papers, NANDA care plans, clinical case studies, and seminar briefs with your exact institutional cover page, margins, and APA/Vancouver/Harvard citations.
+                                Build submission-ready nursing and midwifery essays, NANDA-I care plans, clinical case studies, and seminar briefs with your school cover page, crest, margins, and APA 7th, Vancouver, or Harvard citations.
                             </p>
                         </div>
                         <div className="flex flex-wrap gap-2 text-xs font-semibold">

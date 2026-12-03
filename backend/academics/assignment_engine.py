@@ -94,11 +94,11 @@ class AssignmentGenerateView(APIView):
 
         institution = str(
             data.get("institution")
-            or getattr(user, "institution", "")
             or standard["name"]
+            or getattr(user, "institution", "")
         ).strip()[:180]
-        department = str(data.get("department") or "Department of Nursing and Midwifery").strip()[:160]
-        programme = str(data.get("programme") or getattr(user, "program", "General Nursing (RGN)")).strip()[:120]
+        department = str(data.get("department") or "School / Department of Nursing and Midwifery").strip()[:160]
+        programme = str(data.get("programme") or "Registered General Nursing (RGN) / Midwifery (RM)").strip()[:120]
         level = str(data.get("level") or f"Level {getattr(user, 'level', 200)}").strip()[:40]
         course_code = str(data.get("course_code") or "").strip()[:40]
         course_title = str(data.get("course_title") or "").strip()[:160]
@@ -172,7 +172,7 @@ class AssignmentGenerateView(APIView):
             )
 
         prompt_parts = [
-            "TASK: Produce an original, university/college-grade, print-ready academic assignment for a Ghanaian tertiary student.",
+            "TASK: Produce an original, print-ready nursing or midwifery academic assignment for a Ghanaian nursing/midwifery student, aligned with N&MC, GHS, and WHO nursing/midwifery standards.",
             f"INSTITUTION: {institution} ({standard['affiliation']})",
             f"DEPARTMENT: {department}",
             f"PROGRAMME & LEVEL: {programme} ({level})",
