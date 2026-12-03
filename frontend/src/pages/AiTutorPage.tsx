@@ -646,27 +646,7 @@ export default function AiTutorPage() {
         }
     })
 
-    const [messages, setMessages] = useState<TutorMessage[]>(() =>
-        initialAdmin
-            ? [
-                  {
-                      id: "welcome-1",
-                      role: "tutor",
-                      framework: "Personal Executive AI • Unrestricted Super-Assistant",
-                      content:
-                          "Welcome back, **Divine**! Your **Personal Executive AI Super-Assistant** is active with full multi-domain power—use me for **coding & debugging**, **Syntra Digital Solutions & NursifyGH business/marketing**, **HIM & biostatistics**, **N&MC exam authoring**, **live camera/photo & document analysis**, or **anything else** you need.",
-                  },
-              ]
-            : [
-                  {
-                      id: "welcome-1",
-                      role: "tutor",
-                      framework: "RGN General Nursing • AI Mentor Listening",
-                      content:
-                          "Hello! I'm your **NursifyGH AI Clinical & Study Mentor**. Tell me what you're working on, tap the **Microphone** to speak, use **Live Camera** or **Upload File** for notes/questions/PDFs/slides, and we'll solve it step by step.",
-                  },
-              ]
-    )
+    const [messages, setMessages] = useState<TutorMessage[]>([])
 
     function showNotice(text: string, tone: "info" | "warn" = "info") {
         setNotice({ text, tone })

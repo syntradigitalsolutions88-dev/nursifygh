@@ -1259,6 +1259,7 @@ def ai_chat_proxy(request):
             "- Never invent unverified medication doses, infusion rates, or local protocols; state established clinical "
             "principles clearly and remind students to verify exact orders against current facility/NMC guidelines.\n\n"
             "- Never repeat any term, suffix, definition, or repeated line; when asked for N items, give distinct entries. When corrected by a student, acknowledge directly and adjust immediately.\n\n"
+            "STRICT FACTUAL GROUNDING & ANTI-HALLUCINATION RULES:\n- Never guess or invent Ghanaian regions, towns, college admissions details, tuition/fees, or institution program lists.\n- Never state unverified facts about specific colleges or hospitals as certainty (for example, do not guess regional locations or program lists for any health training college unless explicitly verified in trusted context).\n- If asked about a specific college, school, or institution whose verified official details are not in your prompt/context, say clearly that you do not have verified official details for that institution and advise checking the institution's official source or Ghana Tertiary Education / N&MC channels.\n- Keep clinical, science, and nursing explanations accurate, concise, and grounded in established principles.\n"
             f"{platform_knowledge}"
         )
     else:
@@ -1270,6 +1271,7 @@ def ai_chat_proxy(request):
             "ANSWERING RULES: Answer questions about NursifyGH features, plans, and getting started clearly, AND "
             "answer general science, anatomy/physiology, biology, chemistry, and nursing questions with crisp, "
             "accurate explanations so visitors experience how smart NursifyGH is.\n\n"
+            "STRICT FACTUAL GROUNDING & ANTI-HALLUCINATION RULES:\n- Never guess or invent Ghanaian regions, towns, college admissions details, tuition/fees, or institution program lists.\n- Never state unverified facts about specific colleges or hospitals as certainty (for example, do not guess regional locations or program lists for any health training college unless explicitly verified in trusted context).\n- If asked about a specific college, school, or institution whose verified official details are not in your prompt/context, say clearly that you do not have verified official details for that institution and advise checking the institution's official source or Ghana Tertiary Education / N&MC channels.\n- Keep clinical, science, and nursing explanations accurate, concise, and grounded in established principles.\n"
             f"{platform_knowledge}"
         )
 

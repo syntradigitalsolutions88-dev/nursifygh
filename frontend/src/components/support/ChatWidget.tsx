@@ -244,21 +244,7 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
     }, [messages, isLoading])
 
-    useEffect(() => {
-        if (messages.length === 0) {
-            setMessages([
-                {
-                    role: "ai",
-                    id: "initial",
-                    text: isAuthenticatedStudent
-                        ? "Akwaaba! I am your **NursifyGH AI Mentor**. Ask any N&MC clinical question, dosage/Partograph math, NANDA-I care plan, or attach a study image/document and export answers as **PDF**, **Word**, or **PowerPoint**."
-                        : "Welcome to **NursifyGH**! Supporting all **6 Ghanaian N&MC programmes** (RGN, RM, RPN, CHN, NAC, NAP). Ask about **Smart Flashcards**, **Ward-Walk Audio & Offline Packs**, **NANDA-I Care Plan Builder**, **WHO Partograph Lab**, **Friday Night NMC Blitz**, or pricing!"
-                }
-            ])
-        }
-    }, [isAuthenticatedStudent, messages.length])
-
-    useEffect(() => {
+useEffect(() => {
         if (!isOpen) return
         const focusTimer = setTimeout(() => inputRef.current?.focus(), 100)
 
@@ -389,7 +375,7 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
 
         try {
             const historyPayload = messages
-                .filter((m) => m.id !== "initial" && m.text.trim())
+                .filter((m) => m.text.trim())
                 .slice(-6)
                 .map((m) => ({
                     role: m.role === "ai" ? "assistant" : "user",
@@ -666,7 +652,7 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
                                     )}
                                 </div>
 
-                                {msg.role === "ai" && msg.id !== "initial" && (
+                                {msg.role === "ai" && (
                                     <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] font-medium text-gray-500">
                                         <button
                                             type="button"
