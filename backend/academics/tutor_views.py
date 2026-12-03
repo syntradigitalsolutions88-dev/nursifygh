@@ -73,6 +73,8 @@ def _clean_ai_output(text: str) -> str:
             continue
         if re.fullmatch(r"[\s|:-]+", line) and "|" in line:
             continue
+        # Replace HTML <br> tags with spaces/separators before cleaning markdown
+        line = re.sub(r"<br\s*/?>", " • ", line, flags=re.IGNORECASE)
         # Convert markdown table rows into clean bullet lines
         if line.startswith("|") and line.endswith("|"):
             cells = [c.strip() for c in line.strip("|").split("|") if c.strip()]
