@@ -236,3 +236,96 @@ class AssignmentGenerateView(APIView):
             },
             status=status.HTTP_200_OK,
         )
+
+
+class CitationBuildView(APIView):
+    """Formats pasted notes, articles, books, or guidelines into clean APA 7th, Vancouver, or Harvard citations."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        user = request.user
+        is_staff = bool(getattr(user, "is_staff", False) or getattr(user, "is_superuser", False))
+        has_sub = bool(getattr(user, "has_active_subscription", False))
+        if not (is_staff or has_sub):
+            return Response(
+                {
+                    "detail": "Active Semester Pass or manual payment approval is required to use the Reference & Citation Builder.",
+                    "requires_payment": True,
+                },
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        data = request.data or {}
+        raw_sources = str(data.get("raw_sources") or "").strip()[:12000]
+        citation_style = str(data.get("citation_style") or "APA 7th Edition").strip()[:60]
+        course_context = str(data.get("course_context") or "").strip()[:160]
+
+        if not raw_sources:
+            return Response(
+                {"detail": "Paste your source details, notes, or reference snippets first."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        style_rules = {
+            "APA 7th Edition": (
+                "Format every reference strictly according to APA 7th Edition rules (Surname, Initial(s). (Year). Title in sentence case. "
+                "Source/Publisher/Journal Volume(Issue), pages. DOI/URL where applicable) and provide matching author-date in-text citations "
+                "such as (Author, Year) or Author (Year)."
+            ),
+            "Vancouver Style": (
+                "Format every reference strictly according to Vancouver biomedical/health citation rules (numbered [1], [2] in order; "
+                "Author AA, Author BB. Title. Journal/Book. Year;Vol(Issue):Pages.) and provide matching numbered in-text citations [1]."
+            ),
+            "Harvard Style": (
+                "Format every reference strictly according to Harvard referencing rules (Surname, Initial(s). (Year) Title. Place: Publisher.) "
+                "and provide matching author-date in-text citations (Surname, Year)."
+            ),
+        }
+        rule_detail = style_rules.get(citation_style, style_rules["APA 7th Edition"])
+
+        prompt = "\n\n".join([
+            "TASK: Convert the student's pasted sources or notes into clean, publication-grade academic citations.",
+            f"CITATION STYLE: {citation_style}",
+            f"FORMATTING RULE: {rule_detail}",
+            f"COURSE / DISCIPLINE CONTEXT: {course_context}" if course_context else "",
+            "OUTPUT STRUCTURE:",
+            "## In-Text Citations",
+            "- List each source's ready-to-use in-text citation (both parenthetical and narrative form where helpful).",
+            "## Reference List",
+            "- List each formatted reference entry cleanly on its own line in alphabetical order (for APA/Harvard) or numerical order (for Vancouver).",
+            "- Do not invent fake DOIs, page numbers, or author names; if a pasted note lacks bibliographic metadata, format what is clearly given and add a brief [Verify details] tag.",
+            f"PASTED SOURCES / NOTES:\n{raw_sources}",
+        ]).strip()
+
+        proxy_payload = {
+            "prompt": prompt,
+            "department": course_context or "Academic Reference Builder",
+            "raw_academic_mode": True,
+        }
+        original_data = getattr(request, "_full_data", None)
+        try:
+            request._full_data = proxy_payload
+            coach_response = TutorCoachView().post(request)
+        finally:
+            if original_data is not None:
+                request._full_data = original_data
+
+        if coach_response.status_code != 200:
+            return coach_response
+
+        resp_data = coach_response.data or {}
+        formatted = str(resp_data.get("reply") or "").strip()
+        if not formatted:
+            return Response(
+                {"detail": "Could not format citations. Please try again."},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
+
+        return Response(
+            {
+                "citation_style": citation_style,
+                "formatted_citations": formatted,
+            },
+            status=status.HTTP_200_OK,
+        )

@@ -230,6 +230,7 @@ export default function AssignmentStudioPage() {
     const [fontFamily, setFontFamily] = useState<"Times New Roman" | "Arial">("Times New Roman")
     const [lineSpacing, setLineSpacing] = useState<"1.5" | "2.0">("1.5")
     const [wordTarget, setWordTarget] = useState<string>("1200-1500 words")
+    const [paperApproach, setPaperApproach] = useState<string>("Analytical & Explanatory")
 
     const [topic, setTopic] = useState<string>("")
     const [extraInstructions, setExtraInstructions] = useState<string>("")
@@ -239,6 +240,69 @@ export default function AssignmentStudioPage() {
     const [errorMsg, setErrorMsg] = useState<string>("")
     const [generatedContent, setGeneratedContent] = useState<string>("")
     const [copied, setCopied] = useState<boolean>(false)
+    const [rawSourcesInput, setRawSourcesInput] = useState<string>("")
+    const [citationStyleInput, setCitationStyleInput] = useState<string>(citationStyle)
+    const [citationLoading, setCitationLoading] = useState<boolean>(false)
+    const [citationError, setCitationError] = useState<string>("")
+    const [formattedCitations, setFormattedCitations] = useState<string>("")
+    const [citationCopied, setCitationCopied] = useState<boolean>(false)
+
+    const handleBuildCitations = async () => {
+        if (!rawSourcesInput.trim()) {
+            setCitationError("Paste at least one source, article/book detail, or study note first.")
+            return
+        }
+        setCitationError("")
+        setCitationLoading(true)
+        try {
+            const activeStyle = citationStyleInput || citationStyle
+            const res = await api.post("/academics/citation-build/", {
+                raw_sources: rawSourcesInput.trim(),
+                citation_style: activeStyle,
+                course_context: [courseCode, courseTitle, programme].filter(Boolean).join(" - "),
+            })
+            const out = String(res.data?.formatted_citations || "").trim()
+            if (!out) {
+                throw new Error("No citations returned. Please retry.")
+            }
+            setFormattedCitations(out)
+        } catch (err: unknown) {
+            const axiosErr = err as { response?: { data?: { detail?: string; reply?: string } }; message?: string }
+            setCitationError(
+                axiosErr?.response?.data?.detail ||
+                axiosErr?.response?.data?.reply ||
+                axiosErr?.message ||
+                "Could not format references right now."
+            )
+        } finally {
+            setCitationLoading(false)
+        }
+    }
+
+    const handleCopyCitations = async () => {
+        if (!formattedCitations) return
+        try {
+            await navigator.clipboard.writeText(formattedCitations)
+            setCitationCopied(true)
+            setTimeout(() => setCitationCopied(false), 2000)
+        } catch {
+            // ignore clipboard failure
+        }
+    }
+
+    const handleAppendCitationsToDraft = () => {
+        if (!formattedCitations.trim()) return
+        const base = generatedContent.trim()
+        const combined = base
+            ? `${base}
+
+${formattedCitations.trim()}`
+            : formattedCitations.trim()
+        setGeneratedContent(combined)
+        if (topic.trim()) {
+            saveCurrentAssignmentToHistory(combined)
+        }
+    }
     const [savedAssignments, setSavedAssignments] = useState<SavedAssignmentRecord[]>(() =>
         loadSavedAssignments()
     )
@@ -393,8 +457,11 @@ export default function AssignmentStudioPage() {
                 assignment_type: assignmentType,
                 citation_style: citationStyle,
                 word_target: wordTarget,
+                extra_instructions: [
+                    `Paper approach: ${paperApproach}.`,
+                    extraInstructions.trim(),
+                ].filter(Boolean).join(" "),
                 topic: topic.trim(),
-                extra_instructions: extraInstructions.trim(),
                 reference_notes: referenceNotes.trim(),
             })
             const text = String(res.data?.content || "").trim()
@@ -882,6 +949,22 @@ export default function AssignmentStudioPage() {
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Structure / Analytical Style
+                                    </label>
+                                    <select
+                                        value={paperApproach}
+                                        onChange={(e) => setPaperApproach(e.target.value)}
+                                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    >
+                                        <option value="Analytical & Explanatory">Analytical &amp; Explanatory</option>
+                                        <option value="Comparative & Critical Review">Comparative &amp; Critical Review</option>
+                                        <option value="Applied Ghana Policy & Practice">Applied Ghana Policy &amp; Practice</option>
+                                        <option value="Structured Step-by-Step Guide">Structured Step-by-Step Guide</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
                                         Target Word Count / Depth
                                     </label>
                                     <select
@@ -1021,6 +1104,84 @@ export default function AssignmentStudioPage() {
                                     </p>
                                 </div>
                             </div>
+                        </div>
+
+                        {/* Reference & Citation Builder */}
+                        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
+                            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                                <div>
+                                    <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                        Citation &amp; Reference Helper
+                                    </span>
+                                    <h3 className="text-sm font-bold text-slate-900">
+                                        Reference &amp; Citation Builder
+                                    </h3>
+                                </div>
+                                <select
+                                    value={citationStyleInput}
+                                    onChange={(e) => {
+                                        setCitationStyleInput(e.target.value)
+                                        setCitationStyle(e.target.value)
+                                    }}
+                                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-teal-600 focus:outline-none"
+                                >
+                                    <option value="APA 7th Edition">APA 7th</option>
+                                    <option value="Vancouver Style">Vancouver</option>
+                                    <option value="Harvard Style">Harvard</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label className="block text-xs font-bold text-slate-700 mb-1">
+                                    Paste Sources, Notes, Books, or Articles
+                                </label>
+                                <textarea
+                                    rows={3}
+                                    value={rawSourcesInput}
+                                    onChange={(e) => setRawSourcesInput(e.target.value)}
+                                    placeholder="Paste author names, years, titles, URLs/DOIs, or raw lecture/clinical notes to format into clean citations..."
+                                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                />
+                            </div>
+
+                            {citationError && (
+                                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800">
+                                    {citationError}
+                                </div>
+                            )}
+
+                            <button
+                                type="button"
+                                onClick={handleBuildCitations}
+                                disabled={citationLoading}
+                                className="w-full rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-60 px-3.5 py-2.5 text-xs font-extrabold text-white transition cursor-pointer"
+                            >
+                                {citationLoading ? "Formatting Citations..." : "Format Citations & References"}
+                            </button>
+
+                            {formattedCitations && (
+                                <div className="space-y-2.5 pt-1">
+                                    <div className="max-h-52 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-800 whitespace-pre-wrap leading-relaxed">
+                                        {formattedCitations}
+                                    </div>
+                                    <div className="flex flex-wrap gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={handleAppendCitationsToDraft}
+                                            className="rounded-lg bg-teal-700 hover:bg-teal-800 px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
+                                        >
+                                            Add to Assignment Draft
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={handleCopyCitations}
+                                            className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800 cursor-pointer"
+                                        >
+                                            {citationCopied ? "Copied!" : "Copy Citations"}
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
                         </div>
 
                         {/* Saved Assignments on This Device */}
@@ -1202,7 +1363,7 @@ export default function AssignmentStudioPage() {
                     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-3 sm:p-6 overflow-y-auto">
                         <div className="my-auto w-full max-w-5xl rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
                             {/* Modal Top Bar */}
-                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3">
+                            <div className="shrink-0 z-10 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3">
                                 <div>
                                     <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
                                         Print-Ready Paper &amp; Pre-Submission Check
@@ -1250,7 +1411,7 @@ export default function AssignmentStudioPage() {
                             </div>
 
                             {/* Modal Body: Paper Sheet + Submission Checklist */}
-                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 sm:p-5 overflow-y-auto">
+                            <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 sm:p-6 overflow-y-auto">
                                 {/* A4 Sheet Preview */}
                                 <div
                                     className="lg:col-span-8 rounded-xl border border-slate-300 bg-white p-6 sm:p-8 text-slate-900 shadow-inner space-y-6"

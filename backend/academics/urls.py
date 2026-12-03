@@ -6,7 +6,7 @@ from .cases_views import (
     SubmitCaseStageView,
 )
 
-from .assignment_engine import AssignmentGenerateView
+from .assignment_engine import AssignmentGenerateView, CitationBuildView
 from .tutor_views import (
     GradeScriptView,
     StudySuiteSyncView,
@@ -71,6 +71,7 @@ urlpatterns = [
     path("cases/<uuid:case_id>/answer/", SubmitCaseStageView.as_view(), name="clinical-case-answer"),
     path("tutor/", TutorCoachView.as_view(), name="tutor-coach"),
     path("assignment-generate/", AssignmentGenerateView.as_view(), name="assignment-generate"),
+    path("citation-build/", CitationBuildView.as_view(), name="citation-build"),
     path("ai-quiz/generate/", LiveAiQuizGenerateView.as_view(), name="ai-quiz-generate"),
     path("ai-quiz/submit/", LiveAiQuizSubmitView.as_view(), name="ai-quiz-submit"),
     path("ai-quiz/arena-board/", LiveAiQuizBoardView.as_view(), name="ai-quiz-board"),
