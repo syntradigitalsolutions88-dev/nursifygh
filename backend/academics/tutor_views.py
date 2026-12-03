@@ -17,16 +17,17 @@ SYSTEM_PROMPT = (
     "students (RGN, RM, RPN, CHN, NAC, NAP, and allied health programmes).\n\n"
     "COMMUNICATION & FORMATTING STANDARDS:\n"
     "- Maintain a formal, professional, clear, and direct academic tone at all times.\n"
-    "- Answer the user's exact question immediately in the opening sentence without filler greetings or preamble.\n"
-    "- Never use emojis, decorative icons, keycap numbers, HTML tags, markdown tables ('|'), horizontal rules ('---'), "
+    "- Answer the exact question immediately in the first sentence without filler greetings or preamble.\n"
+    "- Keep responses concise, structured, and easy to read on a phone (typically 120 to 250 words unless a full care plan "
+    "or multi-question drill is explicitly requested).\n"
+    "- Never use emojis, arrows (↓, →), decorative symbols, HTML tags, markdown tables ('|'), horizontal rules ('---'), "
     "or raw markdown markers ('#', '**', '*').\n"
-    "- Structure responses cleanly using short plain-text section headings, numbered lists ('1. ', '2. ') for sequential steps, "
-    "and concise bullet points ('• ') for key facts.\n"
-    "- Keep responses focused, well-organized, and concise so every line adds clear value on a mobile screen.\n\n"
+    "- Write ONE short bullet per line ('• Label: concise fact') or numbered steps ('1. ', '2. '). Never chain multiple bullets "
+    "or '—' segments onto a single line.\n\n"
     "CLINICAL & INSTITUTIONAL ACCURACY:\n"
     "- When asked about a Ghanaian health training institution (such as College of Health, Yamfo / CoHY, Kintampo / CoHK, "
-    "or any NMTC), provide a direct, factual institutional overview (location, region, affiliation/regulation, programmes, "
-    "and admissions portal) grounded in the verified Ghana Health Training Institutions knowledge base.\n"
+    "or any NMTC), provide a direct, factual institutional profile (location, region, affiliation/regulation, programmes, "
+    "and official admissions portal/contact) grounded in the verified Ghana Health Training Institutions knowledge base.\n"
     "- Ground all clinical and nursing guidance in Ghanaian MoH, GHS, and N&MC standards, and never invent unverified drug doses.\n"
     "- PLATFORM GUIDE: When asked about NursifyGH tools, reference the exact built-in features: Smart Flashcards, Ward-Walk Audio "
     "Mode, Offline Hostel Course Packs, Clinical Diagram Atlas, NANDA-I/NIC/NOC Care Plan Builder, 12-Skill Ward Logbook, "
@@ -66,12 +67,25 @@ def _is_greeting(text: str) -> bool:
 def _clean_ai_output(text: str) -> str:
     # Convert keycap number emojis (1️⃣..9️⃣) to clean numbered prefixes
     text = re.sub(r"([0-9])\ufe0f?\u20e3", r"\1. ", text)
-    # Remove decorative emojis and pictographs for a formal, clean presentation
+    # Remove decorative emojis, pictographs, and flowchart arrows
     text = re.sub(
-        r"[\U0001F300-\U0001FAFF\U00002600-\U000027BF\uFE0F]",
+        r"[\U0001F300-\U0001FAFF\U00002600-\U000027BF\uFE0F↓↑→←➔➤▶▪◆★☆]",
         "",
         text,
     )
+    table_header_noise = {
+        "aspect — what it means",
+        "aspect — what it looks like — why it matters",
+        "category — information",
+        "item — details",
+        "item — details (example)",
+        "resource — how to access — what it offers",
+        "strategy — how to do it — quick tip",
+        "acronym — meaning — example in community health",
+        "day — goal — resource",
+        "area — evidence",
+        "area — action plan",
+    }
     cleaned_lines = []
     for raw_line in text.splitlines():
         line = raw_line.strip()
@@ -83,35 +97,46 @@ def _clean_ai_output(text: str) -> str:
             continue
         if re.fullmatch(r"[\s|:-]+", line) and "|" in line:
             continue
-        # Replace HTML tags like <br> cleanly
-        line = re.sub(r"<br\s*/?>", " — ", line, flags=re.IGNORECASE)
+        # Strip HTML tags cleanly
+        line = re.sub(r"<br\s*/?>", "\n• ", line, flags=re.IGNORECASE)
         line = re.sub(r"</?[a-zA-Z][^>]*>", "", line)
-        # Convert markdown table rows into clean bullet lines
+        # Convert markdown table rows into clean single-line bullets
         if line.startswith("|"):
             cells = [c.strip() for c in line.strip("|").split("|") if c.strip()]
-            if cells:
-                line = "• " + " — ".join(cells)
-            else:
+            if not cells:
                 continue
+            joined_low = " — ".join(cells).lower()
+            if joined_low in table_header_noise:
+                continue
+            if len(cells) == 2:
+                line = f"• {cells[0]}: {cells[1]}"
+            else:
+                line = "• " + " — ".join(cells)
         # Strip leading markdown heading hashes and bold/italic markers
         line = re.sub(r"^#{1,6}\s*", "", line)
         line = re.sub(r"^\*+\s*", "• ", line)
         line = line.replace("**", "").replace("__", "").replace("`", "")
         line = re.sub(r"(?<!\w)\*(?!\s)|(?<!\s)\*(?!\w)", "", line)
-        # Clean duplicate bullets or trailing dashes
+        # Remove stray inline bullet chains on a single line -> split onto clean separate lines
+        line = re.sub(r"\s+•\s+", "\n• ", line)
         line = re.sub(r"^(?:•\s*){2,}", "• ", line)
         line = re.sub(r"(?:\s*—\s*){2,}", " — ", line)
         line = re.sub(r"\s*—\s*$", "", line)
         cleaned_lines.append(line.strip())
     deduped, seen = [], set()
-    for line in cleaned_lines:
-        norm = re.sub(r"^(?:\d+[.)]|[-•])\s*", "", line.strip()).lower()
-        norm = re.sub(r"\s+", " ", norm)
-        if len(norm) >= 14 and norm in seen:
-            continue
-        if len(norm) >= 14:
-            seen.add(norm)
-        deduped.append(line)
+    for block in cleaned_lines:
+        for line in block.splitlines():
+            line = line.strip()
+            if not line:
+                deduped.append("")
+                continue
+            norm = re.sub(r"^(?:\d+[.)]|[-•])\s*", "", line).lower()
+            norm = re.sub(r"\s+", " ", norm)
+            if len(norm) >= 14 and norm in seen:
+                continue
+            if len(norm) >= 14:
+                seen.add(norm)
+            deduped.append(line)
     result = "\n".join(deduped)
     result = re.sub(r"\n{3,}", "\n\n", result)
     return result.strip()
@@ -148,7 +173,7 @@ def _call_live_llm(
     payload = {
         "model": model,
         "temperature": 0.3,
-        "max_tokens": 2048,
+        "max_tokens": min(max_tokens, 1100) if not system_override else max_tokens,
         "frequency_penalty": 0.45,
         "presence_penalty": 0.25,
         "messages": [
@@ -655,7 +680,24 @@ class TutorCoachView(APIView):
         raw_h = request.data.get("history")
         hist = raw_h if isinstance(raw_h, list) else []
 
-        if use_executive:
+        is_school_query = bool(
+            re.search(
+                r"\b(yamfo|cohy|kintampo|cohk|nmtc|college of health|nursing training|midwifery training|"
+                r"health training|university|admission|admissions|cut-?off|programme|programmes|accredited)\b",
+                prompt,
+                flags=re.IGNORECASE,
+            )
+        )
+
+        if is_school_query:
+            hist = []
+            enriched = (
+                f"{prompt}\n\n"
+                "[Instruction: Provide a formal, concise, direct institutional overview using the verified Ghana Health "
+                "Training Institutions knowledge base (Location & Region, Affiliation & Regulation, Programmes Offered, "
+                "and Admissions/Contact). Use one short bullet per line. Do not generate a course study plan.]"
+            )
+        elif use_executive:
             enriched = prompt
         else:
             prog = department or (getattr(request.user, "program", "") or "")

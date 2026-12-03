@@ -1290,7 +1290,7 @@ def ai_chat_proxy(request):
                         {"role": "user", "content": f"{user_ctx}{message}"},
                     ],
                     "temperature": 0.25,
-                    "max_tokens": 1800,
+                    "max_tokens": 950,
                     "frequency_penalty": 0.45,
                     "presence_penalty": 0.25,
                 },
