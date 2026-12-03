@@ -233,6 +233,20 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
         }
     }, [])
 
+    useEffect(() => {
+        if (!pack || resultTab !== "cbt" || cbtSubmitted || pack.mcqs.length === 0) return
+        const onKeyDown = (e: KeyboardEvent) => {
+            const tag = (e.target as HTMLElement | null)?.tagName
+            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return
+            if (["1", "2", "3", "4"].includes(e.key)) {
+                const optIdx = Number(e.key) - 1
+                setSelectedAnswers((prev) => ({ ...prev, 0: optIdx }))
+            }
+        }
+        window.addEventListener("keydown", onKeyDown)
+        return () => window.removeEventListener("keydown", onKeyDown)
+    }, [pack, resultTab, cbtSubmitted])
+
     function clearAttachment() {
         setImagePreview("")
         setDocBase64("")

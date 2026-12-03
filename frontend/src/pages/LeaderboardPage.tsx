@@ -84,7 +84,7 @@ export default function LeaderboardPage() {
 
     return (
         <AppShell>
-            <div className="max-w-4xl mx-auto space-y-5 pb-12 px-3 sm:px-4">
+            <div className="max-w-4xl lg:max-w-5xl mx-auto space-y-5 pb-12 px-3 sm:px-4">
                 {/* Header */}
                 <header className="text-center space-y-1.5 pt-3">
                     <h1 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight">
