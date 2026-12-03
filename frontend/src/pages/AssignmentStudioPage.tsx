@@ -1,0 +1,797 @@
+import { useState } from "react"
+import AppShell from "../components/shell/AppShell"
+import { useAuth } from "../contexts/AuthContext"
+import api from "../api/client"
+import {
+    exportAssignmentDocx,
+    exportAssignmentPdf,
+    exportAssignmentPptx,
+    type AssignmentCoverMeta,
+    type GroupMember,
+} from "../utils/assignmentExport"
+
+interface SchoolPreset {
+    id: string
+    label: string
+    institution: string
+    defaultDepartment: string
+    citationStyle: string
+    fontFamily: "Times New Roman" | "Arial"
+    lineSpacing: "1.5" | "2.0"
+}
+
+const SCHOOL_PRESETS: SchoolPreset[] = [
+    {
+        id: "cohy",
+        label: "College of Health, Yamfo (CoHY / UCC Affiliated)",
+        institution: "College of Health, Yamfo",
+        defaultDepartment: "Department of Health Information Management / Allied Health",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "1.5",
+    },
+    {
+        id: "nmtc_moh",
+        label: "MoH Nursing & Midwifery Training College (N&MC Standard)",
+        institution: "Nursing and Midwifery Training College",
+        defaultDepartment: "Department of Nursing and Midwifery",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "1.5",
+    },
+    {
+        id: "cohk",
+        label: "College of Health and Well-Being, Kintampo (CoHK)",
+        institution: "College of Health and Well-Being, Kintampo",
+        defaultDepartment: "Department of Public Health & Clinical Sciences",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "1.5",
+    },
+    {
+        id: "uhas",
+        label: "University of Health and Allied Sciences (UHAS)",
+        institution: "University of Health and Allied Sciences (UHAS)",
+        defaultDepartment: "School of Nursing and Midwifery",
+        citationStyle: "Vancouver Style",
+        fontFamily: "Times New Roman",
+        lineSpacing: "2.0",
+    },
+    {
+        id: "knust",
+        label: "Kwame Nkrumah University of Science and Technology (KNUST)",
+        institution: "Kwame Nkrumah University of Science and Technology",
+        defaultDepartment: "Department of Nursing — College of Health Sciences",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "2.0",
+    },
+    {
+        id: "ug",
+        label: "University of Ghana (UG, Legon)",
+        institution: "University of Ghana",
+        defaultDepartment: "School of Nursing and Midwifery",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "2.0",
+    },
+    {
+        id: "ucc",
+        label: "University of Cape Coast (UCC)",
+        institution: "University of Cape Coast",
+        defaultDepartment: "School of Nursing and Midwifery",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "2.0",
+    },
+    {
+        id: "uds",
+        label: "University for Development Studies (UDS)",
+        institution: "University for Development Studies",
+        defaultDepartment: "School of Nursing and Midwifery",
+        citationStyle: "Harvard Style",
+        fontFamily: "Times New Roman",
+        lineSpacing: "1.5",
+    },
+    {
+        id: "custom",
+        label: "Custom Institution / Other Tertiary School",
+        institution: "",
+        defaultDepartment: "Department of Health Sciences",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "1.5",
+    },
+]
+
+export default function AssignmentStudioPage() {
+    const { user } = useAuth()
+
+    const [presetId, setPresetId] = useState<string>("nmtc_moh")
+    const [institution, setInstitution] = useState<string>(
+        user?.institution || "Nursing and Midwifery Training College"
+    )
+    const [department, setDepartment] = useState<string>("Department of Nursing and Midwifery")
+    const [programme, setProgramme] = useState<string>(user?.program || "General Nursing (RGN)")
+    const [level, setLevel] = useState<string>(user?.level ? `Level ${user.level}` : "Level 200")
+    const [courseCode, setCourseCode] = useState<string>("")
+    const [courseTitle, setCourseTitle] = useState<string>("")
+    const [lecturerName, setLecturerName] = useState<string>("")
+    const [submissionDate, setSubmissionDate] = useState<string>(
+        new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" })
+    )
+
+    const [submissionMode, setSubmissionMode] = useState<"INDIVIDUAL" | "GROUP">("INDIVIDUAL")
+    const [studentName, setStudentName] = useState<string>(user?.full_name || "")
+    const [indexNumber, setIndexNumber] = useState<string>("")
+    const [groupName, setGroupName] = useState<string>("Group 1")
+    const [groupMembers, setGroupMembers] = useState<GroupMember[]>([
+        { name: user?.full_name || "", indexNumber: "" },
+        { name: "", indexNumber: "" },
+        { name: "", indexNumber: "" },
+    ])
+
+    const [assignmentType, setAssignmentType] = useState<"ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR">("ESSAY")
+    const [citationStyle, setCitationStyle] = useState<string>("APA 7th Edition")
+    const [fontFamily, setFontFamily] = useState<"Times New Roman" | "Arial">("Times New Roman")
+    const [lineSpacing, setLineSpacing] = useState<"1.5" | "2.0">("1.5")
+    const [wordTarget, setWordTarget] = useState<string>("1200-1500 words")
+
+    const [topic, setTopic] = useState<string>("")
+    const [extraInstructions, setExtraInstructions] = useState<string>("")
+    const [referenceNotes, setReferenceNotes] = useState<string>("")
+
+    const [loading, setLoading] = useState<boolean>(false)
+    const [errorMsg, setErrorMsg] = useState<string>("")
+    const [generatedContent, setGeneratedContent] = useState<string>("")
+    const [copied, setCopied] = useState<boolean>(false)
+
+    const handlePresetChange = (newId: string) => {
+        setPresetId(newId)
+        const found = SCHOOL_PRESETS.find((p) => p.id === newId)
+        if (found) {
+            if (found.institution) setInstitution(found.institution)
+            setDepartment(found.defaultDepartment)
+            setCitationStyle(found.citationStyle)
+            setFontFamily(found.fontFamily)
+            setLineSpacing(found.lineSpacing)
+        }
+    }
+
+    const updateMember = (idx: number, field: keyof GroupMember, val: string) => {
+        setGroupMembers((prev) =>
+            prev.map((m, i) => (i === idx ? { ...m, [field]: val } : m))
+        )
+    }
+
+    const addMemberRow = () => {
+        if (groupMembers.length >= 12) return
+        setGroupMembers((prev) => [...prev, { name: "", indexNumber: "" }])
+    }
+
+    const handleGenerate = async () => {
+        if (!topic.trim()) {
+            setErrorMsg("Enter your assignment question or topic first.")
+            return
+        }
+        setErrorMsg("")
+        setLoading(true)
+        try {
+            const res = await api.post("/academics/assignment-generate/", {
+                preset_id: presetId,
+                institution,
+                department,
+                programme,
+                level,
+                course_code: courseCode,
+                course_title: courseTitle,
+                assignment_type: assignmentType,
+                citation_style: citationStyle,
+                word_target: wordTarget,
+                topic: topic.trim(),
+                extra_instructions: extraInstructions.trim(),
+                reference_notes: referenceNotes.trim(),
+            })
+            const text = String(res.data?.content || "").trim()
+            if (!text) {
+                throw new Error("Empty assignment returned. Please try again.")
+            }
+            setGeneratedContent(text)
+        } catch (err: unknown) {
+            const axiosErr = err as { response?: { data?: { detail?: string; reply?: string } }; message?: string }
+            const msg =
+                axiosErr?.response?.data?.detail ||
+                axiosErr?.response?.data?.reply ||
+                axiosErr?.message ||
+                "Could not generate assignment right now. Please try again."
+            setErrorMsg(msg)
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    const buildCoverMeta = (): AssignmentCoverMeta => ({
+        institution: institution.trim() || "Tertiary Health Institution",
+        department: department.trim() || "Department of Health Sciences",
+        programme: programme.trim() || "General Nursing (RGN)",
+        level: level.trim() || "Level 200",
+        courseCode: courseCode.trim(),
+        courseTitle: courseTitle.trim(),
+        assignmentTitle: topic.trim() || "Academic Assignment",
+        submissionMode,
+        studentName: studentName.trim(),
+        indexNumber: indexNumber.trim(),
+        groupName: groupName.trim(),
+        groupMembers,
+        lecturerName: lecturerName.trim(),
+        submissionDate: submissionDate.trim(),
+        citationStyle,
+        fontFamily,
+        lineSpacing,
+    })
+
+    const handleCopy = async () => {
+        if (!generatedContent) return
+        try {
+            await navigator.clipboard.writeText(generatedContent)
+            setCopied(true)
+            setTimeout(() => setCopied(false), 2000)
+        } catch {
+            // ignore clipboard failure
+        }
+    }
+
+    return (
+        <AppShell>
+            <div className="space-y-5 pb-12">
+                {/* Header Banner */}
+                <div className="rounded-2xl border border-teal-200/80 bg-gradient-to-br from-teal-900 via-teal-800 to-emerald-900 p-5 sm:p-6 text-white shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-100">
+                                Print-Ready Academic Studio
+                            </span>
+                            <h1 className="mt-2 text-xl sm:text-2xl font-extrabold tracking-tight">
+                                School-Compliant Assignment &amp; Care Plan Studio
+                            </h1>
+                            <p className="mt-1 text-xs sm:text-sm text-teal-100/90 max-w-2xl">
+                                Build submission-ready term papers, NANDA care plans, clinical case studies, and seminar briefs with your exact institutional cover page, margins, and APA/Vancouver/Harvard citations.
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap gap-2 text-xs font-semibold">
+                            <span className="rounded-lg bg-white/10 px-3 py-1.5 border border-white/15">
+                                1-Inch Margins • {fontFamily}
+                            </span>
+                            <span className="rounded-lg bg-white/10 px-3 py-1.5 border border-white/15">
+                                PDF • DOCX • PPTX Export
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Main Split Grid: Configuration on Left, Live Cover & Document Preview on Right */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    {/* Left Column: School Rules & Prompt Form */}
+                    <div className="lg:col-span-7 space-y-4">
+                        {/* Card 1: Institutional Cover Page & Formatting Rules */}
+                        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-4">
+                            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                                <div>
+                                    <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                        Step 1 • Cover Page &amp; School Standard
+                                    </span>
+                                    <h2 className="text-base font-bold text-slate-900">
+                                        Institution &amp; Academic Metadata
+                                    </h2>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div className="sm:col-span-2">
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        School / University Formatting Preset
+                                    </label>
+                                    <select
+                                        value={presetId}
+                                        onChange={(e) => handlePresetChange(e.target.value)}
+                                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    >
+                                        {SCHOOL_PRESETS.map((p) => (
+                                            <option key={p.id} value={p.id}>
+                                                {p.label}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Exact Institution Name (Printed on Cover Page)
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={institution}
+                                        onChange={(e) => setInstitution(e.target.value)}
+                                        placeholder="e.g. Holy Family Nursing and Midwifery Training College, Berekum"
+                                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    />
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Faculty / Department
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={department}
+                                        onChange={(e) => setDepartment(e.target.value)}
+                                        placeholder="e.g. Department of General Nursing"
+                                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Programme
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={programme}
+                                        onChange={(e) => setProgramme(e.target.value)}
+                                        placeholder="e.g. B.Sc. Nursing / RGN"
+                                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Level
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={level}
+                                        onChange={(e) => setLevel(e.target.value)}
+                                        placeholder="e.g. Level 200"
+                                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Course Code
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={courseCode}
+                                        onChange={(e) => setCourseCode(e.target.value)}
+                                        placeholder="e.g. NUR 214 / HIT 202"
+                                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Course Title
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={courseTitle}
+                                        onChange={(e) => setCourseTitle(e.target.value)}
+                                        placeholder="e.g. Medical-Surgical Nursing II"
+                                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Lecturer / Preceptor Name
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={lecturerName}
+                                        onChange={(e) => setLecturerName(e.target.value)}
+                                        placeholder="e.g. Mr. Kwame Mensah"
+                                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Submission Date
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={submissionDate}
+                                        onChange={(e) => setSubmissionDate(e.target.value)}
+                                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Individual vs Group Toggle */}
+                            <div className="pt-2 border-t border-slate-100 space-y-3">
+                                <div className="flex items-center justify-between">
+                                    <span className="text-xs font-bold text-slate-700">Submission Type</span>
+                                    <div className="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200">
+                                        <button
+                                            type="button"
+                                            onClick={() => setSubmissionMode("INDIVIDUAL")}
+                                            className={`px-3 py-1 rounded-md text-xs font-bold transition ${
+                                                submissionMode === "INDIVIDUAL"
+                                                    ? "bg-white text-teal-800 shadow-2xs"
+                                                    : "text-slate-600"
+                                            }`}
+                                        >
+                                            Individual
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setSubmissionMode("GROUP")}
+                                            className={`px-3 py-1 rounded-md text-xs font-bold transition ${
+                                                submissionMode === "GROUP"
+                                                    ? "bg-white text-teal-800 shadow-2xs"
+                                                    : "text-slate-600"
+                                            }`}
+                                        >
+                                            Group Work
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {submissionMode === "INDIVIDUAL" ? (
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label className="block text-xs font-bold text-slate-700 mb-1">
+                                                Student Full Name
+                                            </label>
+                                            <input
+                                                type="text"
+                                                value={studentName}
+                                                onChange={(e) => setStudentName(e.target.value)}
+                                                placeholder="Full name as on student ID"
+                                                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-bold text-slate-700 mb-1">
+                                                Index / Student ID Number
+                                            </label>
+                                            <input
+                                                type="text"
+                                                value={indexNumber}
+                                                onChange={(e) => setIndexNumber(e.target.value)}
+                                                placeholder="e.g. COHY/HIM/24/0123"
+                                                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                            />
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <div className="space-y-2.5">
+                                        <div>
+                                            <label className="block text-xs font-bold text-slate-700 mb-1">
+                                                Group Name / Number
+                                            </label>
+                                            <input
+                                                type="text"
+                                                value={groupName}
+                                                onChange={(e) => setGroupName(e.target.value)}
+                                                placeholder="e.g. Group 4 — Ward B"
+                                                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                            />
+                                        </div>
+                                        <div className="space-y-2">
+                                            {groupMembers.map((m, idx) => (
+                                                <div key={idx} className="grid grid-cols-12 gap-2">
+                                                    <input
+                                                        type="text"
+                                                        value={m.name}
+                                                        onChange={(e) => updateMember(idx, "name", e.target.value)}
+                                                        placeholder={`Member ${idx + 1} Full Name`}
+                                                        className="col-span-7 rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                                    />
+                                                    <input
+                                                        type="text"
+                                                        value={m.indexNumber}
+                                                        onChange={(e) => updateMember(idx, "indexNumber", e.target.value)}
+                                                        placeholder="Index No."
+                                                        className="col-span-5 rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                                    />
+                                                </div>
+                                            ))}
+                                            {groupMembers.length < 12 && (
+                                                <button
+                                                    type="button"
+                                                    onClick={addMemberRow}
+                                                    className="text-xs font-bold text-teal-700 hover:text-teal-900"
+                                                >
+                                                    + Add Another Group Member
+                                                </button>
+                                            )}
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* Typography & Citation Rules */}
+                            <div className="pt-2 border-t border-slate-100 grid grid-cols-3 gap-2.5">
+                                <div>
+                                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                                        Citation Style
+                                    </label>
+                                    <select
+                                        value={citationStyle}
+                                        onChange={(e) => setCitationStyle(e.target.value)}
+                                        className="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    >
+                                        <option value="APA 7th Edition">APA 7th Ed.</option>
+                                        <option value="Vancouver Style">Vancouver</option>
+                                        <option value="Harvard Style">Harvard</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                                        Font Standard
+                                    </label>
+                                    <select
+                                        value={fontFamily}
+                                        onChange={(e) => setFontFamily(e.target.value as "Times New Roman" | "Arial")}
+                                        className="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    >
+                                        <option value="Times New Roman">Times New Roman 12pt</option>
+                                        <option value="Arial">Arial 12pt</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                                        Line Spacing
+                                    </label>
+                                    <select
+                                        value={lineSpacing}
+                                        onChange={(e) => setLineSpacing(e.target.value as "1.5" | "2.0")}
+                                        className="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    >
+                                        <option value="1.5">1.5 Spacing</option>
+                                        <option value="2.0">Double (2.0)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Card 2: Assignment Template & Question */}
+                        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-4">
+                            <div className="border-b border-slate-100 pb-3">
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                    Step 2 • Template &amp; Assignment Prompt
+                                </span>
+                                <h2 className="text-base font-bold text-slate-900">
+                                    Select Format &amp; Enter Question
+                                </h2>
+                            </div>
+
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                {[
+                                    { id: "ESSAY", label: "Term Paper / Essay" },
+                                    { id: "CARE_PLAN", label: "NANDA Care Plan" },
+                                    { id: "CASE_STUDY", label: "Clinical Case Study" },
+                                    { id: "SEMINAR", label: "Seminar Brief" },
+                                ].map((t) => (
+                                    <button
+                                        key={t.id}
+                                        type="button"
+                                        onClick={() =>
+                                            setAssignmentType(t.id as "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR")
+                                        }
+                                        className={`rounded-xl border px-2.5 py-2.5 text-xs font-bold text-center transition ${
+                                            assignmentType === t.id
+                                                ? "border-teal-700 bg-teal-50 text-teal-900 shadow-2xs"
+                                                : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-white"
+                                        }`}
+                                    >
+                                        {t.label}
+                                    </button>
+                                ))}
+                            </div>
+
+                            <div>
+                                <label className="block text-xs font-bold text-slate-700 mb-1">
+                                    Assignment Question / Topic *
+                                </label>
+                                <textarea
+                                    rows={3}
+                                    value={topic}
+                                    onChange={(e) => setTopic(e.target.value)}
+                                    placeholder="Paste the exact assignment question or topic given by your lecturer..."
+                                    className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                />
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Target Word Count / Depth
+                                    </label>
+                                    <select
+                                        value={wordTarget}
+                                        onChange={(e) => setWordTarget(e.target.value)}
+                                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    >
+                                        <option value="800-1000 words (Concise)">800–1,000 words (Short Brief)</option>
+                                        <option value="1200-1500 words">1,200–1,500 words (Standard)</option>
+                                        <option value="1800-2500 words (Comprehensive)">1,800–2,500 words (In-Depth)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Lecturer Rubric / Specific Instructions (Optional)
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={extraInstructions}
+                                        onChange={(e) => setExtraInstructions(e.target.value)}
+                                        placeholder="e.g. Include at least 5 references from 2020–2026"
+                                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label className="block text-xs font-bold text-slate-700 mb-1">
+                                    Paste Lecture Notes / Patient Vitals / Source Handout (Optional)
+                                </label>
+                                <textarea
+                                    rows={3}
+                                    value={referenceNotes}
+                                    onChange={(e) => setReferenceNotes(e.target.value)}
+                                    placeholder="Optional: paste any class handout points, case vitals, or specific readings you want woven into the paper..."
+                                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                />
+                            </div>
+
+                            {errorMsg && (
+                                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-800">
+                                    {errorMsg}
+                                </div>
+                            )}
+
+                            <button
+                                type="button"
+                                onClick={handleGenerate}
+                                disabled={loading}
+                                className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 px-4 py-3 text-sm font-extrabold text-white shadow-sm transition cursor-pointer"
+                            >
+                                {loading
+                                    ? "Formatting & Writing Academic Paper..."
+                                    : "Generate Print-Ready Assignment →"}
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Right Column: Live Institutional Cover Preview & Export Suite */}
+                    <div className="lg:col-span-5 space-y-4">
+                        {/* Live Cover Page Mockup */}
+                        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
+                            <div className="flex items-center justify-between">
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                    Live Cover Page Preview
+                                </span>
+                                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
+                                    A4 • 1&quot; Margins
+                                </span>
+                            </div>
+
+                            <div
+                                className="rounded-xl border border-slate-300 bg-slate-50/70 p-5 text-center space-y-2.5"
+                                style={{ fontFamily: fontFamily === "Times New Roman" ? "Georgia, serif" : "sans-serif" }}
+                            >
+                                <p className="text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-900">
+                                    {institution || "INSTITUTION NAME"}
+                                </p>
+                                <p className="text-[11px] sm:text-xs font-semibold uppercase text-slate-700">
+                                    {department || "FACULTY / DEPARTMENT"}
+                                </p>
+                                <p className="text-[11px] text-slate-600">
+                                    {programme} ({level})
+                                </p>
+
+                                <div className="my-3 border-y border-slate-300 py-3 space-y-1.5">
+                                    <p className="text-xs font-bold uppercase text-slate-900">
+                                        {[courseCode, courseTitle].filter(Boolean).join(": ") || "COURSE CODE & TITLE"}
+                                    </p>
+                                    <p className="text-xs sm:text-sm font-bold text-slate-800">
+                                        {topic.trim() || "Your Assignment Question / Title Appears Here"}
+                                    </p>
+                                </div>
+
+                                <div className="text-left text-[11px] text-slate-700 space-y-1 pt-1">
+                                    {submissionMode === "GROUP" ? (
+                                        <>
+                                            <p>
+                                                <strong>Group:</strong> {groupName || "Group 1"}
+                                            </p>
+                                            <p>
+                                                <strong>Members:</strong>{" "}
+                                                {groupMembers
+                                                    .filter((m) => m.name.trim())
+                                                    .map((m) => `${m.name}${m.indexNumber ? ` (${m.indexNumber})` : ""}`)
+                                                    .join(", ") || "Add group members on the left"}
+                                            </p>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <p>
+                                                <strong>Student:</strong> {studentName || "Your Full Name"}
+                                            </p>
+                                            <p>
+                                                <strong>Index No:</strong> {indexNumber || "Your Index Number"}
+                                            </p>
+                                        </>
+                                    )}
+                                    <p>
+                                        <strong>Lecturer:</strong> {lecturerName || "Lecturer / Preceptor"}
+                                    </p>
+                                    <p>
+                                        <strong>Format:</strong> {citationStyle} • {lineSpacing} spacing
+                                    </p>
+                                    <p>
+                                        <strong>Date:</strong> {submissionDate}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Generated Document & Print Export Actions */}
+                        {generatedContent && (
+                            <div className="rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
+                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                                    <div>
+                                        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+                                            Ready to Print &amp; Submit
+                                        </span>
+                                        <h3 className="text-sm font-bold text-slate-900">
+                                            Download Formatted Files
+                                        </h3>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={handleCopy}
+                                        className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700"
+                                    >
+                                        {copied ? "Copied!" : "Copy Text"}
+                                    </button>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => exportAssignmentPdf(buildCoverMeta(), generatedContent)}
+                                        className="rounded-xl bg-rose-600 hover:bg-rose-700 px-3 py-2.5 text-xs font-extrabold text-white shadow-2xs cursor-pointer"
+                                    >
+                                        Download Print PDF
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => exportAssignmentDocx(buildCoverMeta(), generatedContent)}
+                                        className="rounded-xl bg-blue-700 hover:bg-blue-800 px-3 py-2.5 text-xs font-extrabold text-white shadow-2xs cursor-pointer"
+                                    >
+                                        Download Word (.docx)
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => exportAssignmentPptx(buildCoverMeta(), generatedContent)}
+                                        className="rounded-xl bg-amber-600 hover:bg-amber-700 px-3 py-2.5 text-xs font-extrabold text-white shadow-2xs cursor-pointer"
+                                    >
+                                        Seminar Slides (.pptx)
+                                    </button>
+                                </div>
+
+                                <div className="max-h-[420px] overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
+                                    {generatedContent}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
+        </AppShell>
+    )
+}

@@ -13,6 +13,7 @@ import StudyPlannerPage from "./pages/StudyPlannerPage"
 import CbtSimulatorPage from "./pages/CbtSimulatorPage"
 import TheoryPracticalPage from "./pages/TheoryPracticalPage"
 import AiTutorPage from "./pages/AiTutorPage"
+import AssignmentStudioPage from "./pages/AssignmentStudioPage"
 import AppContactPage from "./pages/AppContactPage"
 import AppHelpPage from "./pages/AppHelpPage"
 import CarePlanDetailPage from "./pages/CarePlanDetailPage"
@@ -109,6 +110,14 @@ export default function App() {
           <ProtectedRoute>
             <PaywallGate feature="CBT Examination Simulator" description="Timed nursing & midwifery CBT practice exams with flagging and rationales.">
               <CbtSimulatorPage />
+            </PaywallGate>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/assignments" element={
+          <ProtectedRoute>
+            <PaywallGate feature="Assignment & Academic Studio" description="Generate print-ready term papers, NANDA care plans, and clinical case studies formatted to your school's exact cover page and citation standards.">
+              <AssignmentStudioPage />
             </PaywallGate>
           </ProtectedRoute>
         } />

@@ -50,6 +50,7 @@ const sidebarGroups: Array<{ title: string; items: NavItem[] }> = [
             { label: "CBT Simulator", to: "/cbt-simulator", icon: <SimulatorIcon /> },
             { label: "Theory & Practical", to: "/theory-practical", icon: <TheoryOsceIcon /> },
             { label: "AI Tutor", to: "/ai-tutor", icon: <TutorIcon /> },
+            { label: "Assignment Studio", to: "/assignments", icon: <CarePlansIcon /> },
             { label: "Smart Revision", to: "/revision", icon: <RevisionIcon /> },
         ],
     },
