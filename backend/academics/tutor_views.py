@@ -1,3 +1,4 @@
+from academics.ghana_health_institutions import GHANA_HEALTH_INSTITUTIONS_KB
 from django.db import models
 import logging
 import json
@@ -118,7 +119,7 @@ def _call_live_llm(
         "frequency_penalty": 0.45,
         "presence_penalty": 0.25,
         "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT + "\n" + "STRICT FACTUAL GROUNDING & ANTI-HALLUCINATION RULES:\n- Never guess or invent Ghanaian regions, towns, college admissions details, tuition/fees, or institution program lists.\n- Never state unverified facts about specific colleges or hospitals as certainty (for example, do not guess regional locations or program lists for any health training college unless explicitly verified in trusted context).\n- If asked about a specific college, school, or institution whose verified official details are not in your prompt/context, say clearly that you do not have verified official details for that institution and advise checking the institution's official source or Ghana Tertiary Education / N&MC channels.\n- Keep clinical, science, and nursing explanations accurate, concise, and grounded in established principles.\n"},
+            {"role": "system", "content": SYSTEM_PROMPT + "\n" + GHANA_HEALTH_INSTITUTIONS_KBs official source or Ghana Tertiary Education / N&MC channels.\n- Keep clinical, science, and nursing explanations accurate, concise, and grounded in established principles.\n"},
             *[{"role": ("assistant" if m.get("role") == "assistant" else "user"), "content": str(m.get("content") or "")[:1200]} for m in (history or [])[-6:] if str(m.get("content") or "").strip()],
             {"role": "user", "content": user_prompt},
         ],

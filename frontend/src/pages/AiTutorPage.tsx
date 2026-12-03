@@ -1528,6 +1528,43 @@ export default function AiTutorPage() {
                 {/* Conversation Thread & Composer */}
                 <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4 shadow-xs">
                     <div className="space-y-4">
+                        {messages.length === 0 && (
+                            <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-4 sm:p-5 space-y-3">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <span className="inline-flex items-center rounded-full bg-emerald-700 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                                            Ready When You Are
+                                        </span>
+                                        <h3 className="mt-1.5 text-base font-extrabold text-slate-900">
+                                            {executiveMode
+                                                ? "Personal Executive AI & Clinical Super-Assistant"
+                                                : "NursifyGH AI Study Tutor & School Guide"}
+                                        </h3>
+                                        <p className="text-xs text-slate-600">
+                                            Tap any starter prompt below or type, speak, or snap a question photo to begin.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    {[
+                                        "Tell me about College of Health, Yamfo and its 7 B.Sc. programmes",
+                                        "List major accredited Nursing & Midwifery Training Colleges in Ghana",
+                                        "Priority nursing interventions for severe pre-eclampsia",
+                                        "Step-by-step IV drip rate & paediatric dosage formulas",
+                                    ].map((chip) => (
+                                        <button
+                                            key={chip}
+                                            type="button"
+                                            onClick={() => setPrompt(chip)}
+                                            className="text-left rounded-xl border border-emerald-200 bg-white hover:bg-emerald-50 hover:border-emerald-400 px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition-colors flex items-center justify-between gap-2 shadow-2xs"
+                                        >
+                                            <span>{chip}</span>
+                                            <span className="text-emerald-700 font-bold shrink-0">→</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                         {messages.map((m) => {
                             const isSaved = deptPearls.some((p) => p.content === m.content)
                             const isSpeakingThis = speakingMsgId === m.id

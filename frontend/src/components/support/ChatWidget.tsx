@@ -620,6 +620,51 @@ useEffect(() => {
                     </div>
 
                     <div className="flex-1 min-h-0 p-4 overflow-y-auto bg-surface-subtle space-y-5">
+                        {messages.length === 0 && (
+                            <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-4 shadow-xs space-y-3">
+                                <div className="flex items-center gap-2.5">
+                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-white text-xs font-extrabold shadow-xs">
+                                        AI
+                                    </span>
+                                    <div>
+                                        <h3 className="text-sm font-extrabold text-slate-900">
+                                            {isAuthenticatedStudent ? "NursifyGH AI Clinical Mentor" : "Ask Nursify AI Anything"}
+                                        </h3>
+                                        <p className="text-[11px] text-slate-600">
+                                            {isAuthenticatedStudent
+                                                ? "Tap a quick prompt below or ask your own clinical, school, or exam question."
+                                                : "Explore Ghana health colleges, N&MC programmes, past questions & study tools."}
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className="grid grid-cols-1 gap-1.5">
+                                    {(isAuthenticatedStudent
+                                        ? [
+                                              "Explain priority interventions for severe pre-eclampsia",
+                                              "Tell me about College of Health, Yamfo & its programmes",
+                                              "List accredited Nursing & Midwifery colleges in Ghana",
+                                              "Build a NANDA-I care plan for severe malaria",
+                                          ]
+                                        : [
+                                              "Tell me about College of Health, Yamfo & its programmes",
+                                              "Which Nursing & Midwifery colleges are in Ghana?",
+                                              "What 6 N&MC programmes does NursifyGH support?",
+                                              "How do I start free & install NursifyGH on my phone?",
+                                          ]
+                                    ).map((chip) => (
+                                        <button
+                                            key={chip}
+                                            type="button"
+                                            onClick={() => sendMessage(chip)}
+                                            className="w-full text-left rounded-xl border border-emerald-200/90 bg-white hover:bg-emerald-50 hover:border-emerald-400 px-3 py-2 text-xs font-semibold text-slate-800 transition-colors flex items-center justify-between gap-2 shadow-2xs"
+                                        >
+                                            <span>{chip}</span>
+                                            <span className="text-brand-700 font-bold shrink-0">→</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                         {messages.map((msg) => (
                             <div key={msg.id} className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"}`}>
                                 <div
