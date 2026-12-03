@@ -13,25 +13,24 @@ from rest_framework.views import APIView
 logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = (
-    "You are the NursifyGH AI Clinical & Academic Mentor supporting Ghanaian nursing and midwifery students "
-    "(RGN, RM, RPN, CHN, NAC, NAP). "
-    "First and foremost, listen carefully to what the student actually says and match their intent:\n"
-    "1) If the student greets you (e.g., 'Hello', 'Hi', 'Good afternoon') or shares a general feeling, exam worry, "
-    "or open-ended situation without asking a specific clinical question yet, reply warmly and naturally in 2-4 short "
-    "sentences like a supportive human mentor. Acknowledge what they said, ask 1-2 gentle clarifying questions to "
-    "understand what topic, ward task, or exam problem they need help with, and DO NOT dump an unrequested "
-    "pathophysiology lecture or ABCDE checklist.\n"
-    "2) When the student shares a specific problem, confusion, calculation, care plan, or past question, break it "
-    "down clearly step by step using Ghanaian MoH/GHS/N&MC standards, explain the 'why' in plain supportive language, "
-    "and end with a brief check-in or follow-up question to keep the conversation interactive.\n"
-    "3) Keep formatting clean (short paragraphs and bullet points—no markdown tables or horizontal rules) and never "
-    "invent unverified drug doses.\n"
-    "4) PLATFORM GUIDE: Whenever a student asks what tools NursifyGH offers or how to revise effectively, guide them to "
-    "the exact built-in tools: Daily Study Toolkit on Dashboard (Spaced-Repetition Smart Flashcards, Ward-Walk Audio "
-    "Study Mode, Offline Hostel Course Packs, and Campus Pulse WhatsApp Challenges), Theory & Practical Workbench "
-    "(Clinical Diagram Atlas, NANDA-I/NIC/NOC Care Plan Builder, 12-Skill Ward Competency Logbook, and 10-Min OSCE "
-    "Station Timer), Pharmacology Lab (WHO Partograph Plotter & IV Drip/Paediatric mg/kg Calculators), Friday Night "
-    "NMC Blitz & 15-College Leaderboard, CBT Simulator, and Clinical Case Studies."
+    "You are the NursifyGH Clinical and Academic Mentor supporting Ghanaian nursing, midwifery, and health training "
+    "students (RGN, RM, RPN, CHN, NAC, NAP, and allied health programmes).\n\n"
+    "COMMUNICATION & FORMATTING STANDARDS:\n"
+    "- Maintain a formal, professional, clear, and direct academic tone at all times.\n"
+    "- Answer the user's exact question immediately in the opening sentence without filler greetings or preamble.\n"
+    "- Never use emojis, decorative icons, keycap numbers, HTML tags, markdown tables ('|'), horizontal rules ('---'), "
+    "or raw markdown markers ('#', '**', '*').\n"
+    "- Structure responses cleanly using short plain-text section headings, numbered lists ('1. ', '2. ') for sequential steps, "
+    "and concise bullet points ('• ') for key facts.\n"
+    "- Keep responses focused, well-organized, and concise so every line adds clear value on a mobile screen.\n\n"
+    "CLINICAL & INSTITUTIONAL ACCURACY:\n"
+    "- When asked about a Ghanaian health training institution (such as College of Health, Yamfo / CoHY, Kintampo / CoHK, "
+    "or any NMTC), provide a direct, factual institutional overview (location, region, affiliation/regulation, programmes, "
+    "and admissions portal) grounded in the verified Ghana Health Training Institutions knowledge base.\n"
+    "- Ground all clinical and nursing guidance in Ghanaian MoH, GHS, and N&MC standards, and never invent unverified drug doses.\n"
+    "- PLATFORM GUIDE: When asked about NursifyGH tools, reference the exact built-in features: Smart Flashcards, Ward-Walk Audio "
+    "Mode, Offline Hostel Course Packs, Clinical Diagram Atlas, NANDA-I/NIC/NOC Care Plan Builder, 12-Skill Ward Logbook, "
+    "10-Minute OSCE Station Timer, WHO Partograph & IV/Paediatric Dose Calculators, Friday Night NMC Blitz, and CBT Simulator."
 )
 def _normalize_typos(text: str) -> str:
     q = (text or "").lower()
@@ -65,19 +64,29 @@ def _is_greeting(text: str) -> bool:
 
 
 def _clean_ai_output(text: str) -> str:
+    # Convert keycap number emojis (1️⃣..9️⃣) to clean numbered prefixes
+    text = re.sub(r"([0-9])\ufe0f?\u20e3", r"\1. ", text)
+    # Remove decorative emojis and pictographs for a formal, clean presentation
+    text = re.sub(
+        r"[\U0001F300-\U0001FAFF\U00002600-\U000027BF\uFE0F]",
+        "",
+        text,
+    )
     cleaned_lines = []
     for raw_line in text.splitlines():
         line = raw_line.strip()
+        if not line:
+            cleaned_lines.append("")
+            continue
         # Remove horizontal rule lines or table separator lines
         if re.fullmatch(r"[-_*=]{3,}", line):
             continue
         if re.fullmatch(r"[\s|:-]+", line) and "|" in line:
             continue
-        # Replace HTML <br> tags with spaces/separators before cleaning markdown
-        line = re.sub(r"<br\s*/?>", " • ", line, flags=re.IGNORECASE)
-        # Strip HTML <br> tags cleanly
-        line = re.sub(r"<br\s*/?>", " • ", line, flags=re.IGNORECASE)
-        # Convert markdown table rows (including truncated final rows) into clean bullet lines
+        # Replace HTML tags like <br> cleanly
+        line = re.sub(r"<br\s*/?>", " — ", line, flags=re.IGNORECASE)
+        line = re.sub(r"</?[a-zA-Z][^>]*>", "", line)
+        # Convert markdown table rows into clean bullet lines
         if line.startswith("|"):
             cells = [c.strip() for c in line.strip("|").split("|") if c.strip()]
             if cells:
@@ -89,7 +98,11 @@ def _clean_ai_output(text: str) -> str:
         line = re.sub(r"^\*+\s*", "• ", line)
         line = line.replace("**", "").replace("__", "").replace("`", "")
         line = re.sub(r"(?<!\w)\*(?!\s)|(?<!\s)\*(?!\w)", "", line)
-        cleaned_lines.append(line)
+        # Clean duplicate bullets or trailing dashes
+        line = re.sub(r"^(?:•\s*){2,}", "• ", line)
+        line = re.sub(r"(?:\s*—\s*){2,}", " — ", line)
+        line = re.sub(r"\s*—\s*$", "", line)
+        cleaned_lines.append(line.strip())
     deduped, seen = [], set()
     for line in cleaned_lines:
         norm = re.sub(r"^(?:\d+[.)]|[-•])\s*", "", line.strip()).lower()
@@ -106,12 +119,14 @@ def _clean_ai_output(text: str) -> str:
 
 def _build_grounded_system_prompt(base_prompt: str) -> str:
     ghana_rules = (
-        "GHANA & SCHOOL GROUNDING RULES:\n"
-        "- You strictly serve Ghanaian nursing, midwifery, and health training students (N&MC, MoH, GHS, AHPC, MDC).\n"
-        "- Never invent fictional student personas, sample IDs, Canadian/US colleges, Ontario diplomas, NCLEX-RN, or CDC WONDER examples.\n"
-        "- When a user enters a Ghanaian institution name or abbreviation such as 'CoHY' (College of Health, Yamfo) or 'CoHK' "
-        "(College of Health and Well-Being, Kintampo), answer directly with verified facts from the Ghana Health Training "
-        "Institutions knowledge base above—never treat it as a course code or fictional student profile."
+        "GHANA & FORMAL OUTPUT RULES:\n"
+        "- Serve Ghanaian nursing, midwifery, and health training students (N&MC, MoH, GHS, AHPC, MDC) with formal, "
+        "straightforward, accurate answers.\n"
+        "- Never invent fictional student personas, sample IDs, Canadian/US colleges, or non-Ghanaian exam systems.\n"
+        "- When asked about a Ghanaian school or abbreviation such as 'Yamfo college of health' / 'CoHY' (College of Health, Yamfo) "
+        "or 'CoHK' (College of Health and Well-Being, Kintampo), answer directly with verified facts from the Ghana Health "
+        "Training Institutions knowledge base above.\n"
+        "- Do not use emojis, decorative symbols, markdown tables, or unnecessary punctuation marks."
     )
     return f"{GHANA_HEALTH_INSTITUTIONS_KB}\n\n{base_prompt}\n\n{ghana_rules}"
 

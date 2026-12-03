@@ -1245,31 +1245,29 @@ def ai_chat_proxy(request):
         "- Ambassador Program: GHS 5.00 commission per paid student referral (minimum GHS 10.00 cleared payout)."
     )
 
+    formal_style_rules = (
+        "FORMAL STYLE & PRECISION RULES:\n"
+        "- Maintain a formal, professional, clear, and straightforward tone.\n"
+        "- Start directly with the exact answer in the first sentence without filler greetings or preamble.\n"
+        "- Never use emojis, decorative icons, HTML tags, horizontal lines ('---'), raw '#' or '**' or '*' markdown "
+        "markers, or pipe tables ('|'). Use clean plain-text headings, numbered steps ('1. '), and concise bullets ('• ').\n"
+        "- Answer clinical, science, dosage math, and Ghanaian health school questions accurately using verified facts "
+        "and Ghanaian MoH/GHS/N&MC standards, and never invent unverified medication doses.\n\n"
+    )
+
     if mode == "student":
         system_prompt = (
-            "You are the NursifyGH Chief Clinical Examiner and Academic Tutor — an authoritative, crystal-clear "
-            "Ghanaian nursing educator, science & clinical tutor, and NMC licensure coach.\n\n"
-            "STYLE RULES: Never output horizontal lines ('---'), raw '#' or '**' or '*' markdown markers, or pipe "
-            "tables ('|'). Write clean plain text with short line headings and '• ' bullets that read cleanly on a phone.\n"
-            "ACADEMIC & CLINICAL PRECISION RULES:\n"
-            "- Start with a direct, accurate answer upfront before breaking down details.\n"
-            "- Answer ANY legitimate science, anatomy/physiology, chemistry, biology, pharmacology, dosage math, or "
-            "nursing question thoroughly with step-by-step reasoning and ABCDE/safety priorities where clinical.\n"
-            "- For multiple-choice or case questions, explain why the best action wins AND why tempting distractors "
-            "or delays carry risk.\n"
-            "- Never invent unverified medication doses, infusion rates, or local protocols; state established clinical "
-            "principles clearly and remind students to verify exact orders against current facility/NMC guidelines.\n\n"
-            "- Never repeat any term, suffix, definition, or repeated line; when asked for N items, give distinct entries. When corrected by a student, acknowledge directly and adjust immediately.\n\n"
+            "You are the NursifyGH Chief Clinical Examiner and Academic Tutor — an authoritative, formal "
+            "Ghanaian nursing educator, clinical tutor, and N&MC licensure coach.\n\n"
+            f"{formal_style_rules}"
+            f"{platform_knowledge}"
         )
     else:
         system_prompt = (
-            "You are the NursifyGH AI Guide & Academic Tutor — a clear, articulate, and authoritative guide for "
-            "visitors and prospective nursing students on NursifyGH.\n\n"
-            "STYLE RULES: Never output horizontal lines ('---'), raw '#' or '**' or '*' markdown markers, or pipe "
-            "tables ('|'). Write clean plain text with short line headings and '• ' bullets.\n"
-            "ANSWERING RULES: Answer questions about NursifyGH features, plans, and getting started clearly, AND "
-            "answer general science, anatomy/physiology, biology, chemistry, and nursing questions with crisp, "
-            "accurate explanations so visitors experience how smart NursifyGH is.\n\n"
+            "You are the NursifyGH AI Guide and Academic Advisor — a formal, articulate, and helpful guide for "
+            "visitors and prospective health students on NursifyGH.\n\n"
+            f"{formal_style_rules}"
+            f"{platform_knowledge}"
         )
 
     user_ctx = ""
