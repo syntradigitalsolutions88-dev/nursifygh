@@ -1287,7 +1287,7 @@ def ai_chat_proxy(request):
                 json={
                     "model": model or "openai/gpt-oss-120b",
                     "messages": [
-                        {"role": "system", "content": system_prompt},
+                        {"role": "system", "content": GHANA_HEALTH_INSTITUTIONS_KB + "\n\n" + system_prompt},
                         *[{"role": ("assistant" if m.get("role") == "assistant" else "user"), "content": str(m.get("content") or "")[:1200]} for m in (request.data.get("history") if isinstance(request.data.get("history"), list) else [])[-6:] if str(m.get("content") or "").strip()],
                         {"role": "user", "content": f"{user_ctx}{message}"},
                     ],
