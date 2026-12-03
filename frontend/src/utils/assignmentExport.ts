@@ -1,6 +1,6 @@
 // Print-ready Institutional Assignment Exporter (.pdf, .docx, .pptx)
-// Generates formal university/health-college cover pages (including school crest/logo),
-// typography, margins, and citations with 0 MB server storage.
+// Renders formal cover pages (with optional school crest), structured tables for NANDA Care Plans
+// and Clinical Drug Studies, institutional typography/margins, and citations with 0 MB server storage.
 
 import { exportAsPptx } from "./documentExport"
 
@@ -30,6 +30,12 @@ export interface AssignmentCoverMeta {
     crestDataUrl?: string
 }
 
+type DocBlock =
+    | { kind: "heading"; text: string }
+    | { kind: "bullet"; text: string }
+    | { kind: "paragraph"; text: string }
+    | { kind: "table"; headers: string[]; rows: string[][] }
+
 function sanitizeFile(raw: string): string {
     const clean = (raw || "NursifyGH_Assignment")
         .replace(/[^a-zA-Z0-9\s_-]/g, "")
@@ -55,6 +61,66 @@ function stripMd(line: string): string {
         .replace(/__(.*?)__/g, "$1")
         .replace(/`([^`]+)`/g, "$1")
         .trim()
+}
+
+function isSeparatorRow(cells: string[]): boolean {
+    return cells.every((c) => /^[:\-\s]+$/.test(c.trim()) && c.trim().length > 0)
+}
+
+function splitPipeRow(line: string): string[] {
+    const raw = line.trim().replace(/^\|/, "").replace(/\|$/, "")
+    return raw.split("|").map((c) => stripMd(c))
+}
+
+function parseMarkdownBlocks(markdown: string): DocBlock[] {
+    const blocks: DocBlock[] = []
+    const lines = markdown.split(/\r?\n/)
+    let i = 0
+
+    while (i < lines.length) {
+        const trimmed = lines[i].trim()
+        if (!trimmed) {
+            i++
+            continue
+        }
+
+        // Detect Markdown pipe table block
+        if (trimmed.includes("|") && splitPipeRow(trimmed).length >= 2) {
+            const tableRows: string[][] = []
+            while (i < lines.length) {
+                const cur = lines[i].trim()
+                if (!cur.includes("|")) break
+                const cells = splitPipeRow(cur)
+                if (cells.length >= 2 && !isSeparatorRow(cells)) {
+                    tableRows.push(cells)
+                }
+                i++
+            }
+            if (tableRows.length >= 1) {
+                const colCount = Math.max(...tableRows.map((r) => r.length))
+                const padRow = (r: string[]) => {
+                    const copy = [...r]
+                    while (copy.length < colCount) copy.push("")
+                    return copy.slice(0, colCount)
+                }
+                const headers = padRow(tableRows[0])
+                const dataRows = tableRows.slice(1).map(padRow)
+                blocks.push({ kind: "table", headers, rows: dataRows })
+            }
+            continue
+        }
+
+        if (/^#{1,4}\s+/.test(trimmed) || (/^\*\*.*\*\*$/.test(trimmed) && trimmed.length < 95)) {
+            blocks.push({ kind: "heading", text: stripMd(trimmed) })
+        } else if (/^[-*•]\s+/.test(trimmed)) {
+            blocks.push({ kind: "bullet", text: stripMd(trimmed.replace(/^[-*•]\s+/, "")) })
+        } else {
+            blocks.push({ kind: "paragraph", text: stripMd(trimmed) })
+        }
+        i++
+    }
+
+    return blocks
 }
 
 function triggerDownload(blob: Blob, filename: string) {
@@ -163,7 +229,6 @@ function decodeJpegDataUrl(dataUrl?: string): { bytes: Uint8Array; width: number
         for (let i = 0; i < binary.length; i++) {
             bytes[i] = binary.charCodeAt(i)
         }
-        // Parse SOF0/SOF2 marker (0xFFC0 / 0xFFC2) for exact pixel dimensions
         let width = 240
         let height = 240
         let i = 2
@@ -231,7 +296,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     const isSerif = meta.fontFamily === "Times New Roman"
     const regFont = isSerif ? "Times-Roman" : "Helvetica"
     const boldFont = isSerif ? "Times-Bold" : "Helvetica-Bold"
-    const lineStep = meta.lineSpacing === "2.0" ? 21 : 17
+    const lineStep = meta.lineSpacing === "2.0" ? 20 : 16.5
     const jpeg = decodeJpegDataUrl(meta.crestDataUrl)
 
     // Page 1: Formal Institutional Cover Page
@@ -257,19 +322,11 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     centerLine(`${meta.programme} (${meta.level})`, cy, false, 11)
     coverOps.push("ET")
 
-    // Embed centered crest/logo if provided
-    let imgW = 0
-    let imgH = 0
     if (jpeg) {
         const maxSide = 86
         const aspect = jpeg.width / jpeg.height
-        if (aspect >= 1) {
-            imgW = maxSide
-            imgH = maxSide / aspect
-        } else {
-            imgH = maxSide
-            imgW = maxSide * aspect
-        }
+        const imgW = aspect >= 1 ? maxSide : maxSide * aspect
+        const imgH = aspect >= 1 ? maxSide / aspect : maxSide
         const imgX = (595 - imgW) / 2
         const imgY = cy - imgH - 8
         coverOps.push(`q ${imgW.toFixed(1)} 0 0 ${imgH.toFixed(1)} ${imgX.toFixed(1)} ${imgY.toFixed(1)} cm /Im1 Do Q`)
@@ -324,53 +381,156 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     }
     coverOps.push("ET")
 
-    // Body Pages
-    const formatted: Array<{ text: string; bold: boolean }> = [
-        { text: meta.assignmentTitle.toUpperCase(), bold: true },
-        { text: "", bold: false },
-    ]
-    for (const raw of bodyMarkdown.split(/\r?\n/)) {
-        const trimmed = raw.trim()
-        if (!trimmed) {
-            formatted.push({ text: "", bold: false })
+    // Build body pages with full structured table rendering
+    const blocks = parseMarkdownBlocks(bodyMarkdown)
+    const bodyPageOps: string[][] = []
+    let curOps: string[] = []
+    let y = 768
+    const leftMargin = 54
+    const contentWidth = 487 // 595 - 2*54
+    const bottomLimit = 68
+
+    const startNewBodyPage = () => {
+        if (curOps.length > 0) {
+            bodyPageOps.push(curOps)
+        }
+        curOps = []
+        y = 768
+    }
+
+    startNewBodyPage()
+
+    // Title banner on first body page
+    curOps.push("BT")
+    for (const tLine of wrapLines(meta.assignmentTitle.toUpperCase(), 62)) {
+        curOps.push(`/F2 12 Tf 1 0 0 1 ${leftMargin} ${y.toFixed(1)} Tm (${escapePdf(tLine)}) Tj`)
+        y -= 18
+    }
+    y -= 8
+    curOps.push("ET")
+
+    for (const blk of blocks) {
+        if (blk.kind === "table") {
+            const cols = Math.max(1, blk.headers.length)
+            const colW = contentWidth / cols
+            const maxCharsPerCell = Math.max(10, Math.floor((colW - 10) / 5.2))
+            const cellLineH = 11.5
+            const padV = 6
+
+            const renderRow = (cells: string[], isHeader: boolean) => {
+                const wrappedCells = cells.map((c) => wrapLines(c || "-", maxCharsPerCell))
+                const maxLines = Math.max(1, ...wrappedCells.map((wc) => wc.length))
+                const rowH = maxLines * cellLineH + padV * 2
+
+                if (y - rowH < bottomLimit) {
+                    startNewBodyPage()
+                    if (isHeader === false && blk.headers.length > 0) {
+                        // Repeat header on continued page
+                        const hWrapped = blk.headers.map((c) => wrapLines(c || "-", maxCharsPerCell))
+                        const hLines = Math.max(1, ...hWrapped.map((wc) => wc.length))
+                        const hRowH = hLines * cellLineH + padV * 2
+                        drawSinglePdfRow(curOps, hWrapped, hRowH, leftMargin, y, colW, cellLineH, padV, true)
+                        y -= hRowH
+                    }
+                }
+                drawSinglePdfRow(curOps, wrappedCells, rowH, leftMargin, y, colW, cellLineH, padV, isHeader)
+                y -= rowH
+            }
+
+            const drawSinglePdfRow = (
+                ops: string[],
+                wrappedCells: string[][],
+                rowH: number,
+                xStart: number,
+                yTop: number,
+                wCol: number,
+                lh: number,
+                pv: number,
+                isHdr: boolean
+            ) => {
+                const yBottom = yTop - rowH
+                for (let cIdx = 0; cIdx < cols; cIdx++) {
+                    const cx = xStart + cIdx * wCol
+                    ops.push("q")
+                    ops.push("0.65 w")
+                    ops.push("0.35 0.39 0.45 RG")
+                    if (isHdr) {
+                        ops.push("0.06 0.37 0.33 rg")
+                        ops.push(`${cx.toFixed(1)} ${yBottom.toFixed(1)} ${wCol.toFixed(1)} ${rowH.toFixed(1)} re B`)
+                    } else {
+                        ops.push("1 1 1 rg")
+                        ops.push(`${cx.toFixed(1)} ${yBottom.toFixed(1)} ${wCol.toFixed(1)} ${rowH.toFixed(1)} re B`)
+                    }
+                    ops.push("Q")
+
+                    ops.push("BT")
+                    if (isHdr) {
+                        ops.push("1 1 1 rg")
+                        ops.push(`/F2 9.5 Tf`)
+                    } else {
+                        ops.push("0.08 0.10 0.14 rg")
+                        ops.push(`/F1 9 Tf`)
+                    }
+                    let ty = yTop - pv - 8.5
+                    for (const wLine of wrappedCells[cIdx]) {
+                        ops.push(`1 0 0 1 ${(cx + 5).toFixed(1)} ${ty.toFixed(1)} Tm (${escapePdf(wLine)}) Tj`)
+                        ty -= lh
+                    }
+                    ops.push("0 0 0 rg")
+                    ops.push("ET")
+                }
+            }
+
+            y -= 4
+            renderRow(blk.headers, true)
+            for (const r of blk.rows) {
+                renderRow(r, false)
+            }
+            y -= 10
             continue
         }
-        const isHeading = /^#{1,4}\s+/.test(trimmed) || (/^\*\*.*\*\*$/.test(trimmed) && trimmed.length < 95)
-        const plain = stripMd(trimmed)
-        for (const w of wrapLines(plain, isHeading ? 66 : 78)) {
-            formatted.push({ text: w, bold: isHeading })
+
+        const isHeading = blk.kind === "heading"
+        const prefix = blk.kind === "bullet" ? "- " : ""
+        const wrapped = wrapLines(prefix + blk.text, isHeading ? 66 : 78)
+        const neededH = wrapped.length * (isHeading ? lineStep + 4 : lineStep) + (isHeading ? 12 : 6)
+
+        if (y - neededH < bottomLimit) {
+            startNewBodyPage()
         }
+
+        curOps.push("BT")
+        if (isHeading) y -= 5
+        for (const w of wrapped) {
+            curOps.push(`${isHeading ? "/F2 11.5" : "/F1 11"} Tf 1 0 0 1 ${leftMargin} ${y.toFixed(1)} Tm (${escapePdf(w)}) Tj`)
+            y -= isHeading ? lineStep + 3 : lineStep
+        }
+        y -= isHeading ? 6 : 5
+        curOps.push("ET")
     }
 
-    const linesPerPage = meta.lineSpacing === "2.0" ? 31 : 38
-    const bodyPages: Array<Array<{ text: string; bold: boolean }>> = []
-    for (let i = 0; i < formatted.length; i += linesPerPage) {
-        bodyPages.push(formatted.slice(i, i + linesPerPage))
+    if (curOps.length > 0) {
+        bodyPageOps.push(curOps)
     }
-    if (bodyPages.length === 0) bodyPages.push([{ text: meta.assignmentTitle, bold: true }])
+    if (bodyPageOps.length === 0) {
+        bodyPageOps.push(["BT", `/F2 12 Tf 1 0 0 1 ${leftMargin} 750 Tm (${escapePdf(meta.assignmentTitle)}) Tj`, "ET"])
+    }
 
     const pageStreams: string[] = [coverOps.join("\n")]
-    const totalAllPages = 1 + bodyPages.length
+    const totalAllPages = 1 + bodyPageOps.length
 
-    bodyPages.forEach((pLines, pIdx) => {
-        const ops: string[] = [
+    bodyPageOps.forEach((bOps, pIdx) => {
+        const headerOp = [
             "BT",
-            `/F1 9 Tf 1 0 0 1 72 798 Tm (${escapePdf(`${meta.courseCode || meta.institution}  |  ${meta.studentName || meta.groupName}`)}) Tj`,
+            `/F1 8.5 Tf 1 0 0 1 ${leftMargin} 798 Tm (${escapePdf(`${meta.courseCode || meta.institution}  |  ${meta.studentName || meta.groupName}`)}) Tj`,
+            "ET",
         ]
-        let y = 768
-        for (const item of pLines) {
-            if (!item.text) {
-                y -= 11
-                continue
-            }
-            ops.push(`${item.bold ? "/F2 12" : "/F1 11.5"} Tf 1 0 0 1 72 ${y.toFixed(1)} Tm (${escapePdf(item.text)}) Tj`)
-            y -= item.bold ? lineStep + 4 : lineStep
-        }
-        ops.push(
-            `/F1 9.5 Tf 1 0 0 1 268 38 Tm (Page ${pIdx + 2} of ${totalAllPages}) Tj`,
-            "ET"
-        )
-        pageStreams.push(ops.join("\n"))
+        const footerOp = [
+            "BT",
+            `/F1 9 Tf 1 0 0 1 268 38 Tm (Page ${pIdx + 2} of ${totalAllPages}) Tj`,
+            "ET",
+        ]
+        pageStreams.push([...headerOp, ...bOps, ...footerOp].join("\n"))
     })
 
     const objects: Array<string | Uint8Array> = []
@@ -460,7 +620,6 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
 
     let crestBlock = ""
     if (jpeg) {
-        // 1 inch = 914400 EMUs
         const maxSideEmu = 1020000
         const aspect = jpeg.width / jpeg.height
         const cx = aspect >= 1 ? maxSideEmu : Math.round(maxSideEmu * aspect)
@@ -512,28 +671,66 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         centerPara(meta.assignmentTitle.toUpperCase(), 26, true, 240)
     )
 
+    const blocks = parseMarkdownBlocks(bodyMarkdown)
     const bodyBlocks: string[] = []
-    for (const raw of bodyMarkdown.split(/\r?\n/)) {
-        const trimmed = raw.trim()
-        if (!trimmed) {
-            bodyBlocks.push(`<w:p/>`)
-            continue
-        }
-        const isHeading = /^#{1,4}\s+/.test(trimmed) || (/^\*\*.*\*\*$/.test(trimmed) && trimmed.length < 95)
-        const isBullet = /^[-*•]\s+/.test(trimmed)
-        const plain = stripMd(trimmed.replace(/^[-*•]\s+/, ""))
 
-        if (isHeading) {
+    const buildWordTable = (headers: string[], rows: string[][]): string => {
+        const cols = Math.max(1, headers.length)
+        // A4 width (11906) minus 2*1440 margins = 9026 dxa
+        const totalDxa = 9026
+        const colDxa = Math.floor(totalDxa / cols)
+        const gridCols = Array.from({ length: cols }, () => `<w:gridCol w:w="${colDxa}"/>`).join("")
+
+        const tblPr =
+            `<w:tblPr>` +
+            `<w:tblW w:w="${totalDxa}" w:type="dxa"/>` +
+            `<w:tblLayout w:type="fixed"/>` +
+            `<w:tblBorders>` +
+            `<w:top w:val="single" w:sz="6" w:space="0" w:color="475569"/>` +
+            `<w:bottom w:val="single" w:sz="6" w:space="0" w:color="475569"/>` +
+            `<w:left w:val="single" w:sz="6" w:space="0" w:color="475569"/>` +
+            `<w:right w:val="single" w:sz="6" w:space="0" w:color="475569"/>` +
+            `<w:insideH w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/>` +
+            `<w:insideV w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/>` +
+            `</w:tblBorders>` +
+            `<w:tblCellMar><w:top w:w="90" w:type="dxa"/><w:bottom w:w="90" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar>` +
+            `</w:tblPr>`
+
+        const makeRowXml = (cells: string[], isHdr: boolean) => {
+            const tcXml = Array.from({ length: cols }, (_, idx) => {
+                const txt = cells[idx] || "-"
+                const shd = isHdr ? `<w:shd w:val="clear" w:color="auto" w:fill="0F766E"/>` : ""
+                const color = isHdr ? `<w:color w:val="FFFFFF"/>` : `<w:color w:val="0F172A"/>`
+                const bold = isHdr ? `<w:b/>` : ""
+                return (
+                    `<w:tc><w:tcPr><w:tcW w:w="${colDxa}" w:type="dxa"/>${shd}</w:tcPr>` +
+                    `<w:p><w:pPr><w:spacing w:after="40" w:line="240" w:lineRule="auto"/></w:pPr>` +
+                    `<w:r><w:rPr>${rFonts}${bold}${color}<w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr>` +
+                    `<w:t xml:space="preserve">${escapeXml(txt)}</w:t></w:r></w:p></w:tc>`
+                )
+            }).join("")
+            const trPr = isHdr ? `<w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>` : `<w:trPr><w:cantSplit/></w:trPr>`
+            return `<w:tr>${trPr}${tcXml}</w:tr>`
+        }
+
+        const allRowsXml = [makeRowXml(headers, true), ...rows.map((r) => makeRowXml(r, false))].join("")
+        return `<w:tbl>${tblPr}<w:tblGrid>${gridCols}</w:tblGrid>${allRowsXml}</w:tbl><w:p/>`
+    }
+
+    for (const blk of blocks) {
+        if (blk.kind === "table") {
+            bodyBlocks.push(buildWordTable(blk.headers, blk.rows))
+        } else if (blk.kind === "heading") {
             bodyBlocks.push(
-                `<w:p><w:pPr><w:spacing w:before="220" w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(plain)}</w:t></w:r></w:p>`
+                `<w:p><w:pPr><w:spacing w:before="220" w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
             )
-        } else if (isBullet) {
+        } else if (blk.kind === "bullet") {
             bodyBlocks.push(
-                `<w:p><w:pPr><w:ind w:left="420"/><w:spacing w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">•  ${escapeXml(plain)}</w:t></w:r></w:p>`
+                `<w:p><w:pPr><w:ind w:left="420"/><w:spacing w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">•  ${escapeXml(blk.text)}</w:t></w:r></w:p>`
             )
         } else {
             bodyBlocks.push(
-                `<w:p><w:pPr><w:jc w:val="both"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(plain)}</w:t></w:r></w:p>`
+                `<w:p><w:pPr><w:jc w:val="both"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
             )
         }
     }
