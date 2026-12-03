@@ -198,6 +198,24 @@ function persistSavedAssignments(records: SavedAssignmentRecord[]): SavedAssignm
     }
 }
 
+const QUICK_SOURCE_PRESETS: Array<{ label: string; snippet: string }> = [
+    {
+        label: "+ GHS STGs",
+        snippet:
+            "Source Type: Clinical Standard / Guideline | Organization: Ministry of Health, Ghana & Ghana Health Service (GHS) | Document: Standard Treatment Guidelines (STGs) | Role: Official clinical management & therapeutic guidelines in Ghana [Verify exact edition year & publisher details on copy]",
+    },
+    {
+        label: "+ WHO Guidelines",
+        snippet:
+            "Source Type: Clinical & Public Health Guideline | Organization: World Health Organization (WHO) | Document: WHO Clinical Practice / Public Health Guidelines | Location: Geneva, Switzerland | Role: Evidence-based international clinical & public health recommendations [Verify exact guideline title & publication year]",
+    },
+    {
+        label: "+ NANDA-I",
+        snippet:
+            "Source Type: Nursing Taxonomy Reference | Organization: NANDA International (NANDA-I) | Document: NANDA International Nursing Diagnoses: Definitions and Classification | Editors: T. Heather Herdman, Shigemi Kamitsuru, Camila Takao Lopes | Publisher: Thieme | Role: Standardized nursing diagnosis taxonomy, defining characteristics & related factors [Verify exact edition & year]",
+    },
+]
+
 export default function AssignmentStudioPage() {
     const { user } = useAuth()
 
@@ -246,6 +264,11 @@ export default function AssignmentStudioPage() {
     const [citationError, setCitationError] = useState<string>("")
     const [formattedCitations, setFormattedCitations] = useState<string>("")
     const [citationCopied, setCitationCopied] = useState<boolean>(false)
+
+    const handleInsertSourcePreset = (snippet: string) => {
+        setCitationError("")
+        setRawSourcesInput((prev) => (prev.trim() ? `${prev.trim()}\n\n${snippet}` : snippet))
+    }
 
     const handleBuildCitations = async () => {
         if (!rawSourcesInput.trim()) {
@@ -1172,6 +1195,20 @@ ${formattedCitations.trim()}`
                                     <option value="Vancouver Style">Vancouver</option>
                                     <option value="Harvard Style">Harvard</option>
                                 </select>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-[11px] font-bold text-slate-500">Quick Insert:</span>
+                                {QUICK_SOURCE_PRESETS.map((preset) => (
+                                    <button
+                                        key={preset.label}
+                                        type="button"
+                                        onClick={() => handleInsertSourcePreset(preset.snippet)}
+                                        className="rounded-lg border border-teal-200 bg-teal-50/80 hover:bg-teal-100 px-2.5 py-1 text-[11px] font-bold text-teal-900 transition cursor-pointer"
+                                    >
+                                        {preset.label}
+                                    </button>
+                                ))}
                             </div>
 
                             <div>
