@@ -877,9 +877,10 @@ class GradeScriptView(APIView):
                 prompt_lines.append("")
 
             prompt_lines.append(
+                'Copy each exact sub-question "id" from above into the output array. '
                 'Return JSON strictly in this format: '
                 '{"overall_feedback": "2 concise sentences summarizing strengths and what to improve", '
-                '"sections": [{"id": "a", "earned": 3.5, "feedback": "1 concise sentence explaining mark awarded", '
+                '"sections": [{"id": "<exact_subquestion_id>", "earned": 3.5, "feedback": "1 concise sentence explaining mark awarded", '
                 '"covered_indices": [0, 1]}]}'
             )
 
@@ -887,20 +888,33 @@ class GradeScriptView(APIView):
             if not ai_data or not isinstance(ai_data.get("sections"), list):
                 return Response({"ai_graded": False}, status=status.HTTP_200_OK)
 
-            ai_sec_map = {str(s.get("id")): s for s in ai_data["sections"] if isinstance(s, dict)}
+            raw_ai_secs = [s for s in ai_data["sections"] if isinstance(s, dict)]
+            ai_sec_map = {str(s.get("id") or "").strip(): s for s in raw_ai_secs}
+            ai_sec_low_map = {str(s.get("id") or "").strip().lower(): s for s in raw_ai_secs}
             normalized_sections = []
             total_earned = 0.0
 
-            for sec in sections:
-                sec_id = str(sec.get("id") or "")
+            for s_idx, sec in enumerate(sections):
+                sec_id = str(sec.get("id") or "").strip()
                 max_m = float(sec.get("max_marks") or 0)
                 model_pts = sec.get("model_points") or []
                 ans_lines = [str(a).strip() for a in (sec.get("student_answers") or []) if str(a).strip()]
-                ai_sec = ai_sec_map.get(sec_id, {})
+                ai_sec = (
+                    ai_sec_map.get(sec_id)
+                    or ai_sec_low_map.get(sec_id.lower())
+                    or (raw_ai_secs[s_idx] if len(raw_ai_secs) == len(sections) else {})
+                )
 
-                earned = 0.0 if not ans_lines else _round_half(ai_sec.get("earned", 0), max_m)
+                valid_indices = {
+                    int(i) for i in (ai_sec.get("covered_indices") or [])
+                    if isinstance(i, int) or (isinstance(i, str) and i.isdigit())
+                }
+                covered_set = {i for i in valid_indices if 0 <= i < len(model_pts)} if ans_lines else set()
+                raw_earned = ai_sec.get("earned", 0)
+                earned = 0.0 if not ans_lines else _round_half(raw_earned, max_m)
+                if ans_lines and earned == 0.0 and covered_set and model_pts and max_m > 0:
+                    earned = _round_half((len(covered_set) / len(model_pts)) * max_m, max_m)
                 total_earned += earned
-                covered_set = set(ai_sec.get("covered_indices") or []) if ans_lines else set()
                 point_results = [
                     {"point": pt, "matched": (idx in covered_set)}
                     for idx, pt in enumerate(model_pts)
@@ -960,23 +974,30 @@ class GradeScriptView(APIView):
                 f"3. Post-Procedure Care: {post or '[Blank]'}",
                 "",
                 'Grade each checklist item semantically (accepting valid clinical phrasing and awarding 0.5-mark partial credit where partly demonstrated). '
+                'Copy each exact checklist item "id" from above into the output array. '
                 'Return JSON strictly in this format: '
                 '{"overall_feedback": "2 concise sentences on clinical safety, sequence, and omissions", '
-                '"items": [{"id": "s1", "awarded": 2.0, "covered": true}]}',
+                '"items": [{"id": "<exact_item_id>", "awarded": 2.0, "covered": true}]}',
             ])
 
             ai_data = _call_examiner_llm("\n".join(prompt_lines))
             if not ai_data or not isinstance(ai_data.get("items"), list):
                 return Response({"ai_graded": False}, status=status.HTTP_200_OK)
 
-            ai_item_map = {str(it.get("id")): it for it in ai_data["items"] if isinstance(it, dict)}
+            raw_ai_items = [it for it in ai_data["items"] if isinstance(it, dict)]
+            ai_item_map = {str(it.get("id") or "").strip(): it for it in raw_ai_items}
+            ai_item_low_map = {str(it.get("id") or "").strip().lower(): it for it in raw_ai_items}
             normalized_items = []
             final_score = 0.0
 
-            for item in checklist:
-                iid = str(item.get("id") or "")
+            for idx, item in enumerate(checklist):
+                iid = str(item.get("id") or "").strip()
                 max_m = float(item.get("marks") or 0)
-                ai_it = ai_item_map.get(iid, {})
+                ai_it = (
+                    ai_item_map.get(iid)
+                    or ai_item_low_map.get(iid.lower())
+                    or (raw_ai_items[idx] if len(raw_ai_items) == len(checklist) else {})
+                )
                 awarded = _round_half(ai_it.get("awarded", 0), max_m)
                 final_score += awarded
                 normalized_items.append({
