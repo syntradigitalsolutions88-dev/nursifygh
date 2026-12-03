@@ -270,6 +270,13 @@ export default function AssignmentStudioPage() {
         setRawSourcesInput((prev) => (prev.trim() ? `${prev.trim()}\n\n${snippet}` : snippet))
     }
 
+    const handleClearCitations = () => {
+        setRawSourcesInput("")
+        setFormattedCitations("")
+        setCitationError("")
+        setCitationCopied(false)
+    }
+
     const handleBuildCitations = async () => {
         if (!rawSourcesInput.trim()) {
             setCitationError("Paste at least one source, article/book detail, or study note first.")
@@ -1230,14 +1237,25 @@ ${formattedCitations.trim()}`
                                 </div>
                             )}
 
-                            <button
-                                type="button"
-                                onClick={handleBuildCitations}
-                                disabled={citationLoading}
-                                className="w-full rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-60 px-3.5 py-2.5 text-xs font-extrabold text-white transition cursor-pointer"
-                            >
-                                {citationLoading ? "Formatting Citations..." : "Format Citations & References"}
-                            </button>
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={handleBuildCitations}
+                                    disabled={citationLoading}
+                                    className="flex-1 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-60 px-3.5 py-2.5 text-xs font-extrabold text-white transition cursor-pointer"
+                                >
+                                    {citationLoading ? "Formatting Citations..." : "Format Citations & References"}
+                                </button>
+                                {(rawSourcesInput || formattedCitations || citationError) && (
+                                    <button
+                                        type="button"
+                                        onClick={handleClearCitations}
+                                        className="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 px-3 py-2.5 text-xs font-bold text-slate-700 transition cursor-pointer"
+                                    >
+                                        Clear
+                                    </button>
+                                )}
+                            </div>
 
                             {formattedCitations && (
                                 <div className="space-y-2.5 pt-1">
