@@ -290,6 +290,49 @@ export default function AssignmentStudioPage() {
         }
     }
 
+    const handleDownloadReferencesTxt = () => {
+        if (!formattedCitations.trim()) return
+        const activeStyle = citationStyleInput || citationStyle
+        const headerLines = [
+            `${institution.trim() || "Institution"}`,
+            [courseCode.trim(), courseTitle.trim()].filter(Boolean).join(" - "),
+            `Reference List (${activeStyle})`,
+            "============================================================",
+            "",
+        ].filter((line, idx) => idx !== 1 || Boolean(line))
+        const body = `${headerLines.join("\n")}${formattedCitations.trim()}\n`
+        const blob = new Blob([body], { type: "text/plain;charset=utf-8" })
+        const safeBase = (courseCode.trim() || topic.trim() || "References")
+            .replace(/[^a-zA-Z0-9\s_-]/g, "")
+            .trim()
+            .replace(/\s+/g, "_")
+            .slice(0, 40) || "References"
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement("a")
+        a.href = url
+        a.download = `${safeBase}_References.txt`
+        document.body.appendChild(a)
+        a.click()
+        setTimeout(() => {
+            document.body.removeChild(a)
+            URL.revokeObjectURL(url)
+        }, 250)
+    }
+
+    const handleDownloadReferencesDocx = () => {
+        if (!formattedCitations.trim()) return
+        const activeStyle = citationStyleInput || citationStyle
+        const meta = buildCoverMeta()
+        exportAssignmentDocx(
+            {
+                ...meta,
+                assignmentTitle: `Formatted References (${activeStyle}) — ${topic.trim() || meta.courseTitle || meta.programme}`,
+                citationStyle: activeStyle,
+            },
+            formattedCitations.trim()
+        )
+    }
+
     const handleAppendCitationsToDraft = () => {
         if (!formattedCitations.trim()) return
         const base = generatedContent.trim()
@@ -1171,6 +1214,20 @@ ${formattedCitations.trim()}`
                                             className="rounded-lg bg-teal-700 hover:bg-teal-800 px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
                                         >
                                             Add to Assignment Draft
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={handleDownloadReferencesDocx}
+                                            className="rounded-lg bg-blue-700 hover:bg-blue-800 px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
+                                        >
+                                            Download Refs (.docx)
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={handleDownloadReferencesTxt}
+                                            className="rounded-lg border border-teal-700 bg-teal-50 hover:bg-teal-100 px-3 py-1.5 text-xs font-bold text-teal-900 cursor-pointer"
+                                        >
+                                            Download Refs (.txt)
                                         </button>
                                         <button
                                             type="button"
