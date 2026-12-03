@@ -183,6 +183,38 @@ export default function AssignmentStudioPage() {
     const [errorMsg, setErrorMsg] = useState<string>("")
     const [generatedContent, setGeneratedContent] = useState<string>("")
     const [copied, setCopied] = useState<boolean>(false)
+    const [previewOpen, setPreviewOpen] = useState<boolean>(false)
+    const [checklist, setChecklist] = useState<Record<string, boolean>>({
+        cover_meta: false,
+        citations: false,
+        tables_or_refs: false,
+        exported_file: false,
+    })
+
+    const toggleCheck = (key: string) => {
+        setChecklist((prev) => ({ ...prev, [key]: !prev[key] }))
+    }
+
+    const checklistItems = [
+        {
+            key: "cover_meta",
+            label: "Cover page shows exact school, department, course code/title, name/index or group list, and lecturer",
+        },
+        {
+            key: "citations",
+            label: `In-text citations and reference list match ${citationStyle} (${fontFamily}, ${lineSpacing} spacing)`,
+        },
+        {
+            key: "tables_or_refs",
+            label: "NANDA care plan / drug study tables (if applicable) and full reference list are complete",
+        },
+        {
+            key: "exported_file",
+            label: "Downloaded Print PDF or Word (.docx) and verified layout before handing in",
+        },
+    ]
+
+    const checkedCount = checklistItems.filter((item) => checklist[item.key]).length
     const [crestDataUrl, setCrestDataUrl] = useState<string>("")
     const [crestName, setCrestName] = useState<string>("")
 
@@ -869,13 +901,22 @@ export default function AssignmentStudioPage() {
                                             Download Formatted Files
                                         </h3>
                                     </div>
-                                    <button
-                                        type="button"
-                                        onClick={handleCopy}
-                                        className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700"
-                                    >
-                                        {copied ? "Copied!" : "Copy Text"}
-                                    </button>
+                                    <div className="flex items-center gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={() => setPreviewOpen(true)}
+                                            className="rounded-lg border border-teal-700 bg-teal-50 hover:bg-teal-100 px-3 py-1 text-xs font-bold text-teal-900 cursor-pointer"
+                                        >
+                                            Print Preview &amp; Checklist
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={handleCopy}
+                                            className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700 cursor-pointer"
+                                        >
+                                            {copied ? "Copied!" : "Copy Text"}
+                                        </button>
+                                    </div>
                                 </div>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -909,6 +950,222 @@ export default function AssignmentStudioPage() {
                         )}
                     </div>
                 </div>
+                {/* Print-Ready Document Preview Modal with Submission Checklist */}
+                {previewOpen && generatedContent && (
+                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-3 sm:p-6 overflow-y-auto">
+                        <div className="my-auto w-full max-w-5xl rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+                            {/* Modal Top Bar */}
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3">
+                                <div>
+                                    <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                        Print-Ready Paper &amp; Pre-Submission Check
+                                    </span>
+                                    <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                                        {topic.trim() || "Formatted Academic Assignment"}
+                                    </h3>
+                                </div>
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => window.print()}
+                                        className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800 cursor-pointer"
+                                    >
+                                        Print / Save PDF
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            exportAssignmentPdf(buildCoverMeta(), generatedContent)
+                                            setChecklist((prev) => ({ ...prev, exported_file: true }))
+                                        }}
+                                        className="rounded-lg bg-rose-600 hover:bg-rose-700 px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
+                                    >
+                                        PDF
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            exportAssignmentDocx(buildCoverMeta(), generatedContent)
+                                            setChecklist((prev) => ({ ...prev, exported_file: true }))
+                                        }}
+                                        className="rounded-lg bg-blue-700 hover:bg-blue-800 px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
+                                    >
+                                        DOCX
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setPreviewOpen(false)}
+                                        className="rounded-lg bg-slate-900 hover:bg-slate-800 px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
+                                    >
+                                        Close
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Modal Body: Paper Sheet + Submission Checklist */}
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 sm:p-5 overflow-y-auto">
+                                {/* A4 Sheet Preview */}
+                                <div
+                                    className="lg:col-span-8 rounded-xl border border-slate-300 bg-white p-6 sm:p-8 text-slate-900 shadow-inner space-y-6"
+                                    style={{
+                                        fontFamily: fontFamily === "Times New Roman" ? "Georgia, serif" : "sans-serif",
+                                        lineHeight: lineSpacing === "2.0" ? 2.0 : 1.5,
+                                    }}
+                                >
+                                    {/* Cover Page Block */}
+                                    <div className="border-b-2 border-dashed border-slate-300 pb-6 text-center space-y-2.5">
+                                        <p className="text-sm sm:text-base font-bold uppercase tracking-wide">
+                                            {institution || "INSTITUTION NAME"}
+                                        </p>
+                                        <p className="text-xs sm:text-sm font-semibold uppercase text-slate-700">
+                                            {department || "FACULTY / DEPARTMENT"}
+                                        </p>
+                                        <p className="text-xs text-slate-600">
+                                            {programme} ({level})
+                                        </p>
+
+                                        {crestDataUrl && (
+                                            <div className="flex justify-center py-2">
+                                                <img
+                                                    src={crestDataUrl}
+                                                    alt="School crest on print preview"
+                                                    className="h-20 w-20 object-contain rounded border border-slate-200 bg-white p-1"
+                                                />
+                                            </div>
+                                        )}
+
+                                        <div className="my-4 border-y border-slate-300 py-3 space-y-1">
+                                            <p className="text-xs sm:text-sm font-bold uppercase">
+                                                {[courseCode, courseTitle].filter(Boolean).join(": ") || "COURSE CODE & TITLE"}
+                                            </p>
+                                            <p className="text-sm sm:text-base font-bold">
+                                                {topic.trim() || "Assignment Title"}
+                                            </p>
+                                        </div>
+
+                                        <div className="text-left text-xs text-slate-800 space-y-1 max-w-lg mx-auto">
+                                            {submissionMode === "GROUP" ? (
+                                                <>
+                                                    <p>
+                                                        <strong>Group:</strong> {groupName || "Group 1"}
+                                                    </p>
+                                                    {groupMembers
+                                                        .filter((m) => m.name.trim() || m.indexNumber.trim())
+                                                        .map((m, idx) => (
+                                                            <p key={idx}>
+                                                                <strong>Member {idx + 1}:</strong> {m.name || "Member"}{" "}
+                                                                {m.indexNumber ? `— Index No: ${m.indexNumber}` : ""}
+                                                            </p>
+                                                        ))}
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <p>
+                                                        <strong>Student Name:</strong> {studentName || "________________________"}
+                                                    </p>
+                                                    <p>
+                                                        <strong>Index Number:</strong> {indexNumber || "________________________"}
+                                                    </p>
+                                                </>
+                                            )}
+                                            <p>
+                                                <strong>Lecturer / Preceptor:</strong> {lecturerName || "________________________"}
+                                            </p>
+                                            <p>
+                                                <strong>Citation &amp; Layout:</strong> {citationStyle} • {fontFamily} • {lineSpacing} spacing
+                                            </p>
+                                            <p>
+                                                <strong>Submission Date:</strong> {submissionDate}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    {/* Formatted Body Preview */}
+                                    <div className="space-y-3 text-xs sm:text-sm text-slate-800">
+                                        {generatedContent.split(/\r?\n/).map((rawLine, idx) => {
+                                            const trimmed = rawLine.trim()
+                                            if (!trimmed) return <div key={idx} className="h-2" />
+                                            if (trimmed.includes("|") && trimmed.split("|").filter((c) => c.trim()).length >= 2) {
+                                                const cells = trimmed
+                                                    .replace(/^\|/, "")
+                                                    .replace(/\|$/, "")
+                                                    .split("|")
+                                                    .map((c) => c.trim())
+                                                if (cells.every((c) => /^[:\-\s]+$/.test(c))) return null
+                                                return (
+                                                    <div
+                                                        key={idx}
+                                                        className="grid gap-1 rounded border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-[11px]"
+                                                        style={{ gridTemplateColumns: `repeat(${cells.length}, minmax(0, 1fr))` }}
+                                                    >
+                                                        {cells.map((cell, cIdx) => (
+                                                            <span key={cIdx} className="break-words">
+                                                                {cell.replace(/\*\*/g, "")}
+                                                            </span>
+                                                        ))}
+                                                    </div>
+                                                )
+                                            }
+                                            if (/^#{1,4}\s+/.test(trimmed)) {
+                                                return (
+                                                    <h4 key={idx} className="pt-2 text-sm sm:text-base font-bold text-slate-900">
+                                                        {trimmed.replace(/^#{1,4}\s+/, "").replace(/\*\*/g, "")}
+                                                    </h4>
+                                                )
+                                            }
+                                            return (
+                                                <p key={idx} className="text-justify">
+                                                    {trimmed.replace(/\*\*/g, "")}
+                                                </p>
+                                            )
+                                        })}
+                                    </div>
+                                </div>
+
+                                {/* Submission Checklist Sidebar */}
+                                <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3 h-fit">
+                                    <div className="flex items-center justify-between">
+                                        <h4 className="text-xs font-extrabold uppercase tracking-wider text-teal-800">
+                                            Submission Checklist
+                                        </h4>
+                                        <span className="rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-bold text-teal-900">
+                                            {checkedCount}/{checklistItems.length} Done
+                                        </span>
+                                    </div>
+                                    <p className="text-xs text-slate-600">
+                                        Tick each check before printing or submitting to your lecturer:
+                                    </p>
+                                    <div className="space-y-2">
+                                        {checklistItems.map((item) => {
+                                            const active = Boolean(checklist[item.key])
+                                            return (
+                                                <label
+                                                    key={item.key}
+                                                    className={`flex items-start gap-2.5 rounded-lg border p-2.5 text-xs cursor-pointer transition ${
+                                                        active
+                                                            ? "border-emerald-300 bg-emerald-50/70 text-slate-800"
+                                                            : "border-slate-200 bg-white text-slate-700"
+                                                    }`}
+                                                >
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={active}
+                                                        onChange={() => toggleCheck(item.key)}
+                                                        className="mt-0.5 h-4 w-4 accent-teal-700 rounded cursor-pointer"
+                                                    />
+                                                    <span className={active ? "line-through text-slate-500" : ""}>
+                                                        {item.label}
+                                                    </span>
+                                                </label>
+                                            )
+                                        })}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                )}
+
             </div>
         </AppShell>
     )
