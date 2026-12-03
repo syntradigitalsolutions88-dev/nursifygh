@@ -437,7 +437,7 @@ def _call_vision_llm(user_prompt: str, image_data_url: str) -> tuple[str | None,
                 "temperature": 0.25,
                 "max_tokens": 1800,
                 "messages": [
-            {"role": "system", "content": _build_grounded_system_prompt(system_override or SYSTEM_PROMPT)},
+            {"role": "system", "content": _build_grounded_system_prompt(system_msg)},
                     {
                         "role": "user",
                         "content": [

@@ -1330,7 +1330,7 @@ def ai_ncp_autofill(request):
         r = requests.post(
             "https://api.groq.com/openai/v1/chat/completions",
             json={
-                "model": model or "openai/gpt-oss-120b", # Use the same model that works in your Chat Widget
+                "model": (getattr(settings, "LLM_MODEL", None) or os.getenv("LLM_MODEL") or "openai/gpt-oss-120b").strip(),
                 "messages": [
                     {"role": "system", "content": NCP_SYSTEM_PROMPT},
                     {"role": "user", "content": f"Patient scenario: {scenario}"},
