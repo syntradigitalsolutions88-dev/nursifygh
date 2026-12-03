@@ -11,6 +11,7 @@ import GhanaQuickRefDrawer from "../components/GhanaQuickRefDrawer"
 import PwaInstallPrompt from "../components/PwaInstallPrompt"
 import SmartFlashcardDeck from "../components/SmartFlashcardDeck"
 import WardWalkAudioPlayer from "../components/WardWalkAudioPlayer"
+import SnapToStudyPack from "../components/SnapToStudyPack"
 import CampusStudyPulse from "../components/CampusStudyPulse"
 import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
 import { loadFlashcardDeck } from "../utils/flashcardDeck"
@@ -66,7 +67,7 @@ export default function DashboardPage() {
     const [activeTab, setActiveTab] = useState<DashboardTab>("overview")
     const [quickRefOpen, setQuickRefOpen] = useState(false)
     const [courseSemFilter, setCourseSemFilter] = useState<"ALL" | "1" | "2">("ALL")
-    const [studioSubTab, setStudioSubTab] = useState<"audio" | "campus" | "exam">("audio")
+    const [studioSubTab, setStudioSubTab] = useState<"snap" | "audio" | "campus" | "exam">("snap")
     const [hideAmbassadorBanner, setHideAmbassadorBanner] = useState(() => {
         try {
             return sessionStorage.getItem("nursify_hide_amb_banner_v1") === "1"
@@ -957,6 +958,30 @@ export default function DashboardPage() {
                             </div>
                         </div>
 
+                        <div className="rounded-2xl border border-teal-200 bg-gradient-to-r from-teal-900 via-teal-800 to-emerald-800 p-4 sm:p-5 text-white shadow-sm flex flex-wrap items-center justify-between gap-3">
+                            <div className="space-y-1 max-w-xl">
+                                <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-200">
+                                    New • Vision AI Study Generator
+                                </span>
+                                <h3 className="text-base sm:text-lg font-black tracking-tight !text-white">
+                                    Snap-to-Study-Pack (Notes Photo → PDF + 12 CBT MCQs + Audio)
+                                </h3>
+                                <p className="text-xs sm:text-sm text-teal-100 leading-relaxed">
+                                    Snap or upload handwritten lecture notes or a whiteboard to generate a clean Study Sheet PDF, practice CBT quiz, and audio summary.
+                                </p>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setActiveTab("studio")
+                                    setStudioSubTab("snap")
+                                }}
+                                className="shrink-0 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-black text-teal-900 shadow hover:bg-teal-50 transition"
+                            >
+                                Open Snap Notes →
+                            </button>
+                        </div>
+
                         <SmartFlashcardDeck />
                     </div>
                 )}
@@ -966,8 +991,9 @@ export default function DashboardPage() {
                 ========================================================= */}
                 {activeTab === "studio" && (
                     <div className="space-y-4">
-                        <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-200 bg-slate-100 p-1">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 rounded-xl border border-slate-200 bg-slate-100 p-1">
                             {[
+                                { id: "snap", label: "Snap Notes" },
                                 { id: "audio", label: "Ward Audio" },
                                 { id: "campus", label: "Campus Pulse" },
                                 { id: "exam", label: "Exam Target" },
@@ -976,11 +1002,11 @@ export default function DashboardPage() {
                                     key={sub.id}
                                     type="button"
                                     onClick={() =>
-                                        setStudioSubTab(sub.id as "audio" | "campus" | "exam")
+                                        setStudioSubTab(sub.id as "snap" | "audio" | "campus" | "exam")
                                     }
-                                    className={`rounded-lg py-2 px-2 text-sm font-bold transition-all ${
+                                    className={`rounded-lg py-2 px-2 text-xs sm:text-sm font-bold transition-all ${
                                         studioSubTab === sub.id
-                                            ? "bg-white text-slate-900 shadow-2xs"
+                                            ? "bg-white text-teal-900 shadow-2xs"
                                             : "text-slate-600 hover:text-slate-900"
                                     }`}
                                 >
@@ -989,6 +1015,7 @@ export default function DashboardPage() {
                             ))}
                         </div>
 
+                        {studioSubTab === "snap" && <SnapToStudyPack />}
                         {studioSubTab === "audio" && <WardWalkAudioPlayer />}
                         {studioSubTab === "campus" && <CampusStudyPulse />}
                         {studioSubTab === "exam" && <ExamCountdown />}
