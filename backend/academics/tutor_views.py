@@ -75,11 +75,15 @@ def _clean_ai_output(text: str) -> str:
             continue
         # Replace HTML <br> tags with spaces/separators before cleaning markdown
         line = re.sub(r"<br\s*/?>", " • ", line, flags=re.IGNORECASE)
-        # Convert markdown table rows into clean bullet lines
-        if line.startswith("|") and line.endswith("|"):
+        # Strip HTML <br> tags cleanly
+        line = re.sub(r"<br\s*/?>", " • ", line, flags=re.IGNORECASE)
+        # Convert markdown table rows (including truncated final rows) into clean bullet lines
+        if line.startswith("|"):
             cells = [c.strip() for c in line.strip("|").split("|") if c.strip()]
             if cells:
                 line = "• " + " — ".join(cells)
+            else:
+                continue
         # Strip leading markdown heading hashes and bold/italic markers
         line = re.sub(r"^#{1,6}\s*", "", line)
         line = re.sub(r"^\*+\s*", "• ", line)
@@ -98,6 +102,18 @@ def _clean_ai_output(text: str) -> str:
     result = "\n".join(deduped)
     result = re.sub(r"\n{3,}", "\n\n", result)
     return result.strip()
+
+
+def _build_grounded_system_prompt(base_prompt: str) -> str:
+    ghana_rules = (
+        "GHANA & SCHOOL GROUNDING RULES:\n"
+        "- You strictly serve Ghanaian nursing, midwifery, and health training students (N&MC, MoH, GHS, AHPC, MDC).\n"
+        "- Never invent fictional student personas, sample IDs, Canadian/US colleges, Ontario diplomas, NCLEX-RN, or CDC WONDER examples.\n"
+        "- When a user enters a Ghanaian institution name or abbreviation such as 'CoHY' (College of Health, Yamfo) or 'CoHK' "
+        "(College of Health and Well-Being, Kintampo), answer directly with verified facts from the Ghana Health Training "
+        "Institutions knowledge base above—never treat it as a course code or fictional student profile."
+    )
+    return f"{GHANA_HEALTH_INSTITUTIONS_KB}\n\n{base_prompt}\n\n{ghana_rules}"
 
 
 def _call_live_llm(
@@ -380,7 +396,7 @@ def _call_vision_llm(user_prompt: str, image_data_url: str) -> tuple[str | None,
                 "temperature": 0.25,
                 "max_tokens": 1800,
                 "messages": [
-                    {"role": "system", "content": system_msg},
+            {"role": "system", "content": _build_grounded_system_prompt(system_override or SYSTEM_PROMPT)},
                     {
                         "role": "user",
                         "content": [
