@@ -628,27 +628,29 @@ useEffect(() => {
                                     </span>
                                     <div>
                                         <h3 className="text-sm font-extrabold text-slate-900">
-                                            {isAuthenticatedStudent ? "NursifyGH AI Clinical Mentor" : "Ask Nursify AI Anything"}
-                                        </h3>
-                                        <p className="text-[11px] text-slate-600">
                                             {isAuthenticatedStudent
-                                                ? "Tap a quick prompt below or ask your own clinical, school, or exam question."
-                                                : "Explore Ghana health colleges, N&MC programmes, past questions & study tools."}
+                                                ? "Akwaaba back! Ready to study?"
+                                                : "Welcome to NursifyGH!"}
+                                        </h3>
+                                        <p className="text-[11px] text-slate-600 leading-snug">
+                                            {isAuthenticatedStudent
+                                                ? "What are we revising today—a tricky course topic, ward skill, care plan, or N&MC past questions?"
+                                                : "Preparing for nursing or midwifery exams in Ghana? Ask anything or tap below to see how NursifyGH helps you pass faster:"}
                                         </p>
                                     </div>
                                 </div>
                                 <div className="grid grid-cols-1 gap-1.5">
                                     {(isAuthenticatedStudent
                                         ? [
-                                              "Explain priority interventions for severe pre-eclampsia",
-                                              "Tell me about College of Health, Yamfo & its programmes",
-                                              "List accredited Nursing & Midwifery colleges in Ghana",
-                                              "Build a NANDA-I care plan for severe malaria",
+                                              "Quiz me on 5 high-yield N&MC scenario questions now",
+                                              "Help me write a complete NANDA-I nursing care plan",
+                                              "Walk me through an OSCE station checklist step by step",
+                                              "Drill me on IV drip rates, drug doses & WHO Partograph",
                                           ]
                                         : [
-                                              "Tell me about College of Health, Yamfo & its programmes",
-                                              "Which Nursing & Midwifery colleges are in Ghana?",
-                                              "What 6 N&MC programmes does NursifyGH support?",
+                                              "How can NursifyGH help me pass my semester & N&MC exams?",
+                                              "Test me with 1 live N&MC clinical scenario question right now",
+                                              "Show me what's inside: CBT mocks, OSCE, Care Plans & AI Tutor",
                                               "How do I start free & install NursifyGH on my phone?",
                                           ]
                                     ).map((chip) => (

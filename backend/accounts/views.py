@@ -1,7 +1,7 @@
-from academics.ghana_health_institutions import GHANA_HEALTH_INSTITUTIONS_KB
 """Authentication, profile, clinical tracking, and AI endpoints."""
 
 from __future__ import annotations
+from academics.ghana_health_institutions import GHANA_HEALTH_INSTITUTIONS_KB
 from django.core.cache import cache
 
 from decimal import Decimal
@@ -1260,7 +1260,6 @@ def ai_chat_proxy(request):
             "- Never invent unverified medication doses, infusion rates, or local protocols; state established clinical "
             "principles clearly and remind students to verify exact orders against current facility/NMC guidelines.\n\n"
             "- Never repeat any term, suffix, definition, or repeated line; when asked for N items, give distinct entries. When corrected by a student, acknowledge directly and adjust immediately.\n\n"
-            f"{platform_knowledge}\n\n{GHANA_HEALTH_INSTITUTIONS_KB}"
         )
     else:
         system_prompt = (
@@ -1271,7 +1270,6 @@ def ai_chat_proxy(request):
             "ANSWERING RULES: Answer questions about NursifyGH features, plans, and getting started clearly, AND "
             "answer general science, anatomy/physiology, biology, chemistry, and nursing questions with crisp, "
             "accurate explanations so visitors experience how smart NursifyGH is.\n\n"
-            f"{platform_knowledge}\n\n{GHANA_HEALTH_INSTITUTIONS_KB}"
         )
 
     user_ctx = ""

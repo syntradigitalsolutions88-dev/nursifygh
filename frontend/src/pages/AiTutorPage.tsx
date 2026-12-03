@@ -1533,24 +1533,24 @@ export default function AiTutorPage() {
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                     <div>
                                         <span className="inline-flex items-center rounded-full bg-emerald-700 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-                                            Ready When You Are
+                                            Your AI Study Partner
                                         </span>
                                         <h3 className="mt-1.5 text-base font-extrabold text-slate-900">
                                             {executiveMode
                                                 ? "Personal Executive AI & Clinical Super-Assistant"
-                                                : "NursifyGH AI Study Tutor & School Guide"}
+                                                : "What are we mastering in class or on the ward today?"}
                                         </h3>
                                         <p className="text-xs text-slate-600">
-                                            Tap any starter prompt below or type, speak, or snap a question photo to begin.
+                                            Pick a quick study action below—or type, speak, or snap a photo of any question or lecture note.
                                         </p>
                                     </div>
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                     {[
-                                        "Tell me about College of Health, Yamfo and its 7 B.Sc. programmes",
-                                        "List major accredited Nursing & Midwifery Training Colleges in Ghana",
-                                        "Priority nursing interventions for severe pre-eclampsia",
-                                        "Step-by-step IV drip rate & paediatric dosage formulas",
+                                        "Quiz me on 5 high-yield N&MC exam questions with rationales",
+                                        "Build a NANDA-I / NIC / NOC care plan for my patient case",
+                                        "Step-by-step IV drip rate & paediatric dosage calculations",
+                                        "Explain priority nursing interventions for severe pre-eclampsia",
                                     ].map((chip) => (
                                         <button
                                             key={chip}

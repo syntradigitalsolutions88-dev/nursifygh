@@ -119,7 +119,6 @@ def _call_live_llm(
         "frequency_penalty": 0.45,
         "presence_penalty": 0.25,
         "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT + "\n" + GHANA_HEALTH_INSTITUTIONS_KBs official source or Ghana Tertiary Education / N&MC channels.\n- Keep clinical, science, and nursing explanations accurate, concise, and grounded in established principles.\n"},
             *[{"role": ("assistant" if m.get("role") == "assistant" else "user"), "content": str(m.get("content") or "")[:1200]} for m in (history or [])[-6:] if str(m.get("content") or "").strip()],
             {"role": "user", "content": user_prompt},
         ],
