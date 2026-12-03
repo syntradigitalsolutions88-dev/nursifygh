@@ -1287,9 +1287,9 @@ def ai_chat_proxy(request):
                     "messages": [
                         {"role": "system", "content": GHANA_HEALTH_INSTITUTIONS_KB + "\n\n" + system_prompt},
                         *[{"role": ("assistant" if m.get("role") == "assistant" else "user"), "content": str(m.get("content") or "")[:1200]} for m in (request.data.get("history") if isinstance(request.data.get("history"), list) else [])[-6:] if str(m.get("content") or "").strip()],
-                        {"role": "user", "content": (f"{user_ctx}{message}\n\n{get_institution_grounding(message)}\n\n[Strict Instruction: Use ONLY the verified institutional facts above; never invent phone numbers, websites, regions, or programmes.]" if get_institution_grounding(message) else f"{user_ctx}{message}")},
+                        {"role": "user", "content": (f"{user_ctx}{message}\n\n{get_institution_grounding(message, request.data.get('history') if isinstance(request.data.get('history'), list) else None)}\n\n[Strict Instruction: Use ONLY the verified institutional facts above; never invent phone numbers, websites, regions, or programmes.]" if get_institution_grounding(message, request.data.get('history') if isinstance(request.data.get('history'), list) else None) else f"{user_ctx}{message}")},
                     ],
-                    "temperature": 0.1 if get_institution_grounding(message) else 0.25,
+                    "temperature": 0.1 if get_institution_grounding(message, request.data.get('history') if isinstance(request.data.get('history'), list) else None) else 0.25,
                     "max_tokens": 950,
                     "frequency_penalty": 0.45,
                     "presence_penalty": 0.25,

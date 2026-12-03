@@ -468,39 +468,72 @@ VERIFIED GHANA HEALTH TRAINING INSTITUTIONS (HTIs), NMTCs, UNIVERSITIES & N&MC R
 """
 
 
-def get_institution_grounding(query: str) -> str:
-    """Return exact verified institutional record(s) when a Ghanaian health institution is mentioned."""
+def _match_institution_text(text: str) -> list[str]:
+    q = re.sub(r"[^a-z0-9\s-]", " ", (text or "").lower())
+    q = re.sub(r"\s+", " ", q).strip()
+    if not q:
+        return []
+    matched: list[str] = []
+    for item in INSTITUTION_RECORDS:
+        for alias in item["aliases"]:
+            if re.search(rf"(?:^|\b){re.escape(str(alias))}(?:\b|$)", q):
+                rec = str(item["record"])
+                if rec not in matched:
+                    matched.append(rec)
+                break
+    return matched
+
+
+def get_institution_grounding(query: str, history: list[dict] | None = None) -> str:
+    """Return exact verified institutional record(s) from the query or recent conversation history."""
     q = re.sub(r"[^a-z0-9\s-]", " ", (query or "").lower())
     q = re.sub(r"\s+", " ", q).strip()
     if not q:
         return ""
 
-    matched_blocks: list[str] = []
-    for item in INSTITUTION_RECORDS:
-        aliases = item["aliases"]
-        for alias in aliases:
-            if re.search(rf"(?:^|\b){re.escape(str(alias))}(?:\b|$)", q):
-                matched_blocks.append(str(item["record"]))
+    matched_blocks = _match_institution_text(q)
+
+    # Check recent conversation history if the user asks a follow-up (e.g., "Can I get more details")
+    if not matched_blocks and history:
+        for msg in reversed(history[-4:]):
+            content = str(msg.get("content") or "")
+            hist_matches = _match_institution_text(content)
+            if hist_matches:
+                matched_blocks = hist_matches
                 break
 
     if matched_blocks:
         return (
-            "VERIFIED INSTITUTIONAL DATA (USE ONLY THESE FACTS; DO NOT INVENT ANY PHONE NUMBERS, "
-            "WEBSITES, EMAILS, REGIONS, OR PROGRAMMES NOT STATED HERE):\n\n"
+            "VERIFIED INSTITUTIONAL DATA (USE ONLY THESE VERIFIED FACTS AND OFFICIAL GHANA MoH / N&MC RULES; "
+            "DO NOT INVENT PHONE NUMBERS, WEBSITES, EMAILS, EXACT GHS FEE AMOUNTS, CUT-OFF GRADES, ENTRANCE EXAM DATES, "
+            "OR UNVERIFIED COURSE CREDIT TABLES):\n\n"
             + "\n\n".join(matched_blocks)
+            + "\n\nVERIFIED GENERAL ADMISSIONS & TRAINING CONTEXT (GHANA MoH / N&MC):\n"
+            "• Application Process: Purchase an official Ministry of Health (MoH) admissions e-voucher from designated Ghanaian "
+            "banks or mobile money portals and apply online at register.healthtraining.gov.gh, followed by a selection interview.\n"
+            "• Minimum Academic Entry: WASSCE (A1–C6) or SSSCE (A–D) passes in Core English, Core Mathematics, and Integrated "
+            "Science plus 3 relevant Elective subjects (such as Biology, Chemistry, Physics, Elective Mathematics, or approved "
+            "General Arts/Home Economics electives depending on the programme).\n"
+            "• Training Structure: 3-year Diploma programmes (RGN, RM, RPN) span 6 semesters combining classroom theory, skills "
+            "laboratory practicals, and supervised clinical rotations at accredited Ghanaian hospitals, leading to the N&MC "
+            "Licensing Examination. 2-year Certificate programmes (NAC, NAP) span 4 semesters.\n"
+            "• Fee & Intake Notice: Current-year tuition/hostel fee schedules and intake deadlines are published annually by the "
+            "Ministry of Health on register.healthtraining.gov.gh and should be verified directly there."
         )
 
-    if re.search(
+    directory_pattern = (
         r"\b(nmtc|college of health|nursing training|midwifery training|health training|"
         r"accredited nursing|accredited midwifery|moh portal|healthtraining|"
         r"seikwa|sampa|drobo|dadiesoaba|ntotroso|duayaw nkwanta|tepa|kokofu|bekwai|fomena|"
         r"pramso|asamang|twifo praso|assin fosu|odumase|asesewa|esiama|asankragua|sefwi wiawso|"
-        r"bibiani|anloga|kete krachi|yendi|gushegu|damongo|bole|nalerigu|navrongo|zuarungu|lawra|nandom)\b",
-        q,
+        r"bibiani|anloga|kete krachi|yendi|gushegu|damongo|bole|nalerigu|navrongo|zuarungu|lawra|nandom)\b"
+    )
+    if re.search(directory_pattern, q) or (
+        history and any(re.search(directory_pattern, str(m.get("content") or "").lower()) for m in history[-4:])
     ):
         return (
             "VERIFIED GHANA HEALTH TRAINING INSTITUTIONS DIRECTORY (USE ONLY THESE VERIFIED FACTS; "
-            "DO NOT INVENT PHONE NUMBERS, WEBSITES, OR UNLISTED DETAILS):\n"
+            "DO NOT INVENT PHONE NUMBERS, WEBSITES, FEE FIGURES, OR UNLISTED DETAILS):\n"
             + GHANA_HEALTH_INSTITUTIONS_KB
         )
 

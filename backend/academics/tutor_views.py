@@ -118,7 +118,8 @@ def _clean_ai_output(text: str) -> str:
         line = line.replace("**", "").replace("__", "").replace("`", "")
         line = re.sub(r"(?<!\w)\*(?!\s)|(?<!\s)\*(?!\w)", "", line)
         # Remove stray inline bullet chains on a single line -> split onto clean separate lines
-        line = re.sub(r"\s+•\s+", "\n• ", line)
+        line = re.sub(r":\s*•\s*", ":\n• ", line)
+        line = re.sub(r"\s*•\s*", "\n• ", line)
         line = re.sub(r"^(?:•\s*){2,}", "• ", line)
         line = re.sub(r"(?:\s*—\s*){2,}", " — ", line)
         line = re.sub(r"\s*—\s*$", "", line)
@@ -689,15 +690,17 @@ class TutorCoachView(APIView):
             )
         )
 
-        inst_grounding = get_institution_grounding(prompt)
+        direct_inst_match = get_institution_grounding(prompt)
+        inst_grounding = direct_inst_match or get_institution_grounding(prompt, hist)
         if is_school_query or inst_grounding:
-            hist = []
+            # Clear history only when starting a brand-new school lookup; keep recent context for follow-ups
+            hist = [] if direct_inst_match else hist[-4:]
             grounding_section = f"\n\n{inst_grounding}" if inst_grounding else f"\n\n{GHANA_HEALTH_INSTITUTIONS_KB}"
             enriched = (
                 f"User Question: {prompt}{grounding_section}\n\n"
                 "[Strict Instruction: Answer formally, concisely, and directly using ONLY the verified facts above. "
-                "Structure with short bullets (Location & Region, Affiliation & Regulation, Programmes Offered, "
-                "Admissions & Official Contact). Never invent phone numbers, email addresses, websites, regions, or programmes.]"
+                "Put each bullet item on its own line. Never invent phone numbers, websites, GHS fee amounts, cut-off grades, "
+                "entrance exam dates, or unverified course credit tables.]"
             )
         elif use_executive:
             enriched = prompt
