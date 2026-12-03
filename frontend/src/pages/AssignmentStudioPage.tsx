@@ -142,6 +142,62 @@ async function normalizeCrestFileToJpegDataUrl(file: File, maxDim = 420): Promis
     })
 }
 
+interface SavedAssignmentRecord {
+    id: string
+    savedAt: string
+    presetId: string
+    institution: string
+    department: string
+    programme: string
+    level: string
+    courseCode: string
+    courseTitle: string
+    lecturerName: string
+    submissionDate: string
+    submissionMode: "INDIVIDUAL" | "GROUP"
+    studentName: string
+    indexNumber: string
+    groupName: string
+    groupMembers: GroupMember[]
+    assignmentType: "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR"
+    citationStyle: string
+    fontFamily: "Times New Roman" | "Arial"
+    lineSpacing: "1.5" | "2.0"
+    wordTarget: string
+    topic: string
+    content: string
+}
+
+const SAVED_ASSIGNMENTS_KEY = "nursifygh_saved_assignments_v1"
+
+function loadSavedAssignments(): SavedAssignmentRecord[] {
+    try {
+        const raw = localStorage.getItem(SAVED_ASSIGNMENTS_KEY)
+        if (!raw) return []
+        const parsed = JSON.parse(raw)
+        return Array.isArray(parsed) ? parsed : []
+    } catch {
+        return []
+    }
+}
+
+function persistSavedAssignments(records: SavedAssignmentRecord[]): SavedAssignmentRecord[] {
+    const trimmed = records.slice(0, 15)
+    try {
+        localStorage.setItem(SAVED_ASSIGNMENTS_KEY, JSON.stringify(trimmed))
+        return trimmed
+    } catch {
+        // If storage quota is tight, keep latest 6 without heavy fields
+        const compact = trimmed.slice(0, 6)
+        try {
+            localStorage.setItem(SAVED_ASSIGNMENTS_KEY, JSON.stringify(compact))
+        } catch {
+            // ignore quota errors
+        }
+        return compact
+    }
+}
+
 export default function AssignmentStudioPage() {
     const { user } = useAuth()
 
@@ -183,6 +239,83 @@ export default function AssignmentStudioPage() {
     const [errorMsg, setErrorMsg] = useState<string>("")
     const [generatedContent, setGeneratedContent] = useState<string>("")
     const [copied, setCopied] = useState<boolean>(false)
+    const [savedAssignments, setSavedAssignments] = useState<SavedAssignmentRecord[]>(() =>
+        loadSavedAssignments()
+    )
+
+    const saveCurrentAssignmentToHistory = (contentText: string) => {
+        const cleanTopic = topic.trim()
+        if (!cleanTopic || !contentText.trim()) return
+        const newRecord: SavedAssignmentRecord = {
+            id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            savedAt: new Date().toLocaleString("en-GB", {
+                day: "2-digit",
+                month: "short",
+                hour: "2-digit",
+                minute: "2-digit",
+            }),
+            presetId,
+            institution,
+            department,
+            programme,
+            level,
+            courseCode,
+            courseTitle,
+            lecturerName,
+            submissionDate,
+            submissionMode,
+            studentName,
+            indexNumber,
+            groupName,
+            groupMembers,
+            assignmentType,
+            citationStyle,
+            fontFamily,
+            lineSpacing,
+            wordTarget,
+            topic: cleanTopic,
+            content: contentText.trim(),
+        }
+        setSavedAssignments((prev) => {
+            const withoutDup = prev.filter(
+                (item) => item.topic.toLowerCase() !== cleanTopic.toLowerCase() || item.courseCode !== courseCode
+            )
+            return persistSavedAssignments([newRecord, ...withoutDup])
+        })
+    }
+
+    const handleReopenSaved = (rec: SavedAssignmentRecord) => {
+        setPresetId(rec.presetId || "nmtc_moh")
+        setInstitution(rec.institution)
+        setDepartment(rec.department)
+        setProgramme(rec.programme)
+        setLevel(rec.level)
+        setCourseCode(rec.courseCode)
+        setCourseTitle(rec.courseTitle)
+        setLecturerName(rec.lecturerName)
+        setSubmissionDate(rec.submissionDate)
+        setSubmissionMode(rec.submissionMode)
+        setStudentName(rec.studentName)
+        setIndexNumber(rec.indexNumber)
+        setGroupName(rec.groupName)
+        setGroupMembers(
+            rec.groupMembers && rec.groupMembers.length > 0
+                ? rec.groupMembers
+                : [{ name: rec.studentName || "", indexNumber: rec.indexNumber || "" }]
+        )
+        setAssignmentType(rec.assignmentType)
+        setCitationStyle(rec.citationStyle)
+        setFontFamily(rec.fontFamily)
+        setLineSpacing(rec.lineSpacing)
+        setWordTarget(rec.wordTarget)
+        setTopic(rec.topic)
+        setGeneratedContent(rec.content)
+        setErrorMsg("")
+    }
+
+    const handleDeleteSaved = (id: string) => {
+        setSavedAssignments((prev) => persistSavedAssignments(prev.filter((item) => item.id !== id)))
+    }
     const [previewOpen, setPreviewOpen] = useState<boolean>(false)
     const [checklist, setChecklist] = useState<Record<string, boolean>>({
         cover_meta: false,
@@ -269,6 +402,7 @@ export default function AssignmentStudioPage() {
                 throw new Error("Empty assignment returned. Please try again.")
             }
             setGeneratedContent(text)
+            saveCurrentAssignmentToHistory(text)
         } catch (err: unknown) {
             const axiosErr = err as { response?: { data?: { detail?: string; reply?: string } }; message?: string }
             const msg =
@@ -888,6 +1022,119 @@ export default function AssignmentStudioPage() {
                                 </div>
                             </div>
                         </div>
+
+                        {/* Saved Assignments on This Device */}
+                        {savedAssignments.length > 0 && (
+                            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
+                                <div className="flex items-center justify-between">
+                                    <div>
+                                        <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                            Device History (Offline Safe)
+                                        </span>
+                                        <h3 className="text-sm font-bold text-slate-900">
+                                            Saved Assignments ({savedAssignments.length})
+                                        </h3>
+                                    </div>
+                                </div>
+                                <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                                    {savedAssignments.map((rec) => (
+                                        <div
+                                            key={rec.id}
+                                            className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 space-y-2"
+                                        >
+                                            <div className="flex items-start justify-between gap-2">
+                                                <div className="min-w-0">
+                                                    <p className="text-xs font-bold text-slate-900 line-clamp-2">
+                                                        {rec.topic}
+                                                    </p>
+                                                    <p className="text-[11px] text-slate-600 mt-0.5 truncate">
+                                                        {[rec.courseCode, rec.institution].filter(Boolean).join(" • ")} • {rec.savedAt}
+                                                    </p>
+                                                </div>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleDeleteSaved(rec.id)}
+                                                    className="shrink-0 rounded-md px-2 py-0.5 text-[11px] font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
+                                                >
+                                                    Delete
+                                                </button>
+                                            </div>
+                                            <div className="flex flex-wrap gap-1.5">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleReopenSaved(rec)}
+                                                    className="rounded-lg border border-teal-700 bg-white hover:bg-teal-50 px-2.5 py-1 text-[11px] font-bold text-teal-900 cursor-pointer"
+                                                >
+                                                    Reopen
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        exportAssignmentPdf(
+                                                            {
+                                                                institution: rec.institution,
+                                                                department: rec.department,
+                                                                programme: rec.programme,
+                                                                level: rec.level,
+                                                                courseCode: rec.courseCode,
+                                                                courseTitle: rec.courseTitle,
+                                                                assignmentTitle: rec.topic,
+                                                                submissionMode: rec.submissionMode,
+                                                                studentName: rec.studentName,
+                                                                indexNumber: rec.indexNumber,
+                                                                groupName: rec.groupName,
+                                                                groupMembers: rec.groupMembers,
+                                                                lecturerName: rec.lecturerName,
+                                                                submissionDate: rec.submissionDate,
+                                                                citationStyle: rec.citationStyle,
+                                                                fontFamily: rec.fontFamily,
+                                                                lineSpacing: rec.lineSpacing,
+                                                                crestDataUrl: crestDataUrl || undefined,
+                                                            },
+                                                            rec.content
+                                                        )
+                                                    }
+                                                    className="rounded-lg bg-rose-600 hover:bg-rose-700 px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer"
+                                                >
+                                                    PDF
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        exportAssignmentDocx(
+                                                            {
+                                                                institution: rec.institution,
+                                                                department: rec.department,
+                                                                programme: rec.programme,
+                                                                level: rec.level,
+                                                                courseCode: rec.courseCode,
+                                                                courseTitle: rec.courseTitle,
+                                                                assignmentTitle: rec.topic,
+                                                                submissionMode: rec.submissionMode,
+                                                                studentName: rec.studentName,
+                                                                indexNumber: rec.indexNumber,
+                                                                groupName: rec.groupName,
+                                                                groupMembers: rec.groupMembers,
+                                                                lecturerName: rec.lecturerName,
+                                                                submissionDate: rec.submissionDate,
+                                                                citationStyle: rec.citationStyle,
+                                                                fontFamily: rec.fontFamily,
+                                                                lineSpacing: rec.lineSpacing,
+                                                                crestDataUrl: crestDataUrl || undefined,
+                                                            },
+                                                            rec.content
+                                                        )
+                                                    }
+                                                    className="rounded-lg bg-blue-700 hover:bg-blue-800 px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer"
+                                                >
+                                                    DOCX
+                                                </button>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
 
                         {/* Generated Document & Print Export Actions */}
                         {generatedContent && (
