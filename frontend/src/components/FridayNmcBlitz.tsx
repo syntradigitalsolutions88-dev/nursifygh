@@ -1,19 +1,13 @@
 import { useEffect, useState } from "react"
+import { useQuery } from "@tanstack/react-query"
+import { api } from "../api/client"
+import { useAuth } from "../contexts/AuthContext"
 
 interface CollegeStanding {
     college: string
     region: string
     activeCandidates: number
     baseAccuracy: number
-}
-
-interface IndividualCandidate {
-    rank: number
-    name: string
-    college: string
-    program: string
-    points: number
-    accuracy: number
 }
 
 interface BlitzQuestion {
@@ -78,17 +72,6 @@ const GHANA_NURSING_COLLEGES: CollegeStanding[] = [
     { college: "Sekondi NMTC", region: "Western", activeCandidates: 87, baseAccuracy: 79 },
     { college: "Tarkwa Midwifery Training School", region: "Western", activeCandidates: 65, baseAccuracy: 77 },
     { college: "Sefwi Wiawso NMTC", region: "Western North", activeCandidates: 62, baseAccuracy: 76 },
-]
-
-const TOP_INDIVIDUAL_CANDIDATES: IndividualCandidate[] = [
-    { rank: 1, name: "Abena Mensah", college: "Korle Bu NMTC", program: "RGN 300", points: 1480, accuracy: 92 },
-    { rank: 2, name: "Kwame Boateng", college: "Kumasi NMTC (KATH)", program: "RGN 300", points: 1440, accuracy: 90 },
-    { rank: 3, name: "Akosua Frimpong", college: "Holy Family NMTC, Berekum", program: "RM 300", points: 1410, accuracy: 89 },
-    { rank: 4, name: "Abdul-Razak Fuseini", college: "NMTC Tamale", program: "RGN 300", points: 1375, accuracy: 87 },
-    { rank: 5, name: "Esi Quansah", college: "College of Health, Yamfo (CoHY)", program: "HIM / RGN", points: 1350, accuracy: 86 },
-    { rank: 6, name: "Kofi Asante", college: "Pantang Nurses Training College", program: "RPN 300", points: 1310, accuracy: 85 },
-    { rank: 7, name: "Mavis Tetteh", college: "Sunyani NMTC", program: "RM 200", points: 1280, accuracy: 84 },
-    { rank: 8, name: "Issahaku Sulemana", college: "Kintampo College of Health & Well-Being (CoHK)", program: "CHN / DC", points: 1250, accuracy: 83 },
 ]
 
 const BLITZ_DRILL_QUESTIONS: BlitzQuestion[] = [
@@ -242,7 +225,32 @@ function getNextFridayBlitzCountdown(): { isLive: boolean; label: string } {
 }
 
 export default function FridayNmcBlitz() {
+    const { user } = useAuth()
     const [countdown, setCountdown] = useState(() => getNextFridayBlitzCountdown())
+    const { data: liveBoardData, isLoading: liveBoardLoading } = useQuery({
+        queryKey: ["blitz-live-individuals", user?.program || "GENERAL", String(user?.level || "100")],
+        queryFn: async () => {
+            const res = await api.get("/academics/leaderboard/", {
+                params: {
+                    program: user?.program || "GENERAL",
+                    level: String(user?.level || "100"),
+                },
+            })
+            return res.data
+        },
+        retry: 1,
+    })
+    const liveIndividuals: Array<{
+        rank: number
+        name: string
+        average_score: number
+        total_quizzes: number
+        is_current_user: boolean
+    }> = (liveBoardData?.leaderboard || []).map((item: { rank: number; name: string; average_score: number; total_quizzes: number; is_current_user: boolean }) => {
+        const parts = (item.name || "").trim().split(/\s+/).filter(Boolean)
+        const masked = parts.length <= 1 ? (parts[0] || "Student") : `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.`
+        return { ...item, name: masked }
+    })
     const [selectedCampus, setSelectedCampus] = useState<string>(() => {
         return localStorage.getItem("nursify_campus_choice") || "Holy Family NMTC, Berekum"
     })
@@ -520,31 +528,47 @@ export default function FridayNmcBlitz() {
                     </>
                 ) : (
                     <div className="divide-y divide-gray-100 rounded-xl border border-gray-200 overflow-hidden">
-                        {TOP_INDIVIDUAL_CANDIDATES.map((cand) => (
-                            <div
-                                key={cand.rank}
-                                className="flex items-center justify-between gap-3 px-4 py-3 text-sm bg-white"
-                            >
-                                <div className="flex items-center gap-3 min-w-0">
-                                    <span className="w-7 text-center font-black text-sm text-brand-700">#{cand.rank}</span>
-                                    <div className="min-w-0">
-                                        <div className="font-bold text-gray-900 truncate">
-                                            {cand.name}{" "}
-                                            <span className="ml-1 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">
-                                                {cand.program}
-                                            </span>
-                                        </div>
-                                        <div className="text-xs text-gray-600 truncate">{cand.college}</div>
-                                    </div>
-                                </div>
-                                <div className="shrink-0 text-right">
-                                    <div className="font-black text-brand-700">{cand.points} XP</div>
-                                    <div className="text-[10px] uppercase tracking-wider text-gray-500">
-                                        {cand.accuracy}% Accuracy
-                                    </div>
-                                </div>
+                        {liveBoardLoading ? (
+                            <div className="p-6 text-center text-xs text-gray-500">
+                                Loading live ranked candidates...
                             </div>
-                        ))}
+                        ) : liveIndividuals.length === 0 ? (
+                            <div className="p-6 text-center text-xs text-gray-600">
+                                No ranked candidates yet for this cohort. Complete at least 3 quizzes to appear here.
+                            </div>
+                        ) : (
+                            liveIndividuals.slice(0, 10).map((cand) => (
+                                <div
+                                    key={cand.rank}
+                                    className={`flex items-center justify-between gap-3 px-4 py-3 text-sm ${
+                                        cand.is_current_user ? "bg-brand-50/70" : "bg-white"
+                                    }`}
+                                >
+                                    <div className="flex items-center gap-3 min-w-0">
+                                        <span className="w-7 text-center font-black text-sm text-brand-700">#{cand.rank}</span>
+                                        <div className="min-w-0">
+                                            <div className="font-bold text-gray-900 truncate flex items-center gap-2">
+                                                <span>{cand.name}</span>
+                                                {cand.is_current_user && (
+                                                    <span className="rounded bg-brand-600 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
+                                                        You
+                                                    </span>
+                                                )}
+                                            </div>
+                                            <div className="text-xs text-gray-600">
+                                                {cand.total_quizzes} quizzes completed
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="shrink-0 text-right">
+                                        <div className="font-black text-brand-700">{cand.average_score}%</div>
+                                        <div className="text-[10px] uppercase tracking-wider text-gray-500">
+                                            Avg Score
+                                        </div>
+                                    </div>
+                                </div>
+                            ))
+                        )}
                     </div>
                 )}
 

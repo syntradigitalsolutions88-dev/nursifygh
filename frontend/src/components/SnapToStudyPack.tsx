@@ -71,55 +71,136 @@ async function readFileAsRawBase64(file: File): Promise<string> {
     })
 }
 
-function parseStudyPackFromReply(rawReply: string, fallbackTopic: string): StudyPackResult {
-    const cleaned = rawReply
-        .replace(/^```json\s*/i, "")
-        .replace(/^```\s*/i, "")
-        .replace(/```\s*$/i, "")
-        .trim()
+function parseMcqBlocks(mcqSection: string): GeneratedMcq[] {
+    const blocks = mcqSection
+        .split(/\n(?=Q\d+[:.)]\s)/i)
+        .map((b) => b.trim())
+        .filter(Boolean)
 
-    const start = cleaned.indexOf("{")
-    const end = cleaned.lastIndexOf("}")
-    if (start !== -1 && end > start) {
+    const parsed: GeneratedMcq[] = []
+    for (const block of blocks) {
+        const lines = block.split("\n").map((l) => l.trim()).filter(Boolean)
+        if (lines.length < 5) continue
+
+        const stem = lines[0].replace(/^Q\d+[:.)]\s*/i, "").trim()
+        const opts: string[] = []
+        let correctIdx = 0
+        let rationale = "Verified against Ghanaian MoH/N&MC standards."
+
+        for (const line of lines.slice(1)) {
+            const optMatch = line.match(/^([A-D])[).:]\s*(.+)$/i)
+            if (optMatch) {
+                opts.push(optMatch[2].trim())
+                continue
+            }
+            const ansMatch = line.match(/^ANS(?:WER)?[:\s]+([A-D])/i)
+            if (ansMatch) {
+                correctIdx = Math.max(0, Math.min(3, ansMatch[1].toUpperCase().charCodeAt(0) - 65))
+                continue
+            }
+            const ratMatch = line.match(/^RAT(?:IONALE)?[:\s]+(.+)$/i)
+            if (ratMatch) {
+                rationale = ratMatch[1].trim()
+            }
+        }
+
+        if (stem && opts.length >= 4) {
+            parsed.push({
+                stem,
+                options: opts.slice(0, 4),
+                correct_index: correctIdx,
+                rationale,
+            })
+        }
+    }
+    return parsed
+}
+
+function parseStudyPackFromReply(rawReply: string, fallbackTopic: string): StudyPackResult {
+    const text = rawReply.replace(/```[a-z]*\n?/gi, "").replace(/```/g, "").trim()
+
+    if (text.includes("===NOTES===") || text.includes("===MCQS===")) {
+        const extractTag = (tag: string, nextTags: string[]): string => {
+            const startIdx = text.indexOf(tag)
+            if (startIdx === -1) return ""
+            const contentStart = startIdx + tag.length
+            let endIdx = text.length
+            for (const nt of nextTags) {
+                const idx = text.indexOf(nt, contentStart)
+                if (idx !== -1 && idx < endIdx) endIdx = idx
+            }
+            return text.slice(contentStart, endIdx).trim()
+        }
+
+        const title = extractTag("===TITLE===", ["===TAG===", "===NOTES===", "===AUDIO===", "===MCQS==="]) || fallbackTopic
+        const courseTag = extractTag("===TAG===", ["===NOTES===", "===AUDIO===", "===MCQS==="]) || "N&MC Exam Prep • Ghana MoH"
+        const notes = extractTag("===NOTES===", ["===AUDIO===", "===MCQS==="])
+        const audio = extractTag("===AUDIO===", ["===MCQS==="])
+        const mcqRaw = extractTag("===MCQS===", [])
+        const mcqs = parseMcqBlocks(mcqRaw)
+
+        const cleanNotes = (notes || text).replace(/\\n/g, "\n").trim()
+        const cleanAudio = (audio || cleanNotes)
+            .replace(/\\n/g, " ")
+            .replace(/[#*`>-]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim()
+
+        return {
+            title,
+            course_tag: courseTag,
+            summary_notes: cleanNotes,
+            audio_script: cleanAudio,
+            mcqs,
+        }
+    }
+
+    if (text.startsWith("{")) {
         try {
-            const obj = JSON.parse(cleaned.slice(start, end + 1))
+            const obj = JSON.parse(text)
+            const notes = String(obj.summary_notes || "").replace(/\\n/g, "\n").trim()
+            const audio = String(obj.audio_script || notes).replace(/\\n/g, " ").trim()
             const mcqs: GeneratedMcq[] = Array.isArray(obj.mcqs)
                 ? obj.mcqs
-                      .filter(
-                          (q: unknown): q is Record<string, unknown> =>
-                              Boolean(q) &&
-                              typeof q === "object" &&
-                              typeof (q as Record<string, unknown>).stem === "string" &&
-                              Array.isArray((q as Record<string, unknown>).options) &&
-                              ((q as Record<string, unknown>).options as unknown[]).length >= 4
-                      )
+                      .filter((q: unknown): q is Record<string, unknown> => Boolean(q) && typeof q === "object")
                       .map((q: Record<string, unknown>) => ({
-                          stem: String(q.stem).trim(),
-                          options: (q.options as unknown[]).slice(0, 4).map((o) => String(o).trim()),
+                          stem: String(q.stem || "").trim(),
+                          options: Array.isArray(q.options) ? q.options.slice(0, 4).map((o) => String(o).trim()) : [],
                           correct_index: Math.max(0, Math.min(3, Number(q.correct_index) || 0)),
-                          rationale: String(q.rationale || "Verified against Ghanaian MoH/N&MC standards.").trim(),
+                          rationale: String(q.rationale || "").trim(),
                       }))
+                      .filter((q: GeneratedMcq) => Boolean(q.stem) && q.options.length >= 4)
                 : []
-
-            if (obj.summary_notes || mcqs.length > 0) {
+            if (notes) {
                 return {
-                    title: String(obj.title || fallbackTopic || "Lecture Notes Study Pack").trim(),
+                    title: String(obj.title || fallbackTopic).trim(),
                     course_tag: String(obj.course_tag || "N&MC Exam Prep • Ghana MoH").trim(),
-                    summary_notes: String(obj.summary_notes || cleaned).trim(),
-                    audio_script: String(obj.audio_script || obj.summary_notes || cleaned).trim(),
+                    summary_notes: notes,
+                    audio_script: audio,
                     mcqs,
                 }
             }
         } catch {
-            // Fall through to structured markdown fallback
+            const notesMatch = text.match(/"summary_notes"\s*:\s*"([\s\S]*?)(?:"\s*,\s*"|"$)/)
+            if (notesMatch && notesMatch[1]) {
+                const recovered = notesMatch[1].replace(/\\n/g, "\n").replace(/\\"/g, '"').trim()
+                return {
+                    title: fallbackTopic || "Lecture Study Pack",
+                    course_tag: "NursifyGH Snap-to-Study-Pack",
+                    summary_notes: recovered,
+                    audio_script: recovered.replace(/[#*`>-]/g, " ").replace(/\s+/g, " ").trim(),
+                    mcqs: [],
+                }
+            }
         }
     }
 
+    const cleanPlain = text.replace(/\\n/g, "\n").trim()
     return {
         title: fallbackTopic || "Captured Lecture Study Pack",
         course_tag: "NursifyGH Snap-to-Study-Pack",
-        summary_notes: cleaned,
-        audio_script: cleaned.replace(/[#*`>-]/g, " ").replace(/\s+/g, " ").trim(),
+        summary_notes: cleanPlain,
+        audio_script: cleanPlain.replace(/[#*`>-]/g, " ").replace(/\s+/g, " ").trim(),
         mcqs: [],
     }
 }
@@ -139,12 +220,9 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
     const [pack, setPack] = useState<StudyPackResult | null>(null)
     const [resultTab, setResultTab] = useState<"notes" | "cbt" | "audio">("notes")
 
-    // CBT Mini-Test state
     const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({})
     const [cbtSubmitted, setCbtSubmitted] = useState<boolean>(false)
     const [cardsSavedCount, setCardsSavedCount] = useState<number>(0)
-
-    // Audio Speech state
     const [speaking, setSpeaking] = useState<boolean>(false)
 
     useEffect(() => {
@@ -223,27 +301,28 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
             "You are the NursifyGH Academic Study Pack Generator for Ghanaian health training students.",
             courseHint ? `Course / Topic Focus: ${courseHint}.` : "",
             imagePreview
-                ? "Carefully transcribe and extract all clinical/academic concepts from the uploaded lecture note or whiteboard photo."
+                ? "Transcribe and extract all clinical/academic concepts from the uploaded lecture note or whiteboard photo."
                 : docBase64
                 ? `Extract and structure all key academic and clinical concepts from the attached file (${fileName}).`
                 : "Analyze and structure the student's lecture notes below.",
-            "Cross-check clinical facts against Ghanaian Ministry of Health / GHS Standard Treatment Guidelines and N&MC standards.",
-            "Return ONLY valid JSON with this exact schema (no markdown fences, no commentary outside JSON):",
-            "{",
-            '  "title": "Clear concise study pack title",',
-            '  "course_tag": "Relevant nursing/health course tag",',
-            '  "summary_notes": "Well-structured study guide using ## headings and - bullet points covering definitions, pathophysiology/mechanisms, clinical signs, management, and high-yield exam keys",',
-            '  "audio_script": "A clear, natural 120-word spoken revision summary suitable for listening while walking to the ward",',
-            '  "mcqs": [',
-            "    {",
-            '      "stem": "Clinical scenario or N&MC exam question",',
-            '      "options": ["Option A", "Option B", "Option C", "Option D"],',
-            '      "correct_index": 0,',
-            '      "rationale": "Concise clinical rationale"',
-            "    }",
-            "  ]",
-            "}",
-            "Generate 12 distinct, high-yield MCQs in the mcqs array.",
+            "Do NOT output JSON. Output ONLY these exact delimiter sections in order:",
+            "===TITLE===",
+            "<Concise study pack title>",
+            "===TAG===",
+            "<Relevant course tag>",
+            "===NOTES===",
+            "<Concise, high-yield study guide (~220 words max) with ## headings and - bullet points covering core definitions, mechanisms/clinical features, management, and N&MC exam keys>",
+            "===AUDIO===",
+            "<A natural 80-word spoken revision summary suitable for listening aloud>",
+            "===MCQS===",
+            "Generate 10 high-yield N&MC exam MCQs using this exact repeated format:",
+            "Q1: <Question stem>",
+            "A) <Option A>",
+            "B) <Option B>",
+            "C) <Option C>",
+            "D) <Option D>",
+            "ANS: <A, B, C, or D>",
+            "RAT: <One-sentence clinical rationale>",
             pastedNotes.trim() ? `\n--- STUDENT NOTES ---\n${pastedNotes.trim()}` : "",
         ]
             .filter(Boolean)
@@ -328,14 +407,13 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                     : "space-y-4"
             }
         >
-            {/* Header */}
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <span className="inline-block rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-800">
                         Snap-to-Study-Pack • Vision &amp; Document AI
                     </span>
                     <h3 className="mt-1 text-base sm:text-lg font-black text-slate-900">
-                        Notes, Photos &amp; Files → PDF + 12 CBT MCQs + Audio
+                        Notes, Photos &amp; Files → PDF + 10 CBT MCQs + Audio
                     </h3>
                     {!compact && (
                         <p className="text-xs text-slate-600 mt-0.5">
@@ -355,7 +433,6 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                 )}
             </div>
 
-            {/* Hidden File Inputs: 1) Camera, 2) Gallery/Images, 3) Documents */}
             <input
                 ref={cameraInputRef}
                 type="file"
@@ -379,7 +456,6 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                 className="hidden"
             />
 
-            {/* 3 Clear Input Action Buttons */}
             <div className="grid grid-cols-3 gap-2">
                 <button
                     type="button"
@@ -419,7 +495,6 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                 </button>
             </div>
 
-            {/* Active Attachment Preview */}
             {(imagePreview || docBase64) && (
                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -447,7 +522,6 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                 </div>
             )}
 
-            {/* Topic + Paste Notes */}
             <div className={compact ? "grid grid-cols-1 sm:grid-cols-2 gap-2" : "space-y-2"}>
                 <input
                     type="text"
@@ -477,7 +551,7 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                 onClick={generateStudyPack}
                 className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xs transition"
             >
-                {loading ? "Analyzing Notes & Generating Study Pack..." : "Generate PDF + 12 CBT MCQs + Audio"}
+                {loading ? "Analyzing Notes & Generating Study Pack..." : "Generate PDF + 10 CBT MCQs + Audio"}
             </button>
 
             {pack && (
@@ -517,7 +591,6 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                         </div>
                     </div>
 
-                    {/* Sub-tabs for generated pack */}
                     <div className="grid grid-cols-3 gap-1 rounded-xl bg-slate-200/70 p-1">
                         <button
                             type="button"
