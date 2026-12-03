@@ -2,6 +2,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import ChatWidget from "../support/ChatWidget"
 import { useState } from "react"
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom"
+import GhanaQuickRefDrawer from "../GhanaQuickRefDrawer"
 
 import { useAuth } from "../../contexts/AuthContext"
 import Avatar from "../ui/Avatar"
@@ -107,6 +108,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     const location = useLocation()
     const [profileOpen, setProfileOpen] = useState(false)
     const [moreOpen, setMoreOpen] = useState(false)
+    const [globalWardRefOpen, setGlobalWardRefOpen] = useState(false)
 
     if (!user) return null
 
@@ -292,6 +294,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
                             <button
                                 type="button"
+                                onClick={() => setGlobalWardRefOpen(true)}
+                                title="Open Offline GHS STGs, Normal Labs & Antidotes Pocket Reference"
+                                className="inline-flex items-center gap-1 rounded-full border border-teal-300 bg-teal-50 px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-extrabold text-teal-900 hover:bg-teal-100 transition-colors"
+                            >
+                                <span>Ward Ref</span>
+                            </button>
+
+                            <button
+                                type="button"
                                 onClick={() => setMoreOpen((prev) => !prev)}
                                 className="lg:hidden inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-colors"
                             >
@@ -377,6 +388,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </div>
 
             {/* MOBILE NAV & ORGANIZED STUDY TOOLS DRAWER - HIDDEN ON PRINT */}
+            <GhanaQuickRefDrawer open={globalWardRefOpen} onClose={() => setGlobalWardRefOpen(false)} />
+
             {moreOpen && (
                 <div
                     className="lg:hidden fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-[1px] flex flex-col justify-end print:hidden"
