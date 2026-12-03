@@ -24,6 +24,7 @@ inflection==0.5.1
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
 pillow==13.0.0
+pypdf==7.2.0
 psycopg==3.3.8
 psycopg-binary==3.3.8
 pyasn1==0.6.5

@@ -340,6 +340,10 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
             if (!reply) {
                 throw new Error("Empty response from AI study generator.")
             }
+            if (res.data?.live_llm_used === false) {
+                setErrorMsg(reply)
+                return
+            }
             const parsed = parseStudyPackFromReply(reply, courseHint || fileName || "Lecture Study Pack")
             setPack(parsed)
             setResultTab("notes")

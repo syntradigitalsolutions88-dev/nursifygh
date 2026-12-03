@@ -572,29 +572,53 @@ def _extract_pptx_text(raw_bytes: bytes) -> str:
 
 
 def _extract_pdf_text(raw_bytes: bytes) -> str:
-    chunks = []
-    streams = [raw_bytes]
-    for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", raw_bytes, flags=re.DOTALL):
-        blob = m.group(1)
-        try:
-            streams.append(zlib.decompress(blob))
-        except Exception:
-            streams.append(blob)
+    extracted = ""
+    try:
+        from pypdf import PdfReader
 
-    for st in streams:
-        for block in re.findall(rb"BT(.*?)ET", st, flags=re.DOTALL):
-            for lit in re.findall(rb"\(([^()\\]*(?:\\.[^()\\]*)*)\)", block):
-                try:
-                    decoded = lit.decode("latin-1", errors="ignore")
-                    decoded = decoded.replace("\\(", "(").replace("\\)", ")").replace("\\\\", "\\")
-                    cleaned = re.sub(r"\s+", " ", decoded).strip()
-                    if len(cleaned) >= 2:
-                        chunks.append(cleaned)
-                except Exception:
-                    continue
-    text = " ".join(chunks)
-    text = re.sub(r"\s{2,}", " ", text).strip()
-    return text
+        reader = PdfReader(io.BytesIO(raw_bytes))
+        pages_text = []
+        for page in reader.pages[:40]:
+            page_str = page.extract_text() or ""
+            if page_str.strip():
+                pages_text.append(page_str.strip())
+        extracted = "\n\n".join(pages_text).strip()
+    except Exception as exc:
+        logger.warning("pypdf extraction fallback triggered: %s", exc)
+
+    if not extracted:
+        chunks = []
+        streams = []
+        for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", raw_bytes, flags=re.DOTALL):
+            blob = m.group(1)
+            try:
+                streams.append(zlib.decompress(blob))
+            except Exception:
+                continue
+
+        for st in streams:
+            for block in re.findall(rb"BT(.*?)ET", st, flags=re.DOTALL):
+                for lit in re.findall(rb"\(([^()\\]*(?:\\.[^()\\]*)*)\)", block):
+                    try:
+                        decoded = lit.decode("utf-8", errors="ignore")
+                        decoded = decoded.replace("\\(", "(").replace("\\)", ")").replace("\\\\", "\\")
+                        cleaned = re.sub(r"\s+", " ", decoded).strip()
+                        if len(cleaned) >= 2:
+                            chunks.append(cleaned)
+                    except Exception:
+                        continue
+        extracted = " ".join(chunks)
+
+    # Strip control/binary characters and verify high ratio of real readable characters
+    extracted = "".join(ch for ch in extracted if ch.isprintable() or ch in "\n\r\t")
+    extracted = re.sub(r"[ \t]{2,}", " ", extracted).strip()
+    non_space = re.sub(r"\s+", "", extracted)
+    if not non_space:
+        return ""
+    readable_chars = re.findall(r"[A-Za-z0-9.,;:!?()'\"/%+=-]", non_space)
+    if (len(readable_chars) / len(non_space)) < 0.65:
+        return ""
+    return extracted
 
 
 def _extract_document_text(document_base64: str, filename: str) -> tuple[str, str]:
@@ -1452,14 +1476,7 @@ class SuperAdminCommandCenterView(APIView):
 # ---------------------------------------------------------------------------
 ARENA_BOARD_CACHE_KEY = "nursify_ai_arena_board_v1"
 
-BASELINE_ARENA_STUDENTS = [
-    {"user_id": -1, "name": "Abena M.", "program": "RGN", "level": "300", "arena_points": 910, "accuracy_pct": 100, "matches_played": 3, "verified_badge": True},
-    {"user_id": -2, "name": "Kwame O.", "program": "RGN", "level": "400", "arena_points": 885, "accuracy_pct": 100, "matches_played": 4, "verified_badge": True},
-    {"user_id": -3, "name": "Efua A.", "program": "RM", "level": "300", "arena_points": 860, "accuracy_pct": 80, "matches_played": 2, "verified_badge": True},
-    {"user_id": -4, "name": "Yaw B.", "program": "RPN", "level": "200", "arena_points": 840, "accuracy_pct": 80, "matches_played": 2, "verified_badge": True},
-    {"user_id": -5, "name": "Akosua D.", "program": "CHN", "level": "200", "arena_points": 815, "accuracy_pct": 80, "matches_played": 3, "verified_badge": True},
-    {"user_id": -6, "name": "Kofi T.", "program": "NAC", "level": "200", "arena_points": 790, "accuracy_pct": 80, "matches_played": 1, "verified_badge": True},
-]
+BASELINE_ARENA_STUDENTS = []
 
 FALLBACK_ARENA_QUESTIONS = [
     {
@@ -1694,7 +1711,8 @@ class LiveAiQuizSubmitView(APIView):
 
         board = cache.get(ARENA_BOARD_CACHE_KEY)
         if not isinstance(board, list):
-            board = [dict(x) for x in BASELINE_ARENA_STUDENTS]
+            board = []
+        board = [row for row in board if int(row.get("user_id") or 0) > 0]
 
         existing = next((row for row in board if row.get("user_id") == request.user.id), None)
         if existing:

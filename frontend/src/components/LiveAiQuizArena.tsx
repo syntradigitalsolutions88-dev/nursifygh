@@ -572,6 +572,13 @@ export default function LiveAiQuizArena({
 
                 {loadingBoard ? (
                     <div className="p-8 text-center text-sm text-slate-500">Loading verified rankings...</div>
+                ) : board.length === 0 ? (
+                    <div className="p-8 text-center space-y-1">
+                        <p className="text-sm font-bold text-slate-700">No ranked AI Arena matches posted yet today.</p>
+                        <p className="text-xs text-slate-500">
+                            Start a Ranked AI Match above to claim #1 on the verified fair-play leaderboard.
+                        </p>
+                    </div>
                 ) : (
                     <div className="divide-y divide-slate-100">
                         {board.map((row) => (
