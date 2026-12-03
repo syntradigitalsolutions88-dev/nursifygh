@@ -958,29 +958,11 @@ export default function DashboardPage() {
                             </div>
                         </div>
 
-                        <div className="rounded-2xl border border-teal-200 bg-gradient-to-r from-teal-900 via-teal-800 to-emerald-800 p-4 sm:p-5 text-white shadow-sm flex flex-wrap items-center justify-between gap-3">
-                            <div className="space-y-1 max-w-xl">
-                                <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-200">
-                                    New • Vision AI Study Generator
-                                </span>
-                                <h3 className="text-base sm:text-lg font-black tracking-tight !text-white">
-                                    Snap-to-Study-Pack (Notes Photo → PDF + 12 CBT MCQs + Audio)
-                                </h3>
-                                <p className="text-xs sm:text-sm text-teal-100 leading-relaxed">
-                                    Snap or upload handwritten lecture notes or a whiteboard to generate a clean Study Sheet PDF, practice CBT quiz, and audio summary.
-                                </p>
-                            </div>
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setActiveTab("studio")
-                                    setStudioSubTab("snap")
-                                }}
-                                className="shrink-0 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-black text-teal-900 shadow hover:bg-teal-50 transition"
-                            >
-                                Open Snap Notes →
-                            </button>
-                        </div>
+                        <SnapToStudyPack compact onExpandStudio={() => {
+                                setActiveTab("studio")
+                                setStudioSubTab("snap")
+                            }}
+                        />
 
                         <SmartFlashcardDeck />
                     </div>

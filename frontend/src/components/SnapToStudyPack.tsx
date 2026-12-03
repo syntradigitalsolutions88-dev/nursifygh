@@ -18,6 +18,11 @@ interface StudyPackResult {
     mcqs: GeneratedMcq[]
 }
 
+interface SnapToStudyPackProps {
+    compact?: boolean
+    onExpandStudio?: () => void
+}
+
 async function compressImageToDataUrl(file: File, maxDim = 1400): Promise<string> {
     return new Promise((resolve, reject) => {
         const reader = new FileReader()
@@ -48,6 +53,19 @@ async function compressImageToDataUrl(file: File, maxDim = 1400): Promise<string
                 resolve(canvas.toDataURL("image/jpeg", 0.84))
             }
             img.src = String(reader.result || "")
+        }
+        reader.readAsDataURL(file)
+    })
+}
+
+async function readFileAsRawBase64(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onerror = () => reject(new Error("Could not read document file."))
+        reader.onload = () => {
+            const result = String(reader.result || "")
+            const commaIdx = result.indexOf(",")
+            resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result)
         }
         reader.readAsDataURL(file)
     })
@@ -106,9 +124,13 @@ function parseStudyPackFromReply(rawReply: string, fallbackTopic: string): Study
     }
 }
 
-export default function SnapToStudyPack() {
-    const fileInputRef = useRef<HTMLInputElement>(null)
+export default function SnapToStudyPack({ compact = false, onExpandStudio }: SnapToStudyPackProps) {
+    const cameraInputRef = useRef<HTMLInputElement>(null)
+    const galleryInputRef = useRef<HTMLInputElement>(null)
+    const docInputRef = useRef<HTMLInputElement>(null)
+
     const [imagePreview, setImagePreview] = useState<string>("")
+    const [docBase64, setDocBase64] = useState<string>("")
     const [fileName, setFileName] = useState<string>("")
     const [pastedNotes, setPastedNotes] = useState<string>("")
     const [courseHint, setCourseHint] = useState<string>("")
@@ -133,10 +155,20 @@ export default function SnapToStudyPack() {
         }
     }, [])
 
-    async function handleFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
+    function clearAttachment() {
+        setImagePreview("")
+        setDocBase64("")
+        setFileName("")
+        if (cameraInputRef.current) cameraInputRef.current.value = ""
+        if (galleryInputRef.current) galleryInputRef.current.value = ""
+        if (docInputRef.current) docInputRef.current.value = ""
+    }
+
+    async function handleImageSelect(e: React.ChangeEvent<HTMLInputElement>) {
         const file = e.target.files?.[0]
         if (!file) return
         setErrorMsg("")
+        setDocBase64("")
         setFileName(file.name)
         try {
             const compressed = await compressImageToDataUrl(file)
@@ -146,9 +178,36 @@ export default function SnapToStudyPack() {
         }
     }
 
+    async function handleDocumentSelect(e: React.ChangeEvent<HTMLInputElement>) {
+        const file = e.target.files?.[0]
+        if (!file) return
+        setErrorMsg("")
+        setImagePreview("")
+        setFileName(file.name)
+
+        const lower = file.name.toLowerCase()
+        if (lower.endsWith(".doc") || lower.endsWith(".ppt")) {
+            setErrorMsg("Legacy .doc/.ppt files are not supported. Save as .docx, .pptx, or .pdf, or upload a screenshot.")
+            setFileName("")
+            return
+        }
+        if (file.size > 12 * 1024 * 1024) {
+            setErrorMsg("File exceeds 12 MB limit. Please upload a smaller PDF, Word, PowerPoint, or text file.")
+            setFileName("")
+            return
+        }
+
+        try {
+            const rawB64 = await readFileAsRawBase64(file)
+            setDocBase64(rawB64)
+        } catch (err) {
+            setErrorMsg(err instanceof Error ? err.message : "Could not read selected document.")
+        }
+    }
+
     async function generateStudyPack() {
-        if (!imagePreview && pastedNotes.trim().length < 20) {
-            setErrorMsg("Snap or upload a photo of your lecture notes/whiteboard, or paste at least 20 characters of notes.")
+        if (!imagePreview && !docBase64 && pastedNotes.trim().length < 20) {
+            setErrorMsg("Snap a photo, pick an image from your gallery, upload a PDF/DOCX/PPTX file, or paste at least 20 characters of notes.")
             return
         }
 
@@ -165,6 +224,8 @@ export default function SnapToStudyPack() {
             courseHint ? `Course / Topic Focus: ${courseHint}.` : "",
             imagePreview
                 ? "Carefully transcribe and extract all clinical/academic concepts from the uploaded lecture note or whiteboard photo."
+                : docBase64
+                ? `Extract and structure all key academic and clinical concepts from the attached file (${fileName}).`
                 : "Analyze and structure the student's lecture notes below.",
             "Cross-check clinical facts against Ghanaian Ministry of Health / GHS Standard Treatment Guidelines and N&MC standards.",
             "Return ONLY valid JSON with this exact schema (no markdown fences, no commentary outside JSON):",
@@ -192,6 +253,8 @@ export default function SnapToStudyPack() {
             const res = await api.post("/academics/tutor/", {
                 prompt: instruction,
                 image_data_url: imagePreview || undefined,
+                document_base64: docBase64 || undefined,
+                document_name: docBase64 ? fileName : undefined,
                 department: courseHint || undefined,
             })
             const reply = String(res.data?.reply || "")
@@ -258,76 +321,152 @@ export default function SnapToStudyPack() {
         pack?.mcqs.reduce((acc, q, idx) => (selectedAnswers[idx] === q.correct_index ? acc + 1 : acc), 0) || 0
 
     return (
-        <div className="space-y-4">
-            <div className="rounded-xl border border-teal-200 bg-teal-50/60 p-3.5 text-xs text-teal-950 space-y-1">
-                <div className="font-extrabold text-teal-900">
-                    Snap-to-Study-Pack (Lecture Photo or Notes -&gt; PDF + 12 CBT MCQs + Audio)
-                </div>
-                <p className="leading-relaxed">
-                    Upload a photo of your handwritten notebook, ward handout, or lecturer&apos;s whiteboard to generate a clean downloadable PDF study guide, interactive CBT practice questions, and audio revision summary.
-                </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="space-y-2">
-                    <input
-                        ref={fileInputRef}
-                        type="file"
-                        accept="image/*"
-                        capture="environment"
-                        onChange={handleFileSelect}
-                        className="hidden"
-                    />
-                    <button
-                        type="button"
-                        onClick={() => fileInputRef.current?.click()}
-                        className="w-full rounded-xl border-2 border-dashed border-teal-400 bg-white hover:bg-teal-50/40 p-4 text-center transition"
-                    >
-                        <div className="text-xs font-extrabold text-teal-800">
-                            {imagePreview ? `Selected: ${fileName || "Lecture Photo"}` : "Snap or Upload Lecture Notes Photo"}
-                        </div>
-                        <div className="mt-1 text-[11px] text-slate-500">
-                            Supports camera capture, handwritten pages, slides, or whiteboard photos
-                        </div>
-                    </button>
-
-                    {imagePreview && (
-                        <div className="relative rounded-xl border border-slate-200 overflow-hidden bg-slate-900">
-                            <img src={imagePreview} alt="Captured notes preview" className="max-h-40 w-full object-contain mx-auto" />
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setImagePreview("")
-                                    setFileName("")
-                                }}
-                                className="absolute top-2 right-2 rounded-lg bg-black/70 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-black"
-                            >
-                                Remove
-                            </button>
-                        </div>
+        <div
+            className={
+                compact
+                    ? "rounded-2xl border border-teal-200 bg-white p-4 sm:p-5 shadow-xs space-y-3.5"
+                    : "space-y-4"
+            }
+        >
+            {/* Header */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <span className="inline-block rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-800">
+                        Snap-to-Study-Pack • Vision &amp; Document AI
+                    </span>
+                    <h3 className="mt-1 text-base sm:text-lg font-black text-slate-900">
+                        Notes, Photos &amp; Files → PDF + 12 CBT MCQs + Audio
+                    </h3>
+                    {!compact && (
+                        <p className="text-xs text-slate-600 mt-0.5">
+                            Snap a notebook page, pick a screenshot from your gallery, or upload a PDF, Word (.docx), PowerPoint (.pptx), or text file.
+                        </p>
                     )}
                 </div>
 
-                <div className="space-y-2">
-                    <input
-                        type="text"
-                        value={courseHint}
-                        onChange={(e) => setCourseHint(e.target.value)}
-                        placeholder="Course or Topic (e.g., Obstetric Nursing, Pharmacology, Medical Terminology)"
-                        className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-900 focus:border-teal-600 focus:outline-none"
-                    />
-                    <textarea
-                        rows={4}
-                        value={pastedNotes}
-                        onChange={(e) => setPastedNotes(e.target.value)}
-                        placeholder="Optional: paste or type additional lecture notes here if not uploading a photo..."
-                        className="w-full rounded-xl border border-gray-300 bg-white p-3 text-xs text-gray-900 focus:border-teal-600 focus:outline-none"
-                    />
+                {compact && onExpandStudio && (
+                    <button
+                        type="button"
+                        onClick={onExpandStudio}
+                        className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700"
+                    >
+                        Full Studio →
+                    </button>
+                )}
+            </div>
+
+            {/* Hidden File Inputs: 1) Camera, 2) Gallery/Images, 3) Documents */}
+            <input
+                ref={cameraInputRef}
+                type="file"
+                accept="image/*"
+                capture="environment"
+                onChange={handleImageSelect}
+                className="hidden"
+            />
+            <input
+                ref={galleryInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleImageSelect}
+                className="hidden"
+            />
+            <input
+                ref={docInputRef}
+                type="file"
+                accept=".pdf,.docx,.pptx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain"
+                onChange={handleDocumentSelect}
+                className="hidden"
+            />
+
+            {/* 3 Clear Input Action Buttons */}
+            <div className="grid grid-cols-3 gap-2">
+                <button
+                    type="button"
+                    onClick={() => cameraInputRef.current?.click()}
+                    className="flex flex-col items-center justify-center gap-1 rounded-xl border border-teal-300 bg-teal-50/70 hover:bg-teal-100/70 p-2.5 text-center transition"
+                >
+                    <svg className="h-4 w-4 text-teal-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span className="text-xs font-extrabold text-teal-900">Camera Snap</span>
+                    <span className="text-[10px] text-teal-700 hidden sm:inline">Take photo now</span>
+                </button>
+
+                <button
+                    type="button"
+                    onClick={() => galleryInputRef.current?.click()}
+                    className="flex flex-col items-center justify-center gap-1 rounded-xl border border-brand-300 bg-brand-50/70 hover:bg-brand-100/70 p-2.5 text-center transition"
+                >
+                    <svg className="h-4 w-4 text-brand-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span className="text-xs font-extrabold text-brand-900">Gallery / Image</span>
+                    <span className="text-[10px] text-brand-700 hidden sm:inline">Pick saved photo</span>
+                </button>
+
+                <button
+                    type="button"
+                    onClick={() => docInputRef.current?.click()}
+                    className="flex flex-col items-center justify-center gap-1 rounded-xl border border-indigo-300 bg-indigo-50/70 hover:bg-indigo-100/70 p-2.5 text-center transition"
+                >
+                    <svg className="h-4 w-4 text-indigo-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span className="text-xs font-extrabold text-indigo-900">Upload File</span>
+                    <span className="text-[10px] text-indigo-700 hidden sm:inline">PDF, DOCX, PPTX</span>
+                </button>
+            </div>
+
+            {/* Active Attachment Preview */}
+            {(imagePreview || docBase64) && (
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                        {imagePreview ? (
+                            <img src={imagePreview} alt="Selected notes" className="h-12 w-12 rounded-lg object-cover border border-slate-300 shrink-0" />
+                        ) : (
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-indigo-700 text-[10px] font-black uppercase text-white">
+                                {fileName.split(".").pop() || "DOC"}
+                            </div>
+                        )}
+                        <div className="min-w-0">
+                            <div className="text-xs font-extrabold text-slate-900 truncate">{fileName || "Attached study file"}</div>
+                            <div className="text-[11px] text-emerald-700 font-semibold">
+                                {imagePreview ? "Image ready for Vision AI extraction" : "Document ready for AI study pack"}
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        onClick={clearAttachment}
+                        className="shrink-0 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100"
+                    >
+                        Remove
+                    </button>
                 </div>
+            )}
+
+            {/* Topic + Paste Notes */}
+            <div className={compact ? "grid grid-cols-1 sm:grid-cols-2 gap-2" : "space-y-2"}>
+                <input
+                    type="text"
+                    value={courseHint}
+                    onChange={(e) => setCourseHint(e.target.value)}
+                    placeholder="Course / Topic (e.g. Obstetric Nursing, Pharmacology)"
+                    className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-900 focus:border-teal-600 focus:outline-none"
+                />
+                <textarea
+                    rows={compact ? 1 : 3}
+                    value={pastedNotes}
+                    onChange={(e) => setPastedNotes(e.target.value)}
+                    placeholder="Or paste/type lecture notes here..."
+                    className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs text-gray-900 focus:border-teal-600 focus:outline-none"
+                />
             </div>
 
             {errorMsg && (
-                <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-800">
+                <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-800">
                     {errorMsg}
                 </div>
             )}
@@ -336,9 +475,9 @@ export default function SnapToStudyPack() {
                 type="button"
                 disabled={loading}
                 onClick={generateStudyPack}
-                className="w-full sm:w-auto rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xs transition"
+                className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xs transition"
             >
-                {loading ? "Extracting Notes & Generating Study Pack..." : "Generate PDF + CBT + Audio Study Pack"}
+                {loading ? "Analyzing Notes & Generating Study Pack..." : "Generate PDF + 12 CBT MCQs + Audio"}
             </button>
 
             {pack && (
