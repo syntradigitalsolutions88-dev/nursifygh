@@ -1418,7 +1418,7 @@ ${formattedCitations.trim()}`
                                             Ready to Print &amp; Submit
                                         </span>
                                         <h3 className="text-sm font-bold text-slate-900">
-                                            Download Formatted Files
+                                            Download Formatted Files ({generatedContent.trim().split(/\s+/).filter(Boolean).length.toLocaleString()} words)
                                         </h3>
                                     </div>
                                     <div className="flex items-center gap-2">
