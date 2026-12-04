@@ -643,6 +643,42 @@ export default function AdminNotificationsPage() {
               </div>
             </div>
 
+            {(feedbackStatusFilter !== "all" || selectedFeedbackOnly || feedbackSearch.trim().length > 0) && (
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/60 px-3 py-1.5 text-[11px] text-slate-700">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-bold text-emerald-900">Active filters:</span>
+                  {feedbackStatusFilter !== "all" && (
+                    <span className="rounded-full bg-white px-2 py-0.5 font-semibold text-slate-800 border border-emerald-200">
+                      Status: {feedbackStatusFilter === "resolved" ? "Resolved" : "Unresolved"}
+                    </span>
+                  )}
+                  {selectedFeedbackOnly && (
+                    <span className="rounded-full bg-white px-2 py-0.5 font-semibold text-slate-800 border border-emerald-200">
+                      Selected Only ({selectedFeedbackIds.length})
+                    </span>
+                  )}
+                  {feedbackSearch.trim().length > 0 && (
+                    <span className="rounded-full bg-white px-2 py-0.5 font-semibold text-slate-800 border border-emerald-200">
+                      Search: &ldquo;{feedbackSearch.trim()}&rdquo;
+                    </span>
+                  )}
+                  <span className="text-slate-500">
+                    ({filteredFeedback.length} match{filteredFeedback.length === 1 ? "" : "es"})
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFeedbackStatusFilter("all")
+                    setSelectedFeedbackOnly(false)
+                    setFeedbackSearch("")
+                  }}
+                  className="font-bold text-emerald-800 underline hover:text-emerald-950"
+                >
+                  Clear filters
+                </button>
+              </div>
+            )}
             <div className="mb-3 rounded-xl border border-border bg-slate-50 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex flex-wrap items-center gap-2">
                 <button
