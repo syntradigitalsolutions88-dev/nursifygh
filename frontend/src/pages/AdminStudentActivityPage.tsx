@@ -532,6 +532,22 @@ export default function AdminStudentActivityPage() {
           <button type="submit" className="px-4 py-2 bg-brand-700 text-white rounded-lg text-sm font-semibold">
             Filter
           </button>
+          {(query.trim() || program || installFilter || zeroVisitsOnly || selectedOnly) && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("")
+                setProgram("")
+                setInstallFilter("")
+                setZeroVisitsOnly(false)
+                setSelectedOnly(false)
+                loadActivity("", "", "")
+              }}
+              className="px-3.5 py-2 border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100 rounded-lg text-sm font-semibold transition-colors"
+            >
+              Reset Filters
+            </button>
+          )}
         </form>
 
         {error && <div className="p-4 rounded-lg bg-red-50 text-red-700 text-sm">{error}</div>}
