@@ -1,5 +1,7 @@
 from django.apps import apps
 from django.contrib.auth import get_user_model
+
+User = get_user_model()
 from django.db.models import Count, Max, Q
 from django.utils import timezone
 from rest_framework.permissions import IsAuthenticated
@@ -433,7 +435,7 @@ class AdminStudentActivityOverviewView(APIView):
         if action == "reset_student_password":
             from django.contrib.auth.password_validation import validate_password
             from django.core.exceptions import ValidationError as DjangoValidationError
-            student_id = request.data.get("student_id")
+            student_id = str(request.data.get("student_id") or "").strip()
             new_password = str(request.data.get("new_password") or "").strip()
             if not student_id:
                 return Response({"error": "student_id is required."}, status=400)
@@ -441,7 +443,7 @@ class AdminStudentActivityOverviewView(APIView):
                 return Response({"error": "New password must be at least 8 characters."}, status=400)
             try:
                 student = User.objects.get(id=student_id)
-            except User.DoesNotExist:
+            except (User.DoesNotExist, ValueError, TypeError):
                 return Response({"error": "Student account not found."}, status=404)
             if student.is_superuser and not request.user.is_superuser:
                 return Response({"error": "Only a superuser can reset a superuser password."}, status=403)
