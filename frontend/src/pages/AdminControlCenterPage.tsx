@@ -344,6 +344,80 @@ export default function AdminControlCenterPage() {
     const [saving, setSaving] = useState(false)
     const [statusMsg, setStatusMsg] = useState<string | null>(null)
     const [errorMsg, setErrorMsg] = useState<string | null>(null)
+    const [controlSearch, setControlSearch] = useState("")
+    const [flagStatusFilter, setFlagStatusFilter] = useState<"all" | "OPEN" | "RESOLVED" | "DISMISSED">("all")
+    const [studentTierFilter, setStudentTierFilter] = useState<"all" | "students" | "staff" | "pro" | "free">("all")
+
+    const qControl = controlSearch.trim().toLowerCase()
+    const hasControlFilters = Boolean(qControl || flagStatusFilter !== "all" || studentTierFilter !== "all")
+
+    function resetControlFilters() {
+        setControlSearch("")
+        setFlagStatusFilter("all")
+        setStudentTierFilter("all")
+    }
+
+    const filteredDbFlags = dbFlags.filter((f) => {
+        if (flagStatusFilter !== "all" && f.status !== flagStatusFilter) return false
+        if (!qControl) return true
+        return (
+            (f.question_preview || "").toLowerCase().includes(qControl) ||
+            (f.course_code || "").toLowerCase().includes(qControl) ||
+            (f.reason || "").toLowerCase().includes(qControl) ||
+            (f.note || "").toLowerCase().includes(qControl) ||
+            (f.student_email || "").toLowerCase().includes(qControl)
+        )
+    })
+
+    const filteredLocalFlags = localFlags.filter((lf) => {
+        if (flagStatusFilter !== "all" && lf.status !== flagStatusFilter) return false
+        if (lf.status !== "OPEN" && flagStatusFilter === "all") return false
+        if (!qControl) return true
+        return (
+            (lf.questionText || "").toLowerCase().includes(qControl) ||
+            (lf.reason || "").toLowerCase().includes(qControl)
+        )
+    })
+
+    const filteredBlitzAttempts = blitzAttempts.filter((b) => {
+        if (!qControl) return true
+        return (
+            (b.student_name || "").toLowerCase().includes(qControl) ||
+            (b.student_email || "").toLowerCase().includes(qControl) ||
+            (b.college_name || "").toLowerCase().includes(qControl)
+        )
+    })
+
+    const filteredAudioPearls = audioPearls.filter((p) => {
+        if (!qControl) return true
+        return (
+            (p.title || "").toLowerCase().includes(qControl) ||
+            (p.category || "").toLowerCase().includes(qControl) ||
+            (p.program || "").toLowerCase().includes(qControl) ||
+            (p.script || "").toLowerCase().includes(qControl)
+        )
+    })
+
+    const filteredControlStudents = students.filter((s) => {
+        if (studentTierFilter === "students" && s.is_staff) return false
+        if (studentTierFilter === "staff" && !s.is_staff) return false
+        if (studentTierFilter === "pro" && !s.has_active_subscription) return false
+        if (studentTierFilter === "free" && s.has_active_subscription) return false
+        if (!qControl) return true
+        return (
+            (s.full_name || "").toLowerCase().includes(qControl) ||
+            (s.email || "").toLowerCase().includes(qControl)
+        )
+    })
+
+    const filteredToolkitLogs = toolkitLogs.filter((t) => {
+        if (!qControl) return true
+        return (
+            (t.student_name || "").toLowerCase().includes(qControl) ||
+            (t.tool_type || "").toLowerCase().includes(qControl) ||
+            (t.summary || "").toLowerCase().includes(qControl)
+        )
+    })
 
     const djangoAdminUrl = `${window.location.origin.includes("localhost") || window.location.origin.includes("127.0.0.1") ? "http://127.0.0.1:8000" : "https://nursifygh-api.onrender.com"}/admin/`
 
@@ -1043,11 +1117,74 @@ export default function AdminControlCenterPage() {
                             </a>
                         </div>
 
+                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                                {(["all", "OPEN", "RESOLVED", "DISMISSED"] as const).map((st) => (
+                                    <button
+                                        key={st}
+                                        type="button"
+                                        onClick={() => setFlagStatusFilter(st)}
+                                        className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                                            flagStatusFilter === st
+                                                ? "bg-slate-900 text-white"
+                                                : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                                        }`}
+                                    >
+                                        {st === "all" ? `All (${dbFlags.length})` : st}
+                                    </button>
+                                ))}
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2 flex-1 sm:justify-end">
+                                <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
+                                    <input
+                                        type="text"
+                                        value={controlSearch}
+                                        onChange={(e) => setControlSearch(e.target.value)}
+                                        onKeyDown={(e) => {
+                                            if (e.key === "Escape") setControlSearch("")
+                                        }}
+                                        placeholder="Search question, course, reason, email..."
+                                        className="h-8 w-full rounded-lg border border-slate-300 bg-white pl-3 pr-7 text-xs"
+                                    />
+                                    {controlSearch.trim() && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setControlSearch("")}
+                                            className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-700"
+                                            aria-label="Clear search"
+                                        >
+                                            ✕
+                                        </button>
+                                    )}
+                                </div>
+                                {hasControlFilters && (
+                                    <button
+                                        type="button"
+                                        onClick={resetControlFilters}
+                                        className="rounded-lg border border-brand-300 bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-900 hover:bg-brand-100"
+                                    >
+                                        Reset Filters ✕
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+
                         {dbFlags.length === 0 && localFlags.length === 0 ? (
                             <p className="text-sm text-slate-500 py-4">No question flags submitted yet.</p>
+                        ) : filteredDbFlags.length === 0 && filteredLocalFlags.length === 0 ? (
+                            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                                <span>No flagged questions match the current filter.</span>
+                                <button
+                                    type="button"
+                                    onClick={resetControlFilters}
+                                    className="rounded-lg bg-slate-900 px-3 py-1.5 font-bold text-white hover:bg-slate-800"
+                                >
+                                    Reset Filters
+                                </button>
+                            </div>
                         ) : (
                             <div className="space-y-3">
-                                {dbFlags.map((f) => (
+                                {filteredDbFlags.map((f) => (
                                     <div key={f.id} className="rounded-xl border border-slate-200 p-4 flex flex-wrap items-start justify-between gap-3">
                                         <div className="space-y-1 max-w-2xl">
                                             <div className="flex flex-wrap items-center gap-2">
@@ -1081,7 +1218,7 @@ export default function AdminControlCenterPage() {
                                     </div>
                                 ))}
 
-                                {localFlags.filter((lf) => lf.status === "OPEN").map((lf) => (
+                                {filteredLocalFlags.map((lf) => (
                                     <div key={lf.id} className="rounded-xl border border-amber-200 bg-amber-50/40 p-4 flex flex-wrap items-center justify-between gap-3">
                                         <div>
                                             <span className="text-xs font-bold text-amber-800">Local Queue • {lf.reason}</span>
@@ -1126,6 +1263,40 @@ export default function AdminControlCenterPage() {
                             </div>
                         )}
 
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="relative min-w-[220px] flex-1 sm:max-w-sm">
+                                <input
+                                    type="text"
+                                    value={controlSearch}
+                                    onChange={(e) => setControlSearch(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Escape") setControlSearch("")
+                                    }}
+                                    placeholder="Search Blitz candidate or nursing college..."
+                                    className="h-8 w-full rounded-lg border border-slate-300 bg-white pl-3 pr-7 text-xs"
+                                />
+                                {controlSearch.trim() && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setControlSearch("")}
+                                        className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-700"
+                                        aria-label="Clear search"
+                                    >
+                                        ✕
+                                    </button>
+                                )}
+                            </div>
+                            {controlSearch.trim() && (
+                                <button
+                                    type="button"
+                                    onClick={() => setControlSearch("")}
+                                    className="rounded-lg border border-brand-300 bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-900 hover:bg-brand-100"
+                                >
+                                    Reset Search ✕
+                                </button>
+                            )}
+                        </div>
+
                         <div className="overflow-x-auto">
                             <table className="min-w-full divide-y divide-slate-200 text-sm">
                                 <thead className="bg-slate-50 text-left text-xs font-bold uppercase text-slate-600">
@@ -1138,10 +1309,16 @@ export default function AdminControlCenterPage() {
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100">
-                                    {blitzAttempts.length === 0 ? (
-                                        <tr><td colSpan={5} className="px-3 py-5 text-slate-500">No Blitz sprints submitted yet.</td></tr>
+                                    {filteredBlitzAttempts.length === 0 ? (
+                                        <tr>
+                                            <td colSpan={5} className="px-3 py-5 text-slate-500">
+                                                {blitzAttempts.length === 0
+                                                    ? "No Blitz sprints submitted yet."
+                                                    : "No Blitz sprints match your search."}
+                                            </td>
+                                        </tr>
                                     ) : (
-                                        blitzAttempts.map((b) => (
+                                        filteredBlitzAttempts.map((b) => (
                                             <tr key={b.id}>
                                                 <td className="px-3 py-2.5 font-semibold text-slate-900">{b.student_name}</td>
                                                 <td className="px-3 py-2.5 text-slate-700">{b.college_name}</td>
@@ -1208,11 +1385,49 @@ export default function AdminControlCenterPage() {
                             </div>
                         </form>
 
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="relative min-w-[220px] flex-1 sm:max-w-sm">
+                                <input
+                                    type="text"
+                                    value={controlSearch}
+                                    onChange={(e) => setControlSearch(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Escape") setControlSearch("")
+                                    }}
+                                    placeholder="Search audio pearl title, category, program..."
+                                    className="h-8 w-full rounded-lg border border-slate-300 bg-white pl-3 pr-7 text-xs"
+                                />
+                                {controlSearch.trim() && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setControlSearch("")}
+                                        className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-700"
+                                        aria-label="Clear search"
+                                    >
+                                        ✕
+                                    </button>
+                                )}
+                            </div>
+                            {controlSearch.trim() && (
+                                <button
+                                    type="button"
+                                    onClick={() => setControlSearch("")}
+                                    className="rounded-lg border border-brand-300 bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-900 hover:bg-brand-100"
+                                >
+                                    Reset Search ✕
+                                </button>
+                            )}
+                        </div>
+
                         <div className="space-y-2.5">
-                            {audioPearls.length === 0 ? (
-                                <p className="text-sm text-slate-500">No custom database audio pearls yet. Built-in defaults are active for students.</p>
+                            {filteredAudioPearls.length === 0 ? (
+                                <p className="text-sm text-slate-500">
+                                    {audioPearls.length === 0
+                                        ? "No custom database audio pearls yet. Built-in defaults are active for students."
+                                        : "No audio pearls match your search."}
+                                </p>
                             ) : (
-                                audioPearls.map((p) => (
+                                filteredAudioPearls.map((p) => (
                                     <div key={p.id} className="rounded-xl border border-slate-200 p-4 flex flex-wrap items-start justify-between gap-3">
                                         <div className="space-y-1 max-w-2xl">
                                             <div className="flex items-center gap-2">
@@ -1243,7 +1458,78 @@ export default function AdminControlCenterPage() {
                 {activeTab === "students" && (
                     <div className="space-y-5">
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
-                            <h2 className="text-lg font-black text-slate-900">Recent Student &amp; Admin Accounts</h2>
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <h2 className="text-lg font-black text-slate-900">
+                                    Recent Student &amp; Admin Accounts ({filteredControlStudents.length})
+                                </h2>
+                                <Link
+                                    to="/admin/student-activity"
+                                    className="text-xs font-bold text-brand-700 hover:underline"
+                                >
+                                    Open Full Student Activity &amp; Bulk Messaging →
+                                </Link>
+                            </div>
+
+                            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                    {(
+                                        [
+                                            ["all", "All"],
+                                            ["students", "Students"],
+                                            ["staff", "Staff"],
+                                            ["pro", "Active Pro"],
+                                            ["free", "Free Tier"],
+                                        ] as const
+                                    ).map(([tierKey, tierLabel]) => (
+                                        <button
+                                            key={tierKey}
+                                            type="button"
+                                            onClick={() => setStudentTierFilter(tierKey)}
+                                            className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                                                studentTierFilter === tierKey
+                                                    ? "bg-slate-900 text-white"
+                                                    : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                                            }`}
+                                        >
+                                            {tierLabel}
+                                        </button>
+                                    ))}
+                                </div>
+                                <div className="flex flex-wrap items-center gap-2 flex-1 sm:justify-end">
+                                    <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
+                                        <input
+                                            type="text"
+                                            value={controlSearch}
+                                            onChange={(e) => setControlSearch(e.target.value)}
+                                            onKeyDown={(e) => {
+                                                if (e.key === "Escape") setControlSearch("")
+                                            }}
+                                            placeholder="Search student name, email, or log..."
+                                            className="h-8 w-full rounded-lg border border-slate-300 bg-white pl-3 pr-7 text-xs"
+                                        />
+                                        {controlSearch.trim() && (
+                                            <button
+                                                type="button"
+                                                onClick={() => setControlSearch("")}
+                                                className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-700"
+                                                aria-label="Clear search"
+                                            >
+                                                ✕
+                                            </button>
+                                        )}
+                                    </div>
+                                    {hasControlFilters && (
+                                        <button
+                                            type="button"
+                                            onClick={resetControlFilters}
+                                            className="rounded-lg border border-brand-300 bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-900 hover:bg-brand-100"
+                                        >
+                                            Reset Filters ✕
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+
                             <div className="overflow-x-auto">
                                 <table className="min-w-full divide-y divide-slate-200 text-sm">
                                     <thead className="bg-slate-50 text-left text-xs font-bold uppercase text-slate-600">
@@ -1252,32 +1538,62 @@ export default function AdminControlCenterPage() {
                                             <th className="px-3 py-2.5">Email</th>
                                             <th className="px-3 py-2.5">Role</th>
                                             <th className="px-3 py-2.5">Subscription</th>
+                                            <th className="px-3 py-2.5 text-right">Action</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-slate-100">
-                                        {students.map((s) => (
-                                            <tr key={s.id}>
-                                                <td className="px-3 py-2.5 font-semibold text-slate-900">{s.full_name}</td>
-                                                <td className="px-3 py-2.5 text-slate-600">{s.email}</td>
-                                                <td className="px-3 py-2.5">
-                                                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${s.is_staff ? "bg-purple-100 text-purple-900" : "bg-slate-100 text-slate-700"}`}>
-                                                        {s.is_staff ? "Admin / Staff" : "Student"}
-                                                    </span>
-                                                </td>
-                                                <td className="px-3 py-2.5">
-                                                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${s.has_active_subscription ? "bg-emerald-100 text-emerald-900" : "bg-amber-50 text-amber-800"}`}>
-                                                        {s.has_active_subscription ? "Active Pro" : "Free Tier"}
-                                                    </span>
+                                        {filteredControlStudents.length === 0 ? (
+                                            <tr>
+                                                <td colSpan={5} className="px-3 py-5 text-slate-500">
+                                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                                        <span>No student or admin accounts match your filter.</span>
+                                                        {hasControlFilters && (
+                                                            <button
+                                                                type="button"
+                                                                onClick={resetControlFilters}
+                                                                className="rounded-lg bg-slate-900 px-3 py-1 text-xs font-bold text-white hover:bg-slate-800"
+                                                            >
+                                                                Reset Filters
+                                                            </button>
+                                                        )}
+                                                    </div>
                                                 </td>
                                             </tr>
-                                        ))}
+                                        ) : (
+                                            filteredControlStudents.map((s) => (
+                                                <tr key={s.id} className="hover:bg-slate-50/70">
+                                                    <td className="px-3 py-2.5 font-semibold text-slate-900">{s.full_name}</td>
+                                                    <td className="px-3 py-2.5 text-slate-600">{s.email}</td>
+                                                    <td className="px-3 py-2.5">
+                                                        <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${s.is_staff ? "bg-purple-100 text-purple-900" : "bg-slate-100 text-slate-700"}`}>
+                                                            {s.is_staff ? "Admin / Staff" : "Student"}
+                                                        </span>
+                                                    </td>
+                                                    <td className="px-3 py-2.5">
+                                                        <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${s.has_active_subscription ? "bg-emerald-100 text-emerald-900" : "bg-amber-50 text-amber-800"}`}>
+                                                            {s.has_active_subscription ? "Active Pro" : "Free Tier"}
+                                                        </span>
+                                                    </td>
+                                                    <td className="px-3 py-2.5 text-right">
+                                                        <Link
+                                                            to={`/admin/student-activity?student_id=${s.id}`}
+                                                            className="inline-flex items-center rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-900 hover:bg-brand-100"
+                                                        >
+                                                            Activity / Reset Password →
+                                                        </Link>
+                                                    </td>
+                                                </tr>
+                                            ))
+                                        )}
                                     </tbody>
                                 </table>
                             </div>
                         </div>
 
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
-                            <h2 className="text-lg font-black text-slate-900">Care Plan &amp; Ward Competency Logbook Activity</h2>
+                            <h2 className="text-lg font-black text-slate-900">
+                                Care Plan &amp; Ward Competency Logbook Activity ({filteredToolkitLogs.length})
+                            </h2>
                             <div className="overflow-x-auto">
                                 <table className="min-w-full divide-y divide-slate-200 text-sm">
                                     <thead className="bg-slate-50 text-left text-xs font-bold uppercase text-slate-600">
@@ -1289,10 +1605,16 @@ export default function AdminControlCenterPage() {
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-slate-100">
-                                        {toolkitLogs.length === 0 ? (
-                                            <tr><td colSpan={4} className="px-3 py-4 text-slate-500">No Care Plan or Logbook submissions yet.</td></tr>
+                                        {filteredToolkitLogs.length === 0 ? (
+                                            <tr>
+                                                <td colSpan={4} className="px-3 py-4 text-slate-500">
+                                                    {toolkitLogs.length === 0
+                                                        ? "No Care Plan or Logbook submissions yet."
+                                                        : "No Care Plan or Logbook submissions match your search."}
+                                                </td>
+                                            </tr>
                                         ) : (
-                                            toolkitLogs.map((t) => (
+                                            filteredToolkitLogs.map((t) => (
                                                 <tr key={t.id}>
                                                     <td className="px-3 py-2.5 font-semibold text-slate-900">{t.student_name}</td>
                                                     <td className="px-3 py-2.5 text-xs font-bold text-brand-700">{t.tool_type}</td>
