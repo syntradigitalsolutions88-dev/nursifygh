@@ -1045,6 +1045,19 @@ export default function AdminNotificationsPage() {
                 >
                   Show Resolved
                 </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFeedbackStatusFilter("all")
+                    setFeedbackReplyFilter("unreplied")
+                    setSelectedFeedbackOnly(false)
+                    setFeedbackSearch("")
+                    setNotice("Showing unreplied student feedback.")
+                  }}
+                  className="ml-2 inline-flex items-center rounded-xl border border-violet-300 bg-violet-50 px-3.5 py-1.5 text-xs font-bold text-violet-950 hover:bg-violet-100"
+                >
+                  Show Unreplied
+                </button>
               </div>
             ) : (
               filteredFeedback.map((fb) => (
