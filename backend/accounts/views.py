@@ -1040,13 +1040,38 @@ class AdminCommissionsActionView(APIView):
                     txn.reviewed_at = timezone.now()
                     txn.save(update_fields=["reviewed_by", "reviewed_at"])
 
+            student_payload = {}
             if txn.student:
                 txn.student.activate_subscription(
                     days=120,
                     reference=txn.manual_reference or txn.reference or "",
                 )
+                first_name = ((txn.student.full_name or "").strip().split() or ["Student"])[0]
+                try:
+                    from accounts.models import UserNotification
+                    UserNotification.objects.create(
+                        user=txn.student,
+                        title=f"120-Day Semester Pass Activated, {first_name}!",
+                        message=(
+                            f"Hi {first_name}! Your payment (GHS {txn.amount_ghs}) has been confirmed and your "
+                            "120-day NursifyGH Semester Pass is now active. Enjoy full access to all past questions, "
+                            "timed CBT mock exams, AI Tutor, and NANDA care plans!"
+                        ),
+                        notification_type="SUCCESS",
+                        action_url="/dashboard",
+                        action_label="Start Studying",
+                    )
+                except Exception:
+                    pass
+                student_payload = {
+                    "student_id": txn.student.id,
+                    "student_name": txn.student.full_name or txn.student.email,
+                    "student_email": txn.student.email,
+                    "student_phone": getattr(txn.student, "phone_number", "") or "",
+                    "amount_ghs": str(txn.amount_ghs),
+                }
 
-            return Response({"ok": True, "action": action, "payment_id": txn.id})
+            return Response({"ok": True, "action": action, "payment_id": txn.id, **student_payload})
 
         if action == "toggle_ambassador":
             user_id = request.data.get("user_id")
@@ -1139,7 +1164,32 @@ class AdminCommissionsActionView(APIView):
             except User.DoesNotExist:
                 return Response({"error": "User not found."}, status=404)
             target.activate_subscription(days=120, reference=f"ADMIN-GRANT-{target.id}")
-            return Response({"ok": True, "action": action, "user_id": target.id})
+            first_name = ((target.full_name or "").strip().split() or ["Student"])[0]
+            try:
+                from accounts.models import UserNotification
+                UserNotification.objects.create(
+                    user=target,
+                    title=f"120-Day Semester Pass Activated, {first_name}!",
+                    message=(
+                        f"Hi {first_name}! Your 120-day NursifyGH Semester Pass has been activated. "
+                        "You now have full access to all 11,900+ past questions, timed CBT mock exams, "
+                        "AI Tutor, and NANDA care plans!"
+                    ),
+                    notification_type="SUCCESS",
+                    action_url="/dashboard",
+                    action_label="Start Studying",
+                )
+            except Exception:
+                pass
+            return Response({
+                "ok": True,
+                "action": action,
+                "user_id": target.id,
+                "student_id": target.id,
+                "student_name": target.full_name or target.email,
+                "student_email": target.email,
+                "student_phone": getattr(target, "phone_number", "") or "",
+            })
 
         if action == "revoke_pass":
             user_id = request.data.get("user_id")

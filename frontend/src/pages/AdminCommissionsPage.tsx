@@ -168,6 +168,7 @@ export default function AdminCommissionsPage() {
     const [filterMonth, setFilterMonth] = useState("")
     const [exactDate, setExactDate] = useState("")
     const [unpaidOnly, setUnpaidOnly] = useState(false)
+    const [activatedBanner, setActivatedBanner] = useState<{ studentId?: number; name: string; email: string; phone: string; amountGhs?: string } | null>(null)
     const [momoReadiness, setMomoReadiness] = useState<"all" | "ready_to_pay" | "missing_momo">("all")
     const [userSelectionNotice, setUserSelectionNotice] = useState("")
     const [feedback, setFeedback] = useState<string | null>(null)
@@ -247,6 +248,15 @@ export default function AdminCommissionsPage() {
                 clear_referral: "Cleared referral code from student.",
             }
             setFeedback(messages[act] || "Action completed.")
+            if ((act === "grant_pass" || act === "approve_payment") && (res.student_name || res.student_email)) {
+                setActivatedBanner({
+                    studentId: res.student_id || res.user_id,
+                    name: String(res.student_name || res.student_email || "Student"),
+                    email: String(res.student_email || ""),
+                    phone: String(res.student_phone || ""),
+                    amountGhs: res.amount_ghs ? String(res.amount_ghs) : undefined,
+                })
+            }
             if (act === "promote_ambassador") {
                 setPromoteEmail("")
                 setPromoteCode("")
@@ -825,19 +835,43 @@ export default function AdminCommissionsPage() {
         setUserSelectionNotice("")
     }
 
-    const filteredUsers = (data?.users || []).filter((u) => {
-        if (effectiveSelectedUsersOnly && !selectedUserIds.includes(u.id)) return false
-        if (!matchesDateFilter(u.date_joined, quickDate, filterYear, filterMonth, exactDate)) return false
-        if (!q) return true
-        return (
-            u.full_name.toLowerCase().includes(q) ||
-            u.email.toLowerCase().includes(q) ||
-            u.phone_number.toLowerCase().includes(q) ||
-            u.referral_code.toLowerCase().includes(q) ||
-            u.referred_by.toLowerCase().includes(q) ||
-            (u.institution || "").toLowerCase().includes(q)
-        )
-    })
+    const todayJoinCount = (data?.users || []).filter((u) =>
+        matchesDateFilter(u.date_joined, "today", "", "", "")
+    ).length
+    const pendingPaymentCount = (data?.payments || []).filter((p) => p.status !== "SUCCESS" && p.status !== "FAILED").length
+
+    function buildStudentPassWaUrl(name?: string | null, phone?: string | null, hasPass?: boolean): string {
+        const firstName = (name || "Student").trim().split(/\s+/)[0] || "Student"
+        const targetPhone = formatGhWaPhone(phone)
+        const appUrl = "https://nursifygh.vercel.app"
+        const text = hasPass
+            ? `Hello ${firstName}! Your 120-day NursifyGH Semester Pass is now active. Open ${appUrl}/dashboard to access all 11,900+ past questions, timed CBT mock exams, AI Tutor, and NANDA care plans. Best wishes in your revision!`
+            : `Hello ${firstName}! Welcome to NursifyGH (${appUrl}). Let us know if you need any help activating your 120-day Semester Pass or finding your programme courses!`
+        return targetPhone
+            ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(text)}`
+            : `https://wa.me/?text=${encodeURIComponent(text)}`
+    }
+
+    const filteredUsers = (data?.users || [])
+        .filter((u) => {
+            if (effectiveSelectedUsersOnly && !selectedUserIds.includes(u.id)) return false
+            if (!matchesDateFilter(u.date_joined, quickDate, filterYear, filterMonth, exactDate)) return false
+            if (!q) return true
+            return (
+                u.full_name.toLowerCase().includes(q) ||
+                u.email.toLowerCase().includes(q) ||
+                u.phone_number.toLowerCase().includes(q) ||
+                u.referral_code.toLowerCase().includes(q) ||
+                u.referred_by.toLowerCase().includes(q) ||
+                (u.institution || "").toLowerCase().includes(q)
+            )
+        })
+        .sort((a, b) => {
+            const ta = a.date_joined ? new Date(a.date_joined).getTime() : 0
+            const tb = b.date_joined ? new Date(b.date_joined).getTime() : 0
+            if (tb !== ta) return tb - ta
+            return b.id - a.id
+        })
 
     const filteredAmbassadors = (data?.ambassadors || []).filter((a) => {
         const unpaidAmt = parseFloat(a.unpaid_ghs)
@@ -913,6 +947,45 @@ export default function AdminCommissionsPage() {
                         <button onClick={() => setFeedback(null)} className="text-xs font-bold text-brand-700 hover:underline">
                             Dismiss
                         </button>
+                    </div>
+                )}
+
+                {activatedBanner && (
+                    <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-xs sm:text-sm text-emerald-950 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+                        <div>
+                            <div className="font-extrabold text-emerald-900">
+                                Pass Activated &amp; In-App Bell Notification Sent: {activatedBanner.name}
+                            </div>
+                            <div className="text-xs text-emerald-800 mt-0.5">
+                                {activatedBanner.email}{activatedBanner.phone ? ` · ${activatedBanner.phone}` : ""}
+                                {activatedBanner.amountGhs ? ` · GHS ${parseFloat(activatedBanner.amountGhs).toFixed(2)}` : ""}
+                            </div>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <a
+                                href={buildStudentPassWaUrl(activatedBanner.name, activatedBanner.phone, true)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-extrabold text-white hover:bg-emerald-800"
+                            >
+                                Send WhatsApp Confirmation ↗
+                            </a>
+                            {activatedBanner.studentId && (
+                                <Link
+                                    to={`/admin/student-activity?student_id=${activatedBanner.studentId}`}
+                                    className="rounded-lg border border-emerald-400 bg-white px-2.5 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100"
+                                >
+                                    Student Drawer →
+                                </Link>
+                            )}
+                            <button
+                                type="button"
+                                onClick={() => setActivatedBanner(null)}
+                                className="text-xs font-bold text-emerald-800 hover:underline px-1"
+                            >
+                                Dismiss
+                            </button>
+                        </div>
                     </div>
                 )}
 
@@ -1526,6 +1599,35 @@ export default function AdminCommissionsPage() {
                                     <button
                                         type="button"
                                         onClick={() => {
+                                            setTab("users")
+                                            setQuickDate((prev) => (prev === "today" ? "all" : "today"))
+                                        }}
+                                        className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                                            tab === "users" && quickDate === "today"
+                                                ? "bg-brand-700 text-white"
+                                                : "bg-brand-50 text-brand-900 border border-brand-200 hover:bg-brand-100"
+                                        }`}
+                                    >
+                                        Signed Up Today ({todayJoinCount})
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            const goingPending = !(tab === "payments" && unpaidOnly)
+                                            setTab("payments")
+                                            setUnpaidOnly(goingPending)
+                                        }}
+                                        className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                                            tab === "payments" && unpaidOnly
+                                                ? "bg-indigo-700 text-white"
+                                                : "bg-indigo-50 text-indigo-900 border border-indigo-200 hover:bg-indigo-100"
+                                        }`}
+                                    >
+                                        Pending Payments ({pendingPaymentCount})
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
                                             setTab("ambassadors")
                                             setMomoReadiness((prev) => (prev === "ready_to_pay" ? "all" : "ready_to_pay"))
                                         }}
@@ -1882,6 +1984,14 @@ export default function AdminCommissionsPage() {
                                                             >
                                                                 Activity / Reset Password →
                                                             </Link>
+                                                            <a
+                                                                href={buildStudentPassWaUrl(u.full_name, u.phone_number, Boolean(u.has_paid || u.is_subscribed))}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className="rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-900 hover:bg-emerald-100"
+                                                            >
+                                                                WhatsApp
+                                                            </a>
                                                             {!isSelf && (
                                                                 <button
                                                                     disabled={actionMutation.isPending}
@@ -2152,6 +2262,22 @@ export default function AdminCommissionsPage() {
                                                 </td>
                                                 <td className="px-4 py-3">
                                                     <div className="flex flex-wrap gap-1.5 min-w-[140px]">
+                                                        <Link
+                                                            to={`/admin/student-activity?student_id=${r.student_id}`}
+                                                            className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-900 hover:bg-brand-100"
+                                                        >
+                                                            Activity / Reset Password →
+                                                        </Link>
+                                                        {r.student_phone && (
+                                                            <a
+                                                                href={buildStudentPassWaUrl(r.student_name, r.student_phone, Boolean(r.student_has_paid))}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className="rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-900 hover:bg-emerald-100"
+                                                            >
+                                                                WhatsApp
+                                                            </a>
+                                                        )}
                                                         <button
                                                             disabled={actionMutation.isPending}
                                                             onClick={() => actionMutation.mutate({ action: "clear_referral", student_id: r.student_id })}
@@ -2304,6 +2430,27 @@ export default function AdminCommissionsPage() {
                                                                 Reject
                                                             </button>
                                                         )}
+                                                        {(() => {
+                                                            const matchedUser = (data?.users || []).find(
+                                                                (u) => u.email.toLowerCase() === (p.student_email || "").toLowerCase()
+                                                            )
+                                                            return matchedUser ? (
+                                                                <Link
+                                                                    to={`/admin/student-activity?student_id=${matchedUser.id}`}
+                                                                    className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1.5 text-xs font-bold text-brand-900 hover:bg-brand-100"
+                                                                >
+                                                                    Activity / Reset Password →
+                                                                </Link>
+                                                            ) : null
+                                                        })()}
+                                                        <a
+                                                            href={buildStudentPassWaUrl(p.student_name, p.student_phone, p.status === "SUCCESS")}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100"
+                                                        >
+                                                            WhatsApp
+                                                        </a>
                                                         <button
                                                             disabled={actionMutation.isPending}
                                                             onClick={() => {
