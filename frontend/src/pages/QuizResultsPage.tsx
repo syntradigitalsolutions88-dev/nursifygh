@@ -9,10 +9,11 @@ import Button from "../components/ui/Button"
 export default function QuizResultsPage() {
     const { attemptId } = useParams<{ attemptId: string }>()
 
-    const { data: attempt, isLoading, error } = useQuery({
+    const { data: attempt, isLoading, error, refetch, isFetching } = useQuery({
         queryKey: ["quiz-attempt", attemptId],
         queryFn: () => getQuizAttempt(attemptId!),
         enabled: !!attemptId,
+        retry: 2,
     })
 
     if (isLoading) {
@@ -26,13 +27,27 @@ export default function QuizResultsPage() {
     }
 
     if (error || !attempt) {
+        const status = (error as any)?.response?.status
+        const isNotFound = status === 404
         return (
             <AppShell>
-                <div className="rounded-xl border border-border bg-white p-8 text-center">
-                    <h1 className="text-h3 text-danger-700">Results not found</h1>
-                    <Link to="/courses" className="mt-4 inline-block">
-                        <Button variant="secondary">← Back to Courses</Button>
-                    </Link>
+                <div className="rounded-xl border border-border bg-white p-8 text-center space-y-4">
+                    <h1 className="text-h3 text-danger-700">
+                        {isNotFound ? "Results not found" : "Could not load quiz results"}
+                    </h1>
+                    <p className="text-sm text-on-surface-muted max-w-md mx-auto">
+                        {isNotFound
+                            ? "This quiz attempt could not be found on your account."
+                            : "Please check your internet connection and tap Retry to load your answers and rationales."}
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <Button onClick={() => refetch()} loading={isFetching}>
+                            Retry
+                        </Button>
+                        <Link to="/courses">
+                            <Button variant="secondary">← Back to Courses</Button>
+                        </Link>
+                    </div>
                 </div>
             </AppShell>
         )

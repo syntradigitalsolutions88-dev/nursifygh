@@ -224,6 +224,20 @@ class QuizHistoryView(generics.ListAPIView):
         )
 
 
+class QuizAttemptDetailView(generics.RetrieveAPIView):
+    serializer_class = QuizAttemptResultSerializer
+    permission_classes = (permissions.IsAuthenticated,)
+    lookup_field = "id"
+    lookup_url_kwarg = "attempt_id"
+
+    def get_queryset(self):
+        return (
+            QuizAttempt.objects.filter(student=self.request.user)
+            .select_related("course")
+            .prefetch_related("answers__question__choices", "answers__selected_choice")
+        )
+
+
 # ─── Mock exam ────────────────────────────────────────────────────────────────
 
 class MockExamView(APIView):
@@ -284,26 +298,48 @@ class MockExamSubmitView(APIView):
         correct_count = 0
         total = questions.count()
 
-        for q in questions:
-            chosen_choice_id = answers.get(str(q.id))
-            if not chosen_choice_id:
-                continue
-            if Choice.objects.filter(id=chosen_choice_id, question=q, is_correct=True).exists():
-                correct_count += 1
-
-        score = round((correct_count / total) * 100, 2) if total > 0 else 0
+        choice_ids = [cid for cid in answers.values() if cid]
+        choices_by_id = {
+            str(c.id): c
+            for c in Choice.objects.filter(id__in=choice_ids, question__in=questions)
+        }
 
         attempt = QuizAttempt.objects.create(
             student=request.user,
             course=first_course,
             total_questions=total,
-            correct_answers=correct_count,
-            score_percentage=score,
+            correct_answers=0,
+            score_percentage=0,
             completed_at=timezone.now(),
         )
 
+        answer_rows = []
+        for q in questions:
+            chosen_choice_id = answers.get(str(q.id))
+            selected = choices_by_id.get(str(chosen_choice_id)) if chosen_choice_id else None
+            is_correct = bool(selected and selected.is_correct)
+            if is_correct:
+                correct_count += 1
+            answer_rows.append(
+                QuizAnswer(
+                    attempt=attempt,
+                    question=q,
+                    selected_choice=selected,
+                    is_correct=is_correct,
+                )
+            )
+
+        if answer_rows:
+            QuizAnswer.objects.bulk_create(answer_rows)
+
+        score = round((correct_count / total) * 100, 2) if total > 0 else 0
+        attempt.correct_answers = correct_count
+        attempt.score_percentage = score
+        attempt.save(update_fields=["correct_answers", "score_percentage"])
+
         return Response({
-            "attempt_id": attempt.id,
+            "id": str(attempt.id),
+            "attempt_id": str(attempt.id),
             "score_percentage": score,
             "correct_answers": correct_count,
             "total_questions": total,

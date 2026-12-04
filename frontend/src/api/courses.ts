@@ -37,12 +37,19 @@ export async function getQuizHistory(): Promise<QuizAttemptResult[]> {
 }
 
 export async function getQuizAttempt(id: string): Promise<QuizAttemptResult> {
-    const attempts = await getQuizHistory()
-    const found = attempts.find((a) => a.id === id)
-    if (!found) {
-        throw new Error("Quiz attempt not found")
+    try {
+        const { data } = await api.get<QuizAttemptResult>(
+            `/academics/quizzes/attempts/${id}/`,
+        )
+        return data
+    } catch (err: any) {
+        if (err?.response?.status === 404) {
+            const attempts = await getQuizHistory()
+            const found = attempts.find((a) => a.id === id)
+            if (found) return found
+        }
+        throw err
     }
-    return found
 }
 
 // ─── Smart quiz endpoint (unseen-first + review mode) ───────────
