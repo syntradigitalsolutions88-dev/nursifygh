@@ -124,6 +124,10 @@ export default function AdminStudentActivityPage() {
   const [resetPwdValue, setResetPwdValue] = useState("")
   const [resettingPwd, setResettingPwd] = useState(false)
   const [resetPwdFeedback, setResetPwdFeedback] = useState<{ ok: boolean; text: string } | null>(null)
+  useEffect(() => {
+    setResetPwdValue("")
+    setResetPwdFeedback(null)
+  }, [activeStudent])
   const [query, setQuery] = useState("")
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
