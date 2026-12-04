@@ -356,6 +356,8 @@ class AdminStudentActivityOverviewView(APIView):
                 "institution": getattr(u, "institution", "") if _has_field(User, "institution") else "",
                 "is_active": u.is_active,
                 "has_paid": bool(getattr(u, "has_paid", False)),
+                "has_active_subscription": bool(getattr(u, "has_active_subscription", False)),
+                "subscription_expires_at": getattr(u, "subscription_expires_at", None),
                 "app_installed": bool(getattr(u, "app_installed", False)),
                 "app_installed_at": getattr(u, "app_installed_at", None),
                 "app_install_platform": getattr(u, "app_install_platform", "") or "",

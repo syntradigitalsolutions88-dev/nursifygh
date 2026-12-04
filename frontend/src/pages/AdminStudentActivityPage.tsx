@@ -58,6 +58,8 @@ interface ActivityPayload {
     institution: string
     is_active: boolean
     has_paid?: boolean
+    has_active_subscription?: boolean
+    subscription_expires_at?: string | null
     app_installed: boolean
     app_installed_at: string | null
     app_install_platform: string
@@ -107,6 +109,7 @@ export default function AdminStudentActivityPage() {
   const [selectedStudentIds, setSelectedStudentIds] = useState<number[]>([])
   const [selectedOnly, setSelectedOnly] = useState(false)
   const [zeroVisitsOnly, setZeroVisitsOnly] = useState(false)
+  const [expiredOnly, setExpiredOnly] = useState(false)
   const [activeStudent, setActiveStudent] = useState<ActivityPayload["students"][number] | null>(null)
   const location = useLocation()
   const [focusPasswordCard, setFocusPasswordCard] = useState(false)
@@ -180,10 +183,14 @@ export default function AdminStudentActivityPage() {
     return bTime - aTime
   })
 
+  const expiredStudents = sortedStudents.filter((s) => s.has_active_subscription === false)
+  const expiredIds = expiredStudents.map((s) => s.id)
+
   const effectiveSelectedOnly = selectedOnly && selectedStudentIds.length > 0
   const displayedStudents = sortedStudents.filter((s) => {
     if (effectiveSelectedOnly && !selectedStudentIds.includes(s.id)) return false
     if (zeroVisitsOnly && (s.visit_count || 0) !== 0) return false
+    if (expiredOnly && s.has_active_subscription !== false) return false
     return true
   })
 
@@ -610,7 +617,7 @@ export default function AdminStudentActivityPage() {
           <button type="submit" className="px-4 py-2 bg-brand-700 text-white rounded-lg text-sm font-semibold">
             Filter
           </button>
-          {(query.trim() || program || installFilter || zeroVisitsOnly || selectedOnly) && (
+          {(query.trim() || program || installFilter || zeroVisitsOnly || expiredOnly || selectedOnly) && (
             <button
               type="button"
               onClick={() => {
@@ -618,6 +625,7 @@ export default function AdminStudentActivityPage() {
                 setProgram("")
                 setInstallFilter("")
                 setZeroVisitsOnly(false)
+                setExpiredOnly(false)
                 setSelectedOnly(false)
                 loadActivity("", "", "")
               }}
@@ -756,6 +764,150 @@ export default function AdminStudentActivityPage() {
               )}
             </div>
 
+            {/* Expired Trial / Pass Users Directory */}
+            {expiredStudents.length > 0 && (
+              <div className="bg-white rounded-xl border border-amber-200 overflow-hidden shadow-2xs">
+                <div className="px-4 py-3.5 bg-amber-50/70 border-b border-amber-200 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-slate-900">
+                        Expired Trial / Pass Users ({expiredStudents.length})
+                      </span>
+                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">
+                        Needs Follow-Up
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 mt-0.5">
+                      Students whose free trial or Semester Pass has ended — tap WhatsApp to follow up or click a row to inspect.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setZeroVisitsOnly(false)
+                        setExpiredOnly((prev) => !prev)
+                      }}
+                      className={`rounded-lg px-2.5 py-1.5 font-bold transition-colors ${
+                        expiredOnly
+                          ? "bg-amber-700 text-white"
+                          : "border border-amber-300 bg-white text-amber-950 hover:bg-amber-100"
+                      }`}
+                    >
+                      {expiredOnly ? "Showing Expired in Table" : "Filter Table to Expired"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const phones = Array.from(
+                          new Set(expiredStudents.map((s) => (s.phone_number || "").trim()).filter(Boolean))
+                        )
+                        if (phones.length === 0) {
+                          alert("No phone numbers found for expired students.")
+                          return
+                        }
+                        navigator.clipboard.writeText(phones.join(", "))
+                        alert(`Copied ${phones.length} expired student phone number(s) to clipboard!`)
+                      }}
+                      className="rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 font-bold text-emerald-900"
+                    >
+                      Copy Expired Phones
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedStudentIds(expiredIds)
+                        applyComposerPreset("upgrade_pass")
+                        setBulkModalOpen(true)
+                      }}
+                      className="rounded-lg bg-brand-700 hover:bg-brand-800 px-3 py-1.5 font-bold text-white"
+                    >
+                      In-App Message All ({expiredStudents.length})
+                    </button>
+                  </div>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
+                      <tr>
+                        <th className="py-2.5 px-4">Student</th>
+                        <th className="py-2.5 px-3">Phone</th>
+                        <th className="py-2.5 px-3">Program / Level</th>
+                        <th className="py-2.5 px-3">Expired On</th>
+                        <th className="py-2.5 px-4 text-right">Quick Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {expiredStudents.map((st) => {
+                        const firstName = (st.full_name || "Student").trim().split(/\s+/)[0] || "Student"
+                        const waPhone = normalizeGhPhoneForWa(st.phone_number)
+                        const waText = `Hi ${firstName}, your 3-day NursifyGH free trial has ended. Your progress is saved — whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 30 for 120 days), you can activate anytime at https://nursifygh.vercel.app/subscribe`
+                        const waHref = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}` : ""
+                        return (
+                          <tr
+                            key={st.id}
+                            onClick={() => openStudentDrilldown(st)}
+                            className="cursor-pointer hover:bg-amber-50/40 transition-colors"
+                          >
+                            <td className="py-2.5 px-4">
+                              <div className="font-semibold text-slate-900">{st.full_name || st.email}</div>
+                              <div className="text-xs text-slate-500">{st.email}</div>
+                            </td>
+                            <td className="py-2.5 px-3 font-mono text-xs text-slate-800">
+                              {st.phone_number || "—"}
+                            </td>
+                            <td className="py-2.5 px-3 text-xs text-slate-700">
+                              <div className="font-semibold">
+                                {st.program || "—"} {st.level ? `· L${st.level}` : ""}
+                              </div>
+                              {st.institution && <div className="text-slate-500 truncate max-w-[180px]">{st.institution}</div>}
+                            </td>
+                            <td className="py-2.5 px-3 text-xs">
+                              <span className="inline-flex items-center rounded-full bg-rose-50 border border-rose-200 px-2 py-0.5 font-semibold text-rose-800">
+                                {st.subscription_expires_at
+                                  ? new Date(st.subscription_expires_at).toLocaleDateString("en-GB", {
+                                      day: "numeric",
+                                      month: "short",
+                                      year: "numeric",
+                                    })
+                                  : st.has_paid
+                                    ? "Pass Expired"
+                                    : "Trial Expired"}
+                              </span>
+                            </td>
+                            <td
+                              className="py-2.5 px-4 text-right"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <div className="inline-flex items-center gap-1.5">
+                                {waHref && (
+                                  <a
+                                    href={waHref}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="rounded-lg bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1 text-xs font-bold text-white"
+                                  >
+                                    WhatsApp
+                                  </a>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => openStudentDrilldown(st)}
+                                  className="rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700"
+                                >
+                                  Details
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
             {/* Registered Students with App Install Status, Multi-Select & Drilldown */}
             <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
               <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
@@ -826,6 +978,20 @@ export default function AdminStudentActivityPage() {
                       }`}
                     >
                       Zero Visits ({zeroVisitIds.length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setZeroVisitsOnly(false)
+                        setExpiredOnly((prev) => !prev)
+                      }}
+                      className={`rounded-lg px-2.5 py-1 font-bold ${
+                        expiredOnly
+                          ? "bg-amber-700 text-white"
+                          : "bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100"
+                      }`}
+                    >
+                      Expired ({expiredIds.length})
                     </button>
                   </div>
                 </div>
@@ -925,6 +1091,22 @@ export default function AdminStudentActivityPage() {
                     className="rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 font-bold text-indigo-900 hover:bg-indigo-100"
                   >
                     Select Zero Visits ({zeroVisitIds.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (expiredIds.length === 0) {
+                        setSelectionNotice("No expired students in this view.")
+                        return
+                      }
+                      setSelectedStudentIds(expiredIds)
+                      setSelectionNotice(
+                        `Selected ${expiredIds.length} expired student${expiredIds.length === 1 ? "" : "s"}.`
+                      )
+                    }}
+                    className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 font-bold text-amber-950 hover:bg-amber-100"
+                  >
+                    Select Expired ({expiredIds.length})
                   </button>
                   {selectedStudentIds.length > 0 && (
                     <>
