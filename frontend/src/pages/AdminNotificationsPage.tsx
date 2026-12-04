@@ -507,6 +507,25 @@ export default function AdminNotificationsPage() {
                       ? "Targeting past / inactive users — ideal for WhatsApp group invites & comeback check-ins."
                       : "Targeting all matching registered users."}
                   </p>
+                  {audienceSegment === "past_inactive" && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTitle("We Miss You on NursifyGH — Resume Your Revision")
+                        setMessage(
+                          "Hi student, it has been a while since your last study session on NursifyGH.\n\n" +
+                          "Jump back in to practice exam-style questions, review GHS Standard Treatment Guidelines & quick clinical references, and stay sharp for upcoming tests."
+                        )
+                        setNotificationType("INFO")
+                        setActionUrl("/dashboard")
+                        setActionLabel("Continue Revision")
+                        setNotice("Loaded re-engagement message preset for past / inactive users.")
+                      }}
+                      className="mt-1 inline-flex items-center rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-950 hover:bg-amber-100 transition-colors"
+                    >
+                      Load Re-engagement Preset
+                    </button>
+                  )}
                 </div>
                 {templates.length > 0 && (
                   
