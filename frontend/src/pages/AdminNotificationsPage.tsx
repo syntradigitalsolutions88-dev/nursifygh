@@ -450,7 +450,23 @@ export default function AdminNotificationsPage() {
                 </div>
                 <div className="pt-1 space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold text-slate-700">Audience Segment</span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[11px] font-bold text-slate-700">Audience Segment</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAudienceSegment("all")
+                          setTargetProgram("")
+                          setTargetLevel("")
+                          setTargetPaidOnly(false)
+                          setTargetUninstalledOnly(false)
+                          setNotice("Selected all users and cleared narrow outreach filters.")
+                        }}
+                        className="rounded-md border border-emerald-300 bg-white px-2 py-0.5 text-[10px] font-bold text-emerald-800 hover:bg-emerald-100 transition-colors"
+                      >
+                        Select All
+                      </button>
+                    </div>
                     <div className="inline-flex rounded-lg border border-emerald-200 bg-white p-0.5 text-[11px] font-bold">
                       <button
                         type="button"
