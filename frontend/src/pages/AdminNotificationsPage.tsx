@@ -842,6 +842,27 @@ export default function AdminNotificationsPage() {
                 >
                   Unselect Visible
                 </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const visibleIds = filteredFeedback.map((x: any) => x.id).filter(Boolean)
+                    if (visibleIds.length === 0) {
+                      setNotice("No visible feedback items to invert.")
+                      return
+                    }
+                    setSelectedFeedbackIds((prev) => {
+                      const prevSet = new Set(prev)
+                      const visibleSet = new Set(visibleIds)
+                      const keptOutside = prev.filter((id) => !visibleSet.has(id))
+                      const flippedVisible = visibleIds.filter((id) => !prevSet.has(id))
+                      return [...keptOutside, ...flippedVisible]
+                    })
+                    setNotice(`Inverted selection across ${visibleIds.length} visible feedback item${visibleIds.length === 1 ? "" : "s"}.`)
+                  }}
+                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold text-slate-700 hover:bg-slate-100 transition-colors"
+                >
+                  Invert Visible
+                </button>
                 {selectedFeedbackIds.length > 0 && (
                   <>
                     <button
