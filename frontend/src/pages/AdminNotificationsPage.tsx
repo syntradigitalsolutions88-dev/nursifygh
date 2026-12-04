@@ -357,6 +357,7 @@ export default function AdminNotificationsPage() {
                 setBulkFeedbackModalOpen(false)
             } else if (feedbackSearch.trim().length > 0) {
                 setFeedbackSearch("")
+                setFeedbackReplyFilter("all")
             }
         }
         window.addEventListener("keydown", onKeyDown)
@@ -730,7 +731,7 @@ export default function AdminNotificationsPage() {
                 {feedbackSearch && (
                   <button
                     type="button"
-                    onClick={() => setFeedbackSearch("")}
+                    onClick={() => { setFeedbackSearch(""); setFeedbackReplyFilter("all"); }}
                     aria-label="Clear feedback search"
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400 hover:text-slate-700"
                   >
@@ -767,6 +768,7 @@ export default function AdminNotificationsPage() {
                   type="button"
                   onClick={() => {
                     setFeedbackStatusFilter("all")
+                    setFeedbackReplyFilter("all")
                     setSelectedFeedbackOnly(false)
                     setFeedbackSearch("")
                   }}
@@ -922,6 +924,7 @@ export default function AdminNotificationsPage() {
                       onClick={() => {
                         setSelectedFeedbackIds([])
                         setSelectedFeedbackOnly(false)
+                        setFeedbackReplyFilter("all")
                       }}
                       className="rounded-lg border border-border bg-white px-2.5 py-1 font-semibold text-on-surface-muted hover:text-on-surface"
                     >
@@ -1003,6 +1006,7 @@ export default function AdminNotificationsPage() {
                   type="button"
                   onClick={() => {
                     setFeedbackStatusFilter("all")
+                    setFeedbackReplyFilter("all")
                     setSelectedFeedbackOnly(false)
                     setFeedbackSearch("")
                   }}
