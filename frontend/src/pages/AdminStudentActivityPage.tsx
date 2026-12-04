@@ -105,6 +105,7 @@ export default function AdminStudentActivityPage() {
   const [installFilter, setInstallFilter] = useState<"" | "installed" | "not_installed">("")
   const [studentSort, setStudentSort] = useState<"recent" | "most_visits" | "install_status">("recent")
   const [selectedStudentIds, setSelectedStudentIds] = useState<number[]>([])
+  const [selectedOnly, setSelectedOnly] = useState(false)
   const [activeStudent, setActiveStudent] = useState<ActivityPayload["students"][number] | null>(null)
   const [studentDetail, setStudentDetail] = useState<NonNullable<ActivityPayload["student_detail"]> | null>(null)
   const [loadingDetail, setLoadingDetail] = useState(false)
@@ -166,6 +167,11 @@ export default function AdminStudentActivityPage() {
     const bTime = new Date(b.last_seen_at || b.last_login || b.date_joined || 0).getTime()
     return bTime - aTime
   })
+
+  const effectiveSelectedOnly = selectedOnly && selectedStudentIds.length > 0
+  const displayedStudents = effectiveSelectedOnly
+    ? sortedStudents.filter((s) => selectedStudentIds.includes(s.id))
+    : sortedStudents
 
   const [cleaningLog, setCleaningLog] = useState(false)
 
@@ -673,13 +679,31 @@ export default function AdminStudentActivityPage() {
                     Select Free / Trial ({sortedStudents.filter((s) => !s.has_paid).length})
                   </button>
                   {selectedStudentIds.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedStudentIds([])}
-                      className="rounded-lg px-2 py-1 font-semibold text-slate-500 hover:text-slate-900"
-                    >
-                      Clear ({selectedStudentIds.length})
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedOnly((prev) => !prev)}
+                        className={`rounded-lg border px-2.5 py-1 font-bold transition-colors ${
+                          effectiveSelectedOnly
+                            ? "border-brand-700 bg-brand-700 text-white"
+                            : "border-brand-300 bg-brand-50 text-brand-900 hover:bg-brand-100"
+                        }`}
+                      >
+                        {effectiveSelectedOnly
+                          ? `Showing Selected (${selectedStudentIds.length})`
+                          : `Selected Only (${selectedStudentIds.length})`}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedStudentIds([])
+                          setSelectedOnly(false)
+                        }}
+                        className="rounded-lg px-2 py-1 font-semibold text-slate-500 hover:text-slate-900"
+                      >
+                        Clear ({selectedStudentIds.length})
+                      </button>
+                    </>
                   )}
                 </div>
 
@@ -744,7 +768,21 @@ export default function AdminStudentActivityPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {sortedStudents.map((st) => {
+                    {displayedStudents.length === 0 && effectiveSelectedOnly && (
+                      <tr>
+                        <td colSpan={7} className="py-6 px-4 text-center text-xs text-slate-500">
+                          None of your ticked students match the current search/filter.{" "}
+                          <button
+                            type="button"
+                            onClick={() => setSelectedOnly(false)}
+                            className="font-bold text-brand-700 underline"
+                          >
+                            Show all students
+                          </button>
+                        </td>
+                      </tr>
+                    )}
+                    {displayedStudents.map((st) => {
                       const isChecked = selectedStudentIds.includes(st.id)
                       return (
                         <tr
