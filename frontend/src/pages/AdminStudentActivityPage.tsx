@@ -1265,6 +1265,10 @@ export default function AdminStudentActivityPage() {
                     )}
                     {displayedStudents.map((st) => {
                       const isChecked = selectedStudentIds.includes(st.id)
+                      const firstName = (st.full_name || "Student").trim().split(/\s+/)[0] || "Student"
+                      const waPhone = st.has_active_subscription === false ? normalizeGhPhoneForWa(st.phone_number) : ""
+                      const waText = `Hi ${firstName}, your 3-day NursifyGH free trial has ended. Your progress is saved — whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 30 for 120 days), you can activate anytime at https://nursifygh.vercel.app/subscribe`
+                      const waHref = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}` : ""
                       return (
                         <tr
                           key={st.id}
@@ -1353,13 +1357,25 @@ export default function AdminStudentActivityPage() {
                               e.stopPropagation()
                             }}
                           >
-                            <button
-                              type="button"
-                              onClick={() => openStudentDrilldown(st)}
-                              className="rounded-lg border border-brand-200 bg-brand-50 hover:bg-brand-100 px-2.5 py-1 text-xs font-bold text-brand-800"
-                            >
-                              Activity &amp; Message
-                            </button>
+                            <div className="inline-flex flex-wrap items-center justify-end gap-1.5">
+                              {waHref && (
+                                <a
+                                  href={waHref}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="rounded-lg bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1 text-xs font-bold text-white"
+                                >
+                                  WhatsApp
+                                </a>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => openStudentDrilldown(st)}
+                                className="rounded-lg border border-brand-200 bg-brand-50 hover:bg-brand-100 px-2.5 py-1 text-xs font-bold text-brand-800"
+                              >
+                                Activity &amp; Message
+                              </button>
+                            </div>
                           </td>
                         </tr>
                       )
