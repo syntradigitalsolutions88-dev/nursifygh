@@ -325,6 +325,31 @@ export default function AmbassadorPage() {
                     </div>
                 </div>
 
+                {(!stats.momo_number?.trim() || !stats.momo_name?.trim()) && (
+                    <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                        <div className="space-y-0.5">
+                            <p className="text-xs sm:text-sm font-extrabold text-amber-950">
+                                Action Needed: Add your MoMo number &amp; exact registered MoMo account name
+                            </p>
+                            <p className="text-xs text-amber-900">
+                                Save your Mobile Money details below so admin can send your referral commissions directly without delays.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setActiveTab("overview")
+                                setTimeout(() => {
+                                    document.getElementById("momo-payout-card")?.scrollIntoView({ behavior: "smooth", block: "center" })
+                                }, 50)
+                            }}
+                            className="shrink-0 rounded-xl bg-amber-600 hover:bg-amber-700 px-4 py-2 text-xs font-extrabold text-white shadow-2xs self-start sm:self-center cursor-pointer"
+                        >
+                            Enter MoMo Details
+                        </button>
+                    </div>
+                )}
+
                 <div className="sticky top-14 z-20 -mx-4 px-4 py-2 bg-white/95 backdrop-blur border-b border-slate-200">
                     <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                         {navTabs.map((t) => {
@@ -428,7 +453,7 @@ export default function AmbassadorPage() {
                         </div>
 
                         {/* Mobile Money Payout Details Form */}
-                        <div className="rounded-2xl border border-emerald-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+                        <div id="momo-payout-card" className="rounded-2xl border border-emerald-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                                 <div>
                                     <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">

@@ -846,6 +846,33 @@ export default function DashboardPage() {
                             </div>
                         )}
 
+                        {/* Ambassador Missing MoMo Details Reminder Banner */}
+                        {user.is_ambassador && (!user.momo_number?.trim() || !user.momo_name?.trim()) && (
+                            <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3.5 flex items-center justify-between gap-3">
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                    <img
+                                        src="/images/features/ambassador.svg"
+                                        alt="Ambassador MoMo Setup"
+                                        className="h-8 w-8 shrink-0 rounded-lg"
+                                    />
+                                    <div className="min-w-0">
+                                        <p className="text-xs sm:text-sm font-bold text-amber-950">
+                                            Action Needed: Add your MoMo number &amp; registered account name
+                                        </p>
+                                        <p className="text-[11px] sm:text-xs text-amber-900/90 truncate">
+                                            Required so admin can send your referral commissions directly to your wallet.
+                                        </p>
+                                    </div>
+                                </div>
+                                <Link
+                                    to="/ambassador"
+                                    className="shrink-0 rounded-lg bg-emerald-800 hover:bg-emerald-900 px-3 py-1.5 text-xs font-bold text-white"
+                                >
+                                    Set MoMo
+                                </Link>
+                            </div>
+                        )}
+
                         <WhatsAppCommunityBanner compact showWelcomeModal />
                     </div>
                 )}

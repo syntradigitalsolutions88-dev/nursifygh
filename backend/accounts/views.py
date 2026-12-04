@@ -224,6 +224,49 @@ def _ensure_ambassador_invite_notification(user):
         logger.exception("Failed creating ambassador invite notification for %s", getattr(user, "email", ""))
 
 
+MOMO_SETUP_NOTIF_TITLE = "Action Needed: Add Your MoMo Details for Commission Payouts"
+
+
+def _ensure_ambassador_momo_notification(user):
+    """Ensure ambassadors with missing MoMo details receive an in-app alert, and auto-clear it once saved."""
+    try:
+        if not user or getattr(user, "is_staff", False) or getattr(user, "is_superuser", False):
+            return
+        if not getattr(user, "is_ambassador", False):
+            return
+
+        has_momo = bool((getattr(user, "momo_number", "") or "").strip()) and bool(
+            (getattr(user, "momo_name", "") or "").strip()
+        )
+        if has_momo:
+            UserNotification.objects.filter(
+                user=user,
+                title=MOMO_SETUP_NOTIF_TITLE,
+                is_read=False,
+            ).update(is_read=True)
+            return
+
+        exists_unread = UserNotification.objects.filter(
+            user=user,
+            title=MOMO_SETUP_NOTIF_TITLE,
+            is_read=False,
+        ).exists()
+        if not exists_unread:
+            UserNotification.objects.create(
+                user=user,
+                title=MOMO_SETUP_NOTIF_TITLE,
+                message=(
+                    "Please enter your Mobile Money network, MoMo phone number, and exact registered MoMo account name "
+                    "on your Ambassador Dashboard so admin can transfer your referral commissions directly without delays."
+                ),
+                notification_type="WARNING",
+                action_url="/ambassador",
+                action_label="Add MoMo Details",
+            )
+    except Exception:
+        logger.exception("Failed to sync ambassador MoMo setup notification for %s", getattr(user, "email", ""))
+
+
 class RegisterView(generics.CreateAPIView):
     serializer_class = UserRegistrationSerializer
     permission_classes = (permissions.AllowAny,)
@@ -740,6 +783,7 @@ class BecomeAmbassadorView(APIView):
         user.is_ambassador = True
         user.referral_code = code
         user.save(update_fields=["is_ambassador", "referral_code"])
+        _ensure_ambassador_momo_notification(user)
 
         return Response({
             "detail": "You are now an ambassador!",
@@ -1443,6 +1487,7 @@ class NotificationFeedView(APIView):
     def get(self, request):
         user = request.user
         _ensure_ambassador_invite_notification(user)
+        _ensure_ambassador_momo_notification(user)
         now = timezone.now()
 
         broadcasts = BroadcastNotification.objects.filter(is_active=True).filter(
