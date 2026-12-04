@@ -167,6 +167,8 @@ export default function AdminCommissionsPage() {
     const [filterMonth, setFilterMonth] = useState("")
     const [exactDate, setExactDate] = useState("")
     const [unpaidOnly, setUnpaidOnly] = useState(false)
+    const [momoReadiness, setMomoReadiness] = useState<"all" | "ready_to_pay" | "missing_momo">("all")
+    const [userSelectionNotice, setUserSelectionNotice] = useState("")
     const [feedback, setFeedback] = useState<string | null>(null)
     const [promoteEmail, setPromoteEmail] = useState("")
     const [promoteCode, setPromoteCode] = useState("")
@@ -793,6 +795,35 @@ export default function AdminCommissionsPage() {
     }
 
     const effectiveSelectedUsersOnly = selectedUsersOnly && selectedUserIds.length > 0
+    function formatGhWaPhone(raw?: string | null): string {
+        const digits = String(raw || "").replace(/\D/g, "")
+        if (!digits) return ""
+        if (digits.startsWith("233") && digits.length >= 12) return digits
+        if (digits.startsWith("0") && digits.length === 10) return `233${digits.slice(1)}`
+        if (digits.length === 9) return `233${digits}`
+        return digits
+    }
+
+    const hasActiveFilters = Boolean(
+        search.trim() ||
+        quickDate !== "all" ||
+        filterYear ||
+        filterMonth ||
+        exactDate ||
+        unpaidOnly ||
+        momoReadiness !== "all" ||
+        effectiveSelectedUsersOnly
+    )
+
+    function resetAllAdminFilters() {
+        resetDateFilters()
+        setSearch("")
+        setUnpaidOnly(false)
+        setMomoReadiness("all")
+        setSelectedUsersOnly(false)
+        setUserSelectionNotice("")
+    }
+
     const filteredUsers = (data?.users || []).filter((u) => {
         if (effectiveSelectedUsersOnly && !selectedUserIds.includes(u.id)) return false
         if (!matchesDateFilter(u.date_joined, quickDate, filterYear, filterMonth, exactDate)) return false
@@ -808,7 +839,11 @@ export default function AdminCommissionsPage() {
     })
 
     const filteredAmbassadors = (data?.ambassadors || []).filter((a) => {
-        if (unpaidOnly && parseFloat(a.unpaid_ghs) <= 0) return false
+        const unpaidAmt = parseFloat(a.unpaid_ghs)
+        const hasMomo = Boolean((a.momo_number || "").trim())
+        if (unpaidOnly && unpaidAmt <= 0) return false
+        if (momoReadiness === "ready_to_pay" && (unpaidAmt <= 0 || !hasMomo)) return false
+        if (momoReadiness === "missing_momo" && hasMomo) return false
         if (!q) return true
         return (
             a.full_name.toLowerCase().includes(q) ||
@@ -1487,24 +1522,71 @@ export default function AdminCommissionsPage() {
                                     >
                                         {unpaidOnly ? "Showing Unpaid / Pending Only" : "Unpaid / Pending Only"}
                                     </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setTab("ambassadors")
+                                            setMomoReadiness((prev) => (prev === "ready_to_pay" ? "all" : "ready_to_pay"))
+                                        }}
+                                        className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                                            momoReadiness === "ready_to_pay"
+                                                ? "bg-emerald-700 text-white"
+                                                : "bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100"
+                                        }`}
+                                    >
+                                        {momoReadiness === "ready_to_pay" ? "Showing Ready to Pay" : "Ready to Pay (MoMo)"}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setTab("ambassadors")
+                                            setMomoReadiness((prev) => (prev === "missing_momo" ? "all" : "missing_momo"))
+                                        }}
+                                        className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                                            momoReadiness === "missing_momo"
+                                                ? "bg-rose-700 text-white"
+                                                : "bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100"
+                                        }`}
+                                    >
+                                        {momoReadiness === "missing_momo" ? "Showing Missing MoMo" : "Missing MoMo"}
+                                    </button>
                                 </div>
                                 <button
                                     type="button"
-                                    onClick={resetDateFilters}
-                                    className="text-xs font-semibold text-on-surface-muted hover:text-on-surface underline"
+                                    onClick={resetAllAdminFilters}
+                                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
+                                        hasActiveFilters
+                                            ? "border border-brand-300 bg-brand-50 text-brand-900 hover:bg-brand-100"
+                                            : "text-on-surface-muted hover:text-on-surface underline"
+                                    }`}
                                 >
-                                    Reset Filters
+                                    {hasActiveFilters ? "Reset All Filters ✕" : "Reset Filters"}
                                 </button>
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-                                <input
-                                    type="search"
-                                    value={search}
-                                    onChange={(e) => setSearch(e.target.value)}
-                                    placeholder="Search name, email, phone, code…"
-                                    className="h-9 rounded-lg border border-border px-3 text-xs"
-                                />
+                                <div className="relative">
+                                    <input
+                                        type="text"
+                                        value={search}
+                                        onChange={(e) => setSearch(e.target.value)}
+                                        onKeyDown={(e) => {
+                                            if (e.key === "Escape") setSearch("")
+                                        }}
+                                        placeholder="Search name, email, phone, code…"
+                                        className="h-9 w-full rounded-lg border border-border pl-3 pr-7 text-xs"
+                                    />
+                                    {search.trim() && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setSearch("")}
+                                            aria-label="Clear search"
+                                            className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-700"
+                                        >
+                                            ✕
+                                        </button>
+                                    )}
+                                </div>
                                 <select
                                     value={filterYear}
                                     onChange={(e) => setFilterYear(e.target.value)}
@@ -1574,7 +1656,18 @@ export default function AdminCommissionsPage() {
                                             onClick={() => {
                                                 const visIds = filteredUsers.map((u) => u.id)
                                                 const allTicked = visIds.length > 0 && visIds.every((id) => selectedUserIds.includes(id))
-                                                setSelectedUserIds(allTicked ? [] : visIds)
+                                                if (allTicked) {
+                                                    setSelectedUserIds([])
+                                                    setSelectedUsersOnly(false)
+                                                    setUserSelectionNotice("Cleared user selection.")
+                                                } else {
+                                                    setSelectedUserIds(visIds)
+                                                    setUserSelectionNotice(
+                                                        visIds.length
+                                                            ? `Selected all ${visIds.length} visible user${visIds.length === 1 ? "" : "s"}.`
+                                                            : "No users in this view to select."
+                                                    )
+                                                }
                                             }}
                                             className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold text-slate-800 hover:bg-slate-100"
                                         >
@@ -1584,22 +1677,30 @@ export default function AdminCommissionsPage() {
                                         </button>
                                         <button
                                             type="button"
-                                            onClick={() =>
-                                                setSelectedUserIds(
-                                                    filteredUsers.filter((u) => !u.is_staff && !u.app_installed).map((u) => u.id)
+                                            onClick={() => {
+                                                const ids = filteredUsers.filter((u) => !u.is_staff && !u.app_installed).map((u) => u.id)
+                                                setSelectedUserIds(ids)
+                                                setUserSelectionNotice(
+                                                    ids.length
+                                                        ? `Selected ${ids.length} student${ids.length === 1 ? "" : "s"} without the app installed.`
+                                                        : "All visible students already have the app installed."
                                                 )
-                                            }
+                                            }}
                                             className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 font-bold text-amber-950 hover:bg-amber-100"
                                         >
                                             Select Not Installed ({filteredUsers.filter((u) => !u.is_staff && !u.app_installed).length})
                                         </button>
                                         <button
                                             type="button"
-                                            onClick={() =>
-                                                setSelectedUserIds(
-                                                    filteredUsers.filter((u) => !u.is_staff && !u.has_paid).map((u) => u.id)
+                                            onClick={() => {
+                                                const ids = filteredUsers.filter((u) => !u.is_staff && !u.has_paid).map((u) => u.id)
+                                                setSelectedUserIds(ids)
+                                                setUserSelectionNotice(
+                                                    ids.length
+                                                        ? `Selected ${ids.length} unpaid student${ids.length === 1 ? "" : "s"}.`
+                                                        : "No unpaid students in this view."
                                                 )
-                                            }
+                                            }}
                                             className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100"
                                         >
                                             Select Unpaid ({filteredUsers.filter((u) => !u.is_staff && !u.has_paid).length})
@@ -1662,6 +1763,19 @@ export default function AdminCommissionsPage() {
                                         </div>
                                     )}
                                 </div>
+                                {userSelectionNotice && (
+                                    <div className="px-4 py-2 border-b border-border bg-slate-50 flex items-center justify-between gap-2 text-xs font-medium text-slate-700">
+                                        <span>{userSelectionNotice}</span>
+                                        <button
+                                            type="button"
+                                            onClick={() => setUserSelectionNotice("")}
+                                            className="text-slate-400 hover:text-slate-700 font-bold"
+                                            aria-label="Dismiss selection notice"
+                                        >
+                                            ✕
+                                        </button>
+                                    </div>
+                                )}
                                 <div className="overflow-x-auto">
                                 <table className="w-full text-left text-xs sm:text-sm">
                                     <thead className="bg-surface-subtle text-on-surface-muted uppercase text-[11px]">
@@ -1927,6 +2041,28 @@ export default function AdminCommissionsPage() {
                                                                     >
                                                                         Mark Unpaid
                                                                     </button>
+                                                                )}
+                                                                {(paidOutVal > 0 || unpaidVal > 0) && (
+                                                                    <a
+                                                                        href={(() => {
+                                                                            const firstName = (a.full_name || "Ambassador").trim().split(/\s+/)[0] || "Ambassador"
+                                                                            const targetPhone = formatGhWaPhone(a.momo_number || a.phone_number)
+                                                                            const momoInfo = a.momo_number
+                                                                                ? `${a.momo_network || "MoMo"} (${a.momo_number}${a.momo_name ? ` - ${a.momo_name}` : ""})`
+                                                                                : "your registered MoMo account"
+                                                                            const msg = unpaidVal > 0
+                                                                                ? `Hello ${firstName}! Your NursifyGH Ambassador payout of GHS ${unpaidVal.toFixed(2)} (Code: ${a.referral_code}) is being processed to ${momoInfo}. Thank you for sharing NursifyGH!`
+                                                                                : `Hello ${firstName}! Your NursifyGH Ambassador commission payout of GHS ${paidOutVal.toFixed(2)} (Code: ${a.referral_code}) has been sent to ${momoInfo}. Thank you for representing NursifyGH!`
+                                                                            return targetPhone
+                                                                                ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`
+                                                                                : `https://wa.me/?text=${encodeURIComponent(msg)}`
+                                                                        })()}
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                        className="rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100"
+                                                                    >
+                                                                        WhatsApp Receipt
+                                                                    </a>
                                                                 )}
                                                                 <button
                                                                     disabled={actionMutation.isPending}
