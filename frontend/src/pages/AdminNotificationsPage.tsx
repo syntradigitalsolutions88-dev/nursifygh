@@ -466,6 +466,16 @@ export default function AdminNotificationsPage() {
                       >
                         Select All
                       </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAudienceSegment("past_inactive")
+                          setNotice("Selected past / inactive users for outreach.")
+                        }}
+                        className="rounded-md border border-amber-300 bg-white px-2 py-0.5 text-[10px] font-bold text-amber-900 hover:bg-amber-100 transition-colors"
+                      >
+                        Select Inactive
+                      </button>
                     </div>
                     <div className="inline-flex rounded-lg border border-emerald-200 bg-white p-0.5 text-[11px] font-bold">
                       <button
