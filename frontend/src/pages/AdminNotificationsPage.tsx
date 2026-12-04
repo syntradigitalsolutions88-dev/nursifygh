@@ -614,6 +614,25 @@ export default function AdminNotificationsPage() {
                   <input type="checkbox" checked={targetUninstalledOnly} onChange={(e) => setTargetUninstalledOnly(e.target.checked)} />
                   Only students who haven&apos;t installed the app yet (auto-hides after install)
                 </label>
+                <div className="flex items-center justify-between pt-1">
+                  <span className="text-[11px] text-slate-500">
+                    Segment: <strong className="text-slate-700">{audienceSegment === "past_inactive" ? "Past / Inactive" : "All Users"}</strong>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAudienceSegment("all")
+                      setTargetProgram("")
+                      setTargetLevel("")
+                      setTargetPaidOnly(false)
+                      setTargetUninstalledOnly(false)
+                      setNotice("Reset audience segment and targeting filters to defaults.")
+                    }}
+                    className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+                  >
+                    Reset Targeting
+                  </button>
+                </div>
                 <div className="hidden">
                 </div>
                 <div className="grid grid-cols-2 gap-3">
