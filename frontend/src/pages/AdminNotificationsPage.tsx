@@ -881,6 +881,24 @@ export default function AdminNotificationsPage() {
                 >
                   Select Replied ({filteredFeedback.filter((x: any) => Boolean(String(x?.admin_reply || x?.reply || x?.response || x?.resolved_response || "").trim())).length})
                 </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const unrepliedIds = filteredFeedback
+                      .filter((x: any) => !Boolean(String(x?.admin_reply || x?.reply || x?.response || x?.resolved_response || "").trim()))
+                      .map((x: any) => x.id)
+                      .filter(Boolean)
+                    if (unrepliedIds.length === 0) {
+                      setNotice("All visible feedback items already have a reply.")
+                      return
+                    }
+                    setSelectedFeedbackIds((prev) => Array.from(new Set([...prev, ...unrepliedIds])))
+                    setNotice(`Selected ${unrepliedIds.length} unreplied feedback item${unrepliedIds.length === 1 ? "" : "s"}.`)
+                  }}
+                  className="rounded-lg border border-violet-300 bg-violet-50 px-2.5 py-1 font-bold text-violet-950 hover:bg-violet-100 transition-colors"
+                >
+                  Select Unreplied ({filteredFeedback.filter((x: any) => !Boolean(String(x?.admin_reply || x?.reply || x?.response || x?.resolved_response || "").trim())).length})
+                </button>
                 {selectedFeedbackIds.length > 0 && (
                   <>
                     <button
