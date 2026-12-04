@@ -1019,6 +1019,19 @@ export default function AdminNotificationsPage() {
                 >
                   Reset Filters
                 </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFeedbackStatusFilter("unresolved")
+                    setFeedbackReplyFilter("all")
+                    setSelectedFeedbackOnly(false)
+                    setFeedbackSearch("")
+                    setNotice("Showing unresolved student feedback.")
+                  }}
+                  className="ml-2 inline-flex items-center rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-1.5 text-xs font-bold text-amber-950 hover:bg-amber-100"
+                >
+                  Show Unresolved
+                </button>
               </div>
             ) : (
               filteredFeedback.map((fb) => (
