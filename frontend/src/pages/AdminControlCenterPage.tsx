@@ -260,7 +260,7 @@ export default function AdminControlCenterPage() {
     async function refreshLaunchpadStats(alsoReloadHub = false) {
         try {
             const [actRes, fbRes, commRes] = await Promise.all([
-                api.get("/accounts/admin-activity/").catch(() => null),
+                api.get("/accounts/admin/student-activity/").catch(() => null),
                 getAdminFeedback().catch(() => null),
                 api.get("/accounts/admin/commissions-overview/").catch(() => null),
             ])
