@@ -173,6 +173,16 @@ export default function AdminStudentActivityPage() {
     ? sortedStudents.filter((s) => selectedStudentIds.includes(s.id))
     : sortedStudents
 
+  const sevenDaysAgoMs = Date.now() - 7 * 24 * 60 * 60 * 1000
+  const inactive7DaysIds = sortedStudents
+    .filter((s) => {
+      const rawTs = s.last_seen_at || s.last_login || s.date_joined
+      if (!rawTs) return true
+      const ts = new Date(rawTs).getTime()
+      return Number.isFinite(ts) ? ts < sevenDaysAgoMs : true
+    })
+    .map((s) => s.id)
+
   const [cleaningLog, setCleaningLog] = useState(false)
 
   async function handleLogCleanup(action: string, id?: number, confirmText?: string) {
@@ -677,6 +687,13 @@ export default function AdminStudentActivityPage() {
                     className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100"
                   >
                     Select Free / Trial ({sortedStudents.filter((s) => !s.has_paid).length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStudentIds(inactive7DaysIds)}
+                    className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 font-bold text-rose-900 hover:bg-rose-100"
+                  >
+                    Select Inactive (7+ Days) ({inactive7DaysIds.length})
                   </button>
                   {selectedStudentIds.length > 0 && (
                     <>
