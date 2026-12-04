@@ -429,6 +429,33 @@ class AdminStudentActivityOverviewView(APIView):
             return Response({"detail": "Staff or administrator access required."}, status=403)
 
         action = (request.data.get("action") or "").strip()
+
+        if action == "reset_student_password":
+            from django.contrib.auth.password_validation import validate_password
+            from django.core.exceptions import ValidationError as DjangoValidationError
+            student_id = request.data.get("student_id")
+            new_password = str(request.data.get("new_password") or "").strip()
+            if not student_id:
+                return Response({"error": "student_id is required."}, status=400)
+            if len(new_password) < 8:
+                return Response({"error": "New password must be at least 8 characters."}, status=400)
+            try:
+                student = User.objects.get(id=student_id)
+            except User.DoesNotExist:
+                return Response({"error": "Student account not found."}, status=404)
+            if student.is_superuser and not request.user.is_superuser:
+                return Response({"error": "Only a superuser can reset a superuser password."}, status=403)
+            try:
+                validate_password(new_password, user=student)
+            except DjangoValidationError as exc:
+                return Response({"error": " ".join(exc.messages)}, status=400)
+            student.set_password(new_password)
+            student.save(update_fields=["password"])
+            return Response({
+                "ok": True,
+                "action": "reset_student_password",
+                "detail": f"Password reset successfully for {student.full_name or student.email}.",
+            })
         LoginLog = _model("accounts", "UserLoginLog")
         ActivityLog = _model("accounts", "UserActivityLog")
 

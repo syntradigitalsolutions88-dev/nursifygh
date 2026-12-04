@@ -120,6 +120,10 @@ export default function AdminStudentActivityPage() {
   const [msgActionLabel, setMsgActionLabel] = useState("Open App")
   const [sendingMsg, setSendingMsg] = useState(false)
   const [msgFeedback, setMsgFeedback] = useState("")
+  const [selectionNotice, setSelectionNotice] = useState("")
+  const [resetPwdValue, setResetPwdValue] = useState("")
+  const [resettingPwd, setResettingPwd] = useState(false)
+  const [resetPwdFeedback, setResetPwdFeedback] = useState<{ ok: boolean; text: string } | null>(null)
   const [query, setQuery] = useState("")
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
@@ -177,6 +181,16 @@ export default function AdminStudentActivityPage() {
     return true
   })
 
+  const threeDaysAgoMs = Date.now() - 3 * 24 * 60 * 60 * 1000
+  const inactive3DaysIds = sortedStudents
+    .filter((s) => {
+      const rawTs = s.last_seen_at || s.last_login || s.date_joined
+      if (!rawTs) return true
+      const ts = new Date(rawTs).getTime()
+      return Number.isFinite(ts) ? ts < threeDaysAgoMs : true
+    })
+    .map((s) => s.id)
+
   const sevenDaysAgoMs = Date.now() - 7 * 24 * 60 * 60 * 1000
   const inactive7DaysIds = sortedStudents
     .filter((s) => {
@@ -203,6 +217,42 @@ export default function AdminStudentActivityPage() {
       alert("Could not remove log entry. Please try again.")
     } finally {
       setCleaningLog(false)
+    }
+  }
+
+  function generateTempPassword() {
+    const num = Math.floor(1000 + Math.random() * 9000)
+    const generated = `Nursify@${num}`
+    setResetPwdValue(generated)
+    setResetPwdFeedback(null)
+  }
+
+  async function handleResetStudentPassword() {
+    if (!activeStudent) return
+    const pwd = resetPwdValue.trim()
+    if (pwd.length < 8) {
+      setResetPwdFeedback({ ok: false, text: "Password must be at least 8 characters." })
+      return
+    }
+    setResettingPwd(true)
+    setResetPwdFeedback(null)
+    try {
+      const res = await api.post("/accounts/admin/student-activity/", {
+        action: "reset_student_password",
+        student_id: activeStudent.id,
+        new_password: pwd,
+      })
+      setResetPwdFeedback({
+        ok: true,
+        text: res.data?.detail || `Password updated for ${activeStudent.full_name || activeStudent.email}.`,
+      })
+    } catch (err: any) {
+      setResetPwdFeedback({
+        ok: false,
+        text: err?.response?.data?.error || "Could not reset student password.",
+      })
+    } finally {
+      setResettingPwd(false)
     }
   }
 
@@ -772,32 +822,78 @@ export default function AdminStudentActivityPage() {
                   </button>
                   <button
                     type="button"
-                    onClick={() =>
-                      setSelectedStudentIds(sortedStudents.filter((s) => !s.app_installed).map((s) => s.id))
-                    }
+                    onClick={() => {
+                      const ids = sortedStudents.filter((s) => !s.app_installed).map((s) => s.id)
+                      setSelectedStudentIds(ids)
+                      setSelectionNotice(
+                        ids.length
+                          ? `Selected ${ids.length} browser-only student${ids.length === 1 ? "" : "s"} without the app installed.`
+                          : "All students in this view already have the app installed."
+                      )
+                    }}
                     className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 font-bold text-amber-950 hover:bg-amber-100"
                   >
                     Select Not Installed ({sortedStudents.filter((s) => !s.app_installed).length})
                   </button>
                   <button
                     type="button"
-                    onClick={() =>
-                      setSelectedStudentIds(sortedStudents.filter((s) => !s.has_paid).map((s) => s.id))
-                    }
+                    onClick={() => {
+                      const ids = sortedStudents.filter((s) => !s.has_paid).map((s) => s.id)
+                      setSelectedStudentIds(ids)
+                      setSelectionNotice(
+                        ids.length
+                          ? `Selected ${ids.length} Free / Trial student${ids.length === 1 ? "" : "s"}.`
+                          : "No Free / Trial students in this view."
+                      )
+                    }}
                     className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100"
                   >
                     Select Free / Trial ({sortedStudents.filter((s) => !s.has_paid).length})
                   </button>
                   <button
                     type="button"
-                    onClick={() => setSelectedStudentIds(inactive7DaysIds)}
+                    onClick={() => {
+                      if (inactive3DaysIds.length === 0) {
+                        setSelectionNotice("No students in this view have been inactive for 3+ days.")
+                        return
+                      }
+                      setSelectedStudentIds(inactive3DaysIds)
+                      setSelectionNotice(
+                        `Selected ${inactive3DaysIds.length} student${inactive3DaysIds.length === 1 ? "" : "s"} inactive for 3+ days.`
+                      )
+                    }}
+                    className="rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-1 font-bold text-orange-900 hover:bg-orange-100"
+                  >
+                    Select Inactive (3+ Days) ({inactive3DaysIds.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (inactive7DaysIds.length === 0) {
+                        setSelectionNotice("No students in this view have been inactive for 7+ days.")
+                        return
+                      }
+                      setSelectedStudentIds(inactive7DaysIds)
+                      setSelectionNotice(
+                        `Selected ${inactive7DaysIds.length} student${inactive7DaysIds.length === 1 ? "" : "s"} inactive for 7+ days.`
+                      )
+                    }}
                     className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 font-bold text-rose-900 hover:bg-rose-100"
                   >
                     Select Inactive (7+ Days) ({inactive7DaysIds.length})
                   </button>
                   <button
                     type="button"
-                    onClick={() => setSelectedStudentIds(zeroVisitIds)}
+                    onClick={() => {
+                      if (zeroVisitIds.length === 0) {
+                        setSelectionNotice("No students in this view have zero recorded visits.")
+                        return
+                      }
+                      setSelectedStudentIds(zeroVisitIds)
+                      setSelectionNotice(
+                        `Selected ${zeroVisitIds.length} student${zeroVisitIds.length === 1 ? "" : "s"} with zero visits.`
+                      )
+                    }}
                     className="rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 font-bold text-indigo-900 hover:bg-indigo-100"
                   >
                     Select Zero Visits ({zeroVisitIds.length})
@@ -860,6 +956,19 @@ export default function AdminStudentActivityPage() {
                   </div>
                 )}
               </div>
+              {selectionNotice && (
+                <div className="px-4 py-2 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-2 text-xs font-medium text-slate-700">
+                  <span>{selectionNotice}</span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectionNotice("")}
+                    className="text-slate-400 hover:text-slate-700 font-bold"
+                    aria-label="Dismiss selection notice"
+                  >
+                    ✕
+                  </button>
+                </div>
+              )}
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
@@ -1225,6 +1334,65 @@ export default function AdminStudentActivityPage() {
               >
                 Close ✕
               </button>
+            </div>
+
+            {/* Admin Student Password Reset */}
+            <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-4 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-amber-950">
+                  Reset Student Password
+                </h3>
+                <button
+                  type="button"
+                  onClick={generateTempPassword}
+                  className="rounded-md border border-amber-300 bg-white hover:bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-950"
+                >
+                  Generate Temp Password
+                </button>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  type="text"
+                  value={resetPwdValue}
+                  onChange={(e) => {
+                    setResetPwdValue(e.target.value)
+                    setResetPwdFeedback(null)
+                  }}
+                  placeholder="Enter new password (min 8 chars)..."
+                  className="flex-1 min-w-[180px] rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-mono"
+                />
+                {resetPwdValue.trim() && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(resetPwdValue.trim())
+                      setResetPwdFeedback({ ok: true, text: "Password copied to clipboard." })
+                    }}
+                    className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2.5 py-1.5 text-xs font-bold text-slate-700"
+                  >
+                    Copy
+                  </button>
+                )}
+                <button
+                  type="button"
+                  disabled={resettingPwd || resetPwdValue.trim().length < 8}
+                  onClick={handleResetStudentPassword}
+                  className="rounded-lg bg-amber-700 hover:bg-amber-800 px-3 py-1.5 text-xs font-extrabold text-white disabled:opacity-50"
+                >
+                  {resettingPwd ? "Resetting..." : "Reset Password"}
+                </button>
+              </div>
+              {resetPwdFeedback && (
+                <div
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${
+                    resetPwdFeedback.ok
+                      ? "border-emerald-300 bg-emerald-50 text-emerald-900"
+                      : "border-rose-300 bg-rose-50 text-rose-900"
+                  }`}
+                >
+                  {resetPwdFeedback.text}
+                </div>
+              )}
             </div>
 
             {/* Feature Breakdown for this Student */}
