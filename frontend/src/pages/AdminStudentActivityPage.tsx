@@ -342,6 +342,16 @@ export default function AdminStudentActivityPage() {
     if (!data?.students?.length) return
     try {
       const params = new URLSearchParams(location.search || window.location.search)
+      if (params.get("filter") === "expired") {
+        setZeroVisitsOnly(false)
+        setExpiredOnly(true)
+        window.history.replaceState({}, "", window.location.pathname)
+        window.setTimeout(() => {
+          const el = document.getElementById("expired-users-card")
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" })
+        }, 120)
+        return
+      }
       const targetIdRaw = params.get("student_id")
       if (!targetIdRaw) return
       const targetId = Number(targetIdRaw)
@@ -766,7 +776,7 @@ export default function AdminStudentActivityPage() {
 
             {/* Expired Trial / Pass Users Directory */}
             {expiredStudents.length > 0 && (
-              <div className="bg-white rounded-xl border border-amber-200 overflow-hidden shadow-2xs">
+              <div id="expired-users-card" className="bg-white rounded-xl border border-amber-200 overflow-hidden shadow-2xs">
                 <div className="px-4 py-3.5 bg-amber-50/70 border-b border-amber-200 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">

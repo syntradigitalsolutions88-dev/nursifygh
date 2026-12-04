@@ -249,6 +249,7 @@ export default function AdminControlCenterPage() {
         installedCount: number
         notInstalledCount: number
         installRate: number
+        expiredCount: number
         openFeedback: number
         pendingPayments: number
         pendingPaymentsList: PendingPaymentPreview[]
@@ -270,6 +271,8 @@ export default function AdminControlCenterPage() {
                 actRes?.data?.not_installed_count ?? Math.max(totalStudents - installedCount, 0)
             )
             const installRate = totalStudents > 0 ? Math.round((installedCount / totalStudents) * 100) : 0
+            const allStudentsList = Array.isArray(actRes?.data?.students) ? actRes.data.students : []
+            const expiredCount = allStudentsList.filter((s: any) => s.has_active_subscription === false).length
             const newestUninstalledList: NewestUninstalledPreview[] = Array.isArray(actRes?.data?.newest_uninstalled)
                 ? actRes.data.newest_uninstalled.slice(0, 3)
                 : []
@@ -291,6 +294,7 @@ export default function AdminControlCenterPage() {
                 installedCount,
                 notInstalledCount,
                 installRate,
+                expiredCount,
                 openFeedback,
                 pendingPayments,
                 pendingPaymentsList: pendingList.slice(0, 3),
@@ -582,6 +586,15 @@ export default function AdminControlCenterPage() {
                                         Synced {launchpadStats.updatedAt}
                                     </span>
                                 )}
+                                {launchpadStats && launchpadStats.expiredCount > 0 && (
+                                    <Link
+                                        to="/admin-activity?filter=expired"
+                                        className="inline-flex items-center gap-1.5 rounded-full border border-rose-400/50 bg-rose-500/20 hover:bg-rose-500/30 px-2.5 py-0.5 text-[10px] font-extrabold text-rose-200 transition-colors"
+                                    >
+                                        <span className="h-1.5 w-1.5 rounded-full bg-rose-400 animate-pulse" />
+                                        {launchpadStats.expiredCount} Expired {launchpadStats.expiredCount === 1 ? "User" : "Users"} →
+                                    </Link>
+                                )}
                             </div>
                             <h2 className="mt-1 text-base sm:text-lg font-extrabold text-white">
                                 Everything in One Place
@@ -625,7 +638,7 @@ export default function AdminControlCenterPage() {
 
                     {/* Live Status Summary Strip */}
                     {launchpadStats && (
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                             <Link
                                 to="/admin-activity"
                                 className="rounded-xl border border-white/10 bg-black/25 hover:bg-black/35 px-3 py-2 transition-colors"
@@ -649,6 +662,18 @@ export default function AdminControlCenterPage() {
                                     <span className="text-xs font-semibold text-slate-300">
                                         ({launchpadStats.installRate}%)
                                     </span>
+                                </div>
+                            </Link>
+                            <Link
+                                to="/admin-activity?filter=expired"
+                                className="rounded-xl border border-rose-400/30 bg-rose-500/15 hover:bg-rose-500/25 px-3 py-2 transition-colors"
+                            >
+                                <div className="text-[10px] font-bold uppercase tracking-wider text-rose-200">
+                                    Expired Users
+                                </div>
+                                <div className="text-base font-extrabold text-rose-200 mt-0.5 flex items-center gap-1.5">
+                                    <span>{launchpadStats.expiredCount}</span>
+                                    <span className="text-[10px] font-bold underline">View →</span>
                                 </div>
                             </Link>
                             <Link
