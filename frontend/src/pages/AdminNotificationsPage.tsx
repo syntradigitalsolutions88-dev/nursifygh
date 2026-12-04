@@ -805,6 +805,21 @@ export default function AdminNotificationsPage() {
                 <button
                   type="button"
                   onClick={() => {
+                    const visibleIds = filteredFeedback.map((x: any) => x.id).filter(Boolean)
+                    if (visibleIds.length === 0) {
+                      setNotice("No visible feedback items to select.")
+                      return
+                    }
+                    setSelectedFeedbackIds((prev) => Array.from(new Set([...prev, ...visibleIds])))
+                    setNotice(`Selected all ${visibleIds.length} visible feedback item${visibleIds.length === 1 ? "" : "s"}.`)
+                  }}
+                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold text-slate-800 hover:bg-slate-100 transition-colors"
+                >
+                  Select All Visible ({filteredFeedback.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
                     const unresolvedIds = filteredFeedback
                       .filter((x: any) => !isFeedbackResolved(x))
                       .map((x: any) => x.id)
