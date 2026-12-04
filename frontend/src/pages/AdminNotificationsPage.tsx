@@ -349,6 +349,19 @@ export default function AdminNotificationsPage() {
   }
 
     const normalizedSearch = feedbackSearch.trim().toLowerCase()
+    useEffect(() => {
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key !== "Escape") return
+            if (bulkFeedbackModalOpen) {
+                setBulkFeedbackModalOpen(false)
+            } else if (feedbackSearch.trim().length > 0) {
+                setFeedbackSearch("")
+            }
+        }
+        window.addEventListener("keydown", onKeyDown)
+        return () => window.removeEventListener("keydown", onKeyDown)
+    }, [bulkFeedbackModalOpen, feedbackSearch])
+
     const filteredFeedback = (feedbackList || []).filter((fb: any) => {
         if (feedbackStatusFilter === "resolved" && !isFeedbackResolved(fb)) return false
         if (feedbackStatusFilter === "unresolved" && isFeedbackResolved(fb)) return false
