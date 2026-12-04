@@ -86,6 +86,7 @@ export default function AdminStudentActivityPage() {
   const [data, setData] = useState<ActivityPayload | null>(null)
   const [program, setProgram] = useState("")
   const [installFilter, setInstallFilter] = useState<"" | "installed" | "not_installed">("")
+  const [studentSort, setStudentSort] = useState<"recent" | "most_visits" | "install_status">("recent")
   const [query, setQuery] = useState("")
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
@@ -117,6 +118,24 @@ export default function AdminStudentActivityPage() {
   const actions = data?.user_actions || []
   const leaderboard = data?.feature_leaderboard || []
   const maxFeatureVisits = leaderboard.length > 0 ? Math.max(...leaderboard.map((f) => f.total_visits), 1) : 1
+
+  const sortedStudents = [...(data?.students || [])].sort((a, b) => {
+    if (studentSort === "most_visits") {
+      if ((b.visit_count || 0) !== (a.visit_count || 0)) {
+        return (b.visit_count || 0) - (a.visit_count || 0)
+      }
+    } else if (studentSort === "install_status") {
+      if (Number(Boolean(b.app_installed)) !== Number(Boolean(a.app_installed))) {
+        return Number(Boolean(b.app_installed)) - Number(Boolean(a.app_installed))
+      }
+      if ((b.visit_count || 0) !== (a.visit_count || 0)) {
+        return (b.visit_count || 0) - (a.visit_count || 0)
+      }
+    }
+    const aTime = new Date(a.last_seen_at || a.last_login || a.date_joined || 0).getTime()
+    const bTime = new Date(b.last_seen_at || b.last_login || b.date_joined || 0).getTime()
+    return bTime - aTime
+  })
 
   const [cleaningLog, setCleaningLog] = useState(false)
 
@@ -153,7 +172,7 @@ export default function AdminStudentActivityPage() {
       "Total Page Visits",
       "Last Active",
     ]
-    const rows = data.students.map((st) => [
+    const rows = sortedStudents.map((st) => [
       st.full_name,
       st.email,
       st.phone_number,
@@ -392,7 +411,31 @@ export default function AdminStudentActivityPage() {
                 <span className="font-semibold text-slate-900">
                   Students — App Install Status &amp; Feature Activity ({data.filtered_students_count})
                 </span>
-                <div className="flex items-center gap-1.5 text-xs">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <div className="inline-flex items-center gap-1 rounded-lg bg-slate-100 p-0.5">
+                    <span className="px-2 text-[11px] font-semibold text-slate-500">Sort:</span>
+                    {(
+                      [
+                        ["recent", "Recently Active"],
+                        ["most_visits", "Most Page Visits"],
+                        ["install_status", "App Install Status"],
+                      ] as const
+                    ).map(([sVal, sLbl]) => (
+                      <button
+                        key={sVal}
+                        type="button"
+                        onClick={() => setStudentSort(sVal)}
+                        className={`rounded-md px-2.5 py-1 font-bold transition-colors ${
+                          studentSort === sVal
+                            ? "bg-white text-slate-900 shadow-2xs"
+                            : "text-slate-600 hover:text-slate-900"
+                        }`}
+                      >
+                        {sLbl}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-1.5">
                   {(
                     [
                       ["", "All"],
@@ -414,6 +457,7 @@ export default function AdminStudentActivityPage() {
                       {lbl}
                     </button>
                   ))}
+                  </div>
                 </div>
               </div>
               <div className="overflow-x-auto">
@@ -428,7 +472,7 @@ export default function AdminStudentActivityPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {data.students.map((st) => (
+                    {sortedStudents.map((st) => (
                       <tr key={st.id} className="hover:bg-slate-50/70">
                         <td className="py-2.5 px-4">
                           <div className="font-medium text-slate-900">{st.full_name}</div>
