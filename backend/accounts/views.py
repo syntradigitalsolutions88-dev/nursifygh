@@ -1018,6 +1018,42 @@ class AdminCommissionsActionView(APIView):
 
         action = (request.data.get("action") or "").strip()
 
+        if action == "reset_student_password":
+            from django.contrib.auth.password_validation import validate_password
+            from django.core.exceptions import ValidationError as DjangoValidationError
+
+            student_id = str(request.data.get("student_id") or "").strip()
+            new_password = str(request.data.get("new_password") or "").strip()
+            if not student_id:
+                return Response({"error": "student_id is required."}, status=400)
+            if len(new_password) < 8:
+                return Response({"error": "New password must be at least 8 characters."}, status=400)
+            try:
+                student = User.objects.get(id=student_id)
+            except (User.DoesNotExist, ValueError, TypeError):
+                return Response({"error": "Student account not found."}, status=404)
+            if student.is_superuser and not request.user.is_superuser:
+                return Response({"error": "Only a superuser can reset a superuser password."}, status=403)
+            try:
+                validate_password(new_password, user=student)
+            except DjangoValidationError as exc:
+                return Response({"error": " ".join(exc.messages)}, status=400)
+            student.set_password(new_password)
+            update_cols = ["password"]
+            if not student.is_active:
+                student.is_active = True
+                update_cols.append("is_active")
+            student.save(update_fields=update_cols)
+            student.refresh_from_db()
+            if not student.check_password(new_password):
+                return Response({"error": "Password verification failed after save. Please retry."}, status=500)
+            return Response({
+                "ok": True,
+                "action": "reset_student_password",
+                "email": student.email,
+                "detail": f"Password reset & verified for {student.full_name or student.email} ({student.email}).",
+            })
+
         if action == "mark_commission_paid":
             commission_id = request.data.get("commission_id")
             ambassador_id = request.data.get("ambassador_id")

@@ -201,7 +201,7 @@ export default function AdminCommissionsPage() {
         setResetPwdSaving(true)
         setResetPwdStatus(null)
         try {
-            const res = await api.post("/accounts/admin/student-activity/", {
+            const res = await api.post("/accounts/admin/commissions-action/", {
                 action: "reset_student_password",
                 student_id: resetPwdTarget.id,
                 new_password: pwd,
@@ -211,10 +211,18 @@ export default function AdminCommissionsPage() {
                 text: res.data?.detail || `Password updated for ${resetPwdTarget.name || resetPwdTarget.email}.`,
             })
         } catch (err: unknown) {
-            const maybeResp = err as { response?: { data?: { error?: string } } }
+            const maybeResp = err as {
+                response?: { status?: number; data?: { error?: string; detail?: string } }
+                message?: string
+            }
+            const status = maybeResp?.response?.status
+            const serverMsg =
+                maybeResp?.response?.data?.error ||
+                maybeResp?.response?.data?.detail ||
+                (status ? `Server error (HTTP ${status})` : maybeResp?.message)
             setResetPwdStatus({
                 ok: false,
-                text: maybeResp?.response?.data?.error || "Could not reset student password.",
+                text: serverMsg || "Could not reset student password.",
             })
         } finally {
             setResetPwdSaving(false)

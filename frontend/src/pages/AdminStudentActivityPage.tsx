@@ -253,9 +253,14 @@ export default function AdminStudentActivityPage() {
         text: res.data?.detail || `Password updated for ${activeStudent.full_name || activeStudent.email}.`,
       })
     } catch (err: any) {
+      const status = err?.response?.status
+      const serverMsg =
+        err?.response?.data?.error ||
+        err?.response?.data?.detail ||
+        (status ? `Server error (HTTP ${status})` : err?.message)
       setResetPwdFeedback({
         ok: false,
-        text: err?.response?.data?.error || "Could not reset student password.",
+        text: serverMsg || "Could not reset student password.",
       })
     } finally {
       setResettingPwd(false)
