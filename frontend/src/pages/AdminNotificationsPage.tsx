@@ -58,6 +58,7 @@ export default function AdminNotificationsPage() {
     const [togglingFeedbackId, setTogglingFeedbackId] = useState<string | null>(null)
     const [selectedFeedbackOnly, setSelectedFeedbackOnly] = useState(false)
     const [feedbackStatusFilter, setFeedbackStatusFilter] = useState<"all" | "unresolved" | "resolved">("all")
+    const [feedbackSearch, setFeedbackSearch] = useState("")
     const [bulkFeedbackModalOpen, setBulkFeedbackModalOpen] = useState(false)
     const [bulkFeedbackReply, setBulkFeedbackReply] = useState("")
     const [bulkFeedbackResolve, setBulkFeedbackResolve] = useState(true)
@@ -347,10 +348,28 @@ export default function AdminNotificationsPage() {
     }
   }
 
-    const filteredFeedback = (feedbackList || []).filter((fb) => {
+    const normalizedSearch = feedbackSearch.trim().toLowerCase()
+    const filteredFeedback = (feedbackList || []).filter((fb: any) => {
         if (feedbackStatusFilter === "resolved" && !isFeedbackResolved(fb)) return false
         if (feedbackStatusFilter === "unresolved" && isFeedbackResolved(fb)) return false
         if (selectedFeedbackOnly && !selectedFeedbackIds.includes(fb.id)) return false
+        if (normalizedSearch) {
+            const haystack = [
+                fb.user_name,
+                fb.full_name,
+                fb.student_name,
+                fb.user_email,
+                fb.email,
+                fb.message,
+                fb.comment,
+                fb.body,
+                fb.feedback_type,
+            ]
+                .filter(Boolean)
+                .join(" ")
+                .toLowerCase()
+            if (!haystack.includes(normalizedSearch)) return false
+        }
         return true
     })
 
@@ -602,6 +621,26 @@ export default function AdminNotificationsPage() {
                   </button>
                 )
               })}
+              <div className="relative flex-1 min-w-[200px] sm:max-w-xs ml-auto">
+                <input
+                  type="search"
+                  value={feedbackSearch}
+                  onChange={(e) => setFeedbackSearch(e.target.value)}
+                  placeholder="Search student name, email, message..."
+                  aria-label="Search student feedback"
+                  className="w-full rounded-full border border-slate-300 bg-white px-3.5 py-1 text-xs text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none"
+                />
+                {feedbackSearch && (
+                  <button
+                    type="button"
+                    onClick={() => setFeedbackSearch("")}
+                    aria-label="Clear feedback search"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400 hover:text-slate-700"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="mb-3 rounded-xl border border-border bg-slate-50 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
