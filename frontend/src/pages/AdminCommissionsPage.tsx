@@ -169,6 +169,57 @@ export default function AdminCommissionsPage() {
     const [exactDate, setExactDate] = useState("")
     const [unpaidOnly, setUnpaidOnly] = useState(false)
     const [activatedBanner, setActivatedBanner] = useState<{ studentId?: number; name: string; email: string; phone: string; amountGhs?: string } | null>(null)
+    const [resetPwdTarget, setResetPwdTarget] = useState<{
+        id: number
+        name: string
+        email: string
+        phone: string
+    } | null>(null)
+    const [resetPwdInput, setResetPwdInput] = useState("")
+    const [resetPwdSaving, setResetPwdSaving] = useState(false)
+    const [resetPwdStatus, setResetPwdStatus] = useState<{ ok: boolean; text: string } | null>(null)
+
+    function openInlineResetModal(target: { id: number; name: string; email: string; phone: string }) {
+        setResetPwdTarget(target)
+        setResetPwdInput("")
+        setResetPwdStatus(null)
+    }
+
+    function generateQuickTempPassword() {
+        const digits = Math.floor(1000 + Math.random() * 9000)
+        setResetPwdInput(`Nursify@${digits}`)
+        setResetPwdStatus(null)
+    }
+
+    async function submitInlinePasswordReset() {
+        if (!resetPwdTarget) return
+        const pwd = resetPwdInput.trim()
+        if (pwd.length < 8) {
+            setResetPwdStatus({ ok: false, text: "Password must be at least 8 characters." })
+            return
+        }
+        setResetPwdSaving(true)
+        setResetPwdStatus(null)
+        try {
+            const res = await api.post("/accounts/admin/student-activity/", {
+                action: "reset_student_password",
+                student_id: resetPwdTarget.id,
+                new_password: pwd,
+            })
+            setResetPwdStatus({
+                ok: true,
+                text: res.data?.detail || `Password updated for ${resetPwdTarget.name || resetPwdTarget.email}.`,
+            })
+        } catch (err: unknown) {
+            const maybeResp = err as { response?: { data?: { error?: string } } }
+            setResetPwdStatus({
+                ok: false,
+                text: maybeResp?.response?.data?.error || "Could not reset student password.",
+            })
+        } finally {
+            setResetPwdSaving(false)
+        }
+    }
     const [momoReadiness, setMomoReadiness] = useState<"all" | "ready_to_pay" | "missing_momo">("all")
     const [userSelectionNotice, setUserSelectionNotice] = useState("")
     const [feedback, setFeedback] = useState<string | null>(null)
@@ -1978,11 +2029,25 @@ export default function AdminCommissionsPage() {
                                                             >
                                                                 {u.is_ambassador ? "Unset Amb" : "Make Amb"}
                                                             </button>
-                                                            <Link
-                                                                to={`/admin-activity?focus=password&student_id=${u.id}`}
-                                                                className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1.5 text-xs font-bold text-brand-900 hover:bg-brand-100"
+                                                            <button
+                                                                type="button"
+                                                                onClick={() =>
+                                                                    openInlineResetModal({
+                                                                        id: u.id,
+                                                                        name: u.full_name || u.email,
+                                                                        email: u.email,
+                                                                        phone: u.phone_number || "",
+                                                                    })
+                                                                }
+                                                                className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-950 hover:bg-amber-100"
                                                             >
-                                                                Activity / Reset Password →
+                                                                Reset Password
+                                                            </button>
+                                                            <Link
+                                                                to={`/admin-activity?student_id=${u.id}`}
+                                                                className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-900 hover:bg-brand-100"
+                                                            >
+                                                                Activity →
                                                             </Link>
                                                             <a
                                                                 href={buildStudentPassWaUrl(u.full_name, u.phone_number, Boolean(u.has_paid || u.is_subscribed))}
@@ -2262,11 +2327,25 @@ export default function AdminCommissionsPage() {
                                                 </td>
                                                 <td className="px-4 py-3">
                                                     <div className="flex flex-wrap gap-1.5 min-w-[140px]">
+                                                        <button
+                                                            type="button"
+                                                            onClick={() =>
+                                                                openInlineResetModal({
+                                                                    id: r.student_id,
+                                                                    name: r.student_name || r.student_email,
+                                                                    email: r.student_email,
+                                                                    phone: r.student_phone || "",
+                                                                })
+                                                            }
+                                                            className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-950 hover:bg-amber-100"
+                                                        >
+                                                            Reset Password
+                                                        </button>
                                                         <Link
-                                                            to={`/admin-activity?focus=password&student_id=${r.student_id}`}
+                                                            to={`/admin-activity?student_id=${r.student_id}`}
                                                             className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-900 hover:bg-brand-100"
                                                         >
-                                                            Activity / Reset Password →
+                                                            Activity →
                                                         </Link>
                                                         {r.student_phone && (
                                                             <a
@@ -2435,12 +2514,28 @@ export default function AdminCommissionsPage() {
                                                                 (u) => u.email.toLowerCase() === (p.student_email || "").toLowerCase()
                                                             )
                                                             return matchedUser ? (
-                                                                <Link
-                                                                    to={`/admin-activity?focus=password&student_id=${matchedUser.id}`}
-                                                                    className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1.5 text-xs font-bold text-brand-900 hover:bg-brand-100"
-                                                                >
-                                                                    Activity / Reset Password →
-                                                                </Link>
+                                                                <>
+                                                                    <button
+                                                                        type="button"
+                                                                        onClick={() =>
+                                                                            openInlineResetModal({
+                                                                                id: matchedUser.id,
+                                                                                name: matchedUser.full_name || matchedUser.email,
+                                                                                email: matchedUser.email,
+                                                                                phone: matchedUser.phone_number || "",
+                                                                            })
+                                                                        }
+                                                                        className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs font-bold text-amber-950 hover:bg-amber-100"
+                                                                    >
+                                                                        Reset Password
+                                                                    </button>
+                                                                    <Link
+                                                                        to={`/admin-activity?student_id=${matchedUser.id}`}
+                                                                        className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1.5 text-xs font-bold text-brand-900 hover:bg-brand-100"
+                                                                    >
+                                                                        Activity →
+                                                                    </Link>
+                                                                </>
                                                             ) : null
                                                         })()}
                                                         <a
@@ -2629,6 +2724,110 @@ export default function AdminCommissionsPage() {
                                     BCC Email ↗
                                 </a>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Inline Reset Student Password Modal */}
+            {resetPwdTarget && (
+                <div
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-[1px] p-4"
+                    onClick={() => setResetPwdTarget(null)}
+                >
+                    <div
+                        className="w-full max-w-md rounded-2xl border border-amber-200 bg-white p-5 sm:p-6 shadow-2xl space-y-4"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="flex items-start justify-between gap-3">
+                            <div>
+                                <span className="inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-950">
+                                    Student Password Reset
+                                </span>
+                                <h3 className="mt-1 text-base sm:text-lg font-extrabold text-slate-900">
+                                    {resetPwdTarget.name}
+                                </h3>
+                                <p className="text-xs text-slate-600">
+                                    {resetPwdTarget.email}
+                                    {resetPwdTarget.phone ? ` · ${resetPwdTarget.phone}` : ""}
+                                </p>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => setResetPwdTarget(null)}
+                                className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100"
+                            >
+                                ✕
+                            </button>
+                        </div>
+
+                        <div className="space-y-2">
+                            <div className="flex items-center justify-between gap-2">
+                                <label className="text-xs font-bold text-slate-800">
+                                    New Temporary Password (min 8 chars)
+                                </label>
+                                <button
+                                    type="button"
+                                    onClick={generateQuickTempPassword}
+                                    className="rounded-md border border-amber-300 bg-amber-50 hover:bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-950"
+                                >
+                                    Generate Temp Password
+                                </button>
+                            </div>
+                            <input
+                                type="text"
+                                autoFocus
+                                value={resetPwdInput}
+                                onChange={(e) => setResetPwdInput(e.target.value)}
+                                placeholder="e.g. Nursify@4821"
+                                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono text-slate-900 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                            />
+                        </div>
+
+                        {resetPwdStatus && (
+                            <div
+                                className={`rounded-xl border px-3.5 py-2.5 text-xs font-semibold ${
+                                    resetPwdStatus.ok
+                                        ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+                                        : "border-red-200 bg-red-50 text-red-800"
+                                }`}
+                            >
+                                {resetPwdStatus.text}
+                            </div>
+                        )}
+
+                        <div className="flex flex-wrap items-center gap-2 pt-1">
+                            <button
+                                type="button"
+                                disabled={resetPwdSaving || resetPwdInput.trim().length < 8}
+                                onClick={submitInlinePasswordReset}
+                                className="flex-1 rounded-xl bg-amber-600 hover:bg-amber-700 px-4 py-2.5 text-xs font-extrabold text-white disabled:opacity-50"
+                            >
+                                {resetPwdSaving ? "Saving..." : "Save New Password"}
+                            </button>
+
+                            {resetPwdInput.trim().length >= 8 && (
+                                <a
+                                    href={(() => {
+                                        const firstName =
+                                            (resetPwdTarget.name || "Student").trim().split(/\s+/)[0] || "Student"
+                                        const waText =
+                                            `Hello ${firstName}, your NursifyGH password has been reset.\n` +
+                                            `Email: ${resetPwdTarget.email}\n` +
+                                            `New Password: ${resetPwdInput.trim()}\n` +
+                                            `Log in here: https://nursifygh.vercel.app/login`
+                                        const waPhone = formatGhWaPhone(resetPwdTarget.phone)
+                                        return waPhone
+                                            ? `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}`
+                                            : `https://wa.me/?text=${encodeURIComponent(waText)}`
+                                    })()}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3.5 py-2.5 text-xs font-extrabold text-white"
+                                >
+                                    Send on WhatsApp ↗
+                                </a>
+                            )}
                         </div>
                     </div>
                 </div>

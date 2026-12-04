@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 import AppShell from "../components/shell/AppShell"
 import api from "../api/client"
 
@@ -108,6 +108,8 @@ export default function AdminStudentActivityPage() {
   const [selectedOnly, setSelectedOnly] = useState(false)
   const [zeroVisitsOnly, setZeroVisitsOnly] = useState(false)
   const [activeStudent, setActiveStudent] = useState<ActivityPayload["students"][number] | null>(null)
+  const location = useLocation()
+  const [focusPasswordCard, setFocusPasswordCard] = useState(false)
   const [studentDetail, setStudentDetail] = useState<NonNullable<ActivityPayload["student_detail"]> | null>(null)
   const [loadingDetail, setLoadingDetail] = useState(false)
   const [togglingInstall, setTogglingInstall] = useState(false)
@@ -136,7 +138,7 @@ export default function AdminStudentActivityPage() {
     setLoading(true)
     setError("")
     try {
-      const res = await api.get("/accounts/admin-activity/", {
+      const res = await api.get("/accounts/admin/student-activity/", {
         params: {
           ...(nextProgram ? { program: nextProgram } : {}),
           ...(nextInstall ? { install_status: nextInstall } : {}),
@@ -215,7 +217,7 @@ export default function AdminStudentActivityPage() {
     if (confirmText && !window.confirm(confirmText)) return
     setCleaningLog(true)
     try {
-      await api.post("/accounts/admin-activity/", id ? { action, id } : { action })
+      await api.post("/accounts/admin/student-activity/", id ? { action, id } : { action })
       await loadActivity()
     } catch {
       alert("Could not remove log entry. Please try again.")
@@ -241,7 +243,7 @@ export default function AdminStudentActivityPage() {
     setResettingPwd(true)
     setResetPwdFeedback(null)
     try {
-      const res = await api.post("/accounts/admin-activity/", {
+      const res = await api.post("/accounts/admin/student-activity/", {
         action: "reset_student_password",
         student_id: activeStudent.id,
         new_password: pwd,
@@ -327,24 +329,41 @@ export default function AdminStudentActivityPage() {
   useEffect(() => {
     if (!data?.students?.length) return
     try {
-      const targetIdRaw = new URLSearchParams(window.location.search).get("student_id")
+      const params = new URLSearchParams(location.search || window.location.search)
+      const targetIdRaw = params.get("student_id")
       if (!targetIdRaw) return
       const targetId = Number(targetIdRaw)
+      const shouldFocusPwd = params.get("focus") === "password"
       const match = data.students.find((s) => s.id === targetId)
       if (match) {
         window.history.replaceState({}, "", window.location.pathname)
+        setFocusPasswordCard(shouldFocusPwd)
         openStudentDrilldown(match)
       }
     } catch {
       // ignore
     }
-  }, [data?.students])
+  }, [data?.students, location.search])
+
+  useEffect(() => {
+    if (!activeStudent || !focusPasswordCard) return
+    const timer = window.setTimeout(() => {
+      const cardEl = document.getElementById("reset-student-password-card")
+      if (cardEl) {
+        cardEl.scrollIntoView({ behavior: "smooth", block: "center" })
+        const inp = cardEl.parentElement?.querySelector("input") || cardEl.querySelector("input")
+        if (inp) inp.focus()
+      }
+      setFocusPasswordCard(false)
+    }, 120)
+    return () => window.clearTimeout(timer)
+  }, [activeStudent, focusPasswordCard])
 
   async function handleToggleStudentInstall(st: ActivityPayload["students"][number]) {
     setTogglingInstall(true)
     setMsgFeedback("")
     try {
-      const res = await api.post("/accounts/admin-activity/", {
+      const res = await api.post("/accounts/admin/student-activity/", {
         action: "toggle_install_status",
         student_id: st.id,
       })
@@ -384,7 +403,7 @@ export default function AdminStudentActivityPage() {
     applyComposerPreset(initialPreset, firstName)
     setLoadingDetail(true)
     try {
-      const res = await api.get("/accounts/admin-activity/", {
+      const res = await api.get("/accounts/admin/student-activity/", {
         params: { student_id: st.id },
       })
       setStudentDetail(res.data?.student_detail || null)
@@ -1342,7 +1361,7 @@ export default function AdminStudentActivityPage() {
 
             {/* Admin Student Password Reset */}
             <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-4 space-y-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div id="reset-student-password-card" className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-xs font-extrabold uppercase tracking-wider text-amber-950">
                   Reset Student Password
                 </h3>
