@@ -835,6 +835,22 @@ export default function AdminNotificationsPage() {
                 <button
                   type="button"
                   onClick={() => {
+                    if (selectedFeedbackIds.length === 0) {
+                      setNotice("No feedback items are currently selected.")
+                      return
+                    }
+                    const clearedCount = selectedFeedbackIds.length
+                    setSelectedFeedbackIds([])
+                    setSelectedFeedbackOnly(false)
+                    setNotice(`Cleared selection of ${clearedCount} feedback item${clearedCount === 1 ? "" : "s"}.`)
+                  }}
+                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold text-slate-700 hover:bg-slate-100 transition-colors"
+                >
+                  Clear Selection ({selectedFeedbackIds.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
                     const unresolvedIds = filteredFeedback
                       .filter((x: any) => !isFeedbackResolved(x))
                       .map((x: any) => x.id)
