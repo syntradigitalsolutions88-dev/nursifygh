@@ -165,28 +165,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 </div>
 
                 <nav className="flex-1 px-3 py-4 space-y-5 overflow-y-auto">
-                    {sidebarGroups.map((group) => (
-                        <div key={group.title} className="space-y-1">
-                            <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-on-surface-muted/80">
-                                {group.title}
-                            </p>
-                            {group.items.map((item) => (
-                                <NavLink
-                                    key={item.to}
-                                    to={item.to}
-                                    end={item.end}
-                                    className={({ isActive }) =>
-                                        `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive ? "bg-brand-50 text-brand-800 font-semibold" : "text-on-surface-muted hover:text-on-surface hover:bg-surface-inset"}`
-                                    }
-                                >
-                                    {item.icon}
-                                    <span>{item.label}</span>
-                                </NavLink>
-                            ))}
-                        </div>
-                    ))}
                     {isStaff && (
-                        <div className="space-y-1 pt-2 border-t border-border">
+                        <div className="space-y-1 pb-3 border-b border-border">
                             <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-brand-800">
                                 Admin Command Hub
                             </p>
@@ -237,6 +217,26 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             </a>
                         </div>
                     )}
+                    {sidebarGroups.map((group) => (
+                        <div key={group.title} className="space-y-1">
+                            <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-on-surface-muted/80">
+                                {group.title}
+                            </p>
+                            {group.items.map((item) => (
+                                <NavLink
+                                    key={item.to}
+                                    to={item.to}
+                                    end={item.end}
+                                    className={({ isActive }) =>
+                                        `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive ? "bg-brand-50 text-brand-800 font-semibold" : "text-on-surface-muted hover:text-on-surface hover:bg-surface-inset"}`
+                                    }
+                                >
+                                    {item.icon}
+                                    <span>{item.label}</span>
+                                </NavLink>
+                            ))}
+                        </div>
+                    ))}
                 </nav>
 
                 <div className="px-3 pb-3">

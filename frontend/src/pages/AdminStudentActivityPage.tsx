@@ -106,6 +106,7 @@ export default function AdminStudentActivityPage() {
   const [studentSort, setStudentSort] = useState<"recent" | "most_visits" | "install_status">("recent")
   const [selectedStudentIds, setSelectedStudentIds] = useState<number[]>([])
   const [selectedOnly, setSelectedOnly] = useState(false)
+  const [zeroVisitsOnly, setZeroVisitsOnly] = useState(false)
   const [activeStudent, setActiveStudent] = useState<ActivityPayload["students"][number] | null>(null)
   const [studentDetail, setStudentDetail] = useState<NonNullable<ActivityPayload["student_detail"]> | null>(null)
   const [loadingDetail, setLoadingDetail] = useState(false)
@@ -169,9 +170,11 @@ export default function AdminStudentActivityPage() {
   })
 
   const effectiveSelectedOnly = selectedOnly && selectedStudentIds.length > 0
-  const displayedStudents = effectiveSelectedOnly
-    ? sortedStudents.filter((s) => selectedStudentIds.includes(s.id))
-    : sortedStudents
+  const displayedStudents = sortedStudents.filter((s) => {
+    if (effectiveSelectedOnly && !selectedStudentIds.includes(s.id)) return false
+    if (zeroVisitsOnly && (s.visit_count || 0) !== 0) return false
+    return true
+  })
 
   const sevenDaysAgoMs = Date.now() - 7 * 24 * 60 * 60 * 1000
   const inactive7DaysIds = sortedStudents
@@ -643,7 +646,7 @@ export default function AdminStudentActivityPage() {
                       </button>
                     ))}
                   </div>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     {(
                       [
                         ["", "All"],
@@ -655,16 +658,30 @@ export default function AdminStudentActivityPage() {
                         key={val}
                         type="button"
                         onClick={() => {
+                          setZeroVisitsOnly(false)
                           setInstallFilter(val)
                           loadActivity(program, query, val)
                         }}
                         className={`rounded-lg px-2.5 py-1 font-bold ${
-                          installFilter === val ? "bg-brand-700 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                          !zeroVisitsOnly && installFilter === val
+                            ? "bg-brand-700 text-white"
+                            : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                         }`}
                       >
                         {lbl}
                       </button>
                     ))}
+                    <button
+                      type="button"
+                      onClick={() => setZeroVisitsOnly((prev) => !prev)}
+                      className={`rounded-lg px-2.5 py-1 font-bold ${
+                        zeroVisitsOnly
+                          ? "bg-indigo-700 text-white"
+                          : "bg-indigo-50 text-indigo-900 border border-indigo-200 hover:bg-indigo-100"
+                      }`}
+                    >
+                      Zero Visits ({zeroVisitIds.length})
+                    </button>
                   </div>
                 </div>
               </div>
