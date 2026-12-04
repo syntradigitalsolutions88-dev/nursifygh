@@ -17,6 +17,9 @@ interface AdminUserRow {
     subscription_expires_at: string | null
     is_ambassador: boolean
     referral_code: string
+    momo_network?: string
+    momo_number?: string
+    momo_name?: string
     referred_by: string
     is_staff: boolean
     date_joined?: string | null
@@ -33,6 +36,9 @@ interface AdminReferralRow {
     ambassador_name: string
     ambassador_email: string
     ambassador_phone: string
+    ambassador_momo_network?: string
+    ambassador_momo_number?: string
+    ambassador_momo_name?: string
     commission_amount: string
     is_paid_out: boolean
     created_at?: string | null
@@ -73,6 +79,9 @@ interface AdminOverviewResponse {
         full_name: string
         email: string
         phone_number: string
+        momo_network?: string
+        momo_number?: string
+        momo_name?: string
         referral_code: string
         total_referrals: number
         paid_referrals: number
@@ -656,6 +665,8 @@ export default function AdminCommissionsPage() {
             a.full_name.toLowerCase().includes(q) ||
             a.email.toLowerCase().includes(q) ||
             a.phone_number.toLowerCase().includes(q) ||
+            (a.momo_number || "").toLowerCase().includes(q) ||
+            (a.momo_name || "").toLowerCase().includes(q) ||
             a.referral_code.toLowerCase().includes(q)
         )
     })
@@ -669,6 +680,8 @@ export default function AdminCommissionsPage() {
             r.student_name.toLowerCase().includes(q) ||
             r.student_email.toLowerCase().includes(q) ||
             r.ambassador_name.toLowerCase().includes(q) ||
+            (r.ambassador_momo_number || "").toLowerCase().includes(q) ||
+            (r.ambassador_momo_name || "").toLowerCase().includes(q) ||
             r.referral_code.toLowerCase().includes(q)
         )
     })
@@ -1514,7 +1527,7 @@ export default function AdminCommissionsPage() {
                                         <thead className="bg-surface-subtle text-on-surface-muted uppercase text-[11px]">
                                             <tr>
                                                 <th className="px-4 py-3">Ambassador</th>
-                                                <th className="px-4 py-3">MoMo / Phone</th>
+                                                <th className="px-4 py-3">MoMo Payout Details</th>
                                                 <th className="px-4 py-3">Code</th>
                                                 <th className="px-4 py-3">Referrals (Paid)</th>
                                                 <th className="px-4 py-3">Unpaid GHS</th>
@@ -1532,7 +1545,44 @@ export default function AdminCommissionsPage() {
                                                             <div className="font-bold text-on-surface">{a.full_name || "—"}</div>
                                                             <div className="text-xs text-on-surface-muted">{a.email}</div>
                                                         </td>
-                                                        <td className="px-4 py-3 font-mono">{a.phone_number || "—"}</td>
+                                                        <td className="px-4 py-3">
+                                                                {a.momo_number || a.momo_name ? (
+                                                                    <div className="space-y-0.5">
+                                                                        <div className="flex flex-wrap items-center gap-1.5">
+                                                                            <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-900">
+                                                                                {a.momo_network || "MoMo"}
+                                                                            </span>
+                                                                            <span className="font-mono font-bold text-on-surface">
+                                                                                {a.momo_number || "No number"}
+                                                                            </span>
+                                                                            {a.momo_number && (
+                                                                                <button
+                                                                                    type="button"
+                                                                                    onClick={() => copyTextToClipboard(a.momo_number || "", `${a.full_name || "Ambassador"} MoMo number`)}
+                                                                                    className="rounded border border-emerald-300 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-900 hover:bg-emerald-100"
+                                                                                >
+                                                                                    Copy
+                                                                                </button>
+                                                                            )}
+                                                                        </div>
+                                                                        <div className="text-xs font-bold text-emerald-800">
+                                                                            {a.momo_name || "Name not entered"}
+                                                                        </div>
+                                                                        {a.phone_number && a.phone_number !== a.momo_number && (
+                                                                            <div className="text-[11px] text-on-surface-muted font-mono">
+                                                                                Signup phone: {a.phone_number}
+                                                                            </div>
+                                                                        )}
+                                                                    </div>
+                                                                ) : (
+                                                                    <div>
+                                                                        <div className="font-mono text-on-surface">{a.phone_number || "—"}</div>
+                                                                        <div className="text-[11px] font-semibold text-amber-700">
+                                                                            MoMo details not set yet
+                                                                        </div>
+                                                                    </div>
+                                                                )}
+                                                            </td>
                                                         <td className="px-4 py-3">
                                                             <code className="rounded bg-brand-50 px-2 py-0.5 font-bold text-brand-800">{a.referral_code}</code>
                                                         </td>
@@ -1623,6 +1673,17 @@ export default function AdminCommissionsPage() {
                                                 <td className="px-4 py-3">
                                                     <div className="font-semibold text-on-surface">{r.ambassador_name}</div>
                                                     <div className="text-xs font-mono text-on-surface-muted">{r.referral_code}</div>
+                                                    {(r.ambassador_momo_number || r.ambassador_momo_name) ? (
+                                                        <div className="mt-0.5 text-[11px] font-semibold text-emerald-800">
+                                                            {r.ambassador_momo_network ? `${r.ambassador_momo_network} · ` : ""}
+                                                            <span className="font-mono">{r.ambassador_momo_number}</span>
+                                                            {r.ambassador_momo_name ? ` (${r.ambassador_momo_name})` : ""}
+                                                        </div>
+                                                    ) : r.ambassador_phone ? (
+                                                        <div className="mt-0.5 text-[11px] font-mono text-on-surface-muted">
+                                                            Phone: {r.ambassador_phone}
+                                                        </div>
+                                                    ) : null}
                                                 </td>
                                                 <td className="px-4 py-3 text-xs whitespace-nowrap">
                                                     <div>{formatDateTime(r.created_at || r.joined_at)}</div>
