@@ -215,7 +215,7 @@ export default function AdminStudentActivityPage() {
   }
 
   function applyComposerPreset(
-    preset: "install_app" | "check_in" | "upgrade_pass" | "ambassador",
+    preset: "first_welcome" | "install_app" | "check_in" | "upgrade_pass" | "ambassador",
     singleFirstName?: string
   ) {
     const nameToken = singleFirstName || "{first_name}"
@@ -247,6 +247,14 @@ export default function AdminStudentActivityPage() {
       )
       setMsgActionUrl("/subscribe")
       setMsgActionLabel("View Pass")
+    } else if (preset === "first_welcome") {
+      setMsgType("SUCCESS")
+      setMsgTitle(`Welcome to NursifyGH, ${nameToken} — Start Your First Practice Session!`)
+      setMsgBody(
+        `Hi ${nameToken}! Welcome to NursifyGH (${appUrl}) — we noticed you registered and haven't opened a study tool yet. Try taking your first 10-question practice quiz, testing the 60-question CBT Simulator, or snapping any past question photo in the AI Tutor today, and tap "Install App" so it opens right from your phone home screen!`
+      )
+      setMsgActionUrl("/courses")
+      setMsgActionLabel("Start First Quiz")
     } else {
       setMsgType("SUCCESS")
       setMsgTitle(`Earn GHS 5.00 Per Classmate on NursifyGH, ${nameToken}`)
@@ -263,7 +271,9 @@ export default function AdminStudentActivityPage() {
     setStudentDetail(null)
     setMsgFeedback("")
     const firstName = (st.full_name || "Student").trim().split(/\s+/)[0] || "Student"
-    applyComposerPreset(st.app_installed ? "check_in" : "install_app", firstName)
+    const initialPreset =
+      (st.visit_count || 0) === 0 ? "first_welcome" : st.app_installed ? "check_in" : "install_app"
+    applyComposerPreset(initialPreset, firstName)
     setLoadingDetail(true)
     try {
       const res = await api.get("/accounts/admin/student-activity/", {
@@ -280,9 +290,11 @@ export default function AdminStudentActivityPage() {
   function openBulkComposer() {
     if (selectedStudentIds.length === 0) return
     const selectedObjs = sortedStudents.filter((s) => selectedStudentIds.includes(s.id))
+    const mostlyZeroVisits =
+      selectedObjs.length > 0 && selectedObjs.filter((s) => (s.visit_count || 0) === 0).length >= selectedObjs.length / 2
     const mostlyUninstalled =
       selectedObjs.length > 0 && selectedObjs.filter((s) => !s.app_installed).length >= selectedObjs.length / 2
-    applyComposerPreset(mostlyUninstalled ? "install_app" : "check_in")
+    applyComposerPreset(mostlyZeroVisits ? "first_welcome" : mostlyUninstalled ? "install_app" : "check_in")
     setBulkModalOpen(true)
   }
 
@@ -1165,6 +1177,7 @@ export default function AdminStudentActivityPage() {
                 <div className="flex flex-wrap gap-1">
                   {(
                     [
+                      ["first_welcome", "First-Time Welcome"],
                       ["install_app", "Install App"],
                       ["check_in", "Study Check-In"],
                       ["upgrade_pass", "Semester Pass"],
@@ -1362,6 +1375,7 @@ export default function AdminStudentActivityPage() {
               <span className="text-[11px] font-bold text-slate-500 mr-1">Presets:</span>
               {(
                 [
+                  ["first_welcome", "First-Time Welcome"],
                   ["install_app", "Install App Reminder"],
                   ["check_in", "Study Check-In"],
                   ["upgrade_pass", "Semester Pass"],
