@@ -150,17 +150,15 @@ export default function AdminControlCenterPage() {
     const [copiedAdminLink, setCopiedAdminLink] = useState(false)
     interface PendingPaymentPreview {
         id: string | number
-        user_name?: string
         student_name?: string
-        user_email?: string
-        email?: string
-        amount?: string | number
+        student_email?: string
+        student_phone?: string
         amount_ghs?: string | number
         reference?: string
-        momo_reference?: string
-        phone_number?: string
+        manual_reference?: string
+        provider?: string
         status?: string
-        created_at?: string
+        initiated_at?: string | null
     }
 
     interface UnansweredFeedbackPreview {
@@ -176,14 +174,27 @@ export default function AdminControlCenterPage() {
         created_at?: string
     }
 
+    interface NewestUninstalledPreview {
+        id: number
+        full_name?: string
+        email: string
+        phone_number?: string
+        program?: string
+        level?: string | number
+        institution?: string
+        date_joined?: string | null
+    }
+
     const [launchpadStats, setLaunchpadStats] = useState<{
         totalStudents: number
         installedCount: number
+        notInstalledCount: number
         installRate: number
         openFeedback: number
         pendingPayments: number
         pendingPaymentsList: PendingPaymentPreview[]
         unansweredFeedbackList: UnansweredFeedbackPreview[]
+        newestUninstalledList: NewestUninstalledPreview[]
         updatedAt: string
     } | null>(null)
 
@@ -196,7 +207,13 @@ export default function AdminControlCenterPage() {
             ])
             const totalStudents = Number(actRes?.data?.total_students ?? 0)
             const installedCount = Number(actRes?.data?.installed_count ?? 0)
+            const notInstalledCount = Number(
+                actRes?.data?.not_installed_count ?? Math.max(totalStudents - installedCount, 0)
+            )
             const installRate = totalStudents > 0 ? Math.round((installedCount / totalStudents) * 100) : 0
+            const newestUninstalledList: NewestUninstalledPreview[] = Array.isArray(actRes?.data?.newest_uninstalled)
+                ? actRes.data.newest_uninstalled.slice(0, 3)
+                : []
 
             const fbItems: UnansweredFeedbackPreview[] = fbRes?.feedback || fbRes?.results || []
             const unansweredList = fbItems.filter(
@@ -213,11 +230,13 @@ export default function AdminControlCenterPage() {
             setLaunchpadStats({
                 totalStudents,
                 installedCount,
+                notInstalledCount,
                 installRate,
                 openFeedback,
                 pendingPayments,
                 pendingPaymentsList: pendingList.slice(0, 3),
                 unansweredFeedbackList: unansweredList.slice(0, 3),
+                newestUninstalledList,
                 updatedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
             })
             if (alsoReloadHub) { await loadCommandCenter() }
@@ -528,17 +547,15 @@ export default function AdminControlCenterPage() {
                         </a>
                     </div>
 
-                    {/* Live Triage Inbox: Latest 3 Pending Payments & Unanswered Feedback */}
+                    {/* Live Triage Inbox: Latest 3 Pending Payments, Unanswered Feedback & Uninstalled Signups */}
                     {launchpadStats && (
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
-                            {/* Latest 3 Pending Manual Payments */}
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 pt-1">
+                            {/* 1. Latest 3 Pending Manual Payments */}
                             <div className="rounded-xl border border-white/15 bg-black/25 p-3 space-y-2">
                                 <div className="flex items-center justify-between gap-2">
-                                    <div className="flex items-center gap-2">
-                                        <span className="text-xs font-extrabold text-amber-300">
-                                            Pending Manual Payments ({launchpadStats.pendingPayments})
-                                        </span>
-                                    </div>
+                                    <span className="text-xs font-extrabold text-amber-300">
+                                        Pending Payments ({launchpadStats.pendingPayments})
+                                    </span>
                                     <Link
                                         to="/admin-commissions"
                                         className="rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 px-2.5 py-1 text-[11px] font-extrabold text-amber-200 transition-colors"
@@ -553,9 +570,8 @@ export default function AdminControlCenterPage() {
                                 ) : (
                                     <div className="divide-y divide-white/10">
                                         {launchpadStats.pendingPaymentsList.map((p) => {
-                                            const who = p.user_name || p.student_name || p.user_email || p.email || "Student"
-                                            const amt = p.amount_ghs ?? p.amount
-                                            const ref = p.reference || p.momo_reference || p.phone_number || ""
+                                            const who = p.student_name || p.student_email || "Student"
+                                            const ref = p.manual_reference || p.reference || p.student_phone || ""
                                             return (
                                                 <div
                                                     key={String(p.id)}
@@ -564,15 +580,15 @@ export default function AdminControlCenterPage() {
                                                     <div className="min-w-0">
                                                         <div className="text-xs font-bold text-white truncate">
                                                             {who}
-                                                            {amt !== undefined && amt !== "" && (
+                                                            {p.amount_ghs && (
                                                                 <span className="ml-1.5 text-amber-300 font-extrabold">
-                                                                    · GHS {amt}
+                                                                    · GHS {p.amount_ghs}
                                                                 </span>
                                                             )}
                                                         </div>
                                                         <div className="text-[11px] text-slate-300 truncate">
-                                                            {ref ? `Ref/Phone: ${ref}` : p.user_email || p.email || "Awaiting verification"}
-                                                            {p.status ? ` · ${p.status}` : ""}
+                                                            {ref ? `Ref: ${ref}` : p.student_email || "Awaiting verification"}
+                                                            {p.provider ? ` · ${p.provider}` : ""}
                                                         </div>
                                                     </div>
                                                     <Link
@@ -588,11 +604,11 @@ export default function AdminControlCenterPage() {
                                 )}
                             </div>
 
-                            {/* Latest 3 Unanswered Student Feedback */}
+                            {/* 2. Latest 3 Unanswered Student Feedback */}
                             <div className="rounded-xl border border-white/15 bg-black/25 p-3 space-y-2">
                                 <div className="flex items-center justify-between gap-2">
                                     <span className="text-xs font-extrabold text-sky-300">
-                                        Unanswered Student Feedback ({launchpadStats.openFeedback})
+                                        Open Feedback ({launchpadStats.openFeedback})
                                     </span>
                                     <Link
                                         to="/admin-notifications?tab=feedback"
@@ -632,6 +648,58 @@ export default function AdminControlCenterPage() {
                                                     className="shrink-0 rounded-lg bg-sky-300 hover:bg-sky-200 px-2.5 py-1 text-[11px] font-black text-slate-950 transition-colors"
                                                 >
                                                     Reply →
+                                                </Link>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* 3. Latest 3 Browser-Only (Not Installed) Signups */}
+                            <div className="rounded-xl border border-white/15 bg-black/25 p-3 space-y-2">
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="text-xs font-extrabold text-emerald-300">
+                                        Not Installed Yet ({launchpadStats.notInstalledCount})
+                                    </span>
+                                    <Link
+                                        to="/admin-commissions?outreach=not_installed"
+                                        className="rounded-lg bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-300/40 px-2.5 py-1 text-[11px] font-extrabold text-emerald-200 transition-colors"
+                                    >
+                                        Bulk Outreach →
+                                    </Link>
+                                </div>
+                                {launchpadStats.newestUninstalledList.length === 0 ? (
+                                    <p className="text-[11px] text-emerald-300/90 py-1">
+                                        ✓ 100% of registered students have installed the app!
+                                    </p>
+                                ) : (
+                                    <div className="divide-y divide-white/10">
+                                        {launchpadStats.newestUninstalledList.map((st) => (
+                                            <div
+                                                key={st.id}
+                                                className="py-2 first:pt-1 last:pb-0 flex items-center justify-between gap-2"
+                                            >
+                                                <div className="min-w-0">
+                                                    <div className="flex items-center gap-1.5 text-xs font-bold text-white truncate">
+                                                        <span className="truncate">{st.full_name || st.email}</span>
+                                                        {(st.program || st.level) && (
+                                                            <span className="rounded bg-white/15 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-200 shrink-0">
+                                                                {st.program || ""}{st.level ? ` L${st.level}` : ""}
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                    <div className="text-[11px] text-slate-300 truncate">
+                                                        {st.phone_number || st.email}
+                                                        {st.date_joined
+                                                            ? ` · Joined ${new Date(st.date_joined).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`
+                                                            : ""}
+                                                    </div>
+                                                </div>
+                                                <Link
+                                                    to={`/admin-activity?student_id=${st.id}`}
+                                                    className="shrink-0 rounded-lg bg-emerald-400 hover:bg-emerald-300 px-2.5 py-1 text-[11px] font-black text-slate-950 transition-colors"
+                                                >
+                                                    Message →
                                                 </Link>
                                             </div>
                                         ))}

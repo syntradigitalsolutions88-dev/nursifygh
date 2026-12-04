@@ -110,6 +110,7 @@ export default function AdminStudentActivityPage() {
   const [activeStudent, setActiveStudent] = useState<ActivityPayload["students"][number] | null>(null)
   const [studentDetail, setStudentDetail] = useState<NonNullable<ActivityPayload["student_detail"]> | null>(null)
   const [loadingDetail, setLoadingDetail] = useState(false)
+  const [togglingInstall, setTogglingInstall] = useState(false)
   const [bulkModalOpen, setBulkModalOpen] = useState(false)
 
   const [msgType, setMsgType] = useState("INFO")
@@ -266,6 +267,56 @@ export default function AdminStudentActivityPage() {
       )
       setMsgActionUrl("/ambassador")
       setMsgActionLabel("Open Ambassador Hub")
+    }
+  }
+
+  useEffect(() => {
+    if (!data?.students?.length) return
+    try {
+      const targetIdRaw = new URLSearchParams(window.location.search).get("student_id")
+      if (!targetIdRaw) return
+      const targetId = Number(targetIdRaw)
+      const match = data.students.find((s) => s.id === targetId)
+      if (match) {
+        window.history.replaceState({}, "", window.location.pathname)
+        openStudentDrilldown(match)
+      }
+    } catch {
+      // ignore
+    }
+  }, [data?.students])
+
+  async function handleToggleStudentInstall(st: ActivityPayload["students"][number]) {
+    setTogglingInstall(true)
+    setMsgFeedback("")
+    try {
+      const res = await api.post("/accounts/admin/student-activity/", {
+        action: "toggle_install_status",
+        student_id: st.id,
+      })
+      const nextInstalled = Boolean(res.data?.app_installed)
+      const nextAt = res.data?.app_installed_at || null
+      const nextPlatform = res.data?.app_install_platform || ""
+      setActiveStudent((prev) =>
+        prev && prev.id === st.id
+          ? {
+              ...prev,
+              app_installed: nextInstalled,
+              app_installed_at: nextAt,
+              app_install_platform: nextPlatform,
+            }
+          : prev
+      )
+      setMsgFeedback(
+        nextInstalled
+          ? `Marked ${st.full_name || st.email} as App Installed.`
+          : `Reset ${st.full_name || st.email} to Browser-Only (Not Installed).`
+      )
+      await loadActivity(program, query, installFilter)
+    } catch {
+      setMsgFeedback("Could not update app install status.")
+    } finally {
+      setTogglingInstall(false)
     }
   }
 
@@ -1130,6 +1181,18 @@ export default function AdminStudentActivityPage() {
                       ? `App Installed${activeStudent.app_install_platform ? ` · ${activeStudent.app_install_platform}` : ""}`
                       : "Not Installed (Browser)"}
                   </span>
+                  <button
+                    type="button"
+                    disabled={togglingInstall}
+                    onClick={() => handleToggleStudentInstall(activeStudent)}
+                    className="rounded-full border border-slate-300 bg-slate-100 hover:bg-slate-200 px-2.5 py-0.5 text-[10px] font-bold text-slate-800 disabled:opacity-50"
+                  >
+                    {togglingInstall
+                      ? "Updating..."
+                      : activeStudent.app_installed
+                        ? "Reset to Browser-Only"
+                        : "Mark as Installed"}
+                  </button>
                 </div>
                 <p className="text-xs text-slate-600 mt-1">
                   {activeStudent.email} {activeStudent.phone_number ? `· ${activeStudent.phone_number}` : ""}

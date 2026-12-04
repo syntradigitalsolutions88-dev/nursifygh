@@ -78,6 +78,16 @@ class TelemetryEventView(APIView):
             if platform and _has_field(type(user), "app_install_platform") and getattr(user, "app_install_platform", "") != platform:
                 user.app_install_platform = platform
                 update_fields.append("app_install_platform")
+        elif event_type == "PWA_UNINSTALLED" and not is_standalone and _has_field(type(user), "app_installed"):
+            if getattr(user, "app_installed", False):
+                user.app_installed = False
+                update_fields.append("app_installed")
+                if _has_field(type(user), "app_installed_at"):
+                    user.app_installed_at = None
+                    update_fields.append("app_installed_at")
+                if _has_field(type(user), "app_install_platform"):
+                    user.app_install_platform = ""
+                    update_fields.append("app_install_platform")
 
         if update_fields:
             user.save(update_fields=list(dict.fromkeys(update_fields)))
@@ -128,9 +138,31 @@ class AdminStudentActivityOverviewView(APIView):
         install_status = request.query_params.get("install_status", "").strip().lower()
 
         base_students = User.objects.filter(is_staff=False, is_superuser=False)
+        try:
+            from .views import _get_trashed_user_ids
+            trashed_ids = _get_trashed_user_ids()
+            if trashed_ids:
+                base_students = base_students.exclude(id__in=trashed_ids)
+        except Exception:
+            pass
+
         total_students_count = base_students.count()
         installed_count = base_students.filter(app_installed=True).count() if _has_field(User, "app_installed") else 0
         not_installed_count = max(total_students_count - installed_count, 0)
+
+        newest_uninstalled = []
+        if _has_field(User, "app_installed"):
+            for u in base_students.filter(app_installed=False).order_by("-date_joined")[:3]:
+                newest_uninstalled.append({
+                    "id": u.pk,
+                    "full_name": getattr(u, "full_name", "") or u.email,
+                    "email": u.email,
+                    "phone_number": getattr(u, "phone_number", "") if _has_field(User, "phone_number") else "",
+                    "program": getattr(u, "program", "") if _has_field(User, "program") else "",
+                    "level": getattr(u, "level", "") if _has_field(User, "level") else "",
+                    "institution": getattr(u, "institution", "") if _has_field(User, "institution") else "",
+                    "date_joined": u.date_joined,
+                })
 
         students_qs = base_students.order_by("-last_seen_at", "-last_login", "-date_joined")
         if program and _has_field(User, "program"):
@@ -380,6 +412,7 @@ class AdminStudentActivityOverviewView(APIView):
             "student_detail": student_detail,
             "installed_count": installed_count,
             "not_installed_count": not_installed_count,
+            "newest_uninstalled": newest_uninstalled,
             "filtered_students_count": students_qs.count(),
             "program_breakdown": program_breakdown,
             "feature_leaderboard": feature_leaderboard,
@@ -424,5 +457,32 @@ class AdminStudentActivityOverviewView(APIView):
         if action == "clear_all_activity" and ActivityLog:
             deleted, _ = ActivityLog.objects.all().delete()
             return Response({"deleted": deleted})
+
+        if action == "toggle_install_status":
+            User = get_user_model()
+            sid = request.data.get("student_id")
+            target = User.objects.filter(pk=sid, is_staff=False, is_superuser=False).first()
+            if not target:
+                return Response({"detail": "Student not found."}, status=404)
+            next_state = not bool(getattr(target, "app_installed", False))
+            target.app_installed = next_state
+            upd = ["app_installed"]
+            if _has_field(User, "app_installed_at"):
+                target.app_installed_at = timezone.now() if next_state else None
+                upd.append("app_installed_at")
+            if _has_field(User, "app_install_platform"):
+                target.app_install_platform = (
+                    (request.data.get("platform") or getattr(target, "app_install_platform", "") or "Verified by Admin")
+                    if next_state
+                    else ""
+                )
+                upd.append("app_install_platform")
+            target.save(update_fields=upd)
+            return Response({
+                "ok": True,
+                "app_installed": target.app_installed,
+                "app_installed_at": target.app_installed_at,
+                "app_install_platform": target.app_install_platform,
+            })
 
         return Response({"detail": "Unsupported action."}, status=400)

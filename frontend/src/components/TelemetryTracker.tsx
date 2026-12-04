@@ -5,13 +5,16 @@ import { useAuth } from "../contexts/AuthContext"
 
 const INSTALL_PENDING_KEY = "nursify_pwa_installed_pending_v1"
 const INSTALL_SYNCED_USER_KEY = "nursify_pwa_synced_user_v1"
+const UNINSTALL_SYNCED_SESSION_KEY = "nursify_pwa_uninstalled_session_v1"
 const LAST_VISIT_KEY = "nursify_last_visit_v1"
 
 function detectDevicePlatform(): string {
     if (typeof navigator === "undefined") return "Unknown"
     const ua = navigator.userAgent || ""
     if (/android/i.test(ua)) return "Android"
-    if (/iPad|iPhone|iPod/.test(ua)) return "iPhone / iPad"
+    if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+        return "iPhone / iPad"
+    }
     if (/Windows/i.test(ua)) return "Windows"
     if (/Macintosh|Mac OS X/i.test(ua)) return "Mac"
     if (/Linux/i.test(ua)) return "Linux"
@@ -20,9 +23,30 @@ function detectDevicePlatform(): string {
 
 function isStandalonePwa(): boolean {
     if (typeof window === "undefined") return false
-    const mqStandalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches
+    const mqStandalone =
+        window.matchMedia &&
+        (window.matchMedia("(display-mode: standalone)").matches ||
+            window.matchMedia("(display-mode: minimal-ui)").matches ||
+            window.matchMedia("(display-mode: window-controls-overlay)").matches)
     const iosStandalone = Boolean((window.navigator as Navigator & { standalone?: boolean }).standalone)
     return Boolean(mqStandalone || iosStandalone)
+}
+
+async function checkAndroidRelatedAppInstalled(): Promise<boolean | null> {
+    if (typeof navigator === "undefined" || !("getInstalledRelatedApps" in navigator)) {
+        return null
+    }
+    try {
+        const related = await (navigator as Navigator & {
+            getInstalledRelatedApps: () => Promise<unknown[]>
+        }).getInstalledRelatedApps()
+        if (Array.isArray(related)) {
+            return related.length > 0
+        }
+    } catch {
+        // unsupported in this browser context
+    }
+    return null
 }
 
 function mapRouteToFeature(pathname: string): { key: string; label: string } | null {
@@ -56,11 +80,12 @@ export default function TelemetryTracker() {
     const location = useLocation()
     const inFlightRef = useRef<string>("")
 
-    // Listen for browser PWA install event even before login
+    // Listen for real browser install & beforeinstallprompt events
     useEffect(() => {
         const onAppInstalled = () => {
             try {
                 localStorage.setItem(INSTALL_PENDING_KEY, "1")
+                sessionStorage.removeItem(UNINSTALL_SYNCED_SESSION_KEY)
             } catch {
                 // ignore storage errors
             }
@@ -70,49 +95,131 @@ export default function TelemetryTracker() {
                     is_standalone: true,
                     platform: detectDevicePlatform(),
                     route_path: window.location.pathname,
-                }).catch(() => {})
+                })
+                    .then(() => {
+                        try {
+                            localStorage.setItem(INSTALL_SYNCED_USER_KEY, `${user.id}:installed`)
+                            localStorage.removeItem(INSTALL_PENDING_KEY)
+                        } catch {
+                            // ignore
+                        }
+                    })
+                    .catch(() => {})
             }
         }
-        window.addEventListener("appinstalled", onAppInstalled)
-        return () => window.removeEventListener("appinstalled", onAppInstalled)
-    }, [user?.id])
 
-    // Sync PWA install status once authenticated
-    useEffect(() => {
-        if (!user?.id) return
-        let pendingInstall = false
-        try {
-            pendingInstall = localStorage.getItem(INSTALL_PENDING_KEY) === "1"
-        } catch {
-            // ignore
-        }
-
-        const standalone = isStandalonePwa() || pendingInstall
-        if (!standalone) return
-
-        const syncedKey = `${user.id}:installed`
-        try {
-            if (localStorage.getItem(INSTALL_SYNCED_USER_KEY) === syncedKey) return
-        } catch {
-            // ignore
-        }
-
-        api.post("/accounts/telemetry/event/", {
-            event_type: "PWA_INSTALLED",
-            is_standalone: true,
-            platform: detectDevicePlatform(),
-            route_path: location.pathname,
-        })
-            .then(() => {
+        const onBeforeInstallPrompt = () => {
+            // Browser confirms the PWA is NOT currently installed on this device
+            try {
+                localStorage.removeItem(INSTALL_PENDING_KEY)
+                localStorage.removeItem(INSTALL_SYNCED_USER_KEY)
+            } catch {
+                // ignore
+            }
+            const userMarkedInstalled = Boolean((user as (typeof user & { app_installed?: boolean }) | null)?.app_installed)
+            if (user?.id && userMarkedInstalled) {
+                const sessionKey = `${user.id}:uninstalled`
                 try {
-                    localStorage.setItem(INSTALL_SYNCED_USER_KEY, syncedKey)
-                    localStorage.removeItem(INSTALL_PENDING_KEY)
+                    if (sessionStorage.getItem(UNINSTALL_SYNCED_SESSION_KEY) === sessionKey) return
+                    sessionStorage.setItem(UNINSTALL_SYNCED_SESSION_KEY, sessionKey)
                 } catch {
                     // ignore
                 }
-            })
-            .catch(() => {})
-    }, [user?.id, location.pathname])
+                api.post("/accounts/telemetry/event/", {
+                    event_type: "PWA_UNINSTALLED",
+                    is_standalone: false,
+                    platform: detectDevicePlatform(),
+                    route_path: window.location.pathname,
+                }).catch(() => {})
+            }
+        }
+
+        window.addEventListener("appinstalled", onAppInstalled)
+        window.addEventListener("beforeinstallprompt", onBeforeInstallPrompt)
+        return () => {
+            window.removeEventListener("appinstalled", onAppInstalled)
+            window.removeEventListener("beforeinstallprompt", onBeforeInstallPrompt)
+        }
+    }, [user])
+
+    // Verify & sync real PWA install status once authenticated
+    useEffect(() => {
+        if (!user?.id) return
+        let cancelled = false
+
+        async function verifyAndSyncInstall() {
+            let pendingInstall = false
+            try {
+                pendingInstall = localStorage.getItem(INSTALL_PENDING_KEY) === "1"
+            } catch {
+                // ignore
+            }
+
+            const standalone = isStandalonePwa()
+            const relatedInstalled = standalone ? true : await checkAndroidRelatedAppInstalled()
+            if (cancelled) return
+
+            const confirmedInstalled = Boolean(standalone || pendingInstall || relatedInstalled === true)
+
+            if (confirmedInstalled) {
+                const syncedKey = `${user!.id}:installed`
+                try {
+                    if (localStorage.getItem(INSTALL_SYNCED_USER_KEY) === syncedKey) return
+                } catch {
+                    // ignore
+                }
+                api.post("/accounts/telemetry/event/", {
+                    event_type: "PWA_INSTALLED",
+                    is_standalone: true,
+                    platform: detectDevicePlatform(),
+                    route_path: location.pathname,
+                })
+                    .then(() => {
+                        try {
+                            localStorage.setItem(INSTALL_SYNCED_USER_KEY, syncedKey)
+                            localStorage.removeItem(INSTALL_PENDING_KEY)
+                            sessionStorage.removeItem(UNINSTALL_SYNCED_SESSION_KEY)
+                        } catch {
+                            // ignore
+                        }
+                    })
+                    .catch(() => {})
+                return
+            }
+
+            // Android Chrome explicitly confirmed WebAPK is not installed on this phone
+            if (relatedInstalled === false && !standalone && !pendingInstall) {
+                try {
+                    localStorage.removeItem(INSTALL_SYNCED_USER_KEY)
+                } catch {
+                    // ignore
+                }
+                const userMarkedInstalled = Boolean(
+                    (user as (typeof user & { app_installed?: boolean }) | null)?.app_installed
+                )
+                if (userMarkedInstalled) {
+                    const sessionKey = `${user!.id}:uninstalled`
+                    try {
+                        if (sessionStorage.getItem(UNINSTALL_SYNCED_SESSION_KEY) === sessionKey) return
+                        sessionStorage.setItem(UNINSTALL_SYNCED_SESSION_KEY, sessionKey)
+                    } catch {
+                        // ignore
+                    }
+                    api.post("/accounts/telemetry/event/", {
+                        event_type: "PWA_UNINSTALLED",
+                        is_standalone: false,
+                        platform: detectDevicePlatform(),
+                        route_path: location.pathname,
+                    }).catch(() => {})
+                }
+            }
+        }
+
+        verifyAndSyncInstall()
+        return () => {
+            cancelled = true
+        }
+    }, [user, location.pathname])
 
     // Track student page & feature visits (skip admin/staff accounts)
     useEffect(() => {
