@@ -863,6 +863,24 @@ export default function AdminNotificationsPage() {
                 >
                   Invert Visible
                 </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const repliedIds = filteredFeedback
+                      .filter((x: any) => Boolean(String(x?.admin_reply || x?.reply || x?.response || x?.resolved_response || "").trim()))
+                      .map((x: any) => x.id)
+                      .filter(Boolean)
+                    if (repliedIds.length === 0) {
+                      setNotice("No replied feedback items match the current view.")
+                      return
+                    }
+                    setSelectedFeedbackIds((prev) => Array.from(new Set([...prev, ...repliedIds])))
+                    setNotice(`Selected ${repliedIds.length} replied feedback item${repliedIds.length === 1 ? "" : "s"}.`)
+                  }}
+                  className="rounded-lg border border-sky-300 bg-sky-50 px-2.5 py-1 font-bold text-sky-950 hover:bg-sky-100 transition-colors"
+                >
+                  Select Replied ({filteredFeedback.filter((x: any) => Boolean(String(x?.admin_reply || x?.reply || x?.response || x?.resolved_response || "").trim())).length})
+                </button>
                 {selectedFeedbackIds.length > 0 && (
                   <>
                     <button
