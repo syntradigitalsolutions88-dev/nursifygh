@@ -112,6 +112,23 @@ class User(AbstractBaseUser, PermissionsMixin):
         help_text=_("Exact account name registered on the Mobile Money wallet."),
     )
 
+    # ── PWA App Install & Engagement Telemetry ─────────────────────
+    app_installed = models.BooleanField(
+        _("app installed on device"),
+        default=False,
+        db_index=True,
+        help_text=_("True once the student installs/opens NursifyGH as a home-screen PWA."),
+    )
+    app_installed_at = models.DateTimeField(_("app installed at"), null=True, blank=True)
+    app_install_platform = models.CharField(
+        _("app install platform"),
+        max_length=40,
+        blank=True,
+        default="",
+        help_text=_("Device platform where the PWA was installed (e.g. Android, iPhone / iPad, Desktop)."),
+    )
+    last_seen_at = models.DateTimeField(_("last seen at"), null=True, blank=True, db_index=True)
+
     is_active = models.BooleanField(_("active"), default=True)
     is_staff = models.BooleanField(_("staff status"), default=False)
     date_joined = models.DateTimeField(_("date joined"), default=timezone.now)
@@ -437,10 +454,12 @@ class UserActivityLog(models.Model):
         on_delete=models.CASCADE,
         related_name="activity_logs",
     )
-    action_type = models.CharField(max_length=48, default="ACTIVITY")
+    action_type = models.CharField(max_length=48, default="ACTIVITY", db_index=True)
+    feature_key = models.CharField(max_length=64, blank=True, default="", db_index=True)
+    route_path = models.CharField(max_length=200, blank=True, default="")
     summary = models.CharField(max_length=255)
     program = models.CharField(max_length=24, blank=True, default="")
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:
         ordering = ["-created_at"]

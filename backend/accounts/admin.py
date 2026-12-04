@@ -70,11 +70,11 @@ class UserAdmin(BaseUserAdmin):
     list_display = (
         "email", "full_name", "phone_number", "level",
         "access_status", "expiry_date_display", "quick_controls",
-        "has_paid", "is_ambassador", "referral_code", "momo_details_display", "referred_by",
+        "has_paid", "app_installed", "app_install_platform", "is_ambassador", "referral_code", "momo_details_display",
         "unpaid_commission_display", "is_active",
     )
     list_filter = (
-        ExpiryWindowFilter, "has_paid", "is_subscribed", "is_ambassador",
+        ExpiryWindowFilter, "app_installed", "app_install_platform", "has_paid", "is_subscribed", "is_ambassador",
         "level", "program", "is_active", "is_staff",
     )
     search_fields = ("email", "full_name", "phone_number", "momo_number", "momo_name", "institution", "referral_code", "referred_by")
@@ -89,6 +89,7 @@ class UserAdmin(BaseUserAdmin):
             "description": "Students auto-start with a 3-day trial. Approve payments via Payment Transactions.",
         }),
         (_("Ambassador Program"), {"fields": ("is_ambassador", "referral_code", "referred_by", "momo_network", "momo_number", "momo_name")}),
+        (_("App Install & Telemetry"), {"fields": ("app_installed", "app_installed_at", "app_install_platform", "last_seen_at")}),
         (_("Permissions"), {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")}),
         (_("Important dates"), {"fields": ("last_login", "date_joined")}),
     )
@@ -425,7 +426,7 @@ class _UserLoginLogAdmin(_acc_admin.ModelAdmin):
 
 @_acc_admin.register(_UserActivityLog)
 class _UserActivityLogAdmin(_acc_admin.ModelAdmin):
-    list_display = ("user", "program", "action_type", "summary", "created_at")
-    list_filter = ("action_type", "program", "created_at")
-    search_fields = ("user__email", "user__full_name", "summary")
+    list_display = ("user", "program", "action_type", "feature_key", "route_path", "summary", "created_at")
+    list_filter = ("action_type", "feature_key", "program", "created_at")
+    search_fields = ("user__email", "user__full_name", "feature_key", "route_path", "summary")
     readonly_fields = ("created_at",)

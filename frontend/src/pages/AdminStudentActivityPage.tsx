@@ -18,14 +18,27 @@ interface ActionRow {
   user_email: string
   program: string
   action_type: string
+  feature_key?: string
+  route_path?: string
   summary: string
   created_at: string | null
 }
 
+interface FeatureLeaderboardRow {
+  feature_key: string
+  feature_label: string
+  total_visits: number
+  unique_students: number
+  last_visited_at: string | null
+}
+
 interface ActivityPayload {
   total_students: number
+  installed_count: number
+  not_installed_count: number
   filtered_students_count: number
   program_breakdown: { program: string; count: number }[]
+  feature_leaderboard: FeatureLeaderboardRow[]
   nac_nap_courses: {
     code: string
     title: string
@@ -44,8 +57,15 @@ interface ActivityPayload {
     level: number
     institution: string
     is_active: boolean
+    has_paid?: boolean
+    app_installed: boolean
+    app_installed_at: string | null
+    app_install_platform: string
+    last_seen_at: string | null
     last_login: string | null
     date_joined: string
+    visit_count: number
+    top_feature: string
   }[]
   recent_attempts: {
     id: number
@@ -65,17 +85,19 @@ interface ActivityPayload {
 export default function AdminStudentActivityPage() {
   const [data, setData] = useState<ActivityPayload | null>(null)
   const [program, setProgram] = useState("")
+  const [installFilter, setInstallFilter] = useState<"" | "installed" | "not_installed">("")
   const [query, setQuery] = useState("")
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
 
-  async function loadActivity(nextProgram = program, nextQuery = query) {
+  async function loadActivity(nextProgram = program, nextQuery = query, nextInstall = installFilter) {
     setLoading(true)
     setError("")
     try {
       const res = await api.get("/accounts/admin/student-activity/", {
         params: {
           ...(nextProgram ? { program: nextProgram } : {}),
+          ...(nextInstall ? { install_status: nextInstall } : {}),
           ...(nextQuery.trim() ? { q: nextQuery.trim() } : {}),
         },
       })
@@ -93,6 +115,8 @@ export default function AdminStudentActivityPage() {
 
   const logins = data?.login_history || []
   const actions = data?.user_actions || []
+  const leaderboard = data?.feature_leaderboard || []
+  const maxFeatureVisits = leaderboard.length > 0 ? Math.max(...leaderboard.map((f) => f.total_visits), 1) : 1
 
   const [cleaningLog, setCleaningLog] = useState(false)
 
@@ -109,14 +133,17 @@ export default function AdminStudentActivityPage() {
     }
   }
 
+  const installRate =
+    data && data.total_students > 0 ? Math.round((data.installed_count / data.total_students) * 100) : 0
+
   return (
     <AppShell>
       <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Student Activity &amp; Login Tracker</h1>
+            <h1 className="text-2xl font-bold text-slate-900">App Installs, Feature Usage &amp; Student Activity</h1>
             <p className="text-sm text-slate-600">
-              Monitor user logins, what students do across the platform, quizzes, and NAC/NAP tracks.
+              See who installed the NursifyGH app on their phone, which features students visit most, and live student activity.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -135,7 +162,7 @@ export default function AdminStudentActivityPage() {
         <form
           onSubmit={(e) => {
             e.preventDefault()
-            loadActivity(program, query)
+            loadActivity(program, query, installFilter)
           }}
           className="flex flex-wrap gap-3 bg-white p-4 rounded-xl border border-slate-200"
         >
@@ -143,15 +170,28 @@ export default function AdminStudentActivityPage() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search student name, email, phone, or college..."
+            placeholder="Search student name, email, phone, device, or college..."
             className="flex-1 min-w-[220px] px-3 py-2 border border-slate-300 rounded-lg text-sm"
           />
+          <select
+            value={installFilter}
+            onChange={(e) => {
+              const val = e.target.value as "" | "installed" | "not_installed"
+              setInstallFilter(val)
+              loadActivity(program, query, val)
+            }}
+            className="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white font-medium"
+          >
+            <option value="">All App Install Statuses</option>
+            <option value="installed">App Installed on Phone</option>
+            <option value="not_installed">Not Installed (Browser Only)</option>
+          </select>
           <select
             value={program}
             onChange={(e) => {
               const val = e.target.value
               setProgram(val)
-              loadActivity(val, query)
+              loadActivity(val, query, installFilter)
             }}
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white"
           >
@@ -170,25 +210,270 @@ export default function AdminStudentActivityPage() {
 
         {error && <div className="p-4 rounded-lg bg-red-50 text-red-700 text-sm">{error}</div>}
         {loading && !data ? (
-          <div className="p-6 text-sm text-slate-500">Loading student activity...</div>
+          <div className="p-6 text-sm text-slate-500">Loading student activity &amp; install stats...</div>
         ) : data ? (
           <>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {/* Top KPI Cards */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="bg-white p-4 rounded-xl border border-slate-200">
                 <div className="text-xs font-medium text-slate-500 uppercase">Registered Students</div>
                 <div className="text-2xl font-bold text-slate-900 mt-1">{data.total_students}</div>
+                <div className="text-xs text-slate-500 mt-0.5">Showing {data.filtered_students_count} matching</div>
               </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const next = installFilter === "installed" ? "" : "installed"
+                  setInstallFilter(next)
+                  loadActivity(program, query, next)
+                }}
+                className={`text-left bg-white p-4 rounded-xl border transition-all ${
+                  installFilter === "installed" ? "border-emerald-600 ring-2 ring-emerald-200" : "border-slate-200 hover:border-emerald-400"
+                }`}
+              >
+                <div className="text-xs font-medium text-emerald-700 uppercase">App Installed (Home Screen)</div>
+                <div className="text-2xl font-bold text-emerald-700 mt-1">
+                  {data.installed_count} <span className="text-sm font-semibold text-slate-500">({installRate}%)</span>
+                </div>
+                <div className="text-xs text-slate-500 mt-0.5">Click to filter installed users</div>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const next = installFilter === "not_installed" ? "" : "not_installed"
+                  setInstallFilter(next)
+                  loadActivity(program, query, next)
+                }}
+                className={`text-left bg-white p-4 rounded-xl border transition-all ${
+                  installFilter === "not_installed" ? "border-amber-600 ring-2 ring-amber-200" : "border-slate-200 hover:border-amber-400"
+                }`}
+              >
+                <div className="text-xs font-medium text-amber-800 uppercase">Not Installed (Browser Only)</div>
+                <div className="text-2xl font-bold text-amber-700 mt-1">{data.not_installed_count}</div>
+                <div className="text-xs text-slate-500 mt-0.5">Click to filter browser-only users</div>
+              </button>
               <div className="bg-white p-4 rounded-xl border border-slate-200">
-                <div className="text-xs font-medium text-slate-500 uppercase">Recorded Logins</div>
-                <div className="text-2xl font-bold text-emerald-700 mt-1">{logins.length}</div>
+                <div className="text-xs font-medium text-slate-500 uppercase">Top Visited Feature</div>
+                <div className="text-lg font-bold text-brand-800 mt-1 truncate">
+                  {leaderboard[0]?.feature_label || "Tracking active"}
+                </div>
+                <div className="text-xs text-slate-500 mt-0.5">
+                  {leaderboard[0] ? `${leaderboard[0].total_visits} visits · ${leaderboard[0].unique_students} students` : "Visits log as students browse"}
+                </div>
               </div>
-              <div className="bg-white p-4 rounded-xl border border-slate-200">
-                <div className="text-xs font-medium text-slate-500 uppercase">User Actions</div>
-                <div className="text-2xl font-bold text-slate-900 mt-1">{actions.length}</div>
+            </div>
+
+            {/* Most Visited Features Leaderboard */}
+            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+              <div className="px-4 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="font-bold text-slate-900">Where Students Visit Most (Feature Popularity)</span>
+                  <p className="text-xs text-slate-500">
+                    Ranked by total student visits and unique learners across NursifyGH tools.
+                  </p>
+                </div>
+                <span className="text-xs font-semibold text-slate-600">
+                  {leaderboard.reduce((acc, item) => acc + item.total_visits, 0)} total tracked visits
+                </span>
               </div>
-              <div className="bg-white p-4 rounded-xl border border-slate-200">
-                <div className="text-xs font-medium text-slate-500 uppercase">NAC &amp; NAP Questions</div>
-                <div className="text-2xl font-bold text-slate-900 mt-1">{data.nac_nap_total_questions}</div>
+              {leaderboard.length === 0 ? (
+                <div className="p-5 text-sm text-slate-500">
+                  No feature visits logged yet — as students open Quizzes, CBT Simulator, AI Tutor, Care Plans, or Clinicals, their visits appear here automatically.
+                </div>
+              ) : (
+                <div className="divide-y divide-slate-100">
+                  {leaderboard.map((item, idx) => {
+                    const pct = Math.max(Math.round((item.total_visits / maxFeatureVisits) * 100), 4)
+                    return (
+                      <div key={item.feature_key} className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <div className="flex items-center gap-2">
+                            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-700">
+                              {idx + 1}
+                            </span>
+                            <span className="font-semibold text-sm text-slate-900">{item.feature_label}</span>
+                            <span className="text-xs text-slate-500">
+                              ({item.unique_students} {item.unique_students === 1 ? "student" : "students"})
+                            </span>
+                          </div>
+                          <div className="h-2 w-full max-w-xl bg-slate-100 rounded-full overflow-hidden">
+                            <div
+                              className="h-full bg-brand-700 rounded-full transition-all duration-500"
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-4 text-xs shrink-0">
+                          <span className="font-extrabold text-slate-900">{item.total_visits} visits</span>
+                          <span className="text-slate-500">
+                            Last: {item.last_visited_at ? new Date(item.last_visited_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "—"}
+                          </span>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Registered Students with App Install Status & Top Feature */}
+            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+              <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-slate-900">
+                  Students — App Install Status &amp; Feature Activity ({data.filtered_students_count})
+                </span>
+                <div className="flex items-center gap-1.5 text-xs">
+                  {(
+                    [
+                      ["", "All"],
+                      ["installed", `Installed (${data.installed_count})`],
+                      ["not_installed", `Not Installed (${data.not_installed_count})`],
+                    ] as const
+                  ).map(([val, lbl]) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => {
+                        setInstallFilter(val)
+                        loadActivity(program, query, val)
+                      }}
+                      className={`rounded-lg px-2.5 py-1 font-bold ${
+                        installFilter === val ? "bg-brand-700 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                      }`}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
+                    <tr>
+                      <th className="py-2.5 px-4">Student</th>
+                      <th className="py-2.5 px-4">Program / Level</th>
+                      <th className="py-2.5 px-4">App Install Status</th>
+                      <th className="py-2.5 px-4">Most Visited Feature</th>
+                      <th className="py-2.5 px-4">Last Active</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {data.students.map((st) => (
+                      <tr key={st.id} className="hover:bg-slate-50/70">
+                        <td className="py-2.5 px-4">
+                          <div className="font-medium text-slate-900">{st.full_name}</div>
+                          <div className="text-xs text-slate-500">
+                            {st.email} {st.phone_number ? `· ${st.phone_number}` : ""}
+                          </div>
+                        </td>
+                        <td className="py-2.5 px-4 text-xs">
+                          <div className="font-semibold text-slate-800">
+                            {st.program || "-"} {st.level ? `· L${st.level}` : ""}
+                          </div>
+                          <div className="text-slate-500">{st.institution || "—"}</div>
+                        </td>
+                        <td className="py-2.5 px-4">
+                          {st.app_installed ? (
+                            <div>
+                              <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-900">
+                                Installed{st.app_install_platform ? ` · ${st.app_install_platform}` : ""}
+                              </span>
+                              {st.app_installed_at && (
+                                <div className="text-[11px] text-slate-500 mt-0.5">
+                                  {new Date(st.app_installed_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            <span className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
+                              Not Installed (Browser)
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-2.5 px-4 text-xs">
+                          <div className="font-semibold text-slate-900">{st.top_feature}</div>
+                          <div className="text-slate-500">{st.visit_count} page visits</div>
+                        </td>
+                        <td className="py-2.5 px-4 text-xs text-slate-500">
+                          {st.last_seen_at
+                            ? new Date(st.last_seen_at).toLocaleString()
+                            : st.last_login
+                              ? new Date(st.last_login).toLocaleString()
+                              : "Never"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Live Feature & Action Stream */}
+            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+              <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-slate-900">Live Student Visits &amp; Actions Log</span>
+                {actions.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={cleaningLog}
+                      onClick={() => handleLogCleanup("clear_staff_activity")}
+                      className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900 hover:bg-amber-100 disabled:opacity-50"
+                    >
+                      Remove Admin Activity
+                    </button>
+                    <button
+                      type="button"
+                      disabled={cleaningLog}
+                      onClick={() => handleLogCleanup("clear_all_activity", undefined, "Clear all user activity logs?")}
+                      className="rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-800 hover:bg-rose-100 disabled:opacity-50"
+                    >
+                      Clear All
+                    </button>
+                  </div>
+                )}
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
+                    <tr>
+                      <th className="py-2.5 px-4">Student</th>
+                      <th className="py-2.5 px-4">Event</th>
+                      <th className="py-2.5 px-4">Feature / Page Visited</th>
+                      <th className="py-2.5 px-4">When</th>
+                      <th className="py-2.5 px-3 text-right">Remove</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {actions.map((a) => (
+                      <tr key={a.id}>
+                        <td className="py-2.5 px-4">
+                          <div className="font-medium text-slate-900">{a.user_name}</div>
+                          <div className="text-xs text-slate-500">{a.program || "-"}</div>
+                        </td>
+                        <td className="py-2.5 px-4 text-xs font-bold text-brand-800">{a.action_type}</td>
+                        <td className="py-2.5 px-4 text-slate-800">{a.summary}</td>
+                        <td className="py-2.5 px-4 text-xs text-slate-500">
+                          {a.created_at ? new Date(a.created_at).toLocaleString() : "-"}
+                        </td>
+                        <td className="py-2.5 px-3 text-right">
+                          <button
+                            type="button"
+                            disabled={cleaningLog}
+                            onClick={() => handleLogCleanup("delete_activity", a.id)}
+                            className="rounded-md border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100 disabled:opacity-50"
+                            title="Delete this activity entry"
+                          >
+                            Delete
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                    {actions.length === 0 && (
+                      <tr><td colSpan={5} className="py-4 px-4 text-slate-500">No user actions recorded yet.</td></tr>
+                    )}
+                  </tbody>
+                </table>
               </div>
             </div>
 
@@ -219,7 +504,7 @@ export default function AdminStudentActivityPage() {
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50 text-slate-600">
+                  <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
                     <tr>
                       <th className="py-2.5 px-4">User</th>
                       <th className="py-2.5 px-4">Program</th>
@@ -261,111 +546,6 @@ export default function AdminStudentActivityPage() {
               </div>
             </div>
 
-            {/* What Users Do */}
-            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-              <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-slate-900">What Users Do (Activity Log)</span>
-                {actions.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <button
-                      type="button"
-                      disabled={cleaningLog}
-                      onClick={() => handleLogCleanup("clear_staff_activity")}
-                      className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900 hover:bg-amber-100 disabled:opacity-50"
-                    >
-                      Remove Admin Activity
-                    </button>
-                    <button
-                      type="button"
-                      disabled={cleaningLog}
-                      onClick={() => handleLogCleanup("clear_all_activity", undefined, "Clear all user activity logs?")}
-                      className="rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-800 hover:bg-rose-100 disabled:opacity-50"
-                    >
-                      Clear All
-                    </button>
-                  </div>
-                )}
-              </div>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50 text-slate-600">
-                    <tr>
-                      <th className="py-2.5 px-4">User</th>
-                      <th className="py-2.5 px-4">Action</th>
-                      <th className="py-2.5 px-4">Details</th>
-                      <th className="py-2.5 px-4">When</th>
-                      <th className="py-2.5 px-3 text-right">Remove</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {actions.map((a) => (
-                      <tr key={a.id}>
-                        <td className="py-2.5 px-4">
-                          <div className="font-medium text-slate-900">{a.user_name}</div>
-                          <div className="text-xs text-slate-500">{a.program || "-"}</div>
-                        </td>
-                        <td className="py-2.5 px-4 text-xs font-semibold text-brand-800">{a.action_type}</td>
-                        <td className="py-2.5 px-4 text-slate-800">{a.summary}</td>
-                        <td className="py-2.5 px-4 text-xs text-slate-500">
-                          {a.created_at ? new Date(a.created_at).toLocaleString() : "-"}
-                        </td>
-                        <td className="py-2.5 px-3 text-right">
-                          <button
-                            type="button"
-                            disabled={cleaningLog}
-                            onClick={() => handleLogCleanup("delete_activity", a.id)}
-                            className="rounded-md border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100 disabled:opacity-50"
-                            title="Delete this activity entry"
-                          >
-                            Delete
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                    {actions.length === 0 && (
-                      <tr><td colSpan={5} className="py-4 px-4 text-slate-500">No user actions recorded yet.</td></tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            {/* Registered Students */}
-            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-              <div className="px-4 py-3 border-b border-slate-200 font-semibold text-slate-900">
-                Registered Students ({data.filtered_students_count})
-              </div>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50 text-slate-600">
-                    <tr>
-                      <th className="py-2.5 px-4">Student</th>
-                      <th className="py-2.5 px-4">Program</th>
-                      <th className="py-2.5 px-4">Level</th>
-                      <th className="py-2.5 px-4">Institution</th>
-                      <th className="py-2.5 px-4">Last Login</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {data.students.map((st) => (
-                      <tr key={st.id}>
-                        <td className="py-2.5 px-4">
-                          <div className="font-medium text-slate-900">{st.full_name}</div>
-                          <div className="text-xs text-slate-500">{st.email}</div>
-                        </td>
-                        <td className="py-2.5 px-4">{st.program || "-"}</td>
-                        <td className="py-2.5 px-4">{st.level ? `L${st.level}` : "-"}</td>
-                        <td className="py-2.5 px-4">{st.institution || "-"}</td>
-                        <td className="py-2.5 px-4 text-xs text-slate-500">
-                          {st.last_login ? new Date(st.last_login).toLocaleString() : "Never"}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
             {/* Recent Quiz Attempts */}
             <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
               <div className="px-4 py-3 border-b border-slate-200 font-semibold text-slate-900">
@@ -373,7 +553,7 @@ export default function AdminStudentActivityPage() {
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50 text-slate-600">
+                  <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
                     <tr>
                       <th className="py-2.5 px-4">Student</th>
                       <th className="py-2.5 px-4">Program</th>

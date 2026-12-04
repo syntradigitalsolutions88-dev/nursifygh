@@ -1,9 +1,35 @@
 from django.apps import apps
 from django.contrib.auth import get_user_model
-from django.db.models import Count, Q
+from django.db.models import Count, Max, Q
+from django.utils import timezone
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
+
+FEATURE_LABELS = {
+    "DASHBOARD": "Student Dashboard",
+    "COURSES": "Courses & Past Questions",
+    "QUIZ_PRACTICE": "Practice Quiz & Results",
+    "CBT_SIMULATOR": "CBT Examination Simulator",
+    "MOCK_EXAM": "60-Min Mock Exam",
+    "AI_TUTOR": "AI Nursing Tutor",
+    "ASSIGNMENT_STUDIO": "Assignment & Academic Studio",
+    "CARE_PLANS": "NANDA Care Plans",
+    "CLINICAL_LOGBOOK": "Clinical & OSCE Logbook",
+    "PHARMACOLOGY": "Pharmacology & Drug Calc",
+    "CLINICAL_CASES": "Clinical Case Studies",
+    "SMART_REVISION": "Smart Revision & Flashcards",
+    "STUDY_PLANNER": "Smart Study Planner",
+    "ANALYTICS": "Performance Analytics",
+    "LEADERBOARD": "Cohort Leaderboard",
+    "COMMUNITY_LIBRARY": "Community NCP Library",
+    "THEORY_PRACTICAL": "Theory & Practical Hub",
+    "AMBASSADOR_HUB": "Ambassador Dashboard",
+    "SUBSCRIBE_PAGE": "Subscription & Pass Page",
+    "PROFILE": "Student Profile",
+    "SUPPORT": "Help & Support",
+}
 
 
 def _model(app_label, name):
@@ -19,6 +45,76 @@ def _has_field(Model, field_name):
     return any(getattr(f, "name", None) == field_name for f in Model._meta.get_fields())
 
 
+class TelemetryEventView(APIView):
+    """Records student feature/page visits and PWA home-screen install status."""
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        user = request.user
+        now = timezone.now()
+        data = request.data or {}
+
+        event_type = str(data.get("event_type") or "PAGE_VISIT").strip().upper()[:48]
+        feature_key = str(data.get("feature_key") or "").strip().upper()[:64]
+        feature_label = str(data.get("feature_label") or "").strip()[:140]
+        route_path = str(data.get("route_path") or "").strip()[:200]
+        platform = str(data.get("platform") or "").strip()[:40]
+        is_standalone = bool(data.get("is_standalone"))
+
+        update_fields = []
+        if _has_field(type(user), "last_seen_at"):
+            user.last_seen_at = now
+            update_fields.append("last_seen_at")
+
+        newly_installed = False
+        if (is_standalone or event_type == "PWA_INSTALLED") and _has_field(type(user), "app_installed"):
+            if not getattr(user, "app_installed", False):
+                user.app_installed = True
+                update_fields.append("app_installed")
+                newly_installed = True
+                if _has_field(type(user), "app_installed_at") and not getattr(user, "app_installed_at", None):
+                    user.app_installed_at = now
+                    update_fields.append("app_installed_at")
+            if platform and _has_field(type(user), "app_install_platform") and getattr(user, "app_install_platform", "") != platform:
+                user.app_install_platform = platform
+                update_fields.append("app_install_platform")
+
+        if update_fields:
+            user.save(update_fields=list(dict.fromkeys(update_fields)))
+
+        # Only log student activity so admin browsing never skews student analytics
+        ActivityLog = _model("accounts", "UserActivityLog")
+        if ActivityLog and not (user.is_staff or user.is_superuser):
+            prog = getattr(user, "program", "") or ""
+            if newly_installed:
+                ActivityLog.objects.create(
+                    user=user,
+                    action_type="PWA_INSTALLED",
+                    feature_key="APP_INSTALL",
+                    route_path=route_path or "/dashboard",
+                    summary=f"Installed NursifyGH app on home screen ({platform or 'Mobile/Desktop'})",
+                    program=prog,
+                )
+
+            if event_type == "PAGE_VISIT" and feature_key:
+                label = feature_label or FEATURE_LABELS.get(feature_key) or feature_key.replace("_", " ").title()
+                summary = f"Visited {label}" + (f" ({route_path})" if route_path else "")
+                ActivityLog.objects.create(
+                    user=user,
+                    action_type="PAGE_VISIT",
+                    feature_key=feature_key,
+                    route_path=route_path,
+                    summary=summary[:255],
+                    program=prog,
+                )
+
+        return Response({
+            "ok": True,
+            "app_installed": bool(getattr(user, "app_installed", False)),
+            "app_install_platform": getattr(user, "app_install_platform", "") or "",
+        })
+
+
 class AdminStudentActivityOverviewView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -29,13 +125,23 @@ class AdminStudentActivityOverviewView(APIView):
         User = get_user_model()
         program = request.query_params.get("program", "").strip()
         search = request.query_params.get("q", "").strip()
+        install_status = request.query_params.get("install_status", "").strip().lower()
 
-        students_qs = User.objects.filter(is_staff=False).order_by("-date_joined")
+        base_students = User.objects.filter(is_staff=False, is_superuser=False)
+        total_students_count = base_students.count()
+        installed_count = base_students.filter(app_installed=True).count() if _has_field(User, "app_installed") else 0
+        not_installed_count = max(total_students_count - installed_count, 0)
+
+        students_qs = base_students.order_by("-last_seen_at", "-last_login", "-date_joined")
         if program and _has_field(User, "program"):
             students_qs = students_qs.filter(program=program)
+        if install_status == "installed" and _has_field(User, "app_installed"):
+            students_qs = students_qs.filter(app_installed=True)
+        elif install_status in ("not_installed", "uninstalled") and _has_field(User, "app_installed"):
+            students_qs = students_qs.filter(app_installed=False)
         if search:
             q_filter = Q(email__icontains=search)
-            for fname in ("full_name", "phone_number", "institution", "first_name", "last_name"):
+            for fname in ("full_name", "phone_number", "institution", "app_install_platform"):
                 if _has_field(User, fname):
                     q_filter |= Q(**{f"{fname}__icontains": search})
             students_qs = students_qs.filter(q_filter)
@@ -43,7 +149,7 @@ class AdminStudentActivityOverviewView(APIView):
         program_breakdown = []
         if _has_field(User, "program"):
             program_breakdown = list(
-                User.objects.filter(is_staff=False)
+                base_students
                 .values("program")
                 .annotate(count=Count("id"))
                 .order_by("program")
@@ -110,50 +216,11 @@ class AdminStudentActivityOverviewView(APIView):
             except Exception:
                 recent_attempts = []
 
-        Commission = _model("accounts", "AmbassadorCommission")
-        recent_commissions = []
-        if Commission:
-            try:
-                c_qs = Commission.objects.order_by("-id")[:25]
-                for c in c_qs:
-                    amb = getattr(c, "ambassador", None)
-                    ref = getattr(c, "referred_student", None)
-                    recent_commissions.append({
-                        "id": c.pk,
-                        "ambassador": (getattr(amb, "full_name", "") or getattr(amb, "email", "")) if amb else "-",
-                        "referred_student": (getattr(ref, "full_name", "") or getattr(ref, "email", "")) if ref else "-",
-                        "program": getattr(ref, "program", "") if ref else "",
-                        "amount": str(getattr(c, "amount", "")),
-                        "status": getattr(c, "status", ""),
-                        "created_at": getattr(c, "created_at", None),
-                    })
-            except Exception:
-                recent_commissions = []
-
-        Feedback = _model("accounts", "Feedback")
-        recent_feedback = []
-        if Feedback:
-            try:
-                f_qs = Feedback.objects.order_by("-id")[:25]
-                for f in f_qs:
-                    fu = getattr(f, "user", None)
-                    recent_feedback.append({
-                        "id": f.pk,
-                        "student": (getattr(fu, "full_name", "") or getattr(fu, "email", "")) if fu else "-",
-                        "program": getattr(fu, "program", "") if fu else "",
-                        "subject": getattr(f, "subject", "") or getattr(f, "category", ""),
-                        "message": str(getattr(f, "message", "") or "")[:160],
-                        "status": getattr(f, "status", ""),
-                        "created_at": getattr(f, "created_at", None),
-                    })
-            except Exception:
-                recent_feedback = []
-
         LoginLog = _model("accounts", "UserLoginLog")
         login_history = []
         if LoginLog:
             try:
-                l_qs = LoginLog.objects.select_related("user").order_by("-logged_in_at")[:40]
+                l_qs = LoginLog.objects.select_related("user").order_by("-logged_in_at")[:50]
                 for row in l_qs:
                     u = getattr(row, "user", None)
                     login_history.append({
@@ -169,10 +236,22 @@ class AdminStudentActivityOverviewView(APIView):
 
         ActivityLog = _model("accounts", "UserActivityLog")
         user_actions = []
+        feature_leaderboard = []
+        student_visit_stats = {}
+
         if ActivityLog:
             try:
-                act_qs = ActivityLog.objects.select_related("user").order_by("-created_at")[:50]
-                for act in act_qs:
+                act_qs = ActivityLog.objects.select_related("user").order_by("-created_at")
+                if program:
+                    act_qs = act_qs.filter(Q(program=program) | Q(user__program=program))
+                if search:
+                    act_qs = act_qs.filter(
+                        Q(user__email__icontains=search)
+                        | Q(user__full_name__icontains=search)
+                        | Q(summary__icontains=search)
+                    )
+
+                for act in act_qs[:80]:
                     u = getattr(act, "user", None)
                     user_actions.append({
                         "id": act.pk,
@@ -180,14 +259,60 @@ class AdminStudentActivityOverviewView(APIView):
                         "user_email": getattr(u, "email", "") if u else "",
                         "program": act.program or (getattr(u, "program", "") if u else ""),
                         "action_type": act.action_type,
+                        "feature_key": getattr(act, "feature_key", "") or "",
+                        "route_path": getattr(act, "route_path", "") or "",
                         "summary": act.summary,
                         "created_at": act.created_at,
                     })
+
+                if _has_field(ActivityLog, "feature_key"):
+                    visit_qs = ActivityLog.objects.filter(
+                        user__is_staff=False,
+                        user__is_superuser=False,
+                    ).exclude(feature_key="").exclude(feature_key="APP_INSTALL")
+                    if program:
+                        visit_qs = visit_qs.filter(Q(program=program) | Q(user__program=program))
+
+                    agg_rows = (
+                        visit_qs.values("feature_key")
+                        .annotate(
+                            total_visits=Count("id"),
+                            unique_students=Count("user_id", distinct=True),
+                            last_visited_at=Max("created_at"),
+                        )
+                        .order_by("-total_visits", "-unique_students")
+                    )
+                    for row in agg_rows:
+                        fkey = row["feature_key"]
+                        feature_leaderboard.append({
+                            "feature_key": fkey,
+                            "feature_label": FEATURE_LABELS.get(fkey) or fkey.replace("_", " ").title(),
+                            "total_visits": row["total_visits"],
+                            "unique_students": row["unique_students"],
+                            "last_visited_at": row["last_visited_at"],
+                        })
+
+                    # Per-student visit count & most visited feature
+                    per_student_rows = (
+                        visit_qs.values("user_id", "feature_key")
+                        .annotate(cnt=Count("id"))
+                        .order_by("user_id", "-cnt")
+                    )
+                    for r in per_student_rows:
+                        uid = r["user_id"]
+                        info = student_visit_stats.setdefault(uid, {"total": 0, "top_key": None})
+                        info["total"] += r["cnt"]
+                        if not info["top_key"]:
+                            info["top_key"] = r["feature_key"]
             except Exception:
                 user_actions = []
+                feature_leaderboard = []
 
-        students_list = [
-            {
+        students_list = []
+        for u in students_qs[:150]:
+            vinfo = student_visit_stats.get(u.pk, {"total": 0, "top_key": None})
+            top_key = vinfo["top_key"]
+            students_list.append({
                 "id": u.pk,
                 "full_name": getattr(u, "full_name", "") or u.email,
                 "email": u.email,
@@ -196,22 +321,28 @@ class AdminStudentActivityOverviewView(APIView):
                 "level": getattr(u, "level", "") if _has_field(User, "level") else "",
                 "institution": getattr(u, "institution", "") if _has_field(User, "institution") else "",
                 "is_active": u.is_active,
+                "has_paid": bool(getattr(u, "has_paid", False)),
+                "app_installed": bool(getattr(u, "app_installed", False)),
+                "app_installed_at": getattr(u, "app_installed_at", None),
+                "app_install_platform": getattr(u, "app_install_platform", "") or "",
+                "last_seen_at": getattr(u, "last_seen_at", None),
                 "last_login": u.last_login,
                 "date_joined": u.date_joined,
-            }
-            for u in students_qs[:60]
-        ]
+                "visit_count": vinfo["total"],
+                "top_feature": (FEATURE_LABELS.get(top_key) or top_key.replace("_", " ").title()) if top_key else "—",
+            })
 
         return Response({
-            "total_students": User.objects.filter(is_staff=False).count(),
+            "total_students": total_students_count,
+            "installed_count": installed_count,
+            "not_installed_count": not_installed_count,
             "filtered_students_count": students_qs.count(),
             "program_breakdown": program_breakdown,
+            "feature_leaderboard": feature_leaderboard,
             "nac_nap_courses": nac_nap_courses,
             "nac_nap_total_questions": sum(c["question_count"] for c in nac_nap_courses),
             "students": students_list,
             "recent_attempts": recent_attempts,
-            "recent_commissions": recent_commissions,
-            "recent_feedback": recent_feedback,
             "login_history": login_history,
             "user_actions": user_actions,
         })

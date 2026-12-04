@@ -1,4 +1,4 @@
-from .activity_tracker_view import AdminStudentActivityOverviewView
+from .activity_tracker_view import AdminStudentActivityOverviewView, TelemetryEventView
 """URL configuration for the accounts app."""
 
 from django.urls import path
@@ -37,6 +37,7 @@ app_name = "accounts"
 
 urlpatterns = [
     path("admin/student-activity/", AdminStudentActivityOverviewView.as_view(), name="admin-student-activity"),
+    path("telemetry/event/", TelemetryEventView.as_view(), name="telemetry-event"),
     path("register/", RegisterView.as_view(), name="register"),
     path("login/", LoginView.as_view(), name="login"),
     path("token/refresh/", TokenRefreshView.as_view(), name="token-refresh"),

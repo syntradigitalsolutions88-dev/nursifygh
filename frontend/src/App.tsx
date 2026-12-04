@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router-dom"
 
 import ProtectedRoute from "./components/ProtectedRoute"
+import TelemetryTracker from "./components/TelemetryTracker"
 import PaywallGate from "./components/PaywallGate"
 import AboutPage from "./pages/AboutPage"
 import AdminCommissionsPage from "./pages/AdminCommissionsPage"
@@ -52,6 +53,7 @@ import TermsPage from "./pages/TermsPage"
 export default function App() {
   return (
     <>
+      <TelemetryTracker />
       <Routes>
         {/* Public marketing + support */}
         <Route path="/" element={<LandingPage />} />
