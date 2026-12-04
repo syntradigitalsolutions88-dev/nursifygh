@@ -425,17 +425,22 @@ export default function DashboardPage() {
 
                 {/* Expired Subscription Prompt */}
                 {!user.has_active_subscription && (
-                    <div className="rounded-xl border border-slate-200 bg-white p-4 flex items-center justify-between gap-3 shadow-2xs">
+                    <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
                         <div>
-                            <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
-                                Semester Pass • GHS 30
+                            <p className="text-xs font-bold uppercase tracking-wider text-amber-800">
+                                {!user.has_paid && user.subscription_expires_at
+                                    ? "Free Trial Ended • Semester Pass (GHS 30)"
+                                    : "Semester Pass • GHS 30"}
                             </p>
                             <h2 className="text-base font-bold text-slate-900">
                                 Unlock all 19,789+ NMC questions (120 days)
                             </h2>
+                            <p className="text-xs text-slate-600 mt-0.5">
+                                Your quiz history and progress are saved. Activate anytime with MTN MoMo, Telecel Cash, or AT Money.
+                            </p>
                         </div>
                         <Link to="/subscribe" className="shrink-0">
-                            <Button size="sm">Subscribe →</Button>
+                            <Button size="sm">Subscribe — GHS 30 →</Button>
                         </Link>
                     </div>
                 )}

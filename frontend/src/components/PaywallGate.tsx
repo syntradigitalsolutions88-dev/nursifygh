@@ -9,6 +9,7 @@ interface PaywallGateProps {
 }
 
 const PASS_HIGHLIGHTS = [
+    "19,789+ N&MC Past & Scenario Questions with Clinical Rationales",
     "All 6 N&MC Programmes (RGN · RM · RPN · CHN · NAC · NAP) across Levels 100–300",
     "Unlimited 60-Minute Timed CBT Mock Exams & Scenario Rationales",
     "Theory & Practical OSCE Simulator with AI Semantic Examiner Grading",
@@ -29,6 +30,7 @@ export default function PaywallGate({ feature, description, children }: PaywallG
 
     const isExpired =
         user.subscription_expires_at !== null && new Date(user.subscription_expires_at) < new Date()
+    const isTrialExpired = isExpired && !user.has_paid
 
     return (
         <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4 bg-surface-subtle">
@@ -40,13 +42,19 @@ export default function PaywallGate({ feature, description, children }: PaywallG
                         </svg>
                     </div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-brand-700">
-                        {isExpired ? "Free Trial Ended" : "Semester Pass Required"}
+                        {isTrialExpired
+                            ? "Free Trial Ended"
+                            : isExpired
+                              ? "Semester Pass Expired"
+                              : "Semester Pass Required"}
                     </p>
                     <h1 className="text-xl font-bold text-gray-900 mt-1">{feature}</h1>
                     <p className="text-sm text-gray-600 mt-1.5 max-w-md mx-auto leading-relaxed">
-                        {isExpired
-                            ? "Your 3-day free trial has ended. Subscribe to keep using NursifyGH."
-                            : description}
+                        {isTrialExpired
+                            ? "Your 3-day free trial has ended. Your progress is saved — activate your 120-day Semester Pass to continue."
+                            : isExpired
+                              ? "Your 120-day Semester Pass has expired. Renew for another 120 days to keep studying."
+                              : description}
                     </p>
                 </div>
 
