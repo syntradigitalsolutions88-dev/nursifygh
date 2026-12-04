@@ -183,6 +183,10 @@ export default function AdminStudentActivityPage() {
     })
     .map((s) => s.id)
 
+  const zeroVisitIds = sortedStudents
+    .filter((s) => (s.visit_count || 0) === 0)
+    .map((s) => s.id)
+
   const [cleaningLog, setCleaningLog] = useState(false)
 
   async function handleLogCleanup(action: string, id?: number, confirmText?: string) {
@@ -694,6 +698,13 @@ export default function AdminStudentActivityPage() {
                     className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 font-bold text-rose-900 hover:bg-rose-100"
                   >
                     Select Inactive (7+ Days) ({inactive7DaysIds.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStudentIds(zeroVisitIds)}
+                    className="rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 font-bold text-indigo-900 hover:bg-indigo-100"
+                  >
+                    Select Zero Visits ({zeroVisitIds.length})
                   </button>
                   {selectedStudentIds.length > 0 && (
                     <>
