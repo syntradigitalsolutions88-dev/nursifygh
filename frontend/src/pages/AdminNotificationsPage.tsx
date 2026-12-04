@@ -826,6 +826,22 @@ export default function AdminNotificationsPage() {
                 >
                   Select Resolved ({filteredFeedback.filter((x: any) => isFeedbackResolved(x)).length})
                 </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const visibleIds = filteredFeedback.map((x: any) => x.id).filter(Boolean)
+                    const removedCount = selectedFeedbackIds.filter((id) => visibleIds.includes(id)).length
+                    if (removedCount === 0) {
+                      setNotice("No visible feedback items are currently selected.")
+                      return
+                    }
+                    setSelectedFeedbackIds((prev) => prev.filter((id) => !visibleIds.includes(id)))
+                    setNotice(`Unselected ${removedCount} visible feedback item${removedCount === 1 ? "" : "s"}.`)
+                  }}
+                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold text-slate-700 hover:bg-slate-100 transition-colors"
+                >
+                  Unselect Visible
+                </button>
                 {selectedFeedbackIds.length > 0 && (
                   <>
                     <button
