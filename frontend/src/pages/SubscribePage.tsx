@@ -156,6 +156,8 @@ export default function SubscribePage() {
     const [txnRef, setTxnRef] = useState<string | null>(null)
     const [copiedField, setCopiedField] = useState<"number" | "email" | null>(null)
     const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0)
+    const [copiedSummary, setCopiedSummary] = useState(false)
+    const [checkingStatus, setCheckingStatus] = useState(false)
 
     const initiateMutation = useMutation({
         mutationFn: initiateManualPayment,
@@ -190,6 +192,33 @@ export default function SubscribePage() {
     const amountGhs = info?.amount_ghs || "30"
     const activeNet = NETWORKS[selectedNetwork]
 
+    const studentProfile = user as typeof user & {
+        full_name?: string
+        phone_number?: string
+        program?: string
+        level?: number | null
+    }
+
+    function buildStudentWaVerifyMessage(refId?: string, senderNote?: string): string {
+        const lines = [
+            `Hello NursifyGH! I have paid GHS ${amountGhs} for my 120-day Semester Pass.`,
+            studentProfile.full_name ? `• Name: ${studentProfile.full_name}` : "",
+            `• Email: ${studentProfile.email}`,
+            studentProfile.phone_number ? `• Phone: ${studentProfile.phone_number}` : "",
+            studentProfile.program
+                ? `• Programme: ${studentProfile.program}${studentProfile.level ? ` (L${studentProfile.level})` : ""}`
+                : "",
+            refId ? `• Transaction ID: ${refId}` : "",
+            senderNote ? `• Sender / Network: ${senderNote}` : "",
+            "Please verify and activate my account. Thank you!",
+        ].filter(Boolean)
+        return lines.join("\n")
+    }
+
+    function buildStudentWaVerifyUrl(refId?: string, senderNote?: string): string {
+        return `https://wa.me/233556025786?text=${encodeURIComponent(buildStudentWaVerifyMessage(refId, senderNote))}`
+    }
+
     if (user.has_active_subscription && user.has_paid) {
         return (
             <AppShell>
@@ -222,9 +251,7 @@ export default function SubscribePage() {
     }
 
     if (info?.pending) {
-        const waConfirmUrl = `https://wa.me/233556025786?text=${encodeURIComponent(
-            `Hello NursifyGH, I just submitted my GHS ${amountGhs} MoMo payment for ${user.email}. Transaction ID: ${info.pending.manual_reference}`
-        )}`
+        const waConfirmUrl = buildStudentWaVerifyUrl(info.pending.manual_reference)
         return (
             <AppShell>
                 <div className="max-w-xl mx-auto space-y-5">
@@ -262,17 +289,45 @@ export default function SubscribePage() {
                             </div>
                         </div>
 
-                        <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                        <div className="mt-6 flex flex-col sm:flex-row gap-2.5">
                             <a
                                 href={waConfirmUrl}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors"
                             >
-                                Confirm on WhatsApp →
+                                Send Reference on WhatsApp →
                             </a>
-                            <Link to="/dashboard" className="sm:w-auto">
-                                <Button variant="secondary" fullWidth>Dashboard</Button>
+                            <button
+                                type="button"
+                                disabled={checkingStatus}
+                                onClick={async () => {
+                                    setCheckingStatus(true)
+                                    await Promise.all([
+                                        queryClient.invalidateQueries({ queryKey: ["me"] }),
+                                        queryClient.invalidateQueries({ queryKey: ["manual-payment-info"] }),
+                                    ])
+                                    setCheckingStatus(false)
+                                }}
+                                className="inline-flex items-center justify-center rounded-xl border border-brand-300 bg-brand-50 hover:bg-brand-100 px-4 py-2.5 text-xs sm:text-sm font-semibold text-brand-900 transition-colors disabled:opacity-60"
+                            >
+                                {checkingStatus ? "Checking…" : "Check Activation"}
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    navigator.clipboard.writeText(buildStudentWaVerifyMessage(info.pending?.manual_reference))
+                                    setCopiedSummary(true)
+                                    setTimeout(() => setCopiedSummary(false), 2000)
+                                }}
+                                className="inline-flex items-center justify-center rounded-xl border border-gray-300 bg-white hover:bg-gray-50 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-gray-700 transition-colors"
+                            >
+                                {copiedSummary ? "Copied!" : "Copy Details"}
+                            </button>
+                        </div>
+                        <div className="mt-3 text-center">
+                            <Link to="/dashboard" className="text-xs font-semibold text-gray-500 hover:text-gray-900">
+                                ← Back to Dashboard
                             </Link>
                         </div>
                     </div>
@@ -450,12 +505,12 @@ export default function SubscribePage() {
                             <span>120 Days Access</span>
                             <span>•</span>
                             <a
-                                href="https://wa.me/233556025786"
+                                href={buildStudentWaVerifyUrl()}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="font-semibold text-brand-700 hover:underline"
                             >
-                                Need help? Chat on WhatsApp
+                                Already paid or need help? Chat on WhatsApp →
                             </a>
                         </div>
                     </div>
@@ -533,6 +588,15 @@ export default function SubscribePage() {
                         >
                             Submit &amp; Activate Pass →
                         </Button>
+
+                        <a
+                            href={buildStudentWaVerifyUrl(manualReference.trim(), manualNote.trim())}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-4 py-2.5 text-xs sm:text-sm font-semibold text-emerald-900 transition-colors"
+                        >
+                            Also Send Reference on WhatsApp →
+                        </a>
 
                         <button
                             type="button"
