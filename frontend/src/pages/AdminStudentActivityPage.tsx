@@ -1288,7 +1288,22 @@ export default function AdminStudentActivityPage() {
                             />
                           </td>
                           <td className="py-2.5 px-3">
-                            <div className="font-semibold text-slate-900">{st.full_name}</div>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="font-semibold text-slate-900">{st.full_name}</span>
+                              {st.has_active_subscription === false ? (
+                                <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                                  Expired
+                                </span>
+                              ) : st.has_paid ? (
+                                <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-900">
+                                  Paid
+                                </span>
+                              ) : (
+                                <span className="inline-flex items-center rounded-full border border-sky-200 bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-900">
+                                  Active Trial
+                                </span>
+                              )}
+                            </div>
                             <div className="text-xs text-slate-500">
                               {st.email} {st.phone_number ? `· ${st.phone_number}` : ""}
                             </div>
