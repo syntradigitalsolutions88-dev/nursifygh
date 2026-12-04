@@ -136,7 +136,7 @@ export default function AdminStudentActivityPage() {
     setLoading(true)
     setError("")
     try {
-      const res = await api.get("/accounts/admin/student-activity/", {
+      const res = await api.get("/accounts/admin-activity/", {
         params: {
           ...(nextProgram ? { program: nextProgram } : {}),
           ...(nextInstall ? { install_status: nextInstall } : {}),
@@ -215,7 +215,7 @@ export default function AdminStudentActivityPage() {
     if (confirmText && !window.confirm(confirmText)) return
     setCleaningLog(true)
     try {
-      await api.post("/accounts/admin/student-activity/", id ? { action, id } : { action })
+      await api.post("/accounts/admin-activity/", id ? { action, id } : { action })
       await loadActivity()
     } catch {
       alert("Could not remove log entry. Please try again.")
@@ -241,7 +241,7 @@ export default function AdminStudentActivityPage() {
     setResettingPwd(true)
     setResetPwdFeedback(null)
     try {
-      const res = await api.post("/accounts/admin/student-activity/", {
+      const res = await api.post("/accounts/admin-activity/", {
         action: "reset_student_password",
         student_id: activeStudent.id,
         new_password: pwd,
@@ -344,7 +344,7 @@ export default function AdminStudentActivityPage() {
     setTogglingInstall(true)
     setMsgFeedback("")
     try {
-      const res = await api.post("/accounts/admin/student-activity/", {
+      const res = await api.post("/accounts/admin-activity/", {
         action: "toggle_install_status",
         student_id: st.id,
       })
@@ -384,7 +384,7 @@ export default function AdminStudentActivityPage() {
     applyComposerPreset(initialPreset, firstName)
     setLoadingDetail(true)
     try {
-      const res = await api.get("/accounts/admin/student-activity/", {
+      const res = await api.get("/accounts/admin-activity/", {
         params: { student_id: st.id },
       })
       setStudentDetail(res.data?.student_detail || null)

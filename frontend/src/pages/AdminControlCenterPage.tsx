@@ -260,7 +260,7 @@ export default function AdminControlCenterPage() {
     async function refreshLaunchpadStats(alsoReloadHub = false) {
         try {
             const [actRes, fbRes, commRes] = await Promise.all([
-                api.get("/accounts/admin/student-activity/").catch(() => null),
+                api.get("/accounts/admin-activity/").catch(() => null),
                 getAdminFeedback().catch(() => null),
                 api.get("/accounts/admin/commissions-overview/").catch(() => null),
             ])
@@ -1463,7 +1463,7 @@ export default function AdminControlCenterPage() {
                                     Recent Student &amp; Admin Accounts ({filteredControlStudents.length})
                                 </h2>
                                 <Link
-                                    to="/admin/student-activity"
+                                    to="/admin-activity"
                                     className="text-xs font-bold text-brand-700 hover:underline"
                                 >
                                     Open Full Student Activity &amp; Bulk Messaging →
@@ -1576,7 +1576,7 @@ export default function AdminControlCenterPage() {
                                                     </td>
                                                     <td className="px-3 py-2.5 text-right">
                                                         <Link
-                                                            to={`/admin/student-activity?student_id=${s.id}`}
+                                                            to={`/admin-activity?focus=password&student_id=${s.id}`}
                                                             className="inline-flex items-center rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-900 hover:bg-brand-100"
                                                         >
                                                             Activity / Reset Password →

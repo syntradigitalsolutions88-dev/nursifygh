@@ -972,7 +972,7 @@ export default function AdminCommissionsPage() {
                             </a>
                             {activatedBanner.studentId && (
                                 <Link
-                                    to={`/admin/student-activity?student_id=${activatedBanner.studentId}`}
+                                    to={`/admin-activity?focus=password&student_id=${activatedBanner.studentId}`}
                                     className="rounded-lg border border-emerald-400 bg-white px-2.5 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100"
                                 >
                                     Student Drawer →
@@ -1979,7 +1979,7 @@ export default function AdminCommissionsPage() {
                                                                 {u.is_ambassador ? "Unset Amb" : "Make Amb"}
                                                             </button>
                                                             <Link
-                                                                to={`/admin/student-activity?student_id=${u.id}`}
+                                                                to={`/admin-activity?focus=password&student_id=${u.id}`}
                                                                 className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1.5 text-xs font-bold text-brand-900 hover:bg-brand-100"
                                                             >
                                                                 Activity / Reset Password →
@@ -2263,7 +2263,7 @@ export default function AdminCommissionsPage() {
                                                 <td className="px-4 py-3">
                                                     <div className="flex flex-wrap gap-1.5 min-w-[140px]">
                                                         <Link
-                                                            to={`/admin/student-activity?student_id=${r.student_id}`}
+                                                            to={`/admin-activity?focus=password&student_id=${r.student_id}`}
                                                             className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-900 hover:bg-brand-100"
                                                         >
                                                             Activity / Reset Password →
@@ -2436,7 +2436,7 @@ export default function AdminCommissionsPage() {
                                                             )
                                                             return matchedUser ? (
                                                                 <Link
-                                                                    to={`/admin/student-activity?student_id=${matchedUser.id}`}
+                                                                    to={`/admin-activity?focus=password&student_id=${matchedUser.id}`}
                                                                     className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1.5 text-xs font-bold text-brand-900 hover:bg-brand-100"
                                                                 >
                                                                     Activity / Reset Password →
