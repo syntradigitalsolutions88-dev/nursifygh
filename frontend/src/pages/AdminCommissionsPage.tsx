@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useEffect, useState, type FormEvent } from "react"
+import { Link } from "react-router-dom"
 import api from "../api/client"
 import AppShell from "../components/shell/AppShell"
 import { useAuth } from "../contexts/AuthContext"
@@ -1875,6 +1876,12 @@ export default function AdminCommissionsPage() {
                                                             >
                                                                 {u.is_ambassador ? "Unset Amb" : "Make Amb"}
                                                             </button>
+                                                            <Link
+                                                                to={`/admin/student-activity?student_id=${u.id}`}
+                                                                className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1.5 text-xs font-bold text-brand-900 hover:bg-brand-100"
+                                                            >
+                                                                Activity / Reset Password →
+                                                            </Link>
                                                             {!isSelf && (
                                                                 <button
                                                                     disabled={actionMutation.isPending}
