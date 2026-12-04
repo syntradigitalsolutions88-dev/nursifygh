@@ -148,6 +148,55 @@ const DEFAULT_SUMMARY: SummaryMetrics = {
 export default function AdminControlCenterPage() {
     const [launchpadAutoRefresh, setLaunchpadAutoRefresh] = useState(true)
     const [copiedAdminLink, setCopiedAdminLink] = useState(false)
+    const [sessionPwaMode, setSessionPwaMode] = useState<{
+        isStandalone: boolean
+        platform: string
+    }>(() => {
+        if (typeof window === "undefined") return { isStandalone: false, platform: "Web" }
+        const ua = navigator.userAgent || ""
+        const platform = /android/i.test(ua)
+            ? "Android"
+            : /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+              ? "iPhone / iPad"
+              : /Windows/i.test(ua)
+                ? "Windows"
+                : /Macintosh|Mac OS X/i.test(ua)
+                  ? "Mac"
+                  : /Linux/i.test(ua)
+                    ? "Linux"
+                    : "Web"
+        const mqStandalone =
+            window.matchMedia &&
+            (window.matchMedia("(display-mode: standalone)").matches ||
+                window.matchMedia("(display-mode: minimal-ui)").matches ||
+                window.matchMedia("(display-mode: window-controls-overlay)").matches)
+        const iosStandalone = Boolean((window.navigator as Navigator & { standalone?: boolean }).standalone)
+        return { isStandalone: Boolean(mqStandalone || iosStandalone), platform }
+    })
+
+    useEffect(() => {
+        if (typeof window === "undefined") return
+        const syncMode = () => {
+            const mqStandalone =
+                window.matchMedia &&
+                (window.matchMedia("(display-mode: standalone)").matches ||
+                    window.matchMedia("(display-mode: minimal-ui)").matches ||
+                    window.matchMedia("(display-mode: window-controls-overlay)").matches)
+            const iosStandalone = Boolean((window.navigator as Navigator & { standalone?: boolean }).standalone)
+            setSessionPwaMode((prev) => ({
+                ...prev,
+                isStandalone: Boolean(mqStandalone || iosStandalone),
+            }))
+        }
+        const onInstalled = () => setSessionPwaMode((prev) => ({ ...prev, isStandalone: true }))
+        const mq = window.matchMedia ? window.matchMedia("(display-mode: standalone)") : null
+        mq?.addEventListener?.("change", syncMode)
+        window.addEventListener("appinstalled", onInstalled)
+        return () => {
+            mq?.removeEventListener?.("change", syncMode)
+            window.removeEventListener("appinstalled", onInstalled)
+        }
+    }, [])
     interface PendingPaymentPreview {
         id: string | number
         student_name?: string
@@ -407,6 +456,23 @@ export default function AdminControlCenterPage() {
                             <div className="flex flex-wrap items-center gap-2">
                                 <span className="inline-block rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
                                     Admin Quick-Start Launchpad
+                                </span>
+                                <span
+                                    title="Live PWA detection for your current device session"
+                                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${
+                                        sessionPwaMode.isStandalone
+                                            ? "border-emerald-400/50 bg-emerald-500/20 text-emerald-200"
+                                            : "border-amber-400/40 bg-amber-500/15 text-amber-200"
+                                    }`}
+                                >
+                                    <span
+                                        className={`h-1.5 w-1.5 rounded-full ${
+                                            sessionPwaMode.isStandalone ? "bg-emerald-400" : "bg-amber-300"
+                                        }`}
+                                    />
+                                    {sessionPwaMode.isStandalone
+                                        ? `Installed Standalone App · ${sessionPwaMode.platform}`
+                                        : `Regular Browser · ${sessionPwaMode.platform}`}
                                 </span>
                                 {launchpadStats?.updatedAt && (
                                     <span className="text-[11px] text-slate-300">
