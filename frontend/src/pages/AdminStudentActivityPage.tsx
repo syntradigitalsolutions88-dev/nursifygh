@@ -136,6 +136,47 @@ export default function AdminStudentActivityPage() {
   const installRate =
     data && data.total_students > 0 ? Math.round((data.installed_count / data.total_students) * 100) : 0
 
+  function exportActivityCsv() {
+    if (!data?.students?.length) return
+    const esc = (val: unknown) => `"${String(val ?? "").replace(/"/g, '""')}"`
+    const headers = [
+      "Full Name",
+      "Email",
+      "Phone",
+      "Program",
+      "Level",
+      "Institution",
+      "App Installed",
+      "Device Platform",
+      "Installed At",
+      "Most Visited Feature",
+      "Total Page Visits",
+      "Last Active",
+    ]
+    const rows = data.students.map((st) => [
+      st.full_name,
+      st.email,
+      st.phone_number,
+      st.program,
+      st.level || "",
+      st.institution,
+      st.app_installed ? "INSTALLED" : "BROWSER_ONLY",
+      st.app_install_platform,
+      st.app_installed_at || "",
+      st.top_feature,
+      st.visit_count,
+      st.last_seen_at || st.last_login || "",
+    ])
+    const csv = [headers.map(esc).join(","), ...rows.map((r) => r.map(esc).join(","))].join("\n")
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement("a")
+    a.href = url
+    a.download = `nursifygh_app_installs_activity_${new Date().toISOString().slice(0, 10)}.csv`
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
   return (
     <AppShell>
       <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
@@ -156,6 +197,15 @@ export default function AdminStudentActivityPage() {
             <Link to="/admin-notifications" className="px-3 py-2 text-sm font-medium rounded-lg border border-slate-300 hover:bg-slate-50">
               Notifications &amp; Feedback
             </Link>
+            {data && data.students.length > 0 && (
+              <button
+                type="button"
+                onClick={exportActivityCsv}
+                className="px-3 py-2 text-sm font-semibold rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100"
+              >
+                Export CSV
+              </button>
+            )}
           </div>
         </div>
 
@@ -237,21 +287,41 @@ export default function AdminStudentActivityPage() {
                 </div>
                 <div className="text-xs text-slate-500 mt-0.5">Click to filter installed users</div>
               </button>
-              <button
-                type="button"
+              <div
+                role="button"
+                tabIndex={0}
                 onClick={() => {
                   const next = installFilter === "not_installed" ? "" : "not_installed"
                   setInstallFilter(next)
                   loadActivity(program, query, next)
                 }}
-                className={`text-left bg-white p-4 rounded-xl border transition-all ${
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault()
+                    const next = installFilter === "not_installed" ? "" : "not_installed"
+                    setInstallFilter(next)
+                    loadActivity(program, query, next)
+                  }
+                }}
+                className={`cursor-pointer text-left bg-white p-4 rounded-xl border transition-all ${
                   installFilter === "not_installed" ? "border-amber-600 ring-2 ring-amber-200" : "border-slate-200 hover:border-amber-400"
                 }`}
               >
-                <div className="text-xs font-medium text-amber-800 uppercase">Not Installed (Browser Only)</div>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-xs font-medium text-amber-800 uppercase">Not Installed (Browser Only)</div>
+                  {data.not_installed_count > 0 && (
+                    <Link
+                      to="/admin-commissions?outreach=not_installed"
+                      onClick={(e) => e.stopPropagation()}
+                      className="rounded-md bg-amber-100 hover:bg-amber-200 px-2 py-0.5 text-[10px] font-extrabold text-amber-950"
+                    >
+                      Outreach →
+                    </Link>
+                  )}
+                </div>
                 <div className="text-2xl font-bold text-amber-700 mt-1">{data.not_installed_count}</div>
                 <div className="text-xs text-slate-500 mt-0.5">Click to filter browser-only users</div>
-              </button>
+              </div>
               <div className="bg-white p-4 rounded-xl border border-slate-200">
                 <div className="text-xs font-medium text-slate-500 uppercase">Top Visited Feature</div>
                 <div className="text-lg font-bold text-brand-800 mt-1 truncate">

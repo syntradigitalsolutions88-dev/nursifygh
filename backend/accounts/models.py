@@ -380,6 +380,10 @@ class BroadcastNotification(models.Model):
         default=False,
         help_text="If checked, only sends to users who have paid"
     )
+    target_uninstalled_only = models.BooleanField(
+        default=False,
+        help_text="If checked, only shows to students who have NOT installed the app on their phone home screen yet"
+    )
 
     is_active = models.BooleanField(default=True, db_index=True)
     expires_at = models.DateTimeField(null=True, blank=True)

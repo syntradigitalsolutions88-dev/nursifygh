@@ -383,13 +383,13 @@ class ClinicalLogAdmin(admin.ModelAdmin):
 @admin.register(BroadcastNotification)
 class BroadcastNotificationAdmin(admin.ModelAdmin):
     list_display = ("title", "notification_type", "target_program", "target_level", "is_active", "created_at")
-    list_filter = ("is_active", "notification_type", "target_program", "target_level", "target_paid_only")
+    list_filter = ("is_active", "notification_type", "target_program", "target_level", "target_paid_only", "target_uninstalled_only")
     search_fields = ("title", "message")
     fieldsets = (
         ("Message", {"fields": ("title", "message", "notification_type")}),
         ("Action", {"fields": ("action_url", "action_label")}),
         ("Targeting", {
-            "fields": ("target_program", "target_level", "target_paid_only"),
+            "fields": ("target_program", "target_level", "target_paid_only", "target_uninstalled_only"),
             "description": "Leave blank to send to everyone. Set specific fields to narrow the audience.",
         }),
         ("Status", {"fields": ("is_active", "expires_at")}),

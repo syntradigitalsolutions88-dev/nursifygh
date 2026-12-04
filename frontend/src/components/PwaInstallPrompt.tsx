@@ -205,7 +205,7 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
 
     const saveToWhatsApp = () => {
         const text = encodeURIComponent(
-            "My NursifyGH Exam & Ward App (Open in Chrome or Safari and tap Install): https://nursifygh-frontend.vercel.app"
+            `My NursifyGH Exam & Ward App (Open in Chrome or Safari and tap Install): ${window.location.origin}`
         )
         window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer")
     }

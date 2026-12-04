@@ -1504,6 +1504,8 @@ class NotificationFeedView(APIView):
         broadcasts = broadcasts.filter(
             Q(target_paid_only=False) | Q(target_paid_only=user.has_paid)
         )
+        if getattr(user, "app_installed", False):
+            broadcasts = broadcasts.filter(target_uninstalled_only=False)
 
         personal = UserNotification.objects.filter(user=user, is_read=False)[:20]
 
@@ -1573,6 +1575,8 @@ class AdminNotificationsOverviewView(APIView):
                 target_qs = target_qs.filter(program=b.target_program)
             if b.target_level:
                 target_qs = target_qs.filter(level=b.target_level)
+            if getattr(b, "target_uninstalled_only", False):
+                aud_qs = aud_qs.filter(app_installed=False)
             if b.target_paid_only:
                 target_qs = target_qs.filter(has_paid=True)
 
@@ -1591,6 +1595,7 @@ class AdminNotificationsOverviewView(APIView):
                 "target_program": b.target_program or "",
                 "target_level": b.target_level,
                 "target_paid_only": b.target_paid_only,
+                "target_uninstalled_only": bool(getattr(b, "target_uninstalled_only", False)),
                 "action_url": b.action_url,
                 "action_label": b.action_label,
                 "is_active": b.is_active,
@@ -1656,6 +1661,7 @@ class AdminNotificationsActionView(APIView):
                 target_program=request.data.get("target_program") or "",
                 target_level=request.data.get("target_level") or None,
                 target_paid_only=bool(request.data.get("target_paid_only")),
+                target_uninstalled_only=bool(request.data.get("target_uninstalled_only")),
                 is_active=True,
             )
             return Response({"ok": True, "id": broadcast.id})

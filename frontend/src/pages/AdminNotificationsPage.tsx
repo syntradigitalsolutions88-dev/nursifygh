@@ -38,6 +38,7 @@ export default function AdminNotificationsPage() {
   const [targetProgram, setTargetProgram] = useState("")
   const [targetLevel, setTargetLevel] = useState<string>("")
   const [targetPaidOnly, setTargetPaidOnly] = useState(false)
+  const [targetUninstalledOnly, setTargetUninstalledOnly] = useState(false)
   const [audienceSegment, setAudienceSegment] = useState<"all" | "past_inactive">("all")
   const [actionUrl, setActionUrl] = useState("")
   const [actionLabel, setActionLabel] = useState("")
@@ -92,6 +93,50 @@ export default function AdminNotificationsPage() {
       setError(err?.response?.data?.error || "Could not generate AI broadcast.")
     } finally {
       setGeneratingAi(false)
+    }
+  }
+
+  function loadInstallAppPreset() {
+    setTitle("Install NursifyGH on Your Phone Home Screen")
+    setMessage(
+      "Get faster 1-tap access, smoother offline revision, and lower data usage by adding NursifyGH to your home screen:\n" +
+      "• Android (Chrome): Tap the 3 dots (⋮) at the top right, then tap \"Install app\" or \"Add to Home screen\".\n" +
+      "• iPhone (Safari): Tap the Share button (□↑), then tap \"Add to Home Screen\"."
+    )
+    setNotificationType("FEATURE")
+    setTargetUninstalledOnly(true)
+    setActionUrl("/dashboard")
+    setActionLabel("Got It")
+    setNotice("Loaded Install App Reminder preset (auto-hides once a student installs the app).")
+  }
+
+  async function handleOneClickInstallBroadcast() {
+    setSubmitting(true)
+    setError("")
+    setNotice("")
+    try {
+      await adminNotificationAction({
+        action: "create_broadcast",
+        title: "Install NursifyGH on Your Phone Home Screen",
+        message:
+          "Get faster 1-tap access, smoother offline revision, and lower data usage by adding NursifyGH to your home screen:\n" +
+          "• Android (Chrome): Tap the 3 dots (⋮) at the top right, then tap \"Install app\" or \"Add to Home screen\".\n" +
+          "• iPhone (Safari): Tap the Share button (□↑), then tap \"Add to Home Screen\".",
+        notification_type: "FEATURE",
+        target_program: targetProgram,
+        target_level: targetLevel ? Number(targetLevel) : null,
+        target_paid_only: targetPaidOnly,
+        target_uninstalled_only: true,
+        audience_segment: "all",
+        action_url: "/dashboard",
+        action_label: "Got It",
+      })
+      setNotice("Published 1-click Install App Reminder to all students who have not installed the app yet!")
+      await loadAll()
+    } catch (err: any) {
+      setError(err?.response?.data?.error || err?.response?.data?.detail || "Could not publish install reminder.")
+    } finally {
+      setSubmitting(false)
     }
   }
 
@@ -177,6 +222,35 @@ export default function AdminNotificationsPage() {
         {tab === "broadcasts" ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-1 space-y-4">
+              <div className="bg-amber-50/90 rounded-2xl border border-amber-300 p-4 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-extrabold uppercase text-amber-950">App Install Outreach</p>
+                  <span className="rounded-full bg-amber-200/80 px-2 py-0.5 text-[10px] font-bold text-amber-950">
+                    Auto-hides on install
+                  </span>
+                </div>
+                <p className="text-xs text-amber-900 leading-snug">
+                  Notify browser-only students to install NursifyGH on their phone home screen. Automatically disappears once they install.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={handleOneClickInstallBroadcast}
+                    className="flex-1 rounded-xl bg-amber-600 hover:bg-amber-700 px-3 py-2 text-xs font-extrabold text-white disabled:opacity-50"
+                  >
+                    {submitting ? "Publishing..." : "1-Click Publish Reminder"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={loadInstallAppPreset}
+                    className="rounded-xl border border-amber-400 bg-white hover:bg-amber-100/60 px-3 py-2 text-xs font-bold text-amber-950"
+                  >
+                    Edit Draft
+                  </button>
+                </div>
+              </div>
+
               <div className="bg-emerald-50/70 rounded-2xl border border-emerald-200 p-4 space-y-2.5">
                 <p className="text-xs font-bold uppercase text-emerald-800">AI Broadcast Writer</p>
                 <div className="flex gap-2">
@@ -279,6 +353,12 @@ export default function AdminNotificationsPage() {
                     Paid only
                   </label>
                 </div>
+                <label className="flex items-center gap-2 text-xs font-medium text-slate-700">
+                  <input type="checkbox" checked={targetUninstalledOnly} onChange={(e) => setTargetUninstalledOnly(e.target.checked)} />
+                  Only students who haven&apos;t installed the app yet (auto-hides after install)
+                </label>
+                <div className="hidden">
+                </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-medium text-slate-700 mb-1">Action URL</label>
@@ -309,6 +389,11 @@ export default function AdminNotificationsPage() {
                           {item.status || (item.is_active ? "LIVE" : "INACTIVE")}
                         </span>
                         <span className="text-slate-500">{item.target_program || "All Programs"} · {item.target_level ? `Level ${item.target_level}` : "All Levels"}</span>
+                        {item.target_uninstalled_only && (
+                          <span className="px-2 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-900">
+                            Not Installed Only
+                          </span>
+                        )}
                       </div>
                       <h3 className="text-base font-semibold text-slate-900">{item.title}</h3>
                       <p className="text-sm text-slate-600 whitespace-pre-line">{item.message}</p>

@@ -173,7 +173,13 @@ export default function AdminCommissionsPage() {
     const [aiPrompt, setAiPrompt] = useState("")
     const [aiReply, setAiReply] = useState<string | null>(null)
 
-    const [manualGroupFilter, setManualGroupFilter] = useState<"all" | "paid" | "trial" | "ambassadors" | "not_installed" | "installed">("all")
+    const [manualGroupFilter, setManualGroupFilter] = useState<"all" | "paid" | "trial" | "ambassadors" | "not_installed" | "installed">(() => {
+        try {
+            return new URLSearchParams(window.location.search).get("outreach") === "not_installed" ? "not_installed" : "all"
+        } catch {
+            return "all"
+        }
+    })
     const [manualSelectedUserId, setManualSelectedUserId] = useState<string>("")
     const [manualSubject, setManualSubject] = useState("Welcome to the NursifyGH Family!")
     const [manualMessage, setManualMessage] = useState(
@@ -662,6 +668,21 @@ export default function AdminCommissionsPage() {
     }
 
     const q = search.trim().toLowerCase()
+    useEffect(() => {
+        try {
+            if (
+                data?.users?.length &&
+                new URLSearchParams(window.location.search).get("outreach") === "not_installed"
+            ) {
+                setManualGroupFilter("not_installed")
+                applyManualPreset("install_app")
+                window.history.replaceState({}, "", window.location.pathname)
+            }
+        } catch {
+            // ignore
+        }
+    }, [data?.users?.length])
+
     const filteredUsers = (data?.users || []).filter((u) => {
         if (!matchesDateFilter(u.date_joined, quickDate, filterYear, filterMonth, exactDate)) return false
         if (!q) return true

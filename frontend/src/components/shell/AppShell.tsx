@@ -1,4 +1,6 @@
-import { useQueryClient } from "@tanstack/react-query"
+import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { getAdminFeedback } from "../../api/admin"
+import api from "../../api/client"
 import ChatWidget from "../support/ChatWidget"
 import { useState } from "react"
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom"
@@ -116,6 +118,29 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     const authUser = user as (typeof user & { is_staff?: boolean; is_superuser?: boolean })
     const isStaff = Boolean(authUser.is_staff || authUser.is_superuser)
 
+    const { data: adminNavBadges } = useQuery({
+        queryKey: ["admin-command-bar-badges"],
+        enabled: isStaff,
+        staleTime: 60_000,
+        refetchInterval: 120_000,
+        queryFn: async () => {
+            const [fbRes, commRes] = await Promise.all([
+                getAdminFeedback().catch(() => null),
+                api.get("/accounts/admin/commissions-overview/").catch(() => null),
+            ])
+            const fbItems: Array<{ status?: string; admin_response?: string }> =
+                fbRes?.feedback || fbRes?.results || []
+            const openFeedback = fbItems.filter(
+                (f) => String(f.status || "").toUpperCase() !== "RESOLVED" && !String(f.admin_response || "").trim()
+            ).length
+            const payments: Array<{ status?: string }> = commRes?.data?.payments || []
+            const pendingPayments = payments.filter(
+                (p) => p.status !== "SUCCESS" && p.status !== "FAILED"
+            ).length
+            return { openFeedback, pendingPayments }
+        },
+    })
+
     const currentNav = allNavItems.find((item) => {
         const [itemPath, itemQuery] = item.to.split("?")
         if (itemQuery) {
@@ -163,7 +188,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                     {isStaff && (
                         <div className="space-y-1 pt-2 border-t border-border">
                             <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-brand-800">
-                                Control Center
+                                Admin Command Hub
                             </p>
                             <NavLink
                                 to="/admin-control"
@@ -172,7 +197,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                 }
                             >
                                 <SimulatorIcon />
-                                <span>Control Center</span>
+                                <span>Control Hub</span>
                             </NavLink>
                             <NavLink
                                 to="/admin-commissions"
@@ -181,7 +206,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                 }
                             >
                                 <AmbassadorIcon />
-                                <span>Commissions &amp; Payouts</span>
+                                <span>Users &amp; Outreach</span>
                             </NavLink>
                             <NavLink
                                 to="/admin-activity"
@@ -189,9 +214,27 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                     `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${isActive ? "bg-brand-100 text-brand-900" : "text-brand-800 bg-brand-50/70 hover:bg-brand-100"}`
                                 }
                             >
-                                <BellIcon />
-                                <span>Student Activity</span>
+                                <AnalyticsIcon />
+                                <span>App Installs &amp; Activity</span>
                             </NavLink>
+                            <NavLink
+                                to="/admin-notifications"
+                                className={({ isActive }) =>
+                                    `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${isActive ? "bg-brand-100 text-brand-900" : "text-brand-800 bg-brand-50/70 hover:bg-brand-100"}`
+                                }
+                            >
+                                <BellIcon />
+                                <span>Broadcasts &amp; Feedback</span>
+                            </NavLink>
+                            <a
+                                href="https://nursifygh-api.onrender.com/admin/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 transition-colors"
+                            >
+                                <LibraryIcon />
+                                <span>Django Admin ↗</span>
+                            </a>
                         </div>
                     )}
                 </nav>
@@ -235,6 +278,84 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <div className="lg:pl-60 print:pl-0">
                 {/* HEADER - HIDDEN ON PRINT */}
                 <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur-sm border-b border-border print:hidden">
+                    {isStaff && (
+                        <div className="bg-slate-900 text-white border-b border-emerald-500/30 px-2.5 py-1.5 sm:px-4 lg:px-8">
+                            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-bold whitespace-nowrap">
+                                <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 shrink-0">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                                    Admin
+                                </span>
+                                <Link
+                                    to="/admin-control"
+                                    className={`rounded-lg px-2.5 py-1 transition-colors ${
+                                        location.pathname.startsWith("/admin-control")
+                                            ? "bg-amber-400 text-slate-950 font-extrabold"
+                                            : "bg-white/10 text-slate-100 hover:bg-white/20"
+                                    }`}
+                                >
+                                    Control Hub
+                                </Link>
+                                <Link
+                                    to="/admin-commissions"
+                                    className={`rounded-lg px-2.5 py-1 transition-colors ${
+                                        location.pathname.startsWith("/admin-commissions")
+                                            ? "bg-amber-400 text-slate-950 font-extrabold"
+                                            : "bg-white/10 text-slate-100 hover:bg-white/20"
+                                    }`}
+                                >
+                                    Users &amp; Outreach
+                                    {(adminNavBadges?.pendingPayments ?? 0) > 0 && (
+                                        <span className="ml-1.5 inline-flex items-center justify-center rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] font-black text-white">
+                                            {adminNavBadges!.pendingPayments}
+                                        </span>
+                                    )}
+                                </Link>
+                                <Link
+                                    to="/admin-activity"
+                                    className={`rounded-lg px-2.5 py-1 transition-colors ${
+                                        location.pathname.startsWith("/admin-activity")
+                                            ? "bg-amber-400 text-slate-950 font-extrabold"
+                                            : "bg-white/10 text-slate-100 hover:bg-white/20"
+                                    }`}
+                                >
+                                    App Installs &amp; Activity
+                                </Link>
+                                <Link
+                                    to="/admin-notifications"
+                                    className={`rounded-lg px-2.5 py-1 transition-colors ${
+                                        location.pathname.startsWith("/admin-notifications")
+                                            ? "bg-amber-400 text-slate-950 font-extrabold"
+                                            : "bg-white/10 text-slate-100 hover:bg-white/20"
+                                    }`}
+                                >
+                                    Broadcasts &amp; Feedback
+                                    {(adminNavBadges?.openFeedback ?? 0) > 0 && (
+                                        <span className="ml-1.5 inline-flex items-center justify-center rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] font-black text-white">
+                                            {adminNavBadges!.openFeedback}
+                                        </span>
+                                    )}
+                                </Link>
+                                <a
+                                    href="https://nursifygh-api.onrender.com/admin/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="rounded-lg bg-white/10 text-emerald-200 hover:bg-white/20 px-2.5 py-1 transition-colors"
+                                >
+                                    Django Admin ↗
+                                </a>
+                                <Link
+                                    to="/dashboard"
+                                    className={`ml-auto rounded-lg px-2.5 py-1 transition-colors ${
+                                        !location.pathname.startsWith("/admin-")
+                                            ? "bg-emerald-500 text-slate-950 font-extrabold"
+                                            : "border border-white/20 text-slate-200 hover:bg-white/10"
+                                    }`}
+                                >
+                                    Student View
+                                </Link>
+                            </div>
+                        </div>
+                    )}
                     <div className="flex items-center justify-between gap-1.5 px-2.5 py-2.5 sm:px-4 sm:py-3 lg:px-8 lg:py-4">
                         <div className="lg:hidden shrink-0">
                             <Link to="/dashboard" aria-label="Dashboard">

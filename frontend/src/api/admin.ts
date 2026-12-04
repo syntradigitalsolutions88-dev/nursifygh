@@ -8,6 +8,7 @@ export interface BroadcastItem {
     target_program: string
     target_level: number | null
     target_paid_only: boolean
+    target_uninstalled_only?: boolean
     action_url: string
     action_label: string
     is_active: boolean
