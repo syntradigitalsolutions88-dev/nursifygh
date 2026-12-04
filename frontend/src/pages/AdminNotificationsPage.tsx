@@ -323,6 +323,14 @@ export default function AdminNotificationsPage() {
     }
   }
 
+    const filteredFeedback = (feedbackList || []).filter((fb) => {
+        if (feedbackStatusFilter === "resolved" && !isFeedbackResolved(fb)) return false
+        if (feedbackStatusFilter === "unresolved" && isFeedbackResolved(fb)) return false
+        if (selectedFeedbackOnly && !selectedFeedbackIds.includes(fb.id)) return false
+        return true
+    })
+
+
   return (
     <AppShell>
       <div className="max-w-6xl mx-auto px-4 py-6 space-y-6">
@@ -546,7 +554,7 @@ export default function AdminNotificationsPage() {
           </div>
         ) : (
           <div className="space-y-4">
-                        <div className="mb-2.5 flex flex-wrap items-center gap-1.5 text-xs">
+<div className="mb-2.5 flex flex-wrap items-center gap-1.5 text-xs">
               {(
                 [
                   { id: "all", label: `All (${(feedbackList || []).length})` },
@@ -577,15 +585,19 @@ export default function AdminNotificationsPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    const visibleIds = (feedbackList || []).map((x) => x.id).filter(Boolean)
+                    const visibleIds = filteredFeedback.map((x) => x.id).filter(Boolean)
                     const allChecked = visibleIds.length > 0 && visibleIds.every((id) => selectedFeedbackIds.includes(id))
-                    setSelectedFeedbackIds(allChecked ? [] : visibleIds)
+                    if (allChecked) {
+                      setSelectedFeedbackIds((prev) => prev.filter((id) => !visibleIds.includes(id)))
+                    } else {
+                      setSelectedFeedbackIds((prev) => Array.from(new Set([...prev, ...visibleIds])))
+                    }
                   }}
                   className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold text-slate-800 hover:bg-slate-100"
                 >
-                  {(feedbackList || []).length > 0 && (feedbackList || []).every((x) => selectedFeedbackIds.includes(x.id))
-                    ? "Unselect All"
-                    : `Select All (${(feedbackList || []).length})`}
+                  {filteredFeedback.length > 0 && filteredFeedback.every((x) => selectedFeedbackIds.includes(x.id))
+                    ? `Unselect All (${filteredFeedback.length})`
+                    : `Select All (${filteredFeedback.length})`}
                 </button>
                 {selectedFeedbackIds.length > 0 && (
                   <>
@@ -644,12 +656,7 @@ export default function AdminNotificationsPage() {
             {feedbackList.length === 0 ? (
               <div className="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-500">No student feedback yet.</div>
             ) : (
-              feedbackList.filter((fb) => {
-                if (feedbackStatusFilter === "resolved" && !isFeedbackResolved(fb)) return false
-                if (feedbackStatusFilter === "unresolved" && isFeedbackResolved(fb)) return false
-                if (selectedFeedbackOnly && !selectedFeedbackIds.includes(fb.id)) return false
-                return true
-              }).map((fb) => (
+              filteredFeedback.map((fb) => (
                 <div key={fb.id} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
                   <input
                     type="checkbox"
