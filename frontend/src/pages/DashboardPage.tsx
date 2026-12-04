@@ -374,28 +374,33 @@ export default function DashboardPage() {
                         const expiry = new Date(user.subscription_expires_at)
                         const msLeft = expiry.getTime() - Date.now()
                         const daysLeft = Math.floor(msLeft / (1000 * 60 * 60 * 24))
+                        const isTrial = !user.has_paid
 
-                        if (daysLeft <= 7 && msLeft > 0) {
+                        if (msLeft > 0 && (daysLeft <= 7 || isTrial)) {
                             const countdownText = getCountdownText(msLeft)
                             const isUrgent = daysLeft < 1
-                            const isTrial = !user.has_paid
+                            const isEndingSoon = daysLeft <= 7
 
                             return (
                                 <div
-                                    className={`rounded-xl border p-4 flex items-center justify-between gap-3 ${
+                                    className={`rounded-xl border p-4 flex flex-wrap items-center justify-between gap-3 ${
                                         isUrgent
                                             ? "border-red-200 bg-red-50 text-red-900"
-                                            : "border-amber-200 bg-amber-50 text-amber-950"
+                                            : isEndingSoon
+                                              ? "border-amber-200 bg-amber-50 text-amber-950"
+                                              : "border-brand-200 bg-brand-50/70 text-brand-950"
                                     }`}
                                 >
                                     <div className="text-sm">
                                         <p className="font-bold">
                                             {isTrial
-                                                ? `Free trial ends in ${countdownText}`
+                                                ? `Free trial active · ${countdownText} left`
                                                 : `Semester Pass — ${countdownText} left`}
                                         </p>
-                                        <p className="opacity-85">
-                                            120 full days of access for GHS 30.
+                                        <p className="text-xs sm:text-sm opacity-85">
+                                            {isTrial
+                                                ? "Upgrade anytime for GHS 30 — 120 full days stack on top of your remaining trial."
+                                                : "Renew now for GHS 30 to extend your Semester Pass by 120 days."}
                                         </p>
                                     </div>
                                     <Link to="/subscribe" className="shrink-0">
@@ -404,10 +409,12 @@ export default function DashboardPage() {
                                             className={`!text-white ${
                                                 isUrgent
                                                     ? "!bg-red-600 hover:!bg-red-700"
-                                                    : "!bg-amber-600 hover:!bg-amber-700"
+                                                    : isEndingSoon
+                                                      ? "!bg-amber-600 hover:!bg-amber-700"
+                                                      : "!bg-brand-700 hover:!bg-brand-800"
                                             }`}
                                         >
-                                            {isTrial ? "Activate" : "Renew"}
+                                            {isTrial ? "Activate Pass →" : "Renew →"}
                                         </Button>
                                     </Link>
                                 </div>
