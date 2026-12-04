@@ -782,9 +782,10 @@ export default function DashboardPage() {
                                     {history.slice(0, 2).map((attempt) => {
                                         const passed = parseFloat(attempt.score_percentage) >= 50
                                         return (
-                                            <div
+                                            <Link
                                                 key={attempt.id}
-                                                className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3"
+                                                to={`/quizzes/results/${attempt.id}`}
+                                                className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors"
                                             >
                                                 <div className="min-w-0">
                                                     <p className="text-base font-bold text-slate-900 truncate">
@@ -807,7 +808,7 @@ export default function DashboardPage() {
                                                 >
                                                     {attempt.score_percentage}%
                                                 </span>
-                                            </div>
+                                            </Link>
                                         )
                                     })}
                                 </div>

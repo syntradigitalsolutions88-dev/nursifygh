@@ -22,7 +22,28 @@ interface QuizAttemptItem {
     score?: number
     total?: number
     percentage?: number
+    score_percentage?: string | number
+    correct_answers?: number
+    total_questions?: number
+    started_at?: string
+    completed_at?: string
     created_at?: string
+}
+
+function resolveAttemptPct(item: QuizAttemptItem): number | null {
+    if (item.score_percentage !== undefined && item.score_percentage !== null && item.score_percentage !== "") {
+        const parsed = Number(item.score_percentage)
+        if (!Number.isNaN(parsed)) return Math.round(parsed)
+    }
+    if (typeof item.percentage === "number" && !Number.isNaN(item.percentage)) {
+        return Math.round(item.percentage)
+    }
+    const correct = typeof item.correct_answers === "number" ? item.correct_answers : item.score
+    const total = typeof item.total_questions === "number" ? item.total_questions : item.total
+    if (typeof correct === "number" && typeof total === "number" && total > 0) {
+        return Math.round((correct / total) * 100)
+    }
+    return null
 }
 
 interface RevisionStats {
@@ -80,13 +101,7 @@ export default function AnalyticsPage() {
 
     const summary = useMemo(() => {
         const percentages = history
-            .map((item) => {
-                if (typeof item.percentage === "number") return item.percentage
-                if (typeof item.score === "number" && typeof item.total === "number" && item.total > 0) {
-                    return Math.round((item.score / item.total) * 100)
-                }
-                return null
-            })
+            .map((item) => resolveAttemptPct(item))
             .filter((v): v is number => v !== null)
 
         const avgScore =
@@ -204,23 +219,19 @@ export default function AnalyticsPage() {
                     ) : (
                         <div className="divide-y divide-border">
                             {history.slice(0, 8).map((item, idx) => {
-                                const pct =
-                                    typeof item.percentage === "number"
-                                        ? item.percentage
-                                        : typeof item.score === "number" && typeof item.total === "number" && item.total > 0
-                                        ? Math.round((item.score / item.total) * 100)
-                                        : 0
-                                return (
-                                    <div key={item.id ?? idx} className="py-3 flex items-center justify-between gap-3">
-                                        <div>
-                                            <p className="text-sm font-medium text-on-surface">
+                                const pct = resolveAttemptPct(item) ?? 0
+                                const rawDate = item.completed_at || item.started_at || item.created_at
+                                const rowBody = (
+                                    <>
+                                        <div className="min-w-0">
+                                            <p className="text-sm font-medium text-on-surface truncate">
                                                 {item.course_title || item.course_code || "Assessment Attempt"}
                                             </p>
-                                            {item.created_at && (
+                                            {rawDate && (
                                                 <p className="text-xs text-on-surface-muted">
-                                                    {Number.isNaN(new Date(item.created_at).getTime())
-                                                        ? item.created_at
-                                                        : new Date(item.created_at).toLocaleDateString("en-GB", {
+                                                    {Number.isNaN(new Date(rawDate).getTime())
+                                                        ? rawDate
+                                                        : new Date(rawDate).toLocaleDateString("en-GB", {
                                                               day: "numeric",
                                                               month: "short",
                                                               year: "numeric",
@@ -228,7 +239,23 @@ export default function AnalyticsPage() {
                                                 </p>
                                             )}
                                         </div>
-                                        <Badge variant={pct >= 70 ? "success" : "warning"}>{pct}%</Badge>
+                                        <div className="flex items-center gap-2 shrink-0">
+                                            <Badge variant={pct >= 70 ? "success" : "warning"}>{pct}%</Badge>
+                                            {item.id && <span className="text-xs font-semibold text-brand-700">Review →</span>}
+                                        </div>
+                                    </>
+                                )
+                                return item.id ? (
+                                    <Link
+                                        key={item.id}
+                                        to={`/quizzes/results/${item.id}`}
+                                        className="py-3 px-2 -mx-2 rounded-lg flex items-center justify-between gap-3 hover:bg-gray-50 transition-colors"
+                                    >
+                                        {rowBody}
+                                    </Link>
+                                ) : (
+                                    <div key={idx} className="py-3 flex items-center justify-between gap-3">
+                                        {rowBody}
                                     </div>
                                 )
                             })}
