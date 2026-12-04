@@ -90,6 +90,27 @@ class User(AbstractBaseUser, PermissionsMixin):
         _("referred by code"), max_length=20, blank=True, null=True, db_index=True,
         help_text=_("The referral code used by this student during signup."),
     )
+    momo_network = models.CharField(
+        _("MoMo network"),
+        max_length=30,
+        blank=True,
+        default="",
+        help_text=_("Mobile Money network provider (e.g. MTN MoMo, Telecel Cash, AT Money)."),
+    )
+    momo_number = models.CharField(
+        _("MoMo phone number"),
+        max_length=25,
+        blank=True,
+        default="",
+        help_text=_("Mobile Money wallet number for ambassador commission payouts."),
+    )
+    momo_name = models.CharField(
+        _("MoMo registered name"),
+        max_length=150,
+        blank=True,
+        default="",
+        help_text=_("Exact account name registered on the Mobile Money wallet."),
+    )
 
     is_active = models.BooleanField(_("active"), default=True)
     is_staff = models.BooleanField(_("staff status"), default=False)

@@ -659,6 +659,10 @@ class AmbassadorStatsView(APIView):
 
         return Response({
             "referral_code": user.referral_code,
+            "phone_number": user.phone_number or "",
+            "momo_network": user.momo_network or "",
+            "momo_number": user.momo_number or "",
+            "momo_name": user.momo_name or "",
             "total_earned": str(total_earned),
             "pending_payout": str(pending_payout),
             "paid_out": str(paid_out),
@@ -670,6 +674,46 @@ class AmbassadorStatsView(APIView):
             "cleared_amount": str(cleared_amount),
             "next_payout_date": payout_date,
             "recent": recent,
+        })
+
+    def patch(self, request):
+        return self._save_payout_details(request)
+
+    def post(self, request):
+        return self._save_payout_details(request)
+
+    def _save_payout_details(self, request):
+        user = request.user
+        if not user.is_ambassador:
+            return Response({"error": "Not an ambassador"}, status=403)
+
+        data = request.data or {}
+        momo_network = str(data.get("momo_network") or "").strip()[:30]
+        momo_number = str(data.get("momo_number") or "").strip()[:25]
+        momo_name = str(data.get("momo_name") or "").strip()[:150]
+
+        digits = "".join(ch for ch in momo_number if ch.isdigit())
+        if len(digits) < 9:
+            return Response(
+                {"error": "Enter a valid Mobile Money phone number (e.g. 024XXXXXXX)."},
+                status=400,
+            )
+        if len(momo_name) < 2:
+            return Response(
+                {"error": "Enter the full registered name on the Mobile Money account."},
+                status=400,
+            )
+
+        user.momo_network = momo_network or "MTN MoMo"
+        user.momo_number = momo_number
+        user.momo_name = momo_name
+        user.save(update_fields=["momo_network", "momo_number", "momo_name"])
+
+        return Response({
+            "detail": "Mobile Money payout details saved successfully!",
+            "momo_network": user.momo_network,
+            "momo_number": user.momo_number,
+            "momo_name": user.momo_name,
         })
 
 class BecomeAmbassadorView(APIView):
@@ -776,6 +820,9 @@ class AdminCommissionsOverviewView(APIView):
                 "full_name": amb.full_name,
                 "email": amb.email,
                 "phone_number": amb.phone_number or "",
+                "momo_network": amb.momo_network or "",
+                "momo_number": amb.momo_number or "",
+                "momo_name": amb.momo_name or "",
                 "referral_code": amb.referral_code or "",
                 "total_referrals": refs.count(),
                 "paid_referrals": refs.filter(has_paid=True).count(),
@@ -800,6 +847,9 @@ class AdminCommissionsOverviewView(APIView):
                 "ambassador_name": amb.full_name if amb else "Unassigned / Code",
                 "ambassador_email": amb.email if amb else "",
                 "ambassador_phone": amb.phone_number if amb else "",
+                "ambassador_momo_network": amb.momo_network if amb else "",
+                "ambassador_momo_number": amb.momo_number if amb else "",
+                "ambassador_momo_name": amb.momo_name if amb else "",
                 "commission_amount": str(comm.amount_ghs) if comm else "0.00",
                 "is_paid_out": comm.is_paid_out if comm else False,
             })
@@ -844,6 +894,9 @@ class AdminCommissionsOverviewView(APIView):
                 "is_ambassador": bool(u.is_ambassador),
                 "referral_code": u.referral_code or "",
                 "referred_by": u.referred_by or "",
+                "momo_network": u.momo_network or "",
+                "momo_number": u.momo_number or "",
+                "momo_name": u.momo_name or "",
                 "is_staff": bool(u.is_staff or u.is_superuser),
                 "date_joined": (getattr(u, "date_joined", None) or getattr(u, "created_at", None) or now).isoformat(),
             }

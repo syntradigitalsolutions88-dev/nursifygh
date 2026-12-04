@@ -28,6 +28,9 @@ export interface User {
     is_ambassador: boolean
     referral_code: string | null
     referred_by: string | null
+    momo_network?: string
+    momo_number?: string
+    momo_name?: string
 }
 
 export interface LoginRequest {
@@ -307,6 +310,10 @@ export interface InitiateCheckoutRequest {
 // ---------------------------------------------------------------------------
 export interface AmbassadorStats {
     referral_code: string
+    phone_number?: string
+    momo_network?: string
+    momo_number?: string
+    momo_name?: string
     total_earned: string
     pending_payout: string
     paid_out: string

@@ -70,14 +70,14 @@ class UserAdmin(BaseUserAdmin):
     list_display = (
         "email", "full_name", "phone_number", "level",
         "access_status", "expiry_date_display", "quick_controls",
-        "has_paid", "is_ambassador", "referral_code", "referred_by",
+        "has_paid", "is_ambassador", "referral_code", "momo_details_display", "referred_by",
         "unpaid_commission_display", "is_active",
     )
     list_filter = (
         ExpiryWindowFilter, "has_paid", "is_subscribed", "is_ambassador",
         "level", "program", "is_active", "is_staff",
     )
-    search_fields = ("email", "full_name", "phone_number", "institution", "referral_code", "referred_by")
+    search_fields = ("email", "full_name", "phone_number", "momo_number", "momo_name", "institution", "referral_code", "referred_by")
     readonly_fields = ("id", "date_joined", "last_login")
 
     fieldsets = (
@@ -88,7 +88,7 @@ class UserAdmin(BaseUserAdmin):
             "fields": ("is_subscribed", "has_paid", "subscription_expires_at", "last_payment_reference"),
             "description": "Students auto-start with a 3-day trial. Approve payments via Payment Transactions.",
         }),
-        (_("Ambassador Program"), {"fields": ("is_ambassador", "referral_code", "referred_by")}),
+        (_("Ambassador Program"), {"fields": ("is_ambassador", "referral_code", "referred_by", "momo_network", "momo_number", "momo_name")}),
         (_("Permissions"), {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")}),
         (_("Important dates"), {"fields": ("last_login", "date_joined")}),
     )
@@ -103,6 +103,16 @@ class UserAdmin(BaseUserAdmin):
             unpaid_total=Sum("commissions__amount_ghs", filter=Q(commissions__is_paid_out=False)),
             total_commissions_count=Count("commissions"),
         )
+
+    @admin.display(description="MoMo Payout Details")
+    def momo_details_display(self, obj):
+        if obj.momo_number or obj.momo_name:
+            net = f"{obj.momo_network} · " if obj.momo_network else ""
+            name = f" ({obj.momo_name})" if obj.momo_name else ""
+            return format_html('<span style="font-weight: 600; color: #065f46;">{}{}{}</span>', net, obj.momo_number or "No number", name)
+        if obj.is_ambassador:
+            return format_html('<span style="color: #b45309;">Not set (Profile: {})</span>', obj.phone_number or "—")
+        return "—"
 
     @admin.display(description="Unpaid Due (GHS)", ordering="unpaid_total")
     def unpaid_commission_display(self, obj):
@@ -311,9 +321,9 @@ class UserAdmin(BaseUserAdmin):
 
 @admin.register(AmbassadorCommission)
 class AmbassadorCommissionAdmin(admin.ModelAdmin):
-    list_display = ("ambassador_email", "ambassador_phone", "referred_student_email", "amount_ghs", "is_paid_out", "created_at", "payout_due_date")
+    list_display = ("ambassador_email", "ambassador_momo_details", "referred_student_email", "amount_ghs", "is_paid_out", "created_at", "payout_due_date")
     list_filter = ("is_paid_out", "created_at")
-    search_fields = ("ambassador__email", "ambassador__full_name", "ambassador__phone_number", "ambassador__referral_code", "referred_student__email")
+    search_fields = ("ambassador__email", "ambassador__full_name", "ambassador__phone_number", "ambassador__momo_number", "ambassador__momo_name", "ambassador__referral_code", "referred_student__email")
     list_editable = ("is_paid_out",)
     readonly_fields = ("ambassador", "referred_student", "amount_ghs", "created_at", "payout_due_date")
     date_hierarchy = "created_at"
@@ -323,9 +333,14 @@ class AmbassadorCommissionAdmin(admin.ModelAdmin):
     def ambassador_email(self, obj):
         return obj.ambassador.email
 
-    @admin.display(description="MoMo / Phone", ordering="ambassador__phone_number")
-    def ambassador_phone(self, obj):
-        return obj.ambassador.phone_number or "—"
+    @admin.display(description="MoMo Payout Details", ordering="ambassador__momo_number")
+    def ambassador_momo_details(self, obj):
+        amb = obj.ambassador
+        if amb.momo_number or amb.momo_name:
+            net = f"{amb.momo_network} · " if amb.momo_network else ""
+            name = f" — {amb.momo_name}" if amb.momo_name else ""
+            return f"{net}{amb.momo_number or 'No number'}{name}"
+        return f"Profile phone: {amb.phone_number}" if amb.phone_number else "Not set"
 
     @admin.display(description="Referred Student", ordering="referred_student__email")
     def referred_student_email(self, obj):

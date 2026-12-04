@@ -24,6 +24,9 @@ export default function AmbassadorPage() {
     const [filter, setFilter] = useState<ReferralFilter>("ALL")
     const [searchQuery, setSearchQuery] = useState("")
     const [payoutRequested, setPayoutRequested] = useState(false)
+    const [momoNetwork, setMomoNetwork] = useState("MTN MoMo")
+    const [momoNumber, setMomoNumber] = useState("")
+    const [momoName, setMomoName] = useState("")
     const [simReferrals, setSimReferrals] = useState(10)
     const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
 
@@ -64,6 +67,36 @@ export default function AmbassadorPage() {
             showToast(`Ambassador activated! Your referral code is ${data.code}`)
         },
         onError: () => showToast("Failed to activate ambassador account.", "error"),
+    })
+
+    useEffect(() => {
+        if (!stats) return
+        if (stats.momo_network) setMomoNetwork(stats.momo_network)
+        if (stats.momo_number) setMomoNumber(stats.momo_number)
+        if (stats.momo_name) setMomoName(stats.momo_name)
+    }, [stats])
+
+    const saveMomoMutation = useMutation({
+        mutationFn: async () => {
+            const res = await api.patch("/accounts/ambassador/stats/", {
+                momo_network: momoNetwork,
+                momo_number: momoNumber.trim(),
+                momo_name: momoName.trim(),
+            })
+            return res.data as { detail: string; momo_network: string; momo_number: string; momo_name: string }
+        },
+        onSuccess: async (resData) => {
+            await refreshUser()
+            queryClient.invalidateQueries({ queryKey: ["ambassador-stats"] })
+            showToast(resData.detail || "Mobile Money payout details saved!")
+        },
+        onError: (err: unknown) => {
+            const msg =
+                (err as { response?: { data?: { error?: string; detail?: string } } })?.response?.data?.error ||
+                (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail ||
+                "Please enter both a valid MoMo number and registered MoMo account name."
+            showToast(msg, "error")
+        },
     })
 
     const referralLink = useMemo(() => {
@@ -394,6 +427,107 @@ export default function AmbassadorPage() {
                             <StatCard label="Paid Out (MoMo)" value={`GHS ${paidOut.toFixed(2)}`} accent="slate" />
                         </div>
 
+                        {/* Mobile Money Payout Details Form */}
+                        <div className="rounded-2xl border border-emerald-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                                <div>
+                                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">
+                                        Commission Payout Account
+                                    </span>
+                                    <h2 className="text-base sm:text-lg font-bold text-slate-900 mt-0.5">
+                                        Mobile Money (MoMo) Payout Details
+                                    </h2>
+                                    <p className="text-xs text-slate-600 mt-0.5">
+                                        Enter your exact MoMo number and registered account name so admin can send your commission directly without delays.
+                                    </p>
+                                </div>
+                                {stats.momo_number && stats.momo_name ? (
+                                    <span className="inline-flex items-center rounded-full bg-emerald-100 border border-emerald-300 px-3 py-1 text-xs font-bold text-emerald-900 self-start sm:self-center">
+                                        Saved: {stats.momo_network || "MoMo"} · {stats.momo_number}
+                                    </span>
+                                ) : (
+                                    <span className="inline-flex items-center rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-bold text-amber-900 self-start sm:self-center">
+                                        Action Needed: Add MoMo Details
+                                    </span>
+                                )}
+                            </div>
+
+                            <form
+                                onSubmit={(e) => {
+                                    e.preventDefault()
+                                    saveMomoMutation.mutate()
+                                }}
+                                className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end"
+                            >
+                                <div className="sm:col-span-3">
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Network
+                                    </label>
+                                    <select
+                                        value={momoNetwork}
+                                        onChange={(e) => setMomoNetwork(e.target.value)}
+                                        className="w-full h-10 rounded-xl border border-slate-300 bg-white px-3 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-emerald-600"
+                                    >
+                                        <option value="MTN MoMo">MTN MoMo</option>
+                                        <option value="Telecel Cash">Telecel Cash</option>
+                                        <option value="AT Money">AT Money</option>
+                                    </select>
+                                </div>
+
+                                <div className="sm:col-span-4">
+                                    <div className="flex items-center justify-between mb-1">
+                                        <label className="block text-xs font-bold text-slate-700">
+                                            MoMo Phone Number
+                                        </label>
+                                        {user?.phone_number && momoNumber !== user.phone_number && (
+                                            <button
+                                                type="button"
+                                                onClick={() => setMomoNumber(user.phone_number || "")}
+                                                className="text-[11px] font-bold text-emerald-700 hover:underline"
+                                            >
+                                                Use profile phone
+                                            </button>
+                                        )}
+                                    </div>
+                                    <input
+                                        type="tel"
+                                        required
+                                        value={momoNumber}
+                                        onChange={(e) => setMomoNumber(e.target.value)}
+                                        placeholder="e.g. 024XXXXXXX"
+                                        className="w-full h-10 rounded-xl border border-slate-300 bg-white px-3 text-xs sm:text-sm font-mono text-slate-900 focus:outline-none focus:border-emerald-600"
+                                    />
+                                </div>
+
+                                <div className="sm:col-span-5">
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Registered MoMo Account Name
+                                    </label>
+                                    <input
+                                        type="text"
+                                        required
+                                        value={momoName}
+                                        onChange={(e) => setMomoName(e.target.value)}
+                                        placeholder="Exact name shown on MoMo prompt"
+                                        className="w-full h-10 rounded-xl border border-slate-300 bg-white px-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-emerald-600"
+                                    />
+                                </div>
+
+                                <div className="sm:col-span-12 flex flex-wrap items-center justify-between gap-2 pt-1">
+                                    <p className="text-[11px] text-slate-500">
+                                        Double-check spelling so your MoMo name matches before admin transfers your payout.
+                                    </p>
+                                    <button
+                                        type="submit"
+                                        disabled={saveMomoMutation.isPending}
+                                        className="rounded-xl bg-emerald-800 hover:bg-emerald-900 px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
+                                    >
+                                        {saveMomoMutation.isPending ? "Saving..." : "Save MoMo Details"}
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
                         <div className="rounded-2xl border border-amber-300 bg-amber-50/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div className="text-xs sm:text-sm text-amber-950">
                                 <strong>Qualifying rule:</strong> Referred students must complete a paid pass before your <strong>GHS 5.00</strong> commission is credited.
@@ -419,7 +553,7 @@ export default function AmbassadorPage() {
                                         </p>
                                         {payoutRequested && (
                                             <p className="text-xs text-emerald-950 font-semibold mt-2 bg-emerald-200/70 inline-block px-3 py-1 rounded-lg">
-                                                Payout noted for MoMo ({user?.phone_number || "profile phone"}) — admin will process and mark paid out.
+                                                Payout noted for {stats.momo_network || "MoMo"} · {stats.momo_number || user?.phone_number || "profile phone"}{stats.momo_name ? ` (${stats.momo_name})` : ""} — admin will process and mark paid out.
                                             </p>
                                         )}
                                     </div>

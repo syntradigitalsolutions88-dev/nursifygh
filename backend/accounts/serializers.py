@@ -82,6 +82,7 @@ class UserProfileSerializer(serializers.ModelSerializer):
             "has_active_subscription", "date_joined",
             "is_staff", "is_superuser",
             "is_ambassador", "referral_code", "referred_by",
+            "momo_network", "momo_number", "momo_name",
         )
         read_only_fields = (
             "id", "email", "is_subscribed", "has_paid", "is_on_trial",
