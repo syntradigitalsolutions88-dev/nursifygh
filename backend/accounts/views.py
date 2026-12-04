@@ -1681,6 +1681,43 @@ class AdminNotificationsActionView(APIView):
             BroadcastNotification.objects.filter(id=bid).delete()
             return Response({"ok": True})
 
+        if action == "send_bulk_personal":
+            raw_ids = request.data.get("user_ids") or []
+            title = (request.data.get("title") or "").strip()
+            message = (request.data.get("message") or "").strip()
+            if not raw_ids or not title or not message:
+                return Response({"error": "Select at least one student and enter a title and message."}, status=400)
+
+            try:
+                clean_ids = [int(x) for x in raw_ids]
+            except (TypeError, ValueError):
+                return Response({"error": "Invalid student IDs provided."}, status=400)
+
+            targets = list(User.objects.filter(id__in=clean_ids))
+            if not targets:
+                return Response({"error": "No matching students found."}, status=404)
+
+            ntype = request.data.get("notification_type") or "INFO"
+            act_url = request.data.get("action_url") or ""
+            act_lbl = request.data.get("action_label") or ""
+
+            notifs = []
+            for u in targets:
+                parts = (getattr(u, "full_name", "") or "").strip().split()
+                fname = parts[0] if parts else "Student"
+                notifs.append(
+                    UserNotification(
+                        user=u,
+                        title=title.replace("{first_name}", fname)[:200],
+                        message=message.replace("{first_name}", fname),
+                        notification_type=ntype,
+                        action_url=act_url,
+                        action_label=act_lbl,
+                    )
+                )
+            UserNotification.objects.bulk_create(notifs)
+            return Response({"ok": True, "sent_count": len(notifs)})
+
         if action == "send_personal":
             email = (request.data.get("email") or "").strip().lower()
             title = (request.data.get("title") or "").strip()
@@ -1693,10 +1730,13 @@ class AdminNotificationsActionView(APIView):
             except User.DoesNotExist:
                 return Response({"error": f"No user with email {email}"}, status=404)
 
+            parts = (getattr(user, "full_name", "") or "").strip().split()
+            fname = parts[0] if parts else "Student"
+
             notif = UserNotification.objects.create(
                 user=user,
-                title=title,
-                message=message,
+                title=title.replace("{first_name}", fname)[:200],
+                message=message.replace("{first_name}", fname),
                 notification_type=request.data.get("notification_type") or "INFO",
                 action_url=request.data.get("action_url") or "",
                 action_label=request.data.get("action_label") or "",

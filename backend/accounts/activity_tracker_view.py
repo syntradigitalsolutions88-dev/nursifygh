@@ -332,8 +332,52 @@ class AdminStudentActivityOverviewView(APIView):
                 "top_feature": (FEATURE_LABELS.get(top_key) or top_key.replace("_", " ").title()) if top_key else "—",
             })
 
+        student_detail = None
+        detail_id = request.query_params.get("student_id", "").strip()
+        if detail_id and ActivityLog:
+            try:
+                target_u = User.objects.filter(pk=int(detail_id)).first()
+                if target_u:
+                    u_logs = ActivityLog.objects.filter(user=target_u).order_by("-created_at")[:50]
+                    u_breakdown = []
+                    if _has_field(ActivityLog, "feature_key"):
+                        u_agg = (
+                            ActivityLog.objects.filter(user=target_u)
+                            .exclude(feature_key="")
+                            .exclude(feature_key="APP_INSTALL")
+                            .values("feature_key")
+                            .annotate(visits=Count("id"), last_visited_at=Max("created_at"))
+                            .order_by("-visits")
+                        )
+                        for r in u_agg:
+                            fk = r["feature_key"]
+                            u_breakdown.append({
+                                "feature_key": fk,
+                                "feature_label": FEATURE_LABELS.get(fk) or fk.replace("_", " ").title(),
+                                "visits": r["visits"],
+                                "last_visited_at": r["last_visited_at"],
+                            })
+                    student_detail = {
+                        "id": target_u.pk,
+                        "feature_breakdown": u_breakdown,
+                        "recent_visits": [
+                            {
+                                "id": row.pk,
+                                "action_type": row.action_type,
+                                "feature_key": getattr(row, "feature_key", "") or "",
+                                "route_path": getattr(row, "route_path", "") or "",
+                                "summary": row.summary,
+                                "created_at": row.created_at,
+                            }
+                            for row in u_logs
+                        ],
+                    }
+            except Exception:
+                student_detail = None
+
         return Response({
             "total_students": total_students_count,
+            "student_detail": student_detail,
             "installed_count": installed_count,
             "not_installed_count": not_installed_count,
             "filtered_students_count": students_qs.count(),

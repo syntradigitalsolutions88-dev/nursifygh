@@ -80,6 +80,23 @@ interface ActivityPayload {
   }[]
   login_history?: LoginRow[]
   user_actions?: ActionRow[]
+  student_detail?: {
+    id: number
+    feature_breakdown: {
+      feature_key: string
+      feature_label: string
+      visits: number
+      last_visited_at: string | null
+    }[]
+    recent_visits: {
+      id: number
+      action_type: string
+      feature_key: string
+      route_path: string
+      summary: string
+      created_at: string | null
+    }[]
+  } | null
 }
 
 export default function AdminStudentActivityPage() {
@@ -87,6 +104,19 @@ export default function AdminStudentActivityPage() {
   const [program, setProgram] = useState("")
   const [installFilter, setInstallFilter] = useState<"" | "installed" | "not_installed">("")
   const [studentSort, setStudentSort] = useState<"recent" | "most_visits" | "install_status">("recent")
+  const [selectedStudentIds, setSelectedStudentIds] = useState<number[]>([])
+  const [activeStudent, setActiveStudent] = useState<ActivityPayload["students"][number] | null>(null)
+  const [studentDetail, setStudentDetail] = useState<NonNullable<ActivityPayload["student_detail"]> | null>(null)
+  const [loadingDetail, setLoadingDetail] = useState(false)
+  const [bulkModalOpen, setBulkModalOpen] = useState(false)
+
+  const [msgType, setMsgType] = useState("INFO")
+  const [msgTitle, setMsgTitle] = useState("")
+  const [msgBody, setMsgBody] = useState("")
+  const [msgActionUrl, setMsgActionUrl] = useState("/dashboard")
+  const [msgActionLabel, setMsgActionLabel] = useState("Open App")
+  const [sendingMsg, setSendingMsg] = useState(false)
+  const [msgFeedback, setMsgFeedback] = useState("")
   const [query, setQuery] = useState("")
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
@@ -154,6 +184,147 @@ export default function AdminStudentActivityPage() {
 
   const installRate =
     data && data.total_students > 0 ? Math.round((data.installed_count / data.total_students) * 100) : 0
+
+  function normalizeGhPhoneForWa(rawPhone?: string | null): string {
+    if (!rawPhone) return ""
+    const digits = String(rawPhone).replace(/\D/g, "")
+    if (!digits) return ""
+    if (digits.startsWith("0") && digits.length === 10) return "233" + digits.slice(1)
+    if (digits.length === 9) return "233" + digits
+    return digits
+  }
+
+  function applyComposerPreset(
+    preset: "install_app" | "check_in" | "upgrade_pass" | "ambassador",
+    singleFirstName?: string
+  ) {
+    const nameToken = singleFirstName || "{first_name}"
+    const appUrl = "https://nursifygh.vercel.app"
+    setMsgFeedback("")
+    if (preset === "install_app") {
+      setMsgType("FEATURE")
+      setMsgTitle(`Install NursifyGH on Your Phone Home Screen, ${nameToken}`)
+      setMsgBody(
+        `Hi ${nameToken}! Add NursifyGH (${appUrl}) to your phone home screen for instant 1-tap access, offline revision, and lower data usage:\n` +
+        `• Android (Chrome): Tap the 3 dots (⋮) at the top right -> "Install app" or "Add to Home screen".\n` +
+        `• iPhone (Safari): Tap Share (□↑) at the bottom -> "Add to Home Screen".`
+      )
+      setMsgActionUrl("/dashboard")
+      setMsgActionLabel("Got It")
+    } else if (preset === "check_in") {
+      setMsgType("EXAM")
+      setMsgTitle(`Quick Study Check-In from NursifyGH, ${nameToken}`)
+      setMsgBody(
+        `Hi ${nameToken}! How is your revision going this week? Jump into the timed CBT Simulator, Pharmacology Dosage Drills, or AI Tutor Photo Solver on NursifyGH (${appUrl}) for 15 minutes today. Reply via Feedback anytime if you need help!`
+      )
+      setMsgActionUrl("/cbt-simulator")
+      setMsgActionLabel("Practice Now")
+    } else if (preset === "upgrade_pass") {
+      setMsgType("INFO")
+      setMsgTitle(`Unlock Full Semester Access on NursifyGH, ${nameToken}`)
+      setMsgBody(
+        `Hi ${nameToken}! Ready to unlock unlimited access to all 11,900+ past questions, full CBT mock exams, AI Tutor, and NANDA care plans? Activate your 120-day Semester Pass (GHS 30) on ${appUrl}/subscribe (MoMo line: 0556025785).`
+      )
+      setMsgActionUrl("/subscribe")
+      setMsgActionLabel("View Pass")
+    } else {
+      setMsgType("SUCCESS")
+      setMsgTitle(`Earn GHS 5.00 Per Classmate on NursifyGH, ${nameToken}`)
+      setMsgBody(
+        `Hi ${nameToken}! Join the NursifyGH Campus Ambassador Program right inside your dashboard (${appUrl}/ambassador). Share your personal referral code with classmates and earn GHS 5.00 cash per paid student!`
+      )
+      setMsgActionUrl("/ambassador")
+      setMsgActionLabel("Open Ambassador Hub")
+    }
+  }
+
+  async function openStudentDrilldown(st: ActivityPayload["students"][number]) {
+    setActiveStudent(st)
+    setStudentDetail(null)
+    setMsgFeedback("")
+    const firstName = (st.full_name || "Student").trim().split(/\s+/)[0] || "Student"
+    applyComposerPreset(st.app_installed ? "check_in" : "install_app", firstName)
+    setLoadingDetail(true)
+    try {
+      const res = await api.get("/accounts/admin/student-activity/", {
+        params: { student_id: st.id },
+      })
+      setStudentDetail(res.data?.student_detail || null)
+    } catch {
+      setStudentDetail(null)
+    } finally {
+      setLoadingDetail(false)
+    }
+  }
+
+  function openBulkComposer() {
+    if (selectedStudentIds.length === 0) return
+    const selectedObjs = sortedStudents.filter((s) => selectedStudentIds.includes(s.id))
+    const mostlyUninstalled =
+      selectedObjs.length > 0 && selectedObjs.filter((s) => !s.app_installed).length >= selectedObjs.length / 2
+    applyComposerPreset(mostlyUninstalled ? "install_app" : "check_in")
+    setBulkModalOpen(true)
+  }
+
+  async function sendInAppMessage(mode: "single" | "bulk") {
+    if (!msgTitle.trim() || !msgBody.trim()) {
+      setMsgFeedback("Please enter both a title and a message.")
+      return
+    }
+    setSendingMsg(true)
+    setMsgFeedback("")
+    try {
+      if (mode === "single" && activeStudent) {
+        await api.post("/accounts/admin/notifications-action/", {
+          action: "send_personal",
+          email: activeStudent.email,
+          title: msgTitle.trim(),
+          message: msgBody.trim(),
+          notification_type: msgType,
+          action_url: msgActionUrl.trim(),
+          action_label: msgActionLabel.trim(),
+        })
+        setMsgFeedback(`In-app notification delivered to ${activeStudent.full_name || activeStudent.email}!`)
+      } else if (mode === "bulk" && selectedStudentIds.length > 0) {
+        const res = await api.post("/accounts/admin/notifications-action/", {
+          action: "send_bulk_personal",
+          user_ids: selectedStudentIds,
+          title: msgTitle.trim(),
+          message: msgBody.trim(),
+          notification_type: msgType,
+          action_url: msgActionUrl.trim(),
+          action_label: msgActionLabel.trim(),
+        })
+        const count = res.data?.sent_count ?? selectedStudentIds.length
+        setMsgFeedback(`In-app notification delivered to ${count} selected student(s)!`)
+      }
+    } catch (err: any) {
+      setMsgFeedback(err?.response?.data?.error || "Could not send notification. Please try again.")
+    } finally {
+      setSendingMsg(false)
+    }
+  }
+
+  function toggleStudentSelect(id: number) {
+    setSelectedStudentIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+  }
+
+  function copySelectedContacts(kind: "phones" | "emails") {
+    const chosen = sortedStudents.filter((s) => selectedStudentIds.includes(s.id))
+    const list = Array.from(
+      new Set(
+        chosen
+          .map((s) => (kind === "phones" ? s.phone_number : s.email).trim())
+          .filter(Boolean)
+      )
+    )
+    if (list.length === 0) {
+      alert(`No ${kind} available for the selected students.`)
+      return
+    }
+    navigator.clipboard.writeText(list.join(", "))
+    alert(`Copied ${list.length} ${kind} to clipboard!`)
+  }
 
   function exportActivityCsv() {
     if (!data?.students?.length) return
@@ -405,12 +576,17 @@ export default function AdminStudentActivityPage() {
               )}
             </div>
 
-            {/* Registered Students with App Install Status & Top Feature */}
+            {/* Registered Students with App Install Status, Multi-Select & Drilldown */}
             <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
               <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-slate-900">
-                  Students — App Install Status &amp; Feature Activity ({data.filtered_students_count})
-                </span>
+                <div>
+                  <span className="font-semibold text-slate-900">
+                    Students — App Install Status &amp; Feature Activity ({data.filtered_students_count})
+                  </span>
+                  <p className="text-[11px] text-slate-500">
+                    Click any student to see every feature they visited &amp; send a message, or tick checkboxes to message multiple students.
+                  </p>
+                </div>
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <div className="inline-flex items-center gap-1 rounded-lg bg-slate-100 p-0.5">
                     <span className="px-2 text-[11px] font-semibold text-slate-500">Sort:</span>
@@ -436,87 +612,224 @@ export default function AdminStudentActivityPage() {
                     ))}
                   </div>
                   <div className="flex items-center gap-1.5">
-                  {(
-                    [
-                      ["", "All"],
-                      ["installed", `Installed (${data.installed_count})`],
-                      ["not_installed", `Not Installed (${data.not_installed_count})`],
-                    ] as const
-                  ).map(([val, lbl]) => (
-                    <button
-                      key={val}
-                      type="button"
-                      onClick={() => {
-                        setInstallFilter(val)
-                        loadActivity(program, query, val)
-                      }}
-                      className={`rounded-lg px-2.5 py-1 font-bold ${
-                        installFilter === val ? "bg-brand-700 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                      }`}
-                    >
-                      {lbl}
-                    </button>
-                  ))}
+                    {(
+                      [
+                        ["", "All"],
+                        ["installed", `Installed (${data.installed_count})`],
+                        ["not_installed", `Not Installed (${data.not_installed_count})`],
+                      ] as const
+                    ).map(([val, lbl]) => (
+                      <button
+                        key={val}
+                        type="button"
+                        onClick={() => {
+                          setInstallFilter(val)
+                          loadActivity(program, query, val)
+                        }}
+                        className={`rounded-lg px-2.5 py-1 font-bold ${
+                          installFilter === val ? "bg-brand-700 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                        }`}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
                   </div>
                 </div>
               </div>
+
+              {/* Quick Multi-Select & Bulk Outreach Bar */}
+              <div className="px-4 py-2.5 bg-slate-50/90 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const allVisibleIds = sortedStudents.map((s) => s.id)
+                      const allSelected =
+                        allVisibleIds.length > 0 && allVisibleIds.every((id) => selectedStudentIds.includes(id))
+                      setSelectedStudentIds(allSelected ? [] : allVisibleIds)
+                    }}
+                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold text-slate-800 hover:bg-slate-100"
+                  >
+                    {sortedStudents.length > 0 && sortedStudents.every((s) => selectedStudentIds.includes(s.id))
+                      ? "Deselect All"
+                      : `Select All (${sortedStudents.length})`}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedStudentIds(sortedStudents.filter((s) => !s.app_installed).map((s) => s.id))
+                    }
+                    className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 font-bold text-amber-950 hover:bg-amber-100"
+                  >
+                    Select Not Installed ({sortedStudents.filter((s) => !s.app_installed).length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedStudentIds(sortedStudents.filter((s) => !s.has_paid).map((s) => s.id))
+                    }
+                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100"
+                  >
+                    Select Free / Trial ({sortedStudents.filter((s) => !s.has_paid).length})
+                  </button>
+                  {selectedStudentIds.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedStudentIds([])}
+                      className="rounded-lg px-2 py-1 font-semibold text-slate-500 hover:text-slate-900"
+                    >
+                      Clear ({selectedStudentIds.length})
+                    </button>
+                  )}
+                </div>
+
+                {selectedStudentIds.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-extrabold text-brand-800 mr-1">
+                      {selectedStudentIds.length} selected:
+                    </span>
+                    <button
+                      type="button"
+                      onClick={openBulkComposer}
+                      className="rounded-lg bg-brand-700 hover:bg-brand-800 px-3 py-1.5 font-extrabold text-white shadow-2xs"
+                    >
+                      Send Message ({selectedStudentIds.length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => copySelectedContacts("phones")}
+                      className="rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 font-bold text-emerald-900"
+                    >
+                      Copy Phones
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => copySelectedContacts("emails")}
+                      className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2.5 py-1 font-bold text-slate-800"
+                    >
+                      Copy Emails
+                    </button>
+                  </div>
+                )}
+              </div>
+
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
                     <tr>
-                      <th className="py-2.5 px-4">Student</th>
-                      <th className="py-2.5 px-4">Program / Level</th>
-                      <th className="py-2.5 px-4">App Install Status</th>
-                      <th className="py-2.5 px-4">Most Visited Feature</th>
-                      <th className="py-2.5 px-4">Last Active</th>
+                      <th className="py-2.5 pl-4 pr-2 w-9">
+                        <input
+                          type="checkbox"
+                          aria-label="Select all visible students"
+                          checked={
+                            sortedStudents.length > 0 &&
+                            sortedStudents.every((s) => selectedStudentIds.includes(s.id))
+                          }
+                          onChange={(e) => {
+                            if (e.target.checked) {
+                              setSelectedStudentIds(sortedStudents.map((s) => s.id))
+                            } else {
+                              setSelectedStudentIds([])
+                            }
+                          }}
+                          className="h-4 w-4 rounded border-slate-300 text-brand-700"
+                        />
+                      </th>
+                      <th className="py-2.5 px-3">Student</th>
+                      <th className="py-2.5 px-3">Program / Level</th>
+                      <th className="py-2.5 px-3">App Install Status</th>
+                      <th className="py-2.5 px-3">Most Visited Feature</th>
+                      <th className="py-2.5 px-3">Last Active</th>
+                      <th className="py-2.5 px-4 text-right">Inspect &amp; Message</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {sortedStudents.map((st) => (
-                      <tr key={st.id} className="hover:bg-slate-50/70">
-                        <td className="py-2.5 px-4">
-                          <div className="font-medium text-slate-900">{st.full_name}</div>
-                          <div className="text-xs text-slate-500">
-                            {st.email} {st.phone_number ? `· ${st.phone_number}` : ""}
-                          </div>
-                        </td>
-                        <td className="py-2.5 px-4 text-xs">
-                          <div className="font-semibold text-slate-800">
-                            {st.program || "-"} {st.level ? `· L${st.level}` : ""}
-                          </div>
-                          <div className="text-slate-500">{st.institution || "—"}</div>
-                        </td>
-                        <td className="py-2.5 px-4">
-                          {st.app_installed ? (
-                            <div>
-                              <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-900">
-                                Installed{st.app_install_platform ? ` · ${st.app_install_platform}` : ""}
-                              </span>
-                              {st.app_installed_at && (
-                                <div className="text-[11px] text-slate-500 mt-0.5">
-                                  {new Date(st.app_installed_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
-                                </div>
-                              )}
+                    {sortedStudents.map((st) => {
+                      const isChecked = selectedStudentIds.includes(st.id)
+                      return (
+                        <tr
+                          key={st.id}
+                          onClick={() => openStudentDrilldown(st)}
+                          className={`cursor-pointer transition-colors ${
+                            isChecked ? "bg-brand-50/50 hover:bg-brand-50" : "hover:bg-slate-50/80"
+                          }`}
+                        >
+                          <td
+                            className="py-2.5 pl-4 pr-2"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                            }}
+                          >
+                            <input
+                              type="checkbox"
+                              aria-label={`Select ${st.full_name || st.email}`}
+                              checked={isChecked}
+                              onChange={() => toggleStudentSelect(st.id)}
+                              className="h-4 w-4 rounded border-slate-300 text-brand-700"
+                            />
+                          </td>
+                          <td className="py-2.5 px-3">
+                            <div className="font-semibold text-slate-900">{st.full_name}</div>
+                            <div className="text-xs text-slate-500">
+                              {st.email} {st.phone_number ? `· ${st.phone_number}` : ""}
                             </div>
-                          ) : (
-                            <span className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
-                              Not Installed (Browser)
-                            </span>
-                          )}
-                        </td>
-                        <td className="py-2.5 px-4 text-xs">
-                          <div className="font-semibold text-slate-900">{st.top_feature}</div>
-                          <div className="text-slate-500">{st.visit_count} page visits</div>
-                        </td>
-                        <td className="py-2.5 px-4 text-xs text-slate-500">
-                          {st.last_seen_at
-                            ? new Date(st.last_seen_at).toLocaleString()
-                            : st.last_login
-                              ? new Date(st.last_login).toLocaleString()
-                              : "Never"}
-                        </td>
-                      </tr>
-                    ))}
+                          </td>
+                          <td className="py-2.5 px-3 text-xs">
+                            <div className="font-semibold text-slate-800">
+                              {st.program || "-"} {st.level ? `· L${st.level}` : ""}
+                            </div>
+                            <div className="text-slate-500">{st.institution || "—"}</div>
+                          </td>
+                          <td className="py-2.5 px-3">
+                            {st.app_installed ? (
+                              <div>
+                                <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-900">
+                                  Installed{st.app_install_platform ? ` · ${st.app_install_platform}` : ""}
+                                </span>
+                                {st.app_installed_at && (
+                                  <div className="text-[11px] text-slate-500 mt-0.5">
+                                    {new Date(st.app_installed_at).toLocaleDateString("en-GB", {
+                                      day: "numeric",
+                                      month: "short",
+                                      year: "numeric",
+                                    })}
+                                  </div>
+                                )}
+                              </div>
+                            ) : (
+                              <span className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
+                                Not Installed (Browser)
+                              </span>
+                            )}
+                          </td>
+                          <td className="py-2.5 px-3 text-xs">
+                            <div className="font-semibold text-slate-900">{st.top_feature}</div>
+                            <div className="text-slate-500">{st.visit_count} page visits</div>
+                          </td>
+                          <td className="py-2.5 px-3 text-xs text-slate-500">
+                            {st.last_seen_at
+                              ? new Date(st.last_seen_at).toLocaleString()
+                              : st.last_login
+                                ? new Date(st.last_login).toLocaleString()
+                                : "Never"}
+                          </td>
+                          <td
+                            className="py-2.5 px-4 text-right"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                            }}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => openStudentDrilldown(st)}
+                              className="rounded-lg border border-brand-200 bg-brand-50 hover:bg-brand-100 px-2.5 py-1 text-xs font-bold text-brand-800"
+                            >
+                              Activity &amp; Message
+                            </button>
+                          </td>
+                        </tr>
+                      )
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -694,6 +1007,402 @@ export default function AdminStudentActivityPage() {
           </>
         ) : null}
       </div>
+
+      {/* Per-Student Activity Drilldown & Single Message Drawer */}
+      {activeStudent && (
+        <div
+          className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-[1px]"
+          onClick={() => setActiveStudent(null)}
+        >
+          <div
+            className="w-full max-w-xl bg-white h-full overflow-y-auto shadow-2xl border-l border-slate-200 p-5 sm:p-6 space-y-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-lg font-extrabold text-slate-900">
+                    {activeStudent.full_name || activeStudent.email}
+                  </h2>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                      activeStudent.app_installed
+                        ? "bg-emerald-100 text-emerald-900"
+                        : "bg-amber-100 text-amber-900"
+                    }`}
+                  >
+                    {activeStudent.app_installed
+                      ? `App Installed${activeStudent.app_install_platform ? ` · ${activeStudent.app_install_platform}` : ""}`
+                      : "Not Installed (Browser)"}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 mt-1">
+                  {activeStudent.email} {activeStudent.phone_number ? `· ${activeStudent.phone_number}` : ""}
+                </p>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  {activeStudent.program || "Program not set"} {activeStudent.level ? `· Level ${activeStudent.level}` : ""}{" "}
+                  {activeStudent.institution ? `· ${activeStudent.institution}` : ""}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveStudent(null)}
+                className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100"
+              >
+                Close ✕
+              </button>
+            </div>
+
+            {/* Feature Breakdown for this Student */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-800">
+                  Features Visited by This Student ({activeStudent.visit_count} total)
+                </h3>
+              </div>
+              {loadingDetail ? (
+                <p className="text-xs text-slate-500">Loading feature breakdown...</p>
+              ) : studentDetail && studentDetail.feature_breakdown.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {studentDetail.feature_breakdown.map((fb) => (
+                    <div
+                      key={fb.feature_key}
+                      className="rounded-lg border border-slate-200 bg-white px-3 py-2 flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-slate-900 truncate">{fb.feature_label}</div>
+                        <div className="text-[10px] text-slate-500">
+                          {fb.last_visited_at
+                            ? `Last: ${new Date(fb.last_visited_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`
+                            : ""}
+                        </div>
+                      </div>
+                      <span className="shrink-0 rounded-full bg-brand-50 px-2 py-0.5 text-xs font-extrabold text-brand-800">
+                        {fb.visits}×
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-slate-500">
+                  No feature page visits recorded for this student yet.
+                </p>
+              )}
+            </div>
+
+            {/* Direct Message Composer for this Student */}
+            <div className="rounded-xl border border-brand-200 bg-brand-50/40 p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-brand-900">
+                  Send Message to {activeStudent.full_name?.split(" ")[0] || "Student"}
+                </h3>
+                <div className="flex flex-wrap gap-1">
+                  {(
+                    [
+                      ["install_app", "Install App"],
+                      ["check_in", "Study Check-In"],
+                      ["upgrade_pass", "Semester Pass"],
+                      ["ambassador", "Ambassador"],
+                    ] as const
+                  ).map(([pKey, pLabel]) => (
+                    <button
+                      key={pKey}
+                      type="button"
+                      onClick={() =>
+                        applyComposerPreset(
+                          pKey,
+                          (activeStudent.full_name || "Student").trim().split(/\s+/)[0] || "Student"
+                        )
+                      }
+                      className="rounded-md border border-brand-200 bg-white hover:bg-brand-100 px-2 py-0.5 text-[11px] font-bold text-brand-900"
+                    >
+                      {pLabel}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <select
+                  value={msgType}
+                  onChange={(e) => setMsgType(e.target.value)}
+                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold"
+                >
+                  <option value="INFO">Info Alert</option>
+                  <option value="FEATURE">Feature / App Tip</option>
+                  <option value="EXAM">Exam Reminder</option>
+                  <option value="SUCCESS">Success / Promo</option>
+                  <option value="WARNING">Action Needed</option>
+                </select>
+                <input
+                  type="text"
+                  value={msgTitle}
+                  onChange={(e) => setMsgTitle(e.target.value)}
+                  placeholder="Notification title / subject..."
+                  className="sm:col-span-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+                />
+              </div>
+
+              <textarea
+                rows={4}
+                value={msgBody}
+                onChange={(e) => setMsgBody(e.target.value)}
+                placeholder="Write your message to this student..."
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+              />
+
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  type="text"
+                  value={msgActionUrl}
+                  onChange={(e) => setMsgActionUrl(e.target.value)}
+                  placeholder="Button route (e.g. /dashboard)"
+                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                />
+                <input
+                  type="text"
+                  value={msgActionLabel}
+                  onChange={(e) => setMsgActionLabel(e.target.value)}
+                  placeholder="Button label (e.g. Open App)"
+                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                />
+              </div>
+
+              {msgFeedback && (
+                <div className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-900">
+                  {msgFeedback}
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  disabled={sendingMsg}
+                  onClick={() => sendInAppMessage("single")}
+                  className="rounded-lg bg-brand-700 hover:bg-brand-800 px-3.5 py-2 text-xs font-extrabold text-white disabled:opacity-50"
+                >
+                  {sendingMsg ? "Sending..." : "Send In-App Bell Alert"}
+                </button>
+                <a
+                  href={
+                    normalizeGhPhoneForWa(activeStudent.phone_number)
+                      ? `https://wa.me/${normalizeGhPhoneForWa(activeStudent.phone_number)}?text=${encodeURIComponent(msgBody)}`
+                      : `https://wa.me/?text=${encodeURIComponent(msgBody)}`
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg bg-emerald-600 hover:bg-emerald-700 px-3 py-2 text-xs font-extrabold text-white"
+                >
+                  WhatsApp ↗
+                </a>
+                <a
+                  href={`mailto:${encodeURIComponent(activeStudent.email)}?subject=${encodeURIComponent(msgTitle)}&body=${encodeURIComponent(msgBody)}`}
+                  className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800"
+                >
+                  Email ↗
+                </a>
+                {activeStudent.phone_number && (
+                  <a
+                    href={`sms:${activeStudent.phone_number.replace(/[^\d+]/g, "")}?body=${encodeURIComponent(msgBody)}`}
+                    className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800"
+                  >
+                    SMS ↗
+                  </a>
+                )}
+              </div>
+            </div>
+
+            {/* Recent Timeline for this Student */}
+            <div className="space-y-2">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                Recent Visit Timeline
+              </h3>
+              {studentDetail && studentDetail.recent_visits.length > 0 ? (
+                <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 overflow-hidden">
+                  {studentDetail.recent_visits.map((v) => (
+                    <div key={v.id} className="px-3 py-2 text-xs flex items-center justify-between gap-2 bg-white">
+                      <div className="min-w-0">
+                        <span className="font-bold text-brand-800 mr-1.5">{v.action_type}</span>
+                        <span className="text-slate-800">{v.summary}</span>
+                      </div>
+                      <span className="shrink-0 text-[11px] text-slate-400">
+                        {v.created_at ? new Date(v.created_at).toLocaleString() : ""}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                !loadingDetail && (
+                  <p className="text-xs text-slate-500">No timeline events recorded yet.</p>
+                )
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Multi-Student Bulk Message Modal */}
+      {bulkModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-[1px] p-4"
+          onClick={() => setBulkModalOpen(false)}
+        >
+          <div
+            className="w-full max-w-xl rounded-2xl bg-white border border-slate-200 shadow-2xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
+              <div>
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  Send Message to {selectedStudentIds.length} Selected Student{selectedStudentIds.length === 1 ? "" : "s"}
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Use <code className="bg-slate-100 px-1 rounded">{"{first_name}"}</code> to automatically personalize each student&apos;s message.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setBulkModalOpen(false)}
+                className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100"
+              >
+                Close ✕
+              </button>
+            </div>
+
+            {/* Selected Student Chips */}
+            <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-2 rounded-xl bg-slate-50 border border-slate-200">
+              {sortedStudents
+                .filter((s) => selectedStudentIds.includes(s.id))
+                .map((s) => (
+                  <span
+                    key={s.id}
+                    className="inline-flex items-center gap-1 rounded-full bg-white border border-slate-300 px-2.5 py-0.5 text-[11px] font-semibold text-slate-800"
+                  >
+                    {s.full_name || s.email}
+                    <button
+                      type="button"
+                      onClick={() => toggleStudentSelect(s.id)}
+                      className="text-slate-400 hover:text-rose-600 font-bold ml-0.5"
+                      title="Remove from selection"
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+            </div>
+
+            {/* Quick Presets */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-bold text-slate-500 mr-1">Presets:</span>
+              {(
+                [
+                  ["install_app", "Install App Reminder"],
+                  ["check_in", "Study Check-In"],
+                  ["upgrade_pass", "Semester Pass"],
+                  ["ambassador", "Ambassador Invite"],
+                ] as const
+              ).map(([pKey, pLabel]) => (
+                <button
+                  key={pKey}
+                  type="button"
+                  onClick={() => applyComposerPreset(pKey)}
+                  className="rounded-lg border border-brand-200 bg-brand-50 hover:bg-brand-100 px-2.5 py-1 text-[11px] font-bold text-brand-900"
+                >
+                  {pLabel}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select
+                value={msgType}
+                onChange={(e) => setMsgType(e.target.value)}
+                className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold"
+              >
+                <option value="INFO">Info Alert</option>
+                <option value="FEATURE">Feature / App Tip</option>
+                <option value="EXAM">Exam Reminder</option>
+                <option value="SUCCESS">Success / Promo</option>
+                <option value="WARNING">Action Needed</option>
+              </select>
+              <input
+                type="text"
+                value={msgTitle}
+                onChange={(e) => setMsgTitle(e.target.value)}
+                placeholder="Notification title..."
+                className="sm:col-span-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+              />
+            </div>
+
+            <textarea
+              rows={4}
+              value={msgBody}
+              onChange={(e) => setMsgBody(e.target.value)}
+              placeholder="Write message for all selected students..."
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+            />
+
+            <div className="grid grid-cols-2 gap-2">
+              <input
+                type="text"
+                value={msgActionUrl}
+                onChange={(e) => setMsgActionUrl(e.target.value)}
+                placeholder="Button route (e.g. /dashboard)"
+                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+              />
+              <input
+                type="text"
+                value={msgActionLabel}
+                onChange={(e) => setMsgActionLabel(e.target.value)}
+                placeholder="Button label (e.g. Open App)"
+                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+              />
+            </div>
+
+            {msgFeedback && (
+              <div className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-900">
+                {msgFeedback}
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button
+                type="button"
+                disabled={sendingMsg || selectedStudentIds.length === 0}
+                onClick={() => sendInAppMessage("bulk")}
+                className="rounded-xl bg-brand-700 hover:bg-brand-800 px-4 py-2.5 text-xs font-extrabold text-white disabled:opacity-50"
+              >
+                {sendingMsg
+                  ? "Sending..."
+                  : `Send In-App Alert to ${selectedStudentIds.length} Student${selectedStudentIds.length === 1 ? "" : "s"}`}
+              </button>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => copySelectedContacts("phones")}
+                  className="rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-3 py-2 text-xs font-bold text-emerald-900"
+                >
+                  Copy Phones
+                </button>
+                <a
+                  href={`mailto:?bcc=${encodeURIComponent(
+                    sortedStudents
+                      .filter((s) => selectedStudentIds.includes(s.id))
+                      .map((s) => s.email)
+                      .filter(Boolean)
+                      .join(",")
+                  )}&subject=${encodeURIComponent(msgTitle.replace(/\{first_name\}/g, "Student"))}&body=${encodeURIComponent(
+                    msgBody.replace(/\{first_name\}/g, "Student")
+                  )}`}
+                  className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800"
+                >
+                  BCC Email ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </AppShell>
   )
 }
