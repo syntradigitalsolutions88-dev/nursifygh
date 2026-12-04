@@ -26,8 +26,9 @@ export default function LoginPage() {
         setSubmitting(true)
         try {
             const loggedInUser = await login({ email, password })
-            const hasExplicitFrom = Boolean((location.state as { from?: string } | null)?.from)
-            if (!hasExplicitFrom && (loggedInUser?.is_staff || loggedInUser?.is_superuser)) {
+            const rawFrom = (location.state as { from?: string } | null)?.from || ""
+            const isDefaultTarget = !rawFrom || rawFrom === "/" || rawFrom === "/dashboard"
+            if ((loggedInUser?.is_staff || loggedInUser?.is_superuser) && isDefaultTarget) {
                 navigate("/admin-control", { replace: true })
             } else {
                 navigate(from, { replace: true })

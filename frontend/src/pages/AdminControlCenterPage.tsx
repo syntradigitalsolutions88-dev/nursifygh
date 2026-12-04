@@ -280,6 +280,65 @@ export default function AdminControlCenterPage() {
     return (
         <AppShell>
             <div className="mx-auto max-w-6xl space-y-6 pb-16">
+                {/* Admin Quick-Start Launchpad */}
+                <div className="rounded-2xl border border-slate-200 bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 p-4 sm:p-5 text-white shadow-sm space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span className="inline-block rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+                                Admin Quick-Start Launchpad
+                            </span>
+                            <h2 className="mt-1 text-base sm:text-lg font-extrabold text-white">
+                                Everything in One Place
+                            </h2>
+                        </div>
+                        <Link
+                            to="/dashboard"
+                            className="rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-bold text-white transition-colors"
+                        >
+                            Switch to Student View →
+                        </Link>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                        <Link
+                            to="/admin-commissions"
+                            className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 p-3 transition-colors"
+                        >
+                            <div className="text-xs font-extrabold text-amber-300">1. Users &amp; Outreach →</div>
+                            <div className="mt-1 text-[11px] text-slate-200 leading-snug">
+                                Verify MoMo payments, grant +120d passes, pay ambassadors &amp; send WhatsApp/SMS/Email.
+                            </div>
+                        </Link>
+                        <Link
+                            to="/admin-activity"
+                            className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 p-3 transition-colors"
+                        >
+                            <div className="text-xs font-extrabold text-emerald-300">2. App Installs &amp; Activity →</div>
+                            <div className="mt-1 text-[11px] text-slate-200 leading-snug">
+                                See phone home-screen installs, filter zero-visit/inactive students &amp; send bulk alerts.
+                            </div>
+                        </Link>
+                        <Link
+                            to="/admin-notifications"
+                            className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 p-3 transition-colors"
+                        >
+                            <div className="text-xs font-extrabold text-sky-300">3. Broadcasts &amp; Feedback →</div>
+                            <div className="mt-1 text-[11px] text-slate-200 leading-snug">
+                                Publish 1-click Install App reminders and reply directly to student feedback.
+                            </div>
+                        </Link>
+                        <a
+                            href="https://nursifygh-api.onrender.com/admin/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 p-3 transition-colors"
+                        >
+                            <div className="text-xs font-extrabold text-rose-300">4. Django Database Admin ↗</div>
+                            <div className="mt-1 text-[11px] text-slate-200 leading-snug">
+                                Edit courses, past questions, clinical cases, flashcards &amp; raw database records.
+                            </div>
+                        </a>
+                    </div>
+                </div>
                 {/* Super-Admin Header */}
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">

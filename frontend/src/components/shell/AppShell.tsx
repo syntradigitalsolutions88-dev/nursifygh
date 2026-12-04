@@ -95,12 +95,20 @@ const sidebarGroups: Array<{ title: string; items: NavItem[] }> = [
 
 const allNavItems: NavItem[] = sidebarGroups.flatMap((g) => g.items)
 
-const mobileNavItems: NavItem[] = [
+const studentMobileNavItems: NavItem[] = [
     { label: "Home", to: "/dashboard", icon: <DashboardIcon />, end: true },
     { label: "Courses", to: "/courses", icon: <CoursesIcon /> },
     { label: "CBT Exam", to: "/cbt-simulator", icon: <SimulatorIcon /> },
     { label: "OSCE", to: "/theory-practical", icon: <TheoryOsceIcon /> },
     { label: "AI Tutor", to: "/ai-tutor", icon: <TutorIcon /> },
+]
+
+const adminMobileNavItems: NavItem[] = [
+    { label: "Hub", to: "/admin-control", icon: <SimulatorIcon /> },
+    { label: "Users", to: "/admin-commissions", icon: <AmbassadorIcon /> },
+    { label: "Installs", to: "/admin-activity", icon: <AnalyticsIcon /> },
+    { label: "Alerts", to: "/admin-notifications", icon: <BellIcon /> },
+    { label: "Student", to: "/dashboard", icon: <DashboardIcon /> },
 ]
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
@@ -117,6 +125,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
     const authUser = user as (typeof user & { is_staff?: boolean; is_superuser?: boolean })
     const isStaff = Boolean(authUser.is_staff || authUser.is_superuser)
+    const mobileNavItems =
+        isStaff && location.pathname.startsWith("/admin-")
+            ? adminMobileNavItems
+            : studentMobileNavItems
 
     const { data: adminNavBadges } = useQuery({
         queryKey: ["admin-command-bar-badges"],
