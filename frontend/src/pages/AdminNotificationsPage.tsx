@@ -648,9 +648,9 @@ export default function AdminNotificationsPage() {
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="font-bold text-emerald-900">Active filters:</span>
                   {feedbackStatusFilter !== "all" && (
-                    <span className="rounded-full bg-white px-2 py-0.5 font-semibold text-slate-800 border border-emerald-200">
+                    <button type="button" onClick={() => setFeedbackStatusFilter("unresolved")} title="Filter unresolved student feedback" className="inline-flex items-center cursor-pointer hover:opacity-80 transition-opacity"><span className="rounded-full bg-white px-2 py-0.5 font-semibold text-slate-800 border border-emerald-200">
                       Status: {feedbackStatusFilter === "resolved" ? "Resolved" : "Unresolved"}
-                    </span>
+                    </span></button>
                   )}
                   {selectedFeedbackOnly && (
                     <span className="rounded-full bg-white px-2 py-0.5 font-semibold text-slate-800 border border-emerald-200">
