@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import AppShell from "../components/shell/AppShell"
 import api from "../api/client"
+import { getAdminFeedback } from "../api/admin"
 import { loadQuestionFlags, updateQuestionFlagStatus, type QuestionFlagItem } from "../utils/questionFlags"
 
 interface ControlConfig {
@@ -145,6 +146,73 @@ const DEFAULT_SUMMARY: SummaryMetrics = {
 }
 
 export default function AdminControlCenterPage() {
+    const [launchpadAutoRefresh, setLaunchpadAutoRefresh] = useState(true)
+    const [copiedAdminLink, setCopiedAdminLink] = useState(false)
+    const [launchpadStats, setLaunchpadStats] = useState<{
+        totalStudents: number
+        installedCount: number
+        installRate: number
+        openFeedback: number
+        pendingPayments: number
+        updatedAt: string
+    } | null>(null)
+
+    async function refreshLaunchpadStats(alsoReloadHub = false) {
+        try {
+            const [actRes, fbRes, commRes] = await Promise.all([
+                api.get("/accounts/admin/student-activity/").catch(() => null),
+                getAdminFeedback().catch(() => null),
+                api.get("/accounts/admin/commissions-overview/").catch(() => null),
+            ])
+            const totalStudents = Number(actRes?.data?.total_students ?? 0)
+            const installedCount = Number(actRes?.data?.installed_count ?? 0)
+            const installRate = totalStudents > 0 ? Math.round((installedCount / totalStudents) * 100) : 0
+
+            const fbItems: Array<{ status?: string; admin_response?: string }> =
+                fbRes?.feedback || fbRes?.results || []
+            const openFeedback = fbItems.filter(
+                (f) => String(f.status || "").toUpperCase() !== "RESOLVED" && !String(f.admin_response || "").trim()
+            ).length
+
+            const payments: Array<{ status?: string }> = commRes?.data?.payments || []
+            const pendingPayments = payments.filter(
+                (p) => p.status !== "SUCCESS" && p.status !== "FAILED"
+            ).length
+
+            setLaunchpadStats({
+                totalStudents,
+                installedCount,
+                installRate,
+                openFeedback,
+                pendingPayments,
+                updatedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+            })
+            if (alsoReloadHub) { await loadCommandCenter() }
+        } catch {
+            // keep existing stats on transient network error
+        }
+    }
+
+    useEffect(() => {
+        refreshLaunchpadStats(false)
+        if (!launchpadAutoRefresh) return
+        const timer = window.setInterval(() => {
+            refreshLaunchpadStats(true)
+        }, 60_000)
+        return () => window.clearInterval(timer)
+    }, [launchpadAutoRefresh])
+
+    async function handleCopyAdminLink() {
+        const adminUrl = `${window.location.origin}/login`
+        try {
+            await navigator.clipboard.writeText(adminUrl)
+            setCopiedAdminLink(true)
+            window.setTimeout(() => setCopiedAdminLink(false), 2500)
+        } catch {
+            window.prompt("Copy your Admin Login URL:", adminUrl)
+        }
+    }
+
     const [activeTab, setActiveTab] = useState<AdminTab>("switches")
     const [cfg, setCfg] = useState<ControlConfig>(DEFAULT_CFG)
     const [summary, setSummary] = useState<SummaryMetrics>(DEFAULT_SUMMARY)
@@ -281,23 +349,111 @@ export default function AdminControlCenterPage() {
         <AppShell>
             <div className="mx-auto max-w-6xl space-y-6 pb-16">
                 {/* Admin Quick-Start Launchpad */}
-                <div className="rounded-2xl border border-slate-200 bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 p-4 sm:p-5 text-white shadow-sm space-y-3">
+                <div className="rounded-2xl border border-slate-200 bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 p-4 sm:p-5 text-white shadow-sm space-y-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <span className="inline-block rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
-                                Admin Quick-Start Launchpad
-                            </span>
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="inline-block rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+                                    Admin Quick-Start Launchpad
+                                </span>
+                                {launchpadStats?.updatedAt && (
+                                    <span className="text-[11px] text-slate-300">
+                                        Synced {launchpadStats.updatedAt}
+                                    </span>
+                                )}
+                            </div>
                             <h2 className="mt-1 text-base sm:text-lg font-extrabold text-white">
                                 Everything in One Place
                             </h2>
                         </div>
-                        <Link
-                            to="/dashboard"
-                            className="rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-bold text-white transition-colors"
-                        >
-                            Switch to Student View →
-                        </Link>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                            <button
+                                type="button"
+                                onClick={handleCopyAdminLink}
+                                className="rounded-xl bg-amber-400 hover:bg-amber-300 px-3 py-1.5 text-xs font-extrabold text-slate-950 shadow-2xs transition-colors"
+                            >
+                                {copiedAdminLink ? "✓ Copied Admin Link!" : "Copy Admin Link"}
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setLaunchpadAutoRefresh((prev) => !prev)}
+                                className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors ${
+                                    launchpadAutoRefresh
+                                        ? "border-emerald-400/50 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30"
+                                        : "border-white/20 bg-white/10 text-slate-300 hover:bg-white/20"
+                                }`}
+                            >
+                                {launchpadAutoRefresh ? "Auto-Refresh: ON (60s)" : "Auto-Refresh: OFF"}
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => refreshLaunchpadStats(true)}
+                                className="rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold text-white transition-colors"
+                                title="Refresh live counts now"
+                            >
+                                ↻
+                            </button>
+                            <Link
+                                to="/dashboard"
+                                className="rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-bold text-white transition-colors"
+                            >
+                                Student View →
+                            </Link>
+                        </div>
                     </div>
+
+                    {/* Live Status Summary Strip */}
+                    {launchpadStats && (
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <Link
+                                to="/admin-activity"
+                                className="rounded-xl border border-white/10 bg-black/25 hover:bg-black/35 px-3 py-2 transition-colors"
+                            >
+                                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                                    Registered Students
+                                </div>
+                                <div className="text-base font-extrabold text-white mt-0.5">
+                                    {launchpadStats.totalStudents}
+                                </div>
+                            </Link>
+                            <Link
+                                to="/admin-activity"
+                                className="rounded-xl border border-white/10 bg-black/25 hover:bg-black/35 px-3 py-2 transition-colors"
+                            >
+                                <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                                    Phone App Installed
+                                </div>
+                                <div className="text-base font-extrabold text-emerald-300 mt-0.5">
+                                    {launchpadStats.installedCount}{" "}
+                                    <span className="text-xs font-semibold text-slate-300">
+                                        ({launchpadStats.installRate}%)
+                                    </span>
+                                </div>
+                            </Link>
+                            <Link
+                                to="/admin-commissions"
+                                className="rounded-xl border border-white/10 bg-black/25 hover:bg-black/35 px-3 py-2 transition-colors"
+                            >
+                                <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                                    Pending Payments
+                                </div>
+                                <div className="text-base font-extrabold text-amber-300 mt-0.5">
+                                    {launchpadStats.pendingPayments}
+                                </div>
+                            </Link>
+                            <Link
+                                to="/admin-notifications"
+                                className="rounded-xl border border-white/10 bg-black/25 hover:bg-black/35 px-3 py-2 transition-colors"
+                            >
+                                <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
+                                    Open Feedback
+                                </div>
+                                <div className="text-base font-extrabold text-sky-300 mt-0.5">
+                                    {launchpadStats.openFeedback}
+                                </div>
+                            </Link>
+                        </div>
+                    )}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                         <Link
                             to="/admin-commissions"
