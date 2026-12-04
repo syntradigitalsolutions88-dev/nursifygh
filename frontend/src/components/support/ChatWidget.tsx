@@ -209,7 +209,7 @@ export default function ChatWidget({ compact = false }: { compact?: boolean }) {
         pathname.startsWith("/help") ||
         pathname.startsWith("/privacy") ||
         pathname.startsWith("/terms")
-    const isAuthenticatedStudent = Boolean(user) && !isPublicPage
+    const isAuthenticatedStudent = Boolean(user?.has_active_subscription) && !isPublicPage
 
     const [isOpen, setIsOpen] = useState(false)
     const [messages, setMessages] = useState<Message[]>([])
@@ -408,7 +408,7 @@ useEffect(() => {
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
                         message: displayText,
-                        mode: isAuthenticatedStudent ? "student" : "public",
+                        mode: user && !isPublicPage ? "student" : "public",
                         history: historyPayload,
                     }),
                 })
@@ -589,7 +589,7 @@ useEffect(() => {
                                 <div className="flex items-center gap-1.5">
                                     <span className={`h-2 w-2 rounded-full ${isLoading ? "bg-amber-400 animate-pulse" : "bg-emerald-400"}`} />
                                     <p className="text-[11px] text-brand-100 font-medium">
-                                        {isLoading ? "Thinking..." : isAuthenticatedStudent ? "Student Chat · Files & Exports" : "Text Chat"}
+                                        {isLoading ? "Thinking..." : isAuthenticatedStudent ? "Student Chat · Files & Exports" : user && !isPublicPage ? "AI Chat · Upgrade for Files & Exports" : "Text Chat"}
                                     </p>
                                 </div>
                             </div>
@@ -853,7 +853,7 @@ useEffect(() => {
                         <p className="text-[10px] text-gray-400 text-center">
                             {isAuthenticatedStudent
                                 ? "AI can make mistakes. Always verify clinical answers."
-                                : "Text chat only on public pages. Sign in to attach files or export documents."}
+                                : user && !isPublicPage ? "Text AI Chat active. Subscribe to attach photos/files or export documents." : "Text chat only on public pages. Sign in to attach files or export documents."}
                         </p>
                     </form>
                 </div>

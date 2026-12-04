@@ -1,4 +1,5 @@
 from __future__ import annotations
+from accounts.permissions import IsSubscribed
 
 from collections import Counter
 from datetime import timedelta
@@ -42,7 +43,7 @@ def _serialize_card(card: Flashcard, review: FlashcardReview | None, now) -> dic
 
 
 class FlashcardListCreateView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
 
     def get(self, request):
         now = timezone.now()
@@ -108,7 +109,7 @@ class FlashcardListCreateView(APIView):
 
 
 class FlashcardReviewUpdateView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
 
     def post(self, request):
         card_id = request.data.get("flashcard_id")
@@ -140,7 +141,7 @@ class FlashcardReviewUpdateView(APIView):
 class SyncWeakQuizCardsView(APIView):
     """Creates revision flashcards from a student's missed quiz questions."""
 
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
 
     def post(self, request):
         missed_answers = (
@@ -181,7 +182,7 @@ class SyncWeakQuizCardsView(APIView):
 
 
 class FlashcardStatsView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
 
     def get(self, request):
         now = timezone.now()

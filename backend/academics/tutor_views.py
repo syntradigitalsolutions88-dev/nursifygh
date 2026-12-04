@@ -1,3 +1,4 @@
+from accounts.permissions import IsSubscribed
 from academics.ghana_health_institutions import GHANA_HEALTH_INSTITUTIONS_KB, get_institution_grounding
 from django.db import models
 import logging
@@ -656,7 +657,7 @@ def _extract_document_text(document_base64: str, filename: str) -> tuple[str, st
 
 
 class TutorCoachView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
 
     def post(self, request):
         prompt = str(request.data.get("prompt") or "").strip()
@@ -863,7 +864,7 @@ def _call_examiner_llm(user_prompt: str) -> dict | None:
 
 
 class GradeScriptView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
 
     def post(self, request):
         exam_type = str(request.data.get("exam_type") or "").upper().strip()
@@ -1581,7 +1582,7 @@ def _short_prog_code(program: str) -> str:
 
 
 class LiveAiQuizGenerateView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
 
     def post(self, request):
         from .models import Course
@@ -1662,7 +1663,7 @@ class LiveAiQuizGenerateView(APIView):
 
 
 class LiveAiQuizSubmitView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
 
     def post(self, request):
         token = str(request.data.get("arena_token") or "")

@@ -1,6 +1,7 @@
 """Print-Ready Nursing & Midwifery Academic Assignment & Care Plan Generator."""
 
 from __future__ import annotations
+from accounts.permissions import IsSubscribed
 
 from rest_framework import permissions, status
 from rest_framework.response import Response
@@ -86,7 +87,7 @@ def _is_nursing_or_midwifery_context(institution: str, department: str, programm
 class AssignmentGenerateView(APIView):
     """Generates print-ready academic assignments, NANDA care plans, and case studies for Nursing & Midwifery schools."""
 
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
 
     def post(self, request):
         user = request.user
@@ -262,7 +263,7 @@ class AssignmentGenerateView(APIView):
 class CitationBuildView(APIView):
     """Formats pasted notes, articles, books, or guidelines into clean APA 7th, Vancouver, or Harvard citations."""
 
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
 
     def post(self, request):
         user = request.user

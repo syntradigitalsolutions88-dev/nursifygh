@@ -266,7 +266,13 @@ export default function App() {
             </PaywallGate>
           </ProtectedRoute>
         } />
-                      <Route path="/theory-practical" element={<TheoryPracticalPage />} />
+                      <Route path="/theory-practical" element={
+          <ProtectedRoute>
+            <PaywallGate feature="Theory & Practical OSCE Simulator" description="Practice N&MC theory and practical stations with AI examiner grading.">
+              <TheoryPracticalPage />
+            </PaywallGate>
+          </ProtectedRoute>
+        } />
             </Routes>
     </>
   )

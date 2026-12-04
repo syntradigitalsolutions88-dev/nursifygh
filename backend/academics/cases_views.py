@@ -1,3 +1,4 @@
+from accounts.permissions import IsSubscribed
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -154,7 +155,7 @@ def _serialize_case(case_obj: ClinicalCase, attempt: CaseAttempt | None = None) 
 
 
 class ClinicalCaseListView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
 
     def get(self, request):
         _ensure_starter_cases()
@@ -190,7 +191,7 @@ class ClinicalCaseListView(APIView):
 
 
 class ClinicalCaseDetailView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
 
     def get(self, request, case_id):
         _ensure_starter_cases()
@@ -209,7 +210,7 @@ class ClinicalCaseDetailView(APIView):
 
 
 class SubmitCaseStageView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
 
     def post(self, request, case_id):
         _ensure_starter_cases()

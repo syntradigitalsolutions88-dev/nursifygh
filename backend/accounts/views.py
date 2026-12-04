@@ -1,6 +1,7 @@
 """Authentication, profile, clinical tracking, and AI endpoints."""
 
 from __future__ import annotations
+from .permissions import IsSubscribed
 from academics.ghana_health_institutions import GHANA_HEALTH_INSTITUTIONS_KB, get_institution_grounding
 from django.core.cache import cache
 
@@ -1513,7 +1514,7 @@ def ai_chat_proxy(request):
     return Response({"reply": fallback["reply"]})
 
 @api_view(["POST"])
-@permission_classes([AllowAny])
+@permission_classes([permissions.IsAuthenticated, IsSubscribed])
 def ai_ncp_autofill(request):
     scenario = (request.data.get("scenario") or "").strip()
     if len(scenario) < 20:
