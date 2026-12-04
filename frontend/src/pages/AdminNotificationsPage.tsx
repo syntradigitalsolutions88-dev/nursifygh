@@ -741,7 +741,7 @@ export default function AdminNotificationsPage() {
               </div>
             </div>
 
-            {(feedbackStatusFilter !== "all" || selectedFeedbackOnly || feedbackSearch.trim().length > 0) && (
+            {(feedbackStatusFilter !== "all" || feedbackReplyFilter !== "all" || selectedFeedbackOnly || feedbackSearch.trim().length > 0) && (
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/60 px-3 py-1.5 text-[11px] text-slate-700">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="font-bold text-emerald-900">Active filters:</span>
@@ -758,6 +758,11 @@ export default function AdminNotificationsPage() {
                   {feedbackSearch.trim().length > 0 && (
                     <span className="rounded-full bg-white px-2 py-0.5 font-semibold text-slate-800 border border-emerald-200">
                       Search: &ldquo;{feedbackSearch.trim()}&rdquo;
+                    </span>
+                  )}
+                  {feedbackReplyFilter !== "all" && (
+                    <span className="rounded-full bg-white px-2 py-0.5 font-semibold text-slate-800 border border-emerald-200">
+                      Reply: {feedbackReplyFilter === "replied" ? "Replied" : "Unreplied"}
                     </span>
                   )}
                   <span className="text-slate-500">
