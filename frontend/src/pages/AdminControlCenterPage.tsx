@@ -148,6 +148,7 @@ const DEFAULT_SUMMARY: SummaryMetrics = {
 export default function AdminControlCenterPage() {
     const [launchpadAutoRefresh, setLaunchpadAutoRefresh] = useState(true)
     const [copiedAdminLink, setCopiedAdminLink] = useState(false)
+    const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<any>(null)
     const [sessionPwaMode, setSessionPwaMode] = useState<{
         isStandalone: boolean
         platform: string
@@ -188,13 +189,22 @@ export default function AdminControlCenterPage() {
                 isStandalone: Boolean(mqStandalone || iosStandalone),
             }))
         }
-        const onInstalled = () => setSessionPwaMode((prev) => ({ ...prev, isStandalone: true }))
+        const onInstalled = () => {
+            setDeferredInstallPrompt(null)
+            setSessionPwaMode((prev) => ({ ...prev, isStandalone: true }))
+        }
+        const onBeforeInstall = (e: Event) => {
+            e.preventDefault()
+            setDeferredInstallPrompt(e)
+        }
         const mq = window.matchMedia ? window.matchMedia("(display-mode: standalone)") : null
         mq?.addEventListener?.("change", syncMode)
         window.addEventListener("appinstalled", onInstalled)
+        window.addEventListener("beforeinstallprompt", onBeforeInstall)
         return () => {
             mq?.removeEventListener?.("change", syncMode)
             window.removeEventListener("appinstalled", onInstalled)
+            window.removeEventListener("beforeinstallprompt", onBeforeInstall)
         }
     }, [])
     interface PendingPaymentPreview {
@@ -474,6 +484,25 @@ export default function AdminControlCenterPage() {
                                         ? `Installed Standalone App · ${sessionPwaMode.platform}`
                                         : `Regular Browser · ${sessionPwaMode.platform}`}
                                 </span>
+                                {!sessionPwaMode.isStandalone && deferredInstallPrompt && (
+                                    <button
+                                        type="button"
+                                        onClick={async () => {
+                                            try {
+                                                await deferredInstallPrompt.prompt()
+                                                const choice = await deferredInstallPrompt.userChoice
+                                                if (choice?.outcome === "accepted") {
+                                                    setDeferredInstallPrompt(null)
+                                                }
+                                            } catch {
+                                                // ignore
+                                            }
+                                        }}
+                                        className="rounded-full bg-emerald-400 hover:bg-emerald-300 px-2.5 py-0.5 text-[10px] font-black text-slate-950 shadow-2xs transition-colors"
+                                    >
+                                        Install App Now ↓
+                                    </button>
+                                )}
                                 {launchpadStats?.updatedAt && (
                                     <span className="text-[11px] text-slate-300">
                                         Synced {launchpadStats.updatedAt}
