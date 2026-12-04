@@ -176,7 +176,7 @@ export default function ProfilePage() {
                     ) : !user.has_active_subscription ? (
                         <div className="mt-4">
                             <Link
-                                to="/subscription"
+                                to="/subscribe"
                                 className="inline-flex items-center text-body-sm font-medium text-brand-700 hover:underline"
                             >
                                 View subscription options →
