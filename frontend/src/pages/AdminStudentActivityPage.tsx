@@ -1362,16 +1362,41 @@ export default function AdminStudentActivityPage() {
                   className="flex-1 min-w-[180px] rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-mono"
                 />
                 {resetPwdValue.trim() && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      navigator.clipboard?.writeText(resetPwdValue.trim())
-                      setResetPwdFeedback({ ok: true, text: "Password copied to clipboard." })
-                    }}
-                    className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2.5 py-1.5 text-xs font-bold text-slate-700"
-                  >
-                    Copy
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(resetPwdValue.trim())
+                        setResetPwdFeedback({ ok: true, text: "Password copied to clipboard." })
+                      }}
+                      className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2.5 py-1.5 text-xs font-bold text-slate-700"
+                    >
+                      Copy
+                    </button>
+                    <a
+                      href={(() => {
+                        const firstName = (activeStudent.full_name || "Student").trim().split(/\s+/)[0] || "Student"
+                        const waText = `Hello ${firstName}, your NursifyGH password has been reset.\nEmail: ${activeStudent.email}\nNew Password: ${resetPwdValue.trim()}\nLog in here: ${window.location.origin}/login`
+                        const waPhone = normalizeGhPhoneForWa(activeStudent.phone_number)
+                        return waPhone
+                          ? `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}`
+                          : `https://wa.me/?text=${encodeURIComponent(waText)}`
+                      })()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        setResetPwdFeedback({
+                          ok: true,
+                          text: activeStudent.phone_number
+                            ? `Opened WhatsApp chat for ${activeStudent.phone_number}.`
+                            : "Opened WhatsApp share sheet with login credentials.",
+                        })
+                      }
+                      className="rounded-lg border border-emerald-300 bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 text-xs font-extrabold text-white"
+                    >
+                      Send on WhatsApp
+                    </a>
+                  </>
                 )}
                 <button
                   type="button"
