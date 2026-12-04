@@ -341,7 +341,7 @@ class AdminStudentActivityOverviewView(APIView):
                 feature_leaderboard = []
 
         students_list = []
-        for u in students_qs[:150]:
+        for u in students_qs[:2000]:
             vinfo = student_visit_stats.get(u.pk, {"total": 0, "top_key": None})
             top_key = vinfo["top_key"]
             students_list.append({

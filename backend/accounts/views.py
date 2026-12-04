@@ -921,7 +921,7 @@ class AdminCommissionsOverviewView(APIView):
 
 
         trashed_ids = _get_trashed_user_ids()
-        users_qs = User.objects.exclude(id__in=trashed_ids).order_by("-date_joined")[:200]
+        users_qs = User.objects.exclude(id__in=trashed_ids).order_by("-date_joined")[:2000]
         trashed_users_qs = User.objects.filter(id__in=trashed_ids).order_by("-date_joined")[:100]
         user_rows = [
             {

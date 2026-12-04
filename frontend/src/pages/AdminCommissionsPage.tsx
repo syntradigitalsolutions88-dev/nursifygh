@@ -174,6 +174,7 @@ export default function AdminCommissionsPage() {
     const [aiReply, setAiReply] = useState<string | null>(null)
 
     const [manualGroupFilter, setManualGroupFilter] = useState<"all" | "paid" | "trial" | "ambassadors" | "not_installed" | "installed">(() => {
+
         try {
             return new URLSearchParams(window.location.search).get("outreach") === "not_installed" ? "not_installed" : "all"
         } catch {
@@ -683,7 +684,117 @@ export default function AdminCommissionsPage() {
         }
     }, [data?.users?.length])
 
+    const [selectedUserIds, setSelectedUserIds] = useState<number[]>([])
+    const [selectedUsersOnly, setSelectedUsersOnly] = useState(false)
+    const [bulkUserModalOpen, setBulkUserModalOpen] = useState(false)
+    const [bulkTitle, setBulkTitle] = useState("")
+    const [bulkBody, setBulkBody] = useState("")
+    const [bulkType, setBulkType] = useState("INFO")
+    const [bulkActionUrl, setBulkActionUrl] = useState("/dashboard")
+    const [bulkActionLabel, setBulkActionLabel] = useState("Open App")
+    const [sendingBulkUsers, setSendingBulkUsers] = useState(false)
+    const [bulkUserFeedback, setBulkUserFeedback] = useState("")
+
+    function toggleSelectUser(id: number) {
+        setSelectedUserIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+    }
+
+    function applyBulkUserPreset(preset: "install_app" | "check_in" | "upgrade_pass" | "ambassador") {
+        const appUrl = "https://nursifygh.vercel.app"
+        setBulkUserFeedback("")
+        if (preset === "install_app") {
+            setBulkType("FEATURE")
+            setBulkTitle("Install NursifyGH on Your Phone Home Screen, {first_name}")
+            setBulkBody(
+                `Hi {first_name}! Add NursifyGH (${appUrl}) to your phone home screen for instant 1-tap access, offline revision, and lower data usage:\n` +
+                `• Android (Chrome): Tap the 3 dots (⋮) at the top right -> "Install app" or "Add to Home screen".\n` +
+                `• iPhone (Safari): Tap Share (□↑) at the bottom -> "Add to Home Screen".`
+            )
+            setBulkActionUrl("/dashboard")
+            setBulkActionLabel("Got It")
+        } else if (preset === "check_in") {
+            setBulkType("EXAM")
+            setBulkTitle("Quick Study Check-In from NursifyGH, {first_name}")
+            setBulkBody(
+                `Hi {first_name}! How is your revision going this week? Jump into the timed CBT Simulator, Pharmacology Dosage Drills, or AI Tutor Photo Solver on NursifyGH (${appUrl}) for 15 minutes today.`
+            )
+            setBulkActionUrl("/cbt-simulator")
+            setBulkActionLabel("Practice Now")
+        } else if (preset === "upgrade_pass") {
+            setBulkType("INFO")
+            setBulkTitle("Unlock Full Semester Access on NursifyGH, {first_name}")
+            setBulkBody(
+                `Hi {first_name}! Unlock unlimited access to all 11,900+ past questions, full CBT mock exams, AI Tutor, and NANDA care plans with a 120-day Semester Pass (GHS 30) on ${appUrl}/subscribe (MoMo: 0556025785).`
+            )
+            setBulkActionUrl("/subscribe")
+            setBulkActionLabel("View Pass")
+        } else {
+            setBulkType("SUCCESS")
+            setBulkTitle("Earn GHS 5.00 Per Classmate on NursifyGH, {first_name}")
+            setBulkBody(
+                `Hi {first_name}! Join the NursifyGH Campus Ambassador Program right inside your dashboard (${appUrl}/ambassador). Share your referral code with classmates and earn GHS 5.00 cash per paid student!`
+            )
+            setBulkActionUrl("/ambassador")
+            setBulkActionLabel("Open Ambassador Hub")
+        }
+    }
+
+    function openBulkUsersComposer() {
+        if (selectedUserIds.length === 0) return
+        const allList = data?.users || []
+        const chosen = allList.filter((u) => selectedUserIds.includes(u.id))
+        const mostlyUninstalled =
+            chosen.length > 0 && chosen.filter((u) => !u.app_installed).length >= chosen.length / 2
+        applyBulkUserPreset(mostlyUninstalled ? "install_app" : "check_in")
+        setBulkUserModalOpen(true)
+    }
+
+    async function sendBulkUsersNotification() {
+        if (!bulkTitle.trim() || !bulkBody.trim() || selectedUserIds.length === 0) {
+            setBulkUserFeedback("Select at least one user and enter a title and message.")
+            return
+        }
+        setSendingBulkUsers(true)
+        setBulkUserFeedback("")
+        try {
+            const res = await api.post("/accounts/admin/notifications-action/", {
+                action: "send_bulk_personal",
+                user_ids: selectedUserIds,
+                title: bulkTitle.trim(),
+                message: bulkBody.trim(),
+                notification_type: bulkType,
+                action_url: bulkActionUrl.trim(),
+                action_label: bulkActionLabel.trim(),
+            })
+            const count = res.data?.sent_count ?? selectedUserIds.length
+            setBulkUserFeedback(`In-app bell notification sent to ${count} selected user(s)!`)
+        } catch (err: any) {
+            setBulkUserFeedback(err?.response?.data?.error || "Could not send notification.")
+        } finally {
+            setSendingBulkUsers(false)
+        }
+    }
+
+    function copySelectedUserContacts(kind: "phones" | "emails") {
+        const chosen = (data?.users || []).filter((u) => selectedUserIds.includes(u.id))
+        const items = Array.from(
+            new Set(
+                chosen
+                    .map((u) => (kind === "phones" ? u.phone_number : u.email).trim())
+                    .filter(Boolean)
+            )
+        )
+        if (items.length === 0) {
+            alert(`No ${kind} found for the selected users.`)
+            return
+        }
+        navigator.clipboard.writeText(items.join(", "))
+        alert(`Copied ${items.length} ${kind} to clipboard!`)
+    }
+
+    const effectiveSelectedUsersOnly = selectedUsersOnly && selectedUserIds.length > 0
     const filteredUsers = (data?.users || []).filter((u) => {
+        if (effectiveSelectedUsersOnly && !selectedUserIds.includes(u.id)) return false
         if (!matchesDateFilter(u.date_joined, quickDate, filterYear, filterMonth, exactDate)) return false
         if (!q) return true
         return (
@@ -1455,10 +1566,124 @@ export default function AdminCommissionsPage() {
                         </div>
 
                         {tab === "users" && (
-                            <div className="rounded-2xl border border-border bg-white shadow-sm overflow-x-auto">
+                            <div className="rounded-2xl border border-border bg-white shadow-sm overflow-hidden">
+                                <div className="px-4 py-2.5 bg-slate-50 border-b border-border flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                const visIds = filteredUsers.map((u) => u.id)
+                                                const allTicked = visIds.length > 0 && visIds.every((id) => selectedUserIds.includes(id))
+                                                setSelectedUserIds(allTicked ? [] : visIds)
+                                            }}
+                                            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold text-slate-800 hover:bg-slate-100"
+                                        >
+                                            {filteredUsers.length > 0 && filteredUsers.every((u) => selectedUserIds.includes(u.id))
+                                                ? "Deselect All"
+                                                : `Select All (${filteredUsers.length})`}
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                setSelectedUserIds(
+                                                    filteredUsers.filter((u) => !u.is_staff && !u.app_installed).map((u) => u.id)
+                                                )
+                                            }
+                                            className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 font-bold text-amber-950 hover:bg-amber-100"
+                                        >
+                                            Select Not Installed ({filteredUsers.filter((u) => !u.is_staff && !u.app_installed).length})
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                setSelectedUserIds(
+                                                    filteredUsers.filter((u) => !u.is_staff && !u.has_paid).map((u) => u.id)
+                                                )
+                                            }
+                                            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100"
+                                        >
+                                            Select Unpaid ({filteredUsers.filter((u) => !u.is_staff && !u.has_paid).length})
+                                        </button>
+                                        {selectedUserIds.length > 0 && (
+                                            <>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setSelectedUsersOnly((prev) => !prev)}
+                                                    className={`rounded-lg border px-2.5 py-1 font-bold ${
+                                                        effectiveSelectedUsersOnly
+                                                            ? "border-brand-700 bg-brand-700 text-white"
+                                                            : "border-brand-300 bg-brand-50 text-brand-900 hover:bg-brand-100"
+                                                    }`}
+                                                >
+                                                    {effectiveSelectedUsersOnly
+                                                        ? `Showing Selected (${selectedUserIds.length})`
+                                                        : `Selected Only (${selectedUserIds.length})`}
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setSelectedUserIds([])
+                                                        setSelectedUsersOnly(false)
+                                                    }}
+                                                    className="rounded-lg px-2 py-1 font-semibold text-slate-500 hover:text-slate-900"
+                                                >
+                                                    Clear ({selectedUserIds.length})
+                                                </button>
+                                            </>
+                                        )}
+                                    </div>
+
+                                    {selectedUserIds.length > 0 && (
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                            <span className="font-extrabold text-brand-800 mr-1">
+                                                {selectedUserIds.length} selected:
+                                            </span>
+                                            <button
+                                                type="button"
+                                                onClick={openBulkUsersComposer}
+                                                className="rounded-lg bg-brand-700 hover:bg-brand-800 px-3 py-1.5 font-extrabold text-white shadow-2xs"
+                                            >
+                                                Send Message ({selectedUserIds.length})
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => copySelectedUserContacts("phones")}
+                                                className="rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 font-bold text-emerald-900"
+                                            >
+                                                Copy Phones
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => copySelectedUserContacts("emails")}
+                                                className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2.5 py-1 font-bold text-slate-800"
+                                            >
+                                                Copy Emails
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
+                                <div className="overflow-x-auto">
                                 <table className="w-full text-left text-xs sm:text-sm">
                                     <thead className="bg-surface-subtle text-on-surface-muted uppercase text-[11px]">
                                         <tr>
+                                            <th className="py-3 pl-4 pr-2 w-9">
+                                                <input
+                                                    type="checkbox"
+                                                    aria-label="Select all visible users"
+                                                    checked={
+                                                        filteredUsers.length > 0 &&
+                                                        filteredUsers.every((u) => selectedUserIds.includes(u.id))
+                                                    }
+                                                    onChange={(e) => {
+                                                        if (e.target.checked) {
+                                                            setSelectedUserIds(filteredUsers.map((u) => u.id))
+                                                        } else {
+                                                            setSelectedUserIds([])
+                                                        }
+                                                    }}
+                                                    className="h-4 w-4 rounded border-slate-300 text-brand-700"
+                                                />
+                                            </th>
                                             <th className="px-4 py-3">User</th>
                                             <th className="px-4 py-3">Joined (Date &amp; Time)</th>
                                             <th className="px-4 py-3">Program / Ref</th>
@@ -1472,6 +1697,15 @@ export default function AdminCommissionsPage() {
                                             const isSelf = authUser?.id === u.id
                                             return (
                                                 <tr key={u.id} className="hover:bg-surface-subtle/40">
+                                                    <td className="py-3 pl-4 pr-2 align-top">
+                                                        <input
+                                                            type="checkbox"
+                                                            aria-label={`Select ${u.full_name || u.email}`}
+                                                            checked={selectedUserIds.includes(u.id)}
+                                                            onChange={() => toggleSelectUser(u.id)}
+                                                            className="h-4 w-4 rounded border-slate-300 text-brand-700"
+                                                        />
+                                                    </td>
                                                     <td className="px-4 py-3">
                                                         <div className="font-bold text-on-surface">{u.full_name || "—"}</div>
                                                         <div className="text-xs text-on-surface-muted">
@@ -1547,6 +1781,7 @@ export default function AdminCommissionsPage() {
                                         })}
                                     </tbody>
                                 </table>
+                                </div>
                             </div>
                         )}
 
@@ -1948,7 +2183,167 @@ export default function AdminCommissionsPage() {
                     </>
                 )}
             </div>
-        </AppShell>
+        
+            {/* Multi-User Bulk Message Modal */}
+            {bulkUserModalOpen && (
+                <div
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-[1px] p-4"
+                    onClick={() => setBulkUserModalOpen(false)}
+                >
+                    <div
+                        className="w-full max-w-xl rounded-2xl bg-white border border-slate-200 shadow-2xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
+                            <div>
+                                <h2 className="text-lg font-extrabold text-slate-900">
+                                    Send Message to {selectedUserIds.length} Selected User{selectedUserIds.length === 1 ? "" : "s"}
+                                </h2>
+                                <p className="text-xs text-slate-500 mt-0.5">
+                                    Use <code className="bg-slate-100 px-1 rounded">{"{first_name}"}</code> to personalize each user&apos;s alert automatically.
+                                </p>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => setBulkUserModalOpen(false)}
+                                className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100"
+                            >
+                                Close ✕
+                            </button>
+                        </div>
+
+                        <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-2 rounded-xl bg-slate-50 border border-slate-200">
+                            {(data?.users || [])
+                                .filter((u) => selectedUserIds.includes(u.id))
+                                .map((u) => (
+                                    <span
+                                        key={u.id}
+                                        className="inline-flex items-center gap-1 rounded-full bg-white border border-slate-300 px-2.5 py-0.5 text-[11px] font-semibold text-slate-800"
+                                    >
+                                        {u.full_name || u.email}
+                                        <button
+                                            type="button"
+                                            onClick={() => toggleSelectUser(u.id)}
+                                            className="text-slate-400 hover:text-rose-600 font-bold ml-0.5"
+                                        >
+                                            ×
+                                        </button>
+                                    </span>
+                                ))}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="text-[11px] font-bold text-slate-500 mr-1">Presets:</span>
+                            {(
+                                [
+                                    ["install_app", "Install App Reminder"],
+                                    ["check_in", "Study Check-In"],
+                                    ["upgrade_pass", "Semester Pass"],
+                                    ["ambassador", "Ambassador Invite"],
+                                ] as const
+                            ).map(([pKey, pLabel]) => (
+                                <button
+                                    key={pKey}
+                                    type="button"
+                                    onClick={() => applyBulkUserPreset(pKey)}
+                                    className="rounded-lg border border-brand-200 bg-brand-50 hover:bg-brand-100 px-2.5 py-1 text-[11px] font-bold text-brand-900"
+                                >
+                                    {pLabel}
+                                </button>
+                            ))}
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <select
+                                value={bulkType}
+                                onChange={(e) => setBulkType(e.target.value)}
+                                className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold"
+                            >
+                                <option value="INFO">Info Alert</option>
+                                <option value="FEATURE">Feature / App Tip</option>
+                                <option value="EXAM">Exam Reminder</option>
+                                <option value="SUCCESS">Success / Promo</option>
+                                <option value="WARNING">Action Needed</option>
+                            </select>
+                            <input
+                                type="text"
+                                value={bulkTitle}
+                                onChange={(e) => setBulkTitle(e.target.value)}
+                                placeholder="Notification title..."
+                                className="sm:col-span-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+                            />
+                        </div>
+
+                        <textarea
+                            rows={4}
+                            value={bulkBody}
+                            onChange={(e) => setBulkBody(e.target.value)}
+                            placeholder="Write message for all selected users..."
+                            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+                        />
+
+                        <div className="grid grid-cols-2 gap-2">
+                            <input
+                                type="text"
+                                value={bulkActionUrl}
+                                onChange={(e) => setBulkActionUrl(e.target.value)}
+                                placeholder="Button route (e.g. /dashboard)"
+                                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                            />
+                            <input
+                                type="text"
+                                value={bulkActionLabel}
+                                onChange={(e) => setBulkActionLabel(e.target.value)}
+                                placeholder="Button label (e.g. Open App)"
+                                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                            />
+                        </div>
+
+                        {bulkUserFeedback && (
+                            <div className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-900">
+                                {bulkUserFeedback}
+                            </div>
+                        )}
+
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <button
+                                type="button"
+                                disabled={sendingBulkUsers || selectedUserIds.length === 0}
+                                onClick={sendBulkUsersNotification}
+                                className="rounded-xl bg-brand-700 hover:bg-brand-800 px-4 py-2.5 text-xs font-extrabold text-white disabled:opacity-50"
+                            >
+                                {sendingBulkUsers
+                                    ? "Sending..."
+                                    : `Send In-App Alert to ${selectedUserIds.length} User${selectedUserIds.length === 1 ? "" : "s"}`}
+                            </button>
+                            <div className="flex flex-wrap gap-1.5">
+                                <button
+                                    type="button"
+                                    onClick={() => copySelectedUserContacts("phones")}
+                                    className="rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-3 py-2 text-xs font-bold text-emerald-900"
+                                >
+                                    Copy Phones
+                                </button>
+                                <a
+                                    href={`mailto:?bcc=${encodeURIComponent(
+                                        (data?.users || [])
+                                            .filter((u) => selectedUserIds.includes(u.id))
+                                            .map((u) => u.email)
+                                            .filter(Boolean)
+                                            .join(",")
+                                    )}&subject=${encodeURIComponent(bulkTitle.replace(/\{first_name\}/g, "Student"))}&body=${encodeURIComponent(
+                                        bulkBody.replace(/\{first_name\}/g, "Student")
+                                    )}`}
+                                    className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800"
+                                >
+                                    BCC Email ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+</AppShell>
     )
 }
 
