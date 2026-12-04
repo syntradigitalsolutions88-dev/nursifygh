@@ -30,8 +30,32 @@ export default function AdminNotificationsPage() {
         return st === "RESOLVED" || st === "CLOSED"
     }
 
+    async function handleToggleFeedbackResolved(fb: any) {
+        if (!fb || !fb.id || togglingFeedbackId === fb.id) return
+        const nextResolved = !isFeedbackResolved(fb)
+        setTogglingFeedbackId(fb.id)
+        try {
+            await adminFeedbackAction({
+                action: nextResolved ? "resolve" : "reopen",
+                feedback_id: fb.id,
+                resolved: nextResolved,
+                status: nextResolved ? "RESOLVED" : "OPEN",
+            } as any).catch(async () => {
+                await api.post("/api/accounts/admin/notifications/feedback/", {
+                    feedback_id: fb.id,
+                    resolved: nextResolved,
+                    status: nextResolved ? "RESOLVED" : "OPEN",
+                })
+            })
+            await loadAll()
+        } finally {
+            setTogglingFeedbackId(null)
+        }
+    }
+
 
     const [selectedFeedbackIds, setSelectedFeedbackIds] = useState<string[]>([])
+    const [togglingFeedbackId, setTogglingFeedbackId] = useState<string | null>(null)
     const [selectedFeedbackOnly, setSelectedFeedbackOnly] = useState(false)
     const [feedbackStatusFilter, setFeedbackStatusFilter] = useState<"all" | "unresolved" | "resolved">("all")
     const [bulkFeedbackModalOpen, setBulkFeedbackModalOpen] = useState(false)
@@ -679,6 +703,22 @@ export default function AdminNotificationsPage() {
                     <button type="button" onClick={() => handleFeedbackReply(fb.id)} className="rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white">
                       Save &amp; Resolve
                     </button>
+                      <button
+                        type="button"
+                        disabled={togglingFeedbackId === fb.id}
+                        onClick={() => handleToggleFeedbackResolved(fb)}
+                        className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors disabled:opacity-50 ${
+                          isFeedbackResolved(fb)
+                            ? "border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100"
+                            : "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                        }`}
+                      >
+                        {togglingFeedbackId === fb.id
+                          ? "Saving..."
+                          : isFeedbackResolved(fb)
+                          ? "Unresolve"
+                          : "Resolve"}
+                      </button>
                   </div>
                 </div>
               ))
