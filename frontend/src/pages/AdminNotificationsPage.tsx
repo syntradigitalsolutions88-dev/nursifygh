@@ -22,8 +22,18 @@ interface BroadcastTemplate {
 
 export default function AdminNotificationsPage() {
 
+    function isFeedbackResolved(fb: any): boolean {
+        if (!fb) return false
+        if (typeof fb.resolved === "boolean") return fb.resolved
+        if (typeof fb.is_resolved === "boolean") return fb.is_resolved
+        const st = String(fb.status || fb.state || "").toUpperCase()
+        return st === "RESOLVED" || st === "CLOSED"
+    }
+
+
     const [selectedFeedbackIds, setSelectedFeedbackIds] = useState<string[]>([])
     const [selectedFeedbackOnly, setSelectedFeedbackOnly] = useState(false)
+    const [feedbackStatusFilter, setFeedbackStatusFilter] = useState<"all" | "unresolved" | "resolved">("all")
     const [bulkFeedbackModalOpen, setBulkFeedbackModalOpen] = useState(false)
     const [bulkFeedbackReply, setBulkFeedbackReply] = useState("")
     const [bulkFeedbackResolve, setBulkFeedbackResolve] = useState(true)
@@ -536,6 +546,32 @@ export default function AdminNotificationsPage() {
           </div>
         ) : (
           <div className="space-y-4">
+                        <div className="mb-2.5 flex flex-wrap items-center gap-1.5 text-xs">
+              {(
+                [
+                  { id: "all", label: `All (${(feedbackList || []).length})` },
+                  { id: "unresolved", label: `Unresolved (${(feedbackList || []).filter((x) => !isFeedbackResolved(x)).length})` },
+                  { id: "resolved", label: `Resolved (${(feedbackList || []).filter((x) => isFeedbackResolved(x)).length})` },
+                ] as const
+              ).map((pill) => {
+                const active = feedbackStatusFilter === pill.id
+                return (
+                  <button
+                    key={pill.id}
+                    type="button"
+                    onClick={() => setFeedbackStatusFilter(pill.id)}
+                    className={`rounded-full px-3 py-1 font-bold border transition-colors ${
+                      active
+                        ? "bg-emerald-700 text-white border-emerald-700"
+                        : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
+                    }`}
+                  >
+                    {pill.label}
+                  </button>
+                )
+              })}
+            </div>
+
             <div className="mb-3 rounded-xl border border-border bg-slate-50 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex flex-wrap items-center gap-2">
                 <button
@@ -608,7 +644,12 @@ export default function AdminNotificationsPage() {
             {feedbackList.length === 0 ? (
               <div className="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-500">No student feedback yet.</div>
             ) : (
-              feedbackList.filter((fb) => !selectedFeedbackOnly || selectedFeedbackIds.includes(fb.id)).map((fb) => (
+              feedbackList.filter((fb) => {
+                if (feedbackStatusFilter === "resolved" && !isFeedbackResolved(fb)) return false
+                if (feedbackStatusFilter === "unresolved" && isFeedbackResolved(fb)) return false
+                if (selectedFeedbackOnly && !selectedFeedbackIds.includes(fb.id)) return false
+                return true
+              }).map((fb) => (
                 <div key={fb.id} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
                   <input
                     type="checkbox"
