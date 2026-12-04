@@ -148,12 +148,42 @@ const DEFAULT_SUMMARY: SummaryMetrics = {
 export default function AdminControlCenterPage() {
     const [launchpadAutoRefresh, setLaunchpadAutoRefresh] = useState(true)
     const [copiedAdminLink, setCopiedAdminLink] = useState(false)
+    interface PendingPaymentPreview {
+        id: string | number
+        user_name?: string
+        student_name?: string
+        user_email?: string
+        email?: string
+        amount?: string | number
+        amount_ghs?: string | number
+        reference?: string
+        momo_reference?: string
+        phone_number?: string
+        status?: string
+        created_at?: string
+    }
+
+    interface UnansweredFeedbackPreview {
+        id: string | number
+        feedback_type?: string
+        subject?: string
+        message?: string
+        user_name?: string
+        user_email?: string
+        status?: string
+        admin_response?: string
+        age?: string
+        created_at?: string
+    }
+
     const [launchpadStats, setLaunchpadStats] = useState<{
         totalStudents: number
         installedCount: number
         installRate: number
         openFeedback: number
         pendingPayments: number
+        pendingPaymentsList: PendingPaymentPreview[]
+        unansweredFeedbackList: UnansweredFeedbackPreview[]
         updatedAt: string
     } | null>(null)
 
@@ -168,16 +198,17 @@ export default function AdminControlCenterPage() {
             const installedCount = Number(actRes?.data?.installed_count ?? 0)
             const installRate = totalStudents > 0 ? Math.round((installedCount / totalStudents) * 100) : 0
 
-            const fbItems: Array<{ status?: string; admin_response?: string }> =
-                fbRes?.feedback || fbRes?.results || []
-            const openFeedback = fbItems.filter(
+            const fbItems: UnansweredFeedbackPreview[] = fbRes?.feedback || fbRes?.results || []
+            const unansweredList = fbItems.filter(
                 (f) => String(f.status || "").toUpperCase() !== "RESOLVED" && !String(f.admin_response || "").trim()
-            ).length
+            )
+            const openFeedback = unansweredList.length
 
-            const payments: Array<{ status?: string }> = commRes?.data?.payments || []
-            const pendingPayments = payments.filter(
+            const payments: PendingPaymentPreview[] = commRes?.data?.payments || []
+            const pendingList = payments.filter(
                 (p) => p.status !== "SUCCESS" && p.status !== "FAILED"
-            ).length
+            )
+            const pendingPayments = pendingList.length
 
             setLaunchpadStats({
                 totalStudents,
@@ -185,6 +216,8 @@ export default function AdminControlCenterPage() {
                 installRate,
                 openFeedback,
                 pendingPayments,
+                pendingPaymentsList: pendingList.slice(0, 3),
+                unansweredFeedbackList: unansweredList.slice(0, 3),
                 updatedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
             })
             if (alsoReloadHub) { await loadCommandCenter() }
@@ -494,6 +527,119 @@ export default function AdminControlCenterPage() {
                             </div>
                         </a>
                     </div>
+
+                    {/* Live Triage Inbox: Latest 3 Pending Payments & Unanswered Feedback */}
+                    {launchpadStats && (
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
+                            {/* Latest 3 Pending Manual Payments */}
+                            <div className="rounded-xl border border-white/15 bg-black/25 p-3 space-y-2">
+                                <div className="flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-xs font-extrabold text-amber-300">
+                                            Pending Manual Payments ({launchpadStats.pendingPayments})
+                                        </span>
+                                    </div>
+                                    <Link
+                                        to="/admin-commissions"
+                                        className="rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 px-2.5 py-1 text-[11px] font-extrabold text-amber-200 transition-colors"
+                                    >
+                                        Verify All →
+                                    </Link>
+                                </div>
+                                {launchpadStats.pendingPaymentsList.length === 0 ? (
+                                    <p className="text-[11px] text-emerald-300/90 py-1">
+                                        ✓ All manual MoMo payments are verified.
+                                    </p>
+                                ) : (
+                                    <div className="divide-y divide-white/10">
+                                        {launchpadStats.pendingPaymentsList.map((p) => {
+                                            const who = p.user_name || p.student_name || p.user_email || p.email || "Student"
+                                            const amt = p.amount_ghs ?? p.amount
+                                            const ref = p.reference || p.momo_reference || p.phone_number || ""
+                                            return (
+                                                <div
+                                                    key={String(p.id)}
+                                                    className="py-2 first:pt-1 last:pb-0 flex items-center justify-between gap-2"
+                                                >
+                                                    <div className="min-w-0">
+                                                        <div className="text-xs font-bold text-white truncate">
+                                                            {who}
+                                                            {amt !== undefined && amt !== "" && (
+                                                                <span className="ml-1.5 text-amber-300 font-extrabold">
+                                                                    · GHS {amt}
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                        <div className="text-[11px] text-slate-300 truncate">
+                                                            {ref ? `Ref/Phone: ${ref}` : p.user_email || p.email || "Awaiting verification"}
+                                                            {p.status ? ` · ${p.status}` : ""}
+                                                        </div>
+                                                    </div>
+                                                    <Link
+                                                        to="/admin-commissions"
+                                                        className="shrink-0 rounded-lg bg-amber-400 hover:bg-amber-300 px-2.5 py-1 text-[11px] font-black text-slate-950 transition-colors"
+                                                    >
+                                                        Review →
+                                                    </Link>
+                                                </div>
+                                            )
+                                        })}
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* Latest 3 Unanswered Student Feedback */}
+                            <div className="rounded-xl border border-white/15 bg-black/25 p-3 space-y-2">
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="text-xs font-extrabold text-sky-300">
+                                        Unanswered Student Feedback ({launchpadStats.openFeedback})
+                                    </span>
+                                    <Link
+                                        to="/admin-notifications?tab=feedback"
+                                        className="rounded-lg bg-sky-400/20 hover:bg-sky-400/30 border border-sky-300/40 px-2.5 py-1 text-[11px] font-extrabold text-sky-200 transition-colors"
+                                    >
+                                        Open Inbox →
+                                    </Link>
+                                </div>
+                                {launchpadStats.unansweredFeedbackList.length === 0 ? (
+                                    <p className="text-[11px] text-emerald-300/90 py-1">
+                                        ✓ No unanswered student feedback right now.
+                                    </p>
+                                ) : (
+                                    <div className="divide-y divide-white/10">
+                                        {launchpadStats.unansweredFeedbackList.map((fb) => (
+                                            <div
+                                                key={String(fb.id)}
+                                                className="py-2 first:pt-1 last:pb-0 flex items-center justify-between gap-2"
+                                            >
+                                                <div className="min-w-0">
+                                                    <div className="flex items-center gap-1.5 text-xs font-bold text-white truncate">
+                                                        {fb.feedback_type && (
+                                                            <span className="rounded bg-sky-500/25 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-sky-200 shrink-0">
+                                                                {fb.feedback_type}
+                                                            </span>
+                                                        )}
+                                                        <span className="truncate">{fb.subject || "Student Message"}</span>
+                                                    </div>
+                                                    <div className="text-[11px] text-slate-300 truncate">
+                                                        {fb.user_name || fb.user_email || "Student"}
+                                                        {fb.age ? ` (${fb.age})` : ""}
+                                                        {fb.message ? ` — ${fb.message}` : ""}
+                                                    </div>
+                                                </div>
+                                                <Link
+                                                    to="/admin-notifications?tab=feedback"
+                                                    className="shrink-0 rounded-lg bg-sky-300 hover:bg-sky-200 px-2.5 py-1 text-[11px] font-black text-slate-950 transition-colors"
+                                                >
+                                                    Reply →
+                                                </Link>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    )}
                 </div>
                 {/* Super-Admin Header */}
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">

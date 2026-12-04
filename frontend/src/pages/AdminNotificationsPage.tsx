@@ -21,7 +21,13 @@ interface BroadcastTemplate {
 }
 
 export default function AdminNotificationsPage() {
-  const [tab, setTab] = useState<"broadcasts" | "feedback">("broadcasts")
+  const [tab, setTab] = useState<"broadcasts" | "feedback">(() => {
+    try {
+      return new URLSearchParams(window.location.search).get("tab") === "feedback" ? "feedback" : "broadcasts"
+    } catch {
+      return "broadcasts"
+    }
+  })
   const [broadcasts, setBroadcasts] = useState<BroadcastItem[]>([])
   const [feedbackList, setFeedbackList] = useState<FeedbackItem[]>([])
   const [templates, setTemplates] = useState<BroadcastTemplate[]>([])
