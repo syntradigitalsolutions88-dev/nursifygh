@@ -58,6 +58,7 @@ export default function AdminNotificationsPage() {
     const [togglingFeedbackId, setTogglingFeedbackId] = useState<string | null>(null)
     const [selectedFeedbackOnly, setSelectedFeedbackOnly] = useState(false)
     const [feedbackStatusFilter, setFeedbackStatusFilter] = useState<"all" | "unresolved" | "resolved">("all")
+    const [feedbackReplyFilter, setFeedbackReplyFilter] = useState<"all" | "unreplied" | "replied">("all")
     const [feedbackSearch, setFeedbackSearch] = useState("")
     const [bulkFeedbackModalOpen, setBulkFeedbackModalOpen] = useState(false)
     const [bulkFeedbackReply, setBulkFeedbackReply] = useState("")
@@ -362,10 +363,14 @@ export default function AdminNotificationsPage() {
         return () => window.removeEventListener("keydown", onKeyDown)
     }, [bulkFeedbackModalOpen, feedbackSearch])
 
+    const hasFeedbackReply = (fb: any) =>
+        Boolean(String(fb?.admin_reply || fb?.reply || fb?.response || fb?.resolved_response || "").trim())
     const filteredFeedback = (feedbackList || []).filter((fb: any) => {
         if (feedbackStatusFilter === "resolved" && !isFeedbackResolved(fb)) return false
         if (feedbackStatusFilter === "unresolved" && isFeedbackResolved(fb)) return false
         if (selectedFeedbackOnly && !selectedFeedbackIds.includes(fb.id)) return false
+        if (feedbackReplyFilter === "unreplied" && hasFeedbackReply(fb)) return false
+        if (feedbackReplyFilter === "replied" && !hasFeedbackReply(fb)) return false
         if (normalizedSearch) {
             const haystack = [
                 fb.user_name,
@@ -953,6 +958,42 @@ export default function AdminNotificationsPage() {
               )}
             </div>
 
+            <div className="mb-2.5 flex flex-wrap items-center gap-1.5 text-xs">
+              <span className="text-[11px] font-bold text-slate-600 mr-1">Reply Filter:</span>
+              <button
+                type="button"
+                onClick={() => setFeedbackReplyFilter("all")}
+                className={`rounded-lg px-2.5 py-1 font-semibold transition-colors ${
+                  feedbackReplyFilter === "all"
+                    ? "bg-slate-900 text-white"
+                    : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                }`}
+              >
+                All ({feedbackList.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setFeedbackReplyFilter("unreplied")}
+                className={`rounded-lg px-2.5 py-1 font-semibold transition-colors ${
+                  feedbackReplyFilter === "unreplied"
+                    ? "bg-violet-700 text-white"
+                    : "border border-violet-300 bg-violet-50 text-violet-950 hover:bg-violet-100"
+                }`}
+              >
+                Unreplied ({feedbackList.filter((x: any) => !hasFeedbackReply(x)).length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setFeedbackReplyFilter("replied")}
+                className={`rounded-lg px-2.5 py-1 font-semibold transition-colors ${
+                  feedbackReplyFilter === "replied"
+                    ? "bg-sky-700 text-white"
+                    : "border border-sky-300 bg-sky-50 text-sky-950 hover:bg-sky-100"
+                }`}
+              >
+                Replied ({feedbackList.filter((x: any) => hasFeedbackReply(x)).length})
+              </button>
+            </div>
             {feedbackList.length === 0 ? (
               <div className="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-500">No student feedback yet.</div>
             ) : filteredFeedback.length === 0 ? (
