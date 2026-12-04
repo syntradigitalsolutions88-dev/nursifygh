@@ -249,6 +249,7 @@ export default function AdminControlCenterPage() {
         installedCount: number
         notInstalledCount: number
         installRate: number
+        paidCount: number
         expiredCount: number
         openFeedback: number
         pendingPayments: number
@@ -272,6 +273,7 @@ export default function AdminControlCenterPage() {
             )
             const installRate = totalStudents > 0 ? Math.round((installedCount / totalStudents) * 100) : 0
             const allStudentsList = Array.isArray(actRes?.data?.students) ? actRes.data.students : []
+            const paidCount = allStudentsList.filter((s: any) => Boolean(s.has_paid)).length
             const expiredCount = allStudentsList.filter((s: any) => s.has_active_subscription === false).length
             const newestUninstalledList: NewestUninstalledPreview[] = Array.isArray(actRes?.data?.newest_uninstalled)
                 ? actRes.data.newest_uninstalled.slice(0, 3)
@@ -294,6 +296,7 @@ export default function AdminControlCenterPage() {
                 installedCount,
                 notInstalledCount,
                 installRate,
+                paidCount,
                 expiredCount,
                 openFeedback,
                 pendingPayments,
@@ -638,7 +641,7 @@ export default function AdminControlCenterPage() {
 
                     {/* Live Status Summary Strip */}
                     {launchpadStats && (
-                        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
                             <Link
                                 to="/admin-activity"
                                 className="rounded-xl border border-white/10 bg-black/25 hover:bg-black/35 px-3 py-2 transition-colors"
@@ -661,6 +664,20 @@ export default function AdminControlCenterPage() {
                                     {launchpadStats.installedCount}{" "}
                                     <span className="text-xs font-semibold text-slate-300">
                                         ({launchpadStats.installRate}%)
+                                    </span>
+                                </div>
+                            </Link>
+                            <Link
+                                to="/admin-activity?filter=paid"
+                                className="rounded-xl border border-emerald-400/35 bg-emerald-500/15 hover:bg-emerald-500/25 px-3 py-2 transition-colors"
+                            >
+                                <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
+                                    Paid Subscribers
+                                </div>
+                                <div className="text-base font-extrabold text-emerald-200 mt-0.5 flex items-center gap-1.5">
+                                    <span>{launchpadStats.paidCount}</span>
+                                    <span className="text-[10px] font-semibold text-emerald-300/90">
+                                        (GHS {launchpadStats.paidCount * 30})
                                     </span>
                                 </div>
                             </Link>

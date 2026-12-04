@@ -109,6 +109,7 @@ export default function AdminStudentActivityPage() {
   const [selectedStudentIds, setSelectedStudentIds] = useState<number[]>([])
   const [selectedOnly, setSelectedOnly] = useState(false)
   const [zeroVisitsOnly, setZeroVisitsOnly] = useState(false)
+  const [paidOnly, setPaidOnly] = useState(false)
   const [expiredOnly, setExpiredOnly] = useState(false)
   const [activeStudent, setActiveStudent] = useState<ActivityPayload["students"][number] | null>(null)
   const location = useLocation()
@@ -183,6 +184,7 @@ export default function AdminStudentActivityPage() {
     return bTime - aTime
   })
 
+  const paidStudents = sortedStudents.filter((s) => Boolean(s.has_paid))
   const expiredStudents = sortedStudents.filter((s) => s.has_active_subscription === false)
   const expiredIds = expiredStudents.map((s) => s.id)
 
@@ -190,6 +192,7 @@ export default function AdminStudentActivityPage() {
   const displayedStudents = sortedStudents.filter((s) => {
     if (effectiveSelectedOnly && !selectedStudentIds.includes(s.id)) return false
     if (zeroVisitsOnly && (s.visit_count || 0) !== 0) return false
+    if (paidOnly && !s.has_paid) return false
     if (expiredOnly && s.has_active_subscription !== false) return false
     return true
   })
@@ -342,8 +345,16 @@ export default function AdminStudentActivityPage() {
     if (!data?.students?.length) return
     try {
       const params = new URLSearchParams(location.search || window.location.search)
+      if (params.get("filter") === "paid") {
+        setZeroVisitsOnly(false)
+        setExpiredOnly(false)
+        setPaidOnly(true)
+        window.history.replaceState({}, "", window.location.pathname)
+        return
+      }
       if (params.get("filter") === "expired") {
         setZeroVisitsOnly(false)
+        setPaidOnly(false)
         setExpiredOnly(true)
         window.history.replaceState({}, "", window.location.pathname)
         window.setTimeout(() => {
@@ -627,7 +638,7 @@ export default function AdminStudentActivityPage() {
           <button type="submit" className="px-4 py-2 bg-brand-700 text-white rounded-lg text-sm font-semibold">
             Filter
           </button>
-          {(query.trim() || program || installFilter || zeroVisitsOnly || expiredOnly || selectedOnly) && (
+          {(query.trim() || program || installFilter || zeroVisitsOnly || paidOnly || expiredOnly || selectedOnly) && (
             <button
               type="button"
               onClick={() => {
@@ -635,6 +646,7 @@ export default function AdminStudentActivityPage() {
                 setProgram("")
                 setInstallFilter("")
                 setZeroVisitsOnly(false)
+                setPaidOnly(false)
                 setExpiredOnly(false)
                 setSelectedOnly(false)
                 loadActivity("", "", "")
@@ -993,6 +1005,22 @@ export default function AdminStudentActivityPage() {
                       type="button"
                       onClick={() => {
                         setZeroVisitsOnly(false)
+                        setExpiredOnly(false)
+                        setPaidOnly((prev) => !prev)
+                      }}
+                      className={`rounded-lg px-2.5 py-1 font-bold ${
+                        paidOnly
+                          ? "bg-emerald-700 text-white"
+                          : "bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100"
+                      }`}
+                    >
+                      Paid ({paidStudents.length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setZeroVisitsOnly(false)
+                        setPaidOnly(false)
                         setExpiredOnly((prev) => !prev)
                       }}
                       className={`rounded-lg px-2.5 py-1 font-bold ${
