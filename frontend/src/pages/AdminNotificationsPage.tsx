@@ -718,6 +718,21 @@ export default function AdminNotificationsPage() {
 
             {feedbackList.length === 0 ? (
               <div className="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-500">No student feedback yet.</div>
+            ) : filteredFeedback.length === 0 ? (
+              <div className="bg-white rounded-2xl border border-slate-200 p-6 text-center space-y-2.5">
+                <p className="text-sm font-medium text-slate-600">No student feedback matches your current filters.</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFeedbackStatusFilter("all")
+                    setSelectedFeedbackOnly(false)
+                    setFeedbackSearch("")
+                  }}
+                  className="inline-flex items-center rounded-xl bg-emerald-700 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-800"
+                >
+                  Reset Filters
+                </button>
+              </div>
             ) : (
               filteredFeedback.map((fb) => (
                 <div key={fb.id} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
