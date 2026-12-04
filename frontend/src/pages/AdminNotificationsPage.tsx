@@ -808,6 +808,24 @@ export default function AdminNotificationsPage() {
                 >
                   Select Unresolved ({filteredFeedback.filter((x: any) => !isFeedbackResolved(x)).length})
                 </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const resolvedIds = filteredFeedback
+                      .filter((x: any) => isFeedbackResolved(x))
+                      .map((x: any) => x.id)
+                      .filter(Boolean)
+                    if (resolvedIds.length === 0) {
+                      setNotice("No resolved feedback items match the current view.")
+                      return
+                    }
+                    setSelectedFeedbackIds((prev) => Array.from(new Set([...prev, ...resolvedIds])))
+                    setNotice(`Selected ${resolvedIds.length} resolved feedback item${resolvedIds.length === 1 ? "" : "s"}.`)
+                  }}
+                  className="rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1 font-bold text-emerald-950 hover:bg-emerald-100 transition-colors"
+                >
+                  Select Resolved ({filteredFeedback.filter((x: any) => isFeedbackResolved(x)).length})
+                </button>
                 {selectedFeedbackIds.length > 0 && (
                   <>
                     <button
