@@ -476,6 +476,7 @@ export default function AdminCommissionsPage() {
             | "share_friends"
             | "ambassador_invite"
             | "ambassador_boost"
+            | "ambassador_momo"
             | "tiktok_post"
             | "group_admin"
             | "exam_tip"
@@ -520,6 +521,11 @@ export default function AdminCommissionsPage() {
             setManualSubject(`Ambassador Tip: Grow Your Passive Income This Week, ${firstName}`)
             setManualMessage(
                 `Hi ${firstName}! Keep sharing your NursifyGH referral link${refCode ? ` (Code: ${refCode})` : ""} in your class WhatsApp groups, study circles, and TikTok/WhatsApp status (${appUrl}). Tell mates to try the free trial and install the app on their home screen first—once they experience the CBT mock exams and AI Tutor, subscriptions follow naturally and your passive commission grows!`
+            )
+        } else if (presetKey === "ambassador_momo") {
+            setManualSubject(`Action Needed: Add Your MoMo Details for NursifyGH Payouts, ${firstName}`)
+            setManualMessage(
+                `Hi ${firstName}! Quick update from NursifyGH: please log in to your Ambassador Dashboard (${appUrl}/ambassador)${refCode ? ` (Code: ${refCode})` : ""} and save your Mobile Money Network, MoMo Phone Number, and exact Registered MoMo Account Name under "Mobile Money (MoMo) Payout Details". Entering it there ensures we send your referral commissions directly to your MoMo wallet without delays!`
             )
         } else if (presetKey === "tiktok_post") {
             setManualSubject("Ready-to-Post TikTok / WhatsApp Status Caption for NursifyGH")
@@ -964,6 +970,13 @@ export default function AdminCommissionsPage() {
                                                     className="rounded-xl border border-indigo-300 bg-indigo-50 px-2.5 py-2 text-[11px] font-bold text-indigo-900 hover:bg-indigo-100 text-center"
                                                 >
                                                     Ambassador Boost
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => applyManualPreset("ambassador_momo")}
+                                                    className="rounded-xl border border-teal-300 bg-teal-50 px-2.5 py-2 text-[11px] font-bold text-teal-900 hover:bg-teal-100 text-center"
+                                                >
+                                                    Ambassador MoMo Setup
                                                 </button>
                                                 <button
                                                     type="button"
