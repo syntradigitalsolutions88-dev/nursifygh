@@ -499,18 +499,28 @@ export default function SubscribePage() {
                             I&apos;ve Sent GHS {amountGhs} — Enter Transaction ID →
                         </Button>
 
-                        <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-gray-500">
-                            <span>Secure MoMo Payment</span>
-                            <span>•</span>
-                            <span>120 Days Access</span>
-                            <span>•</span>
+                        <div className="space-y-3 pt-1">
+                            <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-gray-500">
+                                <span>Secure MoMo Payment</span>
+                                <span>•</span>
+                                <span>120 Days Access</span>
+                            </div>
+
                             <a
                                 href={buildStudentWaVerifyUrl()}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="font-semibold text-brand-700 hover:underline"
+                                className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-xs sm:text-sm font-bold text-emerald-900 shadow-2xs transition hover:bg-emerald-100 active:scale-[0.99]"
                             >
-                                Already paid or need help? Chat on WhatsApp →
+                                <svg
+                                    className="h-4 w-4 shrink-0 text-emerald-600"
+                                    viewBox="0 0 24 24"
+                                    fill="currentColor"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.361a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969A9.93 9.93 0 0 0 19.08 4.92 9.903 9.903 0 0 0 12.031 2Zm5.805 14.259c-.246.693-1.428 1.325-1.988 1.409-.508.076-1.151.108-1.858-.117-.429-.136-.979-.318-1.685-.623-2.967-1.281-4.904-4.27-5.052-4.467-.148-.197-1.207-1.606-1.207-3.063 0-1.457.763-2.173 1.034-2.469.271-.296.591-.37.788-.37.197 0 .394.002.566.01.182.009.426-.069.666.508.246.592.837 2.044.911 2.192.074.148.123.321.025.518-.099.197-.148.321-.296.493-.148.173-.311.386-.444.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.647 2.049 1.132 1.009 2.086 1.322 2.382 1.47.296.148.468.123.64-.074.173-.197.739-.863.936-1.159.197-.296.394-.247.665-.148.271.099 1.725.813 2.021.961.296.148.493.222.567.345.074.123.074.715-.172 1.408Z" />
+                                </svg>
+                                <span>Already paid or need help? Chat on WhatsApp →</span>
                             </a>
                         </div>
                     </div>
