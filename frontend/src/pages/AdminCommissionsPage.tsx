@@ -20,6 +20,8 @@ interface AdminUserRow {
     momo_network?: string
     momo_number?: string
     momo_name?: string
+    app_installed?: boolean
+    app_install_platform?: string
     referred_by: string
     is_staff: boolean
     date_joined?: string | null
@@ -171,7 +173,7 @@ export default function AdminCommissionsPage() {
     const [aiPrompt, setAiPrompt] = useState("")
     const [aiReply, setAiReply] = useState<string | null>(null)
 
-    const [manualGroupFilter, setManualGroupFilter] = useState<"all" | "paid" | "trial" | "ambassadors">("all")
+    const [manualGroupFilter, setManualGroupFilter] = useState<"all" | "paid" | "trial" | "ambassadors" | "not_installed" | "installed">("all")
     const [manualSelectedUserId, setManualSelectedUserId] = useState<string>("")
     const [manualSubject, setManualSubject] = useState("Welcome to the NursifyGH Family!")
     const [manualMessage, setManualMessage] = useState(
@@ -477,6 +479,7 @@ export default function AdminCommissionsPage() {
             | "ambassador_invite"
             | "ambassador_boost"
             | "ambassador_momo"
+            | "install_app"
             | "tiktok_post"
             | "group_admin"
             | "exam_tip"
@@ -526,6 +529,14 @@ export default function AdminCommissionsPage() {
             setManualSubject(`Action Needed: Add Your MoMo Details for NursifyGH Payouts, ${firstName}`)
             setManualMessage(
                 `Hi ${firstName}! Quick update from NursifyGH: please log in to your Ambassador Dashboard (${appUrl}/ambassador)${refCode ? ` (Code: ${refCode})` : ""} and save your Mobile Money Network, MoMo Phone Number, and exact Registered MoMo Account Name under "Mobile Money (MoMo) Payout Details". Entering it there ensures we send your referral commissions directly to your MoMo wallet without delays!`
+            )
+        } else if (presetKey === "install_app") {
+            setManualSubject(`Quick Tip: Install NursifyGH on Your Phone Home Screen, ${firstName}`)
+            setManualMessage(
+                `Hi ${firstName}! Quick tip from NursifyGH: install the NursifyGH app straight onto your phone home screen for instant 1-tap opening, smoother offline revision, and lower data usage!\n\n` +
+                `• Android (Chrome): Open ${appUrl}, tap the 3 dots (⋮) at the top right, and tap "Install app" or "Add to Home screen".\n` +
+                `• iPhone (Safari): Open ${appUrl}, tap the Share icon (□↑), and tap "Add to Home Screen".\n\n` +
+                `Need any help? Reply here or message ${OUTREACH_SENDER_PHONE}.`
             )
         } else if (presetKey === "tiktok_post") {
             setManualSubject("Ready-to-Post TikTok / WhatsApp Status Caption for NursifyGH")
@@ -866,11 +877,15 @@ export default function AdminCommissionsPage() {
                                 const paidCount = allUsers.filter((u) => u.has_paid || u.is_subscribed).length
                                 const trialCount = allUsers.filter((u) => !u.has_paid && !u.is_subscribed).length
                                 const ambassadorCount = allUsers.filter(isAmbassadorUser).length
+                                const notInstalledCount = allUsers.filter((u) => !u.is_staff && !u.app_installed).length
+                                const installedCount = allUsers.filter((u) => !u.is_staff && Boolean(u.app_installed)).length
 
                                 const filteredUsers = allUsers.filter((u) => {
                                     if (manualGroupFilter === "paid") return Boolean(u.has_paid || u.is_subscribed)
                                     if (manualGroupFilter === "trial") return !u.has_paid && !u.is_subscribed
                                     if (manualGroupFilter === "ambassadors") return isAmbassadorUser(u)
+                                    if (manualGroupFilter === "not_installed") return !u.is_staff && !u.app_installed
+                                    if (manualGroupFilter === "installed") return !u.is_staff && Boolean(u.app_installed)
                                     return true
                                 })
                                 const selectedUser =
@@ -980,6 +995,16 @@ export default function AdminCommissionsPage() {
                                                 </button>
                                                 <button
                                                     type="button"
+                                                    onClick={() => {
+                                                        setManualGroupFilter("not_installed")
+                                                        applyManualPreset("install_app")
+                                                    }}
+                                                    className="rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-2 text-[11px] font-bold text-amber-950 hover:bg-amber-100 text-center"
+                                                >
+                                                    Install App Reminder
+                                                </button>
+                                                <button
+                                                    type="button"
                                                     onClick={() => applyManualPreset("tiktok_post")}
                                                     className="rounded-xl border border-pink-300 bg-pink-50 px-2.5 py-2 text-[11px] font-bold text-pink-900 hover:bg-pink-100 text-center"
                                                 >
@@ -1041,7 +1066,7 @@ export default function AdminCommissionsPage() {
                                             <select
                                                 value={manualGroupFilter}
                                                 onChange={(e) => {
-                                                    setManualGroupFilter(e.target.value as "all" | "paid" | "trial" | "ambassadors")
+                                                    setManualGroupFilter(e.target.value as "all" | "paid" | "trial" | "ambassadors" | "not_installed" | "installed")
                                                     setManualSelectedUserId("")
                                                 }}
                                                 className="w-full rounded-xl border border-border bg-white px-3 py-2.5 text-xs font-medium text-on-surface"
@@ -1050,6 +1075,8 @@ export default function AdminCommissionsPage() {
                                                 <option value="paid">Paid Users ({paidCount})</option>
                                                 <option value="trial">Trial / Unpaid ({trialCount})</option>
                                                 <option value="ambassadors">Ambassadors ({ambassadorCount})</option>
+                                                <option value="not_installed">Not Installed App ({notInstalledCount})</option>
+                                                <option value="installed">App Installed ({installedCount})</option>
                                             </select>
 
                                             <select
@@ -1443,6 +1470,13 @@ export default function AdminCommissionsPage() {
                                                         <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${u.has_paid || u.is_subscribed ? "bg-green-100 text-green-800" : "bg-amber-100 text-amber-800"}`}>
                                                             {u.has_paid ? "PAID PASS" : u.is_subscribed ? "TRIAL/ACTIVE" : "FREE"}
                                                         </span>
+                                                        {!u.is_staff && (
+                                                            <div className="mt-1">
+                                                                <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${u.app_installed ? "bg-emerald-50 text-emerald-800 border border-emerald-200" : "bg-slate-100 text-slate-600"}`}>
+                                                                    {u.app_installed ? `App Installed${u.app_install_platform ? ` · ${u.app_install_platform}` : ""}` : "Browser Only"}
+                                                                </span>
+                                                            </div>
+                                                        )}
                                                     </td>
                                                     <td className="px-4 py-3 text-xs font-semibold">
                                                         {u.is_staff ? "ADMIN" : u.is_ambassador ? "AMBASSADOR" : "STUDENT"}

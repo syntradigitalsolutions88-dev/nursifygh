@@ -941,6 +941,8 @@ class AdminCommissionsOverviewView(APIView):
                 "momo_network": u.momo_network or "",
                 "momo_number": u.momo_number or "",
                 "momo_name": u.momo_name or "",
+                "app_installed": bool(getattr(u, "app_installed", False)),
+                "app_install_platform": getattr(u, "app_install_platform", "") or "",
                 "is_staff": bool(u.is_staff or u.is_superuser),
                 "date_joined": (getattr(u, "date_joined", None) or getattr(u, "created_at", None) or now).isoformat(),
             }
