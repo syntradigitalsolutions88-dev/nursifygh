@@ -450,11 +450,19 @@ class AdminStudentActivityOverviewView(APIView):
             except DjangoValidationError as exc:
                 return Response({"error": " ".join(exc.messages)}, status=400)
             student.set_password(new_password)
-            student.save(update_fields=["password"])
+            update_cols = ["password"]
+            if not student.is_active:
+                student.is_active = True
+                update_cols.append("is_active")
+            student.save(update_fields=update_cols)
+            student.refresh_from_db()
+            if not student.check_password(new_password):
+                return Response({"error": "Password verification failed after save. Please retry."}, status=500)
             return Response({
                 "ok": True,
                 "action": "reset_student_password",
-                "detail": f"Password reset successfully for {student.full_name or student.email}.",
+                "email": student.email,
+                "detail": f"Password reset & verified for {student.full_name or student.email} ({student.email}).",
             })
         LoginLog = _model("accounts", "UserLoginLog")
         ActivityLog = _model("accounts", "UserActivityLog")

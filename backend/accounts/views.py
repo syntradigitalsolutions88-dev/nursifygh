@@ -284,6 +284,23 @@ class LoginView(TokenObtainPairView):
     permission_classes = (permissions.AllowAny,)
 
     def post(self, request, *args, **kwargs):
+        data = request.data.copy() if hasattr(request.data, "copy") else dict(request.data)
+        raw_email = str(data.get("email") or data.get("username") or "").strip()
+        if raw_email:
+            matched_user = (
+                User.objects.filter(email__iexact=raw_email).first()
+                or User.objects.filter(username__iexact=raw_email).first()
+            )
+            if matched_user:
+                if "email" in data:
+                    data["email"] = matched_user.email
+                if "username" in data:
+                    data["username"] = getattr(matched_user, User.USERNAME_FIELD, matched_user.email)
+            elif "email" in data:
+                data["email"] = raw_email.lower()
+        if "password" in data and isinstance(data["password"], str):
+            data["password"] = data["password"].strip()
+        request._full_data = data
         response = super().post(request, *args, **kwargs)
         if response.status_code == 200:
             try:
