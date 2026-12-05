@@ -268,6 +268,14 @@ export default function AdminCommissionsPage() {
         }
     }, [sentUserIds])
     const [manualSectionTab, setManualSectionTab] = useState<"ai" | "outreach">("outreach")
+    const [workspaceOpen, setWorkspaceOpen] = useState<boolean>(() => {
+        try {
+            return Boolean(new URLSearchParams(window.location.search).get("outreach"))
+        } catch {
+            return false
+        }
+    })
+    const [filtersExpanded, setFiltersExpanded] = useState(false)
 
     const authUser = user as (typeof user & { id?: number; is_staff?: boolean; is_superuser?: boolean }) | null
     const isStaff = Boolean(authUser?.is_staff || authUser?.is_superuser)
@@ -1055,44 +1063,54 @@ export default function AdminCommissionsPage() {
                     </div>
                 )}
 
-                {/* Dedicated Menu Switcher: Admin AI vs. Free Manual Outreach */}
-                <div className="rounded-2xl border border-border bg-white p-3.5 sm:p-4 shadow-sm space-y-3">
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                        <div>
-                            <div className="text-[11px] font-bold uppercase tracking-wider text-brand-700">
-                                Admin Workspace Menu
-                            </div>
-                            <p className="text-xs text-on-surface-muted">
-                                Switch between Admin AI insights and the Free Manual Outreach menu.
-                            </p>
-                        </div>
-                        <div className="grid grid-cols-2 sm:inline-flex rounded-xl border border-border bg-surface-subtle p-1 gap-1">
+                {/* Collapsible Outreach & Admin AI Drawer */}
+                <div className="rounded-2xl border border-border bg-white p-3 sm:p-3.5 shadow-sm space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <button
+                            type="button"
+                            onClick={() => setWorkspaceOpen((v) => !v)}
+                            className="flex items-center gap-2 text-left"
+                        >
+                            <span className="text-xs font-extrabold uppercase tracking-wider text-brand-700">
+                                Outreach &amp; Admin AI
+                            </span>
+                            <span className="rounded-full bg-brand-50 border border-brand-200 px-2 py-0.5 text-[10px] font-bold text-brand-800">
+                                {workspaceOpen ? "Hide ▴" : "15 Templates & AI ▾"}
+                            </span>
+                        </button>
+                        <div className="inline-flex rounded-xl border border-border bg-surface-subtle p-0.5 gap-1">
                             <button
                                 type="button"
-                                onClick={() => setManualSectionTab("outreach")}
-                                className={`rounded-lg px-3 py-2 text-xs font-bold transition ${
-                                    manualSectionTab === "outreach"
+                                onClick={() => {
+                                    setManualSectionTab("outreach")
+                                    setWorkspaceOpen(true)
+                                }}
+                                className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
+                                    workspaceOpen && manualSectionTab === "outreach"
                                         ? "bg-brand-700 text-white shadow-xs"
                                         : "text-on-surface hover:bg-white"
                                 }`}
                             >
-                                Manual Outreach
+                                Outreach
                             </button>
                             <button
                                 type="button"
-                                onClick={() => setManualSectionTab("ai")}
-                                className={`rounded-lg px-3 py-2 text-xs font-bold transition ${
-                                    manualSectionTab === "ai"
+                                onClick={() => {
+                                    setManualSectionTab("ai")
+                                    setWorkspaceOpen(true)
+                                }}
+                                className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
+                                    workspaceOpen && manualSectionTab === "ai"
                                         ? "bg-slate-900 text-white shadow-xs"
                                         : "text-on-surface hover:bg-white"
                                 }`}
                             >
-                                Admin AI Assistant
+                                Admin AI
                             </button>
                         </div>
                     </div>
 
-                    {manualSectionTab === "ai" ? (
+                    {workspaceOpen && (manualSectionTab === "ai" ? (
                         <div className="rounded-2xl border border-brand-200 bg-brand-50/50 p-3.5 sm:p-4 space-y-3">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div>
@@ -1497,7 +1515,7 @@ export default function AdminCommissionsPage() {
                                 )
                             })()}
                         </div>
-                    )}
+                    ))}
                 </div>
 
                 {data && (
@@ -1616,118 +1634,10 @@ export default function AdminCommissionsPage() {
                             )
                         })()}
 
-                        {/* Django-style Date, Month, Year & Today Filter Bar */}
-                        <div className="rounded-2xl border border-border bg-white p-4 shadow-sm space-y-3">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                <div className="flex flex-wrap items-center gap-1.5">
-                                    {(
-                                        [
-                                            ["all", "All Dates"],
-                                            ["today", "Today"],
-                                            ["month", "This Month"],
-                                            ["year", "This Year"],
-                                        ] as const
-                                    ).map(([k, lbl]) => (
-                                        <button
-                                            key={k}
-                                            type="button"
-                                            onClick={() => {
-                                                setQuickDate(k)
-                                                setExactDate("")
-                                            }}
-                                            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
-                                                quickDate === k && !exactDate
-                                                    ? "bg-brand-700 text-white"
-                                                    : "bg-surface-subtle text-on-surface-muted hover:text-on-surface"
-                                            }`}
-                                        >
-                                            {lbl}
-                                        </button>
-                                    ))}
-                                    <button
-                                        type="button"
-                                        onClick={() => setUnpaidOnly((v) => !v)}
-                                        className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
-                                            unpaidOnly
-                                                ? "bg-amber-600 text-white"
-                                                : "bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100"
-                                        }`}
-                                    >
-                                        {unpaidOnly ? "Showing Unpaid / Pending Only" : "Unpaid / Pending Only"}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            setTab("users")
-                                            setQuickDate((prev) => (prev === "today" ? "all" : "today"))
-                                        }}
-                                        className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
-                                            tab === "users" && quickDate === "today"
-                                                ? "bg-brand-700 text-white"
-                                                : "bg-brand-50 text-brand-900 border border-brand-200 hover:bg-brand-100"
-                                        }`}
-                                    >
-                                        Signed Up Today ({todayJoinCount})
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            const goingPending = !(tab === "payments" && unpaidOnly)
-                                            setTab("payments")
-                                            setUnpaidOnly(goingPending)
-                                        }}
-                                        className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
-                                            tab === "payments" && unpaidOnly
-                                                ? "bg-indigo-700 text-white"
-                                                : "bg-indigo-50 text-indigo-900 border border-indigo-200 hover:bg-indigo-100"
-                                        }`}
-                                    >
-                                        Pending Payments ({pendingPaymentCount})
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            setTab("ambassadors")
-                                            setMomoReadiness((prev) => (prev === "ready_to_pay" ? "all" : "ready_to_pay"))
-                                        }}
-                                        className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
-                                            momoReadiness === "ready_to_pay"
-                                                ? "bg-emerald-700 text-white"
-                                                : "bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100"
-                                        }`}
-                                    >
-                                        {momoReadiness === "ready_to_pay" ? "Showing Ready to Pay" : "Ready to Pay (MoMo)"}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            setTab("ambassadors")
-                                            setMomoReadiness((prev) => (prev === "missing_momo" ? "all" : "missing_momo"))
-                                        }}
-                                        className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
-                                            momoReadiness === "missing_momo"
-                                                ? "bg-rose-700 text-white"
-                                                : "bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100"
-                                        }`}
-                                    >
-                                        {momoReadiness === "missing_momo" ? "Showing Missing MoMo" : "Missing MoMo"}
-                                    </button>
-                                </div>
-                                <button
-                                    type="button"
-                                    onClick={resetAllAdminFilters}
-                                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
-                                        hasActiveFilters
-                                            ? "border border-brand-300 bg-brand-50 text-brand-900 hover:bg-brand-100"
-                                            : "text-on-surface-muted hover:text-on-surface underline"
-                                    }`}
-                                >
-                                    {hasActiveFilters ? "Reset All Filters ✕" : "Reset Filters"}
-                                </button>
-                            </div>
-
-                            <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-                                <div className="relative">
+                        {/* Compact Search-First Filter Bar */}
+                        <div className="rounded-2xl border border-border bg-white p-3 shadow-sm space-y-2.5">
+                            <div className="flex items-center gap-2">
+                                <div className="relative flex-1">
                                     <input
                                         type="text"
                                         value={search}
@@ -1736,7 +1646,7 @@ export default function AdminCommissionsPage() {
                                             if (e.key === "Escape") setSearch("")
                                         }}
                                         placeholder="Search name, email, phone, code…"
-                                        className="h-9 w-full rounded-lg border border-border pl-3 pr-7 text-xs"
+                                        className="h-9 w-full rounded-xl border border-border pl-3 pr-7 text-xs"
                                     />
                                     {search.trim() && (
                                         <button
@@ -1749,42 +1659,164 @@ export default function AdminCommissionsPage() {
                                         </button>
                                     )}
                                 </div>
-                                <select
-                                    value={filterYear}
-                                    onChange={(e) => setFilterYear(e.target.value)}
-                                    className="h-9 rounded-lg border border-border bg-white px-2.5 text-xs"
+                                <button
+                                    type="button"
+                                    onClick={() => setFiltersExpanded((v) => !v)}
+                                    className={`h-9 shrink-0 rounded-xl border px-3 text-xs font-bold transition-colors ${
+                                        filtersExpanded || hasActiveFilters
+                                            ? "border-brand-300 bg-brand-50 text-brand-900"
+                                            : "border-border bg-surface-subtle text-on-surface hover:bg-slate-100"
+                                    }`}
                                 >
-                                    <option value="">All Years</option>
-                                    <option value="2026">2026</option>
-                                    <option value="2025">2025</option>
-                                    <option value="2024">2024</option>
-                                </select>
-                                <select
-                                    value={filterMonth}
-                                    onChange={(e) => setFilterMonth(e.target.value)}
-                                    className="h-9 rounded-lg border border-border bg-white px-2.5 text-xs"
-                                >
-                                    <option value="">All Months</option>
-                                    <option value="01">January</option>
-                                    <option value="02">February</option>
-                                    <option value="03">March</option>
-                                    <option value="04">April</option>
-                                    <option value="05">May</option>
-                                    <option value="06">June</option>
-                                    <option value="07">July</option>
-                                    <option value="08">August</option>
-                                    <option value="09">September</option>
-                                    <option value="10">October</option>
-                                    <option value="11">November</option>
-                                    <option value="12">December</option>
-                                </select>
-                                <input
-                                    type="date"
-                                    value={exactDate}
-                                    onChange={(e) => setExactDate(e.target.value)}
-                                    className="h-9 rounded-lg border border-border bg-white px-2.5 text-xs"
-                                />
+                                    {filtersExpanded ? "Filters ▴" : hasActiveFilters ? "Filters (Active) ▾" : "Filters ▾"}
+                                </button>
+                                {hasActiveFilters && (
+                                    <button
+                                        type="button"
+                                        onClick={resetAllAdminFilters}
+                                        className="h-9 shrink-0 rounded-xl border border-rose-200 bg-rose-50 px-2.5 text-xs font-bold text-rose-800 hover:bg-rose-100"
+                                    >
+                                        Reset ✕
+                                    </button>
+                                )}
                             </div>
+
+                            {filtersExpanded && (
+                                <div className="pt-1 border-t border-slate-100 space-y-2.5">
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                        {(
+                                            [
+                                                ["all", "All Dates"],
+                                                ["today", "Today"],
+                                                ["month", "This Month"],
+                                                ["year", "This Year"],
+                                            ] as const
+                                        ).map(([k, lbl]) => (
+                                            <button
+                                                key={k}
+                                                type="button"
+                                                onClick={() => {
+                                                    setQuickDate(k)
+                                                    setExactDate("")
+                                                }}
+                                                className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
+                                                    quickDate === k && !exactDate
+                                                        ? "bg-brand-700 text-white"
+                                                        : "bg-surface-subtle text-on-surface-muted hover:text-on-surface"
+                                                }`}
+                                            >
+                                                {lbl}
+                                            </button>
+                                        ))}
+                                        <button
+                                            type="button"
+                                            onClick={() => setUnpaidOnly((v) => !v)}
+                                            className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
+                                                unpaidOnly
+                                                    ? "bg-amber-600 text-white"
+                                                    : "bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100"
+                                            }`}
+                                        >
+                                            {unpaidOnly ? "Showing Unpaid / Pending" : "Unpaid / Pending Only"}
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setTab("users")
+                                                setQuickDate((prev) => (prev === "today" ? "all" : "today"))
+                                            }}
+                                            className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
+                                                tab === "users" && quickDate === "today"
+                                                    ? "bg-brand-700 text-white"
+                                                    : "bg-brand-50 text-brand-900 border border-brand-200 hover:bg-brand-100"
+                                            }`}
+                                        >
+                                            Signed Up Today ({todayJoinCount})
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                const goingPending = !(tab === "payments" && unpaidOnly)
+                                                setTab("payments")
+                                                setUnpaidOnly(goingPending)
+                                            }}
+                                            className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
+                                                tab === "payments" && unpaidOnly
+                                                    ? "bg-indigo-700 text-white"
+                                                    : "bg-indigo-50 text-indigo-900 border border-indigo-200 hover:bg-indigo-100"
+                                            }`}
+                                        >
+                                            Pending Payments ({pendingPaymentCount})
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setTab("ambassadors")
+                                                setMomoReadiness((prev) => (prev === "ready_to_pay" ? "all" : "ready_to_pay"))
+                                            }}
+                                            className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
+                                                momoReadiness === "ready_to_pay"
+                                                    ? "bg-emerald-700 text-white"
+                                                    : "bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100"
+                                            }`}
+                                        >
+                                            {momoReadiness === "ready_to_pay" ? "Showing Ready to Pay" : "Ready to Pay (MoMo)"}
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setTab("ambassadors")
+                                                setMomoReadiness((prev) => (prev === "missing_momo" ? "all" : "missing_momo"))
+                                            }}
+                                            className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
+                                                momoReadiness === "missing_momo"
+                                                    ? "bg-rose-700 text-white"
+                                                    : "bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100"
+                                            }`}
+                                        >
+                                            {momoReadiness === "missing_momo" ? "Showing Missing MoMo" : "Missing MoMo"}
+                                        </button>
+                                    </div>
+
+                                    <div className="grid grid-cols-3 gap-2">
+                                        <select
+                                            value={filterYear}
+                                            onChange={(e) => setFilterYear(e.target.value)}
+                                            className="h-9 rounded-lg border border-border bg-white px-2 text-xs"
+                                        >
+                                            <option value="">All Years</option>
+                                            <option value="2026">2026</option>
+                                            <option value="2025">2025</option>
+                                            <option value="2024">2024</option>
+                                        </select>
+                                        <select
+                                            value={filterMonth}
+                                            onChange={(e) => setFilterMonth(e.target.value)}
+                                            className="h-9 rounded-lg border border-border bg-white px-2 text-xs"
+                                        >
+                                            <option value="">All Months</option>
+                                            <option value="01">January</option>
+                                            <option value="02">February</option>
+                                            <option value="03">March</option>
+                                            <option value="04">April</option>
+                                            <option value="05">May</option>
+                                            <option value="06">June</option>
+                                            <option value="07">July</option>
+                                            <option value="08">August</option>
+                                            <option value="09">September</option>
+                                            <option value="10">October</option>
+                                            <option value="11">November</option>
+                                            <option value="12">December</option>
+                                        </select>
+                                        <input
+                                            type="date"
+                                            value={exactDate}
+                                            onChange={(e) => setExactDate(e.target.value)}
+                                            className="h-9 rounded-lg border border-border bg-white px-2 text-xs"
+                                        />
+                                    </div>
+                                </div>
+                            )}
                         </div>
 
                         <div className="flex flex-wrap gap-2 border-b border-border pb-3">

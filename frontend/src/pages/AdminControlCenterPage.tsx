@@ -332,6 +332,7 @@ export default function AdminControlCenterPage() {
     }
 
     const [activeTab, setActiveTab] = useState<AdminTab>("switches")
+    const [triageOpen, setTriageOpen] = useState(true)
     const [cfg, setCfg] = useState<ControlConfig>(DEFAULT_CFG)
     const [summary, setSummary] = useState<SummaryMetrics>(DEFAULT_SUMMARY)
     const [dbFlags, setDbFlags] = useState<DbFlagRow[]>([])
@@ -540,17 +541,16 @@ export default function AdminControlCenterPage() {
     return (
         <AppShell>
             <div className="mx-auto max-w-6xl space-y-6 pb-16">
-                {/* Admin Quick-Start Launchpad */}
+                {/* Unified Streamlined Admin Hub */}
                 <div className="rounded-2xl border border-slate-200 bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 p-4 sm:p-5 text-white shadow-sm space-y-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <div className="flex flex-wrap items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-1.5">
                                 <span className="inline-block rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
-                                    Admin Quick-Start Launchpad
+                                    NursifyGH Admin Hub
                                 </span>
                                 <span
-                                    title="Live PWA detection for your current device session"
-                                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${
+                                    className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold ${
                                         sessionPwaMode.isStandalone
                                             ? "border-emerald-400/50 bg-emerald-500/20 text-emerald-200"
                                             : "border-amber-400/40 bg-amber-500/15 text-amber-200"
@@ -561,9 +561,7 @@ export default function AdminControlCenterPage() {
                                             sessionPwaMode.isStandalone ? "bg-emerald-400" : "bg-amber-300"
                                         }`}
                                     />
-                                    {sessionPwaMode.isStandalone
-                                        ? `Installed Standalone App · ${sessionPwaMode.platform}`
-                                        : `Regular Browser · ${sessionPwaMode.platform}`}
+                                    {sessionPwaMode.isStandalone ? "Installed App" : sessionPwaMode.platform}
                                 </span>
                                 {!sessionPwaMode.isStandalone && deferredInstallPrompt && (
                                     <button
@@ -579,395 +577,302 @@ export default function AdminControlCenterPage() {
                                                 // ignore
                                             }
                                         }}
-                                        className="rounded-full bg-emerald-400 hover:bg-emerald-300 px-2.5 py-0.5 text-[10px] font-black text-slate-950 shadow-2xs transition-colors"
+                                        className="rounded-full bg-emerald-400 hover:bg-emerald-300 px-2.5 py-0.5 text-[10px] font-black text-slate-950"
                                     >
-                                        Install App Now ↓
+                                        Install App ↓
                                     </button>
-                                )}
-                                {launchpadStats?.updatedAt && (
-                                    <span className="text-[11px] text-slate-300">
-                                        Synced {launchpadStats.updatedAt}
-                                    </span>
                                 )}
                                 {launchpadStats && launchpadStats.expiredCount > 0 && (
                                     <Link
                                         to="/admin-activity?filter=expired"
-                                        className="inline-flex items-center gap-1.5 rounded-full border border-rose-400/50 bg-rose-500/20 hover:bg-rose-500/30 px-2.5 py-0.5 text-[10px] font-extrabold text-rose-200 transition-colors"
+                                        className="inline-flex items-center gap-1 rounded-full border border-rose-400/50 bg-rose-500/20 hover:bg-rose-500/30 px-2.5 py-0.5 text-[10px] font-extrabold text-rose-200"
                                     >
                                         <span className="h-1.5 w-1.5 rounded-full bg-rose-400 animate-pulse" />
-                                        {launchpadStats.expiredCount} Expired {launchpadStats.expiredCount === 1 ? "User" : "Users"} →
+                                        {launchpadStats.expiredCount} Expired →
                                     </Link>
                                 )}
                             </div>
-                            <h2 className="mt-1 text-base sm:text-lg font-extrabold text-white">
-                                Everything in One Place
-                            </h2>
+                            <h1 className="mt-1 text-lg sm:text-xl font-black text-white">
+                                Platform Operations &amp; Control
+                            </h1>
                         </div>
+
                         <div className="flex flex-wrap items-center gap-1.5">
                             <button
                                 type="button"
+                                onClick={() => {
+                                    refreshLaunchpadStats(true)
+                                    loadCommandCenter()
+                                }}
+                                className="rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold text-white"
+                                title="Refresh all live stats"
+                            >
+                                ↻ Refresh
+                            </button>
+                            <button
+                                type="button"
                                 onClick={handleCopyAdminLink}
-                                className="rounded-xl bg-amber-400 hover:bg-amber-300 px-3 py-1.5 text-xs font-extrabold text-slate-950 shadow-2xs transition-colors"
+                                className="rounded-xl bg-amber-400 hover:bg-amber-300 px-2.5 py-1.5 text-xs font-extrabold text-slate-950"
                             >
-                                {copiedAdminLink ? "✓ Copied Admin Link!" : "Copy Admin Link"}
+                                {copiedAdminLink ? "✓ Copied!" : "Copy Link"}
                             </button>
-                            <button
-                                type="button"
-                                onClick={() => setLaunchpadAutoRefresh((prev) => !prev)}
-                                className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors ${
-                                    launchpadAutoRefresh
-                                        ? "border-emerald-400/50 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30"
-                                        : "border-white/20 bg-white/10 text-slate-300 hover:bg-white/20"
-                                }`}
+                            <a
+                                href={djangoAdminUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold text-white"
                             >
-                                {launchpadAutoRefresh ? "Auto-Refresh: ON (60s)" : "Auto-Refresh: OFF"}
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => refreshLaunchpadStats(true)}
-                                className="rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold text-white transition-colors"
-                                title="Refresh live counts now"
-                            >
-                                ↻
-                            </button>
+                                Django ↗
+                            </a>
                             <Link
                                 to="/dashboard"
-                                className="rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-bold text-white transition-colors"
+                                className="rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold text-white"
                             >
                                 Student View →
                             </Link>
                         </div>
                     </div>
 
-                    {/* Live Status Summary Strip */}
-                    {launchpadStats && (
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-                            <Link
-                                to="/admin-activity"
-                                className="rounded-xl border border-white/10 bg-black/25 hover:bg-black/35 px-3 py-2 transition-colors"
-                            >
-                                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
-                                    Registered Students
-                                </div>
-                                <div className="text-base font-extrabold text-white mt-0.5">
-                                    {launchpadStats.totalStudents}
-                                </div>
-                            </Link>
-                            <Link
-                                to="/admin-activity"
-                                className="rounded-xl border border-white/10 bg-black/25 hover:bg-black/35 px-3 py-2 transition-colors"
-                            >
-                                <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
-                                    Phone App Installed
-                                </div>
-                                <div className="text-base font-extrabold text-emerald-300 mt-0.5">
-                                    {launchpadStats.installedCount}{" "}
-                                    <span className="text-xs font-semibold text-slate-300">
-                                        ({launchpadStats.installRate}%)
-                                    </span>
-                                </div>
-                            </Link>
-                            <Link
-                                to="/admin-activity?filter=paid"
-                                className="rounded-xl border border-emerald-400/35 bg-emerald-500/15 hover:bg-emerald-500/25 px-3 py-2 transition-colors"
-                            >
-                                <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
-                                    Paid Subscribers
-                                </div>
-                                <div className="text-base font-extrabold text-emerald-200 mt-0.5 flex items-center gap-1.5">
-                                    <span>{launchpadStats.paidCount}</span>
+                    {/* Single 6-Card Executive KPI Strip */}
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+                        <Link
+                            to="/admin-activity"
+                            className="rounded-xl border border-white/10 bg-black/25 hover:bg-black/35 px-3 py-2 transition-colors"
+                        >
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-slate-300">Students</div>
+                            <div className="text-base font-black text-white mt-0.5">
+                                {launchpadStats ? launchpadStats.totalStudents : loading ? "…" : summary.total_users}
+                            </div>
+                        </Link>
+                        <Link
+                            to="/admin-activity?filter=paid"
+                            className="rounded-xl border border-emerald-400/35 bg-emerald-500/15 hover:bg-emerald-500/25 px-3 py-2 transition-colors"
+                        >
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">Paid</div>
+                            <div className="text-base font-black text-emerald-200 mt-0.5">
+                                {launchpadStats ? launchpadStats.paidCount : "…"}{" "}
+                                {launchpadStats && (
                                     <span className="text-[10px] font-semibold text-emerald-300/90">
                                         (GHS {launchpadStats.paidCount * 30})
                                     </span>
-                                </div>
-                            </Link>
-                            <Link
-                                to="/admin-activity?filter=expired"
-                                className="rounded-xl border border-rose-400/30 bg-rose-500/15 hover:bg-rose-500/25 px-3 py-2 transition-colors"
-                            >
-                                <div className="text-[10px] font-bold uppercase tracking-wider text-rose-200">
-                                    Expired Users
-                                </div>
-                                <div className="text-base font-extrabold text-rose-200 mt-0.5 flex items-center gap-1.5">
-                                    <span>{launchpadStats.expiredCount}</span>
-                                    <span className="text-[10px] font-bold underline">View →</span>
-                                </div>
-                            </Link>
-                            <Link
-                                to="/admin-commissions"
-                                className="rounded-xl border border-white/10 bg-black/25 hover:bg-black/35 px-3 py-2 transition-colors"
-                            >
-                                <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
-                                    Pending Payments
-                                </div>
-                                <div className="text-base font-extrabold text-amber-300 mt-0.5">
-                                    {launchpadStats.pendingPayments}
-                                </div>
-                            </Link>
-                            <Link
-                                to="/admin-notifications"
-                                className="rounded-xl border border-white/10 bg-black/25 hover:bg-black/35 px-3 py-2 transition-colors"
-                            >
-                                <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
-                                    Open Feedback
-                                </div>
-                                <div className="text-base font-extrabold text-sky-300 mt-0.5">
-                                    {launchpadStats.openFeedback}
-                                </div>
-                            </Link>
-                        </div>
-                    )}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                                )}
+                            </div>
+                        </Link>
                         <Link
-                            to="/admin-commissions"
-                            className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 p-3 transition-colors"
+                            to="/admin-activity?filter=expired"
+                            className="rounded-xl border border-rose-400/30 bg-rose-500/15 hover:bg-rose-500/25 px-3 py-2 transition-colors"
                         >
-                            <div className="text-xs font-extrabold text-amber-300">1. Users &amp; Outreach →</div>
-                            <div className="mt-1 text-[11px] text-slate-200 leading-snug">
-                                Verify MoMo payments, grant +120d passes, pay ambassadors &amp; send WhatsApp/SMS/Email.
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-rose-200">Expired</div>
+                            <div className="text-base font-black text-rose-200 mt-0.5">
+                                {launchpadStats ? launchpadStats.expiredCount : "…"}{" "}
+                                <span className="text-[10px] font-bold underline">View →</span>
                             </div>
                         </Link>
                         <Link
                             to="/admin-activity"
-                            className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 p-3 transition-colors"
+                            className="rounded-xl border border-white/10 bg-black/25 hover:bg-black/35 px-3 py-2 transition-colors"
                         >
-                            <div className="text-xs font-extrabold text-emerald-300">2. App Installs &amp; Activity →</div>
-                            <div className="mt-1 text-[11px] text-slate-200 leading-snug">
-                                See phone home-screen installs, filter zero-visit/inactive students &amp; send bulk alerts.
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">App Installed</div>
+                            <div className="text-base font-black text-emerald-300 mt-0.5">
+                                {launchpadStats ? `${launchpadStats.installedCount} (${launchpadStats.installRate}%)` : "…"}
                             </div>
                         </Link>
                         <Link
-                            to="/admin-notifications"
-                            className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 p-3 transition-colors"
+                            to="/admin-commissions"
+                            className="rounded-xl border border-white/10 bg-black/25 hover:bg-black/35 px-3 py-2 transition-colors"
                         >
-                            <div className="text-xs font-extrabold text-sky-300">3. Broadcasts &amp; Feedback →</div>
-                            <div className="mt-1 text-[11px] text-slate-200 leading-snug">
-                                Publish 1-click Install App reminders and reply directly to student feedback.
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">Pending / Feedback</div>
+                            <div className="text-base font-black text-amber-300 mt-0.5">
+                                {launchpadStats ? `${launchpadStats.pendingPayments} pay · ${launchpadStats.openFeedback} msg` : "…"}
                             </div>
                         </Link>
-                        <a
-                            href="https://nursifygh-api.onrender.com/admin/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 p-3 transition-colors"
-                        >
-                            <div className="text-xs font-extrabold text-rose-300">4. Django Database Admin ↗</div>
-                            <div className="mt-1 text-[11px] text-slate-200 leading-snug">
-                                Edit courses, past questions, clinical cases, flashcards &amp; raw database records.
+                        <div className="rounded-xl border border-white/10 bg-black/25 px-3 py-2">
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">Question Bank</div>
+                            <div className="text-base font-black text-sky-200 mt-0.5">
+                                {loading ? "…" : summary.total_questions.toLocaleString()}
                             </div>
-                        </a>
+                        </div>
                     </div>
 
-                    {/* Live Triage Inbox: Latest 3 Pending Payments, Unanswered Feedback & Uninstalled Signups */}
+                    {/* Single Compact 4-Button Workspace Bar */}
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <Link
+                            to="/admin-commissions"
+                            className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-2 text-xs font-extrabold text-amber-300 transition-colors"
+                        >
+                            1. Users &amp; Payouts →
+                        </Link>
+                        <Link
+                            to="/admin-activity"
+                            className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-2 text-xs font-extrabold text-emerald-300 transition-colors"
+                        >
+                            2. Student Activity →
+                        </Link>
+                        <Link
+                            to="/admin-notifications"
+                            className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-2 text-xs font-extrabold text-sky-300 transition-colors"
+                        >
+                            3. Broadcasts &amp; Inbox →
+                        </Link>
+                        <button
+                            type="button"
+                            onClick={() => setLaunchpadAutoRefresh((prev) => !prev)}
+                            className={`rounded-xl border px-3 py-2 text-xs font-bold transition-colors text-left ${
+                                launchpadAutoRefresh
+                                    ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-200"
+                                    : "border-white/15 bg-white/10 text-slate-300"
+                            }`}
+                        >
+                            {launchpadAutoRefresh ? "● Live Sync: ON (60s)" : "○ Live Sync: OFF"}
+                        </button>
+                    </div>
+
+                    {/* Collapsible Live Triage Inbox */}
                     {launchpadStats && (
-                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 pt-1">
-                            {/* 1. Latest 3 Pending Manual Payments */}
-                            <div className="rounded-xl border border-white/15 bg-black/25 p-3 space-y-2">
-                                <div className="flex items-center justify-between gap-2">
-                                    <span className="text-xs font-extrabold text-amber-300">
-                                        Pending Payments ({launchpadStats.pendingPayments})
+                        <div className="pt-1 border-t border-white/10 space-y-2.5">
+                            <div className="flex items-center justify-between gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setTriageOpen((v) => !v)}
+                                    className="inline-flex items-center gap-2 text-xs font-extrabold text-slate-200 hover:text-white"
+                                >
+                                    <span>Live Triage Inbox</span>
+                                    <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                                        {launchpadStats.pendingPayments + launchpadStats.openFeedback} action item(s) · {triageOpen ? "Hide ▴" : "Show ▾"}
                                     </span>
-                                    <Link
-                                        to="/admin-commissions"
-                                        className="rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 px-2.5 py-1 text-[11px] font-extrabold text-amber-200 transition-colors"
-                                    >
-                                        Verify All →
-                                    </Link>
-                                </div>
-                                {launchpadStats.pendingPaymentsList.length === 0 ? (
-                                    <p className="text-[11px] text-emerald-300/90 py-1">
-                                        ✓ All manual MoMo payments are verified.
-                                    </p>
-                                ) : (
-                                    <div className="divide-y divide-white/10">
-                                        {launchpadStats.pendingPaymentsList.map((p) => {
-                                            const who = p.student_name || p.student_email || "Student"
-                                            const ref = p.manual_reference || p.reference || p.student_phone || ""
-                                            return (
-                                                <div
-                                                    key={String(p.id)}
-                                                    className="py-2 first:pt-1 last:pb-0 flex items-center justify-between gap-2"
-                                                >
-                                                    <div className="min-w-0">
-                                                        <div className="text-xs font-bold text-white truncate">
-                                                            {who}
-                                                            {p.amount_ghs && (
-                                                                <span className="ml-1.5 text-amber-300 font-extrabold">
-                                                                    · GHS {p.amount_ghs}
-                                                                </span>
-                                                            )}
-                                                        </div>
-                                                        <div className="text-[11px] text-slate-300 truncate">
-                                                            {ref ? `Ref: ${ref}` : p.student_email || "Awaiting verification"}
-                                                            {p.provider ? ` · ${p.provider}` : ""}
-                                                        </div>
-                                                    </div>
-                                                    <Link
-                                                        to="/admin-commissions"
-                                                        className="shrink-0 rounded-lg bg-amber-400 hover:bg-amber-300 px-2.5 py-1 text-[11px] font-black text-slate-950 transition-colors"
-                                                    >
-                                                        Review →
-                                                    </Link>
-                                                </div>
-                                            )
-                                        })}
-                                    </div>
+                                </button>
+                                {launchpadStats.updatedAt && (
+                                    <span className="text-[11px] text-slate-400">Synced {launchpadStats.updatedAt}</span>
                                 )}
                             </div>
 
-                            {/* 2. Latest 3 Unanswered Student Feedback */}
-                            <div className="rounded-xl border border-white/15 bg-black/25 p-3 space-y-2">
-                                <div className="flex items-center justify-between gap-2">
-                                    <span className="text-xs font-extrabold text-sky-300">
-                                        Open Feedback ({launchpadStats.openFeedback})
-                                    </span>
-                                    <Link
-                                        to="/admin-notifications?tab=feedback"
-                                        className="rounded-lg bg-sky-400/20 hover:bg-sky-400/30 border border-sky-300/40 px-2.5 py-1 text-[11px] font-extrabold text-sky-200 transition-colors"
-                                    >
-                                        Open Inbox →
-                                    </Link>
-                                </div>
-                                {launchpadStats.unansweredFeedbackList.length === 0 ? (
-                                    <p className="text-[11px] text-emerald-300/90 py-1">
-                                        ✓ No unanswered student feedback right now.
-                                    </p>
-                                ) : (
-                                    <div className="divide-y divide-white/10">
-                                        {launchpadStats.unansweredFeedbackList.map((fb) => (
-                                            <div
-                                                key={String(fb.id)}
-                                                className="py-2 first:pt-1 last:pb-0 flex items-center justify-between gap-2"
+                            {triageOpen && (
+                                <div className="grid grid-cols-1 lg:grid-cols-3 gap-2.5">
+                                    {/* 1. Latest 3 Pending Manual Payments */}
+                                    <div className="rounded-xl border border-white/15 bg-black/25 p-3 space-y-2">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="text-xs font-extrabold text-amber-300">
+                                                Pending Payments ({launchpadStats.pendingPayments})
+                                            </span>
+                                            <Link
+                                                to="/admin-commissions"
+                                                className="rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 px-2 py-0.5 text-[10px] font-extrabold text-amber-200"
                                             >
-                                                <div className="min-w-0">
-                                                    <div className="flex items-center gap-1.5 text-xs font-bold text-white truncate">
-                                                        {fb.feedback_type && (
-                                                            <span className="rounded bg-sky-500/25 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-sky-200 shrink-0">
-                                                                {fb.feedback_type}
-                                                            </span>
-                                                        )}
-                                                        <span className="truncate">{fb.subject || "Student Message"}</span>
-                                                    </div>
-                                                    <div className="text-[11px] text-slate-300 truncate">
-                                                        {fb.user_name || fb.user_email || "Student"}
-                                                        {fb.age ? ` (${fb.age})` : ""}
-                                                        {fb.message ? ` — ${fb.message}` : ""}
-                                                    </div>
-                                                </div>
-                                                <Link
-                                                    to="/admin-notifications?tab=feedback"
-                                                    className="shrink-0 rounded-lg bg-sky-300 hover:bg-sky-200 px-2.5 py-1 text-[11px] font-black text-slate-950 transition-colors"
-                                                >
-                                                    Reply →
-                                                </Link>
+                                                Verify All →
+                                            </Link>
+                                        </div>
+                                        {launchpadStats.pendingPaymentsList.length === 0 ? (
+                                            <p className="text-[11px] text-emerald-300/90">✓ All MoMo payments verified.</p>
+                                        ) : (
+                                            <div className="divide-y divide-white/10">
+                                                {launchpadStats.pendingPaymentsList.map((p) => {
+                                                    const who = p.student_name || p.student_email || "Student"
+                                                    const ref = p.manual_reference || p.reference || p.student_phone || ""
+                                                    return (
+                                                        <div key={String(p.id)} className="py-1.5 flex items-center justify-between gap-2">
+                                                            <div className="min-w-0">
+                                                                <div className="text-xs font-bold text-white truncate">
+                                                                    {who} {p.amount_ghs ? `· GHS ${p.amount_ghs}` : ""}
+                                                                </div>
+                                                                <div className="text-[11px] text-slate-300 truncate">
+                                                                    {ref ? `Ref: ${ref}` : p.student_email || "Pending"}
+                                                                </div>
+                                                            </div>
+                                                            <Link
+                                                                to="/admin-commissions"
+                                                                className="shrink-0 rounded-lg bg-amber-400 px-2 py-1 text-[10px] font-black text-slate-950"
+                                                            >
+                                                                Review →
+                                                            </Link>
+                                                        </div>
+                                                    )
+                                                })}
                                             </div>
-                                        ))}
+                                        )}
                                     </div>
-                                )}
-                            </div>
 
-                            {/* 3. Latest 3 Browser-Only (Not Installed) Signups */}
-                            <div className="rounded-xl border border-white/15 bg-black/25 p-3 space-y-2">
-                                <div className="flex items-center justify-between gap-2">
-                                    <span className="text-xs font-extrabold text-emerald-300">
-                                        Not Installed Yet ({launchpadStats.notInstalledCount})
-                                    </span>
-                                    <Link
-                                        to="/admin-commissions?outreach=not_installed"
-                                        className="rounded-lg bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-300/40 px-2.5 py-1 text-[11px] font-extrabold text-emerald-200 transition-colors"
-                                    >
-                                        Bulk Outreach →
-                                    </Link>
-                                </div>
-                                {launchpadStats.newestUninstalledList.length === 0 ? (
-                                    <p className="text-[11px] text-emerald-300/90 py-1">
-                                        ✓ 100% of registered students have installed the app!
-                                    </p>
-                                ) : (
-                                    <div className="divide-y divide-white/10">
-                                        {launchpadStats.newestUninstalledList.map((st) => (
-                                            <div
-                                                key={st.id}
-                                                className="py-2 first:pt-1 last:pb-0 flex items-center justify-between gap-2"
+                                    {/* 2. Latest 3 Unanswered Student Feedback */}
+                                    <div className="rounded-xl border border-white/15 bg-black/25 p-3 space-y-2">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="text-xs font-extrabold text-sky-300">
+                                                Open Feedback ({launchpadStats.openFeedback})
+                                            </span>
+                                            <Link
+                                                to="/admin-notifications?tab=feedback"
+                                                className="rounded-lg bg-sky-400/20 hover:bg-sky-400/30 border border-sky-300/40 px-2 py-0.5 text-[10px] font-extrabold text-sky-200"
                                             >
-                                                <div className="min-w-0">
-                                                    <div className="flex items-center gap-1.5 text-xs font-bold text-white truncate">
-                                                        <span className="truncate">{st.full_name || st.email}</span>
-                                                        {(st.program || st.level) && (
-                                                            <span className="rounded bg-white/15 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-200 shrink-0">
-                                                                {st.program || ""}{st.level ? ` L${st.level}` : ""}
-                                                            </span>
-                                                        )}
+                                                Inbox →
+                                            </Link>
+                                        </div>
+                                        {launchpadStats.unansweredFeedbackList.length === 0 ? (
+                                            <p className="text-[11px] text-emerald-300/90">✓ No unanswered feedback.</p>
+                                        ) : (
+                                            <div className="divide-y divide-white/10">
+                                                {launchpadStats.unansweredFeedbackList.map((fb) => (
+                                                    <div key={String(fb.id)} className="py-1.5 flex items-center justify-between gap-2">
+                                                        <div className="min-w-0">
+                                                            <div className="text-xs font-bold text-white truncate">
+                                                                {fb.subject || "Student Message"}
+                                                            </div>
+                                                            <div className="text-[11px] text-slate-300 truncate">
+                                                                {fb.user_name || fb.user_email || "Student"}
+                                                                {fb.message ? ` — ${fb.message}` : ""}
+                                                            </div>
+                                                        </div>
+                                                        <Link
+                                                            to="/admin-notifications?tab=feedback"
+                                                            className="shrink-0 rounded-lg bg-sky-300 px-2 py-1 text-[10px] font-black text-slate-950"
+                                                        >
+                                                            Reply →
+                                                        </Link>
                                                     </div>
-                                                    <div className="text-[11px] text-slate-300 truncate">
-                                                        {st.phone_number || st.email}
-                                                        {st.date_joined
-                                                            ? ` · Joined ${new Date(st.date_joined).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`
-                                                            : ""}
-                                                    </div>
-                                                </div>
-                                                <Link
-                                                    to={`/admin-activity?student_id=${st.id}`}
-                                                    className="shrink-0 rounded-lg bg-emerald-400 hover:bg-emerald-300 px-2.5 py-1 text-[11px] font-black text-slate-950 transition-colors"
-                                                >
-                                                    Message →
-                                                </Link>
+                                                ))}
                                             </div>
-                                        ))}
+                                        )}
                                     </div>
-                                )}
-                            </div>
+
+                                    {/* 3. Latest 3 Browser-Only Signups */}
+                                    <div className="rounded-xl border border-white/15 bg-black/25 p-3 space-y-2">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="text-xs font-extrabold text-emerald-300">
+                                                Not Installed ({launchpadStats.notInstalledCount})
+                                            </span>
+                                            <Link
+                                                to="/admin-commissions?outreach=not_installed"
+                                                className="rounded-lg bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-300/40 px-2 py-0.5 text-[10px] font-extrabold text-emerald-200"
+                                            >
+                                                Outreach →
+                                            </Link>
+                                        </div>
+                                        {launchpadStats.newestUninstalledList.length === 0 ? (
+                                            <p className="text-[11px] text-emerald-300/90">✓ 100% installed!</p>
+                                        ) : (
+                                            <div className="divide-y divide-white/10">
+                                                {launchpadStats.newestUninstalledList.map((st) => (
+                                                    <div key={st.id} className="py-1.5 flex items-center justify-between gap-2">
+                                                        <div className="min-w-0">
+                                                            <div className="text-xs font-bold text-white truncate">
+                                                                {st.full_name || st.email}
+                                                            </div>
+                                                            <div className="text-[11px] text-slate-300 truncate">
+                                                                {st.phone_number || st.email}
+                                                            </div>
+                                                        </div>
+                                                        <Link
+                                                            to={`/admin-activity?student_id=${st.id}`}
+                                                            className="shrink-0 rounded-lg bg-emerald-400 px-2 py-1 text-[10px] font-black text-slate-950"
+                                                        >
+                                                            Message →
+                                                        </Link>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            )}
                         </div>
                     )}
-                </div>
-                {/* Super-Admin Header */}
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div>
-                            <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
-                                NursifyGH Super-Admin Command Center
-                            </span>
-                            <h1 className="mt-2 text-xl font-black text-slate-900 sm:text-2xl">
-                                Complete Platform &amp; Django Oversight
-                            </h1>
-                            <p className="mt-1 text-sm text-slate-600">
-                                Control every student study suite, moderate question flags, manage Ward Audio pearls, audit college Blitz standings, and jump straight into Django Admin.
-                            </p>
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                            <button
-                                type="button"
-                                onClick={loadCommandCenter}
-                                className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50"
-                            >
-                                ↻ Refresh Live Data
-                            </button>
-                            <a
-                                href={djangoAdminUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800"
-                            >
-                                Open Django Admin (/admin) ↗
-                            </a>
-                        </div>
-                    </div>
-
-                    {/* Quick Admin Navigation Strip */}
-                    <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100 text-sm">
-                        <Link to="/admin-activity" className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 font-bold text-slate-800 hover:bg-slate-100">
-                            📊 Student Activity &amp; Analytics
-                        </Link>
-                        <Link to="/admin-notifications" className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 font-bold text-slate-800 hover:bg-slate-100">
-                            🔔 Broadcast Notifications
-                        </Link>
-                        <Link to="/admin-commissions" className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 font-bold text-slate-800 hover:bg-slate-100">
-                            💳 Subscriptions &amp; Commissions
-                        </Link>
-                        <Link to="/dashboard" className="rounded-xl border border-brand-200 bg-brand-50 px-3.5 py-2 font-bold text-brand-800 hover:bg-brand-100">
-                            👁 Preview Student Dashboard
-                        </Link>
-                    </div>
                 </div>
 
                 {statusMsg && (
@@ -980,36 +885,6 @@ export default function AdminControlCenterPage() {
                         ⚠ {errorMsg}
                     </div>
                 )}
-
-                {/* Executive KPI Grid */}
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                        <div className="text-xs font-bold uppercase text-slate-500">Students</div>
-                        <div className="mt-1 text-2xl font-black text-slate-900">{loading ? "…" : summary.total_users}</div>
-                    </div>
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                        <div className="text-xs font-bold uppercase text-slate-500">Question Bank</div>
-                        <div className="mt-1 text-2xl font-black text-brand-700">{loading ? "…" : summary.total_questions}</div>
-                    </div>
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                        <div className="text-xs font-bold uppercase text-slate-500">Quiz + OSCE Runs</div>
-                        <div className="mt-1 text-2xl font-black text-slate-900">
-                            {loading ? "…" : summary.total_quiz_attempts + summary.total_tp_attempts}
-                        </div>
-                    </div>
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                        <div className="text-xs font-bold uppercase text-slate-500">Open Flags</div>
-                        <div className="mt-1 text-2xl font-black text-amber-600">{loading ? "…" : summary.open_flags}</div>
-                    </div>
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                        <div className="text-xs font-bold uppercase text-slate-500">Blitz Sprints</div>
-                        <div className="mt-1 text-2xl font-black text-emerald-700">{loading ? "…" : summary.blitz_attempts}</div>
-                    </div>
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                        <div className="text-xs font-bold uppercase text-slate-500">Toolkit Logs</div>
-                        <div className="mt-1 text-2xl font-black text-indigo-700">{loading ? "…" : summary.toolkit_activities}</div>
-                    </div>
-                </div>
 
                 {/* Clean Tabbed Oversight Navigation */}
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
