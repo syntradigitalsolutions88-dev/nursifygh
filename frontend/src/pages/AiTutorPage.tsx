@@ -699,7 +699,7 @@ export default function AiTutorPage() {
                                               role: "tutor",
                                               framework: "Personal Executive AI • Unrestricted Super-Assistant",
                                               content:
-                                                  "Welcome back, **Divine**! Your **Personal Executive AI Super-Assistant** is active with full multi-domain power—use me for **coding & debugging**, **Syntra Digital Solutions & NursifyGH business/marketing**, **HIM & biostatistics**, **N&MC exam authoring**, **live camera/photo & document analysis**, or **anything else** you need.",
+                                                  "Welcome back, Divine! Your Personal Executive AI Super-Assistant is active with full multi-domain power—use me for coding & debugging, Syntra Digital Solutions & NursifyGH business/marketing, HIM & biostatistics, N&MC exam authoring, live camera/photo & document analysis, or anything else you need.",
                                           },
                                       ]
                                     : prev
@@ -773,7 +773,7 @@ export default function AiTutorPage() {
                         id: "welcome-1",
                         role: "tutor",
                         framework: `${cfg.badgeText} • AI Mentor Listening`,
-                        content: `Welcome to **${cfg.fullName} (${cfg.shortName})**! Tell me what topic, procedure, or exam problem you want help with today—or tap **Microphone**, **Live Camera**, or **Upload File**.`,
+                        content: `Welcome to ${cfg.fullName} (${cfg.shortName})! Tell me what topic, procedure, or exam problem you want help with today—or tap Microphone, Live Camera, or Upload File.`,
                     },
                 ]
             }
@@ -1010,7 +1010,7 @@ export default function AiTutorPage() {
                     id: `t-${Date.now() + 1}`,
                     role: "tutor",
                     content:
-                        "I could not reach the live AI server right now. Please check your internet connection and tap **Send** again.",
+                        "I could not reach the live AI server right now. Please check your internet connection and tap Send again.",
                     framework: `${activeScopeKey} Offline Notice`,
                 },
             ])

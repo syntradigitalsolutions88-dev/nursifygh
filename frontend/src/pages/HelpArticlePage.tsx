@@ -70,7 +70,7 @@ export default function HelpArticlePage() {
  * - # heading 1
  * - ## heading 2
  * - ### heading 3
- * - **bold**
+ * - bold
  * - `inline code`
  * - - bullet list
  * - 1. numbered list
@@ -168,7 +168,7 @@ function SimpleMarkdown({ content }: { content: string }) {
 }
 
 function renderInline(text: string): React.ReactNode {
-    // Handle **bold**
+    // Handle bold
     const parts: (string | React.ReactNode)[] = []
     let remaining = text
     let key = 0
