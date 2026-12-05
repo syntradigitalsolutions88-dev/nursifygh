@@ -276,6 +276,10 @@ export default function AdminCommissionsPage() {
         }
     })
     const [filtersExpanded, setFiltersExpanded] = useState(false)
+    const [aiLoading, setAiLoading] = useState(false)
+    const [messageDrawerOpen, setMessageDrawerOpen] = useState(false)
+    const [messageDrawerSearch, setMessageDrawerSearch] = useState("")
+    const [messageDrawerCategory, setMessageDrawerCategory] = useState<string>("All")
 
     const authUser = user as (typeof user & { id?: number; is_staff?: boolean; is_superuser?: boolean }) | null
     const isStaff = Boolean(authUser?.is_staff || authUser?.is_superuser)
@@ -337,168 +341,49 @@ export default function AdminCommissionsPage() {
     })
 
 
-    function handleAdminAiCommand(rawQuery?: string) {
+    async function handleAdminAiCommand(rawQuery?: string) {
         const qText = String(rawQuery ?? aiPrompt ?? "").trim()
-        if (!data) {
-            setAiReply("Dashboard data is still loading. Click Refresh Data if needed.")
+        if (!qText) {
+            setAiReply("Type any question about your students, payments, schools, feedback, or ask me to draft a message.")
             return
         }
         const lower = qText.toLowerCase()
-        const isSameLocalDay = (iso?: string | null) => {
-            if (!iso) return false
-            const d = new Date(iso)
-            if (Number.isNaN(d.getTime())) return false
-            const now = new Date()
-            return (
-                d.getFullYear() === now.getFullYear() &&
-                d.getMonth() === now.getMonth() &&
-                d.getDate() === now.getDate()
-            )
+
+        // Helpful instant tab switching alongside full AI reasoning
+        if (lower.includes("unpaid") || lower.includes("payout") || lower.includes("who to pay")) {
+            setTab("ambassadors")
+            setUnpaidOnly(true)
+        } else if (lower.includes("pending") || lower.includes("payment") || lower.includes("approve")) {
+            setTab("payments")
+        } else if (lower.includes("subscrib") || lower.includes("paid user") || lower.includes("trial") || lower.includes("today")) {
+            setTab("users")
+        }
+
+        setAiLoading(true)
+        setAiReply("Thinking across all NursifyGH students, payments, commissions, feedback & academic logs…")
+        try {
+            const res = await api.post("/accounts/admin/ai-copilot/", { question: qText })
+            if (res?.data?.reply) {
+                setAiReply(res.data.reply)
+                return
+            }
+        } catch {
+            // Fall through to instant local snapshot if offline
+        } finally {
+            setAiLoading(false)
+        }
+
+        if (!data) {
+            setAiReply("Could not reach the Admin AI server right now. Check your connection and try again.")
+            return
         }
 
         const totalUsers = data.users.length
         const paidUsersList = data.users.filter((u) => u.has_paid || u.is_subscribed)
         const trialUsersList = data.users.filter((u) => !(u.has_paid || u.is_subscribed))
-        const conversionRate = totalUsers > 0 ? ((paidUsersList.length / totalUsers) * 100).toFixed(1) : "0.0"
-        const referralRate = totalUsers > 0 ? ((data.referrals.length / totalUsers) * 100).toFixed(1) : "0.0"
         const unpaidTotal = parseFloat(data.summary.unpaid_ghs || "0") || 0
         const paidOutTotal = parseFloat(data.summary.paid_out_ghs || "0") || 0
         const pendingPaymentsList = data.payments.filter((p) => p.status !== "SUCCESS" && p.status !== "FAILED")
-        const unpaidAmbs = data.ambassadors.filter((a) => parseFloat(a.unpaid_ghs || "0") > 0)
-
-        const schoolCounts: Record<string, number> = {}
-        data.users.forEach((u) => {
-            const sc = (u.institution || "Unspecified School").trim()
-            schoolCounts[sc] = (schoolCounts[sc] || 0) + 1
-        })
-        const topSchools = Object.entries(schoolCounts)
-            .sort((a, b) => b[1] - a[1])
-            .slice(0, 4)
-            .map(([sc, cnt]) => `${sc} (${cnt})`)
-
-        const topAmbs = [...data.ambassadors]
-            .sort((a, b) => (b.total_referrals || 0) - (a.total_referrals || 0))
-            .slice(0, 4)
-            .map((a) => `${a.full_name || a.email} [${a.referral_code || "no code"}: ${a.total_referrals || 0} refs, GHS ${parseFloat(a.unpaid_ghs || "0").toFixed(2)} unpaid]`)
-
-        if (lower === "help" || lower.includes("what can you do") || lower.includes("commands")) {
-            setAiReply(
-                `🤖 Admin AI Capabilities: I can inspect live platform metrics (${totalUsers} users, ${paidUsersList.length} paid, ${trialUsersList.length} trial, ${pendingPaymentsList.length} pending payments, GHS ${unpaidTotal.toFixed(2)} unpaid commissions), locate specific students/schools/codes, and give business management feedback, growth ideas, ambassador strategy, and operational recommendations. Ask me anything in plain English!`
-            )
-            return
-        }
-
-        if (lower.includes("subscrib") || lower.includes("paid user") || lower.includes("who paid") || lower.includes("active pass")) {
-            setTab("users")
-            setAiReply(
-                paidUsersList.length > 0
-                    ? `Paid / Subscribed Users (${paidUsersList.length} of ${totalUsers}, ${conversionRate}% conversion): ` +
-                      paidUsersList
-                          .map((u) => `${u.full_name || u.email} (${u.institution || "School not set"}${u.referral_code ? `, code ${u.referral_code}` : ""})`)
-                          .join(" · ")
-                    : "No paid/subscribed users found yet."
-            )
-            return
-        }
-
-        if (lower.includes("trial") || lower.includes("unpaid user") || lower.includes("free user") || lower.includes("not paid")) {
-            setTab("users")
-            setAiReply(
-                trialUsersList.length > 0
-                    ? `Trial / Unpaid Users (${trialUsersList.length} of ${totalUsers}): ` +
-                      trialUsersList
-                          .map((u) => `${u.full_name || u.email} (${u.institution || "School not set"}, joined ${formatDateTime(u.date_joined)})`)
-                          .join(" · ")
-                    : "All current users have paid/active access."
-            )
-            return
-        }
-
-        if (
-            lower.includes("advis") || lower.includes("idea") || lower.includes("improv") ||
-            lower.includes("analy") || lower.includes("evaluat") || lower.includes("grow") ||
-            lower.includes("manage") || lower.includes("strateg") || lower.includes("insight") ||
-            lower.includes("feedback") || lower.includes("how are we") || lower.includes("fix") ||
-            lower.includes("market") || lower.includes("revenue") || lower.includes("business") ||
-            lower.includes("ambassador")
-        ) {
-            setAiReply(
-                `📌 Business Evaluation & Management Feedback:
-` +
-                `• Snapshot: ${totalUsers} total users | ${paidUsersList.length} paid (${conversionRate}% conversion) | ${trialUsersList.length} trial/unpaid | ${data.referrals.length} referrals (${referralRate}%).
-` +
-                `• Money & Approvals: GHS ${unpaidTotal.toFixed(2)} unpaid across ${unpaidAmbs.length} ambassador(s) | GHS ${paidOutTotal.toFixed(2)} paid out | ${pendingPaymentsList.length} pending payment(s).
-` +
-                `• Top Schools: ${topSchools.join(", ") || "None yet"}.
-` +
-                `• Top Ambassadors: ${topAmbs.join(" · ") || "None yet"}.
-` +
-                `• Management & Operations Feedback: Keep payment verification fast so students get immediate access; clear GHS ${unpaidTotal.toFixed(2)} owed payouts on a predictable schedule to build ambassador trust; periodically clean up duplicate or test accounts so conversion and user counts stay accurate.
-` +
-                `• Growth & Product Ideas: (1) Convert the ${trialUsersList.length} trial users with short WhatsApp/in-app reminders before trial expiry highlighting licensing exam readiness; (2) Reward top referrers with milestone bonuses or featured campus spots; (3) Offer structured study plans, care-plan walkthroughs, and timed mock tests so students see clear exam value before paying.`
-            )
-            return
-        }
-
-        if (!lower || lower.includes("summary") || lower.includes("overview") || lower.includes("everything")) {
-            setAiReply(
-                `Dashboard Summary: ${totalUsers} total users (${paidUsersList.length} paid / ${conversionRate}%, ${trialUsersList.length} trial), ` +
-                `${data.summary.total_referrals} referrals across ${data.summary.ambassador_count} ambassadors. ` +
-                `Commissions: GHS ${unpaidTotal.toFixed(2)} unpaid (${unpaidAmbs.length} ambassador(s) to pay), ` +
-                `GHS ${paidOutTotal.toFixed(2)} paid out. Pending/review payments: ${pendingPaymentsList.length}.`
-            )
-            return
-        }
-
-        if (lower.includes("unpaid") || lower.includes("payout") || lower.includes("who to pay") || lower.includes("pay out")) {
-            setTab("ambassadors")
-            setUnpaidOnly(true)
-            const oweList = unpaidAmbs.map(
-                (a) => `${a.full_name || a.email} (${a.phone_number || "no phone"}): GHS ${parseFloat(a.unpaid_ghs || "0").toFixed(2)}`
-            )
-            setAiReply(
-                oweList.length > 0
-                    ? `Switched to Ambassadors & Payouts (Unpaid Only). Owed payouts: ${oweList.join(" · ")}.`
-                    : `Switched to Ambassadors & Payouts. All commissions are currently settled (GHS 0.00 unpaid).`
-            )
-            return
-        }
-
-        if (lower.includes("pending") || lower.includes("payment") || lower.includes("approve")) {
-            setTab("payments")
-            setAiReply(
-                pendingPaymentsList.length > 0
-                    ? `Switched to Payments. ${pendingPaymentsList.length} payment(s) need attention: ${pendingPaymentsList.map((p) => `${p.student_name || p.student_email} (GHS ${parseFloat(p.amount_ghs || "0").toFixed(2)}, ${p.status})`).join(" · ")}.`
-                    : `Switched to Payments. There are no pending or awaiting-review payments right now.`
-            )
-            return
-        }
-
-        if (lower.includes("who just paid") || lower.includes("recent payment") || lower.includes("paid today")) {
-            setSearch("")
-            setUnpaidOnly(false)
-            setTab("payments")
-            const recentPaid = data.payments.filter((p) => p.status === "SUCCESS").slice(0, 5)
-            setAiReply(
-                recentPaid.length > 0
-                    ? `Switched to Payments (cleared search). Recent approved payments: ${recentPaid.map((p) => `${p.student_name || p.student_email} (GHS ${parseFloat(p.amount_ghs || "0").toFixed(2)}, ${formatDateTime(p.initiated_at)})`).join(" · ")}.`
-                    : `Switched to Payments (cleared search). No approved payments found yet.`
-            )
-            return
-        }
-
-        if (lower.includes("today") || lower.includes("joined") || lower.includes("who just joined")) {
-            setSearch("")
-            setUnpaidOnly(false)
-            setTab("users")
-            const todayUsers = data.users.filter((u) => isSameLocalDay(u.date_joined))
-            setAiReply(
-                todayUsers.length > 0
-                    ? `Today's Users (${todayUsers.length}): ${todayUsers.map((u) => `${u.full_name || u.email} (${u.institution || "School not set"}, ${formatDateTime(u.date_joined)})`).join(" · ")}.`
-                    : `No new users joined today yet across ${totalUsers} total users.`
-            )
-            return
-        }
 
         const matchedUsers = data.users.filter(
             (u) =>
@@ -508,33 +393,28 @@ export default function AdminCommissionsPage() {
                 (u.institution || "").toLowerCase().includes(lower) ||
                 (u.referral_code || "").toLowerCase().includes(lower)
         )
-        const matchedAmbs = data.ambassadors.filter(
-            (a) =>
-                (a.full_name || "").toLowerCase().includes(lower) ||
-                (a.email || "").toLowerCase().includes(lower) ||
-                (a.referral_code || "").toLowerCase().includes(lower)
-        )
-
-        if (matchedUsers.length > 0 || matchedAmbs.length > 0) {
+        if (matchedUsers.length > 0) {
             setAiReply(
-                `Search for "${qText}": ${matchedUsers.length} user match(es), ${matchedAmbs.length} ambassador match(es). ` +
-                (matchedUsers.length > 0
-                    ? `Users: ${matchedUsers.slice(0, 6).map((u) => `${u.full_name || u.email} (${u.has_paid || u.is_subscribed ? "Paid" : "Trial"}, ${u.institution || "School not set"})`).join(" · ")}. `
-                    : "") +
-                (matchedAmbs.length > 0
-                    ? `Ambassadors: ${matchedAmbs.slice(0, 5).map((a) => `${a.full_name || a.email} [Code: ${a.referral_code}, Unpaid: GHS ${parseFloat(a.unpaid_ghs || "0").toFixed(2)}]`).join(" · ")}.`
-                    : "")
+                `Matched ${matchedUsers.length} student(s): ` +
+                    matchedUsers
+                        .slice(0, 8)
+                        .map(
+                            (u) =>
+                                `${u.full_name || u.email} (${u.phone_number || "no phone"} · ${u.institution || "No school"} · ${
+                                    u.has_paid || u.is_subscribed ? "PAID" : "Trial/Expired"
+                                })`
+                        )
+                        .join(" · ")
             )
             return
         }
 
         setAiReply(
-            `💬 Admin AI Feedback on "${qText}": No exact user/code match for "${qText}", so here is a live management view: ` +
-            `You have ${totalUsers} users (${paidUsersList.length} paid / ${conversionRate}% conversion, ${trialUsersList.length} trial), ` +
-            `${pendingPaymentsList.length} pending payment(s), and GHS ${unpaidTotal.toFixed(2)} in unpaid commissions. ` +
-            `Try asking for "feedback", "growth ideas", "who subscribed", "trial users", "who to pay", or a student/school/code name.`
+            `Live Snapshot: ${totalUsers} total students (${paidUsersList.length} paid, ${trialUsersList.length} trial/expired), ` +
+                `${pendingPaymentsList.length} pending payment(s), GHS ${unpaidTotal.toFixed(2)} unpaid commissions, GHS ${paidOutTotal.toFixed(2)} paid out.`
         )
     }
+
     const DEFAULT_WA_GROUP_URL = "https://chat.whatsapp.com/nursifygh-study-lounge"
     const WA_GROUP_STORAGE_KEY = "nursifygh_manual_wa_group_url"
     const [manualWaGroupUrl, setManualWaGroupUrl] = useState<string>(() => {
@@ -558,36 +438,243 @@ export default function AdminCommissionsPage() {
         return digits
     }
 
-    function applyManualPreset(
-        presetKey:
-            | "warm_welcome"
-            | "free_trial"
-            | "share_friends"
-            | "ambassador_invite"
-            | "ambassador_boost"
-            | "ambassador_momo"
-            | "install_app"
-            | "tiktok_post"
-            | "group_admin"
-            | "exam_tip"
-            | "push_sub"
-            | "rgn_trial"
-            | "payment"
-            | "technical"
-            | "renewal"
-            | "wa_group_join"
-            | "past_user_reengage"
-            | "friday_blitz_post"
-            | "osce_careplan_post"
-            | "group_welcome_pin"
-    ) {
+    type OutreachPresetKey =
+        | "course_rep_vip"
+        | "expired_winback"
+        | "feedback_improve"
+        | "ai_photo_hook"
+        | "osce_practical"
+        | "zero_quiz_nudge"
+        | "class_blitz"
+        | "warm_welcome"
+        | "free_trial"
+        | "share_friends"
+        | "ambassador_invite"
+        | "ambassador_boost"
+        | "ambassador_momo"
+        | "install_app"
+        | "tiktok_post"
+        | "group_admin"
+        | "exam_tip"
+        | "push_sub"
+        | "rgn_trial"
+        | "payment"
+        | "technical"
+        | "renewal"
+        | "wa_group_join"
+        | "past_user_reengage"
+        | "friday_blitz_post"
+        | "osce_careplan_post"
+        | "group_welcome_pin"
+
+    const OUTREACH_MESSAGE_LIBRARY: Array<{
+        key: OutreachPresetKey
+        label: string
+        category: "Conversion & Trial" | "Course Reps & Campus" | "Study & Features" | "Feedback & Retention" | "Ambassadors & Billing"
+        badge: string
+        preview: string
+    }> = [
+        {
+            key: "course_rep_vip",
+            label: "Course Rep / SRC VIP Invite",
+            category: "Course Reps & Campus",
+            badge: "Best for Reps",
+            preview: "Invite a course rep to test NursifyGH first, share with their class & earn GHS 5 per pass.",
+        },
+        {
+            key: "expired_winback",
+            label: "Expired Trial Win-Back (GHS 30)",
+            category: "Conversion & Trial",
+            badge: "High Convert",
+            preview: "Remind students whose 3-day trial ended that their progress is saved & unlock 120 days for GHS 30.",
+        },
+        {
+            key: "feedback_improve",
+            label: "Honest Feedback & Feature Request",
+            category: "Feedback & Retention",
+            badge: "Improve App",
+            preview: "Ask students what course, past questions, or feature they want added next to make NursifyGH better.",
+        },
+        {
+            key: "ai_photo_hook",
+            label: "AI Tutor Photo Solver Hook",
+            category: "Study & Features",
+            badge: "Wow Feature",
+            preview: "Show students they can snap any past question or ward case photo for instant step-by-step rationales.",
+        },
+        {
+            key: "osce_practical",
+            label: "OSCE & NANDA Care Plan Prep",
+            category: "Study & Features",
+            badge: "Ward Prep",
+            preview: "Help students prepare for ward practicals with the 10-min OSCE timer & auto NANDA-I care plans.",
+        },
+        {
+            key: "zero_quiz_nudge",
+            label: "First 10-Question Quiz Nudge",
+            category: "Feedback & Retention",
+            badge: "Activation",
+            preview: "Friendly nudge for new signups who haven't tried their first 10-question N&MC drill yet.",
+        },
+        {
+            key: "class_blitz",
+            label: "Class / Hostel Friday Blitz Challenge",
+            category: "Course Reps & Campus",
+            badge: "Viral",
+            preview: "Challenge a study circle or hostel group to top their college leaderboard on Friday Blitz.",
+        },
+        {
+            key: "warm_welcome",
+            label: "Warm Welcome (Free Trial)",
+            category: "Conversion & Trial",
+            badge: "Onboarding",
+            preview: "Warm founder welcome introducing past questions, AI Tutor, OSCE checklists & NANDA care plans.",
+        },
+        {
+            key: "free_trial",
+            label: "Free Trial Explorer Check-In",
+            category: "Conversion & Trial",
+            badge: "Day 1–2",
+            preview: "Check in on active trial students across RGN, RM, RPN, CHN, NAC & NAP and highlight CBT simulator.",
+        },
+        {
+            key: "push_sub",
+            label: "Gentle Semester Pass Upgrade + App",
+            category: "Conversion & Trial",
+            badge: "GHS 30 Pass",
+            preview: "Invite trial users to unlock all 19,789+ questions & install NursifyGH on their phone home screen.",
+        },
+        {
+            key: "install_app",
+            label: "Install App on Home Screen",
+            category: "Study & Features",
+            badge: "Low Data",
+            preview: "Step-by-step Android Chrome & iPhone Safari instructions to install NursifyGH as a home-screen app.",
+        },
+        {
+            key: "share_friends",
+            label: "Share With Course Mates",
+            category: "Course Reps & Campus",
+            badge: "Word of Mouth",
+            preview: "Encourage happy students to share NursifyGH with their ward & study group mates.",
+        },
+        {
+            key: "group_admin",
+            label: "Respectful Group Admin Intro",
+            category: "Course Reps & Campus",
+            badge: "Group Entry",
+            preview: "Polite introduction asking a nursing WhatsApp group admin for permission before sharing study resources.",
+        },
+        {
+            key: "tiktok_post",
+            label: "TikTok / WhatsApp Status Caption",
+            category: "Course Reps & Campus",
+            badge: "Social",
+            preview: "Ready-to-post viral caption with hashtags for TikTok and WhatsApp status.",
+        },
+        {
+            key: "ambassador_invite",
+            label: "Ambassador Passive Income Invite",
+            category: "Ambassadors & Billing",
+            badge: "GHS 5 / Ref",
+            preview: "Invite students to join the Campus Ambassador Program and earn GHS 5 cash per paid classmate.",
+        },
+        {
+            key: "ambassador_boost",
+            label: "Ambassador Weekly Boost Tip",
+            category: "Ambassadors & Billing",
+            badge: "Motivation",
+            preview: "Give active ambassadors practical tips to share their referral link in class groups.",
+        },
+        {
+            key: "ambassador_momo",
+            label: "Ambassador MoMo Payout Setup",
+            category: "Ambassadors & Billing",
+            badge: "Payouts",
+            preview: "Remind ambassadors to enter their MoMo network, number & registered name for fast payouts.",
+        },
+        {
+            key: "exam_tip",
+            label: "Weekly Exam & Dosage Drill Tip",
+            category: "Study & Features",
+            badge: "Study Tip",
+            preview: "Encourage 15 mins daily on timed CBT mocks and pharmacology dosage drills.",
+        },
+        {
+            key: "rgn_trial",
+            label: "Test App Free Walkthrough",
+            category: "Conversion & Trial",
+            badge: "Quick Demo",
+            preview: "Short invite to test the 60-question CBT simulator, clinical cases & flashcards on mobile.",
+        },
+        {
+            key: "payment",
+            label: "Payment Confirmed & Activated",
+            category: "Ambassadors & Billing",
+            badge: "Receipt",
+            preview: "Confirm MoMo payment receipt and welcome student to 120-day Semester Pass access.",
+        },
+        {
+            key: "technical",
+            label: "App Speed Upgrade & Support",
+            category: "Feedback & Retention",
+            badge: "Support",
+            preview: "Let students know new speed/content updates are live and offer direct WhatsApp help.",
+        },
+        {
+            key: "renewal",
+            label: "Semester Pass Renewal Reminder",
+            category: "Ambassadors & Billing",
+            badge: "Renewal",
+            preview: "Friendly reminder for students whose semester pass is due for renewal.",
+        },
+    ]
+
+    function applyManualPreset(presetKey: OutreachPresetKey) {
         const usersList = data?.users || []
         const chosen = usersList.find((u) => String(u.id) === manualSelectedUserId) || usersList[0]
         const firstName = (chosen?.full_name || "Friend").trim().split(/\s+/)[0] || "Friend"
         const refCode = (chosen as (AdminUserRow & { referral_code?: string | null }) | undefined)?.referral_code
         const appUrl = "https://nursifygh.vercel.app"
 
-        if (presetKey === "warm_welcome") {
+        if (presetKey === "course_rep_vip") {
+            setManualSubject(`Quick Intro for Your Class — NursifyGH Study Platform`)
+            setManualMessage(
+                `Hello ${firstName}! I built NursifyGH (${appUrl}) specifically for Ghanaian nursing & midwifery students (RGN, RM, RPN, CHN, NAC & NAP) with 19,789+ N&MC past questions, timed CBT mock exams, OSCE checklists, NANDA care plans & an AI Tutor.
+
+Since you lead your class, I'd love for you to test it free first and share honest feedback. Also, inside the Ambassador menu, you can generate your personal class link and earn GHS 5.00 MoMo for every colleague who activates a Semester Pass!`
+            )
+        } else if (presetKey === "expired_winback") {
+            setManualSubject(`Your NursifyGH Progress Is Saved — Unlock Full Semester Access, ${firstName}`)
+            setManualMessage(
+                `Hi ${firstName}! Your 3-day free trial on NursifyGH (${appUrl}) just ended, but all your quiz history and progress are safely saved. You can unlock unlimited 120-day Semester Pass access to all 19,789+ N&MC past questions, timed CBT mocks, OSCE stations & AI Tutor for just GHS 30 (MoMo line: ${SUBSCRIBE_PAYMENT_PHONE}). Let me know if you need quick activation help!`
+            )
+        } else if (presetKey === "feedback_improve") {
+            setManualSubject(`Quick Question to Help Improve NursifyGH, ${firstName}`)
+            setManualMessage(
+                `Hi ${firstName}! I'm Divine, developer of NursifyGH (${appUrl}). Because we're building this for Ghanaian nursing & midwifery students, your honest feedback means everything: what topic, past question set, or feature would help you most in class or on the ward right now? Even a 1-line reply helps us make the platform much better for you!`
+            )
+        } else if (presetKey === "ai_photo_hook") {
+            setManualSubject(`Try Snapping Any Past Question on NursifyGH AI Tutor, ${firstName}`)
+            setManualMessage(
+                `Hi ${firstName}! Have you tried the Photo Solver inside NursifyGH AI Tutor (${appUrl}/ai-tutor)? Whenever you're stuck on a tough past question, drug calculation, or ward case, just snap a photo or type it in and get clear step-by-step explanations with N&MC rationales in seconds!`
+            )
+        } else if (presetKey === "osce_practical") {
+            setManualSubject(`Prepare Faster for OSCE & Care Plans on NursifyGH, ${firstName}`)
+            setManualMessage(
+                `Hi ${firstName}! Getting ready for ward practicals or OSCEs? Open NursifyGH (${appUrl}/careplans) to drill step-by-step clinical procedure checklists with the 10-minute OSCE timer and build complete NANDA-I, NIC & NOC nursing care plans in minutes.`
+            )
+        } else if (presetKey === "zero_quiz_nudge") {
+            setManualSubject(`Ready for Your First 10-Question N&MC Drill, ${firstName}?`)
+            setManualMessage(
+                `Hi ${firstName}! Saw you created your NursifyGH account (${appUrl})—welcome on board! Whenever you have 5 spare minutes today, open your programme courses and try a quick 10-question quiz with instant rationales. If anything isn't clear, reply right here and I'll guide you.`
+            )
+        } else if (presetKey === "class_blitz") {
+            setManualSubject(`Challenge Your Study Circle on NursifyGH Friday Blitz, ${firstName}!`)
+            setManualMessage(
+                `Hey ${firstName}! Think your class or study group can top the national NursifyGH Leaderboard this week? Jump into the timed CBT & Friday Blitz arena at ${appUrl} and invite 3–4 course mates to beat your score!`
+            )
+        } else if (presetKey === "warm_welcome") {
             setManualSubject(`Welcome to the NursifyGH Family, ${firstName}!`)
             setManualMessage(
                 `Hi ${firstName}! Welcome to NursifyGH — we're genuinely glad to have you with us. Take your time exploring the platform at ${appUrl}: try the past question quizzes, AI Tutor (you can snap any question photo!), OSCE checklists, and NANDA care plans during your free access. No pressure at all—if you ever need help navigating anything, just reply here. Wishing you the very best in your studies and clinicals!`
@@ -620,15 +707,24 @@ export default function AdminCommissionsPage() {
         } else if (presetKey === "install_app") {
             setManualSubject(`Quick Tip: Install NursifyGH on Your Phone Home Screen, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Quick tip from NursifyGH: install the NursifyGH app straight onto your phone home screen for instant 1-tap opening, smoother offline revision, and lower data usage!\n\n` +
-                `• Android (Chrome): Open ${appUrl}, tap the 3 dots (⋮) at the top right, and tap "Install app" or "Add to Home screen".\n` +
-                `• iPhone (Safari): Open ${appUrl}, tap the Share icon (□↑), and tap "Add to Home Screen".\n\n` +
+                `Hi ${firstName}! Quick tip from NursifyGH: install the NursifyGH app straight onto your phone home screen for instant 1-tap opening, smoother offline revision, and lower data usage!
+
+` +
+                `• Android (Chrome): Open ${appUrl}, tap the 3 dots (⋮) at the top right, and tap "Install app" or "Add to Home screen".
+` +
+                `• iPhone (Safari): Open ${appUrl}, tap the Share icon (□↑), and tap "Add to Home Screen".
+
+` +
                 `Need any help? Reply here or message ${OUTREACH_SENDER_PHONE}.`
             )
         } else if (presetKey === "tiktok_post") {
             setManualSubject("Ready-to-Post TikTok / WhatsApp Status Caption for NursifyGH")
             setManualMessage(
-                `Studying nursing or midwifery in Ghana (Level 100, 200, 300 or 400)? Try NursifyGH for semester quizzes, 11,900+ past questions, CBT mocks, OSCE checklists, NANDA care plans & an AI Tutor that solves question photos! Built for RGN, RM, RPN, CHN, NAC & NAP.\n\nStart free here: ${appUrl}\n\n#NursifyGH #NursingGhana #MidwiferyGhana #GhanaNursingStudents #NMCGhana #StudyTokGH`
+                `Studying nursing or midwifery in Ghana (Level 100, 200, 300 or 400)? Try NursifyGH for semester quizzes, 19,789+ past questions, CBT mocks, OSCE checklists, NANDA care plans & an AI Tutor that solves question photos! Built for RGN, RM, RPN, CHN, NAC & NAP.
+
+Start free here: ${appUrl}
+
+#NursifyGH #NursingGhana #MidwiferyGhana #GhanaNursingStudents #NMCGhana #StudyTokGH`
             )
         } else if (presetKey === "group_admin") {
             setManualSubject("Respectful Introduction — NursifyGH Student Study Resource")
@@ -643,7 +739,7 @@ export default function AdminCommissionsPage() {
         } else if (presetKey === "push_sub") {
             setManualSubject(`Unlock Unlimited NursifyGH Access Anytime You're Ready, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Whenever you're ready to unlock unlimited access to all 11,900+ past questions, full CBT mocks, AI Tutor, and care plans on ${appUrl}, you can activate your pass directly on the platform (payment line: ${SUBSCRIBE_PAYMENT_PHONE}). Also install the app on your phone home screen for instant 1-tap revision!`
+                `Hi ${firstName}! Whenever you're ready to unlock unlimited access to all 19,789+ past questions, full CBT mocks, AI Tutor, and care plans on ${appUrl}, you can activate your 120-day Semester Pass (GHS 30) directly on the platform (payment line: ${SUBSCRIBE_PAYMENT_PHONE}). Also install the app on your phone home screen for instant 1-tap revision!`
             )
         } else if (presetKey === "rgn_trial") {
             setManualSubject(`Test NursifyGH Free on Your Phone, ${firstName}`)
@@ -663,7 +759,10 @@ export default function AdminCommissionsPage() {
         } else if (presetKey === "wa_group_join") {
             setManualSubject(`Join the NursifyGH Student WhatsApp Group, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! We are inviting NursifyGH learners into our Student WhatsApp Group. It is a calm, zero-pressure circle for quick revision reminders, Friday Blitz alerts, and practical study tips—no noisy group chat stress, and you can mute anytime.\n\nJoin here: ${activeGroupLink}\nPlatform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
+                `Hi ${firstName}! We are inviting NursifyGH learners into our Student WhatsApp Group. It is a calm, zero-pressure circle for quick revision reminders, Friday Blitz alerts, and practical study tips—no noisy group chat stress, and you can mute anytime.
+
+Join here: ${activeGroupLink}
+Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
             )
         } else if (presetKey === "past_user_reengage") {
             setManualSubject(`Quick Study Check-In & Group Invite for ${firstName}`)
@@ -1115,26 +1214,29 @@ export default function AdminCommissionsPage() {
                             <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                     <div className="text-[11px] font-bold uppercase tracking-wider text-brand-700">
-                                        Admin-Only AI Assistant
+                                        Omniscient Super-Admin AI Copilot
                                     </div>
                                     <p className="text-xs text-on-surface-muted">
-                                        Ask for summaries, jump to unpaid payouts or pending payments, or search users &amp; codes
+                                        Knows every student, school, payment, commission, feedback note, quiz/OSCE stat &amp; drafts custom messages.
                                     </p>
                                 </div>
                                 <div className="flex flex-wrap gap-1.5">
                                     {[
-                                        { label: "Dashboard Summary", q: "Give me a quick summary of total users, paid users, referrals, and unpaid commissions." },
-                                        { label: "Who to Pay", q: "Who has unpaid commissions right now and how much do they earn?" },
-                                        { label: "Pending Payments", q: "Are there any pending or unapproved student payments I should review?" },
-                                        { label: "Paid / Subscribed", q: "List the users who have paid or have an active subscription." },
-                                        { label: "AI Advisor & Ideas", q: "Give me 3 practical growth and retention ideas based on current users and referrals." },
-                                        { label: "Today's Users", q: "Show users who joined or had activity today." },
+                                        { label: "Full Platform Audit", q: "Give me a complete audit of all users, paid vs expired trials, app installs, revenue, and top institutions." },
+                                        { label: "Who to Pay", q: "Which ambassadors have unpaid commissions right now, how much are they owed, and what are their MoMo details?" },
+                                        { label: "Pending Payments", q: "List any pending or unapproved manual payments with student names, references, and amounts." },
+                                        { label: "Student Feedback", q: "Summarize all recent student feedback and bug/feature suggestions so I know what to improve." },
+                                        { label: "Conversion Plan", q: "Give me 4 concrete actions based on our real numbers to convert expired trial students into GHS 30 Semester Pass subscribers." },
+                                        { label: "Course Rep Pitch", q: "Write a short, persuasive WhatsApp pitch I can send to a nursing class course rep to onboard their class." },
                                     ].map((chip) => (
                                         <button
                                             key={chip.label}
                                             type="button"
-                                            onClick={() => handleAdminAiCommand(chip.q)}
-                                            disabled={false}
+                                            onClick={() => {
+                                                setAiPrompt(chip.q)
+                                                handleAdminAiCommand(chip.q)
+                                            }}
+                                            disabled={aiLoading}
                                             className="rounded-full border border-brand-200 bg-white px-3 py-1 text-[11px] font-semibold text-brand-800 hover:bg-brand-100 disabled:opacity-50"
                                         >
                                             {chip.label}
@@ -1154,21 +1256,35 @@ export default function AdminCommissionsPage() {
                                     type="text"
                                     value={aiPrompt}
                                     onChange={(e) => setAiPrompt(e.target.value)}
-                                    placeholder="e.g. Who has unpaid payouts? or Find SYNTRA-20 or pending payments"
+                                    placeholder="Ask anything: e.g. Which Holy Family students haven't paid? or Draft a follow-up for Seidu..."
                                     className="flex-1 rounded-xl border border-border bg-white px-3.5 py-2.5 text-xs text-on-surface focus:border-brand-500 focus:outline-none"
                                 />
                                 <button
                                     type="submit"
-                                    disabled={false}
+                                    disabled={aiLoading}
                                     className="rounded-xl bg-brand-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-800 disabled:opacity-60"
                                 >
-                                    "Ask Admin AI"
+                                    {aiLoading ? "Analyzing…" : "Ask Admin AI"}
                                 </button>
                             </form>
 
                             {aiReply && (
-                                <div className="rounded-xl border border-brand-200 bg-white p-3.5 text-xs text-slate-800 whitespace-pre-wrap leading-relaxed">
-                                    {aiReply}
+                                <div className="rounded-xl border border-brand-200 bg-white p-3.5 space-y-2">
+                                    <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
+                                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-brand-700">
+                                            Admin AI Response
+                                        </span>
+                                        <button
+                                            type="button"
+                                            onClick={() => copyTextToClipboard(aiReply, "AI reply")}
+                                            className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-0.5 text-[10px] font-bold text-brand-800 hover:bg-brand-100"
+                                        >
+                                            Copy Reply
+                                        </button>
+                                    </div>
+                                    <div className="text-xs text-slate-800 whitespace-pre-wrap leading-relaxed">
+                                        {aiReply}
+                                    </div>
                                 </div>
                             )}
                         </div>
@@ -1268,117 +1384,128 @@ export default function AdminCommissionsPage() {
                                                     className="flex-1 rounded-lg border border-emerald-300 bg-white px-2.5 py-1 text-xs text-slate-900"
                                                 />
                                             </div>
-                                            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => applyManualPreset("warm_welcome")}
-                                                    className="rounded-xl border border-emerald-300 bg-emerald-50 px-2.5 py-2 text-[11px] font-bold text-emerald-900 hover:bg-emerald-100 text-center"
-                                                >
-                                                    Warm Welcome (Free)
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => applyManualPreset("free_trial")}
-                                                    className="rounded-xl border border-teal-300 bg-teal-50 px-2.5 py-2 text-[11px] font-bold text-teal-900 hover:bg-teal-100 text-center"
-                                                >
-                                                    Free Trial Explorer
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => applyManualPreset("share_friends")}
-                                                    className="rounded-xl border border-sky-300 bg-sky-50 px-2.5 py-2 text-[11px] font-bold text-sky-900 hover:bg-sky-100 text-center"
-                                                >
-                                                    Share With Friends
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => applyManualPreset("ambassador_invite")}
-                                                    className="rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-2 text-[11px] font-bold text-amber-950 hover:bg-amber-100 text-center"
-                                                >
-                                                    Passive Income (Join)
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => applyManualPreset("ambassador_boost")}
-                                                    className="rounded-xl border border-indigo-300 bg-indigo-50 px-2.5 py-2 text-[11px] font-bold text-indigo-900 hover:bg-indigo-100 text-center"
-                                                >
-                                                    Ambassador Boost
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => applyManualPreset("ambassador_momo")}
-                                                    className="rounded-xl border border-teal-300 bg-teal-50 px-2.5 py-2 text-[11px] font-bold text-teal-900 hover:bg-teal-100 text-center"
-                                                >
-                                                    Ambassador MoMo Setup
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => {
-                                                        setManualGroupFilter("not_installed")
-                                                        applyManualPreset("install_app")
-                                                    }}
-                                                    className="rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-2 text-[11px] font-bold text-amber-950 hover:bg-amber-100 text-center"
-                                                >
-                                                    Install App Reminder
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => applyManualPreset("tiktok_post")}
-                                                    className="rounded-xl border border-pink-300 bg-pink-50 px-2.5 py-2 text-[11px] font-bold text-pink-900 hover:bg-pink-100 text-center"
-                                                >
-                                                    TikTok / Status Post
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => applyManualPreset("group_admin")}
-                                                    className="rounded-xl border border-slate-300 bg-slate-100 px-2.5 py-2 text-[11px] font-bold text-slate-900 hover:bg-slate-200 text-center"
-                                                >
-                                                    Group Admin Intro
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => applyManualPreset("exam_tip")}
-                                                    className="rounded-xl border border-cyan-300 bg-cyan-50 px-2.5 py-2 text-[11px] font-bold text-cyan-900 hover:bg-cyan-100 text-center"
-                                                >
-                                                    Exam &amp; Ward Tip
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => applyManualPreset("push_sub")}
-                                                    className="rounded-xl border border-purple-300 bg-purple-50 px-2.5 py-2 text-[11px] font-bold text-purple-900 hover:bg-purple-100 text-center"
-                                                >
-                                                    Gentle Upgrade + App
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => applyManualPreset("rgn_trial")}
-                                                    className="rounded-xl border border-brand-300 bg-brand-50 px-2.5 py-2 text-[11px] font-bold text-brand-900 hover:bg-brand-100 text-center"
-                                                >
-                                                    Test App Trial
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => applyManualPreset("payment")}
-                                                    className="rounded-xl border border-emerald-300 bg-emerald-50 px-2.5 py-2 text-[11px] font-bold text-emerald-900 hover:bg-emerald-100 text-center"
-                                                >
-                                                    Payment Activated
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => applyManualPreset("technical")}
-                                                    className="rounded-xl border border-orange-300 bg-orange-50 px-2.5 py-2 text-[11px] font-bold text-orange-900 hover:bg-orange-100 text-center"
-                                                >
-                                                    App Update / Support
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => applyManualPreset("renewal")}
-                                                    className="rounded-xl border border-blue-300 bg-blue-50 px-2.5 py-2 text-[11px] font-bold text-blue-900 hover:bg-blue-100 text-center"
-                                                >
-                                                    Renewal Reminder
-                                                </button>
+                                            {/* Searchable & Collapsible 22-Message Drawer */}
+                                            <div className="rounded-xl border border-emerald-200 bg-white p-2.5 space-y-2">
+                                                <div className="flex items-center gap-2">
+                                                    <div className="relative flex-1">
+                                                        <input
+                                                            type="text"
+                                                            value={messageDrawerSearch}
+                                                            onFocus={() => setMessageDrawerOpen(true)}
+                                                            onChange={(e) => {
+                                                                setMessageDrawerSearch(e.target.value)
+                                                                setMessageDrawerOpen(true)
+                                                            }}
+                                                            placeholder={`Search all ${OUTREACH_MESSAGE_LIBRARY.length} ready messages (e.g. course rep, expired, feedback, OSCE, MoMo)...`}
+                                                            className="h-8 w-full rounded-lg border border-emerald-200 bg-emerald-50/40 pl-2.5 pr-7 text-xs text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                                                        />
+                                                        {messageDrawerSearch && (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => setMessageDrawerSearch("")}
+                                                                className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-700"
+                                                            >
+                                                                ✕
+                                                            </button>
+                                                        )}
+                                                    </div>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setMessageDrawerOpen((v) => !v)}
+                                                        className="h-8 shrink-0 rounded-lg bg-emerald-700 hover:bg-emerald-800 px-3 text-[11px] font-extrabold text-white"
+                                                    >
+                                                        {messageDrawerOpen ? "Close Drawer ▴" : `All Messages (${OUTREACH_MESSAGE_LIBRARY.length}) ▾`}
+                                                    </button>
+                                                </div>
+
+                                                {messageDrawerOpen && (
+                                                    <div className="space-y-2 pt-1 border-t border-slate-100">
+                                                        <div className="flex flex-wrap gap-1">
+                                                            {(
+                                                                [
+                                                                    "All",
+                                                                    "Conversion & Trial",
+                                                                    "Course Reps & Campus",
+                                                                    "Study & Features",
+                                                                    "Feedback & Retention",
+                                                                    "Ambassadors & Billing",
+                                                                ] as const
+                                                            ).map((cat) => (
+                                                                <button
+                                                                    key={cat}
+                                                                    type="button"
+                                                                    onClick={() => setMessageDrawerCategory(cat)}
+                                                                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold transition-colors ${
+                                                                        messageDrawerCategory === cat
+                                                                            ? "bg-emerald-700 text-white"
+                                                                            : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                                                                    }`}
+                                                                >
+                                                                    {cat}
+                                                                </button>
+                                                            ))}
+                                                        </div>
+
+                                                        {(() => {
+                                                            const q = messageDrawerSearch.trim().toLowerCase()
+                                                            const filteredLib = OUTREACH_MESSAGE_LIBRARY.filter((item) => {
+                                                                if (messageDrawerCategory !== "All" && item.category !== messageDrawerCategory) {
+                                                                    return false
+                                                                }
+                                                                if (!q) return true
+                                                                return (
+                                                                    item.label.toLowerCase().includes(q) ||
+                                                                    item.category.toLowerCase().includes(q) ||
+                                                                    item.badge.toLowerCase().includes(q) ||
+                                                                    item.preview.toLowerCase().includes(q)
+                                                                )
+                                                            })
+                                                            if (filteredLib.length === 0) {
+                                                                return (
+                                                                    <p className="py-3 text-center text-xs text-slate-500">
+                                                                        No templates match &ldquo;{messageDrawerSearch}&rdquo;. Try another keyword or reset category.
+                                                                    </p>
+                                                                )
+                                                            }
+                                                            return (
+                                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-64 overflow-y-auto pr-0.5">
+                                                                    {filteredLib.map((item) => (
+                                                                        <button
+                                                                            key={item.key}
+                                                                            type="button"
+                                                                            onClick={() => {
+                                                                                if (item.key === "install_app") {
+                                                                                    setManualGroupFilter("not_installed")
+                                                                                } else if (item.key === "expired_winback") {
+                                                                                    setManualGroupFilter("trial")
+                                                                                }
+                                                                                applyManualPreset(item.key)
+                                                                                setMessageDrawerOpen(false)
+                                                                            }}
+                                                                            className="text-left rounded-xl border border-slate-200 hover:border-emerald-400 bg-slate-50/70 hover:bg-emerald-50/60 p-2.5 transition-colors space-y-1"
+                                                                        >
+                                                                            <div className="flex items-center justify-between gap-1.5">
+                                                                                <span className="text-xs font-extrabold text-slate-900 line-clamp-1">
+                                                                                    {item.label}
+                                                                                </span>
+                                                                                <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-extrabold text-emerald-900">
+                                                                                    {item.badge}
+                                                                                </span>
+                                                                            </div>
+                                                                            <p className="text-[11px] text-slate-600 line-clamp-2 leading-snug">
+                                                                                {item.preview}
+                                                                            </p>
+                                                                        </button>
+                                                                    ))}
+                                                                </div>
+                                                            )
+                                                        })()}
+                                                    </div>
+                                                )}
                                             </div>
                                         </div>
+
+                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">                                        </div>
 
                                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                             <select

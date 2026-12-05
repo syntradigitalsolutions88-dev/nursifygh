@@ -31,6 +31,7 @@ from .views import (
     AdminFeedbackActionView,
     admin_broadcast_templates,
     admin_generate_broadcast,
+    admin_ai_copilot,
 )
 
 app_name = "accounts"
@@ -73,4 +74,5 @@ urlpatterns = [
     # Admin — Broadcast templates + AI generator
     path("admin/broadcast-templates/", admin_broadcast_templates, name="admin-broadcast-templates"),
     path("admin/generate-broadcast/", admin_generate_broadcast, name="admin-generate-broadcast"),
+    path("admin/ai-copilot/", admin_ai_copilot, name="admin-ai-copilot"),
 ]
