@@ -15,7 +15,7 @@ const STEPS = [
         cta: "Stay on Dashboard",
     },
     {
-        title: "11,900+ Course Quizzes",
+        title: "19,789+ Course Quizzes",
         badge: "Semester Past Questions & Rationales",
         description:
             "Practice topic-by-topic MCQs tailored to your exact programme and level, with clear clinical rationales for every right and wrong option.",

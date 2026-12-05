@@ -318,7 +318,7 @@ export default function AdminStudentActivityPage() {
       setMsgType("INFO")
       setMsgTitle(`Unlock Full Semester Access on NursifyGH, ${nameToken}`)
       setMsgBody(
-        `Hi ${nameToken}! Ready to unlock unlimited access to all 11,900+ past questions, full CBT mock exams, AI Tutor, and NANDA care plans? Activate your 120-day Semester Pass (GHS 30) on ${appUrl}/subscribe (MoMo line: 0556025785).`
+        `Hi ${nameToken}! Ready to unlock unlimited access to all 19,789+ past questions, full CBT mock exams, AI Tutor, and NANDA care plans? Activate your 120-day Semester Pass (GHS 30) on ${appUrl}/subscribe (MoMo line: 0556025785).`
       )
       setMsgActionUrl("/subscribe")
       setMsgActionLabel("View Pass")
