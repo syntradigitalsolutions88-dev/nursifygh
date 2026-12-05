@@ -2377,26 +2377,86 @@ RULES:
 4. When asked for growth advice, conversion strategies, or custom WhatsApp/SMS outreach drafts, write crisp, persuasive, ready-to-copy messages tailored to Ghanaian nursing & midwifery students.
 5. Keep formatting clean with bullet points and bold highlights so Divine can read it effortlessly on mobile."""
 
-        r = http_requests.post(
-            "https://api.groq.com/openai/v1/chat/completions",
-            json={
-                "model": "llama-3.3-70b-versatile",
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": f"{snapshot}\n\nADMIN QUESTION:\n{question}"},
-                ],
-                "temperature": 0.3,
-                "max_tokens": 1200,
-            },
-            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-            timeout=35,
-        )
-        if r.status_code != 200:
-            logger.error("Admin AI Copilot Groq error: %s - %s", r.status_code, r.text[:300])
-            return Response({"error": f"Groq AI service returned {r.status_code}."}, status=500)
+        candidate_models = [
+            "openai/gpt-oss-120b",
+            "openai/gpt-oss-20b",
+            "llama-3.1-8b-instant",
+            "llama-3.3-70b-versatile",
+        ]
+        last_err_text = ""
+        for model_name in candidate_models:
+            r = http_requests.post(
+                "https://api.groq.com/openai/v1/chat/completions",
+                json={
+                    "model": model_name,
+                    "messages": [
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": f"{snapshot}\n\nADMIN QUESTION:\n{question}"},
+                    ],
+                    "temperature": 0.3,
+                    "max_tokens": 1200,
+                },
+                headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+                timeout=35,
+            )
+            if r.status_code == 200:
+                reply = (r.json()["choices"][0]["message"]["content"] or "").strip()
+                if reply:
+                    return Response({"reply": reply})
+            last_err_text = f"{model_name} -> HTTP {r.status_code}: {r.text[:180]}"
+            logger.warning("Admin AI Copilot model fallback (%s)", last_err_text)
+            if r.status_code not in (400, 404, 429, 503):
+                break
 
-        reply = (r.json()["choices"][0]["message"]["content"] or "").strip()
-        return Response({"reply": reply})
+        # Deterministic live database fallback if external LLM models are unavailable
+        q_low = question.lower()
+        if "yesterday" in q_low or "today" in q_low or "subscrib" in q_low or "recent" in q_low:
+            target_date_str = yesterday.strftime("%Y-%m-%d") if "yesterday" in q_low else now.strftime("%Y-%m-%d")
+            recent_txns = [p for p in all_payments if p.status == "SUCCESS"][:10]
+            date_txns = [
+                p for p in all_payments
+                if p.status == "SUCCESS"
+                and (
+                    (p.completed_at and p.completed_at.strftime("%Y-%m-%d") == target_date_str)
+                    or (p.initiated_at and p.initiated_at.strftime("%Y-%m-%d") == target_date_str)
+                )
+            ]
+            lines = [
+                f"Live Subscription & Payment Check ({target_date_str}):",
+                f"• Confirmed payments on {target_date_str}: {len(date_txns)}",
+            ]
+            for p in date_txns:
+                lines.append(f"  - {p.student.full_name} ({p.student.phone_number or p.student.email}) · GHS {p.amount_ghs} · {p.provider}")
+            if not date_txns and recent_txns:
+                lines.append("• Most recent confirmed payments overall:")
+                for p in recent_txns[:6]:
+                    dt_lbl = (p.completed_at or p.initiated_at).strftime("%Y-%m-%d %H:%M") if (p.completed_at or p.initiated_at) else ""
+                    lines.append(f"  - {p.student.full_name} ({p.student.phone_number or p.student.email}) · GHS {p.amount_ghs} · {dt_lbl}")
+            return Response({"reply": "\n".join(lines)})
+
+        if "pay" in q_low or "ambassador" in q_low or "commission" in q_low or "momo" in q_low:
+            lines = [
+                f"Ambassador Payout Summary: GHS {unpaid_comm_ghs:.2f} unpaid | GHS {paid_comm_ghs:.2f} paid out.",
+                *(owed_amb_lines or ["• All ambassador commissions are currently settled (GHS 0.00 owed)."]),
+            ]
+            return Response({"reply": "\n".join(lines)})
+
+        if "feedback" in q_low or "bug" in q_low or "suggest" in q_low:
+            lines = [
+                f"Recent Student Feedback ({len(feedback_lines)} items):",
+                *(feedback_lines[:10] or ["• No student feedback submitted yet."]),
+            ]
+            return Response({"reply": "\n".join(lines)})
+
+        top_schools = [f"{k}: {v['total']} total ({v['paid']} paid)" for k, v in sorted(inst_counts.items(), key=lambda x: -x[1]['total'])[:6]]
+        fallback_audit = [
+            f"Live NursifyGH Audit ({now.strftime('%Y-%m-%d %H:%M GMT')}):",
+            f"• Students: {len(all_users)} total | {len(paid_users)} PAID | {len(active_trial_users)} Active Trial | {len(expired_users)} Expired | {len(installed_users)} App Installs",
+            f"• Revenue: GHS {total_revenue_ghs:.2f} confirmed | {pending_payments_count} pending payments",
+            f"• Commissions: GHS {unpaid_comm_ghs:.2f} unpaid | GHS {paid_comm_ghs:.2f} paid out",
+            f"• Top Institutions: {', '.join(top_schools) or 'None'}",
+        ]
+        return Response({"reply": "\n".join(fallback_audit)})
     except Exception as exc:
         logger.exception("Admin AI Copilot unhandled error")
         return Response({"error": f"{type(exc).__name__}: {str(exc)}"}, status=500)

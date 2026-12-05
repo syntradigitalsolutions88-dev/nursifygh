@@ -443,6 +443,14 @@ export default function AdminCommissionsPage() {
         | "grp_new_questions"
         | "grp_install_app"
         | "grp_exam_countdown"
+        | "grp_midwifery_pph"
+        | "grp_peds_imci"
+        | "grp_psych_chn"
+        | "grp_open_chat_quiz"
+        | "grp_close_chat_wrap"
+        | "grp_semester_pass_value"
+        | "grp_ambassador_earn"
+        | "grp_leaderboard_shoutout"
 
     const OUTREACH_MESSAGE_LIBRARY: Array<{
         key: OutreachPresetKey
@@ -548,6 +556,62 @@ export default function AdminCommissionsPage() {
             category: "WhatsApp Group",
             badge: "Exam Focus",
             preview: "High-motivation exam season post uniting study partners across all nursing training colleges.",
+        },
+        {
+            key: "grp_midwifery_pph",
+            label: "Midwifery Drop: PPH & Eclampsia Emergency",
+            category: "WhatsApp Group",
+            badge: "RM / Midwifery",
+            preview: "High-yield obstetric emergency drill (Magnesium Sulfate & active management of 3rd stage).",
+        },
+        {
+            key: "grp_peds_imci",
+            label: "Pediatric Drop: IMCI Danger Signs & ORS",
+            category: "WhatsApp Group",
+            badge: "Pediatrics",
+            preview: "Child health & IMCI dehydration assessment drill for ward and N&MC licensing prep.",
+        },
+        {
+            key: "grp_psych_chn",
+            label: "Psychiatric & Community Health Pearl",
+            category: "WhatsApp Group",
+            badge: "RPN & CHN",
+            preview: "Therapeutic communication & EPI immunization schedule refresher for RPN, CHN, NAC & NAP.",
+        },
+        {
+            key: "grp_open_chat_quiz",
+            label: "Open Chat Window: 60-Min Live Quiz Discussion",
+            category: "WhatsApp Group",
+            badge: "Open Chat",
+            preview: "Announce that group chat is open for 60 minutes so members can debate answers & ask questions.",
+        },
+        {
+            key: "grp_close_chat_wrap",
+            label: "Close Chat Window: Answer Key & Clean Wrap-Up",
+            category: "WhatsApp Group",
+            badge: "Close Chat",
+            preview: "Polite wrap-up message posting the official rationale before switching group back to Admin-Only.",
+        },
+        {
+            key: "grp_semester_pass_value",
+            label: "Group Spotlight: Why GHS 30 Semester Pass Saves",
+            category: "WhatsApp Group",
+            badge: "Conversion",
+            preview: "Break down 120 days of full access (19,789+ MCQs, AI Photo Solver, OSCE & Care Plans) for GHS 30.",
+        },
+        {
+            key: "grp_ambassador_earn",
+            label: "Group Opportunity: Earn GHS 5 Per Classmate",
+            category: "WhatsApp Group",
+            badge: "Ambassadors",
+            preview: "Invite active members & course reps to become Campus Ambassadors and earn GHS 5 MoMo per referral.",
+        },
+        {
+            key: "grp_leaderboard_shoutout",
+            label: "Group Hype: Top Nursing Colleges Leaderboard",
+            category: "WhatsApp Group",
+            badge: "Social Proof",
+            preview: "Challenge members to represent their training college on the live national NursifyGH Leaderboard.",
         },
         {
             key: "course_rep_vip",
@@ -912,6 +976,46 @@ Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
             setManualSubject(`Exam & Practicals Countdown — Let's Lock In!`)
             setManualMessage(
                 `⏳ *EXAMS & PRACTICALS ARE GETTING CLOSER — LET'S LOCK IN!* 💪🏾🩺\n\nDon't wait until the night before exams to panic-read! Just *20 questions a day* + *1 OSCE checklist* on NursifyGH builds unstoppable exam memory.\n\n🔥 Challenge your study partner today: open ${appUrl}, pick your course, and share your score in this group! Let's see who tops today's drill! 🏆`
+            )
+        } else if (presetKey === "grp_midwifery_pph") {
+            setManualSubject(`Midwifery Clinical Drill: Pre-Eclampsia & PPH`)
+            setManualMessage(
+                `🤱🏾 *MIDWIFERY & OBSTETRIC EMERGENCY DRILL* 🩺\n\nA 26-year-old G2P1 at 36 weeks gestation presents with BP *168/112 mmHg*, severe frontal headache, blurred vision, and *3+ proteinuria*. Magnesium Sulfate (Pritchard regimen) is ordered.\n\nBefore administering the maintenance dose of *MgSO₄*, which assessment finding requires you to *WITHHOLD* the drug immediately?\nA) Respiratory rate of 18 cycles/min\nB) Urine output of 45 mL/hr\nC) Absent patellar (deep tendon) reflexes and respiratory rate < 12/min\nD) Fetal heart rate of 144 bpm\n\n👇 Drop your answer! Drill 1,000+ Midwifery & Reproductive Health N&MC questions at: ${appUrl}`
+            )
+        } else if (presetKey === "grp_peds_imci") {
+            setManualSubject(`Pediatric IMCI Drill: Child Dehydration & Danger Signs`)
+            setManualMessage(
+                `👶🏾 *PEDIATRIC & IMCI WARD CHALLENGE* 🏥\n\nA 14-month-old child is brought to the OPD with watery diarrhea for 3 days. On assessment, the child is *lethargic/unconscious*, has *sunken eyes*, drinks poorly, and a skin pinch goes back *very slowly (> 2 seconds)*.\n\nUnder IMCI guidelines, how do you classify and manage this child?\nA) No Dehydration — Plan A (home fluids)\nB) Some Dehydration — Plan B (75 mL/kg ORS over 4 hours)\nC) Severe Dehydration — Plan C (urgent IV Ringer's Lactate / Normal Saline & referral)\nD) Persistent Diarrhea — Vitamin A only\n\n💬 Reply *A, B, C, or D* and practice more Pediatric Nursing MCQs on NursifyGH: ${appUrl}`
+            )
+        } else if (presetKey === "grp_psych_chn") {
+            setManualSubject(`Psychiatric & Community Health High-Yield Pearl`)
+            setManualMessage(
+                `🧠 *PSYCHIATRIC & COMMUNITY HEALTH QUICK PEARL* 🌍\n\n*1. Therapeutic Communication Rule:* Never argue with a hallucinating or delusional client, and never validate the delusion as real—acknowledge their feelings and gently orient to reality.\n*2. Ghana EPI Schedule Pearl:* At *Birth*, a newborn receives *BCG + OPV-0* (and Hep B birth dose where applicable).\n\n📚 Built for *RGN, RM, RPN, CHN, NAC & NAP* across all levels! Test yourself free today: ${appUrl}`
+            )
+        } else if (presetKey === "grp_open_chat_quiz") {
+            setManualSubject(`Group Chat Open for 60 Mins — Live Study Discussion!`)
+            setManualMessage(
+                `💬 *GROUP CHAT IS NOW OPEN FOR 60 MINUTES!* 🗣️🩺\n\nLet's make this interactive! Drop:\n1️⃣ Your answer & short rationale to today's clinical question\n2️⃣ Any tough topic or course you want us to post next\n3️⃣ Your Nursing/Midwifery College name to rep your school! 🇬🇭\n\n*(Keep chat focused strictly on nursing/midwifery studies & NursifyGH—we'll lock the chat back at the top of the hour so everyone gets a clean summary!)*`
+            )
+        } else if (presetKey === "grp_close_chat_wrap") {
+            setManualSubject(`Study Session Wrap-Up & Official Rationale`)
+            setManualMessage(
+                `🔒 *STUDY SESSION WRAP-UP — GREAT JOB EVERYONE!* 👏🏾🩺\n\nThank you to everyone who shared clinical rationales and represented their colleges! We're switching the group back to *Admin-Only* so important study drops and exam alerts stay easy to find without clutter.\n\n👉 Continue unlimited practice (19,789+ past questions, AI Photo Solver, OSCE & Care Plans) anytime on NursifyGH: ${appUrl}`
+            )
+        } else if (presetKey === "grp_semester_pass_value") {
+            setManualSubject(`Unlock Full 120-Day Semester Pass for Just GHS 30`)
+            setManualMessage(
+                `🎓 *STUDY SMARTER ALL SEMESTER FOR JUST GHS 30!* 💙\n\nLess than the cost of one handout—and you get *120 full days* of unlimited access on NursifyGH:\n✅ 19,789+ N&MC & Semester Past Questions with full rationales\n✅ Timed 60-Question CBT Mock Exams\n✅ AI Tutor Photo Solver (snap any question!)\n✅ 10-Min OSCE Checklists & NANDA-I Care Plans\n\n👉 Activate your Semester Pass inside the app (${appUrl}) or MoMo *${SUBSCRIBE_PAYMENT_PHONE}* and message *${OUTREACH_SENDER_PHONE}* for instant activation!`
+            )
+        } else if (presetKey === "grp_ambassador_earn") {
+            setManualSubject(`Become a NursifyGH Campus Ambassador — Earn GHS 5/Student`)
+            setManualMessage(
+                `💰 *HELP YOUR CLASSMATES PASS & EARN GHS 5.00 PER STUDENT!* 🇬🇭🩺\n\nAre you a Course Rep, SRC leader, or active student on campus? Join the *NursifyGH Campus Ambassador Program*!\n• Get your personal referral link/code inside the app\n• Every time a colleague activates a GHS 30 Semester Pass with your link, you earn *GHS 5.00 cash* straight to your MoMo!\n\n👉 Log in to ${appUrl} and open *"Ambassador"* in your menu to get your link today!`
+            )
+        } else if (presetKey === "grp_leaderboard_shoutout") {
+            setManualSubject(`Which Nursing College Is #1 on NursifyGH This Week?`)
+            setManualMessage(
+                `🏆 *WHICH TRAINING COLLEGE IS TOPPING THE NATIONAL LEADERBOARD?* 🔥\n\nStudents across Ghana are logging in daily to push their Nursing & Midwifery Training College to #1 on NursifyGH!\n\nDon't let your school fall behind—take a 10-question sprint or CBT mock right now at ${appUrl} and invite your classmates to join this group: ${activeGroupLink}`
             )
         } else {
             setManualSubject("Keep Your NursifyGH Study Streak Going, " + firstName)
@@ -1552,7 +1656,7 @@ Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
                                                         }}
                                                         className="rounded-lg border border-emerald-300 bg-white hover:bg-emerald-100 px-2.5 py-1.5 text-[11px] font-bold text-emerald-900"
                                                     >
-                                                        Group Posts (14)
+                                                        Group Posts (22)
                                                     </button>
                                                     <button
                                                         type="button"
