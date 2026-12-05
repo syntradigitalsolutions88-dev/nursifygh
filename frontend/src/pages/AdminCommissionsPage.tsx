@@ -280,6 +280,7 @@ export default function AdminCommissionsPage() {
     const [messageDrawerOpen, setMessageDrawerOpen] = useState(false)
     const [messageDrawerSearch, setMessageDrawerSearch] = useState("")
     const [messageDrawerCategory, setMessageDrawerCategory] = useState<string>("All")
+    const [activePresetKey, setActivePresetKey] = useState<OutreachPresetKey>("warm_welcome")
 
     const authUser = user as (typeof user & { id?: number; is_staff?: boolean; is_superuser?: boolean }) | null
     const isStaff = Boolean(authUser?.is_staff || authUser?.is_superuser)
@@ -367,52 +368,18 @@ export default function AdminCommissionsPage() {
                 setAiReply(res.data.reply)
                 return
             }
-        } catch {
-            // Fall through to instant local snapshot if offline
+            setAiReply("Admin AI returned an empty response. Please try asking again.")
+        } catch (err: unknown) {
+            const axiosErr = err as { response?: { data?: { error?: string; detail?: string } }; message?: string }
+            const serverMsg = axiosErr?.response?.data?.error || axiosErr?.response?.data?.detail
+            if (serverMsg) {
+                setAiReply(`Admin AI Error: ${serverMsg}`)
+            } else {
+                setAiReply(`Could not reach Admin AI (${axiosErr?.message || "network error"}). Please check your internet and try again.`)
+            }
         } finally {
             setAiLoading(false)
         }
-
-        if (!data) {
-            setAiReply("Could not reach the Admin AI server right now. Check your connection and try again.")
-            return
-        }
-
-        const totalUsers = data.users.length
-        const paidUsersList = data.users.filter((u) => u.has_paid || u.is_subscribed)
-        const trialUsersList = data.users.filter((u) => !(u.has_paid || u.is_subscribed))
-        const unpaidTotal = parseFloat(data.summary.unpaid_ghs || "0") || 0
-        const paidOutTotal = parseFloat(data.summary.paid_out_ghs || "0") || 0
-        const pendingPaymentsList = data.payments.filter((p) => p.status !== "SUCCESS" && p.status !== "FAILED")
-
-        const matchedUsers = data.users.filter(
-            (u) =>
-                (u.full_name || "").toLowerCase().includes(lower) ||
-                (u.email || "").toLowerCase().includes(lower) ||
-                (u.phone_number || "").toLowerCase().includes(lower) ||
-                (u.institution || "").toLowerCase().includes(lower) ||
-                (u.referral_code || "").toLowerCase().includes(lower)
-        )
-        if (matchedUsers.length > 0) {
-            setAiReply(
-                `Matched ${matchedUsers.length} student(s): ` +
-                    matchedUsers
-                        .slice(0, 8)
-                        .map(
-                            (u) =>
-                                `${u.full_name || u.email} (${u.phone_number || "no phone"} · ${u.institution || "No school"} · ${
-                                    u.has_paid || u.is_subscribed ? "PAID" : "Trial/Expired"
-                                })`
-                        )
-                        .join(" · ")
-            )
-            return
-        }
-
-        setAiReply(
-            `Live Snapshot: ${totalUsers} total students (${paidUsersList.length} paid, ${trialUsersList.length} trial/expired), ` +
-                `${pendingPaymentsList.length} pending payment(s), GHS ${unpaidTotal.toFixed(2)} unpaid commissions, GHS ${paidOutTotal.toFixed(2)} paid out.`
-        )
     }
 
     const DEFAULT_WA_GROUP_URL = "https://chat.whatsapp.com/nursifygh-study-lounge"
@@ -470,10 +437,38 @@ export default function AdminCommissionsPage() {
     const OUTREACH_MESSAGE_LIBRARY: Array<{
         key: OutreachPresetKey
         label: string
-        category: "Conversion & Trial" | "Course Reps & Campus" | "Study & Features" | "Feedback & Retention" | "Ambassadors & Billing"
+        category: "Conversion & Trial" | "Course Reps & Campus" | "WhatsApp Group" | "Study & Features" | "Feedback & Retention" | "Ambassadors & Billing"
         badge: string
         preview: string
     }> = [
+        {
+            key: "wa_group_join",
+            label: "Invite Student to WhatsApp Group",
+            category: "WhatsApp Group",
+            badge: "Group Invite",
+            preview: "Warm, zero-pressure DM inviting a student to join your NursifyGH WhatsApp study group.",
+        },
+        {
+            key: "group_welcome_pin",
+            label: "WhatsApp Group Welcome Pin",
+            category: "WhatsApp Group",
+            badge: "Post in Group",
+            preview: "Welcome message to pin or post inside your WhatsApp group for new nursing & midwifery members.",
+        },
+        {
+            key: "friday_blitz_post",
+            label: "WhatsApp Group: Friday Blitz Alert",
+            category: "WhatsApp Group",
+            badge: "Post in Group",
+            preview: "High-energy group post rallying students to compete on Friday Blitz & check their college rank.",
+        },
+        {
+            key: "osce_careplan_post",
+            label: "WhatsApp Group: OSCE & Care Plans",
+            category: "WhatsApp Group",
+            badge: "Post in Group",
+            preview: "Helpful group post reminding members to practice OSCE checklists, NANDA care plans & AI Tutor.",
+        },
         {
             key: "course_rep_vip",
             label: "Course Rep / SRC VIP Invite",
@@ -630,9 +625,13 @@ export default function AdminCommissionsPage() {
         },
     ]
 
-    function applyManualPreset(presetKey: OutreachPresetKey) {
+    function applyManualPreset(presetKey: OutreachPresetKey, explicitUser?: AdminUserRow | null) {
+        setActivePresetKey(presetKey)
         const usersList = data?.users || []
-        const chosen = usersList.find((u) => String(u.id) === manualSelectedUserId) || usersList[0]
+        const chosen =
+            explicitUser !== undefined
+                ? explicitUser
+                : usersList.find((u) => String(u.id) === manualSelectedUserId) || usersList[0]
         const firstName = (chosen?.full_name || "Friend").trim().split(/\s+/)[0] || "Friend"
         const refCode = (chosen as (AdminUserRow & { referral_code?: string | null }) | undefined)?.referral_code
         const appUrl = "https://nursifygh.vercel.app"
@@ -772,12 +771,12 @@ Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
         } else if (presetKey === "friday_blitz_post") {
             setManualSubject(`Friday Blitz & Student Leaderboard — Ready to Test Yourself?`)
             setManualMessage(
-                `Hey ${firstName}! Check your Cohort Rank on the NursifyGH Student Leaderboard and warm up for Friday Blitz at ${appUrl}. Want quick reminders when challenges drop? Join our WhatsApp study group here: ${activeGroupLink}`
+                `Hello Nurses & Midwives! Check your College & Cohort Rank on the NursifyGH Student Leaderboard and warm up for Friday Blitz at ${appUrl}. Invite your classmates to join our study group: ${activeGroupLink}`
             )
         } else if (presetKey === "osce_careplan_post") {
             setManualSubject(`OSCE Checklists, Care Plans & AI Tutor on NursifyGH`)
             setManualMessage(
-                `Hi ${firstName}! Preparing for ward assessments, care plans, or OSCE stations? Practice step-by-step on NursifyGH (${appUrl}) and join our WhatsApp study group for quick revision tips and updates: ${activeGroupLink}`
+                `Hello Future Nurses & Midwives! Preparing for ward assessments, NANDA care plans, or OSCE stations? Practice step-by-step with the 10-min OSCE timer & AI Photo Solver on NursifyGH (${appUrl}). Share our group link with your study mates: ${activeGroupLink}`
             )
         } else if (presetKey === "group_welcome_pin") {
             setManualSubject(`Welcome Note — NursifyGH Student WhatsApp Group`)
@@ -1365,24 +1364,54 @@ Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
                                                     Best daily channel: <strong className="text-emerald-700">WhatsApp</strong> from <strong className="text-on-surface">{OUTREACH_SENDER_PHONE}</strong> · Subscribe / payment line: <strong className="text-brand-800">{SUBSCRIBE_PAYMENT_PHONE}</strong>.
                                                 </p>
                                             </div>
-                                            <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/60 p-2">
-                                                <label htmlFor="manual-wa-group-input" className="text-[11px] font-bold text-emerald-900 shrink-0">
-                                                    WhatsApp Group Link:
-                                                </label>
-                                                <input
-                                                    id="manual-wa-group-input"
-                                                    type="url"
-                                                    value={manualWaGroupUrl}
-                                                    onChange={(e) => {
-                                                        const v = e.target.value
-                                                        setManualWaGroupUrl(v)
-                                                        try {
-                                                            localStorage.setItem(WA_GROUP_STORAGE_KEY, v)
-                                                        } catch {}
-                                                    }}
-                                                    placeholder="https://chat.whatsapp.com/your-invite-code"
-                                                    className="flex-1 rounded-lg border border-emerald-300 bg-white px-2.5 py-1 text-xs text-slate-900"
-                                                />
+                                            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-2.5 space-y-2">
+                                                <div className="flex flex-col sm:flex-row sm:items-center gap-1.5">
+                                                    <label htmlFor="manual-wa-group-input" className="text-[11px] font-bold text-emerald-900 shrink-0">
+                                                        WhatsApp Group Link:
+                                                    </label>
+                                                    <input
+                                                        id="manual-wa-group-input"
+                                                        type="url"
+                                                        value={manualWaGroupUrl}
+                                                        onChange={(e) => {
+                                                            const v = e.target.value
+                                                            setManualWaGroupUrl(v)
+                                                            try {
+                                                                localStorage.setItem(WA_GROUP_STORAGE_KEY, v)
+                                                            } catch {}
+                                                        }}
+                                                        placeholder="https://chat.whatsapp.com/your-invite-code"
+                                                        className="flex-1 rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
+                                                    />
+                                                </div>
+                                                <div className="flex flex-wrap items-center gap-1.5">
+                                                    <a
+                                                        href={activeGroupLink}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        onClick={() => copyTextToClipboard(manualMessage, "Group post")}
+                                                        className="inline-flex items-center justify-center rounded-lg bg-emerald-700 hover:bg-emerald-800 px-3 py-1.5 text-[11px] font-extrabold text-white"
+                                                    >
+                                                        Copy Post &amp; Open Group ↗
+                                                    </a>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setMessageDrawerCategory("WhatsApp Group")
+                                                            setMessageDrawerOpen(true)
+                                                        }}
+                                                        className="rounded-lg border border-emerald-300 bg-white hover:bg-emerald-100 px-2.5 py-1.5 text-[11px] font-bold text-emerald-900"
+                                                    >
+                                                        Group Posts (4)
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => copyTextToClipboard(activeGroupLink, "WhatsApp group link")}
+                                                        className="rounded-lg border border-emerald-300 bg-white hover:bg-emerald-100 px-2.5 py-1.5 text-[11px] font-bold text-emerald-900"
+                                                    >
+                                                        Copy Group Link
+                                                    </button>
+                                                </div>
                                             </div>
                                             {/* Searchable & Collapsible 22-Message Drawer */}
                                             <div className="rounded-xl border border-emerald-200 bg-white p-2.5 space-y-2">
@@ -1424,6 +1453,7 @@ Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
                                                             {(
                                                                 [
                                                                     "All",
+                                                                    "WhatsApp Group",
                                                                     "Conversion & Trial",
                                                                     "Course Reps & Campus",
                                                                     "Study & Features",
@@ -1479,7 +1509,28 @@ Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
                                                                                 } else if (item.key === "expired_winback") {
                                                                                     setManualGroupFilter("trial")
                                                                                 }
-                                                                                applyManualPreset(item.key)
+                                                                                const nextGroup =
+                                                                                    item.key === "install_app"
+                                                                                        ? "not_installed"
+                                                                                        : item.key === "expired_winback"
+                                                                                          ? "trial"
+                                                                                          : manualGroupFilter
+                                                                                const nextList = allUsers.filter((u) => {
+                                                                                    if (nextGroup === "paid") return Boolean(u.has_paid || u.is_subscribed)
+                                                                                    if (nextGroup === "trial") return !u.has_paid && !u.is_subscribed
+                                                                                    if (nextGroup === "ambassadors") return isAmbassadorUser(u)
+                                                                                    if (nextGroup === "not_installed") return !u.is_staff && !u.app_installed
+                                                                                    if (nextGroup === "installed") return !u.is_staff && Boolean(u.app_installed)
+                                                                                    return true
+                                                                                })
+                                                                                const targetRecipient =
+                                                                                    nextList.find((u) => String(u.id) === String(selectedUser?.id || "")) ||
+                                                                                    nextList[0] ||
+                                                                                    null
+                                                                                if (targetRecipient && String(targetRecipient.id) !== manualSelectedUserId) {
+                                                                                    setManualSelectedUserId(String(targetRecipient.id))
+                                                                                }
+                                                                                applyManualPreset(item.key, targetRecipient)
                                                                                 setMessageDrawerOpen(false)
                                                                             }}
                                                                             className="text-left rounded-xl border border-slate-200 hover:border-emerald-400 bg-slate-50/70 hover:bg-emerald-50/60 p-2.5 transition-colors space-y-1"
@@ -1511,8 +1562,21 @@ Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
                                             <select
                                                 value={manualGroupFilter}
                                                 onChange={(e) => {
-                                                    setManualGroupFilter(e.target.value as "all" | "paid" | "trial" | "ambassadors" | "not_installed" | "installed")
-                                                    setManualSelectedUserId("")
+                                                    const nextGrp = e.target.value as "all" | "paid" | "trial" | "ambassadors" | "not_installed" | "installed"
+                                                    setManualGroupFilter(nextGrp)
+                                                    const nextFiltered = allUsers.filter((u) => {
+                                                        if (nextGrp === "paid") return Boolean(u.has_paid || u.is_subscribed)
+                                                        if (nextGrp === "trial") return !u.has_paid && !u.is_subscribed
+                                                        if (nextGrp === "ambassadors") return isAmbassadorUser(u)
+                                                        if (nextGrp === "not_installed") return !u.is_staff && !u.app_installed
+                                                        if (nextGrp === "installed") return !u.is_staff && Boolean(u.app_installed)
+                                                        return true
+                                                    })
+                                                    const firstInGroup = nextFiltered[0] || null
+                                                    setManualSelectedUserId(firstInGroup ? String(firstInGroup.id) : "")
+                                                    if (firstInGroup) {
+                                                        applyManualPreset(activePresetKey, firstInGroup)
+                                                    }
                                                 }}
                                                 className="w-full rounded-xl border border-border bg-white px-3 py-2.5 text-xs font-medium text-on-surface"
                                             >
@@ -1526,7 +1590,17 @@ Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
 
                                             <select
                                                 value={selectedUser ? String(selectedUser.id) : ""}
-                                                onChange={(e) => setManualSelectedUserId(e.target.value)}
+                                                onChange={(e) => {
+                                                    const chosenId = e.target.value
+                                                    setManualSelectedUserId(chosenId)
+                                                    const pickedUser =
+                                                        filteredUsers.find((u) => String(u.id) === chosenId) ||
+                                                        allUsers.find((u) => String(u.id) === chosenId) ||
+                                                        null
+                                                    if (pickedUser) {
+                                                        applyManualPreset(activePresetKey, pickedUser)
+                                                    }
+                                                }}
                                                 className="w-full sm:col-span-2 rounded-xl border border-border bg-white px-3 py-2.5 text-xs font-medium text-on-surface"
                                             >
                                                 {filteredUsers.length === 0 ? (
