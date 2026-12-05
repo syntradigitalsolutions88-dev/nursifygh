@@ -433,6 +433,16 @@ export default function AdminCommissionsPage() {
         | "friday_blitz_post"
         | "osce_careplan_post"
         | "group_welcome_pin"
+        | "grp_mon_clinical"
+        | "grp_tue_pharma"
+        | "grp_wed_osce"
+        | "grp_thu_careplan"
+        | "grp_sat_cbt"
+        | "grp_sun_blessing"
+        | "grp_ai_photo_wow"
+        | "grp_new_questions"
+        | "grp_install_app"
+        | "grp_exam_countdown"
 
     const OUTREACH_MESSAGE_LIBRARY: Array<{
         key: OutreachPresetKey
@@ -468,6 +478,76 @@ export default function AdminCommissionsPage() {
             category: "WhatsApp Group",
             badge: "Post in Group",
             preview: "Helpful group post reminding members to practice OSCE checklists, NANDA care plans & AI Tutor.",
+        },
+        {
+            key: "grp_mon_clinical",
+            label: "Monday Drop: N&MC Clinical Case Challenge",
+            category: "WhatsApp Group",
+            badge: "Monday Post",
+            preview: "Kick off the week with a high-yield ward priority scenario & interactive reply poll for the group.",
+        },
+        {
+            key: "grp_tue_pharma",
+            label: "Tuesday Drop: Pharmacology & Drug Calc Drill",
+            category: "WhatsApp Group",
+            badge: "Tuesday Post",
+            preview: "Test the group on IV drip rates, emergency drugs & high-alert nursing pharmacology.",
+        },
+        {
+            key: "grp_wed_osce",
+            label: "Wednesday Drop: 10-Min OSCE Ward Station",
+            category: "WhatsApp Group",
+            badge: "Wednesday Post",
+            preview: "Mid-week practical booster: step-by-step OSCE checklists & critical safety steps examiners mark.",
+        },
+        {
+            key: "grp_thu_careplan",
+            label: "Thursday Drop: NANDA-I Care Plan Mastery",
+            category: "WhatsApp Group",
+            badge: "Thursday Post",
+            preview: "Show members how to build full NANDA-I, NIC & NOC care plans in 2 minutes for ward submissions.",
+        },
+        {
+            key: "grp_sat_cbt",
+            label: "Saturday Drop: 60-Question CBT Mock Marathon",
+            category: "WhatsApp Group",
+            badge: "Saturday Post",
+            preview: "Weekend 60-question timed N&MC CBT simulator challenge with instant rationales.",
+        },
+        {
+            key: "grp_sun_blessing",
+            label: "Sunday Drop: Blessing, Reflection & Week Goal",
+            category: "WhatsApp Group",
+            badge: "Sunday Post",
+            preview: "Uplifting Sunday encouragement for Ghanaian nursing & midwifery trainees ahead of lectures & ward duty.",
+        },
+        {
+            key: "grp_ai_photo_wow",
+            label: "Group Wow Feature: Snap Any Question Photo!",
+            category: "WhatsApp Group",
+            badge: "Viral Wow",
+            preview: "Mind-blowing demo post showing members they can snap any past question photo for instant AI rationales.",
+        },
+        {
+            key: "grp_new_questions",
+            label: "Group Update: Fresh Past Questions Added!",
+            category: "WhatsApp Group",
+            badge: "Platform Update",
+            preview: "Announce fresh semester & N&MC licensing questions across RGN, RM, RPN, CHN, NAC & NAP.",
+        },
+        {
+            key: "grp_install_app",
+            label: "Group Tip: Add NursifyGH to Phone Home Screen",
+            category: "WhatsApp Group",
+            badge: "Low Data Tip",
+            preview: "Show group members how to install NursifyGH on Android & iPhone for fast, low-data revision.",
+        },
+        {
+            key: "grp_exam_countdown",
+            label: "Group Alert: Exams & Practicals Countdown",
+            category: "WhatsApp Group",
+            badge: "Exam Focus",
+            preview: "High-motivation exam season post uniting study partners across all nursing training colleges.",
         },
         {
             key: "course_rep_vip",
@@ -781,7 +861,57 @@ Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
         } else if (presetKey === "group_welcome_pin") {
             setManualSubject(`Welcome Note — NursifyGH Student WhatsApp Group`)
             setManualMessage(
-                `Welcome to the NursifyGH Student WhatsApp Group! Feel free to look around, pick up helpful study reminders and exam tips, and ask questions whenever you need clarity. There is zero pressure to post daily—read along or mute anytime. App: ${appUrl}`
+                `🩺 *WELCOME TO THE NURSIFYGH OFFICIAL STUDY CIRCLE!* 🇬🇭\n\nWe're thrilled to have future Nurses & Midwives from across Ghana here! Every week in this group, we drop:\n✅ High-yield N&MC clinical scenarios & drug calculation drills\n✅ OSCE station checklists & NANDA-I care plan tips\n✅ Friday Night Blitz leaderboard challenges\n\n👉 *Start Practicing Free:* ${appUrl}\n📲 *Invite a Classmate:* ${activeGroupLink}\n\nTogether we pass with distinction! 💙`
+            )
+        } else if (presetKey === "grp_mon_clinical") {
+            setManualSubject(`Monday Clinical Case Challenge — NursifyGH`)
+            setManualMessage(
+                `🌅 *HAPPY NEW WEEK, FUTURE NURSES & MIDWIVES!* 🩺\n\n*MONDAY CLINICAL PRIORITY CHALLENGE:*\nA post-op patient on your ward suddenly develops restlessness, tachycardia (124 bpm), cold clammy skin, and BP 86/54 mmHg.\n\nWhat is your *FIRST* nursing priority before the medical officer arrives?\nA) Administer prescribed oral analgesics\nB) Place in modified Trendelenburg / supine with legs elevated, ensure patent airway & high-flow O₂, and check surgical dressing/IV access\nC) Document vital signs and recheck in 30 minutes\nD) Encourage oral fluids immediately\n\n👇 Drop *A, B, C, or D* in the chat and test 19,789+ real N&MC scenarios with full rationales on NursifyGH: ${appUrl}`
+            )
+        } else if (presetKey === "grp_tue_pharma") {
+            setManualSubject(`Tuesday Pharmacology & Drug Calc Brainteaser`)
+            setManualMessage(
+                `💊 *TUESDAY PHARMACOLOGY & DOSAGE DRILL* ⚡\n\nQuick ward calculation—no calculator panic!\nA doctor prescribes *1,000 mL of Normal Saline* to infuse over *8 hours* using a macrodrip giving set with a drop factor of *20 gtt/mL*.\n\nHow many *drops per minute (gtt/min)* will you set the infusion to?\nA) 21 gtt/min\nB) 32 gtt/min\nC) 42 gtt/min\nD) 50 gtt/min\n\n💬 Reply with your answer! Want unlimited instant dosage drills & pharmacology rationales? Open NursifyGH now: ${appUrl}`
+            )
+        } else if (presetKey === "grp_wed_osce") {
+            setManualSubject(`Wednesday OSCE Ward Station Pearl — NursifyGH`)
+            setManualMessage(
+                `🏥 *WEDNESDAY OSCE & WARD PRACTICAL PEARL* 📋\n\nExaminers don't just mark speed—they mark *critical safety steps*! Before touching any patient during your OSCE station, always remember the golden sequence:\n1️⃣ Verify patient identity & explain procedure clearly (informed consent)\n2️⃣ Perform hand hygiene & gather complete sterile/clean tray\n3️⃣ Ensure privacy (screen/curtain) & comfortable positioning\n4️⃣ Document findings accurately right after care\n\n⏱️ Practice real 10-minute timed OSCE checklists across RGN, RM, RPN, CHN, NAC & NAP at: ${appUrl}/careplans`
+            )
+        } else if (presetKey === "grp_thu_careplan") {
+            setManualSubject(`Thursday NANDA-I Care Plan Mastery — NursifyGH`)
+            setManualMessage(
+                `📝 *THURSDAY CARE PLAN HACK FOR WARD SUBMISSIONS!* ✨\n\nStuck writing nursing diagnoses, SMART goals, NIC interventions & NOC evaluations for your ward book or clinical exam?\n\nInside *NursifyGH Care Plans* (${appUrl}/careplans), you can generate structured, exam-ready NANDA-I nursing care plans for Medical-Surgical, Midwifery, Pediatric, Psychiatric & Community cases in seconds!\n\n📲 Share this group with your clinical group mates so nobody struggles alone: ${activeGroupLink}`
+            )
+        } else if (presetKey === "grp_sat_cbt") {
+            setManualSubject(`Saturday 60-Question CBT Mock Marathon — NursifyGH`)
+            setManualMessage(
+                `🎯 *SATURDAY 60-QUESTION N&MC CBT MARATHON!* 🔥\n\nTurn your Saturday into exam-ready confidence! Take a full *60-question timed CBT mock exam* on NursifyGH today and see:\n📊 Your exact percentage score & time per question\n🧠 Instant step-by-step rationales for every single option\n🏆 Where your Nursing/Midwifery College ranks nationally!\n\n👉 Start your Saturday mock now: ${appUrl}`
+            )
+        } else if (presetKey === "grp_sun_blessing") {
+            setManualSubject(`Sunday Encouragement & Study Reset — NursifyGH`)
+            setManualMessage(
+                `🙏 *HAPPY BLESSED SUNDAY, FUTURE NURSES & MIDWIVES!* 🌿\n\nWhether you're resting after heavy clinical shifts or revising your lecture notes for the new week, remember why you started: *patients will one day trust their lives to the skill and compassion you are building right now.*\n\nTake 15 peaceful minutes tonight to review your weak topics on NursifyGH (${appUrl}) so you step into Monday sharp and confident. Wishing everyone a victorious week ahead! 💙`
+            )
+        } else if (presetKey === "grp_ai_photo_wow") {
+            setManualSubject(`Mind-Blowing Feature: Snap Any Question Photo on NursifyGH!`)
+            setManualMessage(
+                `🤯 *HAVE YOU TRIED THIS ON NURSIFYGH YET?!* 📸✨\n\nStuck on a tough past question, lecturer handout, or ward case scenario? You don't even have to type it out!\n\nOpen *NursifyGH AI Tutor* (${appUrl}/ai-tutor), *SNAP A PHOTO* of the question, and watch it break down the correct answer + N&MC clinical rationale step-by-step in seconds!\n\nTry it right now and tag a course mate who needs this! 🚀`
+            )
+        } else if (presetKey === "grp_new_questions") {
+            setManualSubject(`Fresh Past Questions & Rationales Live on NursifyGH!`)
+            setManualMessage(
+                `🚀 *FRESH STUDY UPDATE ON NURSIFYGH!* 📚\n\nWe just upgraded the question bank and study tools for *RGN, RM, RPN, CHN, NAC & NAP* across *Levels 100, 200, 300 & 400*!\n\n✅ 19,789+ semester & N&MC licensing MCQs\n✅ Timed CBT Exam Simulator\n✅ 10-Min OSCE Checklists & NANDA-I Care Plans\n✅ AI Tutor Photo Solver\n\nLog in now to test your level: ${appUrl}`
+            )
+        } else if (presetKey === "grp_install_app") {
+            setManualSubject(`Pro Tip: Install NursifyGH on Your Phone Home Screen`)
+            setManualMessage(
+                `📲 *PRO STUDY TIP: INSTALL NURSIFYGH ON YOUR PHONE!* ⚡\n\nSave data and open your past questions in 1 tap like a native app:\n• *Android (Chrome):* Open ${appUrl} → tap the *3 dots (⋮)* at the top right → tap *"Install app"* or *"Add to Home screen"*.\n• *iPhone (Safari):* Open ${appUrl} → tap *Share (□↑)* → tap *"Add to Home Screen"*.\n\nInstall yours today and revise anywhere—hostel, trotro, or ward break! 🩺`
+            )
+        } else if (presetKey === "grp_exam_countdown") {
+            setManualSubject(`Exam & Practicals Countdown — Let's Lock In!`)
+            setManualMessage(
+                `⏳ *EXAMS & PRACTICALS ARE GETTING CLOSER — LET'S LOCK IN!* 💪🏾🩺\n\nDon't wait until the night before exams to panic-read! Just *20 questions a day* + *1 OSCE checklist* on NursifyGH builds unstoppable exam memory.\n\n🔥 Challenge your study partner today: open ${appUrl}, pick your course, and share your score in this group! Let's see who tops today's drill! 🏆`
             )
         } else {
             setManualSubject("Keep Your NursifyGH Study Streak Going, " + firstName)
@@ -1397,12 +1527,32 @@ Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
                                                     <button
                                                         type="button"
                                                         onClick={() => {
+                                                            const dayKeys: OutreachPresetKey[] = [
+                                                                "grp_sun_blessing",
+                                                                "grp_mon_clinical",
+                                                                "grp_tue_pharma",
+                                                                "grp_wed_osce",
+                                                                "grp_thu_careplan",
+                                                                "friday_blitz_post",
+                                                                "grp_sat_cbt",
+                                                            ]
+                                                            const todayKey = dayKeys[new Date().getDay()] || "grp_mon_clinical"
+                                                            applyManualPreset(todayKey)
+                                                            setMessageDrawerOpen(false)
+                                                        }}
+                                                        className="rounded-lg bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-extrabold text-white"
+                                                    >
+                                                        Load Today&apos;s Daily Post ✨
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
                                                             setMessageDrawerCategory("WhatsApp Group")
                                                             setMessageDrawerOpen(true)
                                                         }}
                                                         className="rounded-lg border border-emerald-300 bg-white hover:bg-emerald-100 px-2.5 py-1.5 text-[11px] font-bold text-emerald-900"
                                                     >
-                                                        Group Posts (4)
+                                                        Group Posts (14)
                                                     </button>
                                                     <button
                                                         type="button"

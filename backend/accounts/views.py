@@ -2165,203 +2165,219 @@ def admin_ai_copilot(request):
     if not (request.user.is_staff or request.user.is_superuser):
         return Response({"error": "Admin access required."}, status=403)
 
-    question = (request.data.get("question") or request.data.get("prompt") or "").strip()
-    if not question:
-        return Response({"error": "Please enter a question for the Admin AI."}, status=400)
+    try:
+        from collections import defaultdict
+        from datetime import timedelta
+        from decimal import Decimal
+        import requests as http_requests
+        from django.conf import settings as dj_settings
+        from django.db.models import Count
+        from django.utils import timezone as dj_timezone
 
-    api_key = getattr(settings, "GROQ_API_KEY", None)
-    if not api_key:
-        return Response({"error": "GROQ_API_KEY is not configured on the server."}, status=500)
+        question = (request.data.get("question") or request.data.get("prompt") or "").strip()
+        if not question:
+            return Response({"error": "Please enter a question for the Admin AI."}, status=400)
 
-    from academics.models import (
-        Course,
-        Question,
-        QuizAttempt,
-        TheoryPracticalAttemptLog,
-        StudentQuestionFlag,
-        NmcBlitzAttempt,
-    )
-    from payments.models import PaymentTransaction
+        api_key = getattr(dj_settings, "GROQ_API_KEY", None)
+        if not api_key:
+            return Response({"error": "GROQ_API_KEY is not configured on the server."}, status=500)
 
-    now = timezone.now()
-    trial_cutoff = now - timedelta(days=3)
-
-    all_users = list(
-        User.objects.filter(is_staff=False)
-        .order_by("-date_joined")
-        .values(
-            "id",
-            "full_name",
-            "email",
-            "phone_number",
-            "program",
-            "level",
-            "institution",
-            "has_paid",
-            "is_subscribed",
-            "subscription_expires_at",
-            "is_ambassador",
-            "referral_code",
-            "referred_by",
-            "momo_network",
-            "momo_number",
-            "momo_name",
-            "app_installed",
-            "app_install_platform",
-            "last_seen_at",
-            "date_joined",
+        from academics.models import (
+            Course,
+            Question,
+            QuizAttempt,
+            TheoryPracticalAttemptLog,
+            StudentQuestionFlag,
+            NmcBlitzAttempt,
         )
-    )
+        from payments.models import PaymentTransaction
 
-    paid_users = [u for u in all_users if u["has_paid"] or u["is_subscribed"]]
-    expired_users = [
-        u
-        for u in all_users
-        if not (u["has_paid"] or u["is_subscribed"]) and u["date_joined"] and u["date_joined"] < trial_cutoff
-    ]
-    active_trial_users = [
-        u
-        for u in all_users
-        if not (u["has_paid"] or u["is_subscribed"]) and (not u["date_joined"] or u["date_joined"] >= trial_cutoff)
-    ]
-    installed_users = [u for u in all_users if u["app_installed"]]
+        now = dj_timezone.now()
+        yesterday = now - timedelta(days=1)
+        trial_cutoff = now - timedelta(days=3)
 
-    # Per-user quiz attempt counts
-    quiz_counts_by_user = dict(
-        QuizAttempt.objects.values("user_id")
-        .annotate(cnt=Count("id"))
-        .values_list("user_id", "cnt")
-    )
+        all_users = list(
+            User.objects.filter(is_staff=False)
+            .order_by("-date_joined")
+            .values(
+                "id",
+                "full_name",
+                "email",
+                "phone_number",
+                "program",
+                "level",
+                "institution",
+                "has_paid",
+                "is_subscribed",
+                "subscription_expires_at",
+                "is_ambassador",
+                "referral_code",
+                "referred_by",
+                "momo_network",
+                "momo_number",
+                "momo_name",
+                "app_installed",
+                "app_install_platform",
+                "last_seen_at",
+                "date_joined",
+            )
+        )
 
-    # Institution & Program breakdown
-    inst_counts = defaultdict(lambda: {"total": 0, "paid": 0, "expired": 0, "installed": 0})
-    prog_counts = defaultdict(int)
-    for u in all_users:
-        inst = (u["institution"] or "Unspecified Institution").strip()
-        inst_counts[inst]["total"] += 1
-        if u["has_paid"] or u["is_subscribed"]:
-            inst_counts[inst]["paid"] += 1
-        elif u["date_joined"] and u["date_joined"] < trial_cutoff:
-            inst_counts[inst]["expired"] += 1
-        if u["app_installed"]:
-            inst_counts[inst]["installed"] += 1
-        prog_counts[u["program"] or "UNKNOWN"] += 1
+        paid_users = [u for u in all_users if u["has_paid"] or u["is_subscribed"]]
+        expired_users = [
+            u
+            for u in all_users
+            if not (u["has_paid"] or u["is_subscribed"]) and u["date_joined"] and u["date_joined"] < trial_cutoff
+        ]
+        active_trial_users = [
+            u
+            for u in all_users
+            if not (u["has_paid"] or u["is_subscribed"]) and (not u["date_joined"] or u["date_joined"] >= trial_cutoff)
+        ]
+        installed_users = [u for u in all_users if u["app_installed"]]
 
-    # Full Payments summary across ALL rows
-    all_payments = list(
-        PaymentTransaction.objects.select_related("student").order_by("-initiated_at")
-    )
-    payment_rows = []
-    total_revenue_ghs = Decimal("0.00")
-    pending_payments_count = 0
-    for idx_p, p in enumerate(all_payments):
-        amt = p.amount_ghs or Decimal("0.00")
-        if p.status == "SUCCESS":
-            total_revenue_ghs += amt
-        elif p.status not in ("FAILED", "ABANDONED"):
-            pending_payments_count += 1
-        if idx_p < 80:
-            ref_val = p.provider_reference or p.reference
-            payment_rows.append(
-                f"{p.student.full_name} ({p.student.phone_number or p.student.email}) | GHS {amt} | {p.provider} | {p.status} | ref={ref_val} | {p.initiated_at.strftime('%Y-%m-%d %H:%M') if p.initiated_at else ''}"
+        # Dynamically resolve QuizAttempt FK field name (user vs student)
+        qa_field_names = {f.name for f in QuizAttempt._meta.get_fields()}
+        qa_user_col = "user_id" if "user" in qa_field_names else ("student_id" if "student" in qa_field_names else None)
+        quiz_counts_by_user = {}
+        if qa_user_col:
+            quiz_counts_by_user = dict(
+                QuizAttempt.objects.values(qa_user_col)
+                .annotate(cnt=Count("id"))
+                .values_list(qa_user_col, "cnt")
             )
 
-    # Full Ambassador Commissions summary across ALL rows
-    all_commissions = list(
-        AmbassadorCommission.objects.select_related("ambassador", "referred_student").order_by("-created_at")
-    )
-    unpaid_comm_ghs = Decimal("0.00")
-    paid_comm_ghs = Decimal("0.00")
-    amb_owes = defaultdict(Decimal)
-    amb_paid = defaultdict(Decimal)
-    amb_meta = {}
-    for c in all_commissions:
-        amt = c.amount_ghs or Decimal("0.00")
-        amb_email = c.ambassador.email
-        momo_str = f"{c.ambassador.momo_network} {c.ambassador.momo_number} ({c.ambassador.momo_name})".strip()
-        amb_meta[amb_email] = (
-            c.ambassador.full_name,
-            c.ambassador.referral_code or "",
-            c.ambassador.phone_number or "",
-            momo_str,
+        # Institution & Program breakdown
+        inst_counts = defaultdict(lambda: {"total": 0, "paid": 0, "expired": 0, "installed": 0})
+        prog_counts = defaultdict(int)
+        for u in all_users:
+            inst = (u["institution"] or "Unspecified Institution").strip()
+            inst_counts[inst]["total"] += 1
+            if u["has_paid"] or u["is_subscribed"]:
+                inst_counts[inst]["paid"] += 1
+            elif u["date_joined"] and u["date_joined"] < trial_cutoff:
+                inst_counts[inst]["expired"] += 1
+            if u["app_installed"]:
+                inst_counts[inst]["installed"] += 1
+            prog_counts[u["program"] or "UNKNOWN"] += 1
+
+        # Full Payments summary across ALL rows
+        all_payments = list(
+            PaymentTransaction.objects.select_related("student").order_by("-initiated_at")
         )
-        if c.is_paid_out:
-            paid_comm_ghs += amt
-            amb_paid[amb_email] += amt
-        else:
-            unpaid_comm_ghs += amt
-            amb_owes[amb_email] += amt
+        payment_rows = []
+        total_revenue_ghs = Decimal("0.00")
+        pending_payments_count = 0
+        for idx_p, p in enumerate(all_payments):
+            amt = p.amount_ghs or Decimal("0.00")
+            if p.status == "SUCCESS":
+                total_revenue_ghs += amt
+            elif p.status not in ("FAILED", "ABANDONED"):
+                pending_payments_count += 1
+            if idx_p < 100:
+                ref_val = p.provider_reference or p.reference
+                init_str = p.initiated_at.strftime("%Y-%m-%d %H:%M") if p.initiated_at else ""
+                comp_str = p.completed_at.strftime("%Y-%m-%d %H:%M") if p.completed_at else "not-completed"
+                payment_rows.append(
+                    f"{p.student.full_name} ({p.student.phone_number or p.student.email}) | GHS {amt} | {p.provider} | {p.status} | ref={ref_val} | initiated={init_str} | completed={comp_str}"
+                )
 
-    owed_amb_lines = [
-        f"{amb_meta[em][0]} [code={amb_meta[em][1]}, phone={amb_meta[em][2]}, momo={amb_meta[em][3] or 'NOT SET'}]: owes GHS {owed:.2f} (already paid GHS {amb_paid[em]:.2f})"
-        for em, owed in amb_owes.items()
-        if owed > 0
-    ]
-
-    # Student feedback & academics metrics
-    recent_feedback = list(
-        Feedback.objects.select_related("user").order_by("-created_at")[:30]
-    )
-    feedback_lines = [
-        f"[{f.status} | {f.feedback_type}] {f.user.full_name} ({f.user.institution or 'No school'}): {f.subject} — {f.message[:180]}"
-        for f in recent_feedback
-    ]
-
-    total_courses = Course.objects.count()
-    total_questions = Question.objects.count()
-    total_quiz_attempts = QuizAttempt.objects.count()
-    total_osce_attempts = TheoryPracticalAttemptLog.objects.count()
-    total_blitz_attempts = NmcBlitzAttempt.objects.count()
-    open_flags_count = StudentQuestionFlag.objects.filter(status="OPEN").count()
-    live_broadcasts_count = BroadcastNotification.objects.filter(is_active=True).count()
-
-    # Complete per-user directory so AI knows every single student
-    user_directory_lines = []
-    for u in all_users:
-        st = "PAID" if (u["has_paid"] or u["is_subscribed"]) else (
-            "EXPIRED" if (u["date_joined"] and u["date_joined"] < trial_cutoff) else "ACTIVE_TRIAL"
+        # Full Ambassador Commissions summary across ALL rows
+        all_commissions = list(
+            AmbassadorCommission.objects.select_related("ambassador", "referred_student").order_by("-created_at")
         )
-        inst_lbl = u["institution"] or "NoSchool"
-        last_seen_lbl = u["last_seen_at"].strftime("%Y-%m-%d") if u["last_seen_at"] else "never"
-        joined_lbl = u["date_joined"].strftime("%Y-%m-%d") if u["date_joined"] else ""
-        ref_lbl = f"refCode={u['referral_code']}" if u["referral_code"] else ""
-        by_lbl = f"referredBy={u['referred_by']}" if u["referred_by"] else ""
-        app_lbl = f"PWA={u['app_install_platform'] or 'Yes'}" if u["app_installed"] else "BrowserOnly"
-        q_cnt = quiz_counts_by_user.get(u["id"], 0)
-        user_directory_lines.append(
-            f"- {u['full_name']} | {u['phone_number'] or 'no-phone'} | {u['email']} | {u['program']} L{u['level']} | {inst_lbl} | {st} | quizzes={q_cnt} | {app_lbl} | joined={joined_lbl} | lastSeen={last_seen_lbl} {ref_lbl} {by_lbl}".strip()
-        )
+        unpaid_comm_ghs = Decimal("0.00")
+        paid_comm_ghs = Decimal("0.00")
+        amb_owes = defaultdict(Decimal)
+        amb_paid = defaultdict(Decimal)
+        amb_meta = {}
+        for c in all_commissions:
+            amt = c.amount_ghs or Decimal("0.00")
+            amb_email = c.ambassador.email
+            momo_str = f"{c.ambassador.momo_network} {c.ambassador.momo_number} ({c.ambassador.momo_name})".strip()
+            amb_meta[amb_email] = (
+                c.ambassador.full_name,
+                c.ambassador.referral_code or "",
+                c.ambassador.phone_number or "",
+                momo_str,
+            )
+            if c.is_paid_out:
+                paid_comm_ghs += amt
+                amb_paid[amb_email] += amt
+            else:
+                unpaid_comm_ghs += amt
+                amb_owes[amb_email] += amt
 
-    snapshot = f"""LIVE NURSIFYGH DATABASE SNAPSHOT ({now.strftime('%Y-%m-%d %H:%M GMT')}):
+        owed_amb_lines = [
+            f"{amb_meta[em][0]} [code={amb_meta[em][1]}, phone={amb_meta[em][2]}, momo={amb_meta[em][3] or 'NOT SET'}]: owes GHS {owed:.2f} (already paid GHS {amb_paid[em]:.2f})"
+            for em, owed in amb_owes.items()
+            if owed > 0
+        ]
+
+        # Student feedback & academics metrics
+        recent_feedback = list(
+            Feedback.objects.select_related("user").order_by("-created_at")[:30]
+        )
+        feedback_lines = [
+            f"[{f.status} | {f.feedback_type}] {f.user.full_name} ({f.user.institution or 'No school'}): {f.subject} — {f.message[:180]}"
+            for f in recent_feedback
+        ]
+
+        total_courses = Course.objects.count()
+        total_questions = Question.objects.count()
+        total_quiz_attempts = QuizAttempt.objects.count()
+        total_osce_attempts = TheoryPracticalAttemptLog.objects.count()
+        total_blitz_attempts = NmcBlitzAttempt.objects.count()
+        open_flags_count = StudentQuestionFlag.objects.filter(status="OPEN").count()
+
+        # Complete per-user directory so AI knows every single student
+        user_directory_lines = []
+        for u in all_users:
+            st = "PAID" if (u["has_paid"] or u["is_subscribed"]) else (
+                "EXPIRED" if (u["date_joined"] and u["date_joined"] < trial_cutoff) else "ACTIVE_TRIAL"
+            )
+            inst_lbl = u["institution"] or "NoSchool"
+            last_seen_lbl = u["last_seen_at"].strftime("%Y-%m-%d %H:%M") if u["last_seen_at"] else "never"
+            joined_lbl = u["date_joined"].strftime("%Y-%m-%d %H:%M") if u["date_joined"] else ""
+            exp_lbl = f"subExpires={u['subscription_expires_at'].strftime('%Y-%m-%d')}" if u["subscription_expires_at"] else ""
+            ref_lbl = f"refCode={u['referral_code']}" if u["referral_code"] else ""
+            by_lbl = f"referredBy={u['referred_by']}" if u["referred_by"] else ""
+            app_lbl = f"PWA={u['app_install_platform'] or 'Yes'}" if u["app_installed"] else "BrowserOnly"
+            q_cnt = quiz_counts_by_user.get(u["id"], 0)
+            user_directory_lines.append(
+                f"- {u['full_name']} | {u['phone_number'] or 'no-phone'} | {u['email']} | {u['program']} L{u['level']} | {inst_lbl} | {st} | quizzes={q_cnt} | {app_lbl} | joined={joined_lbl} | lastSeen={last_seen_lbl} {exp_lbl} {ref_lbl} {by_lbl}".strip()
+            )
+
+        snapshot = f"""LIVE NURSIFYGH DATABASE SNAPSHOT (Current Time: {now.strftime('%Y-%m-%d %H:%M GMT')} | Yesterday: {yesterday.strftime('%Y-%m-%d')}):
 - Users: {len(all_users)} total students | {len(paid_users)} PAID (GHS 30 Semester Pass) | {len(active_trial_users)} Active 3-Day Trial | {len(expired_users)} Expired Trial | {len(installed_users)} Installed PWA App ({round((len(installed_users)/len(all_users))*100, 1) if all_users else 0}%)
 - Programmes: {dict(prog_counts)}
 - Institutions breakdown: { {k: dict(v) for k, v in sorted(inst_counts.items(), key=lambda x: -x[1]['total'])} }
 - Revenue & Payments: GHS {total_revenue_ghs:.2f} confirmed revenue ({len([p for p in all_payments if p.status == 'SUCCESS'])} successful txns) | {pending_payments_count} pending/review payments
 - Ambassador Commissions: GHS {unpaid_comm_ghs:.2f} unpaid owed | GHS {paid_comm_ghs:.2f} already paid out
 - Ambassadors Owed Payouts: {owed_amb_lines or ['None (all settled)']}
-- Academics & Content: {total_courses} courses | {total_questions} N&MC questions | {total_quiz_attempts} quiz attempts | {total_osce_attempts} OSCE/CarePlan runs | {total_blitz_attempts} Friday Blitz runs | {open_flags_count} open question flags | {live_broadcasts_count} live broadcasts
+- Academics & Content: {total_courses} courses | {total_questions} N&MC questions | {total_quiz_attempts} quiz attempts | {total_osce_attempts} OSCE/CarePlan runs | {total_blitz_attempts} Friday Blitz runs | {open_flags_count} open question flags
 
-RECENT PAYMENTS (up to 80):
+ALL PAYMENT TRANSACTIONS ({len(all_payments)} total, showing up to 100):
 {chr(10).join(payment_rows) or 'None'}
 
-RECENT STUDENT FEEDBACK (up to 30):
+RECENT STUDENT FEEDBACK ({len(recent_feedback)} shown):
 {chr(10).join(feedback_lines) or 'None'}
 
 ALL REGISTERED STUDENTS DIRECTORY ({len(all_users)} students):
 {chr(10).join(user_directory_lines) or 'None'}
 """
 
-    system_prompt = """You are the Omniscient Super-Admin AI Copilot for NursifyGH, built by founder Divine Abraham for Ghanaian nursing and midwifery students (RGN, RM, RPN, CHN, NAC, NAP across Levels 100–400).
+        system_prompt = """You are the Omniscient Super-Admin AI Copilot for NursifyGH, built by founder Divine Abraham for Ghanaian nursing and midwifery students (RGN, RM, RPN, CHN, NAC, NAP across Levels 100–400).
 You have 100% live visibility into the NursifyGH database provided below.
 
 RULES:
-1. Answer any question directly, accurately, and thoroughly using the live numbers, student names, phone numbers, institutions, payment references, feedback, and platform stats in the snapshot.
-2. Never invent fake students, numbers, or features. If a student, payout, or school has 0 matches, state that clearly.
-3. When asked for growth advice, conversion strategies, or custom WhatsApp/SMS outreach drafts for specific students or course reps, give sharp, ready-to-copy Ghanaian student-friendly suggestions tailored to the real data.
-4. Keep formatting clean with concise bullet points and bold highlights so Divine can read it easily on his phone."""
+1. Answer any question directly, accurately, and thoroughly using the live numbers, timestamps, student names, phone numbers, institutions, payment references, feedback, and platform stats in the snapshot.
+2. When asked about dates like "today" or "yesterday", compare against the exact Current Time and Yesterday date shown in the snapshot header, checking both `ALL PAYMENT TRANSACTIONS` (`initiated` / `completed` dates) and `ALL REGISTERED STUDENTS DIRECTORY` (`joined` / `subExpires` dates).
+3. Never invent fake students, numbers, or features. If 0 students match a date or filter, state that clearly and mention the most recent matching activity.
+4. When asked for growth advice, conversion strategies, or custom WhatsApp/SMS outreach drafts, write crisp, persuasive, ready-to-copy messages tailored to Ghanaian nursing & midwifery students.
+5. Keep formatting clean with bullet points and bold highlights so Divine can read it effortlessly on mobile."""
 
-    try:
-        r = requests.post(
+        r = http_requests.post(
             "https://api.groq.com/openai/v1/chat/completions",
             json={
                 "model": "llama-3.3-70b-versatile",
@@ -2369,7 +2385,7 @@ RULES:
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": f"{snapshot}\n\nADMIN QUESTION:\n{question}"},
                 ],
-                "temperature": 0.35,
+                "temperature": 0.3,
                 "max_tokens": 1200,
             },
             headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
@@ -2377,10 +2393,10 @@ RULES:
         )
         if r.status_code != 200:
             logger.error("Admin AI Copilot Groq error: %s - %s", r.status_code, r.text[:300])
-            return Response({"error": f"AI service returned {r.status_code}."}, status=500)
+            return Response({"error": f"Groq AI service returned {r.status_code}."}, status=500)
 
         reply = (r.json()["choices"][0]["message"]["content"] or "").strip()
         return Response({"reply": reply})
-    except Exception as e:
-        logger.exception("Admin AI Copilot error")
-        return Response({"error": f"Admin AI error: {str(e)}"}, status=500)
+    except Exception as exc:
+        logger.exception("Admin AI Copilot unhandled error")
+        return Response({"error": f"{type(exc).__name__}: {str(exc)}"}, status=500)
