@@ -20,6 +20,129 @@ interface BroadcastTemplate {
   notification_type: string
 }
 
+const DEFAULT_BROADCAST_TEMPLATES: BroadcastTemplate[] = [
+  {
+    id: "trial_ended_upgrade",
+    category: "⏳ Trial Ended · GHS 30 Pass",
+    title: "Your 3-day free trial ended — unlock full semester access",
+    message:
+      "Your progress is safely saved. Activate your 120-day Semester Pass (GHS 30) to unlock all 19,789+ N&MC questions, full CBT mock exams, OSCE checklists, NANDA care plans & AI Tutor.",
+    action_url: "/subscribe",
+    action_label: "Activate GHS 30 Pass",
+    notification_type: "WARNING",
+  },
+  {
+    id: "trial_ending_soon",
+    category: "⏰ Trial Ending Soon",
+    title: "Your free trial ends soon — keep your momentum",
+    message:
+      "You have been making solid progress on NursifyGH. Upgrade to the 120-day Semester Pass (GHS 30) before your trial ends so you never lose access to CBT mocks and past questions.",
+    action_url: "/subscribe",
+    action_label: "Upgrade for GHS 30",
+    notification_type: "WARNING",
+  },
+  {
+    id: "cbt_simulator",
+    category: "🖥️ CBT Mock Exam",
+    title: "Test yourself under real N&MC CBT exam timing",
+    message:
+      "Take a timed 60-question CBT mock exam with instant scoring and detailed clinical rationales. Practising under real exam pressure is the fastest way to boost your pass mark.",
+    action_url: "/cbt-simulator",
+    action_label: "Start CBT Mock",
+    notification_type: "EXAM",
+  },
+  {
+    id: "ai_tutor_photo",
+    category: "🩺 AI Tutor & Photo Solver",
+    title: "Snap any past question or ward case for instant answers",
+    message:
+      "Stuck on a tough pharmacology calculation, patho concept, or past question? Open the NursifyGH AI Tutor, snap a photo or type your question, and get clear step-by-step explanations.",
+    action_url: "/ai-tutor",
+    action_label: "Open AI Tutor",
+    notification_type: "FEATURE",
+  },
+  {
+    id: "osce_careplans",
+    category: "🏥 OSCE & Care Plans",
+    title: "Master your OSCE stations & NANDA-I care plans faster",
+    message:
+      "Drill step-by-step clinical procedures with the 10-minute OSCE timer and build complete NANDA-I, NIC & NOC nursing care plans in minutes before ward practicals.",
+    action_url: "/careplans",
+    action_label: "Practice OSCE & Care Plans",
+    notification_type: "FEATURE",
+  },
+  {
+    id: "milestone_19k",
+    category: "🎉 19,789+ Questions Live",
+    title: "19,789+ N&MC questions now live across all 6 programmes",
+    message:
+      "Full question banks with clinical rationales are live for RGN, RM, RPN, CHN, NAC, and NAP. Pick your programme and solve 20 targeted questions today.",
+    action_url: "/courses",
+    action_label: "Browse Courses",
+    notification_type: "SUCCESS",
+  },
+  {
+    id: "ambassador_ghs5",
+    category: "💰 Earn GHS 5 / Classmate",
+    title: "Earn GHS 5.00 cash for every classmate you invite",
+    message:
+      "Join the NursifyGH Campus Ambassador Hub! Share your personal referral code with your class group and earn GHS 5.00 MoMo payout for every colleague who activates a Semester Pass.",
+    action_url: "/ambassador",
+    action_label: "Open Ambassador Hub",
+    notification_type: "FEATURE",
+  },
+  {
+    id: "exam_focus",
+    category: "📅 Exam Countdown Focus",
+    title: "N&MC exams are close — revise smart this week",
+    message:
+      "Check your weakest 3 courses in Performance Analytics, complete 1 timed CBT mock this week, and solve at least 20 past questions daily. Small daily wins build distinction grades.",
+    action_url: "/analytics",
+    action_label: "Check Weak Areas",
+    notification_type: "EXAM",
+  },
+  {
+    id: "first_quiz_welcome",
+    category: "👋 First Quiz Welcome",
+    title: "Welcome to NursifyGH — start your first 10-question drill",
+    message:
+      "Ready to test your knowledge? Open your programme courses and take a quick 10-question practice quiz with instant clinical rationales to see where you stand.",
+    action_url: "/courses",
+    action_label: "Start First Quiz",
+    notification_type: "SUCCESS",
+  },
+  {
+    id: "inactive_checkin",
+    category: "🔄 Study Check-In",
+    title: "We saved your study spot — 15 mins of revision today?",
+    message:
+      "Even 15 minutes of past questions or smart flashcards today keeps clinical concepts fresh for exams. Jump back into your dashboard and pick up right where you stopped.",
+    action_url: "/dashboard",
+    action_label: "Continue Revision",
+    notification_type: "INFO",
+  },
+  {
+    id: "install_app",
+    category: "📲 Install App on Phone",
+    title: "Install NursifyGH on your phone home screen",
+    message:
+      "Get 1-tap access, smoother offline revision, and lower data usage: on Android Chrome tap the 3 dots (⋮) -> 'Install app'; on iPhone Safari tap Share -> 'Add to Home Screen'.",
+    action_url: "/dashboard",
+    action_label: "Got It",
+    notification_type: "FEATURE",
+  },
+  {
+    id: "founder_thank_you",
+    category: "🙏 Founder Note",
+    title: "Thank you for studying with NursifyGH",
+    message:
+      "Every quiz you solve, mock exam you finish, and feedback note you send helps us build the best exam-prep companion for Ghanaian nursing & midwifery students. Keep pushing!",
+    action_url: "/dashboard",
+    action_label: "Back to Dashboard",
+    notification_type: "SUCCESS",
+  },
+]
+
 export default function AdminNotificationsPage() {
 
     function isFeedbackResolved(fb: any): boolean {
@@ -175,7 +298,7 @@ export default function AdminNotificationsPage() {
   })
   const [broadcasts, setBroadcasts] = useState<BroadcastItem[]>([])
   const [feedbackList, setFeedbackList] = useState<FeedbackItem[]>([])
-  const [templates, setTemplates] = useState<BroadcastTemplate[]>([])
+  const [templates, setTemplates] = useState<BroadcastTemplate[]>(DEFAULT_BROADCAST_TEMPLATES)
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
   const [generatingAi, setGeneratingAi] = useState(false)
@@ -205,8 +328,9 @@ export default function AdminNotificationsPage() {
         api.get("/accounts/admin/broadcast-templates/").catch(() => ({ data: { templates: [] } })),
       ])
       setBroadcasts(notifRes?.broadcasts || notifRes?.results || [])
-      setFeedbackList(fbRes?.feedback || fbRes?.results || [])
-      setTemplates(tplRes?.data?.templates || [])
+      setFeedbackList(fbRes?.items || fbRes?.feedback || fbRes?.results || [])
+      const apiTemplates = tplRes?.data?.templates
+      setTemplates(Array.isArray(apiTemplates) && apiTemplates.length > 0 ? apiTemplates : DEFAULT_BROADCAST_TEMPLATES)
     } catch (err: any) {
       setError(err?.response?.data?.error || err?.response?.data?.detail || "Failed to load data.")
     } finally {
@@ -222,7 +346,14 @@ export default function AdminNotificationsPage() {
     setNotificationType(tpl.notification_type || "INFO")
     setActionUrl(tpl.action_url || "")
     setActionLabel(tpl.action_label || "")
-    setNotice(`Loaded template: ${tpl.category}`)
+    setTargetUninstalledOnly(tpl.id === "install_app")
+    if (tpl.id === "inactive_checkin") {
+      setAudienceSegment("past_inactive")
+    }
+    setNotice(`Loaded "${tpl.category}" into New Broadcast below — review audience and tap Publish Broadcast.`)
+    window.setTimeout(() => {
+      document.getElementById("new-broadcast-form")?.scrollIntoView({ behavior: "smooth", block: "start" })
+    }, 80)
   }
 
   async function handleGenerateAi() {
@@ -533,26 +664,39 @@ export default function AdminNotificationsPage() {
                     </button>
                   )}
                 </div>
-                {templates.length > 0 && (
-                  
-
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                    {templates.map((tpl) => (
-
-
-
-
-
-
-                        <button type="button" onClick={() => applyTemplate(tpl)} className="rounded-full border border-emerald-200 bg-white px-2.5 py-1 text-[11px] font-medium text-emerald-800">
-                        {tpl.category}
-                      </button>
-                    ))}
-                  </div>
-                )}
               </div>
 
-              <form onSubmit={handleCreateBroadcast} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-sm">
+              <div className="bg-white rounded-2xl border border-emerald-200 p-4 space-y-3 shadow-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-extrabold uppercase tracking-wide text-emerald-900">
+                      Ready-to-Send Best Messages ({templates.length})
+                    </p>
+                    <p className="text-[11px] text-slate-500">
+                      Tap any proven message below to load it into the broadcast form.
+                    </p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 max-h-[340px] overflow-y-auto pr-0.5">
+                  {templates.map((tpl) => (
+                    <button
+                      key={tpl.id}
+                      type="button"
+                      onClick={() => applyTemplate(tpl)}
+                      className="text-left rounded-xl border border-slate-200 hover:border-emerald-400 bg-slate-50/70 hover:bg-emerald-50/60 p-2.5 transition-colors space-y-1"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-extrabold text-emerald-800">{tpl.category}</span>
+                        <span className="text-[10px] font-bold text-brand-700">Use →</span>
+                      </div>
+                      <div className="text-xs font-bold text-slate-900 line-clamp-1">{tpl.title}</div>
+                      <div className="text-[11px] text-slate-600 line-clamp-2 leading-snug">{tpl.message}</div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <form id="new-broadcast-form" onSubmit={handleCreateBroadcast} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-sm">
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="text-base font-semibold text-slate-900">New Broadcast</h2>
                   <button
