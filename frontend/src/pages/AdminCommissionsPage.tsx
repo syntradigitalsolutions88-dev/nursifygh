@@ -783,239 +783,343 @@ export default function AdminCommissionsPage() {
         if (presetKey === "course_rep_vip") {
             setManualSubject(`Quick Intro for Your Class — NursifyGH Study Platform`)
             setManualMessage(
-                `Hello ${firstName}! I built NursifyGH (${appUrl}) specifically for Ghanaian nursing & midwifery students (RGN, RM, RPN, CHN, NAC & NAP) with 19,789+ N&MC past questions, timed CBT mock exams, OSCE checklists, NANDA care plans & an AI Tutor.
-
-Since you lead your class, I'd love for you to test it free first and share honest feedback. Also, inside the Ambassador menu, you can generate your personal class link and earn GHS 5.00 MoMo for every colleague who activates a Semester Pass!`
+                `Hello ${firstName}! I'm Divine, creator of NursifyGH (${appUrl}) — built specifically for Ghanaian nursing and midwifery students across RGN, RM, RPN, CHN, NAC, and NAP.\n\n` +
+                `It gives your class 19,789+ N&MC and semester past questions, timed 60-question CBT mock exams, 10-minute OSCE checklists, NANDA-I care plans, and an AI Tutor that solves question photos.\n\n` +
+                `Since you lead your class, I'd love for you to test it free first and share your honest feedback. Inside the Ambassador menu, you can also grab your personal class link and earn GHS 5.00 MoMo for every colleague who activates a Semester Pass.`
             )
         } else if (presetKey === "expired_winback") {
             setManualSubject(`Your NursifyGH Progress Is Saved — Unlock Full Semester Access, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Your 3-day free trial on NursifyGH (${appUrl}) just ended, but all your quiz history and progress are safely saved. You can unlock unlimited 120-day Semester Pass access to all 19,789+ N&MC past questions, timed CBT mocks, OSCE stations & AI Tutor for just GHS 30 (MoMo line: ${SUBSCRIBE_PAYMENT_PHONE}). Let me know if you need quick activation help!`
+                `Hi ${firstName}! Your 3-day free access on NursifyGH (${appUrl}) just ended, and all your quiz history and progress are safely saved.\n\n` +
+                `You can unlock 120 full days of unlimited access to all 19,789+ N&MC past questions, timed CBT mocks, OSCE stations, care plans, and AI Photo Solver for just GHS 30 (MoMo line: ${SUBSCRIBE_PAYMENT_PHONE}). Reply here if you need quick activation help!`
             )
         } else if (presetKey === "feedback_improve") {
             setManualSubject(`Quick Question to Help Improve NursifyGH, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! I'm Divine, developer of NursifyGH (${appUrl}). Because we're building this for Ghanaian nursing & midwifery students, your honest feedback means everything: what topic, past question set, or feature would help you most in class or on the ward right now? Even a 1-line reply helps us make the platform much better for you!`
+                `Hi ${firstName}! I'm Divine, developer of NursifyGH (${appUrl}). Because we are building this for Ghanaian nursing and midwifery trainees, your honest feedback means a lot.\n\n` +
+                `What course, past question set, or feature would help you most in class or on the ward right now? Even a short reply helps us make the platform much better for you.`
             )
         } else if (presetKey === "ai_photo_hook") {
             setManualSubject(`Try Snapping Any Past Question on NursifyGH AI Tutor, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Have you tried the Photo Solver inside NursifyGH AI Tutor (${appUrl}/ai-tutor)? Whenever you're stuck on a tough past question, drug calculation, or ward case, just snap a photo or type it in and get clear step-by-step explanations with N&MC rationales in seconds!`
+                `Hi ${firstName}! Have you tried the Photo Solver inside NursifyGH AI Tutor (${appUrl}/ai-tutor)?\n\n` +
+                `Whenever you are stuck on a tough past question, drug calculation, or ward case scenario, just snap a photo of the page and get clear step-by-step explanations with N&MC rationales in seconds.`
             )
         } else if (presetKey === "osce_practical") {
             setManualSubject(`Prepare Faster for OSCE & Care Plans on NursifyGH, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Getting ready for ward practicals or OSCEs? Open NursifyGH (${appUrl}/careplans) to drill step-by-step clinical procedure checklists with the 10-minute OSCE timer and build complete NANDA-I, NIC & NOC nursing care plans in minutes.`
+                `Hi ${firstName}! Getting ready for ward practicals or OSCEs? Open NursifyGH (${appUrl}/careplans) to drill step-by-step clinical procedure checklists with the 10-minute OSCE timer and generate structured NANDA-I, NIC, and NOC nursing care plans in minutes.`
             )
         } else if (presetKey === "zero_quiz_nudge") {
             setManualSubject(`Ready for Your First 10-Question N&MC Drill, ${firstName}?`)
             setManualMessage(
-                `Hi ${firstName}! Saw you created your NursifyGH account (${appUrl})—welcome on board! Whenever you have 5 spare minutes today, open your programme courses and try a quick 10-question quiz with instant rationales. If anything isn't clear, reply right here and I'll guide you.`
+                `Hi ${firstName}! Saw you created your NursifyGH account (${appUrl}) — welcome on board!\n\n` +
+                `Whenever you have 5 spare minutes today, open your programme courses and try a quick 10-question quiz with instant rationales. If anything isn't clear, reply right here and I'll guide you.`
             )
         } else if (presetKey === "class_blitz") {
             setManualSubject(`Challenge Your Study Circle on NursifyGH Friday Blitz, ${firstName}!`)
             setManualMessage(
-                `Hey ${firstName}! Think your class or study group can top the national NursifyGH Leaderboard this week? Jump into the timed CBT & Friday Blitz arena at ${appUrl} and invite 3–4 course mates to beat your score!`
+                `Hey ${firstName}! Think your class or hostel study group can top the national NursifyGH Leaderboard this week? Jump into the timed CBT and Friday Blitz arena at ${appUrl} and invite 3 or 4 course mates to beat your score!`
             )
         } else if (presetKey === "warm_welcome") {
-            setManualSubject(`Welcome to the NursifyGH Family, ${firstName}!`)
+            setManualSubject(`Welcome to NursifyGH, ${firstName}!`)
             setManualMessage(
-                `Hi ${firstName}! Welcome to NursifyGH — we're genuinely glad to have you with us. Take your time exploring the platform at ${appUrl}: try the past question quizzes, AI Tutor (you can snap any question photo!), OSCE checklists, and NANDA care plans during your free access. No pressure at all—if you ever need help navigating anything, just reply here. Wishing you the very best in your studies and clinicals!`
+                `Hi ${firstName}! Welcome to NursifyGH — we're genuinely glad to have you with us.\n\n` +
+                `Take your time exploring ${appUrl}: try the past question quizzes, AI Tutor (you can snap any question photo), 10-minute OSCE checklists, and NANDA care plans during your free access. No pressure at all — if you ever need help navigating anything, just reply here. Wishing you the very best in your studies and clinicals!`
             )
         } else if (presetKey === "free_trial") {
             setManualSubject(`Your Free NursifyGH Study Access Is Live, ${firstName}`)
             setManualMessage(
-                `Hello ${firstName}! Just checking in to make sure you're enjoying your free access on NursifyGH (${appUrl}). Whether you're in RGN, RM, RPN, CHN, NAC, or NAP, you can test the 60-question CBT simulator, pharmacology dosage drills, and AI Tutor right on your phone—and tap "Install App" so it opens like a native app with low data. Happy studying!`
+                `Hello ${firstName}! Just checking in to make sure you're enjoying your free access on NursifyGH (${appUrl}).\n\n` +
+                `Whether you're in RGN, RM, RPN, CHN, NAC, or NAP, you can test the 60-question CBT simulator, pharmacology dosage drills, and AI Tutor right on your phone — and tap "Install App" so it opens like a native app with low data. Happy studying!`
             )
         } else if (presetKey === "share_friends") {
-            setManualSubject(`Study Smarter Together — Invite Your Course Mates to NursifyGH`)
+            setManualSubject(`Study Smarter Together — Share NursifyGH With Your Course Mates`)
             setManualMessage(
-                `Hi ${firstName}! Revision is always easier when your study group and ward mates are on the same page. Feel free to share NursifyGH (${appUrl}) with your classmates in RGN, RM, RPN, CHN, NAC, or NAP so they can also practice past questions, OSCE checklists, and care plans ahead of exams. Together we pass!`
+                `Hi ${firstName}! Revision is always easier when your study group and ward mates are on the same page.\n\n` +
+                `Feel free to share NursifyGH (${appUrl}) with your classmates in RGN, RM, RPN, CHN, NAC, or NAP so they can also practice past questions, OSCE checklists, and care plans ahead of exams. Together we pass!`
             )
         } else if (presetKey === "ambassador_invite") {
-            setManualSubject(`Earn Passive Income as a NursifyGH Campus Ambassador, ${firstName}`)
+            setManualSubject(`Earn Extra Income as a NursifyGH Campus Ambassador, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Since you're already part of NursifyGH (${appUrl}), would you like to earn steady passive income while helping your classmates pass? Join our NursifyGH Campus Ambassador Program—you get your own personal referral link/code, and every time a course mate or friend subscribes through you, you earn GHS 5.00 cash commission per paid student (across Levels 100, 200, 300 & 400)! Open "Ambassador" in your menu or reply here and we'll activate your referral code right away.`
+                `Hi ${firstName}! Since you're already part of NursifyGH (${appUrl}), would you like to earn steady extra cash while helping your classmates pass?\n\n` +
+                `Join our NursifyGH Campus Ambassador Program — you get your personal referral link and code, and every time a course mate or friend activates a Semester Pass through you, you earn GHS 5.00 cash commission per paid student across Levels 100, 200, 300, and 400.\n\n` +
+                `Open "Ambassador" in your menu or reply here and we'll set up your code right away.`
             )
         } else if (presetKey === "ambassador_boost") {
-            setManualSubject(`Ambassador Tip: Grow Your Passive Income This Week, ${firstName}`)
+            setManualSubject(`Ambassador Tip: Grow Your Referrals This Week, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Keep sharing your NursifyGH referral link${refCode ? ` (Code: ${refCode})` : ""} in your class WhatsApp groups, study circles, and TikTok/WhatsApp status (${appUrl}). Tell mates to try the free trial and install the app on their home screen first—once they experience the CBT mock exams and AI Tutor, subscriptions follow naturally and your passive commission grows!`
+                `Hi ${firstName}! Keep sharing your NursifyGH referral link${refCode ? ` (Code: ${refCode})` : ""} in your class WhatsApp groups, study circles, and WhatsApp/TikTok status (${appUrl}).\n\n` +
+                `Encourage classmates to try the free access and install the app on their phone home screen first — once they test the CBT mock exams and AI Photo Solver, subscriptions follow naturally and your MoMo payout grows.`
             )
         } else if (presetKey === "ambassador_momo") {
             setManualSubject(`Action Needed: Add Your MoMo Details for NursifyGH Payouts, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Quick update from NursifyGH: please log in to your Ambassador Dashboard (${appUrl}/ambassador)${refCode ? ` (Code: ${refCode})` : ""} and save your Mobile Money Network, MoMo Phone Number, and exact Registered MoMo Account Name under "Mobile Money (MoMo) Payout Details". Entering it there ensures we send your referral commissions directly to your MoMo wallet without delays!`
+                `Hi ${firstName}! Quick update from NursifyGH: please log in to your Ambassador Dashboard (${appUrl}/ambassador)${refCode ? ` (Code: ${refCode})` : ""} and save your Mobile Money Network, MoMo Phone Number, and exact Registered MoMo Account Name under "Mobile Money (MoMo) Payout Details".\n\n` +
+                `Saving it there ensures we send your referral commissions straight to your MoMo wallet without any delay.`
             )
         } else if (presetKey === "install_app") {
             setManualSubject(`Quick Tip: Install NursifyGH on Your Phone Home Screen, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Quick tip from NursifyGH: install the NursifyGH app straight onto your phone home screen for instant 1-tap opening, smoother offline revision, and lower data usage!
-
-` +
-                `• Android (Chrome): Open ${appUrl}, tap the 3 dots (⋮) at the top right, and tap "Install app" or "Add to Home screen".
-` +
-                `• iPhone (Safari): Open ${appUrl}, tap the Share icon (□↑), and tap "Add to Home Screen".
-
-` +
+                `Hi ${firstName}! Quick tip from NursifyGH: install the NursifyGH app straight onto your phone home screen for instant 1-tap opening, smoother offline revision, and lower data usage.\n\n` +
+                `Android (Chrome): Open ${appUrl}, tap the 3 dots at the top right, and tap "Install app" or "Add to Home screen".\n` +
+                `iPhone (Safari): Open ${appUrl}, tap the Share icon at the bottom, and tap "Add to Home Screen".\n\n` +
                 `Need any help? Reply here or message ${OUTREACH_SENDER_PHONE}.`
             )
         } else if (presetKey === "tiktok_post") {
             setManualSubject("Ready-to-Post TikTok / WhatsApp Status Caption for NursifyGH")
             setManualMessage(
-                `Studying nursing or midwifery in Ghana (Level 100, 200, 300 or 400)? Try NursifyGH for semester quizzes, 19,789+ past questions, CBT mocks, OSCE checklists, NANDA care plans & an AI Tutor that solves question photos! Built for RGN, RM, RPN, CHN, NAC & NAP.
-
-Start free here: ${appUrl}
-
-#NursifyGH #NursingGhana #MidwiferyGhana #GhanaNursingStudents #NMCGhana #StudyTokGH`
+                `Studying nursing or midwifery in Ghana (Level 100, 200, 300, or 400)? Try NursifyGH for semester quizzes, 19,789+ past questions, timed CBT mocks, 10-min OSCE checklists, NANDA care plans, and an AI Tutor that solves question photos! Built for RGN, RM, RPN, CHN, NAC, and NAP.\n\n` +
+                `Start free here: ${appUrl}\n\n` +
+                `#NursifyGH #NursingGhana #MidwiferyGhana #GhanaNursingStudents #NMCGhana #StudyTokGH`
             )
         } else if (presetKey === "group_admin") {
             setManualSubject("Respectful Introduction — NursifyGH Student Study Resource")
             setManualMessage(
-                `Hello Admin, I hope you're doing well. My name is Divine Abraham, creator of NursifyGH (${appUrl}), a study companion built for Ghanaian nursing and midwifery trainees across RGN, RM, RPN, CHN, NAC, and NAP with past questions, OSCE checklists, and care plan tools. I wanted to reach out respectfully first to ask if there are any group guidelines I should follow before sharing helpful study tips with members. Thank you for managing the community!`
+                `Hello Admin, I hope you're doing well. My name is Divine Abraham, creator of NursifyGH (${appUrl}), a study companion built for Ghanaian nursing and midwifery trainees across RGN, RM, RPN, CHN, NAC, and NAP with past questions, OSCE checklists, and care plan tools.\n\n` +
+                `I wanted to reach out respectfully first to ask if there are any group guidelines I should follow before sharing helpful study tips with members. Thank you for managing the community!`
             )
         } else if (presetKey === "exam_tip") {
             setManualSubject(`Quick Exam & Ward Tip from NursifyGH, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Quick study tip for this week: spend 15 minutes a day on the timed CBT Simulator and Pharmacology Dosage Calculator on NursifyGH (${appUrl})—practicing under real countdown timing builds speed and confidence before exam week. Keep pushing, future nurse/midwife!`
+                `Hi ${firstName}! Quick study tip for this week: spend 15 minutes a day on the timed CBT Simulator and Pharmacology Dosage Calculator on NursifyGH (${appUrl}) — practicing under a real countdown builds speed and confidence before exam week. Keep pushing, future nurse/midwife!`
             )
         } else if (presetKey === "push_sub") {
             setManualSubject(`Unlock Unlimited NursifyGH Access Anytime You're Ready, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Whenever you're ready to unlock unlimited access to all 19,789+ past questions, full CBT mocks, AI Tutor, and care plans on ${appUrl}, you can activate your 120-day Semester Pass (GHS 30) directly on the platform (payment line: ${SUBSCRIBE_PAYMENT_PHONE}). Also install the app on your phone home screen for instant 1-tap revision!`
+                `Hi ${firstName}! Whenever you're ready to unlock unlimited access to all 19,789+ past questions, full CBT mocks, AI Photo Solver, and NANDA care plans on ${appUrl}, you can activate your 120-day Semester Pass (GHS 30) directly on the platform (payment line: ${SUBSCRIBE_PAYMENT_PHONE}).\n\n` +
+                `Also install the app on your phone home screen for instant 1-tap revision!`
             )
         } else if (presetKey === "rgn_trial") {
             setManualSubject(`Test NursifyGH Free on Your Phone, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Your NursifyGH trial is ready at ${appUrl} — test the courses, 60-question CBT simulator, clinical case studies, pharmacology drills, flashcards, and AI Tutor right on your phone! Need any walkthrough help? Message ${OUTREACH_SENDER_PHONE}.`
+                `Hi ${firstName}! Your NursifyGH access is ready at ${appUrl} — test your programme courses, 60-question CBT simulator, clinical case studies, pharmacology drills, flashcards, and AI Tutor right on your phone. Need any walkthrough help? Message ${OUTREACH_SENDER_PHONE}.`
             )
         } else if (presetKey === "payment") {
-            setManualSubject("Payment Confirmed — Your NursifyGH Account Is Active!")
+            setManualSubject("Payment Confirmed — Your NursifyGH Semester Pass Is Active!")
             setManualMessage(
-                `Hi ${firstName}, your payment to ${SUBSCRIBE_PAYMENT_PHONE} is confirmed and your NursifyGH account (${appUrl}) is now active! Log in to start practicing now, and tap "Install App" to add NursifyGH to your phone home screen for instant access.`
+                `Hi ${firstName}, your payment to ${SUBSCRIBE_PAYMENT_PHONE} is confirmed and your 120-day NursifyGH Semester Pass (${appUrl}) is now active! Log in to start practicing now, and tap "Install App" to add NursifyGH to your phone home screen for instant access.`
             )
         } else if (presetKey === "technical") {
-            setManualSubject("Quick NursifyGH Update — We've Got You Covered")
+            setManualSubject("Quick NursifyGH Update — Faster Study Sessions")
             setManualMessage(
-                `Hi ${firstName}, we've rolled out speed and usability upgrades on NursifyGH (${appUrl}) so your study sessions stay fast and smooth. Refresh your app/browser to get the latest version, and message ${OUTREACH_SENDER_PHONE} anytime if you need help.`
+                `Hi ${firstName}, we've rolled out speed and usability upgrades on NursifyGH (${appUrl}) so your study sessions stay fast and smooth. Refresh your app or browser to get the latest version, and message ${OUTREACH_SENDER_PHONE} anytime if you need help.`
+            )
+        } else if (presetKey === "renewal") {
+            setManualSubject(`Friendly Renewal Reminder for Your NursifyGH Pass, ${firstName}`)
+            setManualMessage(
+                `Hi ${firstName}! Your NursifyGH Semester Pass is coming up for renewal. Keep uninterrupted access to all 19,789+ past questions, CBT mock exams, OSCE stations, and AI Photo Solver for another 120 days (GHS 30) at ${appUrl}/subscribe (MoMo line: ${SUBSCRIBE_PAYMENT_PHONE}). Wishing you strong grades this semester!`
             )
         } else if (presetKey === "wa_group_join") {
             setManualSubject(`Join the NursifyGH Student WhatsApp Group, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! We are inviting NursifyGH learners into our Student WhatsApp Group. It is a calm, zero-pressure circle for quick revision reminders, Friday Blitz alerts, and practical study tips—no noisy group chat stress, and you can mute anytime.
-
-Join here: ${activeGroupLink}
-Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
+                `Hi ${firstName}! We are inviting NursifyGH learners into our Student WhatsApp Study Circle. It is a calm, zero-pressure group for daily N&MC clinical drills, Friday Blitz alerts, and practical ward tips — no noisy chat stress, and you can mute anytime.\n\n` +
+                `Join here: ${activeGroupLink}\n` +
+                `Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
             )
         } else if (presetKey === "past_user_reengage") {
             setManualSubject(`Quick Study Check-In & Group Invite for ${firstName}`)
             setManualMessage(
-                `Hello ${firstName}! It has been a while since we last saw you on NursifyGH (${appUrl}). Whenever exams, quizzes, or clinicals come up, your account is ready for quick practice—and you can also join our WhatsApp study group for low-pressure study nudges: ${activeGroupLink}`
+                `Hello ${firstName}! It has been a while since we last saw you on NursifyGH (${appUrl}). Whenever exams, quizzes, or clinicals come up, your account is ready for quick practice — and you can also join our WhatsApp study circle for low-pressure revision drills: ${activeGroupLink}`
             )
         } else if (presetKey === "friday_blitz_post") {
             setManualSubject(`Friday Blitz & Student Leaderboard — Ready to Test Yourself?`)
             setManualMessage(
-                `Hello Nurses & Midwives! Check your College & Cohort Rank on the NursifyGH Student Leaderboard and warm up for Friday Blitz at ${appUrl}. Invite your classmates to join our study group: ${activeGroupLink}`
+                `FRIDAY BLITZ & NATIONAL COLLEGE LEADERBOARD\n\n` +
+                `Future Nurses & Midwives, it's Friday! Log in to NursifyGH (${appUrl}), take a timed sprint or CBT mock, and push your Nursing/Midwifery Training College higher on the live national leaderboard.\n\n` +
+                `Invite your classmates to join our study circle: ${activeGroupLink}`
             )
         } else if (presetKey === "osce_careplan_post") {
             setManualSubject(`OSCE Checklists, Care Plans & AI Tutor on NursifyGH`)
             setManualMessage(
-                `Hello Future Nurses & Midwives! Preparing for ward assessments, NANDA care plans, or OSCE stations? Practice step-by-step with the 10-min OSCE timer & AI Photo Solver on NursifyGH (${appUrl}). Share our group link with your study mates: ${activeGroupLink}`
+                `WARD PRACTICALS, OSCE & CARE PLANS ON NURSIFYGH\n\n` +
+                `Preparing for ward assessments, NANDA-I care plans, or OSCE stations? Practice step-by-step clinical checklists with the 10-minute OSCE timer and AI Photo Solver on NursifyGH (${appUrl}/careplans).\n\n` +
+                `Share our group link with your clinical group mates: ${activeGroupLink}`
             )
         } else if (presetKey === "group_welcome_pin") {
             setManualSubject(`Welcome Note — NursifyGH Student WhatsApp Group`)
             setManualMessage(
-                `🩺 *WELCOME TO THE NURSIFYGH OFFICIAL STUDY CIRCLE!* 🇬🇭\n\nWe're thrilled to have future Nurses & Midwives from across Ghana here! Every week in this group, we drop:\n✅ High-yield N&MC clinical scenarios & drug calculation drills\n✅ OSCE station checklists & NANDA-I care plan tips\n✅ Friday Night Blitz leaderboard challenges\n\n👉 *Start Practicing Free:* ${appUrl}\n📲 *Invite a Classmate:* ${activeGroupLink}\n\nTogether we pass with distinction! 💙`
+                `WELCOME TO THE NURSIFYGH OFFICIAL STUDY CIRCLE\n\n` +
+                `We're glad to have future Nurses and Midwives from across Ghana here! Every week in this group, we drop:\n` +
+                `- High-yield N&MC clinical scenarios and drug calculation drills\n` +
+                `- OSCE station checklists and NANDA-I care plan tips\n` +
+                `- Friday Blitz leaderboard challenges\n\n` +
+                `Start Practicing Free: ${appUrl}\n` +
+                `Invite a Classmate: ${activeGroupLink}\n\n` +
+                `Together we pass with distinction!`
             )
         } else if (presetKey === "grp_mon_clinical") {
             setManualSubject(`Monday Clinical Case Challenge — NursifyGH`)
             setManualMessage(
-                `🌅 *HAPPY NEW WEEK, FUTURE NURSES & MIDWIVES!* 🩺\n\n*MONDAY CLINICAL PRIORITY CHALLENGE:*\nA post-op patient on your ward suddenly develops restlessness, tachycardia (124 bpm), cold clammy skin, and BP 86/54 mmHg.\n\nWhat is your *FIRST* nursing priority before the medical officer arrives?\nA) Administer prescribed oral analgesics\nB) Place in modified Trendelenburg / supine with legs elevated, ensure patent airway & high-flow O₂, and check surgical dressing/IV access\nC) Document vital signs and recheck in 30 minutes\nD) Encourage oral fluids immediately\n\n👇 Drop *A, B, C, or D* in the chat and test 19,789+ real N&MC scenarios with full rationales on NursifyGH: ${appUrl}`
+                `HAPPY NEW WEEK, FUTURE NURSES & MIDWIVES!\n\n` +
+                `MONDAY CLINICAL PRIORITY CHALLENGE:\n` +
+                `A post-op patient on your ward suddenly develops restlessness, tachycardia (124 bpm), cold clammy skin, and BP 86/54 mmHg.\n\n` +
+                `What is your FIRST nursing priority before the medical officer arrives?\n` +
+                `A) Administer prescribed oral analgesics\n` +
+                `B) Place supine with legs elevated, ensure patent airway and high-flow oxygen, and check surgical dressing and IV access\n` +
+                `C) Document vital signs and recheck in 30 minutes\n` +
+                `D) Encourage oral fluids immediately\n\n` +
+                `Drop A, B, C, or D in the chat and test 19,789+ real N&MC scenarios with full rationales on NursifyGH: ${appUrl}`
             )
         } else if (presetKey === "grp_tue_pharma") {
             setManualSubject(`Tuesday Pharmacology & Drug Calc Brainteaser`)
             setManualMessage(
-                `💊 *TUESDAY PHARMACOLOGY & DOSAGE DRILL* ⚡\n\nQuick ward calculation—no calculator panic!\nA doctor prescribes *1,000 mL of Normal Saline* to infuse over *8 hours* using a macrodrip giving set with a drop factor of *20 gtt/mL*.\n\nHow many *drops per minute (gtt/min)* will you set the infusion to?\nA) 21 gtt/min\nB) 32 gtt/min\nC) 42 gtt/min\nD) 50 gtt/min\n\n💬 Reply with your answer! Want unlimited instant dosage drills & pharmacology rationales? Open NursifyGH now: ${appUrl}`
+                `TUESDAY PHARMACOLOGY & DOSAGE DRILL\n\n` +
+                `Quick ward calculation — no calculator panic!\n` +
+                `A doctor prescribes 1,000 mL of Normal Saline to infuse over 8 hours using a macrodrip giving set with a drop factor of 20 gtt/mL.\n\n` +
+                `How many drops per minute (gtt/min) will you set the infusion to?\n` +
+                `A) 21 gtt/min\n` +
+                `B) 32 gtt/min\n` +
+                `C) 42 gtt/min\n` +
+                `D) 50 gtt/min\n\n` +
+                `Reply with your answer! Want unlimited instant dosage drills and pharmacology rationales? Open NursifyGH now: ${appUrl}`
             )
         } else if (presetKey === "grp_wed_osce") {
             setManualSubject(`Wednesday OSCE Ward Station Pearl — NursifyGH`)
             setManualMessage(
-                `🏥 *WEDNESDAY OSCE & WARD PRACTICAL PEARL* 📋\n\nExaminers don't just mark speed—they mark *critical safety steps*! Before touching any patient during your OSCE station, always remember the golden sequence:\n1️⃣ Verify patient identity & explain procedure clearly (informed consent)\n2️⃣ Perform hand hygiene & gather complete sterile/clean tray\n3️⃣ Ensure privacy (screen/curtain) & comfortable positioning\n4️⃣ Document findings accurately right after care\n\n⏱️ Practice real 10-minute timed OSCE checklists across RGN, RM, RPN, CHN, NAC & NAP at: ${appUrl}/careplans`
+                `WEDNESDAY OSCE & WARD PRACTICAL PEARL\n\n` +
+                `Examiners don't just mark speed — they mark critical safety steps! Before touching any patient during your OSCE station, always remember the golden sequence:\n` +
+                `1. Verify patient identity and explain the procedure clearly (informed consent)\n` +
+                `2. Perform hand hygiene and gather a complete sterile or clean tray\n` +
+                `3. Ensure privacy (screen or curtain) and comfortable positioning\n` +
+                `4. Document findings accurately right after care\n\n` +
+                `Practice 10-minute timed OSCE checklists across RGN, RM, RPN, CHN, NAC, and NAP at: ${appUrl}/careplans`
             )
         } else if (presetKey === "grp_thu_careplan") {
             setManualSubject(`Thursday NANDA-I Care Plan Mastery — NursifyGH`)
             setManualMessage(
-                `📝 *THURSDAY CARE PLAN HACK FOR WARD SUBMISSIONS!* ✨\n\nStuck writing nursing diagnoses, SMART goals, NIC interventions & NOC evaluations for your ward book or clinical exam?\n\nInside *NursifyGH Care Plans* (${appUrl}/careplans), you can generate structured, exam-ready NANDA-I nursing care plans for Medical-Surgical, Midwifery, Pediatric, Psychiatric & Community cases in seconds!\n\n📲 Share this group with your clinical group mates so nobody struggles alone: ${activeGroupLink}`
+                `THURSDAY CARE PLAN HACK FOR WARD SUBMISSIONS\n\n` +
+                `Stuck writing nursing diagnoses, SMART goals, NIC interventions, and NOC evaluations for your ward book or clinical exam?\n\n` +
+                `Inside NursifyGH Care Plans (${appUrl}/careplans), you can generate structured, exam-ready NANDA-I nursing care plans for Medical-Surgical, Midwifery, Pediatric, Psychiatric, and Community cases in seconds.\n\n` +
+                `Share this group with your clinical group mates so nobody struggles alone: ${activeGroupLink}`
             )
         } else if (presetKey === "grp_sat_cbt") {
             setManualSubject(`Saturday 60-Question CBT Mock Marathon — NursifyGH`)
             setManualMessage(
-                `🎯 *SATURDAY 60-QUESTION N&MC CBT MARATHON!* 🔥\n\nTurn your Saturday into exam-ready confidence! Take a full *60-question timed CBT mock exam* on NursifyGH today and see:\n📊 Your exact percentage score & time per question\n🧠 Instant step-by-step rationales for every single option\n🏆 Where your Nursing/Midwifery College ranks nationally!\n\n👉 Start your Saturday mock now: ${appUrl}`
+                `SATURDAY 60-QUESTION N&MC CBT MARATHON\n\n` +
+                `Turn your Saturday into exam-ready confidence! Take a full 60-question timed CBT mock exam on NursifyGH today and see:\n` +
+                `- Your exact percentage score and time per question\n` +
+                `- Instant step-by-step rationales for every single option\n` +
+                `- Where your Nursing/Midwifery College ranks nationally\n\n` +
+                `Start your Saturday mock now: ${appUrl}`
             )
         } else if (presetKey === "grp_sun_blessing") {
             setManualSubject(`Sunday Encouragement & Study Reset — NursifyGH`)
             setManualMessage(
-                `🙏 *HAPPY BLESSED SUNDAY, FUTURE NURSES & MIDWIVES!* 🌿\n\nWhether you're resting after heavy clinical shifts or revising your lecture notes for the new week, remember why you started: *patients will one day trust their lives to the skill and compassion you are building right now.*\n\nTake 15 peaceful minutes tonight to review your weak topics on NursifyGH (${appUrl}) so you step into Monday sharp and confident. Wishing everyone a victorious week ahead! 💙`
+                `HAPPY BLESSED SUNDAY, FUTURE NURSES & MIDWIVES!\n\n` +
+                `Whether you're resting after heavy clinical shifts or revising your lecture notes for the new week, remember why you started: patients will one day trust their lives to the skill and compassion you are building right now.\n\n` +
+                `Take 15 peaceful minutes tonight to review your weak topics on NursifyGH (${appUrl}) so you step into Monday sharp and confident. Wishing everyone a victorious week ahead!`
             )
         } else if (presetKey === "grp_ai_photo_wow") {
-            setManualSubject(`Mind-Blowing Feature: Snap Any Question Photo on NursifyGH!`)
+            setManualSubject(`Snap Any Question Photo on NursifyGH AI Tutor`)
             setManualMessage(
-                `🤯 *HAVE YOU TRIED THIS ON NURSIFYGH YET?!* 📸✨\n\nStuck on a tough past question, lecturer handout, or ward case scenario? You don't even have to type it out!\n\nOpen *NursifyGH AI Tutor* (${appUrl}/ai-tutor), *SNAP A PHOTO* of the question, and watch it break down the correct answer + N&MC clinical rationale step-by-step in seconds!\n\nTry it right now and tag a course mate who needs this! 🚀`
+                `HAVE YOU TRIED THIS ON NURSIFYGH YET?\n\n` +
+                `Stuck on a tough past question, lecturer handout, or ward case scenario? You don't even have to type it out!\n\n` +
+                `Open NursifyGH AI Tutor (${appUrl}/ai-tutor), SNAP A PHOTO of the question, and watch it break down the correct answer and N&MC clinical rationale step-by-step in seconds.\n\n` +
+                `Try it right now and share with a course mate who needs this!`
             )
         } else if (presetKey === "grp_new_questions") {
             setManualSubject(`Fresh Past Questions & Rationales Live on NursifyGH!`)
             setManualMessage(
-                `🚀 *FRESH STUDY UPDATE ON NURSIFYGH!* 📚\n\nWe just upgraded the question bank and study tools for *RGN, RM, RPN, CHN, NAC & NAP* across *Levels 100, 200, 300 & 400*!\n\n✅ 19,789+ semester & N&MC licensing MCQs\n✅ Timed CBT Exam Simulator\n✅ 10-Min OSCE Checklists & NANDA-I Care Plans\n✅ AI Tutor Photo Solver\n\nLog in now to test your level: ${appUrl}`
+                `FRESH STUDY UPDATE ON NURSIFYGH\n\n` +
+                `We just upgraded the question bank and study tools for RGN, RM, RPN, CHN, NAC, and NAP across Levels 100, 200, 300, and 400:\n` +
+                `- 19,789+ semester and N&MC licensing MCQs\n` +
+                `- Timed 60-Question CBT Exam Simulator\n` +
+                `- 10-Min OSCE Checklists and NANDA-I Care Plans\n` +
+                `- AI Tutor Photo Solver\n\n` +
+                `Log in now to test your level: ${appUrl}`
             )
         } else if (presetKey === "grp_install_app") {
             setManualSubject(`Pro Tip: Install NursifyGH on Your Phone Home Screen`)
             setManualMessage(
-                `📲 *PRO STUDY TIP: INSTALL NURSIFYGH ON YOUR PHONE!* ⚡\n\nSave data and open your past questions in 1 tap like a native app:\n• *Android (Chrome):* Open ${appUrl} → tap the *3 dots (⋮)* at the top right → tap *"Install app"* or *"Add to Home screen"*.\n• *iPhone (Safari):* Open ${appUrl} → tap *Share (□↑)* → tap *"Add to Home Screen"*.\n\nInstall yours today and revise anywhere—hostel, trotro, or ward break! 🩺`
+                `PRO STUDY TIP: INSTALL NURSIFYGH ON YOUR PHONE\n\n` +
+                `Save data and open your past questions in 1 tap like a native app:\n` +
+                `- Android (Chrome): Open ${appUrl} -> tap the 3 dots at the top right -> tap "Install app" or "Add to Home screen".\n` +
+                `- iPhone (Safari): Open ${appUrl} -> tap Share at the bottom -> tap "Add to Home Screen".\n\n` +
+                `Install yours today and revise anywhere — hostel, trotro, or ward break!`
             )
         } else if (presetKey === "grp_exam_countdown") {
             setManualSubject(`Exam & Practicals Countdown — Let's Lock In!`)
             setManualMessage(
-                `⏳ *EXAMS & PRACTICALS ARE GETTING CLOSER — LET'S LOCK IN!* 💪🏾🩺\n\nDon't wait until the night before exams to panic-read! Just *20 questions a day* + *1 OSCE checklist* on NursifyGH builds unstoppable exam memory.\n\n🔥 Challenge your study partner today: open ${appUrl}, pick your course, and share your score in this group! Let's see who tops today's drill! 🏆`
+                `EXAMS & PRACTICALS ARE GETTING CLOSER — LET'S LOCK IN!\n\n` +
+                `Don't wait until the night before exams to panic-read! Just 20 questions a day plus 1 OSCE checklist on NursifyGH builds steady exam memory.\n\n` +
+                `Challenge your study partner today: open ${appUrl}, pick your course, and share your score in this group. Let's see who tops today's drill!`
             )
         } else if (presetKey === "grp_midwifery_pph") {
-            setManualSubject(`Midwifery Clinical Drill: Pre-Eclampsia & PPH`)
+            setManualSubject(`Midwifery Clinical Drill: Pre-Eclampsia & MgSO4`)
             setManualMessage(
-                `🤱🏾 *MIDWIFERY & OBSTETRIC EMERGENCY DRILL* 🩺\n\nA 26-year-old G2P1 at 36 weeks gestation presents with BP *168/112 mmHg*, severe frontal headache, blurred vision, and *3+ proteinuria*. Magnesium Sulfate (Pritchard regimen) is ordered.\n\nBefore administering the maintenance dose of *MgSO₄*, which assessment finding requires you to *WITHHOLD* the drug immediately?\nA) Respiratory rate of 18 cycles/min\nB) Urine output of 45 mL/hr\nC) Absent patellar (deep tendon) reflexes and respiratory rate < 12/min\nD) Fetal heart rate of 144 bpm\n\n👇 Drop your answer! Drill 1,000+ Midwifery & Reproductive Health N&MC questions at: ${appUrl}`
+                `MIDWIFERY & OBSTETRIC EMERGENCY DRILL\n\n` +
+                `A 26-year-old G2P1 at 36 weeks gestation presents with BP 168/112 mmHg, severe frontal headache, blurred vision, and 3+ proteinuria. Magnesium Sulfate (Pritchard regimen) is ordered.\n\n` +
+                `Before administering the maintenance dose of MgSO4, which assessment finding requires you to WITHHOLD the drug immediately?\n` +
+                `A) Respiratory rate of 18 cycles/min\n` +
+                `B) Urine output of 45 mL/hr\n` +
+                `C) Absent patellar (deep tendon) reflexes and respiratory rate < 12/min\n` +
+                `D) Fetal heart rate of 144 bpm\n\n` +
+                `Drop your answer! Drill 1,000+ Midwifery and Reproductive Health N&MC questions at: ${appUrl}`
             )
         } else if (presetKey === "grp_peds_imci") {
             setManualSubject(`Pediatric IMCI Drill: Child Dehydration & Danger Signs`)
             setManualMessage(
-                `👶🏾 *PEDIATRIC & IMCI WARD CHALLENGE* 🏥\n\nA 14-month-old child is brought to the OPD with watery diarrhea for 3 days. On assessment, the child is *lethargic/unconscious*, has *sunken eyes*, drinks poorly, and a skin pinch goes back *very slowly (> 2 seconds)*.\n\nUnder IMCI guidelines, how do you classify and manage this child?\nA) No Dehydration — Plan A (home fluids)\nB) Some Dehydration — Plan B (75 mL/kg ORS over 4 hours)\nC) Severe Dehydration — Plan C (urgent IV Ringer's Lactate / Normal Saline & referral)\nD) Persistent Diarrhea — Vitamin A only\n\n💬 Reply *A, B, C, or D* and practice more Pediatric Nursing MCQs on NursifyGH: ${appUrl}`
+                `PEDIATRIC & IMCI WARD CHALLENGE\n\n` +
+                `A 14-month-old child is brought to the OPD with watery diarrhea for 3 days. On assessment, the child is lethargic/unconscious, has sunken eyes, drinks poorly, and a skin pinch goes back very slowly (> 2 seconds).\n\n` +
+                `Under IMCI guidelines, how do you classify and manage this child?\n` +
+                `A) No Dehydration — Plan A (home fluids)\n` +
+                `B) Some Dehydration — Plan B (75 mL/kg ORS over 4 hours)\n` +
+                `C) Severe Dehydration — Plan C (urgent IV Ringer's Lactate or Normal Saline and referral)\n` +
+                `D) Persistent Diarrhea — Vitamin A only\n\n` +
+                `Reply A, B, C, or D and practice more Pediatric Nursing MCQs on NursifyGH: ${appUrl}`
             )
         } else if (presetKey === "grp_psych_chn") {
             setManualSubject(`Psychiatric & Community Health High-Yield Pearl`)
             setManualMessage(
-                `🧠 *PSYCHIATRIC & COMMUNITY HEALTH QUICK PEARL* 🌍\n\n*1. Therapeutic Communication Rule:* Never argue with a hallucinating or delusional client, and never validate the delusion as real—acknowledge their feelings and gently orient to reality.\n*2. Ghana EPI Schedule Pearl:* At *Birth*, a newborn receives *BCG + OPV-0* (and Hep B birth dose where applicable).\n\n📚 Built for *RGN, RM, RPN, CHN, NAC & NAP* across all levels! Test yourself free today: ${appUrl}`
+                `PSYCHIATRIC & COMMUNITY HEALTH QUICK PEARL\n\n` +
+                `1. Therapeutic Communication Rule: Never argue with a hallucinating or delusional client, and never validate the delusion as real — acknowledge their feelings and gently orient to reality.\n` +
+                `2. Ghana EPI Schedule Pearl: At Birth, a newborn receives BCG + OPV-0 (and Hep B birth dose where applicable).\n\n` +
+                `Built for RGN, RM, RPN, CHN, NAC, and NAP across all levels! Test yourself free today: ${appUrl}`
             )
         } else if (presetKey === "grp_open_chat_quiz") {
             setManualSubject(`Group Chat Open for 60 Mins — Live Study Discussion!`)
             setManualMessage(
-                `💬 *GROUP CHAT IS NOW OPEN FOR 60 MINUTES!* 🗣️🩺\n\nLet's make this interactive! Drop:\n1️⃣ Your answer & short rationale to today's clinical question\n2️⃣ Any tough topic or course you want us to post next\n3️⃣ Your Nursing/Midwifery College name to rep your school! 🇬🇭\n\n*(Keep chat focused strictly on nursing/midwifery studies & NursifyGH—we'll lock the chat back at the top of the hour so everyone gets a clean summary!)*`
+                `GROUP CHAT IS NOW OPEN FOR 60 MINUTES!\n\n` +
+                `Let's make this interactive! Drop:\n` +
+                `1. Your answer and short rationale to today's clinical question\n` +
+                `2. Any tough topic or course you want us to post next\n` +
+                `3. Your Nursing/Midwifery College name to rep your school\n\n` +
+                `Please keep chat focused strictly on nursing/midwifery studies and NursifyGH — we'll lock the chat back at the top of the hour so everyone gets a clean summary.`
             )
         } else if (presetKey === "grp_close_chat_wrap") {
             setManualSubject(`Study Session Wrap-Up & Official Rationale`)
             setManualMessage(
-                `🔒 *STUDY SESSION WRAP-UP — GREAT JOB EVERYONE!* 👏🏾🩺\n\nThank you to everyone who shared clinical rationales and represented their colleges! We're switching the group back to *Admin-Only* so important study drops and exam alerts stay easy to find without clutter.\n\n👉 Continue unlimited practice (19,789+ past questions, AI Photo Solver, OSCE & Care Plans) anytime on NursifyGH: ${appUrl}`
+                `STUDY SESSION WRAP-UP — GREAT JOB EVERYONE!\n\n` +
+                `Thank you to everyone who shared clinical rationales and represented their colleges! We're switching the group back to Admin-Only so important study drops and exam alerts stay easy to find without clutter.\n\n` +
+                `Continue unlimited practice (19,789+ past questions, AI Photo Solver, OSCE, and Care Plans) anytime on NursifyGH: ${appUrl}`
             )
         } else if (presetKey === "grp_semester_pass_value") {
             setManualSubject(`Unlock Full 120-Day Semester Pass for Just GHS 30`)
             setManualMessage(
-                `🎓 *STUDY SMARTER ALL SEMESTER FOR JUST GHS 30!* 💙\n\nLess than the cost of one handout—and you get *120 full days* of unlimited access on NursifyGH:\n✅ 19,789+ N&MC & Semester Past Questions with full rationales\n✅ Timed 60-Question CBT Mock Exams\n✅ AI Tutor Photo Solver (snap any question!)\n✅ 10-Min OSCE Checklists & NANDA-I Care Plans\n\n👉 Activate your Semester Pass inside the app (${appUrl}) or MoMo *${SUBSCRIBE_PAYMENT_PHONE}* and message *${OUTREACH_SENDER_PHONE}* for instant activation!`
+                `STUDY SMARTER ALL SEMESTER FOR JUST GHS 30\n\n` +
+                `Less than the cost of one handout — and you get 120 full days of unlimited access on NursifyGH:\n` +
+                `- 19,789+ N&MC and Semester Past Questions with full rationales\n` +
+                `- Timed 60-Question CBT Mock Exams\n` +
+                `- AI Tutor Photo Solver (snap any question)\n` +
+                `- 10-Min OSCE Checklists and NANDA-I Care Plans\n\n` +
+                `Activate your Semester Pass inside the app (${appUrl}) or MoMo ${SUBSCRIBE_PAYMENT_PHONE} and message ${OUTREACH_SENDER_PHONE} for instant activation.`
             )
         } else if (presetKey === "grp_ambassador_earn") {
             setManualSubject(`Become a NursifyGH Campus Ambassador — Earn GHS 5/Student`)
             setManualMessage(
-                `💰 *HELP YOUR CLASSMATES PASS & EARN GHS 5.00 PER STUDENT!* 🇬🇭🩺\n\nAre you a Course Rep, SRC leader, or active student on campus? Join the *NursifyGH Campus Ambassador Program*!\n• Get your personal referral link/code inside the app\n• Every time a colleague activates a GHS 30 Semester Pass with your link, you earn *GHS 5.00 cash* straight to your MoMo!\n\n👉 Log in to ${appUrl} and open *"Ambassador"* in your menu to get your link today!`
+                `HELP YOUR CLASSMATES PASS & EARN GHS 5.00 PER STUDENT\n\n` +
+                `Are you a Course Rep, SRC leader, or active student on campus? Join the NursifyGH Campus Ambassador Program:\n` +
+                `- Get your personal referral link and code inside the app\n` +
+                `- Every time a colleague activates a GHS 30 Semester Pass with your link, you earn GHS 5.00 cash straight to your MoMo\n\n` +
+                `Log in to ${appUrl} and open "Ambassador" in your menu to get your link today!`
             )
         } else if (presetKey === "grp_leaderboard_shoutout") {
             setManualSubject(`Which Nursing College Is #1 on NursifyGH This Week?`)
             setManualMessage(
-                `🏆 *WHICH TRAINING COLLEGE IS TOPPING THE NATIONAL LEADERBOARD?* 🔥\n\nStudents across Ghana are logging in daily to push their Nursing & Midwifery Training College to #1 on NursifyGH!\n\nDon't let your school fall behind—take a 10-question sprint or CBT mock right now at ${appUrl} and invite your classmates to join this group: ${activeGroupLink}`
+                `WHICH TRAINING COLLEGE IS TOPPING THE NATIONAL LEADERBOARD?\n\n` +
+                `Students across Ghana are logging in daily to push their Nursing & Midwifery Training College to #1 on NursifyGH!\n\n` +
+                `Don't let your school fall behind — take a 10-question sprint or CBT mock right now at ${appUrl} and invite your classmates to join this group: ${activeGroupLink}`
             )
         } else {
             setManualSubject("Keep Your NursifyGH Study Streak Going, " + firstName)
@@ -1136,7 +1240,7 @@ Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
             setBulkType("INFO")
             setBulkTitle("Unlock Full Semester Access on NursifyGH, {first_name}")
             setBulkBody(
-                `Hi {first_name}! Unlock unlimited access to all 11,900+ past questions, full CBT mock exams, AI Tutor, and NANDA care plans with a 120-day Semester Pass (GHS 30) on ${appUrl}/subscribe (MoMo: 0556025785).`
+                `Hi {first_name}! Unlock unlimited access to all 19,789+ past questions, full CBT mock exams, AI Tutor, and NANDA care plans with a 120-day Semester Pass (GHS 30) on ${appUrl}/subscribe (MoMo: 0556025785).`
             )
             setBulkActionUrl("/subscribe")
             setBulkActionLabel("View Pass")
@@ -1244,7 +1348,7 @@ Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
         const targetPhone = formatGhWaPhone(phone)
         const appUrl = "https://nursifygh.vercel.app"
         const text = hasPass
-            ? `Hello ${firstName}! Your 120-day NursifyGH Semester Pass is now active. Open ${appUrl}/dashboard to access all 11,900+ past questions, timed CBT mock exams, AI Tutor, and NANDA care plans. Best wishes in your revision!`
+            ? `Hello ${firstName}! Your 120-day NursifyGH Semester Pass is now active. Open ${appUrl}/dashboard to access all 19,789+ past questions, timed CBT mock exams, AI Tutor, and NANDA care plans. Best wishes in your revision!`
             : `Hello ${firstName}! Welcome to NursifyGH (${appUrl}). Let us know if you need any help activating your 120-day Semester Pass or finding your programme courses!`
         return targetPhone
             ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(text)}`
@@ -1407,7 +1511,7 @@ Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
                                 Outreach &amp; Admin AI
                             </span>
                             <span className="rounded-full bg-brand-50 border border-brand-200 px-2 py-0.5 text-[10px] font-bold text-brand-800">
-                                {workspaceOpen ? "Hide ▴" : "15 Templates & AI ▾"}
+                                {workspaceOpen ? "Hide ▴" : `${OUTREACH_MESSAGE_LIBRARY.length} Templates & AI ▾`}
                             </span>
                         </button>
                         <div className="inline-flex rounded-xl border border-border bg-surface-subtle p-0.5 gap-1">
