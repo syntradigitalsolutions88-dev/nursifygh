@@ -1030,13 +1030,15 @@ export default function AdminCommissionsPage() {
                 `Log in now to test your level: ${appUrl}`
             )
         } else if (presetKey === "grp_install_app") {
-            setManualSubject(`Pro Tip: Install NursifyGH on Your Phone Home Screen`)
+            setManualSubject(`Quick Tip to Save Data on NursifyGH — Add to Home Screen`)
             setManualMessage(
-                `PRO STUDY TIP: INSTALL NURSIFYGH ON YOUR PHONE\n\n` +
-                `Save data and open your past questions in 1 tap like a native app:\n` +
-                `- Android (Chrome): Open ${appUrl} -> tap the 3 dots at the top right -> tap "Install app" or "Add to Home screen".\n` +
-                `- iPhone (Safari): Open ${appUrl} -> tap Share at the bottom -> tap "Add to Home Screen".\n\n` +
-                `Install yours today and revise anywhere — hostel, trotro, or ward break!`
+                `QUICK TIP TO SAVE DATA ON NURSIFYGH\n\n` +
+                `Welcome again to everyone who just joined! Before we drop tonight's practice questions, put NursifyGH on your phone home screen so it opens in 1 tap like a normal app, uses almost zero phone storage (under 2 MB — no Play Store needed), and saves your mobile data.\n\n` +
+                `How to add it in 10 seconds:\n` +
+                `1. Open ${appUrl} (if it opens inside WhatsApp, tap the 3 dots at the top right and tap "Open in Chrome" or "Open in Safari" first).\n` +
+                `2. Android (Chrome): Tap the 3 dots at the top right, then tap "Install app" or "Add to Home screen".\n` +
+                `3. iPhone (Safari): Tap the Share icon at the bottom, then tap "Add to Home Screen".\n\n` +
+                `Reply "DONE" in the chat once the icon shows up on your home screen!`
             )
         } else if (presetKey === "grp_exam_countdown") {
             setManualSubject(`Exam & Practicals Countdown — Let's Lock In!`)
