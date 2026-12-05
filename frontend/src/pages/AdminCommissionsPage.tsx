@@ -1503,17 +1503,30 @@ Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
 
                             {aiReply && (
                                 <div className="rounded-xl border border-brand-200 bg-white p-3.5 space-y-2">
-                                    <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
                                         <span className="text-[10px] font-extrabold uppercase tracking-wider text-brand-700">
                                             Admin AI Response
                                         </span>
-                                        <button
-                                            type="button"
-                                            onClick={() => copyTextToClipboard(aiReply, "AI reply")}
-                                            className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-0.5 text-[10px] font-bold text-brand-800 hover:bg-brand-100"
-                                        >
-                                            Copy Reply
-                                        </button>
+                                        <div className="flex items-center gap-1.5">
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setManualMessage(aiReply)
+                                                    setManualSectionTab("outreach")
+                                                    setWorkspaceOpen(true)
+                                                }}
+                                                className="rounded-lg bg-emerald-700 px-2.5 py-0.5 text-[10px] font-bold text-white hover:bg-emerald-800"
+                                            >
+                                                Use in Outreach ↗
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => copyTextToClipboard(aiReply, "AI reply")}
+                                                className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-0.5 text-[10px] font-bold text-brand-800 hover:bg-brand-100"
+                                            >
+                                                Copy Reply
+                                            </button>
+                                        </div>
                                     </div>
                                     <div className="text-xs text-slate-800 whitespace-pre-wrap leading-relaxed">
                                         {aiReply}

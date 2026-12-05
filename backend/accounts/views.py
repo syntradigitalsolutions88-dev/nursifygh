@@ -2161,7 +2161,7 @@ suggested_type must be one of: INFO, SUCCESS, WARNING, FEATURE, EXAM"""
 @api_view(["POST"])
 @permission_classes([permissions.IsAuthenticated])
 def admin_ai_copilot(request):
-    """Omniscient Admin AI Copilot with full live visibility across users, payments, commissions, academics, and feedback."""
+    """Omniscient Admin AI Copilot with exact live database visibility and clean plain-text output."""
     if not (request.user.is_staff or request.user.is_superuser):
         return Response({"error": "Admin access required."}, status=403)
 
@@ -2169,10 +2169,37 @@ def admin_ai_copilot(request):
         from collections import defaultdict
         from datetime import timedelta
         from decimal import Decimal
+        import re
         import requests as http_requests
         from django.conf import settings as dj_settings
         from django.db.models import Count
         from django.utils import timezone as dj_timezone
+
+        def clean_plain_text(raw_text: str) -> str:
+            text = (raw_text or "").replace("<br>", "\n").replace("<br/>", "\n").replace("<br />", "\n")
+            text = text.replace("```", "")
+            cleaned_lines = []
+            for line in text.splitlines():
+                stripped = line.strip()
+                # Remove markdown horizontal rules and table separator lines like |---|---|
+                if re.fullmatch(r"[-*_]{3,}", stripped):
+                    continue
+                if stripped.startswith("|") and re.fullmatch(r"[|\s:-]+", stripped):
+                    continue
+                # Strip heading hashes (#, ##, ###)
+                line = re.sub(r"^\s*#{1,6}\s*", "", line)
+                # Strip bold/italic asterisks (**text** or *text*)
+                line = re.sub(r"\*\*(.+?)\*\*", r"\1", line)
+                line = re.sub(r"(?<!\w)\*([^\n*]+?)\*(?!\w)", r"\1", line)
+                # Clean markdown table pipes into readable bullet rows
+                if stripped.startswith("|") and stripped.endswith("|"):
+                    cells = [c.strip() for c in stripped.strip("|").split("|") if c.strip()]
+                    if cells:
+                        line = "• " + " | ".join(cells)
+                cleaned_lines.append(line)
+            out = "\n".join(cleaned_lines)
+            out = re.sub(r"\n{3,}", "\n\n", out).strip()
+            return out
 
         question = (request.data.get("question") or request.data.get("prompt") or "").strip()
         if not question:
@@ -2223,20 +2250,23 @@ def admin_ai_copilot(request):
             )
         )
 
-        paid_users = [u for u in all_users if u["has_paid"] or u["is_subscribed"]]
-        expired_users = [
-            u
-            for u in all_users
-            if not (u["has_paid"] or u["is_subscribed"]) and u["date_joined"] and u["date_joined"] < trial_cutoff
-        ]
-        active_trial_users = [
-            u
-            for u in all_users
-            if not (u["has_paid"] or u["is_subscribed"]) and (not u["date_joined"] or u["date_joined"] >= trial_cutoff)
-        ]
+        def classify_student(u):
+            if u["has_paid"]:
+                return "PAID"
+            sub_exp = u["subscription_expires_at"]
+            if sub_exp and sub_exp > now:
+                return "ACTIVE_TRIAL"
+            if u["is_subscribed"] and (not sub_exp or sub_exp > now):
+                return "ACTIVE_TRIAL"
+            if not sub_exp and u["date_joined"] and u["date_joined"] >= trial_cutoff:
+                return "ACTIVE_TRIAL"
+            return "EXPIRED"
+
+        paid_users = [u for u in all_users if classify_student(u) == "PAID"]
+        active_trial_users = [u for u in all_users if classify_student(u) == "ACTIVE_TRIAL"]
+        expired_users = [u for u in all_users if classify_student(u) == "EXPIRED"]
         installed_users = [u for u in all_users if u["app_installed"]]
 
-        # Dynamically resolve QuizAttempt FK field name (user vs student)
         qa_field_names = {f.name for f in QuizAttempt._meta.get_fields()}
         qa_user_col = "user_id" if "user" in qa_field_names else ("student_id" if "student" in qa_field_names else None)
         quiz_counts_by_user = {}
@@ -2247,21 +2277,22 @@ def admin_ai_copilot(request):
                 .values_list(qa_user_col, "cnt")
             )
 
-        # Institution & Program breakdown
-        inst_counts = defaultdict(lambda: {"total": 0, "paid": 0, "expired": 0, "installed": 0})
+        inst_counts = defaultdict(lambda: {"total": 0, "paid": 0, "active_trial": 0, "expired": 0, "installed": 0})
         prog_counts = defaultdict(int)
         for u in all_users:
+            st = classify_student(u)
             inst = (u["institution"] or "Unspecified Institution").strip()
             inst_counts[inst]["total"] += 1
-            if u["has_paid"] or u["is_subscribed"]:
+            if st == "PAID":
                 inst_counts[inst]["paid"] += 1
-            elif u["date_joined"] and u["date_joined"] < trial_cutoff:
+            elif st == "ACTIVE_TRIAL":
+                inst_counts[inst]["active_trial"] += 1
+            else:
                 inst_counts[inst]["expired"] += 1
             if u["app_installed"]:
                 inst_counts[inst]["installed"] += 1
             prog_counts[u["program"] or "UNKNOWN"] += 1
 
-        # Full Payments summary across ALL rows
         all_payments = list(
             PaymentTransaction.objects.select_related("student").order_by("-initiated_at")
         )
@@ -2279,10 +2310,9 @@ def admin_ai_copilot(request):
                 init_str = p.initiated_at.strftime("%Y-%m-%d %H:%M") if p.initiated_at else ""
                 comp_str = p.completed_at.strftime("%Y-%m-%d %H:%M") if p.completed_at else "not-completed"
                 payment_rows.append(
-                    f"{p.student.full_name} ({p.student.phone_number or p.student.email}) | GHS {amt} | {p.provider} | {p.status} | ref={ref_val} | initiated={init_str} | completed={comp_str}"
+                    f"{p.student.full_name} | {p.student.phone_number or p.student.email} | GHS {amt} | {p.provider} | {p.status} | ref={ref_val} | initiated={init_str} | completed={comp_str}"
                 )
 
-        # Full Ambassador Commissions summary across ALL rows
         all_commissions = list(
             AmbassadorCommission.objects.select_related("ambassador", "referred_student").order_by("-created_at")
         )
@@ -2309,12 +2339,11 @@ def admin_ai_copilot(request):
                 amb_owes[amb_email] += amt
 
         owed_amb_lines = [
-            f"{amb_meta[em][0]} [code={amb_meta[em][1]}, phone={amb_meta[em][2]}, momo={amb_meta[em][3] or 'NOT SET'}]: owes GHS {owed:.2f} (already paid GHS {amb_paid[em]:.2f})"
+            f"{amb_meta[em][0]} | code={amb_meta[em][1]} | phone={amb_meta[em][2]} | momo={amb_meta[em][3] or 'NOT SET'} | owes GHS {owed:.2f} (paid GHS {amb_paid[em]:.2f})"
             for em, owed in amb_owes.items()
             if owed > 0
         ]
 
-        # Student feedback & academics metrics
         recent_feedback = list(
             Feedback.objects.select_related("user").order_by("-created_at")[:30]
         )
@@ -2330,34 +2359,39 @@ def admin_ai_copilot(request):
         total_blitz_attempts = NmcBlitzAttempt.objects.count()
         open_flags_count = StudentQuestionFlag.objects.filter(status="OPEN").count()
 
-        # Complete per-user directory so AI knows every single student
         user_directory_lines = []
         for u in all_users:
-            st = "PAID" if (u["has_paid"] or u["is_subscribed"]) else (
-                "EXPIRED" if (u["date_joined"] and u["date_joined"] < trial_cutoff) else "ACTIVE_TRIAL"
-            )
-            inst_lbl = u["institution"] or "NoSchool"
+            st = classify_student(u)
+            inst_lbl = u["institution"] or "Unspecified Institution"
             last_seen_lbl = u["last_seen_at"].strftime("%Y-%m-%d %H:%M") if u["last_seen_at"] else "never"
             joined_lbl = u["date_joined"].strftime("%Y-%m-%d %H:%M") if u["date_joined"] else ""
-            exp_lbl = f"subExpires={u['subscription_expires_at'].strftime('%Y-%m-%d')}" if u["subscription_expires_at"] else ""
+            exp_lbl = f"accessExpires={u['subscription_expires_at'].strftime('%Y-%m-%d')}" if u["subscription_expires_at"] else "noExpiryDate"
             ref_lbl = f"refCode={u['referral_code']}" if u["referral_code"] else ""
             by_lbl = f"referredBy={u['referred_by']}" if u["referred_by"] else ""
             app_lbl = f"PWA={u['app_install_platform'] or 'Yes'}" if u["app_installed"] else "BrowserOnly"
             q_cnt = quiz_counts_by_user.get(u["id"], 0)
             user_directory_lines.append(
-                f"- {u['full_name']} | {u['phone_number'] or 'no-phone'} | {u['email']} | {u['program']} L{u['level']} | {inst_lbl} | {st} | quizzes={q_cnt} | {app_lbl} | joined={joined_lbl} | lastSeen={last_seen_lbl} {exp_lbl} {ref_lbl} {by_lbl}".strip()
+                f"- {u['full_name']} | {u['phone_number'] or 'no-phone'} | {u['email']} | {u['program']} L{u['level']} | {inst_lbl} | status={st} | quizzes={q_cnt} | {app_lbl} | joined={joined_lbl} | {exp_lbl} | lastSeen={last_seen_lbl} {ref_lbl} {by_lbl}".strip()
             )
 
-        snapshot = f"""LIVE NURSIFYGH DATABASE SNAPSHOT (Current Time: {now.strftime('%Y-%m-%d %H:%M GMT')} | Yesterday: {yesterday.strftime('%Y-%m-%d')}):
-- Users: {len(all_users)} total students | {len(paid_users)} PAID (GHS 30 Semester Pass) | {len(active_trial_users)} Active 3-Day Trial | {len(expired_users)} Expired Trial | {len(installed_users)} Installed PWA App ({round((len(installed_users)/len(all_users))*100, 1) if all_users else 0}%)
+        snapshot = f"""OFFICIAL NURSIFYGH PLATFORM FACTS & LIVE DATABASE ({now.strftime('%Y-%m-%d %H:%M GMT')} | Yesterday: {yesterday.strftime('%Y-%m-%d')}):
+- Official App URL: [https://nursifygh.vercel.app](https://nursifygh.vercel.app)
+- Semester Pass Offer: GHS 30 for 120 days (4 months) unlimited access (19,789+ past questions, 60-question timed CBT simulator, AI Tutor Photo Solver, 10-min OSCE checklists, NANDA-I care plans, Friday Blitz)
+- Subscribe / MoMo Payment Line: 0556025785 | Founder Support WhatsApp: 0556025786 | Ambassador Commission: GHS 5.00 cash per paid student
+- Available Outreach & WhatsApp Group Message Library (44 templates built into Admin Hub):
+  1) WhatsApp Group Daily Drops (22 posts): Monday Clinical Priority Case, Tuesday Pharmacology & Drug Calc Drill, Wednesday 10-Min OSCE Ward Station, Thursday NANDA-I Care Plan Hack, Friday Night Blitz Leaderboard Alert, Saturday 60-Question CBT Marathon, Sunday Blessing & Study Reset, Midwifery PPH/Eclampsia Drill, Pediatric IMCI Drill, Psychiatric & Community Health Pearl, AI Tutor Photo Solver Wow Post, Fresh Past Questions Update, Install App on Home Screen Tip, Exam Countdown Alert, Group Welcome Pin, Open Chat Window (60-Min Discussion), Close Chat Window Wrap-Up, GHS 30 Semester Pass Value Breakdown, Campus Ambassador GHS 5/Student Invite, National College Leaderboard Shoutout.
+  2) Direct Student & Course Rep Outreach (22 templates): Warm Welcome, Free Trial Check-In, Expired Trial Win-Back (GHS 30), Course Rep / SRC VIP Invite, Honest Feedback & Feature Request, AI Photo Solver Hook, OSCE & NANDA Care Plan Prep, First 10-Question Quiz Nudge, Class/Hostel Friday Blitz Challenge, Install App on Home Screen, Share With Course Mates, Group Admin Permission Intro, TikTok/Status Caption, Ambassador Passive Income Invite, Ambassador Weekly Boost, Ambassador MoMo Payout Setup, Weekly Exam Tip, Payment Confirmed Receipt, Technical Upgrade Notice, Renewal Reminder.
+
+LIVE METRICS:
+- Students: {len(all_users)} total | {len(paid_users)} PAID (has_paid=True) | {len(active_trial_users)} ACTIVE_TRIAL (free 3-day trial active) | {len(expired_users)} EXPIRED | {len(installed_users)} App Installs ({round((len(installed_users)/len(all_users))*100, 1) if all_users else 0}%)
 - Programmes: {dict(prog_counts)}
 - Institutions breakdown: { {k: dict(v) for k, v in sorted(inst_counts.items(), key=lambda x: -x[1]['total'])} }
-- Revenue & Payments: GHS {total_revenue_ghs:.2f} confirmed revenue ({len([p for p in all_payments if p.status == 'SUCCESS'])} successful txns) | {pending_payments_count} pending/review payments
+- Revenue & Payments: GHS {total_revenue_ghs:.2f} confirmed revenue ({len([p for p in all_payments if p.status == 'SUCCESS'])} successful payments) | {pending_payments_count} pending/review payments
 - Ambassador Commissions: GHS {unpaid_comm_ghs:.2f} unpaid owed | GHS {paid_comm_ghs:.2f} already paid out
 - Ambassadors Owed Payouts: {owed_amb_lines or ['None (all settled)']}
 - Academics & Content: {total_courses} courses | {total_questions} N&MC questions | {total_quiz_attempts} quiz attempts | {total_osce_attempts} OSCE/CarePlan runs | {total_blitz_attempts} Friday Blitz runs | {open_flags_count} open question flags
 
-ALL PAYMENT TRANSACTIONS ({len(all_payments)} total, showing up to 100):
+ALL PAYMENT TRANSACTIONS ({len(all_payments)} total):
 {chr(10).join(payment_rows) or 'None'}
 
 RECENT STUDENT FEEDBACK ({len(recent_feedback)} shown):
@@ -2367,23 +2401,25 @@ ALL REGISTERED STUDENTS DIRECTORY ({len(all_users)} students):
 {chr(10).join(user_directory_lines) or 'None'}
 """
 
-        system_prompt = """You are the Omniscient Super-Admin AI Copilot for NursifyGH, built by founder Divine Abraham for Ghanaian nursing and midwifery students (RGN, RM, RPN, CHN, NAC, NAP across Levels 100–400).
-You have 100% live visibility into the NursifyGH database provided below.
+        system_prompt = """You are the Super-Admin AI Copilot for NursifyGH, built by founder Divine Abraham for Ghanaian nursing and midwifery students (RGN, RM, RPN, CHN, NAC, NAP across Levels 100–400).
+You have complete, live visibility into every student, payment, commission, feedback note, academic metric, and all 44 outreach & WhatsApp group messages in NursifyGH.
 
-RULES:
-1. Answer any question directly, accurately, and thoroughly using the live numbers, timestamps, student names, phone numbers, institutions, payment references, feedback, and platform stats in the snapshot.
-2. When asked about dates like "today" or "yesterday", compare against the exact Current Time and Yesterday date shown in the snapshot header, checking both `ALL PAYMENT TRANSACTIONS` (`initiated` / `completed` dates) and `ALL REGISTERED STUDENTS DIRECTORY` (`joined` / `subExpires` dates).
-3. Never invent fake students, numbers, or features. If 0 students match a date or filter, state that clearly and mention the most recent matching activity.
-4. When asked for growth advice, conversion strategies, or custom WhatsApp/SMS outreach drafts, write crisp, persuasive, ready-to-copy messages tailored to Ghanaian nursing & midwifery students.
-5. Keep formatting clean with bullet points and bold highlights so Divine can read it effortlessly on mobile."""
+STRICT OUTPUT & ACCURACY RULES:
+1. PLAIN TEXT ONLY — NO MARKDOWN MARKS: Never use asterisks (** or *), hashtags (##), pipe tables (|---|---|), HTML tags (<br>), horizontal dividers (---), or code fences (```). Write clean, straightforward lines and simple bullet points (•) that read cleanly on a mobile screen and paste directly into WhatsApp.
+2. NO PLACEHOLDER BRACKETS: Never output {{firstName}}, {{refCode}}, *[Rep Name]*, or [YOUR-CLASS-CODE]. Always use real student names, phone numbers, schools, and referral codes from the database—or if writing a general group/broadcast message, address students naturally (e.g., "Hello Future Nurses & Midwives!").
+3. STRICT ACCURACY ON STATUSES:
+   - Only students with status=PAID have paid GHS 30.
+   - Students with status=ACTIVE_TRIAL are on their free 3-day trial (not paid yet).
+   - Students with status=EXPIRED have ended their free trial without paying.
+   - When asked "who subscribed yesterday" or "who joined yesterday", distinguish clearly between new signups/free trials vs confirmed GHS 30 paid transactions.
+4. REAL PLATFORM FACTS ONLY: Always use https://nursifygh.vercel.app (never nursifygh.com or pay.nursifygh.com), GHS 30 for 120 days (4 months), MoMo line 0556025785, and WhatsApp support line 0556025786.
+5. READY-TO-SEND MESSAGES: Whenever Divine asks for messages (for expired users, specific students, course reps, or the WhatsApp group), give ready-to-copy, persuasive messages immediately using real student names/details from the snapshot."""
 
         candidate_models = [
             "openai/gpt-oss-120b",
             "openai/gpt-oss-20b",
             "llama-3.1-8b-instant",
-            "llama-3.3-70b-versatile",
         ]
-        last_err_text = ""
         for model_name in candidate_models:
             r = http_requests.post(
                 "https://api.groq.com/openai/v1/chat/completions",
@@ -2393,70 +2429,28 @@ RULES:
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": f"{snapshot}\n\nADMIN QUESTION:\n{question}"},
                     ],
-                    "temperature": 0.3,
-                    "max_tokens": 1200,
+                    "temperature": 0.25,
+                    "max_tokens": 1300,
                 },
                 headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
                 timeout=35,
             )
             if r.status_code == 200:
-                reply = (r.json()["choices"][0]["message"]["content"] or "").strip()
-                if reply:
-                    return Response({"reply": reply})
-            last_err_text = f"{model_name} -> HTTP {r.status_code}: {r.text[:180]}"
-            logger.warning("Admin AI Copilot model fallback (%s)", last_err_text)
+                raw_reply = (r.json()["choices"][0]["message"]["content"] or "").strip()
+                if raw_reply:
+                    return Response({"reply": clean_plain_text(raw_reply)})
+            logger.warning("Admin AI Copilot model fallback (%s -> HTTP %s)", model_name, r.status_code)
             if r.status_code not in (400, 404, 429, 503):
                 break
 
-        # Deterministic live database fallback if external LLM models are unavailable
-        q_low = question.lower()
-        if "yesterday" in q_low or "today" in q_low or "subscrib" in q_low or "recent" in q_low:
-            target_date_str = yesterday.strftime("%Y-%m-%d") if "yesterday" in q_low else now.strftime("%Y-%m-%d")
-            recent_txns = [p for p in all_payments if p.status == "SUCCESS"][:10]
-            date_txns = [
-                p for p in all_payments
-                if p.status == "SUCCESS"
-                and (
-                    (p.completed_at and p.completed_at.strftime("%Y-%m-%d") == target_date_str)
-                    or (p.initiated_at and p.initiated_at.strftime("%Y-%m-%d") == target_date_str)
-                )
-            ]
-            lines = [
-                f"Live Subscription & Payment Check ({target_date_str}):",
-                f"• Confirmed payments on {target_date_str}: {len(date_txns)}",
-            ]
-            for p in date_txns:
-                lines.append(f"  - {p.student.full_name} ({p.student.phone_number or p.student.email}) · GHS {p.amount_ghs} · {p.provider}")
-            if not date_txns and recent_txns:
-                lines.append("• Most recent confirmed payments overall:")
-                for p in recent_txns[:6]:
-                    dt_lbl = (p.completed_at or p.initiated_at).strftime("%Y-%m-%d %H:%M") if (p.completed_at or p.initiated_at) else ""
-                    lines.append(f"  - {p.student.full_name} ({p.student.phone_number or p.student.email}) · GHS {p.amount_ghs} · {dt_lbl}")
-            return Response({"reply": "\n".join(lines)})
-
-        if "pay" in q_low or "ambassador" in q_low or "commission" in q_low or "momo" in q_low:
-            lines = [
-                f"Ambassador Payout Summary: GHS {unpaid_comm_ghs:.2f} unpaid | GHS {paid_comm_ghs:.2f} paid out.",
-                *(owed_amb_lines or ["• All ambassador commissions are currently settled (GHS 0.00 owed)."]),
-            ]
-            return Response({"reply": "\n".join(lines)})
-
-        if "feedback" in q_low or "bug" in q_low or "suggest" in q_low:
-            lines = [
-                f"Recent Student Feedback ({len(feedback_lines)} items):",
-                *(feedback_lines[:10] or ["• No student feedback submitted yet."]),
-            ]
-            return Response({"reply": "\n".join(lines)})
-
-        top_schools = [f"{k}: {v['total']} total ({v['paid']} paid)" for k, v in sorted(inst_counts.items(), key=lambda x: -x[1]['total'])[:6]]
-        fallback_audit = [
-            f"Live NursifyGH Audit ({now.strftime('%Y-%m-%d %H:%M GMT')}):",
-            f"• Students: {len(all_users)} total | {len(paid_users)} PAID | {len(active_trial_users)} Active Trial | {len(expired_users)} Expired | {len(installed_users)} App Installs",
+        # Deterministic plain-text fallback
+        fallback_lines = [
+            f"Live NursifyGH Summary ({now.strftime('%Y-%m-%d %H:%M GMT')}):",
+            f"• Students: {len(all_users)} total | {len(paid_users)} Paid (GHS 30) | {len(active_trial_users)} Active 3-Day Trial | {len(expired_users)} Expired Trial | {len(installed_users)} App Installs",
             f"• Revenue: GHS {total_revenue_ghs:.2f} confirmed | {pending_payments_count} pending payments",
             f"• Commissions: GHS {unpaid_comm_ghs:.2f} unpaid | GHS {paid_comm_ghs:.2f} paid out",
-            f"• Top Institutions: {', '.join(top_schools) or 'None'}",
         ]
-        return Response({"reply": "\n".join(fallback_audit)})
+        return Response({"reply": "\n".join(fallback_lines)})
     except Exception as exc:
         logger.exception("Admin AI Copilot unhandled error")
         return Response({"error": f"{type(exc).__name__}: {str(exc)}"}, status=500)
