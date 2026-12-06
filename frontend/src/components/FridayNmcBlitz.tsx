@@ -147,6 +147,7 @@ export default function FridayNmcBlitz() {
     const [qIndex, setQIndex] = useState(0)
     const [sessionTotalSeconds, setSessionTotalSeconds] = useState(SOLO_UNIFORM_SECONDS)
     const [sessionTimeLeft, setSessionTimeLeft] = useState(SOLO_UNIFORM_SECONDS)
+    const deadlineMsRef = useRef<number>(Date.now() + SOLO_UNIFORM_SECONDS * 1000)
     const [selectedOpt, setSelectedOpt] = useState<number | null>(null)
     const [hiddenOptions, setHiddenOptions] = useState<number[]>([])
     const [usedFiftyFifty, setUsedFiftyFifty] = useState(false)
@@ -186,8 +187,12 @@ export default function FridayNmcBlitz() {
             setQuestions(match.questions || [])
             setQIndex(0)
             const totalSec = match.total_duration_seconds || DEFAULT_DUEL_MINS * 60
+            const remSec = typeof (match as ActiveMatch & { remaining_seconds?: number }).remaining_seconds === "number"
+                ? Math.max(1, Number((match as ActiveMatch & { remaining_seconds?: number }).remaining_seconds))
+                : totalSec
+            deadlineMsRef.current = Date.now() + remSec * 1000
             setSessionTotalSeconds(totalSec)
-            setSessionTimeLeft(totalSec)
+            setSessionTimeLeft(remSec)
             setSelectedOpt(null)
             setHiddenOptions([])
             setUsedFiftyFifty(false)
@@ -335,7 +340,13 @@ export default function FridayNmcBlitz() {
                         finished: true,
                         seconds_taken: elapsed,
                     })
-                    if (res.data?.match) setActiveMatch(res.data.match)
+                    if (res.data?.match) {
+                        setActiveMatch(res.data.match)
+                        if (typeof res.data.match.remaining_seconds === "number") {
+                            const srvLeft = Math.max(0, Number(res.data.match.remaining_seconds))
+                            deadlineMsRef.current = Math.min(deadlineMsRef.current, Date.now() + srvLeft * 1000)
+                        }
+                    }
                     if (res.data?.winner_id !== undefined) {
                         setWinnerId(res.data.winner_id ? String(res.data.winner_id) : null)
                     }
@@ -363,17 +374,20 @@ export default function FridayNmcBlitz() {
 
     useEffect(() => {
         if (mode !== "solo" && mode !== "duel" && mode !== "friday") return
-        const timer = window.setInterval(() => {
-            setSessionTimeLeft((prev) => {
-                if (prev <= 1) {
-                    window.clearInterval(timer)
-                    finalizeAndSubmit(true)
-                    return 0
-                }
-                return prev - 1
-            })
-        }, 1000)
-        return () => window.clearInterval(timer)
+        const syncWallClock = () => {
+            const leftSec = Math.max(0, Math.ceil((deadlineMsRef.current - Date.now()) / 1000))
+            setSessionTimeLeft(leftSec)
+            if (leftSec <= 0) {
+                finalizeAndSubmit(true)
+            }
+        }
+        syncWallClock()
+        const timer = window.setInterval(syncWallClock, 500)
+        document.addEventListener("visibilitychange", syncWallClock)
+        return () => {
+            window.clearInterval(timer)
+            document.removeEventListener("visibilitychange", syncWallClock)
+        }
     }, [mode, finalizeAndSubmit])
 
     useEffect(() => {
@@ -400,7 +414,13 @@ export default function FridayNmcBlitz() {
                     action: "SYNC_PROGRESS",
                     match_id: activeMatchId,
                 })
-                if (res.data?.match) setActiveMatch(res.data.match)
+                if (res.data?.match) {
+                        setActiveMatch(res.data.match)
+                        if (typeof res.data.match.remaining_seconds === "number") {
+                            const srvLeft = Math.max(0, Number(res.data.match.remaining_seconds))
+                            deadlineMsRef.current = Math.min(deadlineMsRef.current, Date.now() + srvLeft * 1000)
+                        }
+                    }
                 if (res.data?.winner_id !== undefined) {
                     setWinnerId(res.data.winner_id ? String(res.data.winner_id) : null)
                 }
@@ -628,8 +648,10 @@ export default function FridayNmcBlitz() {
             setQuestions(list)
             setQIndex(0)
             const totalSec = Number(res.data?.total_duration_seconds || SOLO_UNIFORM_SECONDS)
+            const remSec = Number(res.data?.remaining_seconds || totalSec)
+            deadlineMsRef.current = Date.now() + remSec * 1000
             setSessionTotalSeconds(totalSec)
-            setSessionTimeLeft(totalSec)
+            setSessionTimeLeft(remSec)
             setSelectedOpt(null)
             setHiddenOptions([])
             setUsedFiftyFifty(false)
@@ -690,7 +712,13 @@ export default function FridayNmcBlitz() {
                 streak: nextStreak,
             })
                 .then((res) => {
-                    if (res.data?.match) setActiveMatch(res.data.match)
+                    if (res.data?.match) {
+                        setActiveMatch(res.data.match)
+                        if (typeof res.data.match.remaining_seconds === "number") {
+                            const srvLeft = Math.max(0, Number(res.data.match.remaining_seconds))
+                            deadlineMsRef.current = Math.min(deadlineMsRef.current, Date.now() + srvLeft * 1000)
+                        }
+                    }
                 })
                 .catch(() => {})
         }

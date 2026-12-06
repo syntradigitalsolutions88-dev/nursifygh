@@ -14,7 +14,7 @@ from .models import NmcBlitzAttempt, Question
 
 READY_INDEX_KEY = "nursify_blitz_ready_ids_v2"
 ACTIVE_MATCHES_KEY = "nursify_blitz_active_matches_v2"
-SOLO_DURATION_SECONDS = 600  # 10 minutes for Solo & Friday Showdowns
+SOLO_DURATION_SECONDS = 600  # Strict 10:00 wall clock for Solo & Friday Showdowns
 DEFAULT_DUEL_QUESTIONS = 10
 DEFAULT_DUEL_MINUTES = 7
 DEFAULT_MAX_PLAYERS = 2
@@ -159,6 +159,7 @@ def _get_ready_pool() -> dict[str, dict]:
 
 
 def _count_active_battles() -> int:
+    now = time.time()
     match_ids = list(cache.get(ACTIVE_MATCHES_KEY) or [])
     if not match_ids:
         return 0
@@ -166,12 +167,62 @@ def _count_active_battles() -> int:
     for mid in match_ids:
         m = cache.get(f"nursify_blitz_match_{mid}")
         if isinstance(m, dict):
+            expired = now >= float(m.get("expires_at") or (float(m.get("created_at", now)) + int(m.get("total_duration_seconds") or 420)))
             players = list((m.get("players") or {}).values())
-            if not all(p.get("finished") for p in players):
+            if not expired and not all(p.get("finished") for p in players):
                 live_ids.append(mid)
     if len(live_ids) != len(match_ids):
         cache.set(ACTIVE_MATCHES_KEY, live_ids, timeout=3600)
     return len(live_ids)
+
+
+def _settle_match_if_needed(match_data: dict, User) -> str | None:
+    """Enforce strict wall-clock deadline and compute winner/standings once all players finish or time expires."""
+    now = time.time()
+    total_sec = int(match_data.get("total_duration_seconds") or (DEFAULT_DUEL_MINUTES * 60))
+    created_at = float(match_data.get("created_at", now))
+    expires_at = float(match_data.get("expires_at") or (created_at + total_sec))
+    match_data["expires_at"] = expires_at
+    match_data["remaining_seconds"] = max(0, round(expires_at - now))
+
+    players = match_data.get("players", {})
+    if now >= expires_at:
+        for p_obj in players.values():
+            p_obj["finished"] = True
+
+    p_list = list(players.values())
+    winner_id = None
+    if len(p_list) >= 2 and all(p.get("finished") for p in p_list):
+        sorted_p = sorted(p_list, key=lambda x: (-x["score"], -x["correct"]))
+        top = sorted_p[0]
+        runner_up = sorted_p[1]
+        if top["score"] > runner_up["score"] or top["correct"] > runner_up["correct"]:
+            winner_id = str(top["user_id"])
+
+        total_q = max(1, len(match_data.get("questions") or []))
+        strict_elapsed = max(10, min(total_sec, round(min(now, expires_at) - created_at)))
+
+        for p_uid, p_obj in players.items():
+            if not p_obj.get("recorded"):
+                p_obj["recorded"] = True
+                won = winner_id == str(p_uid)
+                if won:
+                    win_key = f"nursify_blitz_duel_wins_{p_uid}"
+                    cache.set(win_key, int(cache.get(win_key) or 0) + 1, timeout=60 * 60 * 24 * 365)
+                final_xp = p_obj["score"] + (150 if won else 0)
+                p_user = User.objects.filter(id=p_uid).first()
+                if p_user:
+                    NmcBlitzAttempt.objects.create(
+                        user=p_user,
+                        college_name=(getattr(p_user, "institution", "") or "Independent Candidate")[:140],
+                        region=f"{len(p_list)}P Arena",
+                        score=final_xp,
+                        total_questions=total_q,
+                        percentage=min(100, round((p_obj["correct"] / total_q) * 100)),
+                        seconds_taken=strict_elapsed,
+                    )
+
+    return winner_id
 
 
 def _create_multi_match(
@@ -184,6 +235,8 @@ def _create_multi_match(
     lead = player_profiles[0]
     q_list = questions if questions else _pick_blitz_questions(lead.get("program", "GENERAL"), lead.get("level", 100), count=q_count)
     match_id = uuid.uuid4().hex[:12]
+    now = time.time()
+    total_sec = d_mins * 60
 
     players_map: dict[str, dict] = {}
     for prof in player_profiles:
@@ -208,12 +261,14 @@ def _create_multi_match(
         "questions": q_list,
         "question_count": len(q_list),
         "duration_minutes": d_mins,
-        "total_duration_seconds": d_mins * 60,
+        "total_duration_seconds": total_sec,
+        "remaining_seconds": total_sec,
         "max_players": len(players_map),
         "players": players_map,
-        "created_at": time.time(),
+        "created_at": now,
+        "expires_at": now + total_sec,
     }
-    cache.set(f"nursify_blitz_match_{match_id}", match_data, timeout=2700)
+    cache.set(f"nursify_blitz_match_{match_id}", match_data, timeout=total_sec + 1800)
 
     active_ids = list(cache.get(ACTIVE_MATCHES_KEY) or [])
     if match_id not in active_ids:
@@ -357,7 +412,7 @@ class BlitzLobbyView(APIView):
 
 
 class BlitzSprintQuestionsView(APIView):
-    """Issue N&MC Blitz / Friday Showdown questions with a 10-minute server clock."""
+    """Issue N&MC Blitz / Friday Showdown questions with a strict 10-minute server deadline."""
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request):
@@ -372,32 +427,33 @@ class BlitzSprintQuestionsView(APIView):
         questions = _pick_blitz_questions(program, level, count=count, focus=activity_mode)
         actual_count = len(questions)
 
+        now = time.time()
+        expires_at = now + SOLO_DURATION_SECONDS
         session_token = uuid.uuid4().hex
-        max_allowed_seconds = SOLO_DURATION_SECONDS + 30
         cache.set(
             f"nursify_blitz_sess_{session_token}",
             {
                 "user_id": str(request.user.id),
-                "started_at": time.time(),
+                "started_at": now,
+                "expires_at": expires_at,
                 "count": actual_count,
                 "mode": activity_mode,
-                "max_seconds": max_allowed_seconds,
             },
-            timeout=max_allowed_seconds + 120,
+            timeout=SOLO_DURATION_SECONDS + 180,
         )
 
         return Response({
             "questions": questions,
             "count": actual_count,
             "total_duration_seconds": SOLO_DURATION_SECONDS,
+            "remaining_seconds": SOLO_DURATION_SECONDS,
             "xp_multiplier": 2 if activity_mode == "friday_lightning" else 1,
             "session_token": session_token,
-            "max_allowed_seconds": max_allowed_seconds,
         })
 
 
 class BlitzSprintSubmitView(APIView):
-    """Verify server clock & anti-cheat bounds before recording Solo / Friday Showdown attempt."""
+    """Enforce strict server wall-clock timing & bounds before recording Solo / Friday Showdown attempt."""
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
@@ -413,14 +469,12 @@ class BlitzSprintSubmitView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        server_elapsed = max(1, min(SOLO_DURATION_SECONDS, round(time.time() - float(sess["started_at"]))))
-        raw_elapsed = round(time.time() - float(sess["started_at"]))
-        max_seconds = int(sess.get("max_seconds") or (SOLO_DURATION_SECONDS + 30))
-        if raw_elapsed > max_seconds:
-            return Response(
-                {"ok": False, "detail": "10-minute time limit exceeded on server clock."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+        now = time.time()
+        started_at = float(sess["started_at"])
+        expires_at = float(sess.get("expires_at") or (started_at + SOLO_DURATION_SECONDS))
+        # Strict wall-clock cap: anything submitted past expires_at is clamped to full duration
+        clamped_end = min(now, expires_at + 2.0)
+        server_elapsed = max(1, min(SOLO_DURATION_SECONDS, round(clamped_end - started_at)))
 
         total_questions = max(1, int(sess.get("count") or d.get("total_questions") or 15))
         correct_count = max(0, min(total_questions, int(d.get("correct_count") or 0)))
@@ -451,6 +505,7 @@ class BlitzSprintSubmitView(APIView):
                 "xp_score": verified_xp,
                 "percentage": pct,
                 "server_elapsed": server_elapsed,
+                "timed_out": now >= expires_at,
                 "tab_switches": tab_switches,
             },
             status=status.HTTP_201_CREATED,
@@ -458,7 +513,7 @@ class BlitzSprintSubmitView(APIView):
 
 
 class BlitzDuelActionView(APIView):
-    """Explicit-acceptance 2–4 Player Battles, Group Rooms & Rematch Invites."""
+    """Strict-clock 2–4 Player Battles, Group Rooms & Rematch Invites."""
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
@@ -592,7 +647,6 @@ class BlitzDuelActionView(APIView):
                     cache.set(f"nursify_blitz_room_{code}", room, timeout=900)
             return Response({"ok": True})
 
-        # Sending a challenge to an online student creates a pending proposal that THEY must accept
         if action in ("ACCEPT_OPEN", "PROPOSE_DUEL"):
             opp_uid_str = str(d.get("opponent_id") or "").strip()
             if not opp_uid_str or opp_uid_str == uid_str:
@@ -648,7 +702,6 @@ class BlitzDuelActionView(APIView):
             match_data = _create_multi_match([from_user, me_profile], prop_q, prop_m)
             return Response({"ok": True, "accepted": True, "match": match_data})
 
-        # Rematch sends a rematch invite to each opponent so they must accept before starting
         if action == "REMATCH":
             prev_match_id = str(d.get("match_id") or "").strip()
             prev_match = cache.get(f"nursify_blitz_match_{prev_match_id}")
@@ -691,7 +744,7 @@ class BlitzDuelActionView(APIView):
                 "ok": True,
                 "invite_sent": True,
                 "sent_to": sent_to,
-                "detail": "Rematch invite sent! Waiting for opponent to accept.",
+                "detail": "Rematch invite sent! Match starts once your opponent accepts.",
             })
 
         if action == "SYNC_PROGRESS":
@@ -700,9 +753,14 @@ class BlitzDuelActionView(APIView):
             if not match_data:
                 return Response({"ok": False, "detail": "Match ended."}, status=status.HTTP_404_NOT_FOUND)
 
+            now = time.time()
+            total_sec = int(match_data.get("total_duration_seconds") or (DEFAULT_DUEL_MINUTES * 60))
+            expires_at = float(match_data.get("expires_at") or (float(match_data.get("created_at", now)) + total_sec))
+            time_expired = now >= expires_at
+
             players = match_data.get("players", {})
             me = players.get(uid_str)
-            if me:
+            if me and not me.get("finished"):
                 if "q_index" in d:
                     me["q_index"] = max(me["q_index"], int(d.get("q_index") or 0))
                 if "score" in d:
@@ -711,47 +769,18 @@ class BlitzDuelActionView(APIView):
                     me["correct"] = max(me["correct"], int(d.get("correct") or 0))
                 if "streak" in d:
                     me["streak"] = max(0, int(d.get("streak") or 0))
-                if d.get("finished"):
+                if d.get("finished") or time_expired:
                     me["finished"] = True
 
-            limit_sec = int(match_data.get("total_duration_seconds") or (DEFAULT_DUEL_MINUTES * 60))
-            elapsed_match = time.time() - float(match_data.get("created_at", time.time()))
-            if elapsed_match >= limit_sec:
-                for p_obj in players.values():
-                    p_obj["finished"] = True
-
-            p_list = list(players.values())
-            winner_id = None
-            if len(p_list) >= 2 and all(p.get("finished") for p in p_list):
-                sorted_p = sorted(p_list, key=lambda x: (-x["score"], -x["correct"]))
-                top = sorted_p[0]
-                runner_up = sorted_p[1]
-                if top["score"] > runner_up["score"] or top["correct"] > runner_up["correct"]:
-                    winner_id = str(top["user_id"])
-
-                total_q = max(1, len(match_data.get("questions") or []))
-                for p_uid, p_obj in players.items():
-                    if not p_obj.get("recorded"):
-                        p_obj["recorded"] = True
-                        won = winner_id == str(p_uid)
-                        if won:
-                            win_key = f"nursify_blitz_duel_wins_{p_uid}"
-                            cache.set(win_key, int(cache.get(win_key) or 0) + 1, timeout=60 * 60 * 24 * 365)
-                        final_xp = p_obj["score"] + (150 if won else 0)
-                        p_user = User.objects.filter(id=p_uid).first()
-                        if p_user:
-                            NmcBlitzAttempt.objects.create(
-                                user=p_user,
-                                college_name=(getattr(p_user, "institution", "") or "Independent Candidate")[:140],
-                                region=f"{len(p_list)}P Arena",
-                                score=final_xp,
-                                total_questions=total_q,
-                                percentage=min(100, round((p_obj["correct"] / total_q) * 100)),
-                                seconds_taken=max(10, min(limit_sec, int(d.get("seconds_taken") or 90))),
-                            )
-
-            cache.set(f"nursify_blitz_match_{match_id}", match_data, timeout=2700)
-            return Response({"ok": True, "match": match_data, "winner_id": winner_id})
+            winner_id = _settle_match_if_needed(match_data, User)
+            cache.set(f"nursify_blitz_match_{match_id}", match_data, timeout=total_sec + 1800)
+            return Response({
+                "ok": True,
+                "match": match_data,
+                "winner_id": winner_id,
+                "timed_out": time_expired,
+                "remaining_seconds": match_data.get("remaining_seconds", 0),
+            })
 
         if action == "LEAVE_MATCH":
             return Response({"ok": True})
