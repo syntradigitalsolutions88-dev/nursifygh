@@ -1,0 +1,223 @@
+import { useEffect, useState } from "react"
+import { useAuth } from "../contexts/AuthContext"
+
+export interface CollegeRank {
+    rank: number
+    college_name: string
+    region: string
+    attempts: number
+    total_xp: number
+    avg_pct: number
+}
+
+const GHANA_NURSING_SCHOOLS: Array<{ name: string; region: string }> = [
+    { name: "Holy Family NMTC, Berekum", region: "Bono" },
+    { name: "Korle Bu NMTC", region: "Greater Accra" },
+    { name: "Kumasi NMTC (KATH)", region: "Ashanti" },
+    { name: "37 Military Hospital NMTC", region: "Greater Accra" },
+    { name: "Pantang Nurses Training College", region: "Greater Accra" },
+    { name: "Ridge (Greater Accra Regional) NMTC", region: "Greater Accra" },
+    { name: "Tema General Hospital NMTC", region: "Greater Accra" },
+    { name: "Midwifery Training School, Kumasi", region: "Ashanti" },
+    { name: "Agogo Presbyterian NMTC", region: "Ashanti" },
+    { name: "NMTC Mampong-Ashanti", region: "Ashanti" },
+    { name: "Sunyani NMTC", region: "Bono" },
+    { name: "Holy Family NMTC, Techiman", region: "Bono East" },
+    { name: "Kintampo College of Health & Well-Being (CoHK)", region: "Bono East" },
+    { name: "College of Health, Yamfo (CoHY)", region: "Ahafo" },
+    { name: "NMTC Cape Coast", region: "Central" },
+    { name: "Ankaful Psychiatric Nurses Training College", region: "Central" },
+    { name: "NMTC Koforidua", region: "Eastern" },
+    { name: "NMTC Ho", region: "Volta" },
+    { name: "NMTC Tamale", region: "Northern" },
+    { name: "NMTC Bolgatanga", region: "Upper East" },
+    { name: "NMTC Wa", region: "Upper West" },
+    { name: "Sekondi NMTC", region: "Western" },
+    { name: "Sefwi Wiawso NMTC", region: "Western North" },
+]
+
+function getFridayStatus() {
+    const now = new Date()
+    const day = now.getDay() // 5 = Friday
+    if (day === 5) {
+        const hrsLeft = 23 - now.getHours()
+        const minsLeft = 59 - now.getMinutes()
+        return { isFriday: true, label: `LIVE ALL FRIDAY • Closes in ${hrsLeft}h ${minsLeft}m` }
+    }
+    const daysUntil = (5 - day + 7) % 7 || 7
+    const nextFri = new Date(now)
+    nextFri.setDate(now.getDate() + daysUntil)
+    nextFri.setHours(0, 0, 0, 0)
+    const diff = Math.max(0, nextFri.getTime() - now.getTime())
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24))
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24)
+    const m = Math.floor((diff / (1000 * 60)) % 60)
+    return { isFriday: false, label: `Opens Friday 12:00 AM (${d}d ${h}h ${m}m)` }
+}
+
+interface Props {
+    colleges: CollegeRank[]
+    busy: boolean
+    onStartInterSchoolMatch: (collegeName: string, region: string) => void
+}
+
+export default function FridayShowdownSection({ colleges, busy, onStartInterSchoolMatch }: Props) {
+    const { user } = useAuth()
+    const isAdmin = Boolean(user?.is_staff || user?.is_superuser)
+    const [statusInfo, setStatusInfo] = useState(() => getFridayStatus())
+    const [adminPreview, setAdminPreview] = useState(false)
+    const [selectedSchool, setSelectedSchool] = useState<string>(() => {
+        return localStorage.getItem("nursify_friday_school") || (user as { institution?: string } | null)?.institution || "Holy Family NMTC, Berekum"
+    })
+
+    useEffect(() => {
+        const id = window.setInterval(() => setStatusInfo(getFridayStatus()), 30000)
+        return () => window.clearInterval(id)
+    }, [])
+
+    const unlocked = statusInfo.isFriday || adminPreview
+    const schoolObj = GHANA_NURSING_SCHOOLS.find((s) => s.name === selectedSchool) || {
+        name: selectedSchool,
+        region: "Ghana",
+    }
+
+    function handleSchoolSelect(val: string) {
+        setSelectedSchool(val)
+        localStorage.setItem("nursify_friday_school", val)
+    }
+
+    function inviteSchoolmates() {
+        const text =
+            `🏆 FRIDAY INTER-SCHOOL N&MC SHOWDOWN ON NURSIFYGH!\n\n` +
+            `Represent *${schoolObj.name}* in Friday's 20-Question Inter-College League & Clinical Speed-Fire!\n` +
+            `Join here: https://nursifygh.vercel.app/leaderboard?blitz=1`
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer")
+    }
+
+    return (
+        <div className="space-y-5">
+            {/* Friday-Only Header Banner */}
+            <div className="rounded-2xl bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white p-5 sm:p-6 shadow-lg space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-amber-400/20 border border-amber-300/30 px-3 py-1 text-[11px] font-extrabold text-amber-200">
+                        {unlocked ? "🔥 FRIDAY SHOWDOWN LIVE NOW" : `🗓️ FRIDAYS ONLY • ${statusInfo.label}`}
+                    </span>
+
+                    {isAdmin && (
+                        <button
+                            type="button"
+                            onClick={() => setAdminPreview((p) => !p)}
+                            className="rounded-lg bg-white/15 hover:bg-white/25 px-3 py-1 text-[11px] font-extrabold text-white"
+                        >
+                            {adminPreview ? "Exit Admin Preview" : "Admin: Preview Friday Mode"}
+                        </button>
+                    )}
+                </div>
+
+                <div>
+                    <h2 className="text-xl sm:text-2xl font-black tracking-tight">
+                        Friday Inter-School League &amp; Weekly Showdown
+                    </h2>
+                    <p className="text-xs sm:text-sm text-emerald-100/90 mt-1 leading-relaxed">
+                        Exclusively open every Friday! Represent your Health Training Institution in the 20-question Inter-School N&amp;MC Cup, Clinical Speed-Fire, and Drug Calculation Showdown.
+                    </p>
+                </div>
+
+                {/* School Selector */}
+                <div className="rounded-xl bg-white/10 border border-white/15 p-3.5 space-y-2.5">
+                    <label className="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-200">
+                        Your Health Training Institution
+                    </label>
+                    <select
+                        value={selectedSchool}
+                        onChange={(e) => handleSchoolSelect(e.target.value)}
+                        className="w-full rounded-xl bg-white text-slate-900 px-3 py-2.5 text-xs sm:text-sm font-extrabold"
+                    >
+                        {GHANA_NURSING_SCHOOLS.map((s) => (
+                            <option key={s.name} value={s.name}>
+                                {s.name} ({s.region})
+                            </option>
+                        ))}
+                    </select>
+
+                    <div className="flex flex-wrap gap-2 pt-1">
+                        {unlocked ? (
+                            <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => onStartInterSchoolMatch(schoolObj.name, schoolObj.region)}
+                                className="flex-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm py-3 px-4 shadow-md"
+                            >
+                                🏆 Start 20-Q Inter-School Showdown ({schoolObj.name})
+                            </button>
+                        ) : (
+                            <div className="flex-1 rounded-xl bg-slate-950/60 border border-white/15 px-4 py-3 text-xs font-bold text-amber-200">
+                                🔒 Inter-School Match unlocks on Friday ({statusInfo.label}). Use 24/7 1v1 Duels meanwhile!
+                            </div>
+                        )}
+                        <button
+                            type="button"
+                            onClick={inviteSchoolmates}
+                            className="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs px-4 py-3"
+                        >
+                            📲 Rally Schoolmates
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {/* Friday Special Activities Lineup */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-1">
+                    <span className="text-[10px] font-extrabold uppercase text-emerald-700">Activity 1 • All Friday</span>
+                    <h4 className="text-sm font-black text-slate-900">🏫 Inter-College N&amp;MC Cup</h4>
+                    <p className="text-xs text-slate-500">20 high-yield licensing questions. Every point boosts your college&apos;s national ranking.</p>
+                </div>
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-1">
+                    <span className="text-[10px] font-extrabold uppercase text-amber-700">Activity 2 • Friday 8 PM</span>
+                    <h4 className="text-sm font-black text-slate-900">⚡ Night Lightning Hour</h4>
+                    <p className="text-xs text-slate-500">Double XP on 1v1 peer duels between 8:00 PM and 10:00 PM every Friday night.</p>
+                </div>
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-1">
+                    <span className="text-[10px] font-extrabold uppercase text-indigo-700">Activity 3 • Friday Special</span>
+                    <h4 className="text-sm font-black text-slate-900">💉 Ward &amp; Drug Calc Sprint</h4>
+                    <p className="text-xs text-slate-500">Fast clinical judgment, IV drop rates, IMNCI, and emergency maternity triage.</p>
+                </div>
+            </div>
+
+            {/* Real Inter-School Standings */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
+                <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-black text-slate-900">
+                        🏫 Live Inter-School Standings ({colleges.length})
+                    </h3>
+                    <span className="text-[11px] text-slate-400 font-semibold">Real Friday Showdown Points</span>
+                </div>
+
+                {colleges.length === 0 ? (
+                    <div className="rounded-xl bg-slate-50 p-5 text-center text-xs text-slate-500">
+                        No Inter-School matches played yet for this week&apos;s Friday cup. Be the first to put <strong>{schoolObj.name}</strong> at #1 on Friday!
+                    </div>
+                ) : (
+                    <div className="divide-y divide-slate-100">
+                        {colleges.map((c) => (
+                            <div key={c.college_name} className="py-3 flex items-center justify-between gap-3">
+                                <div className="min-w-0">
+                                    <p className="text-xs sm:text-sm font-extrabold text-slate-900 truncate">
+                                        #{c.rank} {c.college_name}
+                                    </p>
+                                    <p className="text-[11px] text-slate-500">
+                                        {c.region} • {c.attempts} {c.attempts === 1 ? "entry" : "entries"} • {c.avg_pct}% avg
+                                    </p>
+                                </div>
+                                <span className="font-black text-xs sm:text-sm text-emerald-700 shrink-0">
+                                    {c.total_xp} XP
+                                </span>
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </div>
+        </div>
+    )
+}

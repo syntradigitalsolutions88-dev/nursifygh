@@ -1,647 +1,769 @@
-import { useEffect, useState } from "react"
-import { useQuery } from "@tanstack/react-query"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { api } from "../api/client"
 import { useAuth } from "../contexts/AuthContext"
-
-interface CollegeStanding {
-    college: string
-    region: string
-    activeCandidates: number
-    baseAccuracy: number
-}
+import FridayShowdownSection, { type CollegeRank } from "./FridayShowdownSection"
 
 interface BlitzQuestion {
     id: string
+    course_code?: string
     stem: string
     options: string[]
     correctIndex: number
     rationale: string
 }
 
-const GHANA_NURSING_COLLEGES: CollegeStanding[] = [
-    // Greater Accra
-    { college: "Korle Bu NMTC", region: "Greater Accra", activeCandidates: 164, baseAccuracy: 85 },
-    { college: "37 Military Hospital NMTC", region: "Greater Accra", activeCandidates: 110, baseAccuracy: 81 },
-    { college: "Pantang Nurses Training College", region: "Greater Accra", activeCandidates: 94, baseAccuracy: 79 },
-    { college: "Ridge (Greater Accra Regional) NMTC", region: "Greater Accra", activeCandidates: 88, baseAccuracy: 79 },
-    { college: "Tema General Hospital NMTC", region: "Greater Accra", activeCandidates: 76, baseAccuracy: 78 },
-    // Ashanti
-    { college: "Kumasi NMTC (KATH)", region: "Ashanti", activeCandidates: 152, baseAccuracy: 83 },
-    { college: "Midwifery Training School, Kumasi", region: "Ashanti", activeCandidates: 82, baseAccuracy: 80 },
-    { college: "NMTC Mampong-Ashanti", region: "Ashanti", activeCandidates: 74, baseAccuracy: 78 },
-    { college: "Agogo Presbyterian NMTC", region: "Ashanti", activeCandidates: 79, baseAccuracy: 80 },
-    { college: "NMTC Tepa", region: "Ashanti", activeCandidates: 64, baseAccuracy: 76 },
-    { college: "Offinso Midwifery Training School", region: "Ashanti", activeCandidates: 58, baseAccuracy: 76 },
-    // Bono, Bono East & Ahafo
-    { college: "Holy Family NMTC, Berekum", region: "Bono", activeCandidates: 122, baseAccuracy: 83 },
-    { college: "Sunyani NMTC", region: "Bono", activeCandidates: 96, baseAccuracy: 80 },
-    { college: "NMTC Seikwa", region: "Bono", activeCandidates: 61, baseAccuracy: 76 },
-    { college: "Holy Family NMTC, Techiman", region: "Bono East", activeCandidates: 84, baseAccuracy: 79 },
-    { college: "Kintampo College of Health & Well-Being (CoHK)", region: "Bono East", activeCandidates: 98, baseAccuracy: 81 },
-    { college: "College of Health, Yamfo (CoHY)", region: "Ahafo", activeCandidates: 95, baseAccuracy: 81 },
-    { college: "Goaso Midwifery Training School", region: "Ahafo", activeCandidates: 59, baseAccuracy: 76 },
-    { college: "NMTC Dadiesoaba", region: "Ahafo", activeCandidates: 54, baseAccuracy: 75 },
-    // Central
-    { college: "NMTC Cape Coast", region: "Central", activeCandidates: 105, baseAccuracy: 80 },
-    { college: "Ankaful Psychiatric Nurses Training College", region: "Central", activeCandidates: 86, baseAccuracy: 79 },
-    { college: "Winneba Community Health NMTC", region: "Central", activeCandidates: 78, baseAccuracy: 78 },
-    { college: "NMTC Dunkwa-on-Offin", region: "Central", activeCandidates: 68, baseAccuracy: 76 },
-    // Eastern
-    { college: "NMTC Koforidua", region: "Eastern", activeCandidates: 89, baseAccuracy: 79 },
-    { college: "Atibie NMTC (Kwahu)", region: "Eastern", activeCandidates: 73, baseAccuracy: 78 },
-    { college: "NMTC Oda", region: "Eastern", activeCandidates: 66, baseAccuracy: 76 },
-    { college: "Holy Family NMTC, Nkawkaw", region: "Eastern", activeCandidates: 71, baseAccuracy: 77 },
-    // Volta & Oti
-    { college: "NMTC Ho", region: "Volta", activeCandidates: 91, baseAccuracy: 79 },
-    { college: "Midwifery Training School, Hohoe", region: "Volta", activeCandidates: 67, baseAccuracy: 77 },
-    { college: "NMTC Keta", region: "Volta", activeCandidates: 63, baseAccuracy: 76 },
-    { college: "Jasikan Midwifery Training School", region: "Oti", activeCandidates: 52, baseAccuracy: 75 },
-    // Northern, Savannah & North East
-    { college: "NMTC Tamale", region: "Northern", activeCandidates: 126, baseAccuracy: 81 },
-    { college: "Yendi College of Health Sciences", region: "Northern", activeCandidates: 72, baseAccuracy: 77 },
-    { college: "Damongo NMTC", region: "Savannah", activeCandidates: 61, baseAccuracy: 76 },
-    { college: "Nalerigu College of Nursing & Midwifery", region: "North East", activeCandidates: 77, baseAccuracy: 78 },
-    // Upper East & Upper West
-    { college: "NMTC Bolgatanga", region: "Upper East", activeCandidates: 83, baseAccuracy: 78 },
-    { college: "Bawku Presbyterian NMTC", region: "Upper East", activeCandidates: 74, baseAccuracy: 78 },
-    { college: "Navrongo Community Health NMTC", region: "Upper East", activeCandidates: 69, baseAccuracy: 77 },
-    { college: "NMTC Wa", region: "Upper West", activeCandidates: 81, baseAccuracy: 78 },
-    { college: "Jirapa NMTC", region: "Upper West", activeCandidates: 76, baseAccuracy: 78 },
-    { college: "Lawra NMTC", region: "Upper West", activeCandidates: 58, baseAccuracy: 75 },
-    // Western & Western North
-    { college: "Sekondi NMTC", region: "Western", activeCandidates: 87, baseAccuracy: 79 },
-    { college: "Tarkwa Midwifery Training School", region: "Western", activeCandidates: 65, baseAccuracy: 77 },
-    { college: "Sefwi Wiawso NMTC", region: "Western North", activeCandidates: 62, baseAccuracy: 76 },
-]
+interface ReadyChallenger {
+    user_id: string
+    name: string
+    program: string
+    level: number
+    wins: number
+}
 
-const BLITZ_DRILL_QUESTIONS: BlitzQuestion[] = [
-    {
-        id: "b1",
-        stem: "A pregnant woman at 38 weeks gestation has BP 164/110 mmHg, severe frontal headache, and epigastric pain. What is the priority nursing action?",
-        options: [
-            "Administer prescribed magnesium sulfate loading dose and monitor BP/FHR/reflexes",
-            "Encourage ambulation to promote labour progression",
-            "Give oral paracetamol and discharge home for 24 hours",
-            "Restrict all oral and IV fluids completely",
-        ],
-        correctIndex: 0,
-        rationale: "Severe pre-eclampsia/eclampsia risk requires seizure prophylaxis with magnesium sulfate, blood pressure control, and close maternal-fetal monitoring.",
-    },
-    {
-        id: "b2",
-        stem: "In WHO partograph monitoring during active labour, cervical dilatation crosses the Alert Line. What should the midwife do first?",
-        options: [
-            "Assess uterine contractions, membranes, and fetal heart rate and prepare for close review/referral",
-            "Immediately rupture membranes artificially without assessment",
-            "Stop plotting cervical dilatation until second stage",
-            "Administer high-dose oxytocin bolus immediately",
-        ],
-        correctIndex: 0,
-        rationale: "Crossing the Alert Line signals progress slower than 1 cm/hr; assess contractions, liquor, and FHR and ensure timely obstetric/referral readiness.",
-    },
-    {
-        id: "b3",
-        stem: "A patient on haloperidol develops acute torticollis, oculogyric crisis, and muscle rigidity. Which medication is indicated?",
-        options: [
-            "Benztropine or biperiden (anticholinergic) as ordered",
-            "Increase the haloperidol dose immediately",
-            "Administer insulin subcutaneously",
-            "Give oral warfarin",
-        ],
-        correctIndex: 0,
-        rationale: "Acute dystonia is an extrapyramidal reaction to antipsychotics and responds rapidly to anticholinergic therapy such as benztropine or biperiden.",
-    },
-    {
-        id: "b4",
-        stem: "Under IMNCI classification, a 14-month-old child with diarrhoea has sunken eyes, drinks eagerly/thirsty, and skin pinch goes back slowly. Which treatment plan applies?",
-        options: [
-            "Plan B — ORS in clinic over 4 hours with reassessment",
-            "Plan A — home care only without ORS",
-            "Plan C — immediate referral only with zero fluids",
-            "Routine measles vaccine only",
-        ],
-        correctIndex: 0,
-        rationale: "Two or more signs of Some Dehydration (sunken eyes, restless/thirsty, slow skin pinch) call for IMNCI Plan B supervised ORS therapy.",
-    },
-    {
-        id: "b5",
-        stem: "Which formula calculates IV drop rate in drops per minute (gtt/min)?",
-        options: [
-            "(Total Volume in mL × Drop Factor) ÷ (Time in hours × 60)",
-            "(Time in hours × Drop Factor) ÷ Total Volume in mL",
-            "Total Volume in mL ÷ Time in minutes",
-            "Weight in kg × Drop Factor ÷ 24",
-        ],
-        correctIndex: 0,
-        rationale: "Drops per minute equals total volume (mL) multiplied by tubing drop factor (gtt/mL), divided by total infusion time in minutes (hours × 60).",
-    },
-    {
-        id: "b6",
-        stem: "Which Act of Parliament establishes the Nursing and Midwifery Council (N&MC) of Ghana to index students and regulate licensure?",
-        options: [
-            "Health Professions Regulatory Bodies Act, 2013 (Act 857)",
-            "Mental Health Act, 2012 (Act 846)",
-            "Children's Act, 1998 (Act 560)",
-            "National Health Insurance Act, 2012 (Act 852)",
-        ],
-        correctIndex: 0,
-        rationale: "Part Three of the Health Professions Regulatory Bodies Act, 2013 (Act 857) governs the Nursing and Midwifery Council of Ghana.",
-    },
-    {
-        id: "b7",
-        stem: "During Active Management of the Third Stage of Labour (AMTSL), when is Oxytocin 10 IU IM administered?",
-        options: [
-            "Within 1 minute of delivery of the baby after ruling out a second twin",
-            "Immediately when the fetal head crowns",
-            "30 minutes after delivery of the placenta",
-            "Only if postpartum bleeding exceeds 1,000 mL",
-        ],
-        correctIndex: 0,
-        rationale: "Administering Oxytocin 10 IU IM within 1 minute of birth (after confirming no undiagnosed twin) promotes prompt uterine contraction and prevents PPH.",
-    },
-    {
-        id: "b8",
-        stem: "A patient receiving Magnesium Sulfate has a respiratory rate of 10 breaths/min and absent patellar reflexes. Which antidote is required immediately?",
-        options: [
-            "10% Calcium Gluconate 10 mL IV slowly",
-            "Naloxone 0.4 mg IV push",
-            "Protamine Sulfate 50 mg IV",
-            "Vitamin K1 10 mg IM",
-        ],
-        correctIndex: 0,
-        rationale: "Calcium gluconate directly antagonizes magnesium at the neuromuscular junction and reverses MgSO4-induced respiratory depression.",
-    },
-    {
-        id: "b9",
-        stem: "In Ghana EPI cold-chain management, which storage temperature range is required for routine vaccines at the health facility level?",
-        options: [
-            "+2°C to +8°C",
-            "-20°C to -10°C for all vaccines",
-            "+15°C to +25°C",
-            "0°C to +2°C",
-        ],
-        correctIndex: 0,
-        rationale: "Routine EPI vaccines must be maintained between +2°C and +8°C; freezing destroys freeze-sensitive vaccines such as Pentavalent, PCV-13, Td, and IPV.",
-    },
-    {
-        id: "b10",
-        stem: "What is the first priority nursing intervention for a patient presenting with Diabetic Ketoacidosis (DKA) and BP 88/54 mmHg?",
-        options: [
-            "Initiate rapid IV 0.9% Normal Saline fluid resuscitation and verify serum potassium before insulin",
-            "Give 20 units of Regular Insulin IV bolus immediately",
-            "Administer subcutaneous long-acting insulin glargine",
-            "Restrict fluids until blood glucose normalizes",
-        ],
-        correctIndex: 0,
-        rationale: "Isotonic crystalloid resuscitation restores intravascular volume and renal perfusion first; potassium must be >= 3.3 mmol/L before starting insulin.",
-    },
-]
+interface IndividualRank {
+    rank: number
+    user_id: string
+    name: string
+    program: string
+    level: number
+    total_xp: number
+    sprints: number
+    avg_accuracy: number
+    duel_wins: number
+    rating: number
+    is_current_user: boolean
+}
 
-function getNextFridayBlitzCountdown(): { isLive: boolean; label: string } {
-    const now = new Date()
-    const day = now.getDay()
-    const hour = now.getHours()
-    const mins = now.getMinutes()
+interface DuelPlayerState {
+    user_id: string
+    name: string
+    program: string
+    level: number
+    q_index: number
+    score: number
+    correct: number
+    streak: number
+    finished: boolean
+}
 
-    if (day === 5 && hour === 20) {
-        return { isLive: true, label: `LIVE NOW • ${60 - mins} min left in Weekly National Mock Challenge` }
-    }
+interface ActiveMatch {
+    match_id: string
+    questions: BlitzQuestion[]
+    players: Record<string, DuelPlayerState>
+}
 
-    const daysUntilFriday = (5 - day + 7) % 7 || (hour >= 21 ? 7 : 0)
-    const next = new Date(now)
-    next.setDate(now.getDate() + daysUntilFriday)
-    next.setHours(20, 0, 0, 0)
+const QUESTION_SECONDS = 18
 
-    const diffMs = Math.max(0, next.getTime() - now.getTime())
-    const totalHrs = Math.floor(diffMs / (1000 * 60 * 60))
-    const d = Math.floor(totalHrs / 24)
-    const h = totalHrs % 24
-    const m = Math.floor((diffMs / (1000 * 60)) % 60)
-
-    return {
-        isLive: false,
-        label: `Next National Mock: Friday 8:00 PM (${d}d ${h}h ${m}m)`,
+function playTone(freq: number, duration = 0.12, type: OscillatorType = "sine") {
+    try {
+        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+        const ctx = new AudioCtx()
+        const osc = ctx.createOscillator()
+        const gain = ctx.createGain()
+        osc.type = type
+        osc.frequency.value = freq
+        gain.gain.setValueAtTime(0.08, ctx.currentTime)
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration)
+        osc.connect(gain)
+        gain.connect(ctx.destination)
+        osc.start()
+        osc.stop(ctx.currentTime + duration)
+    } catch {
+        // Ignore audio errors
     }
 }
 
 export default function FridayNmcBlitz() {
     const { user } = useAuth()
-    const [countdown, setCountdown] = useState(() => getNextFridayBlitzCountdown())
-    const { data: liveBoardData, isLoading: liveBoardLoading } = useQuery({
-        queryKey: ["blitz-live-individuals", user?.program || "GENERAL", String(user?.level || "100")],
-        queryFn: async () => {
-            const res = await api.get("/academics/leaderboard/", {
-                params: {
-                    program: user?.program || "GENERAL",
-                    level: String(user?.level || "100"),
-                },
-            })
-            return res.data
-        },
-        retry: 1,
-    })
-    const liveIndividuals: Array<{
-        rank: number
-        name: string
-        average_score: number
-        total_quizzes: number
-        is_current_user: boolean
-    }> = (liveBoardData?.leaderboard || []).map((item: { rank: number; name: string; average_score: number; total_quizzes: number; is_current_user: boolean }) => {
-        const parts = (item.name || "").trim().split(/\s+/).filter(Boolean)
-        const masked = parts.length <= 1 ? (parts[0] || "Student") : `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.`
-        return { ...item, name: masked }
-    })
-    const [selectedCampus, setSelectedCampus] = useState<string>(() => {
-        return localStorage.getItem("nursify_campus_choice") || "Holy Family NMTC, Berekum"
-    })
-    const [leagueTab, setLeagueTab] = useState<"colleges" | "individuals">("colleges")
-    const [regionFilter, setRegionFilter] = useState<string>("ALL")
-    const [schoolPickerOpen, setSchoolPickerOpen] = useState(false)
-    const [schoolQuery, setSchoolQuery] = useState("")
-    const [showAllStandings, setShowAllStandings] = useState(false)
-    const [blitzActive, setBlitzActive] = useState(false)
-    const [qIndex, setQIndex] = useState(0)
-    const [selectedOpt, setSelectedOpt] = useState<number | null>(null)
-    const [correctCount, setCorrectCount] = useState(0)
-    const [campusBonus, setCampusBonus] = useState<Record<string, number>>({})
-    const [copiedShare, setCopiedShare] = useState(false)
+    const [arenaSection, setArenaSection] = useState<"daily247" | "fridayOnly">("daily247")
+    const [soundOn, setSoundOn] = useState(true)
 
-    useEffect(() => {
-        const id = window.setInterval(() => setCountdown(getNextFridayBlitzCountdown()), 30000)
-        return () => window.clearInterval(id)
+    const [loadingLobby, setLoadingLobby] = useState(true)
+    const [isReady, setIsReady] = useState(false)
+    const [togglingReady, setTogglingReady] = useState(false)
+    const [openChallengers, setOpenChallengers] = useState<ReadyChallenger[]>([])
+    const [individuals, setIndividuals] = useState<IndividualRank[]>([])
+    const [colleges, setColleges] = useState<CollegeRank[]>([])
+
+    const [roomCode, setRoomCode] = useState<string>("")
+    const [joinCodeInput, setJoinCodeInput] = useState<string>("")
+    const [duelMsg, setDuelMsg] = useState<string>("")
+    const [busyDuel, setBusyDuel] = useState(false)
+
+    const [mode, setMode] = useState<"lobby" | "solo" | "duel" | "friday" | "summary">("lobby")
+    const [fridaySchool, setFridaySchool] = useState<{ name: string; region: string } | null>(null)
+    const [activeMatch, setActiveMatch] = useState<ActiveMatch | null>(null)
+    const [winnerId, setWinnerId] = useState<string | null>(null)
+    const [questions, setQuestions] = useState<BlitzQuestion[]>([])
+    const [qIndex, setQIndex] = useState(0)
+    const [timeLeft, setTimeLeft] = useState(QUESTION_SECONDS)
+    const [selectedOpt, setSelectedOpt] = useState<number | null>(null)
+    const [hiddenOptions, setHiddenOptions] = useState<number[]>([])
+    const [usedFiftyFifty, setUsedFiftyFifty] = useState(false)
+    const [usedFreeze, setUsedFreeze] = useState(false)
+    const [xpScore, setXpScore] = useState(0)
+    const [correctCount, setCorrectCount] = useState(0)
+    const [streak, setStreak] = useState(0)
+    const [bestStreak, setBestStreak] = useState(0)
+    const [startedAt, setStartedAt] = useState<number>(Date.now())
+    const [copiedToast, setCopiedToast] = useState<string>("")
+
+    const currentQ = questions[qIndex]
+    const multiplier = streak >= 5 ? 3 : streak >= 3 ? 2 : streak >= 2 ? 1.5 : 1
+
+    const flashToast = (msg: string) => {
+        setCopiedToast(msg)
+        window.setTimeout(() => setCopiedToast(""), 3000)
+    }
+
+    const startDuelClient = useCallback((match: ActiveMatch) => {
+        setActiveMatch(match)
+        setWinnerId(null)
+        setQuestions(match.questions || [])
+        setQIndex(0)
+        setTimeLeft(QUESTION_SECONDS)
+        setSelectedOpt(null)
+        setHiddenOptions([])
+        setUsedFiftyFifty(false)
+        setUsedFreeze(false)
+        setXpScore(0)
+        setCorrectCount(0)
+        setStreak(0)
+        setBestStreak(0)
+        setStartedAt(Date.now())
+        setIsReady(false)
+        setRoomCode("")
+        setMode("duel")
     }, [])
 
-    function handleCampusChange(val: string) {
-        setSelectedCampus(val)
-        localStorage.setItem("nursify_campus_choice", val)
-    }
+    const fetchLobby = useCallback(async () => {
+        try {
+            const res = await api.get("/academics/blitz/lobby/")
+            const d = res.data || {}
+            setIsReady(Boolean(d.is_ready))
+            setOpenChallengers(d.open_challengers || [])
+            setIndividuals(d.individuals || [])
+            setColleges(d.colleges || [])
 
-    const regions = ["ALL", ...Array.from(new Set(GHANA_NURSING_COLLEGES.map((c) => c.region)))]
+            if (d.active_match_id && mode === "lobby") {
+                const syncRes = await api.post("/academics/blitz/duel/", {
+                    action: "SYNC_PROGRESS",
+                    match_id: d.active_match_id,
+                })
+                if (syncRes.data?.match) startDuelClient(syncRes.data.match)
+            }
+        } catch {
+            // Keep prior state
+        } finally {
+            setLoadingLobby(false)
+        }
+    }, [mode, startDuelClient])
 
-    const standings = GHANA_NURSING_COLLEGES
-        .filter((c) => regionFilter === "ALL" || c.region === regionFilter)
-        .map((c) => ({
-            ...c,
-            score: Math.min(99, c.baseAccuracy + (campusBonus[c.college] || 0)),
-        }))
-        .sort((a, b) => b.score - a.score)
+    useEffect(() => {
+        fetchLobby()
+        const interval = window.setInterval(fetchLobby, isReady || roomCode ? 3000 : 12000)
+        return () => window.clearInterval(interval)
+    }, [fetchLobby, isReady, roomCode])
 
-    const currentQ = BLITZ_DRILL_QUESTIONS[qIndex]
+    const activeMatchId = activeMatch?.match_id
+    useEffect(() => {
+        if (!activeMatchId || (mode !== "duel" && mode !== "summary")) return
+        const id = window.setInterval(async () => {
+            try {
+                const res = await api.post("/academics/blitz/duel/", {
+                    action: "SYNC_PROGRESS",
+                    match_id: activeMatchId,
+                })
+                if (res.data?.match) setActiveMatch(res.data.match)
+                if (res.data?.winner_id !== undefined) setWinnerId(res.data.winner_id ? String(res.data.winner_id) : null)
+            } catch {
+                // Ignore
+            }
+        }, 2500)
+        return () => window.clearInterval(id)
+    }, [activeMatchId, mode])
 
-    function handleAnswerBlitz(idx: number) {
-        if (selectedOpt !== null) return
-        setSelectedOpt(idx)
-        if (idx === currentQ.correctIndex) {
-            setCorrectCount((prev) => prev + 1)
-            setCampusBonus((prev) => ({
-                ...prev,
-                [selectedCampus]: (prev[selectedCampus] || 0) + 1,
-            }))
+    useEffect(() => {
+        if ((mode !== "solo" && mode !== "duel" && mode !== "friday") || !currentQ || selectedOpt !== null) return
+        const timer = window.setInterval(() => {
+            setTimeLeft((prev) => {
+                if (prev <= 1) {
+                    setSelectedOpt(-1)
+                    setStreak(0)
+                    if (soundOn) playTone(210, 0.2, "sawtooth")
+                    return 0
+                }
+                return prev - 1
+            })
+        }, 1000)
+        return () => window.clearInterval(timer)
+    }, [mode, currentQ, selectedOpt, soundOn])
+
+    async function handleToggleReady() {
+        setTogglingReady(true)
+        setDuelMsg("")
+        try {
+            const res = await api.post("/academics/blitz/duel/", { action: "TOGGLE_READY", ready: !isReady })
+            setIsReady(Boolean(res.data?.is_ready))
+        } catch {
+            setDuelMsg("Unable to update 1v1 status right now.")
+        } finally {
+            setTogglingReady(false)
         }
     }
 
-    function nextBlitzQuestion() {
-        if (qIndex + 1 < BLITZ_DRILL_QUESTIONS.length) {
+    async function handleCreateFriendRoom() {
+        setBusyDuel(true)
+        setDuelMsg("")
+        try {
+            const res = await api.post("/academics/blitz/duel/", { action: "CREATE_ROOM" })
+            if (res.data?.room_code) setRoomCode(res.data.room_code)
+        } catch {
+            setDuelMsg("Could not create duel room.")
+        } finally {
+            setBusyDuel(false)
+        }
+    }
+
+    async function handleJoinFriendRoom() {
+        if (!joinCodeInput.trim()) return
+        setBusyDuel(true)
+        setDuelMsg("")
+        try {
+            const res = await api.post("/academics/blitz/duel/", {
+                action: "JOIN_ROOM",
+                room_code: joinCodeInput.trim().toUpperCase(),
+            })
+            if (res.data?.match) startDuelClient(res.data.match)
+        } catch (err: unknown) {
+            const msg = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail
+            setDuelMsg(msg || "Room code not found or already started.")
+        } finally {
+            setBusyDuel(false)
+        }
+    }
+
+    async function handleAcceptOpenDuel(opponentId: string) {
+        setBusyDuel(true)
+        setDuelMsg("")
+        try {
+            const res = await api.post("/academics/blitz/duel/", { action: "ACCEPT_OPEN", opponent_id: opponentId })
+            if (res.data?.match) startDuelClient(res.data.match)
+        } catch (err: unknown) {
+            const msg = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail
+            setDuelMsg(msg || "Challenger is no longer available.")
+            fetchLobby()
+        } finally {
+            setBusyDuel(false)
+        }
+    }
+
+    async function startQuestionRun(runMode: "solo" | "friday", school?: { name: string; region: string }) {
+        setBusyDuel(true)
+        setDuelMsg("")
+        try {
+            const count = runMode === "friday" ? 20 : 15
+            const res = await api.get("/academics/blitz/questions/", { params: { count } })
+            const list: BlitzQuestion[] = res.data?.questions || []
+            if (list.length === 0) {
+                setDuelMsg("No questions available right now.")
+                return
+            }
+            setFridaySchool(school || null)
+            setActiveMatch(null)
+            setWinnerId(null)
+            setQuestions(list)
+            setQIndex(0)
+            setTimeLeft(QUESTION_SECONDS)
+            setSelectedOpt(null)
+            setHiddenOptions([])
+            setUsedFiftyFifty(false)
+            setUsedFreeze(false)
+            setXpScore(0)
+            setCorrectCount(0)
+            setStreak(0)
+            setBestStreak(0)
+            setStartedAt(Date.now())
+            setMode(runMode)
+        } catch {
+            setDuelMsg("Could not load N&MC Blitz questions.")
+        } finally {
+            setBusyDuel(false)
+        }
+    }
+
+    function useFiftyFifty() {
+        if (usedFiftyFifty || selectedOpt !== null || !currentQ) return
+        const wrong = currentQ.options.map((_, i) => i).filter((i) => i !== currentQ.correctIndex)
+        setHiddenOptions(wrong.sort(() => Math.random() - 0.5).slice(0, 2))
+        setUsedFiftyFifty(true)
+        if (soundOn) playTone(520, 0.09)
+    }
+
+    function useTimeFreeze() {
+        if (usedFreeze || selectedOpt !== null) return
+        setTimeLeft((prev) => prev + 10)
+        setUsedFreeze(true)
+        if (soundOn) playTone(660, 0.12)
+    }
+
+    async function handleSelectAnswer(idx: number) {
+        if (selectedOpt !== null || !currentQ) return
+        setSelectedOpt(idx)
+        const isCorrect = idx === currentQ.correctIndex
+        let nextXp = xpScore
+        let nextCorrect = correctCount
+        let nextStreak = 0
+
+        if (isCorrect) {
+            nextStreak = streak + 1
+            const mult = nextStreak >= 5 ? 3 : nextStreak >= 3 ? 2 : nextStreak >= 2 ? 1.5 : 1
+            const earned = Math.round((100 + Math.max(0, timeLeft * 3)) * mult)
+            nextXp = xpScore + earned
+            nextCorrect = correctCount + 1
+            setXpScore(nextXp)
+            setCorrectCount(nextCorrect)
+            setStreak(nextStreak)
+            setBestStreak((b) => Math.max(b, nextStreak))
+            if (soundOn) playTone(740, 0.14)
+        } else {
+            setStreak(0)
+            if (soundOn) playTone(200, 0.2, "sawtooth")
+        }
+
+        if (mode === "duel" && activeMatch) {
+            try {
+                const res = await api.post("/academics/blitz/duel/", {
+                    action: "SYNC_PROGRESS",
+                    match_id: activeMatch.match_id,
+                    q_index: qIndex + 1,
+                    score: nextXp,
+                    correct: nextCorrect,
+                    streak: nextStreak,
+                })
+                if (res.data?.match) setActiveMatch(res.data.match)
+            } catch {
+                // Ignore
+            }
+        }
+    }
+
+    async function handleNextQuestion() {
+        if (qIndex + 1 < questions.length) {
             setQIndex((prev) => prev + 1)
             setSelectedOpt(null)
-        } else {
-            setBlitzActive(false)
+            setHiddenOptions([])
+            setTimeLeft(QUESTION_SECONDS)
+            return
+        }
+
+        const elapsed = Math.max(5, Math.round((Date.now() - startedAt) / 1000))
+        if (mode === "solo" || mode === "friday") {
+            try {
+                await api.post("/academics/blitz/submit/", {
+                    xp_score: xpScore,
+                    correct_count: correctCount,
+                    total_questions: questions.length,
+                    seconds_taken: elapsed,
+                    college_name: fridaySchool?.name || "",
+                    region: fridaySchool?.region || "",
+                })
+            } catch {
+                // Ignore
+            }
+            setMode("summary")
+            fetchLobby()
+        } else if (mode === "duel" && activeMatch) {
+            try {
+                const res = await api.post("/academics/blitz/duel/", {
+                    action: "SYNC_PROGRESS",
+                    match_id: activeMatch.match_id,
+                    q_index: questions.length,
+                    score: xpScore,
+                    correct: correctCount,
+                    streak,
+                    finished: true,
+                    seconds_taken: elapsed,
+                })
+                if (res.data?.match) setActiveMatch(res.data.match)
+                if (res.data?.winner_id !== undefined) setWinnerId(res.data.winner_id ? String(res.data.winner_id) : null)
+            } catch {
+                // Ignore
+            }
+            setMode("summary")
+            fetchLobby()
         }
     }
 
-    function shareCampusChallenge() {
-        const rankIdx = standings.findIndex((s) => s.college === selectedCampus)
-        const rankLabel = rankIdx >= 0 ? `#${rankIdx + 1}` : "Top 10"
-        const shareText =
-            `Inter-College N&MC League on NursifyGH: ${selectedCampus} is currently ranked ${rankLabel} nationwide! ` +
-            `I just scored ${correctCount}/${BLITZ_DRILL_QUESTIONS.length} in the National Mock Challenge. ` +
-            `Join and represent our school: [https://nursifygh.vercel.app](https://nursifygh.vercel.app)`
-        if (navigator.clipboard) {
-            navigator.clipboard.writeText(shareText).catch(() => {})
+    async function exitToLobby() {
+        if (activeMatch) {
+            api.post("/academics/blitz/duel/", { action: "LEAVE_MATCH" }).catch(() => {})
         }
-        setCopiedShare(true)
-        window.setTimeout(() => setCopiedShare(false), 3000)
+        setActiveMatch(null)
+        setMode("lobby")
+        fetchLobby()
+    }
+
+    const opponentState: DuelPlayerState | null = useMemo(() => {
+        if (!activeMatch || !user) return null
+        return Object.values(activeMatch.players || {}).find((p) => String(p.user_id) !== String(user.id)) || null
+    }, [activeMatch, user])
+
+    function shareWhatsApp(text: string) {
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer")
+    }
+
+    if ((mode === "solo" || mode === "duel" || mode === "friday") && currentQ) {
+        return (
+            <div className="space-y-4">
+                {mode === "duel" && opponentState && (
+                    <div className="rounded-2xl bg-slate-900 text-white p-4 shadow-lg border border-slate-700 space-y-2.5">
+                        <div className="flex items-center justify-between text-xs font-extrabold">
+                            <span className="text-emerald-400">YOU • {xpScore} XP (Q{Math.min(qIndex + 1, questions.length)}/{questions.length})</span>
+                            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px]">LIVE 1V1</span>
+                            <span className="text-sky-300">{opponentState.name} • {opponentState.score} XP (Q{opponentState.q_index}/{questions.length})</span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2">
+                            <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
+                                <div className="h-full bg-emerald-400 transition-all" style={{ width: `${Math.min(100, ((qIndex + (selectedOpt !== null ? 1 : 0)) / questions.length) * 100)}%` }} />
+                            </div>
+                            <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
+                                <div className="h-full bg-sky-400 transition-all" style={{ width: `${Math.min(100, (opponentState.q_index / questions.length) * 100)}%` }} />
+                            </div>
+                        </div>
+                    </div>
+                )}
+
+                {mode === "friday" && fridaySchool && (
+                    <div className="rounded-xl bg-emerald-950 text-emerald-100 px-4 py-2.5 text-xs font-extrabold flex items-center justify-between">
+                        <span>🏆 FRIDAY INTER-SCHOOL SHOWDOWN</span>
+                        <span>{fridaySchool.name}</span>
+                    </div>
+                )}
+
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                            <span className="rounded-lg bg-slate-900 text-white px-2.5 py-1 text-xs font-black">Q{qIndex + 1}/{questions.length}</span>
+                            {currentQ.course_code && (
+                                <span className="rounded-lg bg-brand-50 text-brand-800 border border-brand-200 px-2 py-1 text-[11px] font-bold">{currentQ.course_code}</span>
+                            )}
+                            {streak >= 2 && (
+                                <span className="rounded-lg bg-amber-100 text-amber-900 px-2 py-1 text-xs font-black">🔥 {streak} ({multiplier}x)</span>
+                            )}
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <span className="text-xs font-black text-brand-700">{xpScore} XP</span>
+                            <span className={`rounded-full px-3 py-1 text-xs font-black ${timeLeft <= 5 ? "bg-rose-100 text-rose-700 animate-pulse" : "bg-slate-100 text-slate-800"}`}>
+                                ⏱ {timeLeft}s
+                            </span>
+                            <button type="button" onClick={() => setSoundOn((s) => !s)} className="rounded-lg border border-slate-200 px-2 py-1 text-xs">
+                                {soundOn ? "🔊" : "🔇"}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                        <button type="button" disabled={usedFiftyFifty || selectedOpt !== null} onClick={useFiftyFifty} className="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-extrabold text-indigo-800 disabled:opacity-40">
+                            ✂️ 50/50 {usedFiftyFifty ? "(Used)" : ""}
+                        </button>
+                        <button type="button" disabled={usedFreeze || selectedOpt !== null} onClick={useTimeFreeze} className="rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-extrabold text-sky-800 disabled:opacity-40">
+                            ❄️ +10s Freeze {usedFreeze ? "(Used)" : ""}
+                        </button>
+                    </div>
+
+                    <p className="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">{currentQ.stem}</p>
+
+                    <div className="space-y-2.5">
+                        {currentQ.options.map((opt, idx) => {
+                            if (hiddenOptions.includes(idx)) return null
+                            const answered = selectedOpt !== null
+                            const isRight = idx === currentQ.correctIndex
+                            const isPicked = idx === selectedOpt
+                            let style = "border-slate-200 bg-white hover:border-brand-400 text-slate-800"
+                            if (answered) {
+                                if (isRight) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold"
+                                else if (isPicked) style = "border-rose-500 bg-rose-50 text-rose-950"
+                                else style = "border-slate-100 bg-slate-50 text-slate-400"
+                            }
+                            return (
+                                <button key={idx} type="button" disabled={answered} onClick={() => handleSelectAnswer(idx)} className={`w-full text-left rounded-xl border p-3.5 text-xs sm:text-sm transition-all flex items-start gap-2.5 ${style}`}>
+                                    <span className="font-black shrink-0">{String.fromCharCode(65 + idx)}.</span>
+                                    <span>{opt}</span>
+                                </button>
+                            )
+                        })}
+                    </div>
+
+                    {selectedOpt !== null && (
+                        <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-3">
+                            <p className="text-xs text-slate-700 leading-relaxed">
+                                <span className="font-extrabold text-slate-900">Clinical Pearl: </span>
+                                {currentQ.rationale}
+                            </p>
+                            <button type="button" onClick={handleNextQuestion} className="w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs sm:text-sm py-3">
+                                {qIndex + 1 < questions.length ? "Next Question →" : "Finish & Claim XP 🏆"}
+                            </button>
+                        </div>
+                    )}
+                </div>
+            </div>
+        )
+    }
+
+    if (mode === "summary") {
+        const oppFinished = opponentState ? opponentState.finished : true
+        const iWon = Boolean(activeMatch && oppFinished && winnerId && String(winnerId) === String(user?.id))
+        const isDraw = activeMatch && oppFinished && winnerId === null
+        return (
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm space-y-5">
+                <div className="text-4xl">{activeMatch ? (!oppFinished ? "⏳" : iWon ? "🏆" : isDraw ? "🤝" : "⚔️") : "⚡"}</div>
+                <div className="space-y-1">
+                    <h3 className="text-xl font-black text-slate-900">
+                        {activeMatch
+                            ? !oppFinished
+                                ? `Waiting for ${opponentState?.name || "opponent"} to finish...`
+                                : iWon
+                                ? "1v1 Victory! (+150 Bonus XP)"
+                                : isDraw
+                                ? "Dead Heat Draw!"
+                                : `${opponentState?.name || "Opponent"} Won This Round`
+                            : fridaySchool
+                            ? `${fridaySchool.name} Points Recorded!`
+                            : "Clinical Lightning Sprint Complete!"}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-500 font-semibold">
+                        You answered {correctCount}/{questions.length} correctly • Best Streak: 🔥 {bestStreak}
+                    </p>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-md mx-auto">
+                    <div className="rounded-xl bg-brand-50 border border-brand-200 p-3">
+                        <p className="text-[10px] font-extrabold uppercase text-brand-700">Your Blitz XP</p>
+                        <p className="text-lg font-black text-brand-950">{xpScore + (iWon ? 150 : 0)}</p>
+                    </div>
+                    <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                        <p className="text-[10px] font-extrabold uppercase text-slate-500">Accuracy</p>
+                        <p className="text-lg font-black text-slate-900">{Math.round((correctCount / Math.max(1, questions.length)) * 100)}%</p>
+                    </div>
+                    {opponentState && (
+                        <div className="rounded-xl bg-sky-50 border border-sky-200 p-3 col-span-2 sm:col-span-1">
+                            <p className="text-[10px] font-extrabold uppercase text-sky-700">{opponentState.name}</p>
+                            <p className="text-lg font-black text-sky-950">{opponentState.score} XP</p>
+                        </div>
+                    )}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button
+                        type="button"
+                        onClick={() =>
+                            shareWhatsApp(
+                                `⚡ I just scored ${xpScore} XP (${correctCount}/${questions.length}) in the NursifyGH N&MC Blitz Arena! Think you can beat me in a live 1v1 clinical duel? Join now: https://nursifygh.vercel.app/leaderboard?blitz=1`
+                            )
+                        }
+                        className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-3"
+                    >
+                        📲 Challenge Classmates on WhatsApp
+                    </button>
+                    <button type="button" onClick={exitToLobby} className="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-extrabold text-xs px-4 py-3">
+                        Back to Arena Lobby
+                    </button>
+                </div>
+            </div>
+        )
     }
 
     return (
-        <section className="space-y-5">
-            {/* Inter-College N&MC League & Weekly National Mock Challenge */}
-            <div className="rounded-2xl border border-brand-200 bg-gradient-to-r from-slate-900 via-slate-800 to-teal-900 p-6 text-white shadow-lg space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                    <div className="space-y-1.5 max-w-xl">
-                        <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold tracking-wide text-teal-300">
-                            <span className={`h-2 w-2 rounded-full ${countdown.isLive ? "bg-emerald-400 animate-ping" : "bg-amber-400"}`} />
-                            <span>{countdown.label}</span>
-                        </div>
-                        <h2 className="text-xl sm:text-2xl font-black tracking-tight">
-                            Inter-College N&amp;MC League &amp; Weekly National Mock
-                        </h2>
-                        <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-                            Represent your Health Training Institution across all 16 regions, complete the 10-question National Mock sprint, and climb the College vs. College standings.
-                        </p>
-                    </div>
+        <div className="space-y-4">
+            {copiedToast && (
+                <div className="rounded-xl bg-emerald-900 text-white text-xs font-bold px-4 py-2.5 text-center shadow-md">{copiedToast}</div>
+            )}
 
-                    <div className="flex flex-wrap items-center gap-2">
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setBlitzActive((prev) => !prev)
-                                setQIndex(0)
-                                setSelectedOpt(null)
-                                setCorrectCount(0)
-                            }}
-                            className="inline-flex items-center justify-center rounded-xl bg-teal-400 px-4 py-2.5 text-sm font-black text-slate-950 shadow hover:bg-teal-300 transition"
-                        >
-                            {blitzActive ? "Close Mock Sprint" : "Start 10-Q National Mock"}
-                        </button>
-                        <button
-                            type="button"
-                            onClick={shareCampusChallenge}
-                            className="inline-flex items-center justify-center rounded-xl border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-white/20 transition"
-                        >
-                            {copiedShare ? "Copied Campus Link!" : "Share Campus Challenge"}
-                        </button>
-                    </div>
-                </div>
-
-                {blitzActive && currentQ && (
-                    <div className="rounded-xl bg-slate-950/75 border border-teal-500/30 p-4 space-y-3">
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-teal-300 font-bold">
-                            <span>Question {qIndex + 1} of {BLITZ_DRILL_QUESTIONS.length}</span>
-                            <span>Score: {correctCount}/{BLITZ_DRILL_QUESTIONS.length} • {selectedCampus}</span>
-                        </div>
-                        <p className="text-sm font-semibold text-white leading-snug">{currentQ.stem}</p>
-                        <div className="grid grid-cols-1 gap-2">
-                            {currentQ.options.map((opt, idx) => {
-                                const isChosen = selectedOpt === idx
-                                const isRight = idx === currentQ.correctIndex
-                                let style = "border-slate-700 bg-slate-900/90 text-slate-100 hover:border-teal-400"
-                                if (selectedOpt !== null) {
-                                    if (isRight) style = "border-emerald-400 bg-emerald-950/80 text-emerald-200"
-                                    else if (isChosen) style = "border-rose-400 bg-rose-950/80 text-rose-200"
-                                }
-                                return (
-                                    <button
-                                        key={opt}
-                                        type="button"
-                                        onClick={() => handleAnswerBlitz(idx)}
-                                        className={`w-full text-left rounded-lg border px-3.5 py-2.5 text-sm transition ${style}`}
-                                    >
-                                        {opt}
-                                    </button>
-                                )
-                            })}
-                        </div>
-                        {selectedOpt !== null && (
-                            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-                                <p className="text-slate-200 max-w-2xl">
-                                    <span className="font-bold text-teal-300">Rationale: </span>
-                                    {currentQ.rationale}
-                                </p>
-                                <button
-                                    type="button"
-                                    onClick={nextBlitzQuestion}
-                                    className="rounded-lg bg-teal-400 px-3 py-1.5 font-black text-slate-950 hover:bg-teal-300"
-                                >
-                                    {qIndex + 1 < BLITZ_DRILL_QUESTIONS.length ? "Next Question" : "Finish & Post Points"}
-                                </button>
-                            </div>
-                        )}
-                    </div>
-                )}
+            {/* Sub-mode Switcher: 24/7 Peer Duels & Blitz vs Friday-Only Inter-School Showdown */}
+            <div className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1.5">
+                <button
+                    type="button"
+                    onClick={() => setArenaSection("daily247")}
+                    className={`rounded-xl py-2.5 px-3 text-xs font-black transition-all ${
+                        arenaSection === "daily247" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600"
+                    }`}
+                >
+                    ⚔️ 24/7 Blitz &amp; 1v1 Duels
+                </button>
+                <button
+                    type="button"
+                    onClick={() => setArenaSection("fridayOnly")}
+                    className={`rounded-xl py-2.5 px-3 text-xs font-black transition-all ${
+                        arenaSection === "fridayOnly" ? "bg-emerald-700 text-white shadow-xs" : "text-slate-600"
+                    }`}
+                >
+                    🏆 Friday Inter-School
+                </button>
             </div>
 
-            {/* College vs. College & Individual League Standings */}
-            <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="space-y-1">
-                        <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+            {arenaSection === "fridayOnly" ? (
+                <FridayShowdownSection
+                    colleges={colleges}
+                    busy={busyDuel}
+                    onStartInterSchoolMatch={(name, region) => startQuestionRun("friday", { name, region })}
+                />
+            ) : (
+                <div className="space-y-5">
+                    <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-brand-950 to-emerald-950 text-white p-5 sm:p-6 shadow-lg space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-400/30 px-3 py-1 text-[11px] font-extrabold text-emerald-300">
+                                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+                                24/7 OPEN ARENA • {openChallengers.length + (isReady ? 1 : 0)} READY NOW
+                            </span>
                             <button
                                 type="button"
-                                onClick={() => setLeagueTab("colleges")}
-                                className={`rounded-lg px-3 py-1 text-xs font-extrabold transition ${
-                                    leagueTab === "colleges"
-                                        ? "bg-white text-brand-800 shadow-2xs"
-                                        : "text-slate-600 hover:text-slate-900"
-                                }`}
+                                onClick={() => startQuestionRun("solo")}
+                                disabled={busyDuel}
+                                className="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 shadow-sm"
                             >
-                                College vs. College ({standings.length})
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => setLeagueTab("individuals")}
-                                className={`rounded-lg px-3 py-1 text-xs font-extrabold transition ${
-                                    leagueTab === "individuals"
-                                        ? "bg-white text-brand-800 shadow-2xs"
-                                        : "text-slate-600 hover:text-slate-900"
-                                }`}
-                            >
-                                Top Individual Candidates
+                                ⚡ Play 15-Q Solo Blitz Sprint
                             </button>
                         </div>
-                        <p className="text-xs sm:text-sm text-gray-600">
-                            Select your college and answer Mock Challenge questions to raise your institution&apos;s national average.
-                        </p>
+                        <div>
+                            <h2 className="text-xl sm:text-2xl font-black tracking-tight">24/7 N&amp;MC Blitz &amp; 1v1 Peer Challenge</h2>
+                            <p className="text-xs sm:text-sm text-slate-300 mt-1">
+                                Compete all day! Turn ON your 1v1 request so any online student can accept, or generate a friend code to battle head-to-head on real N&amp;MC scenario questions.
+                            </p>
+                        </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
-                        {leagueTab === "colleges" && (
-                            <select
-                                value={regionFilter}
-                                onChange={(e) => setRegionFilter(e.target.value)}
-                                aria-label="Filter colleges by region"
-                                className="rounded-xl border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700"
+                    <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                            <div>
+                                <h3 className="text-sm sm:text-base font-black text-slate-900">⚔️ Live 1v1 Peer Challenge (All Day)</h3>
+                                <p className="text-xs text-slate-500">Turn ON Ready to appear in the lobby, or accept an online challenger below.</p>
+                            </div>
+                            <button
+                                type="button"
+                                disabled={togglingReady}
+                                onClick={handleToggleReady}
+                                className={`rounded-xl px-4 py-2.5 text-xs font-black transition-all flex items-center gap-2 ${
+                                    isReady ? "bg-emerald-600 text-white shadow-md ring-2 ring-emerald-300" : "bg-slate-900 text-white hover:bg-slate-800"
+                                }`}
                             >
-                                {regions.map((r) => (
-                                    <option key={r} value={r}>
-                                        {r === "ALL" ? "All 16 Regions" : r}
-                                    </option>
-                                ))}
-                            </select>
+                                <span className={`h-2.5 w-2.5 rounded-full ${isReady ? "bg-white animate-ping" : "bg-slate-400"}`} />
+                                {isReady ? "READY FOR 1V1 (WAITING...)" : "Turn ON 1v1 Request"}
+                            </button>
+                        </div>
+
+                        {duelMsg && (
+                            <p className="rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold px-3 py-2">{duelMsg}</p>
                         )}
 
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setSchoolQuery("")
-                                setSchoolPickerOpen(true)
-                            }}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-brand-300 bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-800 hover:bg-brand-100 transition"
-                        >
-                            <span>{selectedCampus}</span>
-                            <span className="text-brand-600 underline">Change</span>
-                        </button>
-                    </div>
-                </div>
-
-                {leagueTab === "colleges" ? (
-                    <>
-                        <div className="divide-y divide-gray-100 rounded-xl border border-gray-200 overflow-hidden">
-                            {(showAllStandings ? standings : standings.slice(0, 10)).map((row, index) => {
-                                const isMine = row.college === selectedCampus
-                                return (
-                                    <div
-                                        key={row.college}
-                                        className={`flex items-center justify-between gap-3 px-4 py-3 text-sm ${
-                                            isMine ? "bg-brand-50/70" : "bg-white"
-                                        }`}
-                                    >
-                                        <div className="flex items-center gap-3 min-w-0">
-                                            <span className="w-7 text-center font-black text-sm text-gray-600">#{index + 1}</span>
+                        <div className="space-y-2">
+                            <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                                Online Students Ready Now ({openChallengers.length})
+                            </p>
+                            {openChallengers.length === 0 ? (
+                                <div className="rounded-xl bg-slate-50 border border-dashed border-slate-200 p-4 text-center text-xs text-slate-500">
+                                    {isReady
+                                        ? "Your 1v1 request is LIVE! Stay on this screen—when another student taps Accept, your battle starts automatically."
+                                        : "No open challenger waiting right now. Turn ON your 1v1 Request above or send a Friend Code below!"}
+                                </div>
+                            ) : (
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    {openChallengers.map((ch) => (
+                                        <div key={ch.user_id} className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3 flex items-center justify-between gap-2">
                                             <div className="min-w-0">
-                                                <div className="font-bold text-gray-900 truncate flex items-center gap-2">
-                                                    <span>{row.college}</span>
-                                                    {isMine && (
-                                                        <span className="rounded bg-brand-600 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
-                                                            Your School
-                                                        </span>
-                                                    )}
-                                                </div>
-                                                <div className="text-xs text-gray-600">
-                                                    {row.region} Region • {row.activeCandidates} active candidates
-                                                </div>
+                                                <p className="text-xs sm:text-sm font-black text-slate-900 truncate">{ch.name}</p>
+                                                <p className="text-[11px] text-slate-600 font-semibold">{ch.program} • L{ch.level} • {ch.wins} {ch.wins === 1 ? "Win" : "Wins"}</p>
                                             </div>
+                                            <button type="button" disabled={busyDuel} onClick={() => handleAcceptOpenDuel(ch.user_id)} className="shrink-0 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs px-3 py-2">
+                                                Accept ⚔️
+                                            </button>
                                         </div>
-                                        <div className="shrink-0 text-right">
-                                            <div className="font-black text-brand-700">{row.score}%</div>
-                                            <div className="text-[10px] uppercase tracking-wider text-gray-400">League Avg</div>
-                                        </div>
-                                    </div>
-                                )
-                            })}
+                                    ))}
+                                </div>
+                            )}
                         </div>
 
-                        {standings.length > 10 && (
-                            <div className="flex items-center justify-between pt-1">
-                                <span className="text-xs text-gray-500">
-                                    Showing {showAllStandings ? standings.length : 10} of {standings.length} accredited colleges
-                                </span>
-                                <button
-                                    type="button"
-                                    onClick={() => setShowAllStandings((prev) => !prev)}
-                                    className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-bold text-brand-700 hover:bg-brand-50"
-                                >
-                                    {showAllStandings ? "Show Top 10 Only" : `View All ${standings.length} Colleges`}
-                                </button>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+                            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+                                <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">Challenge a Friend (Create Code)</p>
+                                {roomCode ? (
+                                    <div className="space-y-2">
+                                        <div className="flex items-center justify-between rounded-lg bg-white border border-brand-300 px-3 py-2">
+                                            <span className="font-mono font-black text-sm text-brand-800">{roomCode}</span>
+                                            <button type="button" onClick={() => { navigator.clipboard?.writeText(roomCode); flashToast(`Copied code ${roomCode}!`) }} className="text-xs font-extrabold text-brand-700 underline">
+                                                Copy
+                                            </button>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => shareWhatsApp(`⚔️ I'm challenging you to a live 1v1 N&MC Nursing Duel on NursifyGH!\n\nOpen https://nursifygh.vercel.app/leaderboard?blitz=1 and enter my Duel Code: *${roomCode}*`)}
+                                            className="w-full rounded-lg bg-emerald-600 text-white font-extrabold text-xs py-2"
+                                        >
+                                            📲 Send Code on WhatsApp
+                                        </button>
+                                    </div>
+                                ) : (
+                                    <button type="button" disabled={busyDuel} onClick={handleCreateFriendRoom} className="w-full rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs py-2.5">
+                                        Generate Friend Duel Code
+                                    </button>
+                                )}
                             </div>
-                        )}
-                    </>
-                ) : (
-                    <div className="divide-y divide-gray-100 rounded-xl border border-gray-200 overflow-hidden">
-                        {liveBoardLoading ? (
-                            <div className="p-6 text-center text-xs text-gray-500">
-                                Loading live ranked candidates...
+
+                            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+                                <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">Have a Friend&apos;s Code? Join Duel</p>
+                                <div className="flex gap-2">
+                                    <input
+                                        type="text"
+                                        value={joinCodeInput}
+                                        onChange={(e) => setJoinCodeInput(e.target.value.toUpperCase())}
+                                        placeholder="e.g. NMC-482"
+                                        maxLength={8}
+                                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-mono font-bold uppercase"
+                                    />
+                                    <button type="button" disabled={busyDuel || !joinCodeInput.trim()} onClick={handleJoinFriendRoom} className="shrink-0 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs px-3.5 py-2 disabled:opacity-40">
+                                        Battle
+                                    </button>
+                                </div>
                             </div>
-                        ) : liveIndividuals.length === 0 ? (
-                            <div className="p-6 text-center text-xs text-gray-600">
-                                No ranked candidates yet for this cohort. Complete at least 1 quiz to appear here.
+                        </div>
+                    </div>
+
+                    <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
+                        <div className="flex items-center justify-between">
+                            <h3 className="text-sm font-black text-slate-900">🏅 Top Individual Blitz Candidates</h3>
+                            <span className="text-[11px] font-semibold text-slate-400">Blitz XP + Duel Wins + Accuracy</span>
+                        </div>
+
+                        {loadingLobby ? (
+                            <p className="text-xs text-slate-500 py-4 text-center">Loading live Blitz standings...</p>
+                        ) : individuals.length === 0 ? (
+                            <div className="rounded-xl bg-slate-50 p-5 text-center text-xs text-slate-500">
+                                No Blitz runs recorded yet. Play a <strong>15-Q Solo Blitz Sprint</strong> or win a <strong>1v1 Duel</strong> to claim #1!
                             </div>
                         ) : (
-                            liveIndividuals.slice(0, 10).map((cand) => (
-                                <div
-                                    key={cand.rank}
-                                    className={`flex items-center justify-between gap-3 px-4 py-3 text-sm ${
-                                        cand.is_current_user ? "bg-brand-50/70" : "bg-white"
-                                    }`}
-                                >
-                                    <div className="flex items-center gap-3 min-w-0">
-                                        <span className="w-7 text-center font-black text-sm text-brand-700">#{cand.rank}</span>
-                                        <div className="min-w-0">
-                                            <div className="font-bold text-gray-900 truncate flex items-center gap-2">
-                                                <span>{cand.name}</span>
-                                                {cand.is_current_user && (
-                                                    <span className="rounded bg-brand-600 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
-                                                        You
-                                                    </span>
-                                                )}
-                                            </div>
-                                            <div className="text-xs text-gray-600">
-                                                {cand.total_quizzes} {cand.total_quizzes === 1 ? "quiz" : "quizzes"} completed
+                            <div className="divide-y divide-slate-100">
+                                {individuals.map((row) => (
+                                    <div key={row.user_id} className={`py-3 flex items-center justify-between gap-3 ${row.is_current_user ? "bg-brand-50/50 -mx-2 px-2 rounded-xl" : ""}`}>
+                                        <div className="flex items-center gap-3 min-w-0">
+                                            <span className="w-6 text-center font-black text-xs text-brand-700">#{row.rank}</span>
+                                            <div className="min-w-0">
+                                                <p className="text-xs sm:text-sm font-extrabold text-slate-900 truncate">
+                                                    {row.name} {row.is_current_user && <span className="ml-1 rounded bg-brand-600 text-white px-1.5 py-0.5 text-[10px]">YOU</span>}
+                                                </p>
+                                                <p className="text-[11px] text-slate-500">{row.program} L{row.level} • {row.avg_accuracy}% acc • {row.duel_wins}W</p>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div className="shrink-0 text-right">
-                                        <div className="font-black text-brand-700">{cand.average_score}%</div>
-                                        <div className="text-[10px] uppercase tracking-wider text-gray-500">
-                                            Avg Score
+                                        <div className="text-right shrink-0">
+                                            <p className="text-xs sm:text-sm font-black text-brand-700">{row.total_xp} XP</p>
+                                            <p className="text-[10px] text-slate-400">{row.sprints} {row.sprints === 1 ? "match" : "matches"}</p>
                                         </div>
                                     </div>
-                                </div>
-                            ))
+                                ))}
+                            </div>
                         )}
                     </div>
-                )}
-
-                {/* Searchable Region-Grouped School Picker Modal */}
-                {schoolPickerOpen && (
-                    <div
-                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-                        onClick={() => setSchoolPickerOpen(false)}
-                    >
-                        <div
-                            className="w-full max-w-lg rounded-2xl border border-gray-200 bg-white shadow-2xl overflow-hidden flex flex-col max-h-[82vh]"
-                            onClick={(e) => e.stopPropagation()}
-                        >
-                            <div className="flex items-center justify-between border-b border-gray-100 bg-brand-900 px-5 py-3.5 text-white">
-                                <div>
-                                    <p className="text-[11px] font-bold uppercase tracking-wider text-brand-200">
-                                        All 16 Regions • {GHANA_NURSING_COLLEGES.length} Health Training Institutions
-                                    </p>
-                                    <h4 className="text-base font-extrabold !text-white">Select Your Institution</h4>
-                                </div>
-                                <button
-                                    type="button"
-                                    onClick={() => setSchoolPickerOpen(false)}
-                                    className="rounded-lg bg-white/15 px-2.5 py-1 text-xs font-bold text-white hover:bg-white/25"
-                                >
-                                    Close
-                                </button>
-                            </div>
-                            <div className="p-3.5 border-b border-gray-100 bg-slate-50">
-                                <input
-                                    type="text"
-                                    value={schoolQuery}
-                                    onChange={(e) => setSchoolQuery(e.target.value)}
-                                    placeholder="Type college name or region (e.g. Yamfo, Berekum, Kintampo, Kumasi, Tamale)..."
-                                    autoFocus
-                                    className="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2 text-sm text-gray-900 focus:border-brand-600 focus:outline-none"
-                                />
-                            </div>
-                            <div className="flex-1 overflow-y-auto divide-y divide-gray-100">
-                                {GHANA_NURSING_COLLEGES.filter((c) => {
-                                    const q = schoolQuery.trim().toLowerCase()
-                                    return !q || c.college.toLowerCase().includes(q) || c.region.toLowerCase().includes(q)
-                                }).map((c) => {
-                                    const active = c.college === selectedCampus
-                                    return (
-                                        <button
-                                            key={c.college}
-                                            type="button"
-                                            onClick={() => {
-                                                handleCampusChange(c.college)
-                                                setSchoolPickerOpen(false)
-                                            }}
-                                            className={`w-full flex items-center justify-between px-4 py-3 text-left transition ${
-                                                active ? "bg-brand-50 text-brand-900" : "hover:bg-gray-50 text-gray-900"
-                                            }`}
-                                        >
-                                            <div>
-                                                <div className="text-sm font-bold">{c.college}</div>
-                                                <div className="text-xs text-gray-500">{c.region} Region • {c.activeCandidates} active students</div>
-                                            </div>
-                                            {active && (
-                                                <span className="rounded-full bg-brand-700 px-2.5 py-0.5 text-[11px] font-bold text-white">
-                                                    Selected
-                                                </span>
-                                            )}
-                                        </button>
-                                    )
-                                })}
-                            </div>
-                        </div>
-                    </div>
-                )}
-            </div>
-        </section>
+                </div>
+            )}
+        </div>
     )
 }

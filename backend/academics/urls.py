@@ -1,5 +1,11 @@
 from django.urls import path
 
+from .blitz_arena import (
+    BlitzDuelActionView,
+    BlitzLobbyView,
+    BlitzSprintQuestionsView,
+    BlitzSprintSubmitView,
+)
 from .cases_views import (
     ClinicalCaseDetailView,
     ClinicalCaseListView,
@@ -82,5 +88,9 @@ urlpatterns = [
     path("tp-control/", TheoryPracticalControlView.as_view(), name="tp-control"),
     path("tp-admin-overview/", TheoryPracticalActivityAdminView.as_view(), name="tp-admin-overview"),
     path("study-suite-sync/", StudySuiteSyncView.as_view(), name="study-suite-sync"),
+    path("blitz/lobby/", BlitzLobbyView.as_view(), name="blitz-lobby"),
+    path("blitz/questions/", BlitzSprintQuestionsView.as_view(), name="blitz-questions"),
+    path("blitz/submit/", BlitzSprintSubmitView.as_view(), name="blitz-submit"),
+    path("blitz/duel/", BlitzDuelActionView.as_view(), name="blitz-duel"),
     path("admin-command-center/", SuperAdminCommandCenterView.as_view(), name="admin-command-center"),
 ]
