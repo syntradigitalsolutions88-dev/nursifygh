@@ -12,15 +12,18 @@ from rest_framework.views import APIView
 
 from .models import NmcBlitzAttempt, Question
 
-READY_POOL_KEY = "nursify_blitz_ready_pool_v1"
+READY_INDEX_KEY = "nursify_blitz_ready_ids_v2"
+ACTIVE_MATCHES_KEY = "nursify_blitz_active_matches_v2"
 SOLO_DURATION_SECONDS = 600  # 10 minutes for Solo & Friday Showdowns
 DEFAULT_DUEL_QUESTIONS = 10
 DEFAULT_DUEL_MINUTES = 7
+DEFAULT_MAX_PLAYERS = 2
 ALLOWED_DUEL_QUESTIONS = (5, 10, 15, 20)
 ALLOWED_DUEL_MINUTES = (3, 5, 7, 10)
+ALLOWED_MAX_PLAYERS = (2, 3, 4)
 
 
-def _normalize_duel_terms(q_raw, m_raw) -> tuple[int, int]:
+def _normalize_duel_terms(q_raw, m_raw, p_raw=DEFAULT_MAX_PLAYERS) -> tuple[int, int, int]:
     try:
         q = int(q_raw)
     except (TypeError, ValueError):
@@ -35,7 +38,14 @@ def _normalize_duel_terms(q_raw, m_raw) -> tuple[int, int]:
     if m not in ALLOWED_DUEL_MINUTES:
         m = DEFAULT_DUEL_MINUTES
 
-    return q, m
+    try:
+        p = int(p_raw)
+    except (TypeError, ValueError):
+        p = DEFAULT_MAX_PLAYERS
+    if p not in ALLOWED_MAX_PLAYERS:
+        p = DEFAULT_MAX_PLAYERS
+
+    return q, m, p
 
 
 def _mask_name(full_name: str) -> str:
@@ -121,31 +131,76 @@ def _pick_blitz_questions(program: str, level: int, count: int = 15, focus: str 
     return out
 
 
-def _clean_ready_pool() -> dict:
+def _set_user_ready(uid_str: str, info: dict | None) -> None:
+    ids = set(cache.get(READY_INDEX_KEY) or [])
+    if info is None:
+        cache.delete(f"nursify_blitz_ready_u_{uid_str}")
+        ids.discard(uid_str)
+    else:
+        info["updated_at"] = time.time()
+        cache.set(f"nursify_blitz_ready_u_{uid_str}", info, timeout=120)
+        ids.add(uid_str)
+    cache.set(READY_INDEX_KEY, list(ids), timeout=3600)
+
+
+def _get_ready_pool() -> dict[str, dict]:
     now = time.time()
-    pool = cache.get(READY_POOL_KEY) or {}
-    fresh = {
-        uid: info
-        for uid, info in pool.items()
-        if isinstance(info, dict) and (now - float(info.get("updated_at", 0))) <= 120
-    }
-    if len(fresh) != len(pool):
-        cache.set(READY_POOL_KEY, fresh, timeout=3600)
+    ids = list(cache.get(READY_INDEX_KEY) or [])
+    fresh: dict[str, dict] = {}
+    valid_ids: list[str] = []
+    for uid in ids:
+        info = cache.get(f"nursify_blitz_ready_u_{uid}")
+        if isinstance(info, dict) and (now - float(info.get("updated_at", 0))) <= 120:
+            fresh[uid] = info
+            valid_ids.append(uid)
+    if len(valid_ids) != len(ids):
+        cache.set(READY_INDEX_KEY, valid_ids, timeout=3600)
     return fresh
 
 
-def _create_duel_match(
-    p1: dict,
-    p2: dict,
+def _count_active_battles() -> int:
+    match_ids = list(cache.get(ACTIVE_MATCHES_KEY) or [])
+    if not match_ids:
+        return 0
+    live_ids: list[str] = []
+    for mid in match_ids:
+        m = cache.get(f"nursify_blitz_match_{mid}")
+        if isinstance(m, dict):
+            players = list((m.get("players") or {}).values())
+            if not all(p.get("finished") for p in players):
+                live_ids.append(mid)
+    if len(live_ids) != len(match_ids):
+        cache.set(ACTIVE_MATCHES_KEY, live_ids, timeout=3600)
+    return len(live_ids)
+
+
+def _create_multi_match(
+    player_profiles: list[dict],
     question_count: int,
     duration_minutes: int,
     questions: list[dict] | None = None,
 ) -> dict:
-    q_count, d_mins = _normalize_duel_terms(question_count, duration_minutes)
-    q_list = questions if questions else _pick_blitz_questions(p1.get("program", "GENERAL"), p1.get("level", 100), count=q_count)
+    q_count, d_mins, _ = _normalize_duel_terms(question_count, duration_minutes, len(player_profiles))
+    lead = player_profiles[0]
+    q_list = questions if questions else _pick_blitz_questions(lead.get("program", "GENERAL"), lead.get("level", 100), count=q_count)
     match_id = uuid.uuid4().hex[:12]
-    p1_id = str(p1["user_id"])
-    p2_id = str(p2["user_id"])
+
+    players_map: dict[str, dict] = {}
+    for prof in player_profiles:
+        pid = str(prof["user_id"])
+        _set_user_ready(pid, None)
+        players_map[pid] = {
+            "user_id": pid,
+            "name": prof["name"],
+            "program": prof["program"],
+            "level": prof["level"],
+            "q_index": 0,
+            "score": 0,
+            "correct": 0,
+            "streak": 0,
+            "finished": False,
+            "recorded": False,
+        }
 
     match_data = {
         "match_id": match_id,
@@ -153,57 +208,56 @@ def _create_duel_match(
         "question_count": len(q_list),
         "duration_minutes": d_mins,
         "total_duration_seconds": d_mins * 60,
-        "players": {
-            p1_id: {
-                "user_id": p1_id,
-                "name": p1["name"],
-                "program": p1["program"],
-                "level": p1["level"],
-                "q_index": 0,
-                "score": 0,
-                "correct": 0,
-                "streak": 0,
-                "finished": False,
-                "recorded": False,
-            },
-            p2_id: {
-                "user_id": p2_id,
-                "name": p2["name"],
-                "program": p2["program"],
-                "level": p2["level"],
-                "q_index": 0,
-                "score": 0,
-                "correct": 0,
-                "streak": 0,
-                "finished": False,
-                "recorded": False,
-            },
-        },
+        "max_players": len(players_map),
+        "players": players_map,
         "created_at": time.time(),
     }
     cache.set(f"nursify_blitz_match_{match_id}", match_data, timeout=2700)
-    cache.set(f"nursify_blitz_user_match_{p1_id}", match_id, timeout=1800)
-    cache.set(f"nursify_blitz_user_match_{p2_id}", match_id, timeout=1800)
+    for pid in players_map:
+        cache.set(f"nursify_blitz_user_match_{pid}", match_id, timeout=1800)
+
+    active_ids = list(cache.get(ACTIVE_MATCHES_KEY) or [])
+    if match_id not in active_ids:
+        active_ids.append(match_id)
+        cache.set(ACTIVE_MATCHES_KEY, active_ids[-100:], timeout=3600)
+
     return match_data
 
 
 class BlitzLobbyView(APIView):
-    """24/7 Blitz leaderboard + live 1v1 open challengers pool + rule proposals."""
+    """24/7 Blitz leaderboard + fast cache-only (?light=1) 2–4 player concurrent lobby."""
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request):
         User = get_user_model()
         uid_str = str(request.user.id)
-        pool = _clean_ready_pool()
+        light = str(request.query_params.get("light") or "").strip().lower() in ("1", "true", "yes")
+        pool = _get_ready_pool()
 
         if uid_str in pool:
-            pool[uid_str]["updated_at"] = time.time()
-            cache.set(READY_POOL_KEY, pool, timeout=3600)
+            _set_user_ready(uid_str, pool[uid_str])
 
         active_match_id = cache.get(f"nursify_blitz_user_match_{uid_str}")
         if active_match_id and not cache.get(f"nursify_blitz_match_{active_match_id}"):
             cache.delete(f"nursify_blitz_user_match_{uid_str}")
             active_match_id = None
+
+        # Check if user is waiting inside a multi-player room
+        user_room_code = cache.get(f"nursify_blitz_user_room_{uid_str}")
+        active_room = None
+        if user_room_code:
+            room_obj = cache.get(f"nursify_blitz_room_{user_room_code}")
+            if isinstance(room_obj, dict):
+                active_room = {
+                    "code": room_obj["code"],
+                    "host_id": room_obj["host_id"],
+                    "max_players": room_obj["max_players"],
+                    "question_count": room_obj["question_count"],
+                    "duration_minutes": room_obj["duration_minutes"],
+                    "players": room_obj["players"],
+                }
+            else:
+                cache.delete(f"nursify_blitz_user_room_{uid_str}")
 
         pending_proposal = cache.get(f"nursify_blitz_proposal_{uid_str}")
         if pending_proposal and (time.time() - float(pending_proposal.get("created_at", 0))) > 60:
@@ -220,10 +274,26 @@ class BlitzLobbyView(APIView):
                 "wins": int(cache.get(f"nursify_blitz_duel_wins_{info['user_id']}") or 0),
                 "question_count": int(info.get("question_count") or DEFAULT_DUEL_QUESTIONS),
                 "duration_minutes": int(info.get("duration_minutes") or DEFAULT_DUEL_MINUTES),
+                "max_players": int(info.get("max_players") or DEFAULT_MAX_PLAYERS),
             }
             for uid, info in pool.items()
             if uid != uid_str
         ]
+
+        base_payload = {
+            "is_ready": uid_str in pool,
+            "my_question_count": int(my_ready_info.get("question_count") or DEFAULT_DUEL_QUESTIONS),
+            "my_duration_minutes": int(my_ready_info.get("duration_minutes") or DEFAULT_DUEL_MINUTES),
+            "my_max_players": int(my_ready_info.get("max_players") or DEFAULT_MAX_PLAYERS),
+            "pending_proposal": pending_proposal,
+            "active_match_id": active_match_id,
+            "active_room": active_room,
+            "open_challengers": open_challengers,
+            "active_battles_count": _count_active_battles(),
+        }
+
+        if light:
+            return Response(base_payload)
 
         agg_rows = (
             NmcBlitzAttempt.objects.all()
@@ -278,12 +348,7 @@ class BlitzLobbyView(APIView):
         )
 
         return Response({
-            "is_ready": uid_str in pool,
-            "my_question_count": int(my_ready_info.get("question_count") or DEFAULT_DUEL_QUESTIONS),
-            "my_duration_minutes": int(my_ready_info.get("duration_minutes") or DEFAULT_DUEL_MINUTES),
-            "pending_proposal": pending_proposal,
-            "active_match_id": active_match_id,
-            "open_challengers": open_challengers,
+            **base_payload,
             "individuals": ranked[:25],
             "colleges": [
                 {
@@ -401,7 +466,7 @@ class BlitzSprintSubmitView(APIView):
 
 
 class BlitzDuelActionView(APIView):
-    """24/7 Peer-to-Peer (1v1) matchmaking with agreed question count & time + default preset."""
+    """2–4 Player Concurrent Battles, Group Rooms, Agreed Rules & 1-Tap Rematch."""
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
@@ -413,7 +478,9 @@ class BlitzDuelActionView(APIView):
         masked = _mask_name(user.full_name)
         prog = str(getattr(user, "program", "GENERAL")).upper()
         lvl = int(getattr(user, "level", 100) or 100)
-        q_count, d_mins = _normalize_duel_terms(d.get("question_count"), d.get("duration_minutes"))
+        q_count, d_mins, max_players = _normalize_duel_terms(
+            d.get("question_count"), d.get("duration_minutes"), d.get("max_players")
+        )
 
         me_profile = {
             "user_id": uid_str,
@@ -424,23 +491,22 @@ class BlitzDuelActionView(APIView):
 
         if action == "TOGGLE_READY":
             ready = bool(d.get("ready"))
-            pool = _clean_ready_pool()
             if ready:
-                pool[uid_str] = {
+                _set_user_ready(uid_str, {
                     **me_profile,
                     "question_count": q_count,
                     "duration_minutes": d_mins,
-                    "updated_at": time.time(),
-                }
+                    "max_players": max_players,
+                })
             else:
-                pool.pop(uid_str, None)
+                _set_user_ready(uid_str, None)
                 cache.delete(f"nursify_blitz_proposal_{uid_str}")
-            cache.set(READY_POOL_KEY, pool, timeout=3600)
             return Response({
                 "ok": True,
-                "is_ready": uid_str in pool,
+                "is_ready": ready,
                 "question_count": q_count,
                 "duration_minutes": d_mins,
+                "max_players": max_players,
             })
 
         if action == "CREATE_ROOM":
@@ -449,20 +515,25 @@ class BlitzDuelActionView(APIView):
             room = {
                 "code": code,
                 "host_id": uid_str,
-                "host_name": masked,
-                "program": prog,
-                "level": lvl,
+                "max_players": max_players,
                 "question_count": len(questions),
                 "duration_minutes": d_mins,
                 "questions": questions,
+                "players": [me_profile],
                 "created_at": time.time(),
             }
             cache.set(f"nursify_blitz_room_{code}", room, timeout=900)
+            cache.set(f"nursify_blitz_user_room_{uid_str}", code, timeout=900)
             return Response({
                 "ok": True,
-                "room_code": code,
-                "question_count": len(questions),
-                "duration_minutes": d_mins,
+                "room": {
+                    "code": code,
+                    "host_id": uid_str,
+                    "max_players": max_players,
+                    "question_count": len(questions),
+                    "duration_minutes": d_mins,
+                    "players": [me_profile],
+                },
             })
 
         if action == "JOIN_ROOM":
@@ -471,49 +542,147 @@ class BlitzDuelActionView(APIView):
                 code = f"NMC-{code}"
             room = cache.get(f"nursify_blitz_room_{code}")
             if not room:
-                return Response({"ok": False, "detail": "Room code expired or not found."}, status=status.HTTP_404_NOT_FOUND)
-            if str(room["host_id"]) == uid_str:
-                return Response({"ok": False, "detail": "Share this code with a friend to join!"}, status=status.HTTP_400_BAD_REQUEST)
+                return Response({"ok": False, "detail": "Room code expired, full, or already started."}, status=status.HTTP_404_NOT_FOUND)
+
+            players = list(room.get("players") or [])
+            if not any(str(p["user_id"]) == uid_str for p in players):
+                if len(players) >= int(room.get("max_players") or 2):
+                    return Response({"ok": False, "detail": "This battle room is already full."}, status=status.HTTP_409_CONFLICT)
+                players.append(me_profile)
+                room["players"] = players
+
+            cache.set(f"nursify_blitz_user_room_{uid_str}", code, timeout=900)
+
+            # Auto-start as soon as the target player count (2, 3, or 4) joins
+            if len(players) >= int(room.get("max_players") or 2):
+                cache.delete(f"nursify_blitz_room_{code}")
+                for p in players:
+                    cache.delete(f"nursify_blitz_user_room_{p['user_id']}")
+                match_data = _create_multi_match(
+                    players,
+                    int(room.get("question_count") or DEFAULT_DUEL_QUESTIONS),
+                    int(room.get("duration_minutes") or DEFAULT_DUEL_MINUTES),
+                    questions=room.get("questions"),
+                )
+                return Response({"ok": True, "started": True, "match": match_data})
+
+            cache.set(f"nursify_blitz_room_{code}", room, timeout=900)
+            return Response({
+                "ok": True,
+                "started": False,
+                "room": {
+                    "code": room["code"],
+                    "host_id": room["host_id"],
+                    "max_players": room["max_players"],
+                    "question_count": room["question_count"],
+                    "duration_minutes": room["duration_minutes"],
+                    "players": players,
+                },
+            })
+
+        if action == "START_ROOM_NOW":
+            code = str(d.get("room_code") or cache.get(f"nursify_blitz_user_room_{uid_str}") or "").strip().upper()
+            room = cache.get(f"nursify_blitz_room_{code}")
+            if not room:
+                return Response({"ok": False, "detail": "Room not found."}, status=status.HTTP_404_NOT_FOUND)
+            players = list(room.get("players") or [])
+            if len(players) < 2:
+                return Response({"ok": False, "detail": "Need at least 2 players in the room to start."}, status=status.HTTP_400_BAD_REQUEST)
             cache.delete(f"nursify_blitz_room_{code}")
-            opp_profile = {
-                "user_id": str(room["host_id"]),
-                "name": room["host_name"],
-                "program": room["program"],
-                "level": room["level"],
-            }
-            match_data = _create_duel_match(
-                opp_profile,
-                me_profile,
+            for p in players:
+                cache.delete(f"nursify_blitz_user_room_{p['user_id']}")
+            match_data = _create_multi_match(
+                players,
                 int(room.get("question_count") or DEFAULT_DUEL_QUESTIONS),
                 int(room.get("duration_minutes") or DEFAULT_DUEL_MINUTES),
                 questions=room.get("questions"),
             )
             return Response({"ok": True, "match": match_data})
 
+        if action == "LEAVE_ROOM":
+            code = str(d.get("room_code") or cache.get(f"nursify_blitz_user_room_{uid_str}") or "").strip().upper()
+            cache.delete(f"nursify_blitz_user_room_{uid_str}")
+            room = cache.get(f"nursify_blitz_room_{code}")
+            if isinstance(room, dict):
+                remaining = [p for p in (room.get("players") or []) if str(p["user_id"]) != uid_str]
+                if not remaining or str(room.get("host_id")) == uid_str:
+                    for p in remaining:
+                        cache.delete(f"nursify_blitz_user_room_{p['user_id']}")
+                    cache.delete(f"nursify_blitz_room_{code}")
+                else:
+                    room["players"] = remaining
+                    cache.set(f"nursify_blitz_room_{code}", room, timeout=900)
+            return Response({"ok": True})
+
         if action == "ACCEPT_OPEN":
             opp_uid_str = str(d.get("opponent_id") or "").strip()
-            pool = _clean_ready_pool()
-            opp_info = pool.pop(opp_uid_str, None)
-            pool.pop(uid_str, None)
-            cache.set(READY_POOL_KEY, pool, timeout=3600)
-            if not opp_info:
-                return Response({"ok": False, "detail": "Challenger just started another match or went offline."}, status=status.HTTP_404_NOT_FOUND)
+            if not opp_uid_str or opp_uid_str == uid_str:
+                return Response({"ok": False, "detail": "Invalid challenger."}, status=status.HTTP_400_BAD_REQUEST)
 
-            agreed_q = int(opp_info.get("question_count") or DEFAULT_DUEL_QUESTIONS)
-            agreed_m = int(opp_info.get("duration_minutes") or DEFAULT_DUEL_MINUTES)
-            match_data = _create_duel_match(opp_info, me_profile, agreed_q, agreed_m)
-            return Response({"ok": True, "match": match_data})
+            lock_key = f"nursify_blitz_accept_lock_{opp_uid_str}"
+            if not cache.add(lock_key, uid_str, timeout=5):
+                return Response(
+                    {"ok": False, "detail": "Another student just matched with this challenger! Pick another online student."},
+                    status=status.HTTP_409_CONFLICT,
+                )
+
+            try:
+                opp_info = cache.get(f"nursify_blitz_ready_u_{opp_uid_str}")
+                if not opp_info:
+                    return Response(
+                        {"ok": False, "detail": "Challenger just started another match or went offline."},
+                        status=status.HTTP_404_NOT_FOUND,
+                    )
+
+                target_players = int(opp_info.get("max_players") or 2)
+                agreed_q = int(opp_info.get("question_count") or DEFAULT_DUEL_QUESTIONS)
+                agreed_m = int(opp_info.get("duration_minutes") or DEFAULT_DUEL_MINUTES)
+
+                # If the challenger requested a 3-player or 4-player battle, open a group room with both players inside
+                if target_players > 2:
+                    _set_user_ready(opp_uid_str, None)
+                    _set_user_ready(uid_str, None)
+                    code = "NMC-" + "".join(random.choices(string.ascii_uppercase + string.digits, k=3))
+                    questions = _pick_blitz_questions(opp_info.get("program", prog), opp_info.get("level", lvl), count=agreed_q)
+                    room = {
+                        "code": code,
+                        "host_id": opp_uid_str,
+                        "max_players": target_players,
+                        "question_count": len(questions),
+                        "duration_minutes": agreed_m,
+                        "questions": questions,
+                        "players": [
+                            {
+                                "user_id": opp_uid_str,
+                                "name": opp_info["name"],
+                                "program": opp_info["program"],
+                                "level": opp_info["level"],
+                            },
+                            me_profile,
+                        ],
+                        "created_at": time.time(),
+                    }
+                    cache.set(f"nursify_blitz_room_{code}", room, timeout=900)
+                    cache.set(f"nursify_blitz_user_room_{opp_uid_str}", code, timeout=900)
+                    cache.set(f"nursify_blitz_user_room_{uid_str}", code, timeout=900)
+                    return Response({"ok": True, "room_created": True, "room": room})
+
+                match_data = _create_multi_match([opp_info, me_profile], agreed_q, agreed_m)
+                return Response({"ok": True, "match": match_data})
+            finally:
+                cache.delete(lock_key)
 
         if action == "PROPOSE_DUEL":
             opp_uid_str = str(d.get("opponent_id") or "").strip()
-            pool = _clean_ready_pool()
-            if opp_uid_str not in pool:
+            opp_info = cache.get(f"nursify_blitz_ready_u_{opp_uid_str}")
+            if not opp_info:
                 return Response({"ok": False, "detail": "Student is no longer in the ready lobby."}, status=status.HTTP_404_NOT_FOUND)
             proposal = {
                 "proposal_id": uuid.uuid4().hex[:10],
                 "from_user": me_profile,
                 "question_count": q_count,
                 "duration_minutes": d_mins,
+                "max_players": 2,
                 "created_at": time.time(),
             }
             cache.set(f"nursify_blitz_proposal_{opp_uid_str}", proposal, timeout=65)
@@ -527,18 +696,46 @@ class BlitzDuelActionView(APIView):
                 return Response({"ok": True, "accepted": False})
 
             from_user = proposal["from_user"]
-            pool = _clean_ready_pool()
-            pool.pop(uid_str, None)
-            pool.pop(str(from_user["user_id"]), None)
-            cache.set(READY_POOL_KEY, pool, timeout=3600)
-
-            match_data = _create_duel_match(
-                me_profile,
-                from_user,
+            match_data = _create_multi_match(
+                [me_profile, from_user],
                 int(proposal.get("question_count") or DEFAULT_DUEL_QUESTIONS),
                 int(proposal.get("duration_minutes") or DEFAULT_DUEL_MINUTES),
             )
             return Response({"ok": True, "accepted": True, "match": match_data})
+
+        if action == "REMATCH":
+            prev_match_id = str(d.get("match_id") or "").strip()
+            prev_match = cache.get(f"nursify_blitz_match_{prev_match_id}")
+            if not prev_match:
+                return Response({"ok": False, "detail": "Previous match expired. Start a new duel from the lobby."}, status=status.HTTP_404_NOT_FOUND)
+
+            rematch_key = f"nursify_blitz_rematch_for_{prev_match_id}"
+            existing_rematch_id = cache.get(rematch_key)
+            if existing_rematch_id:
+                rematch_data = cache.get(f"nursify_blitz_match_{existing_rematch_id}")
+                if rematch_data:
+                    return Response({"ok": True, "match": rematch_data})
+
+            prev_players = list((prev_match.get("players") or {}).values())
+            if len(prev_players) < 2:
+                return Response({"ok": False, "detail": "Not enough players for rematch."}, status=status.HTTP_400_BAD_REQUEST)
+
+            profiles = [
+                {
+                    "user_id": str(p["user_id"]),
+                    "name": p["name"],
+                    "program": p["program"],
+                    "level": p["level"],
+                }
+                for p in prev_players
+            ]
+            rematch_data = _create_multi_match(
+                profiles,
+                int(prev_match.get("question_count") or DEFAULT_DUEL_QUESTIONS),
+                int(prev_match.get("duration_minutes") or DEFAULT_DUEL_MINUTES),
+            )
+            cache.set(rematch_key, rematch_data["match_id"], timeout=600)
+            return Response({"ok": True, "match": rematch_data})
 
         if action == "SYNC_PROGRESS":
             match_id = str(d.get("match_id") or "").strip()
@@ -568,16 +765,13 @@ class BlitzDuelActionView(APIView):
 
             p_list = list(players.values())
             winner_id = None
-            if len(p_list) == 2 and all(p.get("finished") for p in p_list):
-                p1, p2 = p_list[0], p_list[1]
-                if p1["score"] > p2["score"]:
-                    winner_id = str(p1["user_id"])
-                elif p2["score"] > p1["score"]:
-                    winner_id = str(p2["user_id"])
-                elif p1["correct"] > p2["correct"]:
-                    winner_id = str(p1["user_id"])
-                elif p2["correct"] > p1["correct"]:
-                    winner_id = str(p2["user_id"])
+            if len(p_list) >= 2 and all(p.get("finished") for p in p_list):
+                sorted_p = sorted(p_list, key=lambda x: (-x["score"], -x["correct"]))
+                top = sorted_p[0]
+                runner_up = sorted_p[1]
+                # Tie check between 1st and 2nd
+                if top["score"] > runner_up["score"] or top["correct"] > runner_up["correct"]:
+                    winner_id = str(top["user_id"])
 
                 total_q = max(1, len(match_data.get("questions") or []))
                 for p_uid, p_obj in players.items():
@@ -593,7 +787,7 @@ class BlitzDuelActionView(APIView):
                             NmcBlitzAttempt.objects.create(
                                 user=p_user,
                                 college_name=(getattr(p_user, "institution", "") or "Independent Candidate")[:140],
-                                region="1v1 Duel",
+                                region=f"{len(p_list)}P Arena",
                                 score=final_xp,
                                 total_questions=total_q,
                                 percentage=min(100, round((p_obj["correct"] / total_q) * 100)),
