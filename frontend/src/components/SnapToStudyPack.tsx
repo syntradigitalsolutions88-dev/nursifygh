@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import api from "../api/client"
-import { exportAsDocx, exportAsPdf } from "../utils/documentExport"
+import { exportAsDocx, exportAsPdf, exportAsPptx } from "../utils/documentExport"
 import { loadFlashcardDeck, saveFlashcardDeck, type SmartFlashcard } from "../utils/flashcardDeck"
 
 interface GeneratedMcq {
@@ -325,7 +325,7 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
             "===TAG===",
             "<Relevant course tag>",
             "===NOTES===",
-            "<Concise, high-yield study guide (~220 words max) with ## headings and - bullet points covering core definitions, mechanisms/clinical features, management, and N&MC exam keys>",
+            "<Structured, presentation-ready study guide (~320 words) with 4-5 clear ## section headings (e.g. ## Overview & Pathophysiology, ## Clinical Features & Assessment, ## Ghana MoH / GHS Nursing Management, ## High-Yield N&MC Exam Keys) and crisp - bullet points>",
             "===AUDIO===",
             "<A natural 80-word spoken revision summary suitable for listening aloud>",
             "===MCQS===",
@@ -431,7 +431,7 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                         Snap-to-Study-Pack • Vision &amp; Document AI
                     </span>
                     <h3 className="mt-1 text-base sm:text-lg font-black text-slate-900">
-                        Notes, Photos &amp; Files → PDF + 10 CBT MCQs + Audio
+                        Notes, Photos &amp; Files → PDF + Slides (.pptx) + 10 MCQs + Audio
                     </h3>
                     {!compact && (
                         <p className="text-xs text-slate-600 mt-0.5">
@@ -569,7 +569,7 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                 onClick={generateStudyPack}
                 className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xs transition"
             >
-                {loading ? "Analyzing Notes & Generating Study Pack..." : "Generate PDF + 10 CBT MCQs + Audio"}
+                {loading ? "Building Executive PDF, Slides & 10 MCQs..." : "Generate PDF + Slides (.pptx) + 10 MCQs + Audio"}
             </button>
 
             {pack && (
@@ -585,10 +585,22 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                         <div className="flex flex-wrap gap-1.5">
                             <button
                                 type="button"
-                                onClick={() => exportAsPdf(pack.title, pack.course_tag, pack.summary_notes)}
+                                onClick={() => {
+                                    const mcqAppendix = pack.mcqs.length
+                                        ? "\n\n## Practice CBT Questions & Answer Key\n" + pack.mcqs.map((q, i) => `- Q${i + 1}: ${q.stem} [Ans: ${String.fromCharCode(65 + q.correct_index)}) ${q.options[q.correct_index]}] — ${q.rationale}`).join("\n")
+                                        : ""
+                                    exportAsPdf(pack.title, pack.course_tag, pack.summary_notes + mcqAppendix)
+                                }}
                                 className="rounded-lg bg-brand-700 hover:bg-brand-800 px-3 py-1.5 text-xs font-bold text-white"
                             >
                                 Download PDF
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => exportAsPptx(pack.title, pack.course_tag, pack.summary_notes)}
+                                className="rounded-lg bg-amber-600 hover:bg-amber-700 px-3 py-1.5 text-xs font-bold text-white"
+                            >
+                                Slides (.pptx)
                             </button>
                             <button
                                 type="button"

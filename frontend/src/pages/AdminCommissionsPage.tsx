@@ -451,6 +451,14 @@ export default function AdminCommissionsPage() {
         | "grp_semester_pass_value"
         | "grp_ambassador_earn"
         | "grp_leaderboard_shoutout"
+        | "grp_247_blitz_duel"
+        | "grp_friday_interschool"
+        | "grp_snap_study_pack"
+        | "grp_night_study_drop"
+        | "grp_clinical_ward_prep"
+        | "grp_weekend_mock_marathon"
+        | "grp_class_rep_collab"
+        | "dm_blitz_rival_invite"
 
     const OUTREACH_MESSAGE_LIBRARY: Array<{
         key: OutreachPresetKey
@@ -766,6 +774,62 @@ export default function AdminCommissionsPage() {
             category: "Ambassadors & Billing",
             badge: "Renewal",
             preview: "Friendly reminder for students whose semester pass is due for renewal.",
+        },
+        {
+            key: "grp_247_blitz_duel",
+            label: "WhatsApp Group: 24/7 N&MC Blitz & 2–4P Battles",
+            category: "WhatsApp Group",
+            badge: "Live Arena",
+            preview: "Promote live 1v1 and 2–4 player peer battles with custom timers, sound alerts & rematches.",
+        },
+        {
+            key: "grp_friday_interschool",
+            label: "WhatsApp Group: Friday Inter-School Showdown",
+            category: "WhatsApp Group",
+            badge: "Friday Cup",
+            preview: "Rally students to rep their training college in Friday Cup, 2X XP Night Lightning & Drug Calc.",
+        },
+        {
+            key: "grp_snap_study_pack",
+            label: "WhatsApp Group: Snap Notes → PDF & PPTX Slides",
+            category: "WhatsApp Group",
+            badge: "Study Pack",
+            preview: "Show students how snapping lecture notes generates a styled PDF, PowerPoint slides & 10 MCQs.",
+        },
+        {
+            key: "grp_night_study_drop",
+            label: "WhatsApp Group: Late-Night Hostel Study Drop",
+            category: "WhatsApp Group",
+            badge: "Night Prep",
+            preview: "Evening motivation post encouraging a 15-minute bedtime revision sprint before sleep.",
+        },
+        {
+            key: "grp_clinical_ward_prep",
+            label: "WhatsApp Group: Ward Rotation & OSCE Survival",
+            category: "WhatsApp Group",
+            badge: "Clinicals",
+            preview: "Practical post for students on clinical rotation covering emergency drugs, OSCE & care plans.",
+        },
+        {
+            key: "grp_weekend_mock_marathon",
+            label: "WhatsApp Group: Weekend 60-Q Mock Marathon",
+            category: "WhatsApp Group",
+            badge: "Weekend CBT",
+            preview: "Weekend challenge inviting members to complete a timed 60-question N&MC mock and share scores.",
+        },
+        {
+            key: "grp_class_rep_collab",
+            label: "Class Rep / Course Rep Group Partnership",
+            category: "Course Reps & Campus",
+            badge: "Course Rep",
+            preview: "Message for class reps to host a 15-minute NursifyGH live battle for their class group.",
+        },
+        {
+            key: "dm_blitz_rival_invite",
+            label: "DM: Challenge Classmates in 2–4P Blitz",
+            category: "Study & Features",
+            badge: "Direct DM",
+            preview: "Personal DM inviting a student to test the new 2–4 player live battle arena & study pack.",
         },
     ]
 
@@ -1122,6 +1186,82 @@ export default function AdminCommissionsPage() {
                 `WHICH TRAINING COLLEGE IS TOPPING THE NATIONAL LEADERBOARD?\n\n` +
                 `Students across Ghana are logging in daily to push their Nursing & Midwifery Training College to #1 on NursifyGH!\n\n` +
                 `Don't let your school fall behind — take a 10-question sprint or CBT mock right now at ${appUrl} and invite your classmates to join this group: ${activeGroupLink}`
+            )
+        } else if (presetKey === "grp_247_blitz_duel") {
+            setManualSubject(`24/7 N&MC Blitz & 2–4 Player Live Battles Are Live!`)
+            setManualMessage(
+                `⚡ *24/7 N&MC BLITZ & 2–4 PLAYER LIVE BATTLES ARE LIVE!* ⚔️\n\n` +
+                `Think you're the fastest clinician in your class? Prove it right now on NursifyGH:\n` +
+                `✅ *1v1 & 2–4 Player Group Rooms:* Challenge friends or create a room code\n` +
+                `✅ *Custom Terms & Strict Clock:* Pick 5, 10, 15, or 20 Qs (3m–10m strict wall clock)\n` +
+                `✅ *Explicit Accept + Instant Rematch:* Starts only when accepted, with live sound alerts\n` +
+                `✅ *15-Q Solo Sprint:* 50/50 lifeline, streak XP multipliers & clinical pearls\n\n` +
+                `👉 Jump into the Arena now: ${appUrl}/leaderboard?blitz=1`
+            )
+        } else if (presetKey === "grp_friday_interschool") {
+            setManualSubject(`Friday Inter-School Showdown — Rep Your College!`)
+            setManualMessage(
+                `🏆 *FRIDAY INTER-SCHOOL SHOWDOWN ON NURSIFYGH!* 🩺🔥\n\n` +
+                `Every Friday, nursing & health trainees across Ghana battle to put their training college at #1:\n` +
+                `1️⃣ *Friday Inter-School Cup* (20 clinical questions for school points)\n` +
+                `2️⃣ *⚡ Friday Night Lightning* (2X XP speed sprint)\n` +
+                `3️⃣ *💉 Friday Ward & Drug Calc Sprint* (mg, mL, drops/min & emergency care)\n\n` +
+                `Rep your school now: ${appUrl}/leaderboard?blitz=1`
+            )
+        } else if (presetKey === "grp_snap_study_pack") {
+            setManualSubject(`Turn Lecture Notes into PDF, PowerPoint Slides & 10 MCQs!`)
+            setManualMessage(
+                `📸 *NEW: SNAP NOTES → PDF + POWERPOINT SLIDES (.PPTX) + 10 MCQS + AUDIO!* 🎓\n\n` +
+                `Got bulky handouts, whiteboard photos, or lecture slides? Open *Studio → Snap Notes* on NursifyGH:\n` +
+                `✅ Snap a photo or upload a PDF, DOCX, or PPTX file\n` +
+                `✅ Download an executive *Clinical Study PDF* with Answer Key\n` +
+                `✅ Download ready-to-present *16:9 PowerPoint Slides (.pptx)*\n` +
+                `✅ Practice *10 N&MC CBT MCQs* + listen to the *Ward-Walk Audio Summary*\n\n` +
+                `Try it free today: ${appUrl}`
+            )
+        } else if (presetKey === "grp_night_study_drop") {
+            setManualSubject(`Late-Night Hostel Study Drop — 15 Mins Before Sleep`)
+            setManualMessage(
+                `🌙 *HOSTEL NIGHT STUDY CHECK-IN!* 📚\n\n` +
+                `Before you sleep tonight, invest just 15 focused minutes:\n` +
+                `• Take one 15-Q Blitz Sprint or 10-Q Quick Quiz\n` +
+                `• Read every clinical rationale—especially the ones you miss\n` +
+                `• Save tough questions to your Smart Flashcards for tomorrow morning\n\n` +
+                `Consistency beats last-minute cramming. Log in now: ${appUrl}`
+            )
+        } else if (presetKey === "grp_clinical_ward_prep") {
+            setManualSubject(`Ward Rotation & OSCE Clinical Survival Toolkit`)
+            setManualMessage(
+                `🏥 *ON CLINICAL ROTATION THIS WEEK? KEEP THIS POCKET TOOLKIT READY!* 🩺\n\n` +
+                `Inside NursifyGH, you have instant offline-ready ward tools on your phone:\n` +
+                `✅ *10-Min OSCE Station Simulator* with critical fail-step alerts\n` +
+                `✅ *Ghana MoH / GHS Quick Reference* (PPH, Eclampsia, Sepsis, DKA, EPI Cold Chain)\n` +
+                `✅ *Partograph & IV Drip / Paediatric Dosage Calculators*\n` +
+                `✅ *NANDA-I Nursing Care Plan Builder*\n\n` +
+                `Open your toolkit anytime: ${appUrl}`
+            )
+        } else if (presetKey === "grp_weekend_mock_marathon") {
+            setManualSubject(`Weekend 60-Question N&MC Mock Exam Challenge`)
+            setManualMessage(
+                `🎯 *WEEKEND N&MC 60-QUESTION CBT MOCK MARATHON!* ⏱️\n\n` +
+                `Treat this weekend like exam day:\n` +
+                `1. Open *CBT Exam* on NursifyGH\n` +
+                `2. Complete a full timed 60-question licensure mock\n` +
+                `3. Drop your percentage score (no spoilers!) in this group to inspire your colleagues\n\n` +
+                `Start your mock exam: ${appUrl}`
+            )
+        } else if (presetKey === "grp_class_rep_collab") {
+            setManualSubject(`Host a 15-Min Live N&MC Battle for Your Class Group`)
+            setManualMessage(
+                `👋 *ATTENTION COURSE REPS & CLASS LEADERS!* 🎓\n\n` +
+                `Want to organize a fun, high-yield 15-minute revision session for your class WhatsApp group tonight?\n` +
+                `Use NursifyGH's *2–4 Player Battle Room* or *Friday Inter-School Arena*—create a room code in 5 seconds, drop it in your class chat, and let your classmates compete live with instant rationales!\n\n` +
+                `Set up your class room here: ${appUrl}/leaderboard?blitz=1`
+            )
+        } else if (presetKey === "dm_blitz_rival_invite") {
+            setManualSubject(`Quick 1v1 Clinical Battle & Study Pack on NursifyGH, ${firstName}`)
+            setManualMessage(
+                `Hi ${firstName}! Have you tried the new *24/7 N&MC Blitz 2–4 Player Battles* and *Snap-to-Study-Pack (PDF + PowerPoint Slides)* on NursifyGH yet? You can challenge classmates 1v1 with custom timers and turn any handout into slides + 10 MCQs. Jump in here: ${appUrl}/leaderboard?blitz=1`
             )
         } else {
             setManualSubject("Keep Your NursifyGH Study Streak Going, " + firstName)
