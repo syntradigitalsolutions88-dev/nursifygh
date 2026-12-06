@@ -16,6 +16,7 @@ import CampusStudyPulse from "../components/CampusStudyPulse"
 import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
 import { loadFlashcardDeck } from "../utils/flashcardDeck"
 import { listOfflinePacks } from "../utils/offlineExamPack"
+import HomeBlitzCard from "../components/HomeBlitzCard"
 
 type DashboardTab = "overview" | "courses" | "recall" | "studio"
 
@@ -187,7 +188,8 @@ export default function DashboardPage() {
     return (
         <AppShell>
             <div className="max-w-5xl mx-auto space-y-5 pb-20">
-                <PwaInstallPrompt />
+                            <HomeBlitzCard />
+<PwaInstallPrompt />
 
                 {/* Slim Admin Bar (Staff Only) */}
                 {isStaff && (

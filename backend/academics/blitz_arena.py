@@ -13,6 +13,7 @@ from rest_framework.views import APIView
 from .models import NmcBlitzAttempt, Question
 
 READY_POOL_KEY = "nursify_blitz_ready_pool_v1"
+UNIFORM_DURATION_SECONDS = 600  # 10 minutes uniform across all modes
 
 
 def _mask_name(full_name: str) -> str:
@@ -22,14 +23,6 @@ def _mask_name(full_name: str) -> str:
     if len(parts) == 1:
         return parts[0]
     return f"{parts[0]} {parts[-1][0].upper()}."
-
-
-def _is_admin_user(user) -> bool:
-    if not user or not getattr(user, "is_authenticated", False):
-        return False
-    if getattr(user, "is_staff", False) or getattr(user, "is_superuser", False):
-        return True
-    return str(getattr(user, "role", "")).upper() == "ADMIN"
 
 
 def _pick_blitz_questions(program: str, level: int, count: int = 15, focus: str = "general") -> list[dict]:
@@ -45,7 +38,6 @@ def _pick_blitz_questions(program: str, level: int, count: int = 15, focus: str 
 
     chosen_ids: list = []
 
-    # Ward & Drug Calc focus prioritizes pharmacology, med-surg, emergency, paediatrics, and calculations
     if focus == "friday_ward":
         ward_qs = base_qs.filter(
             Q(course__title__icontains="pharm")
@@ -90,9 +82,11 @@ def _pick_blitz_questions(program: str, level: int, count: int = 15, focus: str 
         q = questions_map.get(qid)
         if not q:
             continue
-        choices = sorted(list(q.choices.all()), key=lambda c: c.position)
+        choices = list(q.choices.all())
         if len(choices) < 2:
             continue
+        # Shuffle options so correct answers are evenly distributed across A, B, C, and D
+        random.shuffle(choices)
         correct_idx = next((idx for idx, c in enumerate(choices) if c.is_correct), 0)
         rationale = (q.rationale or choices[correct_idx].rationale or "Review N&MC standard clinical protocol.").strip()
         out.append({
@@ -112,7 +106,7 @@ def _clean_ready_pool() -> dict:
     fresh = {
         uid: info
         for uid, info in pool.items()
-        if isinstance(info, dict) and (now - float(info.get("updated_at", 0))) <= 90
+        if isinstance(info, dict) and (now - float(info.get("updated_at", 0))) <= 120
     }
     if len(fresh) != len(pool):
         cache.set(READY_POOL_KEY, fresh, timeout=3600)
@@ -150,7 +144,7 @@ class BlitzLobbyView(APIView):
         ]
 
         agg_rows = (
-            NmcBlitzAttempt.objects.filter(user__is_staff=False, user__is_superuser=False)
+            NmcBlitzAttempt.objects.all()
             .values("user_id")
             .annotate(
                 total_xp=Sum("score"),
@@ -166,7 +160,7 @@ class BlitzLobbyView(APIView):
         ranked = []
         for r in agg_rows:
             u = users_by_id.get(r["user_id"])
-            if not u or _is_admin_user(u):
+            if not u:
                 continue
             wins = int(cache.get(f"nursify_blitz_duel_wins_{u.id}") or 0)
             xp = int(r["total_xp"] or 0)
@@ -190,8 +184,7 @@ class BlitzLobbyView(APIView):
             item["rank"] = idx
 
         college_rows = (
-            NmcBlitzAttempt.objects.filter(user__is_staff=False, user__is_superuser=False)
-            .exclude(college_name="")
+            NmcBlitzAttempt.objects.exclude(college_name="")
             .exclude(college_name="Independent Candidate")
             .values("college_name", "region")
             .annotate(
@@ -222,7 +215,7 @@ class BlitzLobbyView(APIView):
 
 
 class BlitzSprintQuestionsView(APIView):
-    """Issue N&MC Blitz / Friday Showdown questions with a server-monitored anti-cheat session token."""
+    """Issue N&MC Blitz / Friday Showdown questions with a uniform 10-minute server clock."""
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request):
@@ -234,12 +227,11 @@ class BlitzSprintQuestionsView(APIView):
         except ValueError:
             count = 15
 
-        sec_per_q = 12 if activity_mode == "friday_lightning" else 18
         questions = _pick_blitz_questions(program, level, count=count, focus=activity_mode)
         actual_count = len(questions)
 
         session_token = uuid.uuid4().hex
-        max_allowed_seconds = (actual_count * (sec_per_q + 5)) + 30
+        max_allowed_seconds = UNIFORM_DURATION_SECONDS + 30
         cache.set(
             f"nursify_blitz_sess_{session_token}",
             {
@@ -255,7 +247,7 @@ class BlitzSprintQuestionsView(APIView):
         return Response({
             "questions": questions,
             "count": actual_count,
-            "seconds_per_question": sec_per_q,
+            "total_duration_seconds": UNIFORM_DURATION_SECONDS,
             "xp_multiplier": 2 if activity_mode == "friday_lightning" else 1,
             "session_token": session_token,
             "max_allowed_seconds": max_allowed_seconds,
@@ -263,7 +255,7 @@ class BlitzSprintQuestionsView(APIView):
 
 
 class BlitzSprintSubmitView(APIView):
-    """Verify server clock & anti-cheat bounds before recording Blitz / Friday Showdown attempt."""
+    """Verify uniform 10-minute clock & anti-cheat bounds before recording attempt."""
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
@@ -279,11 +271,12 @@ class BlitzSprintSubmitView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        server_elapsed = max(1, round(time.time() - float(sess["started_at"])))
-        max_seconds = int(sess.get("max_seconds") or 400)
-        if server_elapsed > max_seconds:
+        server_elapsed = max(1, min(UNIFORM_DURATION_SECONDS, round(time.time() - float(sess["started_at"]))))
+        raw_elapsed = round(time.time() - float(sess["started_at"]))
+        max_seconds = int(sess.get("max_seconds") or (UNIFORM_DURATION_SECONDS + 30))
+        if raw_elapsed > max_seconds:
             return Response(
-                {"ok": False, "detail": "Time limit exceeded on server clock. Attempt rejected."},
+                {"ok": False, "detail": "10-minute time limit exceeded on server clock."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
@@ -291,7 +284,6 @@ class BlitzSprintSubmitView(APIView):
         correct_count = max(0, min(total_questions, int(d.get("correct_count") or 0)))
         tab_switches = max(0, int(d.get("tab_switches") or 0))
 
-        # Cap XP to theoretical maximum per question and penalize tab switches
         mode_bonus = 2 if sess.get("mode") == "friday_lightning" else 1
         max_possible_xp = correct_count * 470 * mode_bonus
         raw_xp = max(0, int(d.get("xp_score") or 0))
@@ -301,16 +293,15 @@ class BlitzSprintSubmitView(APIView):
 
         pct = min(100, round((correct_count / total_questions) * 100))
 
-        if not _is_admin_user(request.user):
-            NmcBlitzAttempt.objects.create(
-                user=request.user,
-                college_name=(str(d.get("college_name") or "").strip() or getattr(request.user, "institution", "") or "Independent Candidate")[:140],
-                region=str(d.get("region") or "").strip()[:64],
-                score=verified_xp,
-                total_questions=total_questions,
-                percentage=pct,
-                seconds_taken=server_elapsed,
-            )
+        NmcBlitzAttempt.objects.create(
+            user=request.user,
+            college_name=(str(d.get("college_name") or "").strip() or getattr(request.user, "institution", "") or "Independent Candidate")[:140],
+            region=str(d.get("region") or "").strip()[:64],
+            score=verified_xp,
+            total_questions=total_questions,
+            percentage=pct,
+            seconds_taken=server_elapsed,
+        )
 
         return Response(
             {
@@ -325,10 +316,11 @@ class BlitzSprintSubmitView(APIView):
 
 
 class BlitzDuelActionView(APIView):
-    """24/7 Peer-to-Peer (1v1) matchmaking, friend room codes, and live score sync."""
+    """24/7 Peer-to-Peer (1v1) matchmaking, friend room codes, and instant dual result recording."""
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
+        User = get_user_model()
         d = request.data or {}
         action = str(d.get("action") or "").strip().upper()
         user = request.user
@@ -402,6 +394,7 @@ class BlitzDuelActionView(APIView):
             match_data = {
                 "match_id": match_id,
                 "questions": questions,
+                "total_duration_seconds": UNIFORM_DURATION_SECONDS,
                 "players": {
                     opp_id: {
                         "user_id": opp_id,
@@ -455,6 +448,12 @@ class BlitzDuelActionView(APIView):
                 if d.get("finished"):
                     me["finished"] = True
 
+            # Auto-finalize opponent if match exceeded 10-minute uniform deadline
+            elapsed_match = time.time() - float(match_data.get("created_at", time.time()))
+            if elapsed_match >= UNIFORM_DURATION_SECONDS:
+                for p_obj in players.values():
+                    p_obj["finished"] = True
+
             p_list = list(players.values())
             winner_id = None
             if len(p_list) == 2 and all(p.get("finished") for p in p_list):
@@ -468,24 +467,27 @@ class BlitzDuelActionView(APIView):
                 elif p2["correct"] > p1["correct"]:
                     winner_id = str(p2["user_id"])
 
-                if me and not me.get("recorded"):
-                    me["recorded"] = True
-                    won = winner_id == uid_str
-                    if won:
-                        win_key = f"nursify_blitz_duel_wins_{uid_str}"
-                        cache.set(win_key, int(cache.get(win_key) or 0) + 1, timeout=60 * 60 * 24 * 365)
-                    total_q = max(1, len(match_data.get("questions") or []))
-                    final_xp = me["score"] + (150 if won else 0)
-                    if not _is_admin_user(user):
-                        NmcBlitzAttempt.objects.create(
-                            user=user,
-                            college_name=(getattr(user, "institution", "") or "Independent Candidate")[:140],
-                            region="1v1 Duel",
-                            score=final_xp,
-                            total_questions=total_q,
-                            percentage=min(100, round((me["correct"] / total_q) * 100)),
-                            seconds_taken=max(10, int(d.get("seconds_taken") or 90)),
-                        )
+                # Immediately persist DB results & duel wins for BOTH players on the dashboard/leaderboard
+                total_q = max(1, len(match_data.get("questions") or []))
+                for p_uid, p_obj in players.items():
+                    if not p_obj.get("recorded"):
+                        p_obj["recorded"] = True
+                        won = winner_id == str(p_uid)
+                        if won:
+                            win_key = f"nursify_blitz_duel_wins_{p_uid}"
+                            cache.set(win_key, int(cache.get(win_key) or 0) + 1, timeout=60 * 60 * 24 * 365)
+                        final_xp = p_obj["score"] + (150 if won else 0)
+                        p_user = User.objects.filter(id=p_uid).first()
+                        if p_user:
+                            NmcBlitzAttempt.objects.create(
+                                user=p_user,
+                                college_name=(getattr(p_user, "institution", "") or "Independent Candidate")[:140],
+                                region="1v1 Duel",
+                                score=final_xp,
+                                total_questions=total_q,
+                                percentage=min(100, round((p_obj["correct"] / total_q) * 100)),
+                                seconds_taken=max(10, min(UNIFORM_DURATION_SECONDS, int(d.get("seconds_taken") or 90))),
+                            )
 
             cache.set(f"nursify_blitz_match_{match_id}", match_data, timeout=2700)
             return Response({"ok": True, "match": match_data, "winner_id": winner_id})

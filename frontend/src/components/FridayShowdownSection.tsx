@@ -195,7 +195,7 @@ export default function FridayShowdownSection({ colleges, busy, onStartFridayAct
                     className="text-left rounded-2xl border border-slate-200 hover:border-emerald-500 bg-white p-4 shadow-xs transition-all space-y-1.5"
                 >
                     <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-extrabold uppercase text-emerald-700">Activity 1 • 20 Qs (18s/Q)</span>
+                        <span className="text-[10px] font-extrabold uppercase text-emerald-700">Activity 1 • 20 Qs (10 Mins)</span>
                         <span className="text-[11px] font-black text-emerald-700">{unlocked ? "Play →" : "🔒"}</span>
                     </div>
                     <h4 className="text-sm font-black text-slate-900">🏫 Inter-College N&amp;MC Cup</h4>
@@ -209,11 +209,11 @@ export default function FridayShowdownSection({ colleges, busy, onStartFridayAct
                     className="text-left rounded-2xl border border-slate-200 hover:border-amber-500 bg-white p-4 shadow-xs transition-all space-y-1.5"
                 >
                     <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-extrabold uppercase text-amber-700">Activity 2 • 2x XP (12s/Q)</span>
+                        <span className="text-[10px] font-extrabold uppercase text-amber-700">Activity 2 • 2x XP (10 Mins)</span>
                         <span className="text-[11px] font-black text-amber-700">{unlocked ? "Play →" : "🔒"}</span>
                     </div>
                     <h4 className="text-sm font-black text-slate-900">⚡ Night Lightning Sprint</h4>
-                    <p className="text-xs text-slate-500">15 rapid-fire questions with a strict 12-second shot clock and Double XP multiplier.</p>
+                    <p className="text-xs text-slate-500">15 rapid-fire questions with a strict 10-minute auto-submit clock and Double XP multiplier.</p>
                 </button>
 
                 <button
@@ -223,7 +223,7 @@ export default function FridayShowdownSection({ colleges, busy, onStartFridayAct
                     className="text-left rounded-2xl border border-slate-200 hover:border-indigo-500 bg-white p-4 shadow-xs transition-all space-y-1.5"
                 >
                     <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-extrabold uppercase text-indigo-700">Activity 3 • 15 Qs (18s/Q)</span>
+                        <span className="text-[10px] font-extrabold uppercase text-indigo-700">Activity 3 • 15 Qs (10 Mins)</span>
                         <span className="text-[11px] font-black text-indigo-700">{unlocked ? "Play →" : "🔒"}</span>
                     </div>
                     <h4 className="text-sm font-black text-slate-900">💉 Ward &amp; Drug Calc Sprint</h4>

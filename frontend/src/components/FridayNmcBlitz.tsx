@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { api } from "../api/client"
 import { useAuth } from "../contexts/AuthContext"
 import FridayShowdownSection, { type CollegeRank, type FridayActivityMode } from "./FridayShowdownSection"
@@ -49,7 +49,17 @@ interface DuelPlayerState {
 interface ActiveMatch {
     match_id: string
     questions: BlitzQuestion[]
+    total_duration_seconds?: number
     players: Record<string, DuelPlayerState>
+}
+
+const UNIFORM_SECONDS = 600 // 10:00 uniform across all modes
+
+function formatClock(totalSeconds: number): string {
+    const clamped = Math.max(0, Math.floor(totalSeconds))
+    const mins = Math.floor(clamped / 60)
+    const secs = clamped % 60
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`
 }
 
 function playTone(freq: number, duration = 0.12, type: OscillatorType = "sine") {
@@ -92,16 +102,16 @@ export default function FridayNmcBlitz() {
     const [fridayActivity, setFridayActivity] = useState<FridayActivityMode>("friday_cup")
     const [fridaySchool, setFridaySchool] = useState<{ name: string; region: string } | null>(null)
     const [sessionToken, setSessionToken] = useState<string>("")
-    const [secondsPerQ, setSecondsPerQ] = useState<number>(18)
     const [modeXpMultiplier, setModeXpMultiplier] = useState<number>(1)
     const [tabSwitches, setTabSwitches] = useState<number>(0)
     const [antiCheatWarning, setAntiCheatWarning] = useState<string>("")
+    const [timedOutAutoSubmit, setTimedOutAutoSubmit] = useState<boolean>(false)
 
     const [activeMatch, setActiveMatch] = useState<ActiveMatch | null>(null)
     const [winnerId, setWinnerId] = useState<string | null>(null)
     const [questions, setQuestions] = useState<BlitzQuestion[]>([])
     const [qIndex, setQIndex] = useState(0)
-    const [timeLeft, setTimeLeft] = useState(18)
+    const [sessionTimeLeft, setSessionTimeLeft] = useState(UNIFORM_SECONDS)
     const [selectedOpt, setSelectedOpt] = useState<number | null>(null)
     const [hiddenOptions, setHiddenOptions] = useState<number[]>([])
     const [usedFiftyFifty, setUsedFiftyFifty] = useState(false)
@@ -113,6 +123,8 @@ export default function FridayNmcBlitz() {
     const [startedAt, setStartedAt] = useState<number>(Date.now())
     const [copiedToast, setCopiedToast] = useState<string>("")
 
+    const submittedRef = useRef(false)
+
     const currentQ = questions[qIndex]
     const multiplier = (streak >= 5 ? 3 : streak >= 3 ? 2 : streak >= 2 ? 1.5 : 1) * modeXpMultiplier
 
@@ -122,16 +134,17 @@ export default function FridayNmcBlitz() {
     }
 
     const startDuelClient = useCallback((match: ActiveMatch) => {
+        submittedRef.current = false
+        setTimedOutAutoSubmit(false)
         setActiveMatch(match)
         setWinnerId(null)
         setSessionToken("")
-        setSecondsPerQ(18)
         setModeXpMultiplier(1)
         setTabSwitches(0)
         setAntiCheatWarning("")
         setQuestions(match.questions || [])
         setQIndex(0)
-        setTimeLeft(18)
+        setSessionTimeLeft(match.total_duration_seconds || UNIFORM_SECONDS)
         setSelectedOpt(null)
         setHiddenOptions([])
         setUsedFiftyFifty(false)
@@ -171,11 +184,89 @@ export default function FridayNmcBlitz() {
 
     useEffect(() => {
         fetchLobby()
-        const interval = window.setInterval(fetchLobby, isReady || roomCode ? 2000 : 12000)
+        const interval = window.setInterval(fetchLobby, isReady || roomCode ? 2000 : 10000)
         return () => window.clearInterval(interval)
     }, [fetchLobby, isReady, roomCode])
 
-    // Anti-cheat tab-switch / app-leave monitor during live runs
+    const finalizeAndSubmit = useCallback(
+        async (isAutoTimeout = false) => {
+            if (submittedRef.current) return
+            submittedRef.current = true
+            setTimedOutAutoSubmit(isAutoTimeout)
+            setAntiCheatWarning("")
+
+            const currentRunMode = mode
+            setMode("summary")
+
+            const elapsed = Math.max(5, Math.min(UNIFORM_SECONDS, Math.round((Date.now() - startedAt) / 1000)))
+            if (currentRunMode === "solo" || currentRunMode === "friday") {
+                try {
+                    await api.post("/academics/blitz/submit/", {
+                        session_token: sessionToken,
+                        xp_score: xpScore,
+                        correct_count: correctCount,
+                        total_questions: questions.length,
+                        seconds_taken: elapsed,
+                        tab_switches: tabSwitches,
+                        college_name: fridaySchool?.name || "",
+                        region: fridaySchool?.region || "",
+                    })
+                } catch {
+                    // Ignore
+                }
+                fetchLobby()
+            } else if (currentRunMode === "duel" && activeMatch) {
+                try {
+                    const res = await api.post("/academics/blitz/duel/", {
+                        action: "SYNC_PROGRESS",
+                        match_id: activeMatch.match_id,
+                        q_index: questions.length,
+                        score: xpScore,
+                        correct: correctCount,
+                        streak,
+                        finished: true,
+                        seconds_taken: elapsed,
+                    })
+                    if (res.data?.match) setActiveMatch(res.data.match)
+                    if (res.data?.winner_id !== undefined) {
+                        setWinnerId(res.data.winner_id ? String(res.data.winner_id) : null)
+                    }
+                } catch {
+                    // Ignore
+                }
+                fetchLobby()
+            }
+        },
+        [
+            activeMatch,
+            correctCount,
+            fetchLobby,
+            fridaySchool,
+            mode,
+            questions.length,
+            sessionToken,
+            startedAt,
+            streak,
+            tabSwitches,
+            xpScore,
+        ]
+    )
+
+    useEffect(() => {
+        if (mode !== "solo" && mode !== "duel" && mode !== "friday") return
+        const timer = window.setInterval(() => {
+            setSessionTimeLeft((prev) => {
+                if (prev <= 1) {
+                    window.clearInterval(timer)
+                    finalizeAndSubmit(true)
+                    return 0
+                }
+                return prev - 1
+            })
+        }, 1000)
+        return () => window.clearInterval(timer)
+    }, [mode, finalizeAndSubmit])
+
     useEffect(() => {
         if (mode !== "solo" && mode !== "duel" && mode !== "friday") return
         const handleLeave = () => {
@@ -210,22 +301,6 @@ export default function FridayNmcBlitz() {
         }, 2000)
         return () => window.clearInterval(id)
     }, [activeMatchId, mode])
-
-    useEffect(() => {
-        if ((mode !== "solo" && mode !== "duel" && mode !== "friday") || !currentQ || selectedOpt !== null) return
-        const timer = window.setInterval(() => {
-            setTimeLeft((prev) => {
-                if (prev <= 1) {
-                    setSelectedOpt(-1)
-                    setStreak(0)
-                    if (soundOn) playTone(210, 0.2, "sawtooth")
-                    return 0
-                }
-                return prev - 1
-            })
-        }, 1000)
-        return () => window.clearInterval(timer)
-    }, [mode, currentQ, selectedOpt, soundOn])
 
     async function handleToggleReady() {
         setTogglingReady(true)
@@ -302,20 +377,19 @@ export default function FridayNmcBlitz() {
                 setDuelMsg("No questions available right now.")
                 return
             }
-            const secQ = Number(res.data?.seconds_per_question || 18)
-            const xpMult = Number(res.data?.xp_multiplier || 1)
+            submittedRef.current = false
+            setTimedOutAutoSubmit(false)
             setFridayActivity(activityMode)
             setFridaySchool(school || null)
             setSessionToken(String(res.data?.session_token || ""))
-            setSecondsPerQ(secQ)
-            setModeXpMultiplier(xpMult)
+            setModeXpMultiplier(Number(res.data?.xp_multiplier || 1))
             setTabSwitches(0)
             setAntiCheatWarning("")
             setActiveMatch(null)
             setWinnerId(null)
             setQuestions(list)
             setQIndex(0)
-            setTimeLeft(secQ)
+            setSessionTimeLeft(Number(res.data?.total_duration_seconds || UNIFORM_SECONDS))
             setSelectedOpt(null)
             setHiddenOptions([])
             setUsedFiftyFifty(false)
@@ -341,14 +415,14 @@ export default function FridayNmcBlitz() {
         if (soundOn) playTone(520, 0.09)
     }
 
-    function useTimeFreeze() {
+    function useTimeBoost() {
         if (usedFreeze || selectedOpt !== null) return
-        setTimeLeft((prev) => prev + 10)
+        setSessionTimeLeft((prev) => Math.min(UNIFORM_SECONDS, prev + 30))
         setUsedFreeze(true)
         if (soundOn) playTone(660, 0.12)
     }
 
-    async function handleSelectAnswer(idx: number) {
+    function handleSelectAnswer(idx: number) {
         if (selectedOpt !== null || !currentQ) return
         setSelectedOpt(idx)
         setAntiCheatWarning("")
@@ -360,7 +434,8 @@ export default function FridayNmcBlitz() {
         if (isCorrect) {
             nextStreak = streak + 1
             const baseMult = nextStreak >= 5 ? 3 : nextStreak >= 3 ? 2 : nextStreak >= 2 ? 1.5 : 1
-            const earned = Math.round((100 + Math.max(0, timeLeft * 3)) * baseMult * modeXpMultiplier)
+            const paceBonus = Math.round((sessionTimeLeft / UNIFORM_SECONDS) * 50)
+            const earned = Math.round((100 + paceBonus) * baseMult * modeXpMultiplier)
             nextXp = xpScore + earned
             nextCorrect = correctCount + 1
             setXpScore(nextXp)
@@ -374,75 +449,33 @@ export default function FridayNmcBlitz() {
         }
 
         if (mode === "duel" && activeMatch) {
-            try {
-                const res = await api.post("/academics/blitz/duel/", {
-                    action: "SYNC_PROGRESS",
-                    match_id: activeMatch.match_id,
-                    q_index: qIndex + 1,
-                    score: nextXp,
-                    correct: nextCorrect,
-                    streak: nextStreak,
+            api.post("/academics/blitz/duel/", {
+                action: "SYNC_PROGRESS",
+                match_id: activeMatch.match_id,
+                q_index: qIndex + 1,
+                score: nextXp,
+                correct: nextCorrect,
+                streak: nextStreak,
+            })
+                .then((res) => {
+                    if (res.data?.match) setActiveMatch(res.data.match)
                 })
-                if (res.data?.match) setActiveMatch(res.data.match)
-            } catch {
-                // Ignore
-            }
+                .catch(() => {})
         }
     }
 
-    async function handleNextQuestion() {
+    function handleNextQuestion() {
         setAntiCheatWarning("")
         if (qIndex + 1 < questions.length) {
             setQIndex((prev) => prev + 1)
             setSelectedOpt(null)
             setHiddenOptions([])
-            setTimeLeft(secondsPerQ)
             return
         }
-
-        const elapsed = Math.max(5, Math.round((Date.now() - startedAt) / 1000))
-        if (mode === "solo" || mode === "friday") {
-            try {
-                await api.post("/academics/blitz/submit/", {
-                    session_token: sessionToken,
-                    xp_score: xpScore,
-                    correct_count: correctCount,
-                    total_questions: questions.length,
-                    seconds_taken: elapsed,
-                    tab_switches: tabSwitches,
-                    college_name: fridaySchool?.name || "",
-                    region: fridaySchool?.region || "",
-                })
-            } catch {
-                // Ignore
-            }
-            setMode("summary")
-            fetchLobby()
-        } else if (mode === "duel" && activeMatch) {
-            try {
-                const res = await api.post("/academics/blitz/duel/", {
-                    action: "SYNC_PROGRESS",
-                    match_id: activeMatch.match_id,
-                    q_index: questions.length,
-                    score: xpScore,
-                    correct: correctCount,
-                    streak,
-                    finished: true,
-                    seconds_taken: elapsed,
-                })
-                if (res.data?.match) setActiveMatch(res.data.match)
-                if (res.data?.winner_id !== undefined) {
-                    setWinnerId(res.data.winner_id ? String(res.data.winner_id) : null)
-                }
-            } catch {
-                // Ignore
-            }
-            setMode("summary")
-            fetchLobby()
-        }
+        finalizeAndSubmit(false)
     }
 
-    async function exitToLobby() {
+    function exitToLobby() {
         if (activeMatch) {
             api.post("/academics/blitz/duel/", { action: "LEAVE_MATCH" }).catch(() => {})
         }
@@ -491,7 +524,7 @@ export default function FridayNmcBlitz() {
                 {mode === "friday" && fridaySchool && (
                     <div className="rounded-xl bg-emerald-950 text-emerald-100 px-4 py-2.5 text-xs font-extrabold flex flex-wrap items-center justify-between gap-2">
                         <span>{fridayBannerTitle}</span>
-                        <span>{fridaySchool.name} • 🛡️ Anti-Cheat Active</span>
+                        <span>{fridaySchool.name} • 🛡️ 10:00 Auto-Submit</span>
                     </div>
                 )}
 
@@ -514,8 +547,8 @@ export default function FridayNmcBlitz() {
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="text-xs font-black text-brand-700">{xpScore} XP</span>
-                            <span className={`rounded-full px-3 py-1 text-xs font-black ${timeLeft <= 5 ? "bg-rose-100 text-rose-700 animate-pulse" : "bg-slate-100 text-slate-800"}`}>
-                                ⏱ {timeLeft}s
+                            <span className={`rounded-full px-3 py-1 text-xs font-black font-mono ${sessionTimeLeft <= 60 ? "bg-rose-100 text-rose-700 animate-pulse" : "bg-slate-100 text-slate-800"}`}>
+                                ⏱ {formatClock(sessionTimeLeft)}
                             </span>
                             <button type="button" onClick={() => setSoundOn((s) => !s)} className="rounded-lg border border-slate-200 px-2 py-1 text-xs">
                                 {soundOn ? "🔊" : "🔇"}
@@ -527,8 +560,8 @@ export default function FridayNmcBlitz() {
                         <button type="button" disabled={usedFiftyFifty || selectedOpt !== null} onClick={useFiftyFifty} className="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-extrabold text-indigo-800 disabled:opacity-40">
                             ✂️ 50/50 {usedFiftyFifty ? "(Used)" : ""}
                         </button>
-                        <button type="button" disabled={usedFreeze || selectedOpt !== null} onClick={useTimeFreeze} className="rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-extrabold text-sky-800 disabled:opacity-40">
-                            ❄️ +10s Freeze {usedFreeze ? "(Used)" : ""}
+                        <button type="button" disabled={usedFreeze || selectedOpt !== null} onClick={useTimeBoost} className="rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-extrabold text-sky-800 disabled:opacity-40">
+                            ❄️ +30s Boost {usedFreeze ? "(Used)" : ""}
                         </button>
                     </div>
 
@@ -562,7 +595,7 @@ export default function FridayNmcBlitz() {
                                 {currentQ.rationale}
                             </p>
                             <button type="button" onClick={handleNextQuestion} className="w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs sm:text-sm py-3">
-                                {qIndex + 1 < questions.length ? "Next Question →" : "Finish & Claim Verified XP 🏆"}
+                                {qIndex + 1 < questions.length ? "Next Question →" : "Finish & View Results 🏆"}
                             </button>
                         </div>
                     )}
@@ -577,6 +610,12 @@ export default function FridayNmcBlitz() {
         const isDraw = activeMatch && oppFinished && winnerId === null
         return (
             <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm space-y-5">
+                {timedOutAutoSubmit && (
+                    <div className="rounded-xl bg-amber-100 border border-amber-300 text-amber-950 px-3 py-2 text-xs font-extrabold">
+                        ⏱️ 10:00 Time Limit Reached — Automatically Submitted!
+                    </div>
+                )}
+
                 <div className="text-4xl">{activeMatch ? (!oppFinished ? "⏳" : iWon ? "🏆" : isDraw ? "🤝" : "⚔️") : "⚡"}</div>
                 <div className="space-y-1">
                     <h3 className="text-xl font-black text-slate-900">
@@ -683,13 +722,13 @@ export default function FridayNmcBlitz() {
                                 disabled={busyDuel}
                                 className="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 shadow-sm"
                             >
-                                ⚡ Play 15-Q Solo Blitz Sprint
+                                ⚡ Play 15-Q Solo Sprint (10 Mins)
                             </button>
                         </div>
                         <div>
                             <h2 className="text-xl sm:text-2xl font-black tracking-tight">24/7 N&amp;MC Blitz &amp; 1v1 Peer Challenge</h2>
                             <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                                Compete all day! Turn ON your 1v1 request so any online student can accept, or generate a friend code to battle head-to-head on real N&amp;MC scenario questions.
+                                Uniform 10-minute auto-submit clock across all challenges. Turn ON your 1v1 request or generate a friend code to battle head-to-head.
                             </p>
                         </div>
                     </div>
@@ -799,7 +838,7 @@ export default function FridayNmcBlitz() {
                             <p className="text-xs text-slate-500 py-4 text-center">Loading live Blitz standings...</p>
                         ) : individuals.length === 0 ? (
                             <div className="rounded-xl bg-slate-50 p-5 text-center text-xs text-slate-500">
-                                No Blitz runs recorded yet. Play a <strong>15-Q Solo Blitz Sprint</strong> or win a <strong>1v1 Duel</strong> to claim #1!
+                                No Blitz runs recorded yet. Play a <strong>15-Q Solo Sprint</strong> or win a <strong>1v1 Duel</strong> to claim #1!
                             </div>
                         ) : (
                             <div className="divide-y divide-slate-100">
