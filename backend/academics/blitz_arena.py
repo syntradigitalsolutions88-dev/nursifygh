@@ -225,6 +225,15 @@ def _settle_match_if_needed(match_data: dict, User) -> str | None:
     return winner_id
 
 
+def _notify_challenger_match_started(challenger_uid: str, match_data: dict) -> None:
+    if challenger_uid and match_data.get("match_id"):
+        cache.set(
+            f"nursify_blitz_started_for_{challenger_uid}",
+            match_data["match_id"],
+            timeout=300,
+        )
+
+
 def _create_multi_match(
     player_profiles: list[dict],
     question_count: int,
@@ -307,6 +316,15 @@ class BlitzLobbyView(APIView):
             else:
                 cache.delete(f"nursify_blitz_user_room_{uid_str}")
 
+        started_match = None
+        started_match_id = cache.get(f"nursify_blitz_started_for_{uid_str}")
+        if started_match_id:
+            cache.delete(f"nursify_blitz_started_for_{uid_str}")
+            m_obj = cache.get(f"nursify_blitz_match_{started_match_id}")
+            if isinstance(m_obj, dict):
+                _settle_match_if_needed(m_obj, User)
+                started_match = m_obj
+
         pending_proposal = cache.get(f"nursify_blitz_proposal_{uid_str}")
         if pending_proposal and (time.time() - float(pending_proposal.get("created_at", 0))) > 90:
             cache.delete(f"nursify_blitz_proposal_{uid_str}")
@@ -334,6 +352,7 @@ class BlitzLobbyView(APIView):
             "my_duration_minutes": int(my_ready_info.get("duration_minutes") or DEFAULT_DUEL_MINUTES),
             "my_max_players": int(my_ready_info.get("max_players") or DEFAULT_MAX_PLAYERS),
             "pending_proposal": pending_proposal,
+            "started_match": started_match,
             "active_room": active_room,
             "open_challengers": open_challengers,
             "active_battles_count": _count_active_battles(),
@@ -696,10 +715,14 @@ class BlitzDuelActionView(APIView):
             if proposal.get("kind") == "rematch":
                 rematch_profiles = proposal.get("players") or [me_profile, proposal["from_user"]]
                 match_data = _create_multi_match(rematch_profiles, prop_q, prop_m)
+                for prof in rematch_profiles:
+                    if str(prof["user_id"]) != uid_str:
+                        _notify_challenger_match_started(str(prof["user_id"]), match_data)
                 return Response({"ok": True, "accepted": True, "match": match_data})
 
             from_user = proposal["from_user"]
             match_data = _create_multi_match([from_user, me_profile], prop_q, prop_m)
+            _notify_challenger_match_started(str(from_user["user_id"]), match_data)
             return Response({"ok": True, "accepted": True, "match": match_data})
 
         if action == "REMATCH":
