@@ -580,7 +580,7 @@ class LeaderboardView(APIView):
                 total_quizzes=Count('quiz_attempts'),
                 average_score=Avg('quiz_attempts__score_percentage')
             )
-            .filter(total_quizzes__gte=3)
+            .filter(total_quizzes__gte=1)
             .order_by('-average_score', '-total_quizzes')
         )
 

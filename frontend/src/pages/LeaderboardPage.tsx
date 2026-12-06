@@ -221,7 +221,7 @@ export default function LeaderboardPage() {
                                     No rankings yet for {programLabel} Level {selectedLevel}.
                                 </p>
                                 <p className="text-gray-500 mt-1 text-sm">
-                                    Complete at least 3 Level {selectedLevel} quizzes to appear on this cohort board.
+                                    Complete at least 1 Level {selectedLevel} quiz to appear on this cohort board.
                                 </p>
                             </div>
                         ) : (

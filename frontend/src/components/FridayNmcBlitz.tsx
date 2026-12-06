@@ -534,7 +534,7 @@ export default function FridayNmcBlitz() {
                             </div>
                         ) : liveIndividuals.length === 0 ? (
                             <div className="p-6 text-center text-xs text-gray-600">
-                                No ranked candidates yet for this cohort. Complete at least 3 quizzes to appear here.
+                                No ranked candidates yet for this cohort. Complete at least 1 quiz to appear here.
                             </div>
                         ) : (
                             liveIndividuals.slice(0, 10).map((cand) => (
