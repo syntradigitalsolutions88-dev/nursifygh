@@ -65,7 +65,7 @@ def _is_greeting(text: str) -> bool:
     )
 
 
-def _clean_ai_output(text: str) -> str:
+def _clean_ai_output(text: str, preserve_headings: bool = False) -> str:
     # Convert keycap number emojis (1️⃣..9️⃣) to clean numbered prefixes
     text = re.sub(r"([0-9])\ufe0f?\u20e3", r"\1. ", text)
     # Remove decorative emojis, pictographs, and flowchart arrows
@@ -113,8 +113,9 @@ def _clean_ai_output(text: str) -> str:
                 line = f"• {cells[0]}: {cells[1]}"
             else:
                 line = "• " + " — ".join(cells)
-        # Strip leading markdown heading hashes and bold/italic markers
-        line = re.sub(r"^#{1,6}\s*", "", line)
+        # Strip leading markdown heading hashes unless preserving structured study headings
+        if not preserve_headings:
+            line = re.sub(r"^#{1,6}\s*", "", line)
         line = re.sub(r"^\*+\s*", "• ", line)
         line = line.replace("**", "").replace("__", "").replace("`", "")
         line = re.sub(r"(?<!\w)\*(?!\s)|(?<!\s)\*(?!\w)", "", line)
@@ -134,7 +135,7 @@ def _clean_ai_output(text: str) -> str:
                 continue
             norm = re.sub(r"^(?:\d+[.)]|[-•])\s*", "", line).lower()
             norm = re.sub(r"\s+", " ", norm)
-            if len(norm) >= 14 and norm in seen:
+            if not preserve_headings and len(norm) >= 14 and norm in seen:
                 continue
             if len(norm) >= 14:
                 seen.add(norm)
@@ -163,6 +164,7 @@ def _call_live_llm(
     history: list[dict] | None = None,
     system_override: str | None = None,
     max_tokens: int = 1600,
+    preserve_headings: bool = False,
 ) -> tuple[str | None, str | None]:
     api_key = (os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY") or "").strip()
     api_url = os.getenv("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
@@ -175,7 +177,7 @@ def _call_live_llm(
     payload = {
         "model": model,
         "temperature": 0.1 if "VERIFIED INSTITUTIONAL" in user_prompt or "VERIFIED GHANA HEALTH" in user_prompt else 0.25,
-        "max_tokens": min(max_tokens, 1100) if not system_override else max_tokens,
+        "max_tokens": max_tokens if (system_override or preserve_headings) else min(max_tokens, 1100),
         "frequency_penalty": 0.45,
         "presence_penalty": 0.25,
         "messages": [
@@ -202,7 +204,7 @@ def _call_live_llm(
             if choices:
                 content = ((choices[0].get("message") or {}).get("content") or "").strip()
                 if content:
-                    return _clean_ai_output(content), f"NursifyGH Live AI Tutor • {model}"
+                    return _clean_ai_output(content, preserve_headings=preserve_headings), f"NursifyGH Live AI Tutor • {model}"
             logger.warning("Live LLM returned empty choices from %s (model=%s)", api_url, model)
     except urllib.error.HTTPError as exc:
         body = ""
@@ -403,7 +405,7 @@ def _ocr_space_extract(image_data_url: str) -> str:
         return ""
 
 
-def _call_vision_llm(user_prompt: str, image_data_url: str) -> tuple[str | None, str | None]:
+def _call_vision_llm(user_prompt: str, image_data_url: str, max_tokens: int = 1800, preserve_headings: bool = False) -> tuple[str | None, str | None]:
     api_key = (os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY") or "").strip()
     api_url = os.getenv("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
 
@@ -436,7 +438,7 @@ def _call_vision_llm(user_prompt: str, image_data_url: str) -> tuple[str | None,
             payload = {
                 "model": vision_model,
                 "temperature": 0.25,
-                "max_tokens": 1800,
+                "max_tokens": max_tokens,
                 "messages": [
             {"role": "system", "content": _build_grounded_system_prompt(system_msg)},
                     {
@@ -690,6 +692,7 @@ class TutorCoachView(APIView):
             getattr(request.user, "is_staff", False) or getattr(request.user, "is_superuser", False)
         )
         use_executive = is_admin_user and requested_mode == "executive_assistant"
+        is_study_pack = requested_mode == "study_pack"
 
         if not prompt and not image_data_url:
             return Response(
@@ -717,7 +720,7 @@ class TutorCoachView(APIView):
 
         direct_inst_match = get_institution_grounding(prompt)
         inst_grounding = direct_inst_match or get_institution_grounding(prompt, hist)
-        if is_school_query or inst_grounding:
+        if not is_study_pack and not use_executive and (is_school_query or inst_grounding):
             # Clear history only when starting a brand-new school lookup; keep recent context for follow-ups
             hist = [] if direct_inst_match else hist[-4:]
             grounding_section = f"\n\n{inst_grounding}" if inst_grounding else f"\n\n{GHANA_HEALTH_INSTITUTIONS_KB}"
@@ -727,7 +730,7 @@ class TutorCoachView(APIView):
                 "Put each bullet item on its own line. Never invent phone numbers, websites, GHS fee amounts, cut-off grades, "
                 "entrance exam dates, or unverified course credit tables.]"
             )
-        elif use_executive:
+        elif use_executive or is_study_pack:
             enriched = prompt
         else:
             prog = department or (getattr(request.user, "program", "") or "")
@@ -736,7 +739,7 @@ class TutorCoachView(APIView):
             enriched = f"[Student Profile: {ctx}]\n{prompt}" if ctx else prompt
 
         if image_data_url.startswith("data:image/"):
-            vis_reply, vis_framework = _call_vision_llm(enriched, image_data_url)
+            vis_reply, vis_framework = _call_vision_llm(enriched, image_data_url, max_tokens=4096 if is_study_pack else 1800, preserve_headings=is_study_pack)
             if vis_reply and vis_framework:
                 return Response(
                     {
@@ -780,7 +783,12 @@ class TutorCoachView(APIView):
                     status=status.HTTP_200_OK,
                 )
 
-        live_reply, live_framework = _call_live_llm(enriched, history=hist)
+        live_reply, live_framework = _call_live_llm(
+            enriched,
+            history=[] if is_study_pack else hist,
+            max_tokens=4096 if is_study_pack else 1600,
+            preserve_headings=is_study_pack,
+        )
         if live_reply and live_framework:
             return Response(
                 {
