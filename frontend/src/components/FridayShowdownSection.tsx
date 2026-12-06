@@ -10,6 +10,8 @@ export interface CollegeRank {
     avg_pct: number
 }
 
+export type FridayActivityMode = "friday_cup" | "friday_lightning" | "friday_ward"
+
 const GHANA_NURSING_SCHOOLS: Array<{ name: string; region: string }> = [
     { name: "Holy Family NMTC, Berekum", region: "Bono" },
     { name: "Korle Bu NMTC", region: "Greater Accra" },
@@ -38,7 +40,7 @@ const GHANA_NURSING_SCHOOLS: Array<{ name: string; region: string }> = [
 
 function getFridayStatus() {
     const now = new Date()
-    const day = now.getDay() // 5 = Friday
+    const day = now.getDay()
     if (day === 5) {
         const hrsLeft = 23 - now.getHours()
         const minsLeft = 59 - now.getMinutes()
@@ -58,16 +60,21 @@ function getFridayStatus() {
 interface Props {
     colleges: CollegeRank[]
     busy: boolean
-    onStartInterSchoolMatch: (collegeName: string, region: string) => void
+    onStartFridayActivity: (activityMode: FridayActivityMode, collegeName: string, region: string) => void
 }
 
-export default function FridayShowdownSection({ colleges, busy, onStartInterSchoolMatch }: Props) {
+export default function FridayShowdownSection({ colleges, busy, onStartFridayActivity }: Props) {
     const { user } = useAuth()
     const isAdmin = Boolean(user?.is_staff || user?.is_superuser)
     const [statusInfo, setStatusInfo] = useState(() => getFridayStatus())
     const [adminPreview, setAdminPreview] = useState(false)
+    const [lockNotice, setLockNotice] = useState("")
     const [selectedSchool, setSelectedSchool] = useState<string>(() => {
-        return localStorage.getItem("nursify_friday_school") || (user as { institution?: string } | null)?.institution || "Holy Family NMTC, Berekum"
+        return (
+            localStorage.getItem("nursify_friday_school") ||
+            (user as { institution?: string } | null)?.institution ||
+            "Holy Family NMTC, Berekum"
+        )
     })
 
     useEffect(() => {
@@ -86,6 +93,15 @@ export default function FridayShowdownSection({ colleges, busy, onStartInterScho
         localStorage.setItem("nursify_friday_school", val)
     }
 
+    function launchActivity(mode: FridayActivityMode) {
+        if (!unlocked) {
+            setLockNotice(`🔒 Friday Showdown opens on Friday (${statusInfo.label}). Play 24/7 1v1 Duels meanwhile!`)
+            return
+        }
+        setLockNotice("")
+        onStartFridayActivity(mode, schoolObj.name, schoolObj.region)
+    }
+
     function inviteSchoolmates() {
         const text =
             `🏆 FRIDAY INTER-SCHOOL N&MC SHOWDOWN ON NURSIFYGH!\n\n` +
@@ -96,7 +112,6 @@ export default function FridayShowdownSection({ colleges, busy, onStartInterScho
 
     return (
         <div className="space-y-5">
-            {/* Friday-Only Header Banner */}
             <div className="rounded-2xl bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white p-5 sm:p-6 shadow-lg space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 rounded-full bg-amber-400/20 border border-amber-300/30 px-3 py-1 text-[11px] font-extrabold text-amber-200">
@@ -119,11 +134,10 @@ export default function FridayShowdownSection({ colleges, busy, onStartInterScho
                         Friday Inter-School League &amp; Weekly Showdown
                     </h2>
                     <p className="text-xs sm:text-sm text-emerald-100/90 mt-1 leading-relaxed">
-                        Exclusively open every Friday! Represent your Health Training Institution in the 20-question Inter-School N&amp;MC Cup, Clinical Speed-Fire, and Drug Calculation Showdown.
+                        Strictly timed &amp; anti-cheat monitored (leaving the screen forfeits the active question). Pick any Friday activity below to represent your college!
                     </p>
                 </div>
 
-                {/* School Selector */}
                 <div className="rounded-xl bg-white/10 border border-white/15 p-3.5 space-y-2.5">
                     <label className="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-200">
                         Your Health Training Institution
@@ -141,20 +155,20 @@ export default function FridayShowdownSection({ colleges, busy, onStartInterScho
                     </select>
 
                     <div className="flex flex-wrap gap-2 pt-1">
-                        {unlocked ? (
-                            <button
-                                type="button"
-                                disabled={busy}
-                                onClick={() => onStartInterSchoolMatch(schoolObj.name, schoolObj.region)}
-                                className="flex-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm py-3 px-4 shadow-md"
-                            >
-                                🏆 Start 20-Q Inter-School Showdown ({schoolObj.name})
-                            </button>
-                        ) : (
-                            <div className="flex-1 rounded-xl bg-slate-950/60 border border-white/15 px-4 py-3 text-xs font-bold text-amber-200">
-                                🔒 Inter-School Match unlocks on Friday ({statusInfo.label}). Use 24/7 1v1 Duels meanwhile!
-                            </div>
-                        )}
+                        <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => launchActivity("friday_cup")}
+                            className={`flex-1 rounded-xl font-black text-xs sm:text-sm py-3 px-4 shadow-md transition-all ${
+                                unlocked
+                                    ? "bg-amber-400 hover:bg-amber-300 text-slate-950"
+                                    : "bg-slate-950/60 border border-white/15 text-amber-200"
+                            }`}
+                        >
+                            {unlocked
+                                ? `🏆 Start 20-Q Inter-School Cup (${schoolObj.name})`
+                                : `🔒 Unlocks Friday (${statusInfo.label})`}
+                        </button>
                         <button
                             type="button"
                             onClick={inviteSchoolmates}
@@ -166,23 +180,55 @@ export default function FridayShowdownSection({ colleges, busy, onStartInterScho
                 </div>
             </div>
 
-            {/* Friday Special Activities Lineup */}
+            {lockNotice && (
+                <div className="rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold px-4 py-3">
+                    {lockNotice}
+                </div>
+            )}
+
+            {/* Interactive Friday Special Activities (All 3 Clickable) */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-1">
-                    <span className="text-[10px] font-extrabold uppercase text-emerald-700">Activity 1 • All Friday</span>
+                <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => launchActivity("friday_cup")}
+                    className="text-left rounded-2xl border border-slate-200 hover:border-emerald-500 bg-white p-4 shadow-xs transition-all space-y-1.5"
+                >
+                    <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-extrabold uppercase text-emerald-700">Activity 1 • 20 Qs (18s/Q)</span>
+                        <span className="text-[11px] font-black text-emerald-700">{unlocked ? "Play →" : "🔒"}</span>
+                    </div>
                     <h4 className="text-sm font-black text-slate-900">🏫 Inter-College N&amp;MC Cup</h4>
-                    <p className="text-xs text-slate-500">20 high-yield licensing questions. Every point boosts your college&apos;s national ranking.</p>
-                </div>
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-1">
-                    <span className="text-[10px] font-extrabold uppercase text-amber-700">Activity 2 • Friday 8 PM</span>
-                    <h4 className="text-sm font-black text-slate-900">⚡ Night Lightning Hour</h4>
-                    <p className="text-xs text-slate-500">Double XP on 1v1 peer duels between 8:00 PM and 10:00 PM every Friday night.</p>
-                </div>
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-1">
-                    <span className="text-[10px] font-extrabold uppercase text-indigo-700">Activity 3 • Friday Special</span>
+                    <p className="text-xs text-slate-500">20 high-yield licensing questions. Every verified point boosts your college&apos;s ranking.</p>
+                </button>
+
+                <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => launchActivity("friday_lightning")}
+                    className="text-left rounded-2xl border border-slate-200 hover:border-amber-500 bg-white p-4 shadow-xs transition-all space-y-1.5"
+                >
+                    <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-extrabold uppercase text-amber-700">Activity 2 • 2x XP (12s/Q)</span>
+                        <span className="text-[11px] font-black text-amber-700">{unlocked ? "Play →" : "🔒"}</span>
+                    </div>
+                    <h4 className="text-sm font-black text-slate-900">⚡ Night Lightning Sprint</h4>
+                    <p className="text-xs text-slate-500">15 rapid-fire questions with a strict 12-second shot clock and Double XP multiplier.</p>
+                </button>
+
+                <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => launchActivity("friday_ward")}
+                    className="text-left rounded-2xl border border-slate-200 hover:border-indigo-500 bg-white p-4 shadow-xs transition-all space-y-1.5"
+                >
+                    <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-extrabold uppercase text-indigo-700">Activity 3 • 15 Qs (18s/Q)</span>
+                        <span className="text-[11px] font-black text-indigo-700">{unlocked ? "Play →" : "🔒"}</span>
+                    </div>
                     <h4 className="text-sm font-black text-slate-900">💉 Ward &amp; Drug Calc Sprint</h4>
-                    <p className="text-xs text-slate-500">Fast clinical judgment, IV drop rates, IMNCI, and emergency maternity triage.</p>
-                </div>
+                    <p className="text-xs text-slate-500">Clinical triage, pharmacology dosages, IV drop rates, and emergency care.</p>
+                </button>
             </div>
 
             {/* Real Inter-School Standings */}
@@ -191,12 +237,12 @@ export default function FridayShowdownSection({ colleges, busy, onStartInterScho
                     <h3 className="text-sm font-black text-slate-900">
                         🏫 Live Inter-School Standings ({colleges.length})
                     </h3>
-                    <span className="text-[11px] text-slate-400 font-semibold">Real Friday Showdown Points</span>
+                    <span className="text-[11px] text-slate-400 font-semibold">Anti-Cheat Verified Points</span>
                 </div>
 
                 {colleges.length === 0 ? (
                     <div className="rounded-xl bg-slate-50 p-5 text-center text-xs text-slate-500">
-                        No Inter-School matches played yet for this week&apos;s Friday cup. Be the first to put <strong>{schoolObj.name}</strong> at #1 on Friday!
+                        No Inter-School matches played yet for this week&apos;s Friday cup. Tap any Friday activity above to put <strong>{schoolObj.name}</strong> at #1!
                     </div>
                 ) : (
                     <div className="divide-y divide-slate-100">
