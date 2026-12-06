@@ -260,7 +260,7 @@ export default function LeaderboardPage() {
                                                 {top3[1].average_score}%
                                             </p>
                                             <p className="text-[11px] text-gray-400">
-                                                {top3[1].total_quizzes} quizzes
+                                                {top3[1].total_quizzes} {top3[1].total_quizzes === 1 ? "quiz" : "quizzes"}
                                             </p>
                                         </div>
                                     )}
@@ -291,7 +291,7 @@ export default function LeaderboardPage() {
                                                 {top3[0].average_score}%
                                             </p>
                                             <p className="text-[11px] text-gray-400">
-                                                {top3[0].total_quizzes} quizzes
+                                                {top3[0].total_quizzes} {top3[0].total_quizzes === 1 ? "quiz" : "quizzes"}
                                             </p>
                                         </div>
                                     )}
@@ -322,7 +322,7 @@ export default function LeaderboardPage() {
                                                 {top3[2].average_score}%
                                             </p>
                                             <p className="text-[11px] text-gray-400">
-                                                {top3[2].total_quizzes} quizzes
+                                                {top3[2].total_quizzes} {top3[2].total_quizzes === 1 ? "quiz" : "quizzes"}
                                             </p>
                                         </div>
                                     )}
@@ -379,7 +379,7 @@ export default function LeaderboardPage() {
                                                     </div>
                                                 </div>
                                                 <div
-                                                    className={`shrink-0 font-bold text-sm ${
+                                                    className={`shrink-0 font-bold text-sm pr-12 sm:pr-0 ${
                                                         entry.is_current_user
                                                             ? "text-brand-700"
                                                             : "text-gray-700"

@@ -578,6 +578,10 @@ class LeaderboardView(APIView):
             target_program = str(getattr(request.user, "program", "GENERAL")).strip().upper()
             target_level = int(getattr(request.user, "level", 100) or 100)
 
+        exclude_kwargs = {}
+        if any(f.name == "role" for f in User._meta.fields):
+            exclude_kwargs["role__iexact"] = "ADMIN"
+
         base_qs = (
             User.objects.filter(
                 is_staff=False,
@@ -586,6 +590,7 @@ class LeaderboardView(APIView):
                 level=target_level,
                 quiz_attempts__completed_at__isnull=False,
             )
+            .exclude(**exclude_kwargs)
             .annotate(
                 total_quizzes=Count("quiz_attempts"),
                 total_questions_answered=Coalesce(Sum("quiz_attempts__total_questions"), 0),
@@ -598,6 +603,8 @@ class LeaderboardView(APIView):
         # Bayesian rating: 60% prior across 30 questions so 5-Q micro-quizzes cannot hijack #1
         scored = []
         for u in base_qs:
+            if is_admin and u.id == request.user.id:
+                continue
             q_cnt = int(u.total_questions_answered or 0)
             c_cnt = int(u.total_correct_answers or 0)
             raw_pct = float(u.raw_avg or 0.0)
