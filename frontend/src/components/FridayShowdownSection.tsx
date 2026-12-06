@@ -189,7 +189,7 @@ export default function FridayShowdownSection({ colleges, busy, onStartFridayAct
 
     function launchActivity(mode: FridayActivityMode) {
         if (!unlocked) {
-            setLockNotice(`🔒 Friday Showdown opens on Friday (${statusInfo.label}). Play 24/7 1v1 Duels meanwhile!`)
+            setLockNotice(`Friday Showdown opens on Friday (${statusInfo.label}). Play 24/7 1v1 Duels meanwhile!`)
             return
         }
         setLockNotice("")
@@ -209,7 +209,8 @@ export default function FridayShowdownSection({ colleges, busy, onStartFridayAct
             <div className="rounded-2xl bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white p-5 sm:p-6 shadow-lg space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 rounded-full bg-amber-400/20 border border-amber-300/30 px-3 py-1 text-[11px] font-extrabold text-amber-200">
-                        {unlocked ? "🔥 FRIDAY SHOWDOWN LIVE NOW" : `🗓️ FRIDAYS ONLY • ${statusInfo.label}`}
+                        <span className={`h-2 w-2 rounded-full ${unlocked ? "bg-emerald-400 animate-pulse" : "bg-amber-300"}`} />
+                        <span>{unlocked ? "FRIDAY SHOWDOWN LIVE NOW" : `FRIDAYS ONLY • ${statusInfo.label}`}</span>
                     </span>
 
                     {isAdmin && (
@@ -283,22 +284,37 @@ export default function FridayShowdownSection({ colleges, busy, onStartFridayAct
                             type="button"
                             disabled={busy}
                             onClick={() => launchActivity("friday_cup")}
-                            className={`flex-1 rounded-xl font-black text-xs sm:text-sm py-3 px-4 shadow-md transition-all ${
+                            className={`flex-1 inline-flex items-center justify-center gap-2 rounded-xl font-black text-xs sm:text-sm py-3 px-4 shadow-md transition-all ${
                                 unlocked
                                     ? "bg-amber-400 hover:bg-amber-300 text-slate-950"
                                     : "bg-slate-950/60 border border-white/15 text-amber-200"
                             }`}
                         >
-                            {unlocked
-                                ? `🏆 Start 20-Q Inter-School Cup (${schoolObj.name})`
-                                : `🔒 Unlocks Friday (${statusInfo.label})`}
+                            {unlocked ? (
+                                <>
+                                    <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 shrink-0" aria-hidden="true">
+                                        <path d="M5 3a1 1 0 0 0-1 1v3a5 5 0 0 0 4 4.9V14H6a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-2v-2.1A5 5 0 0 0 16 7V4a1 1 0 0 0-1-1H5Z" />
+                                    </svg>
+                                    <span>Start 20-Q Inter-School Cup ({schoolObj.name})</span>
+                                </>
+                            ) : (
+                                <>
+                                    <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 shrink-0" aria-hidden="true">
+                                        <path fillRule="evenodd" d="M10 2a4 4 0 0 0-4 4v2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1V6a4 4 0 0 0-4-4Zm2 6V6a2 2 0 1 0-4 0v2h4Z" clipRule="evenodd" />
+                                    </svg>
+                                    <span>Unlocks Friday ({statusInfo.label})</span>
+                                </>
+                            )}
                         </button>
                         <button
                             type="button"
                             onClick={inviteSchoolmates}
-                            className="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs px-4 py-3"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs px-4 py-3"
                         >
-                            📲 Rally Schoolmates
+                            <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 shrink-0" aria-hidden="true">
+                                <path d="M13 4.5a2.5 2.5 0 1 1 .702 1.737L6.97 9.604a2.518 2.518 0 0 1 0 .792l6.733 3.367a2.5 2.5 0 1 1-.671 1.341l-6.733-3.367a2.5 2.5 0 1 1 0-3.475l6.733-3.366A2.52 2.52 0 0 1 13 4.5Z" />
+                            </svg>
+                            <span>Rally Schoolmates</span>
                         </button>
                     </div>
                 </div>
@@ -316,51 +332,82 @@ export default function FridayShowdownSection({ colleges, busy, onStartFridayAct
                     type="button"
                     disabled={busy}
                     onClick={() => launchActivity("friday_cup")}
-                    className="text-left rounded-2xl border border-slate-200 hover:border-emerald-500 bg-white p-4 shadow-xs transition-all space-y-1.5"
+                    className="group text-left rounded-2xl border border-slate-200 hover:border-emerald-500 bg-white p-4 shadow-xs transition-all space-y-2.5"
                 >
-                    <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-extrabold uppercase text-emerald-700">Activity 1 • 20 Qs (10 Mins)</span>
-                        <span className="text-[11px] font-black text-emerald-700">{unlocked ? "Play →" : "🔒"}</span>
+                    <div className="flex items-start justify-between gap-2">
+                        <img
+                            src="/images/features/inter-school-cup.svg"
+                            alt="Inter-College N&MC Cup"
+                            className="h-12 w-12 rounded-xl shadow-xs group-hover:scale-105 transition-transform"
+                        />
+                        <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-emerald-800">
+                            {unlocked ? "20 Qs • Play →" : "Fridays • 20 Qs"}
+                        </span>
                     </div>
-                    <h4 className="text-sm font-black text-slate-900">🏫 Inter-College N&amp;MC Cup</h4>
-                    <p className="text-xs text-slate-500">20 high-yield licensing questions. Every verified point boosts your college&apos;s ranking.</p>
+                    <div>
+                        <h4 className="text-sm font-black text-slate-900">Inter-College N&amp;MC Cup</h4>
+                        <p className="text-xs text-slate-500 mt-1">20 high-yield licensing questions. Every verified point boosts your institution&apos;s ranking.</p>
+                    </div>
                 </button>
 
                 <button
                     type="button"
                     disabled={busy}
                     onClick={() => launchActivity("friday_lightning")}
-                    className="text-left rounded-2xl border border-slate-200 hover:border-amber-500 bg-white p-4 shadow-xs transition-all space-y-1.5"
+                    className="group text-left rounded-2xl border border-slate-200 hover:border-amber-500 bg-white p-4 shadow-xs transition-all space-y-2.5"
                 >
-                    <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-extrabold uppercase text-amber-700">Activity 2 • 2x XP (10 Mins)</span>
-                        <span className="text-[11px] font-black text-amber-700">{unlocked ? "Play →" : "🔒"}</span>
+                    <div className="flex items-start justify-between gap-2">
+                        <img
+                            src="/images/features/night-lightning.svg"
+                            alt="Night Lightning Sprint"
+                            className="h-12 w-12 rounded-xl shadow-xs group-hover:scale-105 transition-transform"
+                        />
+                        <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-amber-800">
+                            {unlocked ? "2x XP • Play →" : "Fridays • 2x XP"}
+                        </span>
                     </div>
-                    <h4 className="text-sm font-black text-slate-900">⚡ Night Lightning Sprint</h4>
-                    <p className="text-xs text-slate-500">15 rapid-fire questions with a strict 10-minute auto-submit clock and Double XP multiplier.</p>
+                    <div>
+                        <h4 className="text-sm font-black text-slate-900">Night Lightning Sprint</h4>
+                        <p className="text-xs text-slate-500 mt-1">15 rapid-fire questions with a strict 10-minute auto-submit clock and Double XP multiplier.</p>
+                    </div>
                 </button>
 
                 <button
                     type="button"
                     disabled={busy}
                     onClick={() => launchActivity("friday_ward")}
-                    className="text-left rounded-2xl border border-slate-200 hover:border-indigo-500 bg-white p-4 shadow-xs transition-all space-y-1.5"
+                    className="group text-left rounded-2xl border border-slate-200 hover:border-indigo-500 bg-white p-4 shadow-xs transition-all space-y-2.5"
                 >
-                    <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-extrabold uppercase text-indigo-700">Activity 3 • 15 Qs (10 Mins)</span>
-                        <span className="text-[11px] font-black text-indigo-700">{unlocked ? "Play →" : "🔒"}</span>
+                    <div className="flex items-start justify-between gap-2">
+                        <img
+                            src="/images/features/ward-sprint.svg"
+                            alt="Ward and Drug Calc Sprint"
+                            className="h-12 w-12 rounded-xl shadow-xs group-hover:scale-105 transition-transform"
+                        />
+                        <span className="rounded-full bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-indigo-800">
+                            {unlocked ? "15 Qs • Play →" : "Fridays • 15 Qs"}
+                        </span>
                     </div>
-                    <h4 className="text-sm font-black text-slate-900">💉 Ward &amp; Drug Calc Sprint</h4>
-                    <p className="text-xs text-slate-500">Clinical triage, pharmacology dosages, IV drop rates, and emergency care.</p>
+                    <div>
+                        <h4 className="text-sm font-black text-slate-900">Ward &amp; Drug Calc Sprint</h4>
+                        <p className="text-xs text-slate-500 mt-1">Clinical triage, pharmacology dosages, IV drop rates, and emergency care.</p>
+                    </div>
                 </button>
             </div>
 
             {/* Real Inter-School Standings */}
             <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
-                <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-black text-slate-900">
-                        🏫 Live Inter-School Standings ({colleges.length})
-                    </h3>
+                <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                        <img
+                            src="/images/features/inter-school-cup.svg"
+                            alt=""
+                            className="h-8 w-8 rounded-lg shadow-2xs shrink-0"
+                        />
+                        <h3 className="text-sm font-black text-slate-900">
+                            Live Inter-School Standings ({colleges.length})
+                        </h3>
+                    </div>
                     <span className="text-[11px] text-slate-400 font-semibold">Anti-Cheat Verified Points</span>
                 </div>
 

@@ -282,39 +282,51 @@ export default function DashboardPage() {
                         </div>
 
                         {/* 1-Tap Retention Strip: Daily Streak + Weak Topic Rescue + Inter-School League */}
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                             <Link
                                 to="/cbt-simulator"
-                                className="flex items-center justify-between gap-2 rounded-xl border border-emerald-400/25 bg-emerald-500/15 hover:bg-emerald-500/25 px-3 py-2 text-xs font-bold text-emerald-100 transition-colors"
+                                className="group flex items-center gap-3 rounded-2xl border border-emerald-400/25 bg-emerald-500/15 hover:bg-emerald-500/25 p-2.5 transition-all"
                             >
-                                <span className="flex items-center gap-2 min-w-0">
-                                    <img src="/images/features/streak.svg" alt="" className="h-6 w-6 rounded-lg shrink-0 shadow-xs" />
-                                    <span className="truncate">Keep Streak Alive</span>
-                                </span>
-                                <span className="text-emerald-300 font-black shrink-0">10-Q Drill →</span>
+                                <img
+                                    src="/images/features/streak.svg"
+                                    alt="Daily Study Streak"
+                                    className="h-11 w-11 rounded-xl shrink-0 shadow-md ring-1 ring-white/15 group-hover:scale-105 transition-transform"
+                                />
+                                <div className="min-w-0 flex-1">
+                                    <p className="text-xs font-extrabold text-white truncate">Keep Streak Alive</p>
+                                    <p className="text-[11px] font-bold text-emerald-300 mt-0.5">10-Q Timed Drill →</p>
+                                </div>
                             </Link>
                             <button
                                 type="button"
                                 onClick={() => setActiveTab("recall")}
-                                className="flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-2 text-xs font-bold text-slate-100 transition-colors"
+                                className="group flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 hover:bg-white/15 p-2.5 text-left transition-all"
                             >
-                                <span className="flex items-center gap-2 min-w-0">
-                                    <img src="/images/features/target-rescue.svg" alt="" className="h-6 w-6 rounded-lg shrink-0 shadow-xs" />
-                                    <span className="truncate">Weak Topic Rescue</span>
-                                </span>
-                                <span className="text-amber-300 font-black shrink-0">
-                                    {missedCount + dueCount > 0 ? `${missedCount + dueCount} Due →` : "Review →"}
-                                </span>
+                                <img
+                                    src="/images/features/target-rescue.svg"
+                                    alt="Weak Topic Rescue"
+                                    className="h-11 w-11 rounded-xl shrink-0 shadow-md ring-1 ring-white/15 group-hover:scale-105 transition-transform"
+                                />
+                                <div className="min-w-0 flex-1">
+                                    <p className="text-xs font-extrabold text-white truncate">Weak Topic Rescue</p>
+                                    <p className="text-[11px] font-bold text-amber-300 mt-0.5">
+                                        {missedCount + dueCount > 0 ? `${missedCount + dueCount} Questions Due →` : "Smart Recall →"}
+                                    </p>
+                                </div>
                             </button>
                             <Link
                                 to="/leaderboard?blitz=1"
-                                className="flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-2 text-xs font-bold text-slate-100 transition-colors"
+                                className="group flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 hover:bg-white/15 p-2.5 transition-all"
                             >
-                                <span className="flex items-center gap-2 min-w-0">
-                                    <img src="/images/features/leaderboard.svg" alt="" className="h-6 w-6 rounded-lg shrink-0 shadow-xs" />
-                                    <span className="truncate">Inter-School Cup</span>
-                                </span>
-                                <span className="text-emerald-300 font-black shrink-0">Rep School →</span>
+                                <img
+                                    src="/images/features/inter-school-cup.svg"
+                                    alt="Inter-School League"
+                                    className="h-11 w-11 rounded-xl shrink-0 shadow-md ring-1 ring-white/15 group-hover:scale-105 transition-transform"
+                                />
+                                <div className="min-w-0 flex-1">
+                                    <p className="text-xs font-extrabold text-white truncate">Inter-School Cup</p>
+                                    <p className="text-[11px] font-bold text-emerald-300 mt-0.5">Represent School →</p>
+                                </div>
                             </Link>
                         </div>
 
