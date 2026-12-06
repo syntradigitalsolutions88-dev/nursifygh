@@ -49,6 +49,7 @@ interface ActiveRoom {
 
 interface DuelProposal {
     proposal_id: string
+    kind?: "challenge" | "rematch"
     from_user: {
         user_id: string
         name: string
@@ -124,6 +125,7 @@ export default function FridayNmcBlitz() {
     const [duelDurationMinutes, setDuelDurationMinutes] = useState<number>(DEFAULT_DUEL_MINS)
     const [duelMaxPlayers, setDuelMaxPlayers] = useState<number>(DEFAULT_MAX_PLAYERS)
     const [pendingProposal, setPendingProposal] = useState<DuelProposal | null>(null)
+    const [sentInviteNotice, setSentInviteNotice] = useState<string>("")
 
     const [activeRoom, setActiveRoom] = useState<ActiveRoom | null>(null)
     const [joinCodeInput, setJoinCodeInput] = useState<string>("")
@@ -173,6 +175,7 @@ export default function FridayNmcBlitz() {
             submittedRef.current = false
             setTimedOutAutoSubmit(false)
             setPendingProposal(null)
+            setSentInviteNotice("")
             setActiveRoom(null)
             setActiveMatch(match)
             setWinnerId(null)
@@ -199,6 +202,22 @@ export default function FridayNmcBlitz() {
         },
         [soundOn]
     )
+
+    // Launch match only after user explicitly accepted a challenge from another route
+    useEffect(() => {
+        const raw = sessionStorage.getItem("nursify_pending_accepted_match")
+        if (raw) {
+            sessionStorage.removeItem("nursify_pending_accepted_match")
+            try {
+                const parsed = JSON.parse(raw) as ActiveMatch
+                if (parsed?.match_id && parsed?.questions?.length) {
+                    startDuelClient(parsed)
+                }
+            } catch {
+                // Ignore malformed payload
+            }
+        }
+    }, [startDuelClient])
 
     const fetchLobby = useCallback(
         async (light = false) => {
@@ -228,7 +247,7 @@ export default function FridayNmcBlitz() {
                         (c) => !prevChallengerIdsRef.current.has(c.user_id)
                     )
                     if (newest) {
-                        flashToast(`⚡ ${newest.name} is now online & ready to battle!`)
+                        flashToast(`⚡ ${newest.name} is online & ready! Tap their card to send a challenge.`)
                         triggerBackgroundChallengeAlert(
                             `${newest.name} is Ready!`,
                             `${newest.program} L${newest.level} • ${newest.max_players || 2}P • ${newest.question_count} Qs / ${newest.duration_minutes}m`
@@ -245,9 +264,10 @@ export default function FridayNmcBlitz() {
                 ) {
                     lastAlertedProposalRef.current = incomingProp.proposal_id
                     if (soundOn) playChallengeFanfare()
+                    const kindLabel = incomingProp.kind === "rematch" ? "Rematch Invite" : "Challenge"
                     triggerBackgroundChallengeAlert(
-                        `1v1 Challenge from ${incomingProp.from_user.name}!`,
-                        `${incomingProp.question_count} Questions • ${incomingProp.duration_minutes} Mins — Tap to respond!`
+                        `${kindLabel} from ${incomingProp.from_user.name}!`,
+                        `${incomingProp.question_count} Questions • ${incomingProp.duration_minutes} Mins — Tap Accept to start`
                     )
                 }
 
@@ -255,26 +275,13 @@ export default function FridayNmcBlitz() {
                     if (Array.isArray(d.individuals)) setIndividuals(d.individuals)
                     if (Array.isArray(d.colleges)) setColleges(d.colleges)
                 }
-
-                // Auto-enter match when lobby/room starts or when opponent triggers a Rematch
-                if (d.active_match_id && String(d.active_match_id) !== activeMatch?.match_id) {
-                    triggerBackgroundChallengeAlert(
-                        "Battle Starting Now!",
-                        "All competitors are ready. Battle has begun!"
-                    )
-                    const syncRes = await api.post("/academics/blitz/duel/", {
-                        action: "SYNC_PROGRESS",
-                        match_id: d.active_match_id,
-                    })
-                    if (syncRes.data?.match) startDuelClient(syncRes.data.match)
-                }
             } catch {
                 // Keep prior state
             } finally {
                 setLoadingLobby(false)
             }
         },
-        [activeMatch?.match_id, isReady, mode, soundOn, startDuelClient]
+        [isReady, mode, soundOn]
     )
 
     useEffect(() => {
@@ -282,12 +289,12 @@ export default function FridayNmcBlitz() {
     }, [fetchLobby])
 
     useEffect(() => {
-        const fastPoll = isReady || Boolean(activeRoom) || mode === "summary"
+        const fastPoll = isReady || Boolean(activeRoom) || mode === "summary" || Boolean(sentInviteNotice)
         const interval = window.setInterval(() => {
             fetchLobby(fastPoll)
-        }, fastPoll ? 2000 : 12000)
+        }, fastPoll ? 2500 : 12000)
         return () => window.clearInterval(interval)
-    }, [fetchLobby, isReady, activeRoom, mode])
+    }, [fetchLobby, isReady, activeRoom, mode, sentInviteNotice])
 
     const finalizeAndSubmit = useCallback(
         async (isAutoTimeout = false) => {
@@ -400,7 +407,7 @@ export default function FridayNmcBlitz() {
             } catch {
                 // Ignore
             }
-        }, 2000)
+        }, 2500)
         return () => window.clearInterval(id)
     }, [activeMatchId, mode])
 
@@ -485,10 +492,9 @@ export default function FridayNmcBlitz() {
                 room_code: joinCodeInput.trim().toUpperCase(),
             })
             setJoinCodeInput("")
-            if (res.data?.started && res.data?.match) {
-                startDuelClient(res.data.match)
-            } else if (res.data?.room) {
+            if (res.data?.room) {
                 setActiveRoom(res.data.room)
+                flashToast(`Joined room ${res.data.room.code}! Waiting to start.`)
             }
         } catch (err: unknown) {
             const msg = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail
@@ -522,42 +528,29 @@ export default function FridayNmcBlitz() {
         setActiveRoom(null)
     }
 
-    async function handleAcceptOpenDuel(opponentId: string) {
+    // Sends a challenge request that the opponent must explicitly accept
+    async function handleSendChallenge(opponent: ReadyChallenger, customRules?: { q: number; m: number }) {
         setBusyDuel(true)
         setDuelMsg("")
         unlockBlitzAudio()
         try {
-            const res = await api.post("/academics/blitz/duel/", { action: "ACCEPT_OPEN", opponent_id: opponentId })
-            if (res.data?.match) {
-                startDuelClient(res.data.match)
-            } else if (res.data?.room_created && res.data?.room) {
-                setActiveRoom(res.data.room)
-                flashToast(`Joined ${res.data.room.max_players}-Player Room (${res.data.room.code})!`)
+            const res = await api.post("/academics/blitz/duel/", {
+                action: customRules ? "PROPOSE_DUEL" : "ACCEPT_OPEN",
+                opponent_id: opponent.user_id,
+                question_count: customRules ? customRules.q : opponent.question_count,
+                duration_minutes: customRules ? customRules.m : opponent.duration_minutes,
+            })
+            if (res.data?.sent) {
+                const qUsed = customRules ? customRules.q : opponent.question_count
+                const mUsed = customRules ? customRules.m : opponent.duration_minutes
+                setSentInviteNotice(
+                    `Challenge sent to ${opponent.name} (${qUsed} Qs • ${mUsed}m). Match starts as soon as ${opponent.name} taps Accept.`
+                )
             }
         } catch (err: unknown) {
             const msg = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail
-            setDuelMsg(msg || "Challenger is no longer available.")
+            setDuelMsg(msg || "Could not send challenge.")
             fetchLobby(true)
-        } finally {
-            setBusyDuel(false)
-        }
-    }
-
-    async function handleProposeCustomDuel(ch: ReadyChallenger) {
-        setBusyDuel(true)
-        setDuelMsg("")
-        unlockBlitzAudio()
-        try {
-            await api.post("/academics/blitz/duel/", {
-                action: "PROPOSE_DUEL",
-                opponent_id: ch.user_id,
-                question_count: duelQuestionCount,
-                duration_minutes: duelDurationMinutes,
-            })
-            flashToast(`Sent ${duelQuestionCount} Qs • ${duelDurationMinutes}m challenge alert to ${ch.name}!`)
-        } catch (err: unknown) {
-            const msg = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail
-            setDuelMsg(msg || "Could not send proposal.")
         } finally {
             setBusyDuel(false)
         }
@@ -572,7 +565,7 @@ export default function FridayNmcBlitz() {
                 accept,
             })
             setPendingProposal(null)
-            if (res.data?.accepted && res.data?.match) {
+            if (accept && res.data?.accepted && res.data?.match) {
                 startDuelClient(res.data.match)
             }
         } catch {
@@ -582,7 +575,7 @@ export default function FridayNmcBlitz() {
         }
     }
 
-    async function handleRematch() {
+    async function handleSendRematchInvite() {
         if (!activeMatch) return
         setBusyDuel(true)
         setDuelMsg("")
@@ -592,12 +585,14 @@ export default function FridayNmcBlitz() {
                 action: "REMATCH",
                 match_id: activeMatch.match_id,
             })
-            if (res.data?.match) {
-                startDuelClient(res.data.match)
+            if (res.data?.invite_sent) {
+                setSentInviteNotice(
+                    res.data.detail || "Rematch invite sent! Match starts once your opponent accepts."
+                )
             }
         } catch (err: unknown) {
             const msg = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail
-            setDuelMsg(msg || "Could not start rematch.")
+            setDuelMsg(msg || "Could not send rematch invite.")
         } finally {
             setBusyDuel(false)
         }
@@ -713,10 +708,8 @@ export default function FridayNmcBlitz() {
     }
 
     function exitToLobby() {
-        if (activeMatch) {
-            api.post("/academics/blitz/duel/", { action: "LEAVE_MATCH" }).catch(() => {})
-        }
         setActiveMatch(null)
+        setSentInviteNotice("")
         setMode("lobby")
         fetchLobby(false)
     }
@@ -929,6 +922,10 @@ export default function FridayNmcBlitz() {
                     </div>
                 )}
 
+                {sentInviteNotice && (
+                    <p className="rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold px-3 py-2 max-w-md mx-auto">{sentInviteNotice}</p>
+                )}
+
                 {duelMsg && (
                     <p className="rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold px-3 py-2 max-w-md mx-auto">{duelMsg}</p>
                 )}
@@ -938,10 +935,10 @@ export default function FridayNmcBlitz() {
                         <button
                             type="button"
                             disabled={busyDuel}
-                            onClick={handleRematch}
+                            onClick={handleSendRematchInvite}
                             className="rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-black text-xs px-5 py-3 shadow-sm"
                         >
-                            🔄 Rematch ({sortedMatchPlayers.length}P • Same Rules)
+                            🔄 Send Rematch Invite ({sortedMatchPlayers.length}P)
                         </button>
                     )}
                     <button
@@ -1025,7 +1022,7 @@ export default function FridayNmcBlitz() {
                         <div>
                             <h2 className="text-xl sm:text-2xl font-black tracking-tight">24/7 N&amp;MC Blitz &amp; 2–4 Player Battles</h2>
                             <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                                Battle 1v1 or create a 3-player / 4-player group room. Live sound chimes &amp; alerts notify you when classmates join.
+                                Challenges and room starts require explicit acceptance—nothing launches automatically without your tap.
                             </p>
                         </div>
                     </div>
@@ -1065,7 +1062,6 @@ export default function FridayNmcBlitz() {
                             </div>
                         </div>
 
-                        {/* Match Terms Selector: Players (2, 3, 4), Questions, Timer */}
                         <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-3">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                                 <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
@@ -1155,7 +1151,8 @@ export default function FridayNmcBlitz() {
                             <div className="rounded-xl bg-amber-50 border-2 border-amber-400 p-3.5 space-y-2.5 shadow-sm">
                                 <div className="flex items-center justify-between gap-2">
                                     <p className="text-xs sm:text-sm font-black text-amber-950">
-                                        ⚔️ {pendingProposal.from_user.name} proposes a 1v1 Duel!
+                                        {pendingProposal.kind === "rematch" ? "🔄" : "⚔️"} {pendingProposal.from_user.name}{" "}
+                                        {pendingProposal.kind === "rematch" ? "invites you to a Rematch!" : "challenges you to a Duel!"}
                                     </p>
                                     <span className="rounded-full bg-amber-200 text-amber-950 px-2.5 py-0.5 text-[10px] font-black">
                                         {pendingProposal.question_count} Qs • {pendingProposal.duration_minutes} Mins
@@ -1168,7 +1165,7 @@ export default function FridayNmcBlitz() {
                                         onClick={() => handleRespondProposal(true)}
                                         className="flex-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-2"
                                     >
-                                        ✅ Agree &amp; Start Battle
+                                        ✅ Accept &amp; Start Battle
                                     </button>
                                     <button
                                         type="button"
@@ -1179,6 +1176,15 @@ export default function FridayNmcBlitz() {
                                         Decline
                                     </button>
                                 </div>
+                            </div>
+                        )}
+
+                        {sentInviteNotice && (
+                            <div className="rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs font-bold px-3.5 py-2.5 flex items-center justify-between gap-2">
+                                <span>{sentInviteNotice}</span>
+                                <button type="button" onClick={() => setSentInviteNotice("")} className="text-[11px] underline shrink-0">
+                                    Dismiss
+                                </button>
                             </div>
                         )}
 
@@ -1201,9 +1207,8 @@ export default function FridayNmcBlitz() {
                                     {openChallengers.map((ch) => {
                                         const chPlayers = ch.max_players || 2
                                         const differs =
-                                            chPlayers === 2 &&
-                                            (ch.question_count !== duelQuestionCount ||
-                                                ch.duration_minutes !== duelDurationMinutes)
+                                            ch.question_count !== duelQuestionCount ||
+                                            ch.duration_minutes !== duelDurationMinutes
                                         return (
                                             <div key={ch.user_id} className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3 space-y-2.5">
                                                 <div className="flex items-start justify-between gap-2">
@@ -1222,21 +1227,24 @@ export default function FridayNmcBlitz() {
                                                     <button
                                                         type="button"
                                                         disabled={busyDuel}
-                                                        onClick={() => handleAcceptOpenDuel(ch.user_id)}
+                                                        onClick={() => handleSendChallenge(ch)}
                                                         className="flex-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-2 px-2.5"
                                                     >
-                                                        {chPlayers > 2
-                                                            ? `Join ${chPlayers}P Battle (${ch.question_count}Q/${ch.duration_minutes}m) ⚔️`
-                                                            : `Accept (${ch.question_count} Qs • ${ch.duration_minutes}m) ⚔️`}
+                                                        Challenge ({ch.question_count}Q • {ch.duration_minutes}m) ⚔️
                                                     </button>
                                                     {differs && (
                                                         <button
                                                             type="button"
                                                             disabled={busyDuel}
-                                                            onClick={() => handleProposeCustomDuel(ch)}
+                                                            onClick={() =>
+                                                                handleSendChallenge(ch, {
+                                                                    q: duelQuestionCount,
+                                                                    m: duelDurationMinutes,
+                                                                })
+                                                            }
                                                             className="shrink-0 rounded-lg bg-white border border-slate-300 hover:border-brand-500 text-slate-800 font-extrabold text-[11px] px-2.5 py-2"
                                                         >
-                                                            Propose {duelQuestionCount}Q/{duelDurationMinutes}m
+                                                            Send {duelQuestionCount}Q/{duelDurationMinutes}m
                                                         </button>
                                                     )}
                                                 </div>
@@ -1247,7 +1255,6 @@ export default function FridayNmcBlitz() {
                             )}
                         </div>
 
-                        {/* Group Room (2, 3, or 4 Players) + Join by Code */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
                             <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2.5">
                                 <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
@@ -1301,7 +1308,7 @@ export default function FridayNmcBlitz() {
                                                     onClick={handleStartRoomNow}
                                                     className="rounded-lg bg-slate-900 text-white font-black text-xs py-2 px-3"
                                                 >
-                                                    Start Now ({activeRoom.players.length}P)
+                                                    Start Match ({activeRoom.players.length}P)
                                                 </button>
                                             )}
                                             <button

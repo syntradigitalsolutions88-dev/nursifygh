@@ -11,6 +11,7 @@ import {
 
 interface IncomingProposal {
     proposal_id: string
+    kind?: "challenge" | "rematch"
     from_user: {
         user_id: string
         name: string
@@ -31,7 +32,6 @@ export default function GlobalBlitzNotifier() {
     const [busy, setBusy] = useState(false)
 
     const lastProposalIdRef = useRef<string>("")
-    const lastMatchIdRef = useRef<string>("")
 
     const isInsideBlitzScreen =
         location.pathname === "/leaderboard" && location.search.includes("blitz=1")
@@ -50,31 +50,21 @@ export default function GlobalBlitzNotifier() {
             const d = res.data || {}
             setIsReady(Boolean(d.is_ready))
 
-            if (d.active_match_id && String(d.active_match_id) !== lastMatchIdRef.current) {
-                lastMatchIdRef.current = String(d.active_match_id)
-                playMatchStartFanfare()
-                triggerBackgroundChallengeAlert(
-                    "1v1 Duel Started!",
-                    "A classmate accepted your 1v1 challenge. Entering Arena..."
-                )
-                navigate("/leaderboard?blitz=1")
-                return
-            }
-
             const incoming: IncomingProposal | null = d.pending_proposal || null
             setProposal(incoming)
             if (incoming && incoming.proposal_id !== lastProposalIdRef.current) {
                 lastProposalIdRef.current = incoming.proposal_id
                 playChallengeFanfare()
+                const label = incoming.kind === "rematch" ? "Rematch Invite" : "1v1 Challenge"
                 triggerBackgroundChallengeAlert(
-                    `1v1 Challenge from ${incoming.from_user.name}!`,
-                    `${incoming.question_count} Questions • ${incoming.duration_minutes} Mins — Tap to battle!`
+                    `${label} from ${incoming.from_user.name}!`,
+                    `${incoming.question_count} Questions • ${incoming.duration_minutes} Mins — Tap to accept or decline`
                 )
             }
         } catch {
             // Silent background check
         }
-    }, [user, isInsideBlitzScreen, navigate])
+    }, [user, isInsideBlitzScreen])
 
     useEffect(() => {
         if (!user || isInsideBlitzScreen) return
@@ -93,7 +83,8 @@ export default function GlobalBlitzNotifier() {
                 accept,
             })
             setProposal(null)
-            if (accept && res.data?.accepted) {
+            if (accept && res.data?.accepted && res.data?.match) {
+                sessionStorage.setItem("nursify_pending_accepted_match", JSON.stringify(res.data.match))
                 playMatchStartFanfare()
                 navigate("/leaderboard?blitz=1")
             }
@@ -106,12 +97,14 @@ export default function GlobalBlitzNotifier() {
 
     if (!user || isInsideBlitzScreen || !proposal) return null
 
+    const isRematch = proposal.kind === "rematch"
+
     return (
-        <div className="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 rounded-2xl bg-slate-950 text-white border-2 border-emerald-400 p-4 shadow-2xl space-y-3 animate-bounce">
+        <div className="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 rounded-2xl bg-slate-950 text-white border-2 border-emerald-400 p-4 shadow-2xl space-y-3">
             <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-black text-emerald-300">
                     <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-                    LIVE 1V1 CHALLENGE
+                    {isRematch ? "REMATCH REQUEST" : "CHALLENGE REQUEST"}
                 </span>
                 <span className="rounded-md bg-amber-400/20 text-amber-200 px-2 py-0.5 text-[10px] font-extrabold">
                     {proposal.question_count} Qs • {proposal.duration_minutes}m
@@ -120,10 +113,10 @@ export default function GlobalBlitzNotifier() {
 
             <div>
                 <p className="text-sm font-black text-white">
-                    ⚔️ {proposal.from_user.name} challenged you!
+                    {isRematch ? "🔄" : "⚔️"} {proposal.from_user.name} {isRematch ? "wants a rematch!" : "challenged you!"}
                 </p>
                 <p className="text-xs text-slate-300 mt-0.5">
-                    {proposal.from_user.program} L{proposal.from_user.level} • Agree to {proposal.question_count} questions in {proposal.duration_minutes} mins?
+                    {proposal.from_user.program} L{proposal.from_user.level} • Tap Accept only when you&apos;re ready to play.
                 </p>
             </div>
 
@@ -134,7 +127,7 @@ export default function GlobalBlitzNotifier() {
                     onClick={() => handleRespond(true)}
                     className="flex-1 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs py-2.5"
                 >
-                    ✅ Accept &amp; Battle
+                    ✅ Accept &amp; Start
                 </button>
                 <button
                     type="button"
