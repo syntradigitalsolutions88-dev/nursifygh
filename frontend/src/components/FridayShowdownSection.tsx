@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { useAuth } from "../contexts/AuthContext"
 
 export interface CollegeRank {
@@ -13,29 +13,103 @@ export interface CollegeRank {
 export type FridayActivityMode = "friday_cup" | "friday_lightning" | "friday_ward"
 
 const GHANA_NURSING_SCHOOLS: Array<{ name: string; region: string }> = [
+    { name: "University of Energy and Natural Resources (UENR), Sunyani", region: "Bono" },
+    { name: "University of Ghana (UG), Legon", region: "Greater Accra" },
+    { name: "Kwame Nkrumah University of Science and Technology (KNUST), Kumasi", region: "Ashanti" },
+    { name: "University of Cape Coast (UCC), Cape Coast", region: "Central" },
+    { name: "University for Development Studies (UDS), Tamale", region: "Northern" },
+    { name: "University of Health and Allied Sciences (UHAS), Ho", region: "Volta" },
+    { name: "Catholic University of Ghana (CUG), Fiapre-Sunyani", region: "Bono" },
+    { name: "Presbyterian University, Ghana (Asante Akyem)", region: "Ashanti" },
+    { name: "Valley View University (VVU), Oyibi", region: "Greater Accra" },
+    { name: "Pentecost University, Sowutuom", region: "Greater Accra" },
+    { name: "Central University, Miotso", region: "Greater Accra" },
+    { name: "Garden City University College (GCUC), Kenyase-Kumasi", region: "Ashanti" },
+    { name: "Christian Service University (CSU), Kumasi", region: "Ashanti" },
+    { name: "Wisconsin International University College, Accra", region: "Greater Accra" },
+    { name: "Methodist University Ghana, Dansoman", region: "Greater Accra" },
+    { name: "All Nations University, Koforidua", region: "Eastern" },
+    { name: "Islamic University College, Ghana (IUCG)", region: "Greater Accra" },
+    { name: "Ghana Christian University College, Amrahia", region: "Greater Accra" },
+    { name: "Ensign Global College, Kpong", region: "Eastern" },
+    { name: "CK Tedam University of Technology and Applied Sciences (CKT-UTAS), Navrongo", region: "Upper East" },
+    { name: "SD Dombo University of Business and Integrated Development Studies (UBIDS), Wa", region: "Upper West" },
     { name: "Holy Family NMTC, Berekum", region: "Bono" },
+    { name: "Sunyani NMTC", region: "Bono" },
+    { name: "Dormaa Presbyterian NMTC", region: "Bono" },
+    { name: "Sampa NMTC", region: "Bono" },
+    { name: "Wenchi Methodist NMTC", region: "Bono" },
+    { name: "Holy Family NMTC, Techiman", region: "Bono East" },
+    { name: "Kintampo College of Health & Well-Being (CoHK)", region: "Bono East" },
+    { name: "Atebubu NMTC", region: "Bono East" },
+    { name: "Yeji Matthias NMTC", region: "Bono East" },
+    { name: "College of Health, Yamfo (CoHY)", region: "Ahafo" },
+    { name: "Goaso NMTC", region: "Ahafo" },
+    { name: "Dadiesoaba NMTC", region: "Ahafo" },
+    { name: "St. John of God NMTC, Duayaw Nkwanta", region: "Ahafo" },
     { name: "Korle Bu NMTC", region: "Greater Accra" },
-    { name: "Kumasi NMTC (KATH)", region: "Ashanti" },
     { name: "37 Military Hospital NMTC", region: "Greater Accra" },
     { name: "Pantang Nurses Training College", region: "Greater Accra" },
     { name: "Ridge (Greater Accra Regional) NMTC", region: "Greater Accra" },
     { name: "Tema General Hospital NMTC", region: "Greater Accra" },
+    { name: "Teshie NMTC", region: "Greater Accra" },
+    { name: "Maamobi General Hospital NMTC", region: "Greater Accra" },
+    { name: "Narh-Bita College of Nursing, Tema", region: "Greater Accra" },
+    { name: "Nightingale School of Nursing, Accra", region: "Greater Accra" },
+    { name: "Western Hills School of Nursing, Accra", region: "Greater Accra" },
+    { name: "Kumasi NMTC (KATH)", region: "Ashanti" },
     { name: "Midwifery Training School, Kumasi", region: "Ashanti" },
     { name: "Agogo Presbyterian NMTC", region: "Ashanti" },
     { name: "NMTC Mampong-Ashanti", region: "Ashanti" },
-    { name: "Sunyani NMTC", region: "Bono" },
-    { name: "Holy Family NMTC, Techiman", region: "Bono East" },
-    { name: "Kintampo College of Health & Well-Being (CoHK)", region: "Bono East" },
-    { name: "College of Health, Yamfo (CoHY)", region: "Ahafo" },
+    { name: "Offinso St. Patrick's NMTC", region: "Ashanti" },
+    { name: "Bekwai SDA NMTC", region: "Ashanti" },
+    { name: "Kokofu NMTC", region: "Ashanti" },
+    { name: "Nkawie-Toase NMTC", region: "Ashanti" },
+    { name: "Tepa NMTC", region: "Ashanti" },
+    { name: "Kwadaso SDA NMTC", region: "Ashanti" },
     { name: "NMTC Cape Coast", region: "Central" },
     { name: "Ankaful Psychiatric Nurses Training College", region: "Central" },
+    { name: "Winneba Community Health Nursing Training School", region: "Central" },
+    { name: "Dunkwa-on-Offin NMTC", region: "Central" },
+    { name: "Assin Foso St. Francis Xavier NMTC", region: "Central" },
+    { name: "Twifo Praso NMTC", region: "Central" },
+    { name: "Apam Catholic NMTC", region: "Central" },
     { name: "NMTC Koforidua", region: "Eastern" },
+    { name: "Atibie NMTC (Kwahu)", region: "Eastern" },
+    { name: "Oda Community Health Nursing Training School", region: "Eastern" },
+    { name: "Akosombo VRA NMTC", region: "Eastern" },
+    { name: "Holy Family NMTC, Nkawkaw", region: "Eastern" },
+    { name: "St. Martin's NMTC, Agormanya", region: "Eastern" },
+    { name: "Kibi NMTC", region: "Eastern" },
     { name: "NMTC Ho", region: "Volta" },
+    { name: "Hohoe Midwifery Training School", region: "Volta" },
+    { name: "Keta NMTC", region: "Volta" },
+    { name: "Battor Catholic NMTC", region: "Volta" },
+    { name: "Nkwanta NMTC", region: "Oti" },
+    { name: "Krachi NMTC", region: "Oti" },
     { name: "NMTC Tamale", region: "Northern" },
+    { name: "Tamale Community Health Nursing Training School", region: "Northern" },
+    { name: "Yendi College of Health Sciences", region: "Northern" },
+    { name: "Gushegu NMTC", region: "Northern" },
+    { name: "Damongo NMTC", region: "Savannah" },
+    { name: "Bole NMTC", region: "Savannah" },
+    { name: "Nalerigu College of Nursing & Midwifery", region: "North East" },
+    { name: "Walewale NMTC", region: "North East" },
     { name: "NMTC Bolgatanga", region: "Upper East" },
+    { name: "Zuarungu NMTC", region: "Upper East" },
+    { name: "Bawku Presbyterian NMTC", region: "Upper East" },
+    { name: "Navrongo Community Health Nursing Training School", region: "Upper East" },
     { name: "NMTC Wa", region: "Upper West" },
+    { name: "Jirapa NMTC", region: "Upper West" },
+    { name: "Lawra NMTC", region: "Upper West" },
+    { name: "Nandom NMTC", region: "Upper West" },
+    { name: "Tumu NMTC", region: "Upper West" },
     { name: "Sekondi NMTC", region: "Western" },
+    { name: "Esiama Community Health Nursing Training School", region: "Western" },
+    { name: "Tarkwa Midwifery Training School", region: "Western" },
+    { name: "Asankrangwa Catholic NMTC", region: "Western" },
     { name: "Sefwi Wiawso NMTC", region: "Western North" },
+    { name: "Bibiani NMTC", region: "Western North" },
 ]
 
 function getFridayStatus() {
@@ -69,6 +143,7 @@ export default function FridayShowdownSection({ colleges, busy, onStartFridayAct
     const [statusInfo, setStatusInfo] = useState(() => getFridayStatus())
     const [adminPreview, setAdminPreview] = useState(false)
     const [lockNotice, setLockNotice] = useState("")
+    const [schoolSearch, setSchoolSearch] = useState<string>("")
     const [selectedSchool, setSelectedSchool] = useState<string>(() => {
         return (
             localStorage.getItem("nursify_friday_school") ||
@@ -76,6 +151,20 @@ export default function FridayShowdownSection({ colleges, busy, onStartFridayAct
             "Holy Family NMTC, Berekum"
         )
     })
+
+    const filteredSchools = useMemo(() => {
+        const q = schoolSearch.trim().toLowerCase()
+        const baseList = q
+            ? GHANA_NURSING_SCHOOLS.filter(
+                  (s) => s.name.toLowerCase().includes(q) || s.region.toLowerCase().includes(q)
+              )
+            : GHANA_NURSING_SCHOOLS
+        const exists = baseList.some((s) => s.name.toLowerCase() === selectedSchool.toLowerCase())
+        if (!exists && selectedSchool.trim()) {
+            return [{ name: selectedSchool.trim(), region: "Ghana" }, ...baseList]
+        }
+        return baseList
+    }, [schoolSearch, selectedSchool])
 
     useEffect(() => {
         const id = window.setInterval(() => setStatusInfo(getFridayStatus()), 30000)
@@ -139,19 +228,49 @@ export default function FridayShowdownSection({ colleges, busy, onStartFridayAct
                 </div>
 
                 <div className="rounded-xl bg-white/10 border border-white/15 p-3.5 space-y-2.5">
-                    <label className="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-200">
-                        Your Health Training Institution
-                    </label>
+                    <div className="flex flex-wrap items-center justify-between gap-1">
+                        <label className="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-200">
+                            Your University or Health Training Institution
+                        </label>
+                        <span className="text-[10px] font-semibold text-emerald-200/80">
+                            {GHANA_NURSING_SCHOOLS.length}+ Institutions
+                        </span>
+                    </div>
+                    <input
+                        type="text"
+                        value={schoolSearch}
+                        onChange={(e) => {
+                            const val = e.target.value
+                            setSchoolSearch(val)
+                            const q = val.trim().toLowerCase()
+                            if (q) {
+                                const firstMatch = GHANA_NURSING_SCHOOLS.find(
+                                    (s) => s.name.toLowerCase().includes(q) || s.region.toLowerCase().includes(q)
+                                )
+                                if (firstMatch) handleSchoolSelect(firstMatch.name)
+                            }
+                        }}
+                        placeholder="Search school (e.g. UENR, KNUST, Korle Bu, Tamale, Berekum)..."
+                        className="w-full rounded-xl bg-white/95 text-slate-900 placeholder:text-slate-400 px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-300"
+                    />
                     <select
                         value={selectedSchool}
                         onChange={(e) => handleSchoolSelect(e.target.value)}
                         className="w-full rounded-xl bg-white text-slate-900 px-3 py-2.5 text-xs sm:text-sm font-extrabold"
                     >
-                        {GHANA_NURSING_SCHOOLS.map((s) => (
+                        {filteredSchools.map((s) => (
                             <option key={s.name} value={s.name}>
                                 {s.name} ({s.region})
                             </option>
                         ))}
+                        {schoolSearch.trim() &&
+                            !GHANA_NURSING_SCHOOLS.some(
+                                (s) => s.name.toLowerCase() === schoolSearch.trim().toLowerCase()
+                            ) && (
+                                <option value={schoolSearch.trim()}>
+                                    Use &quot;{schoolSearch.trim()}&quot; (Ghana)
+                                </option>
+                            )}
                     </select>
 
                     <div className="flex flex-wrap gap-2 pt-1">
