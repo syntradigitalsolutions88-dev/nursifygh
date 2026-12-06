@@ -542,7 +542,25 @@ export default function LiveAiQuizArena({
                             Integrity Log: {tabSwitches} tab/app switch(es) recorded during match.
                         </p>
                     )}
-                    <div className="pt-2">
+                    <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+                        <button
+                            type="button"
+                            onClick={() => {
+                                const accuracyPct = Math.round((correctCount / Math.max(1, questions.length)) * 100)
+                                const school = (user as { institution?: string } | null)?.institution?.trim()
+                                const schoolLine = school ? `🏫 ${school}\n` : ""
+                                const text =
+                                    `⚡ NURSIFYGH LIVE AI ARENA RESULT\n\n` +
+                                    schoolLine +
+                                    `🎯 Score: ${correctCount}/${questions.length} (${accuracyPct}%)\n` +
+                                    `🏆 Arena Points: ${totalPoints} pts\n\n` +
+                                    `Challenge me on NursifyGH: https://nursifygh.vercel.app/leaderboard`
+                                window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer")
+                            }}
+                            className="rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-4 py-2.5 text-sm font-bold text-emerald-900"
+                        >
+                            📲 Share Score on WhatsApp
+                        </button>
                         <button
                             type="button"
                             onClick={() => setStage("lobby")}

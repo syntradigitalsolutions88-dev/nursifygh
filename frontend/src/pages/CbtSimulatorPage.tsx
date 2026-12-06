@@ -1,3 +1,4 @@
+import { useAuth } from "../contexts/AuthContext"
 import { api } from "../api/client"
 import { useEffect, useMemo, useState , useRef } from "react"
 import { Link } from "react-router-dom"
@@ -896,6 +897,7 @@ function formatClock(totalSeconds: number): string {
 }
 
 export default function CbtSimulatorPage() {
+    const { user } = useAuth()
     const [selectedDomain, setSelectedDomain] = useState<string>("All Domains")
     const [questionLimit, setQuestionLimit] = useState<number>(10)
     const [activePool, setActivePool] = useState<CbtQuestion[]>(CBT_QUESTIONS.slice(0, 10))
@@ -1185,6 +1187,22 @@ export default function CbtSimulatorPage() {
                         </Alert>
 
                         <div className="flex flex-wrap items-center justify-end gap-2">
+                            <Button
+                                variant="secondary"
+                                onClick={() => {
+                                    const school = (user as { institution?: string } | null)?.institution?.trim()
+                                    const schoolLine = school ? `🏫 ${school}\n` : ""
+                                    const text =
+                                        `🩺 NURSIFYGH CBT MOCK RESULT\n\n` +
+                                        schoolLine +
+                                        `📋 Domain: ${selectedDomain}\n` +
+                                        `✅ Score: ${scoreSummary.correct}/${scoreSummary.total} (${scoreSummary.pct}%)\n\n` +
+                                        `Think you can beat my score? Practice free at https://nursifygh.vercel.app/cbt-simulator`
+                                    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer")
+                                }}
+                            >
+                                📲 Share Score on WhatsApp
+                            </Button>
                             {scoreSummary.missed.length > 0 && (
                                 <Button
                                     variant="secondary"

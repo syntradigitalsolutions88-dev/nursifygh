@@ -219,12 +219,17 @@ export default function DashboardPage() {
                     <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-emerald-500/15 blur-2xl" />
 
                     <div className="relative z-10 space-y-5">
-                        {/* Cohort Tag + Quick Utility Pills */}
-                        <div className="flex items-center justify-between gap-2">
-                            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-xs font-bold text-emerald-300 whitespace-nowrap shrink-0">
-                                <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                                <span>
-                                    {getProgramCode(user.program)} • {user.level_display}
+                        {/* Cohort Tag + Daily Streak + Quick Utility Pills */}
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-xs font-bold text-emerald-300 whitespace-nowrap shrink-0">
+                                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                                    <span>
+                                        {getProgramCode(user.program)} • {user.level_display}
+                                    </span>
+                                </div>
+                                <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/15 border border-amber-300/30 px-2.5 py-1 text-xs font-extrabold text-amber-200 whitespace-nowrap">
+                                    🔥 {streakDays > 0 ? `${streakDays}-Day Streak` : "Start 1-Day Streak"}
                                 </span>
                             </div>
 
@@ -273,6 +278,34 @@ export default function DashboardPage() {
                                         : "Set Date →"}
                                 </p>
                             </button>
+                        </div>
+
+                        {/* 1-Tap Retention Strip: Daily Streak + Weak Topic Rescue + Inter-School League */}
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                            <Link
+                                to="/cbt-simulator"
+                                className="flex items-center justify-between rounded-xl border border-emerald-400/25 bg-emerald-500/15 hover:bg-emerald-500/25 px-3 py-2 text-xs font-bold text-emerald-100 transition-colors"
+                            >
+                                <span>⚡ Keep Streak Alive</span>
+                                <span className="text-emerald-300 font-black">10-Q Drill →</span>
+                            </Link>
+                            <button
+                                type="button"
+                                onClick={() => setActiveTab("recall")}
+                                className="flex items-center justify-between rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-2 text-xs font-bold text-slate-100 transition-colors"
+                            >
+                                <span>🎯 Weak Topic Rescue</span>
+                                <span className="text-amber-300 font-black">
+                                    {missedCount + dueCount > 0 ? `${missedCount + dueCount} Due →` : "Review →"}
+                                </span>
+                            </button>
+                            <Link
+                                to="/leaderboard?blitz=1"
+                                className="flex items-center justify-between rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-2 text-xs font-bold text-slate-100 transition-colors"
+                            >
+                                <span>🏆 Inter-School Cup</span>
+                                <span className="text-emerald-300 font-black">Rep School →</span>
+                            </Link>
                         </div>
 
                         {/* Performance Metrics Bar */}
