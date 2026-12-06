@@ -557,58 +557,82 @@ def _mask_leaderboard_name(full_name: str) -> str:
 
 
 class LeaderboardView(APIView):
-    """Return the top 20 students in the user's program and level."""
+    """Return top 20 students in cohort ranked by question-weighted Bayesian mastery."""
     permission_classes = (permissions.IsAuthenticated, IsSubscribed)
 
     def get(self, request):
-        User = get_user_model()
+        from django.db.models import Sum
+        from django.db.models.functions import Coalesce
 
-        target_program = str(request.query_params.get("program") or request.user.program).strip().upper()
-        raw_level = str(request.query_params.get("level") or request.user.level).strip()
-        try:
-            target_level = int(raw_level)
-        except ValueError:
-            target_level = request.user.level
+        User = get_user_model()
+        is_admin = bool(getattr(request.user, "is_staff", False) or getattr(request.user, "is_superuser", False))
+
+        if is_admin:
+            target_program = str(request.query_params.get("program") or request.user.program).strip().upper()
+            raw_level = str(request.query_params.get("level") or request.user.level).strip()
+            try:
+                target_level = int(raw_level)
+            except ValueError:
+                target_level = int(getattr(request.user, "level", 100) or 100)
+        else:
+            target_program = str(getattr(request.user, "program", "GENERAL")).strip().upper()
+            target_level = int(getattr(request.user, "level", 100) or 100)
 
         base_qs = (
             User.objects.filter(
+                is_staff=False,
+                is_superuser=False,
                 program=target_program,
                 level=target_level,
-                quiz_attempts__completed_at__isnull=False
+                quiz_attempts__completed_at__isnull=False,
             )
             .annotate(
-                total_quizzes=Count('quiz_attempts'),
-                average_score=Avg('quiz_attempts__score_percentage')
+                total_quizzes=Count("quiz_attempts"),
+                total_questions_answered=Coalesce(Sum("quiz_attempts__total_questions"), 0),
+                total_correct_answers=Coalesce(Sum("quiz_attempts__correct_answers"), 0),
+                raw_avg=Avg("quiz_attempts__score_percentage"),
             )
             .filter(total_quizzes__gte=1)
-            .order_by('-average_score', '-total_quizzes')
         )
 
-        leaderboard_users = base_qs[:20]
-        user_rank = None
-        user_score = 0.0
-        
-        all_ranked_ids = list(base_qs.values_list('id', flat=True))
-        
-        if request.user.id in all_ranked_ids:
-            user_rank = all_ranked_ids.index(request.user.id) + 1
-            current_user_entry = next((u for u in base_qs if u.id == request.user.id), None)
-            if current_user_entry:
-                user_score = round(current_user_entry.average_score, 1)
+        # Bayesian rating: 60% prior across 30 questions so 5-Q micro-quizzes cannot hijack #1
+        scored = []
+        for u in base_qs:
+            q_cnt = int(u.total_questions_answered or 0)
+            c_cnt = int(u.total_correct_answers or 0)
+            raw_pct = float(u.raw_avg or 0.0)
+            if q_cnt <= 0:
+                q_cnt = int(u.total_quizzes) * 10
+                c_cnt = round((raw_pct / 100.0) * q_cnt, 2)
+            w_score = ((c_cnt + 18.0) / (q_cnt + 30.0)) * 100.0
+            scored.append((u, round(w_score, 1), round(raw_pct, 1), q_cnt))
+
+        scored.sort(key=lambda x: (-x[1], -x[3], -x[0].total_quizzes))
+
+        user_rank, user_score = None, 0.0
+        for idx, (u, w_score, _r, _q) in enumerate(scored, start=1):
+            if u.id == request.user.id:
+                user_rank, user_score = idx, w_score
+                break
 
         data = [
             {
-                "rank": index + 1,
+                "rank": idx + 1,
                 "name": _mask_leaderboard_name(u.full_name),
-                "average_score": round(u.average_score, 1),
+                "average_score": w_score,
+                "raw_average_score": raw_pct,
                 "total_quizzes": u.total_quizzes,
-                "is_current_user": u.id == request.user.id
+                "total_questions": q_cnt,
+                "is_current_user": u.id == request.user.id,
             }
-            for index, u in enumerate(leaderboard_users)
+            for idx, (u, w_score, raw_pct, q_cnt) in enumerate(scored[:20])
         ]
 
         return Response({
             "leaderboard": data,
             "my_rank": user_rank,
-            "my_score": user_score
+            "my_score": user_score,
+            "program": target_program,
+            "level": target_level,
+            "is_admin": is_admin,
         })

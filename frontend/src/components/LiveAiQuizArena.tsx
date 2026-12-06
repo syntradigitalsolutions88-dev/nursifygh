@@ -293,41 +293,35 @@ export default function LiveAiQuizArena({
             {/* Stage 1: Lobby with Strict Programme + Level + Course Picker */}
             {stage === "lobby" && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">
-                                1. Programme
-                            </label>
-                            <select
-                                value={selectedProgram}
-                                onChange={(e) => onProgramChange(e.target.value)}
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900"
-                            >
-                                <option value="GENERAL">General Nursing (RGN)</option>
-                                <option value="MIDWIFERY">Midwifery (RM)</option>
-                                <option value="PSYCHIATRIC">Psychiatric Nursing (RPN)</option>
-                                <option value="COMMUNITY">Community Health (CHN)</option>
-                                <option value="NAC">Nurse Assistant Clinical (NAC)</option>
-                                <option value="NAP">Nurse Assistant Preventive (NAP)</option>
-                            </select>
+                    {Boolean(user?.is_staff || user?.is_superuser) ? (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">1. Programme (Admin)</label>
+                                <select value={selectedProgram} onChange={(e) => onProgramChange(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900">
+                                    <option value="GENERAL">General Nursing (RGN)</option>
+                                    <option value="MIDWIFERY">Midwifery (RM)</option>
+                                    <option value="PSYCHIATRIC">Psychiatric Nursing (RPN)</option>
+                                    <option value="COMMUNITY">Community Health (CHN)</option>
+                                    <option value="NAC">Nurse Assistant Clinical (NAC)</option>
+                                    <option value="NAP">Nurse Assistant Preventive (NAP)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">2. Student Level (Admin)</label>
+                                <select value={selectedLevel} onChange={(e) => onLevelChange(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900">
+                                    <option value="100">Level 100</option>
+                                    <option value="200">Level 200</option>
+                                    <option value="300">Level 300</option>
+                                    <option value="400">Level 400</option>
+                                </select>
+                            </div>
                         </div>
-
-                        <div>
-                            <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">
-                                2. Student Level
-                            </label>
-                            <select
-                                value={selectedLevel}
-                                onChange={(e) => onLevelChange(e.target.value)}
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900"
-                            >
-                                <option value="100">Level 100</option>
-                                <option value="200">Level 200</option>
-                                <option value="300">Level 300</option>
-                                <option value="400">Level 400</option>
-                            </select>
+                    ) : (
+                        <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 flex items-center justify-between">
+                            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Locked Cohort</span>
+                            <span className="text-xs font-extrabold text-slate-900">{selectedProgram} • Level {selectedLevel}</span>
                         </div>
-                    </div>
+                    )}
 
                     {/* Level-Specific Course Selector */}
                     <div className="space-y-2.5 pt-1">

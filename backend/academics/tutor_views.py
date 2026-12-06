@@ -1587,8 +1587,9 @@ class LiveAiQuizGenerateView(APIView):
     def post(self, request):
         from .models import Course
 
-        program = str(request.data.get("program") or getattr(request.user, "program", "GENERAL")).strip().upper()
-        level = str(request.data.get("level") or getattr(request.user, "level", "100")).strip()
+        is_adm = bool(getattr(request.user, "is_staff", False) or getattr(request.user, "is_superuser", False))
+        program = str((request.data.get("program") if is_adm else None) or getattr(request.user, "program", "GENERAL")).strip().upper()
+        level = str((request.data.get("level") if is_adm else None) or getattr(request.user, "level", "100")).strip()
         course_id = str(request.data.get("course_id") or "").strip()
         course_code = str(request.data.get("course_code") or "").strip()
         course_title = str(request.data.get("course_title") or "").strip()
@@ -1796,14 +1797,9 @@ class CurriculumCoursesByLevelView(APIView):
         from django.db.models import Count, Q
         from .models import Course
 
-        program = str(
-            request.query_params.get("program")
-            or getattr(request.user, "program", "GENERAL")
-        ).strip().upper()
-        raw_level = str(
-            request.query_params.get("level")
-            or getattr(request.user, "level", "100")
-        ).strip()
+        is_adm = bool(getattr(request.user, "is_staff", False) or getattr(request.user, "is_superuser", False))
+        program = str(((request.query_params.get("program") if is_adm else None) or getattr(request.user, "program", "GENERAL"))).strip().upper()
+        raw_level = str(((request.query_params.get("level") if is_adm else None) or getattr(request.user, "level", "100"))).strip()
         try:
             level_int = int(raw_level)
         except ValueError:

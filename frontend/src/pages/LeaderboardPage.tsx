@@ -11,7 +11,9 @@ interface LeaderboardEntry {
     rank: number
     name: string
     average_score: number
+    raw_average_score?: number
     total_quizzes: number
+    total_questions?: number
     is_current_user: boolean
 }
 
@@ -45,6 +47,7 @@ export default function LeaderboardPage() {
     const [activeTab, setActiveTab] = useState<"arena" | "cohort" | "blitz">(() =>
         searchParams.get("blitz") === "1" ? "blitz" : "arena"
     )
+    const isAdmin = Boolean(user?.is_staff || user?.is_superuser)
     const [selectedProgram, setSelectedProgram] = useState<string>(user?.program || "GENERAL")
     const [selectedLevel, setSelectedLevel] = useState<string>(String(user?.level || "100"))
 
@@ -53,17 +56,18 @@ export default function LeaderboardPage() {
         if (user?.level) setSelectedLevel(String(user.level))
     }, [user?.program, user?.level])
 
+    const activeProgram = isAdmin ? selectedProgram : (user?.program || "GENERAL")
+    const activeLevel = isAdmin ? selectedLevel : String(user?.level || "100")
+
     useEffect(() => {
-        if (searchParams.get("blitz") === "1") {
-            setActiveTab("blitz")
-        }
+        if (searchParams.get("blitz") === "1") setActiveTab("blitz")
     }, [searchParams])
 
     const { data, isLoading, isError } = useQuery({
-        queryKey: ["leaderboard", selectedProgram, selectedLevel],
+        queryKey: ["leaderboard", activeProgram, activeLevel, isAdmin],
         queryFn: async () => {
             const res = await api.get("/academics/leaderboard/", {
-                params: { program: selectedProgram, level: selectedLevel },
+                params: isAdmin ? { program: activeProgram, level: activeLevel } : undefined,
             })
             return res.data
         },
@@ -76,11 +80,9 @@ export default function LeaderboardPage() {
     }))
     const myRank: number | null = data?.my_rank ?? null
     const myScore: number = data?.my_score ?? 0
-
     const top3 = leaderboard.slice(0, 3)
     const rest = leaderboard.slice(3)
-
-    const programLabel = formatProgramLabel(selectedProgram)
+    const programLabel = formatProgramLabel(activeProgram)
 
     return (
         <AppShell>
@@ -91,7 +93,7 @@ export default function LeaderboardPage() {
                         Arena &amp; Rankings
                     </h1>
                     <p className="text-gray-500 font-semibold text-xs sm:text-sm">
-                        {programLabel} • Level {selectedLevel}
+                        {programLabel} • Level {activeLevel}
                     </p>
                 </header>
 
@@ -138,8 +140,8 @@ export default function LeaderboardPage() {
                 {/* TAB 1: Live Anti-Cheat AI Quiz Arena (with Strict Level & Programme Courses) */}
                 {activeTab === "arena" && (
                     <LiveAiQuizArena
-                        selectedProgram={selectedProgram}
-                        selectedLevel={selectedLevel}
+                        selectedProgram={activeProgram}
+                        selectedLevel={activeLevel}
                         onProgramChange={setSelectedProgram}
                         onLevelChange={setSelectedLevel}
                     />
@@ -148,41 +150,45 @@ export default function LeaderboardPage() {
                 {/* TAB 2: Programme & Level Cohort Leaderboard */}
                 {activeTab === "cohort" && (
                     <div className="space-y-6">
-                        {/* Cohort Programme & Level Filter */}
-                        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">
-                                    Programme
-                                </label>
-                                <select
-                                    value={selectedProgram}
-                                    onChange={(e) => setSelectedProgram(e.target.value)}
-                                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900"
-                                >
-                                    <option value="GENERAL">General Nursing (RGN)</option>
-                                    <option value="MIDWIFERY">Midwifery (RM)</option>
-                                    <option value="PSYCHIATRIC">Psychiatric Nursing (RPN)</option>
-                                    <option value="COMMUNITY">Community Health (CHN)</option>
-                                    <option value="NAC">Nurse Assistant Clinical (NAC)</option>
-                                    <option value="NAP">Nurse Assistant Preventive (NAP)</option>
-                                </select>
+                        {/* Cohort Filter: Admin Switcher vs Locked Student Cohort */}
+                        {isAdmin ? (
+                            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-2.5">
+                                <div className="flex items-center justify-between">
+                                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">Admin Cohort Switcher</span>
+                                    <span className="text-[11px] text-slate-500">Students see only their own cohort</span>
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Programme</label>
+                                        <select value={selectedProgram} onChange={(e) => setSelectedProgram(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900">
+                                            <option value="GENERAL">General Nursing (RGN)</option>
+                                            <option value="MIDWIFERY">Midwifery (RM)</option>
+                                            <option value="PSYCHIATRIC">Psychiatric Nursing (RPN)</option>
+                                            <option value="COMMUNITY">Community Health (CHN)</option>
+                                            <option value="NAC">Nurse Assistant Clinical (NAC)</option>
+                                            <option value="NAP">Nurse Assistant Preventive (NAP)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Level</label>
+                                        <select value={selectedLevel} onChange={(e) => setSelectedLevel(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900">
+                                            <option value="100">Level 100</option>
+                                            <option value="200">Level 200</option>
+                                            <option value="300">Level 300</option>
+                                            <option value="400">Level 400</option>
+                                        </select>
+                                    </div>
+                                </div>
                             </div>
-                            <div>
-                                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">
-                                    Level
-                                </label>
-                                <select
-                                    value={selectedLevel}
-                                    onChange={(e) => setSelectedLevel(e.target.value)}
-                                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900"
-                                >
-                                    <option value="100">Level 100</option>
-                                    <option value="200">Level 200</option>
-                                    <option value="300">Level 300</option>
-                                    <option value="400">Level 400</option>
-                                </select>
+                        ) : (
+                            <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xs flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Your Cohort Board</p>
+                                    <p className="text-sm font-extrabold text-slate-900">{programLabel} • Level {activeLevel}</p>
+                                </div>
+                                <span className="rounded-full bg-brand-50 border border-brand-200 px-2.5 py-1 text-[11px] font-bold text-brand-800">Fair Mastery Rating</span>
                             </div>
-                        </div>
+                        )}
 
                         {myRank && (
                             <div className="bg-gray-900 rounded-2xl p-6 text-white shadow-xl flex items-center justify-between gap-4 relative overflow-hidden">
@@ -209,7 +215,7 @@ export default function LeaderboardPage() {
 
                         {isLoading ? (
                             <div className="text-center py-16 text-gray-400 font-medium">
-                                Loading {programLabel} Level {selectedLevel} rankings...
+                                Loading {programLabel} Level {activeLevel} rankings...
                             </div>
                         ) : isError ? (
                             <div className="text-center py-12 bg-red-50 text-red-600 rounded-xl border border-red-200">
@@ -218,10 +224,10 @@ export default function LeaderboardPage() {
                         ) : leaderboard.length === 0 ? (
                             <div className="text-center py-16 bg-gray-50 rounded-2xl border border-gray-200 border-dashed px-4">
                                 <p className="text-lg font-bold text-gray-700">
-                                    No rankings yet for {programLabel} Level {selectedLevel}.
+                                    No rankings yet for {programLabel} Level {activeLevel}.
                                 </p>
                                 <p className="text-gray-500 mt-1 text-sm">
-                                    Complete at least 1 Level {selectedLevel} quiz to appear on this cohort board.
+                                    Complete at least 1 Level {activeLevel} quiz to appear on this cohort board.
                                 </p>
                             </div>
                         ) : (
@@ -368,7 +374,7 @@ export default function LeaderboardPage() {
                                                             )}
                                                         </p>
                                                         <p className="text-xs text-gray-500 font-medium">
-                                                            {entry.total_quizzes} {entry.total_quizzes === 1 ? "quiz" : "quizzes"}
+                                                            {entry.total_quizzes} {entry.total_quizzes === 1 ? "quiz" : "quizzes"}{entry.total_questions ? ` • ${entry.total_questions} Qs` : ""}
                                                         </p>
                                                     </div>
                                                 </div>
