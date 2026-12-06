@@ -129,41 +129,6 @@ export default function RegisterPage() {
                 </p>
             </div>
 
-            {activeCode && (
-                <div className="mb-6 rounded-xl border border-brand-200 bg-brand-50 p-4 text-brand-900 flex items-start justify-between gap-3">
-                    <div className="space-y-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center rounded-full bg-brand-700 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
-                                Ambassador Invite Applied
-                            </span>
-                            <code className="rounded bg-white px-2.5 py-0.5 text-sm font-black text-brand-800 border border-brand-200">
-                                {activeCode}
-                            </code>
-                        </div>
-                        <p className="text-xs sm:text-sm text-brand-800">
-                            {referralSource === "url"
-                                ? `You opened an ambassador invite link with code ${activeCode}. It has been filled into the referral field below so your referring ambassador gets credit when you create your account.`
-                                : `Your saved ambassador referral code ${activeCode} has been filled into the referral field below.`}
-                        </p>
-                    </div>
-                    <button
-                        type="button"
-                        onClick={() => {
-                            set("referred_by", "")
-                            setReferralSource(null)
-                            try {
-                                localStorage.removeItem("nursify_ref")
-                            } catch {
-                                // ignore
-                            }
-                        }}
-                        className="rounded-lg border border-brand-200 bg-white px-2.5 py-1 text-xs font-semibold text-brand-700 hover:bg-brand-100 shrink-0"
-                    >
-                        Remove
-                    </button>
-                </div>
-            )}
-
             <form onSubmit={onSubmit} className="space-y-6">
                 <div className="space-y-4">
                     <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Personal Information</h3>
@@ -252,16 +217,23 @@ export default function RegisterPage() {
                         error={fieldError("institution")}
                         disabled={submitting}
                     />
-                    <Input
-                        label="Referral code (optional)"
-                        type="text"
-                        value={form.referred_by}
-                        onChange={(e) => set("referred_by", e.target.value.toUpperCase())}
-                        placeholder="e.g. SYNTRA-20"
-                        helper="Auto-filled from an invite link, or enter a friend's referral code"
-                        error={fieldError("referred_by")}
-                        disabled={submitting}
-                    />
+                    {referralSource ? (
+                        <div className="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5">
+                            <span className="text-xs font-medium text-emerald-900">✓ Invite code applied</span>
+                            <span className="font-mono text-xs font-bold text-emerald-800">{activeCode}</span>
+                        </div>
+                    ) : (
+                        <Input
+                            label="Referral code (optional)"
+                            type="text"
+                            value={form.referred_by}
+                            onChange={(e) => set("referred_by", e.target.value.toUpperCase())}
+                            placeholder="e.g. NURSE25"
+                            helper="Enter a classmate or ambassador code if you have one"
+                            error={fieldError("referred_by")}
+                            disabled={submitting}
+                        />
+                    )}
                 </div>
 
                 <div className="space-y-4 pt-4 border-t border-border">
