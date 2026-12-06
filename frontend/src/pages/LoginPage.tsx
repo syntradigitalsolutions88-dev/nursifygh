@@ -12,36 +12,52 @@ export default function LoginPage() {
     const { login } = useAuth()
     const navigate = useNavigate()
     const location = useLocation()
-    const from = (location.state as { from?: string } | null)?.from ?? "/dashboard"
+    const rawFrom = (location.state as { from?: string } | null)?.from || ""
+    const from = rawFrom || "/dashboard"
+    const isAdminEntry = new URLSearchParams(location.search).get("admin") === "1" || rawFrom.startsWith("/admin-")
 
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
     const [showPassword, setShowPassword] = useState(false)
     const [error, setError] = useState<string | null>(null)
+    const [statusMsg, setStatusMsg] = useState<string | null>(null)
+    const [warnMsg, setWarnMsg] = useState<string | null>(null)
     const [submitting, setSubmitting] = useState(false)
 
     async function onSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault()
         setError(null)
+        setWarnMsg(null)
+        setStatusMsg(isAdminEntry ? "Verifying administrator credentials & staff permissions…" : "Signing in…")
         setSubmitting(true)
         try {
             const loggedInUser = await login({ email, password })
-            const rawFrom = (location.state as { from?: string } | null)?.from || ""
+            const u = loggedInUser as { is_staff?: boolean; is_superuser?: boolean; full_name?: string; email?: string } | null
+            const isStaff = Boolean(u?.is_staff || u?.is_superuser)
+            const who = u?.full_name || u?.email || email
             const isDefaultTarget = !rawFrom || rawFrom === "/" || rawFrom === "/dashboard"
-            if ((loggedInUser?.is_staff || loggedInUser?.is_superuser) && isDefaultTarget) {
-                navigate("/admin-control", { replace: true })
-            } else {
-                navigate(from, { replace: true })
+            if (isStaff) {
+                setStatusMsg(`✓ Admin access verified (${who}). Opening Admin Command Hub…`)
+                window.setTimeout(() => navigate(isDefaultTarget ? "/admin-control" : from, { replace: true }), 500)
+                return
             }
+            if (isAdminEntry) {
+                setStatusMsg(null)
+                setWarnMsg("Signed in, but this account lacks admin/staff privileges. Redirecting to Student Dashboard…")
+                window.setTimeout(() => navigate("/dashboard", { replace: true }), 1000)
+                return
+            }
+            navigate(from, { replace: true })
         } catch (err) {
+            setStatusMsg(null)
             if (err instanceof AxiosError) {
-                if (err.response?.status === 401) {
-                    setError("Incorrect email or password.")
-                } else if (err.response?.data?.detail) {
-                    setError(String(err.response.data.detail))
-                } else {
-                    setError("Login failed. Please try again.")
-                }
+                const st = err.response?.status
+                const detail = err.response?.data?.detail
+                if (st === 401) setError(isAdminEntry ? "Invalid admin email or password. Check staff credentials." : "Incorrect email or password.")
+                else if (st === 403) setError(detail ? String(detail) : "Access denied or account inactive.")
+                else if (st === 502 || st === 503 || st === 504) setError("Server is waking up. Wait 5 seconds and try again.")
+                else if (detail) setError(String(detail))
+                else setError("Login failed. Please try again.")
             } else {
                 setError("Network error. Is the backend running?")
             }
@@ -52,12 +68,20 @@ export default function LoginPage() {
 
     return (
         <AuthLayout>
-            <div className="mb-8">
-                <h1 className="text-2xl font-bold text-on-surface tracking-tight">Welcome back</h1>
+            <div className="mb-6">
+                <div className="flex items-center gap-2">
+                    <h1 className="text-2xl font-bold text-on-surface tracking-tight">{isAdminEntry ? "Admin & Staff Sign-In" : "Welcome back"}</h1>
+                    {isAdminEntry && <span className="rounded-full bg-brand-100 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-brand-800">Admin Portal</span>}
+                </div>
                 <p className="mt-2 text-sm text-on-surface-muted">
-                    Log in to your account to continue studying.
+                    {isAdminEntry ? "Sign in with an authorized staff/admin account to manage NursifyGH." : "Log in to your account to continue studying."}
                 </p>
             </div>
+            {isAdminEntry && !error && !statusMsg && !warnMsg && (
+                <div className="mb-5 rounded-xl border border-brand-200 bg-brand-50/80 px-4 py-3 text-xs font-medium text-brand-900">
+                    <strong>Admin Notice:</strong> Verified staff and super-admin accounts route directly to the Admin Command Hub.
+                </div>
+            )}
 
             <form onSubmit={onSubmit} className="space-y-5">
                 <Input
@@ -106,10 +130,12 @@ export default function LoginPage() {
                     </div>
                 </div>
 
+                {statusMsg && <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900">{statusMsg}</div>}
+                {warnMsg && <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900">{warnMsg}</div>}
                 {error && <Alert variant="danger">{error}</Alert>}
 
                 <Button type="submit" fullWidth loading={submitting} size="lg" className="mt-2">
-                    {submitting ? "Logging in…" : "Log in to dashboard"}
+                    {submitting ? (isAdminEntry ? "Verifying admin access…" : "Logging in…") : (isAdminEntry ? "Sign in to Admin Hub" : "Log in to dashboard")}
                 </Button>
             </form>
 

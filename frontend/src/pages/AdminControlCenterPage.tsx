@@ -321,7 +321,7 @@ export default function AdminControlCenterPage() {
     }, [launchpadAutoRefresh])
 
     async function handleCopyAdminLink() {
-        const adminUrl = `${window.location.origin}/login`
+        const adminUrl = `${window.location.origin}/login?admin=1`
         try {
             await navigator.clipboard.writeText(adminUrl)
             setCopiedAdminLink(true)
