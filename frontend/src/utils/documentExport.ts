@@ -197,7 +197,7 @@ export function exportAsPdf(title: string, subtitle: string, markdownText: strin
 
 export function exportAsDocx(title: string, subtitle: string, markdownText: string) {
     const cleanTitle = stripMarkdownTokens(title) || "NursifyGH Study Notes"
-    const cleanSub = stripMarkdownTokens(subtitle) || "NursifyGH • Study. Practise. Excel."
+    const cleanSub = stripMarkdownTokens(subtitle) || "NursifyGH | Study. Practise. Excel."
     const paras: string[] = [
         `<w:p><w:pPr><w:shd w:val="clear" w:color="auto" w:fill="047857"/><w:spacing w:before="80" w:after="60"/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="FFFFFF"/><w:sz w:val="32"/></w:rPr><w:t xml:space="preserve">  ${escapeXml(cleanTitle)}</w:t></w:r></w:p>`,
         `<w:p><w:pPr><w:spacing w:after="200"/></w:pPr><w:r><w:rPr><w:i/><w:color w:val="047857"/><w:sz w:val="20"/></w:rPr><w:t>${escapeXml(cleanSub)}</w:t></w:r></w:p>`,
@@ -224,7 +224,7 @@ export function exportAsDocx(title: string, subtitle: string, markdownText: stri
 
 export function exportAsPptx(title: string, subtitle: string, markdownText: string) {
     const cleanTitle = stripMarkdownTokens(title) || "NursifyGH Lecture Slides"
-    const cleanSub = stripMarkdownTokens(subtitle) || "NursifyGH • Study. Practise. Excel."
+    const cleanSub = stripMarkdownTokens(subtitle) || "NursifyGH | Study. Practise. Excel."
     interface SlideData { heading: string; bullets: string[] }
     const slides: SlideData[] = []
     let cur: SlideData = { heading: "Key Clinical Concepts", bullets: [] }
@@ -260,7 +260,7 @@ export function exportAsPptx(title: string, subtitle: string, markdownText: stri
       <p:sp><p:nvSpPr><p:cNvPr id="4" name="Title"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="822960" y="1737360"/><a:ext cx="10515600" cy="2194560"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="3600" b="1"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a:rPr><a:t>${escapeXml(cleanTitle)}</a:t></a:r></p:p></p:txBody></p:sp>
       <p:sp><p:nvSpPr><p:cNvPr id="5" name="Divider"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="822960" y="4023360"/><a:ext cx="3200400" cy="54864"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="F59E0B"/></a:solidFill></p:spPr></p:sp>
       <p:sp><p:nvSpPr><p:cNvPr id="6" name="Sub"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="822960" y="4297680"/><a:ext cx="10515600" cy="914400"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1800"><a:solidFill><a:srgbClr val="D1FAE5"/></a:solidFill></a:rPr><a:t>${escapeXml(cleanSub)}</a:t></a:r></p:p></p:txBody></p:sp>
-      <p:sp><p:nvSpPr><p:cNvPr id="7" name="Foot"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="822960" y="6035040"/><a:ext cx="10515600" cy="365760"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1200"><a:solidFill><a:srgbClr val="6EE7B7"/></a:solidFill></a:rPr><a:t>Study. Practise. Excel.  •  nursifygh.vercel.app</a:t></a:r></p:p></p:txBody></p:sp>
+      <p:sp><p:nvSpPr><p:cNvPr id="7" name="Foot"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="822960" y="6035040"/><a:ext cx="10515600" cy="365760"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1200"><a:solidFill><a:srgbClr val="6EE7B7"/></a:solidFill></a:rPr><a:t>Study. Practise. Excel.  |  nursifygh.vercel.app</a:t></a:r></p:p></p:txBody></p:sp>
     </p:spTree>
   </p:cSld>
 </p:sld>`
@@ -278,7 +278,7 @@ export function exportAsPptx(title: string, subtitle: string, markdownText: stri
       <p:sp><p:nvSpPr><p:cNvPr id="4" name="Header"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="548640" y="228600"/><a:ext cx="11094720" cy="685800"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr wrap="square" anchor="ctr"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="2200" b="1"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a:rPr><a:t>${escapeXml(s.heading)}</a:t></a:r></p:p></p:txBody></p:sp>
       <p:sp><p:nvSpPr><p:cNvPr id="5" name="Card"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="548640" y="1463040"/><a:ext cx="11094720" cy="4572000"/></a:xfrm><a:prstGeom prst="roundRect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln w="12700"><a:solidFill><a:srgbClr val="CBD5E1"/></a:solidFill></a:ln></p:spPr></p:sp>
       <p:sp><p:nvSpPr><p:cNvPr id="6" name="Body"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="822960" y="1691640"/><a:ext cx="10546080" cy="4114800"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>${paras}</p:txBody></p:sp>
-      <p:sp><p:nvSpPr><p:cNvPr id="7" name="Footer"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="548640" y="6263640"/><a:ext cx="11094720" cy="365760"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1150"><a:solidFill><a:srgbClr val="64748B"/></a:solidFill></a:rPr><a:t>${escapeXml(cleanTitle.slice(0, 52))}   •   NursifyGH   |   Slide ${idx + 2} of ${totalSlides}</a:t></a:r></p:p></p:txBody></p:sp>
+      <p:sp><p:nvSpPr><p:cNvPr id="7" name="Footer"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="548640" y="6263640"/><a:ext cx="11094720" cy="365760"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1150"><a:solidFill><a:srgbClr val="64748B"/></a:solidFill></a:rPr><a:t>${escapeXml(cleanTitle.slice(0, 52))}   |   NursifyGH   |   Slide ${idx + 2} of ${totalSlides}</a:t></a:r></p:p></p:txBody></p:sp>
     </p:spTree>
   </p:cSld>
 </p:sld>`

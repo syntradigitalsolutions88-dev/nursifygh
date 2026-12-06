@@ -1105,11 +1105,11 @@ export default function AdminCommissionsPage() {
                 `Reply "DONE" in the chat once the icon shows up on your home screen!`
             )
         } else if (presetKey === "grp_exam_countdown") {
-            setManualSubject(`Exam & Practicals Countdown — Let's Lock In!`)
+            setManualSubject(`Examination and Practicals Countdown: Daily Revision Plan`)
             setManualMessage(
-                `EXAMS & PRACTICALS ARE GETTING CLOSER — LET'S LOCK IN!\n\n` +
-                `Don't wait until the night before exams to panic-read! Just 20 questions a day plus 1 OSCE checklist on NursifyGH builds steady exam memory.\n\n` +
-                `Challenge your study partner today: open ${appUrl}, pick your course, and share your score in this group. Let's see who tops today's drill!`
+                `EXAMINATION AND PRACTICALS COUNTDOWN\n\n` +
+                `Consistent daily preparation is far more effective than last-minute revision. Completing 20 practice questions and one OSCE checklist each day on NursifyGH builds strong clinical recall.\n\n` +
+                `Log in at ${appUrl}, select your course, and review your rationales today.`
             )
         } else if (presetKey === "grp_midwifery_pph") {
             setManualSubject(`Midwifery Clinical Drill: Pre-Eclampsia & MgSO4`)
@@ -1144,10 +1144,10 @@ export default function AdminCommissionsPage() {
                 `Built for RGN, RM, RPN, CHN, NAC, and NAP across all levels! Test yourself free today: ${appUrl}`
             )
         } else if (presetKey === "grp_open_chat_quiz") {
-            setManualSubject(`Group Chat Open for 60 Mins — Live Study Discussion!`)
+            setManualSubject(`Study Group Forum Open for 60 Minutes`)
             setManualMessage(
-                `GROUP CHAT IS NOW OPEN FOR 60 MINUTES!\n\n` +
-                `Let's make this interactive! Drop:\n` +
+                `THE STUDY GROUP FORUM IS NOW OPEN FOR 60 MINUTES.\n\n` +
+                `Please share:\n` +
                 `1. Your answer and short rationale to today's clinical question\n` +
                 `2. Any tough topic or course you want us to post next\n` +
                 `3. Your Nursing/Midwifery College name to rep your school\n\n` +
@@ -1156,7 +1156,7 @@ export default function AdminCommissionsPage() {
         } else if (presetKey === "grp_close_chat_wrap") {
             setManualSubject(`Study Session Wrap-Up & Official Rationale`)
             setManualMessage(
-                `STUDY SESSION WRAP-UP — GREAT JOB EVERYONE!\n\n` +
+                `STUDY SESSION SUMMARY AND OFFICIAL RATIONALE\n\n` +
                 `Thank you to everyone who shared clinical rationales and represented their colleges! We're switching the group back to Admin-Only so important study drops and exam alerts stay easy to find without clutter.\n\n` +
                 `Continue unlimited practice (19,789+ past questions, AI Photo Solver, OSCE, and Care Plans) anytime on NursifyGH: ${appUrl}`
             )
@@ -1188,41 +1188,41 @@ export default function AdminCommissionsPage() {
                 `Don't let your school fall behind — take a 10-question sprint or CBT mock right now at ${appUrl} and invite your classmates to join this group: ${activeGroupLink}`
             )
         } else if (presetKey === "grp_247_blitz_duel") {
-            setManualSubject(`24/7 N&MC Blitz & 2–4 Player Live Battles Are Live!`)
+            setManualSubject(`24/7 N&MC Blitz and Multi-Player Clinical Revision Rooms`)
             setManualMessage(
-                `⚡ *24/7 N&MC BLITZ & 2–4 PLAYER LIVE BATTLES ARE LIVE!* ⚔️\n\n` +
-                `Think you're the fastest clinician in your class? Prove it right now on NursifyGH:\n` +
-                `✅ *1v1 & 2–4 Player Group Rooms:* Challenge friends or create a room code\n` +
-                `✅ *Custom Terms & Strict Clock:* Pick 5, 10, 15, or 20 Qs (3m–10m strict wall clock)\n` +
-                `✅ *Explicit Accept + Instant Rematch:* Starts only when accepted, with live sound alerts\n` +
-                `✅ *15-Q Solo Sprint:* 50/50 lifeline, streak XP multipliers & clinical pearls\n\n` +
-                `👉 Jump into the Arena now: ${appUrl}/leaderboard?blitz=1`
+                `*24/7 N&MC BLITZ AND MULTI-PLAYER CLINICAL REVISION*\n\n` +
+                `Practise under timed examination conditions with classmates on NursifyGH:\n` +
+                `- *1v1 and 2–4 Player Rooms:* Create a room code and invite study partners.\n` +
+                `- *Custom Question Sets and Strict Timer:* Select 5, 10, 15, or 20 questions with a strict countdown clock.\n` +
+                `- *Confirmed Start and Rematch:* Sessions begin once participants accept.\n` +
+                `- *15-Question Solo Sprint:* Timed clinical drills with detailed rationales.\n\n` +
+                `Access the Blitz Arena: ${appUrl}/leaderboard?blitz=1`
             )
         } else if (presetKey === "grp_friday_interschool") {
-            setManualSubject(`Friday Inter-School Showdown — Rep Your College!`)
+            setManualSubject(`Friday Inter-School Clinical Challenge`)
             setManualMessage(
-                `🏆 *FRIDAY INTER-SCHOOL SHOWDOWN ON NURSIFYGH!* 🩺🔥\n\n` +
-                `Every Friday, nursing & health trainees across Ghana battle to put their training college at #1:\n` +
-                `1️⃣ *Friday Inter-School Cup* (20 clinical questions for school points)\n` +
-                `2️⃣ *⚡ Friday Night Lightning* (2X XP speed sprint)\n` +
-                `3️⃣ *💉 Friday Ward & Drug Calc Sprint* (mg, mL, drops/min & emergency care)\n\n` +
-                `Rep your school now: ${appUrl}/leaderboard?blitz=1`
+                `*FRIDAY INTER-SCHOOL CLINICAL CHALLENGE ON NURSIFYGH*\n\n` +
+                `Every Friday, nursing and health training students across Ghana represent their institutions in three structured events:\n` +
+                `1. *Friday Inter-School Cup:* 20 clinical questions contributing to institutional standings.\n` +
+                `2. *Friday Night Lightning:* Timed rapid-recall revision session.\n` +
+                `3. *Friday Ward and Drug Calculation Sprint:* Focused practice on mg, mL, drops/min, and acute care.\n\n` +
+                `Participate here: ${appUrl}/leaderboard?blitz=1`
             )
         } else if (presetKey === "grp_snap_study_pack") {
-            setManualSubject(`Turn Lecture Notes into PDF, PowerPoint Slides & 10 MCQs!`)
+            setManualSubject(`Convert Lecture Notes into Study PDFs, Slides, and Practice MCQs`)
             setManualMessage(
-                `📸 *NEW: SNAP NOTES → PDF + POWERPOINT SLIDES (.PPTX) + 10 MCQS + AUDIO!* 🎓\n\n` +
-                `Got bulky handouts, whiteboard photos, or lecture slides? Open *Studio → Snap Notes* on NursifyGH:\n` +
-                `✅ Snap a photo or upload a PDF, DOCX, or PPTX file\n` +
-                `✅ Download an executive *Clinical Study PDF* with Answer Key\n` +
-                `✅ Download ready-to-present *16:9 PowerPoint Slides (.pptx)*\n` +
-                `✅ Practice *10 N&MC CBT MCQs* + listen to the *Ward-Walk Audio Summary*\n\n` +
-                `Try it free today: ${appUrl}`
+                `*SNAP-TO-STUDY-PACK: LECTURE NOTES TO STUDY GUIDES, SLIDES, AND CBT PRACTICE*\n\n` +
+                `Convert handouts, whiteboard photos, or lecture slides into structured study resources under *Studio - Snap Notes* on NursifyGH:\n` +
+                `- Capture a photo or upload a PDF, DOCX, or PPTX document.\n` +
+                `- Export a structured *Clinical Study Guide (PDF or Word)*.\n` +
+                `- Generate *16:9 Presentation Slides (.pptx)* for group study.\n` +
+                `- Practise *15 to 40 in-app N&MC CBT MCQs* and listen to the *Ward-Walk Audio Summary*.\n\n` +
+                `Access the platform: ${appUrl}`
             )
         } else if (presetKey === "grp_night_study_drop") {
             setManualSubject(`Late-Night Hostel Study Drop — 15 Mins Before Sleep`)
             setManualMessage(
-                `🌙 *HOSTEL NIGHT STUDY CHECK-IN!* 📚\n\n` +
+                `*EVENING REVISION REMINDER*\n\n` +
                 `Before you sleep tonight, invest just 15 focused minutes:\n` +
                 `• Take one 15-Q Blitz Sprint or 10-Q Quick Quiz\n` +
                 `• Read every clinical rationale—especially the ones you miss\n` +
@@ -1232,18 +1232,18 @@ export default function AdminCommissionsPage() {
         } else if (presetKey === "grp_clinical_ward_prep") {
             setManualSubject(`Ward Rotation & OSCE Clinical Survival Toolkit`)
             setManualMessage(
-                `🏥 *ON CLINICAL ROTATION THIS WEEK? KEEP THIS POCKET TOOLKIT READY!* 🩺\n\n` +
-                `Inside NursifyGH, you have instant offline-ready ward tools on your phone:\n` +
-                `✅ *10-Min OSCE Station Simulator* with critical fail-step alerts\n` +
-                `✅ *Ghana MoH / GHS Quick Reference* (PPH, Eclampsia, Sepsis, DKA, EPI Cold Chain)\n` +
-                `✅ *Partograph & IV Drip / Paediatric Dosage Calculators*\n` +
-                `✅ *NANDA-I Nursing Care Plan Builder*\n\n` +
-                `Open your toolkit anytime: ${appUrl}`
+                `*CLINICAL ROTATION AND OSCE REFERENCE TOOLKIT*\n\n` +
+                `NursifyGH provides offline-ready clinical tools for ward rotations and practical assessments:\n` +
+                `- *10-Minute OSCE Station Simulator* with critical step verification.\n` +
+                `- *Ghana MoH / GHS Clinical Reference* (PPH, Eclampsia, Sepsis, DKA, EPI Cold Chain).\n` +
+                `- *Partograph, IV Drip Rate, and Paediatric Dosage Calculators*.\n` +
+                `- *NANDA-I Nursing Care Plan Builder*.\n\n` +
+                `Open your clinical toolkit: ${appUrl}`
             )
         } else if (presetKey === "grp_weekend_mock_marathon") {
             setManualSubject(`Weekend 60-Question N&MC Mock Exam Challenge`)
             setManualMessage(
-                `🎯 *WEEKEND N&MC 60-QUESTION CBT MOCK MARATHON!* ⏱️\n\n` +
+                `*WEEKEND 60-QUESTION N&MC CBT MOCK EXAMINATION*\n\n` +
                 `Treat this weekend like exam day:\n` +
                 `1. Open *CBT Exam* on NursifyGH\n` +
                 `2. Complete a full timed 60-question licensure mock\n` +
@@ -1253,7 +1253,7 @@ export default function AdminCommissionsPage() {
         } else if (presetKey === "grp_class_rep_collab") {
             setManualSubject(`Host a 15-Min Live N&MC Battle for Your Class Group`)
             setManualMessage(
-                `👋 *ATTENTION COURSE REPS & CLASS LEADERS!* 🎓\n\n` +
+                `*NOTICE FOR COURSE REPRESENTATIVES AND CLASS LEADERS*\n\n` +
                 `Want to organize a fun, high-yield 15-minute revision session for your class WhatsApp group tonight?\n` +
                 `Use NursifyGH's *2–4 Player Battle Room* or *Friday Inter-School Arena*—create a room code in 5 seconds, drop it in your class chat, and let your classmates compete live with instant rationales!\n\n` +
                 `Set up your class room here: ${appUrl}/leaderboard?blitz=1`
@@ -1261,7 +1261,7 @@ export default function AdminCommissionsPage() {
         } else if (presetKey === "dm_blitz_rival_invite") {
             setManualSubject(`Quick 1v1 Clinical Battle & Study Pack on NursifyGH, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Have you tried the new *24/7 N&MC Blitz 2–4 Player Battles* and *Snap-to-Study-Pack (PDF + PowerPoint Slides)* on NursifyGH yet? You can challenge classmates 1v1 with custom timers and turn any handout into slides + 10 MCQs. Jump in here: ${appUrl}/leaderboard?blitz=1`
+                `Dear ${firstName}, explore the new *24/7 N&MC Blitz* and *Snap-to-Study-Pack* tools on NursifyGH. You can revise under timed examination conditions and convert lecture handouts into structured study guides, slides, and in-app practice MCQs at ${appUrl}/leaderboard?blitz=1.`
             )
         } else {
             setManualSubject("Keep Your NursifyGH Study Streak Going, " + firstName)
@@ -1275,7 +1275,7 @@ export default function AdminCommissionsPage() {
     async function copyTextToClipboard(text: string, label: string) {
         try {
             await navigator.clipboard.writeText(text)
-            setManualCopiedNote(`${label} copied!`)
+            setManualCopiedNote(`${label} copied to clipboard.`)
         } catch {
             setManualCopiedNote(`Could not auto-copy ${label}. Select and copy manually.`)
         }
@@ -1289,7 +1289,7 @@ export default function AdminCommissionsPage() {
             setManualCopiedNote(
                 exists
                     ? `Unmarked sent status for ${userName || "user"}.`
-                    : `Single user message marked as sent to ${userName || "user"}!`
+                    : `Message recorded as sent to ${userName || "user"}.`
             )
             return next
         })
@@ -1363,11 +1363,11 @@ export default function AdminCommissionsPage() {
         setBulkUserFeedback("")
         if (preset === "install_app") {
             setBulkType("FEATURE")
-            setBulkTitle("Install NursifyGH on Your Phone Home Screen, {first_name}")
+            setBulkTitle("Install NursifyGH on Your Mobile Home Screen, {first_name}")
             setBulkBody(
-                `Hi {first_name}! Add NursifyGH (${appUrl}) to your phone home screen for instant 1-tap access, offline revision, and lower data usage:\n` +
-                `• Android (Chrome): Tap the 3 dots (⋮) at the top right -> "Install app" or "Add to Home screen".\n` +
-                `• iPhone (Safari): Tap Share (□↑) at the bottom -> "Add to Home Screen".`
+                `Dear {first_name},\n\nAdd NursifyGH (${appUrl}) to your mobile home screen for direct one-tap access, offline revision, and reduced mobile data usage:\n` +
+                `- Android (Chrome): Open the browser menu (three dots at the top right) and select "Install app" or "Add to Home screen".\n` +
+                `- iPhone (Safari): Select the Share icon at the bottom of the screen and choose "Add to Home Screen".`
             )
             setBulkActionUrl("/dashboard")
             setBulkActionLabel("Got It")
@@ -1375,7 +1375,7 @@ export default function AdminCommissionsPage() {
             setBulkType("EXAM")
             setBulkTitle("Quick Study Check-In from NursifyGH, {first_name}")
             setBulkBody(
-                `Hi {first_name}! How is your revision going this week? Jump into the timed CBT Simulator, Pharmacology Dosage Drills, or AI Tutor Photo Solver on NursifyGH (${appUrl}) for 15 minutes today.`
+                `Dear {first_name},\n\nThis is a brief study reminder from NursifyGH. Dedicate 15 minutes today to practising with the timed CBT Simulator, Pharmacology Dosage Drills, or AI Tutor on ${appUrl}.`
             )
             setBulkActionUrl("/cbt-simulator")
             setBulkActionLabel("Practice Now")
@@ -1383,7 +1383,7 @@ export default function AdminCommissionsPage() {
             setBulkType("INFO")
             setBulkTitle("Unlock Full Semester Access on NursifyGH, {first_name}")
             setBulkBody(
-                `Hi {first_name}! Unlock unlimited access to all 19,789+ past questions, full CBT mock exams, AI Tutor, and NANDA care plans with a 120-day Semester Pass (GHS 30) on ${appUrl}/subscribe (MoMo: 0556025785).`
+                `Dear {first_name},\n\nUnlock unlimited access to all 19,789+ past questions, timed CBT mock examinations, AI Tutor, and NANDA care plans with a 120-day Semester Pass (GHS 30) at ${appUrl}/subscribe (Mobile Money: 0556025785).`
             )
             setBulkActionUrl("/subscribe")
             setBulkActionLabel("View Pass")
@@ -1391,7 +1391,7 @@ export default function AdminCommissionsPage() {
             setBulkType("SUCCESS")
             setBulkTitle("Earn GHS 5.00 Per Classmate on NursifyGH, {first_name}")
             setBulkBody(
-                `Hi {first_name}! Join the NursifyGH Campus Ambassador Program right inside your dashboard (${appUrl}/ambassador). Share your referral code with classmates and earn GHS 5.00 cash per paid student!`
+                `Dear {first_name},\n\nYou are invited to join the NursifyGH Campus Ambassador Programme via your dashboard (${appUrl}/ambassador). Share your personal referral code with classmates and earn GHS 5.00 for every activated Semester Pass.`
             )
             setBulkActionUrl("/ambassador")
             setBulkActionLabel("Open Ambassador Hub")
@@ -1434,15 +1434,15 @@ export default function AdminCommissionsPage() {
             if (bulkDelivery === "email") {
                 setBulkUserFeedback(
                     eFail > 0
-                        ? `Sent email to ${eSent} selected user(s); ${eFail} failed${errNote}.`
-                        : `✓ Personalized email sent directly to ${eSent} selected user(s)!`
+                        ? `Email dispatched to ${eSent} selected user(s); ${eFail} failed${errNote}.`
+                        : `Personalized email dispatched to ${eSent} selected user(s).`
                 )
             } else if (bulkDelivery === "both") {
                 setBulkUserFeedback(
-                    `✓ Sent ${eSent} email(s) and ${inApp} in-app alert(s) to selected users${eFail > 0 ? ` (${eFail} email failed${errNote})` : ""}!`
+                    `Dispatched ${eSent} email(s) and ${inApp} in-app notification(s) to selected users${eFail > 0 ? ` (${eFail} email failed${errNote})` : ""}.`
                 )
             } else {
-                setBulkUserFeedback(`✓ In-app bell alert sent to ${inApp || selectedUserIds.length} selected user(s)!`)
+                setBulkUserFeedback(`In-app notification sent to ${inApp || selectedUserIds.length} selected user(s).`)
             }
         } catch (err: any) {
             setBulkUserFeedback(err?.response?.data?.error || "Could not send message.")
@@ -3376,7 +3376,7 @@ export default function AdminCommissionsPage() {
                                 onClick={() => setBulkUserModalOpen(false)}
                                 className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100"
                             >
-                                Close ✕
+                                Close
                             </button>
                         </div>
 
@@ -3531,7 +3531,7 @@ export default function AdminCommissionsPage() {
                                     )}`}
                                     className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800"
                                 >
-                                    BCC Email ↗
+                                    Open in Mail Client
                                 </a>
                             </div>
                         </div>

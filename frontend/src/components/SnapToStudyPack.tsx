@@ -114,7 +114,7 @@ function parseStudyPackFromReply(rawReply: string, fallbackTopic: string): Study
         }
 
         const title = extractTag("===TITLE===", ["===TAG===", "===NOTES===", "===AUDIO===", "===MCQS==="]) || fallbackTopic
-        const courseTag = extractTag("===TAG===", ["===NOTES===", "===AUDIO===", "===MCQS==="]) || "N&MC Exam Prep • Ghana MoH"
+        const courseTag = extractTag("===TAG===", ["===NOTES===", "===AUDIO===", "===MCQS==="]) || "N&MC Examination Preparation | Ghana MoH"
         const notes = extractTag("===NOTES===", ["===AUDIO===", "===MCQS==="])
         const audio = extractTag("===AUDIO===", ["===MCQS==="])
         const mcqRaw = extractTag("===MCQS===", [])
@@ -155,7 +155,7 @@ function parseStudyPackFromReply(rawReply: string, fallbackTopic: string): Study
             if (notes) {
                 return {
                     title: String(obj.title || fallbackTopic).trim(),
-                    course_tag: String(obj.course_tag || "N&MC Exam Prep • Ghana MoH").trim(),
+                    course_tag: String(obj.course_tag || "N&MC Examination Preparation | Ghana MoH").trim(),
                     summary_notes: notes,
                     audio_script: audio,
                     mcqs,
@@ -410,10 +410,10 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <span className="inline-block rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-800">
-                        Snap-to-Study-Pack • Vision &amp; Document AI
+                        Snap-to-Study-Pack | Vision and Document AI
                     </span>
                     <h3 className="mt-1 text-base sm:text-lg font-black text-slate-900">
-                        Notes, Photos &amp; Files → PDF + Slides (.pptx) + {questionCount} MCQs + Audio
+                        Convert Lecture Notes, Photos, and Documents into PDF, Slides (.pptx), {questionCount} MCQs, and Audio
                     </h3>
                     {!compact && (
                         <p className="text-xs text-slate-600 mt-0.5">
@@ -428,7 +428,7 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                         onClick={onExpandStudio}
                         className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700"
                     >
-                        Full Studio →
+                        Open Full Studio
                     </button>
                 )}
             </div>
@@ -534,24 +534,12 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                     rows={compact ? 1 : 3}
                     value={pastedNotes}
                     onChange={(e) => setPastedNotes(e.target.value)}
-                    placeholder="Or paste/type lecture notes here..."
+                    placeholder="Or paste or type lecture notes here."
                     className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs text-gray-900 focus:border-teal-600 focus:outline-none"
                 />
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
-                <span className="text-[11px] font-extrabold text-slate-700">In-App N&amp;MC Questions:</span>
-                <div className="flex flex-wrap gap-1.5">
-                    {[15, 20, 30, 40].map((cnt) => (
-                        <button key={cnt} type="button" onClick={() => setQuestionCount(cnt)}
-                            className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold transition ${questionCount === cnt ? "bg-teal-700 text-white shadow-2xs" : "bg-white border border-slate-200 text-slate-700 hover:bg-teal-50"}`}>
-                            {cnt} Qs
-                        </button>
-                    ))}
-                </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
-                <span className="text-[11px] font-extrabold text-slate-700">N&amp;MC Practice Questions:</span>
+                <span className="text-[11px] font-extrabold text-slate-700">In-App N&amp;MC Practice Questions:</span>
                 <div className="flex flex-wrap gap-1.5">
                     {[15, 20, 30, 40].map((cnt) => (
                         <button
@@ -582,7 +570,7 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                 onClick={generateStudyPack}
                 className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xs transition"
             >
-                {loading ? `Building PDF, Slides & ${questionCount} MCQs...` : `Generate PDF + Slides (.pptx) + ${questionCount} MCQs + Audio`}
+                {loading ? `Generating Study Guide, Slides, and ${questionCount} MCQs...` : `Generate Study Guide, Slides (.pptx), ${questionCount} MCQs, and Audio`}
             </button>
 
             {pack && (
