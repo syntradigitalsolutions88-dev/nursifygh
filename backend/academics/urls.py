@@ -45,6 +45,7 @@ from .views import (
     PastPaperSaveView,
     QuizAttemptDetailView,
     QuizHistoryView,
+    PracticeAttemptLogView,
     QuizSubmitView,
     WeakAreasView,
     LeaderboardView,
@@ -60,6 +61,7 @@ urlpatterns = [
     path("courses/<uuid:course_id>/questions/", CourseQuestionsSmartView.as_view(), name="course-questions-smart"),
 
     path("quizzes/submit/", QuizSubmitView.as_view(), name="quiz-submit"),
+    path("quizzes/log-practice/", PracticeAttemptLogView.as_view(), name="quiz-log-practice"),
     path("quizzes/history/", QuizHistoryView.as_view(), name="quiz-history"),
     path("quizzes/attempts/<uuid:attempt_id>/", QuizAttemptDetailView.as_view(), name="quiz-attempt-detail"),
     path("quizzes/mock-exam/", MockExamView.as_view(), name="mock-exam"),

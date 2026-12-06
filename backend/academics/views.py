@@ -586,7 +586,7 @@ class LeaderboardView(APIView):
             User.objects.filter(
                 is_staff=False,
                 is_superuser=False,
-                program=target_program,
+                program__iexact=target_program,
                 level=target_level,
                 quiz_attempts__completed_at__isnull=False,
             )
@@ -643,3 +643,51 @@ class LeaderboardView(APIView):
             "level": target_level,
             "is_admin": is_admin,
         })
+
+
+class PracticeAttemptLogView(APIView):
+    """Record completed CBT Simulator or timed practice rounds toward cohort rankings."""
+    permission_classes = (permissions.IsAuthenticated, IsSubscribed)
+
+    def post(self, request):
+        if getattr(request.user, "is_staff", False) or getattr(request.user, "is_superuser", False):
+            return Response({"recorded": False, "detail": "Staff attempts excluded from student cohort."}, status=200)
+
+        try:
+            total = int(request.data.get("total_questions", 0))
+            correct = int(request.data.get("correct_answers", 0))
+        except (TypeError, ValueError):
+            return Response({"detail": "Invalid question counts."}, status=400)
+
+        if total < 1 or total > 250 or correct < 0 or correct > total:
+            return Response({"detail": "Question counts out of valid range."}, status=400)
+
+        course = None
+        course_id = str(request.data.get("course_id") or "").strip()
+        if course_id:
+            course = Course.objects.filter(id=course_id, is_published=True).first()
+        if course is None:
+            user_prog = str(getattr(request.user, "program", "GENERAL") or "GENERAL").strip().upper()
+            user_lvl = int(getattr(request.user, "level", 100) or 100)
+            course = (
+                Course.objects.filter(program__iexact=user_prog, level=user_lvl, is_published=True).first()
+                or Course.objects.filter(program__iexact=user_prog, is_published=True).first()
+                or Course.objects.filter(is_published=True).first()
+            )
+        if course is None:
+            return Response({"recorded": False, "detail": "No published course available to attach attempt."}, status=200)
+
+        score = round((correct / total) * 100, 2)
+        attempt = QuizAttempt.objects.create(
+            student=request.user,
+            course=course,
+            total_questions=total,
+            correct_answers=correct,
+            score_percentage=score,
+            completed_at=timezone.now(),
+        )
+        return Response({
+            "recorded": True,
+            "attempt_id": str(attempt.id),
+            "score_percentage": score,
+        }, status=201)

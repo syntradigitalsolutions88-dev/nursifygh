@@ -48,13 +48,22 @@ export default function LeaderboardPage() {
         searchParams.get("blitz") === "1" ? "blitz" : "arena"
     )
     const isAdmin = Boolean(user?.is_staff || user?.is_superuser)
-    const [selectedProgram, setSelectedProgram] = useState<string>(user?.program || "GENERAL")
-    const [selectedLevel, setSelectedLevel] = useState<string>(String(user?.level || "100"))
+    const [selectedProgram, setSelectedProgram] = useState<string>(() =>
+        isAdmin ? "GENERAL" : (user?.program || "GENERAL")
+    )
+    const [selectedLevel, setSelectedLevel] = useState<string>(() =>
+        isAdmin ? "100" : String(user?.level || "100")
+    )
 
     useEffect(() => {
+        if (isAdmin) {
+            setSelectedProgram((prev) => prev || "GENERAL")
+            setSelectedLevel((prev) => prev || "100")
+            return
+        }
         if (user?.program) setSelectedProgram(user.program)
         if (user?.level) setSelectedLevel(String(user.level))
-    }, [user?.program, user?.level])
+    }, [isAdmin, user?.program, user?.level])
 
     const activeProgram = isAdmin ? selectedProgram : (user?.program || "GENERAL")
     const activeLevel = isAdmin ? selectedLevel : String(user?.level || "100")

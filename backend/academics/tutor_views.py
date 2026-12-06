@@ -1703,6 +1703,39 @@ class LiveAiQuizSubmitView(APIView):
         program = _short_prog_code(str(request.data.get("program") or getattr(request.user, "program", "GENERAL")))
         level = str(request.data.get("level") or getattr(request.user, "level", "200"))
 
+        if not (getattr(request.user, "is_staff", False) or getattr(request.user, "is_superuser", False)):
+            try:
+                q_total = max(1, min(100, int(request.data.get("total_questions", 5))))
+            except (TypeError, ValueError):
+                q_total = 5
+            try:
+                q_correct = max(0, min(q_total, int(request.data.get("correct_answers", round((acc / 100.0) * q_total)))))
+            except (TypeError, ValueError):
+                q_correct = 0
+
+            from .models import Course, QuizAttempt
+            course = None
+            cid = str(request.data.get("course_id") or "").strip()
+            if cid:
+                course = Course.objects.filter(id=cid, is_published=True).first()
+            if course is None:
+                u_prog = str(getattr(request.user, "program", "GENERAL") or "GENERAL").strip().upper()
+                u_lvl = int(getattr(request.user, "level", 100) or 100)
+                course = (
+                    Course.objects.filter(program__iexact=u_prog, level=u_lvl, is_published=True).first()
+                    or Course.objects.filter(program__iexact=u_prog, is_published=True).first()
+                    or Course.objects.filter(is_published=True).first()
+                )
+            if course is not None:
+                QuizAttempt.objects.create(
+                    student=request.user,
+                    course=course,
+                    total_questions=q_total,
+                    correct_answers=q_correct,
+                    score_percentage=round((q_correct / q_total) * 100, 2),
+                    completed_at=datetime.now(timezone.utc),
+                )
+
         daily_key = f"nursify_arena_ranked_{request.user.id}_{date_str}"
         if not is_ranked or cache.get(daily_key):
             return Response(

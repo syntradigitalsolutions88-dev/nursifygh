@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react"
+import { api } from "../api/client"
+import { useEffect, useMemo, useState , useRef } from "react"
 import { Link } from "react-router-dom"
 import { buildAiTutorUrl } from "../utils/tutorPrompt"
 import AppShell from "../components/shell/AppShell"
@@ -905,6 +906,7 @@ export default function CbtSimulatorPage() {
     const [currentIdx, setCurrentIdx] = useState<number>(0)
     const [answers, setAnswers] = useState<Record<string, string>>({})
     const [flagged, setFlagged] = useState<Record<string, boolean>>({})
+    const attemptLoggedRef = useRef<boolean>(false)
 
     useEffect(() => {
         if (!started || submitted) return
@@ -929,6 +931,17 @@ export default function CbtSimulatorPage() {
     const configuredPool = useMemo(() => {
         return domainPool.slice(0, Math.min(questionLimit, domainPool.length))
     }, [domainPool, questionLimit])
+
+    useEffect(() => {
+        if (!submitted || attemptLoggedRef.current || activePool.length === 0) return
+        attemptLoggedRef.current = true
+        const correct = activePool.reduce((acc, q) => (answers[q.id] === q.correctKey ? acc + 1 : acc), 0)
+        api.post("/academics/quizzes/log-practice/", {
+            source: "cbt_simulator",
+            total_questions: activePool.length,
+            correct_answers: correct,
+        }).catch(() => {})
+    }, [submitted, activePool, answers])
 
     const activeQ = activePool[currentIdx] || activePool[0]
 
@@ -956,6 +969,7 @@ export default function CbtSimulatorPage() {
         setFlagged({})
         setCurrentIdx(0)
         setSubmitted(false)
+        attemptLoggedRef.current = false
         setStarted(true)
     }
 
@@ -1183,6 +1197,7 @@ export default function CbtSimulatorPage() {
                                 onClick={() => {
                                     setStarted(false)
                                     setSubmitted(false)
+        attemptLoggedRef.current = false
                                 }}
                             >
                                 New Session

@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query"
 import { useEffect, useRef, useState } from "react"
 import { api } from "../api/client"
 import { useAuth } from "../contexts/AuthContext"
@@ -47,6 +48,7 @@ export default function LiveAiQuizArena({
     onLevelChange,
 }: LiveAiQuizArenaProps) {
     const { user } = useAuth()
+    const queryClient = useQueryClient()
     const [courses, setCourses] = useState<CurriculumCourseItem[]>([])
     const [loadingCourses, setLoadingCourses] = useState(false)
     const [selectedCourseId, setSelectedCourseId] = useState<string>("")
@@ -242,7 +244,11 @@ export default function LiveAiQuizArena({
                 tab_switches: tabSwitches,
                 program: selectedProgram,
                 level: selectedLevel,
+                course_id: selectedCourseId,
+                total_questions: questions.length,
+                correct_answers: correctCount,
             })
+            queryClient.invalidateQueries({ queryKey: ["leaderboard"] })
             setSubmitStatus(
                 res.data?.message ||
                     (isRankedMatch
