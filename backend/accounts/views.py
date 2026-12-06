@@ -1801,26 +1801,63 @@ class AdminNotificationsActionView(APIView):
             if not targets:
                 return Response({"error": "No matching students found."}, status=404)
 
+            delivery = (request.data.get("delivery") or "in_app").strip().lower()
             ntype = request.data.get("notification_type") or "INFO"
             act_url = request.data.get("action_url") or ""
             act_lbl = request.data.get("action_label") or ""
 
+            from . import email_service as _email_service
+            from .email_service import send_custom_notification_email
+
             notifs = []
+            email_sent = 0
+            email_failed = 0
             for u in targets:
-                parts = (getattr(u, "full_name", "") or "").strip().split()
+                full_nm = (getattr(u, "full_name", "") or "").strip()
+                parts = full_nm.split()
                 fname = parts[0] if parts else "Student"
-                notifs.append(
-                    UserNotification(
-                        user=u,
-                        title=title.replace("{first_name}", fname)[:200],
-                        message=message.replace("{first_name}", fname),
-                        notification_type=ntype,
-                        action_url=act_url,
-                        action_label=act_lbl,
+                p_title = title.replace("{first_name}", fname)[:200]
+                p_msg = message.replace("{first_name}", fname)
+
+                if delivery in ("in_app", "both"):
+                    notifs.append(
+                        UserNotification(
+                            user=u,
+                            title=p_title,
+                            message=p_msg,
+                            notification_type=ntype,
+                            action_url=act_url,
+                            action_label=act_lbl,
+                        )
                     )
-                )
-            UserNotification.objects.bulk_create(notifs)
-            return Response({"ok": True, "sent_count": len(notifs)})
+
+                if delivery in ("email", "both"):
+                    u_email = (getattr(u, "email", "") or "").strip()
+                    if u_email:
+                        ok_mail = send_custom_notification_email(
+                            to=u_email,
+                            full_name=full_nm or fname,
+                            subject=p_title,
+                            message=p_msg,
+                            category=ntype.title(),
+                        )
+                        if ok_mail:
+                            email_sent += 1
+                        else:
+                            email_failed += 1
+
+            if notifs:
+                UserNotification.objects.bulk_create(notifs)
+
+            return Response({
+                "ok": True,
+                "delivery": delivery,
+                "sent_count": email_sent if delivery == "email" else len(targets),
+                "email_sent": email_sent,
+                "email_failed": email_failed,
+                "in_app_sent": len(notifs),
+                "last_email_error": getattr(_email_service, "LAST_EMAIL_ERROR", ""),
+            })
 
         if action == "send_personal":
             email = (request.data.get("email") or "").strip().lower()

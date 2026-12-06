@@ -1345,6 +1345,7 @@ export default function AdminCommissionsPage() {
     const [selectedUserIds, setSelectedUserIds] = useState<number[]>([])
     const [selectedUsersOnly, setSelectedUsersOnly] = useState(false)
     const [bulkUserModalOpen, setBulkUserModalOpen] = useState(false)
+    const [bulkDelivery, setBulkDelivery] = useState<"email" | "both" | "in_app">("email")
     const [bulkTitle, setBulkTitle] = useState("")
     const [bulkBody, setBulkBody] = useState("")
     const [bulkType, setBulkType] = useState("INFO")
@@ -1397,8 +1398,9 @@ export default function AdminCommissionsPage() {
         }
     }
 
-    function openBulkUsersComposer() {
+    function openBulkUsersComposer(mode: "email" | "both" | "in_app" = "email") {
         if (selectedUserIds.length === 0) return
+        setBulkDelivery(mode)
         const allList = data?.users || []
         const chosen = allList.filter((u) => selectedUserIds.includes(u.id))
         const mostlyUninstalled =
@@ -1409,7 +1411,7 @@ export default function AdminCommissionsPage() {
 
     async function sendBulkUsersNotification() {
         if (!bulkTitle.trim() || !bulkBody.trim() || selectedUserIds.length === 0) {
-            setBulkUserFeedback("Select at least one user and enter a title and message.")
+            setBulkUserFeedback("Select at least one user and enter an email subject/title and message.")
             return
         }
         setSendingBulkUsers(true)
@@ -1417,6 +1419,7 @@ export default function AdminCommissionsPage() {
         try {
             const res = await api.post("/accounts/admin/notifications-action/", {
                 action: "send_bulk_personal",
+                delivery: bulkDelivery,
                 user_ids: selectedUserIds,
                 title: bulkTitle.trim(),
                 message: bulkBody.trim(),
@@ -1424,10 +1427,25 @@ export default function AdminCommissionsPage() {
                 action_url: bulkActionUrl.trim(),
                 action_label: bulkActionLabel.trim(),
             })
-            const count = res.data?.sent_count ?? selectedUserIds.length
-            setBulkUserFeedback(`In-app bell notification sent to ${count} selected user(s)!`)
+            const eSent = res.data?.email_sent ?? 0
+            const eFail = res.data?.email_failed ?? 0
+            const inApp = res.data?.in_app_sent ?? 0
+            const errNote = res.data?.last_email_error ? ` (${res.data.last_email_error})` : ""
+            if (bulkDelivery === "email") {
+                setBulkUserFeedback(
+                    eFail > 0
+                        ? `Sent email to ${eSent} selected user(s); ${eFail} failed${errNote}.`
+                        : `✓ Personalized email sent directly to ${eSent} selected user(s)!`
+                )
+            } else if (bulkDelivery === "both") {
+                setBulkUserFeedback(
+                    `✓ Sent ${eSent} email(s) and ${inApp} in-app alert(s) to selected users${eFail > 0 ? ` (${eFail} email failed${errNote})` : ""}!`
+                )
+            } else {
+                setBulkUserFeedback(`✓ In-app bell alert sent to ${inApp || selectedUserIds.length} selected user(s)!`)
+            }
         } catch (err: any) {
-            setBulkUserFeedback(err?.response?.data?.error || "Could not send notification.")
+            setBulkUserFeedback(err?.response?.data?.error || "Could not send message.")
         } finally {
             setSendingBulkUsers(false)
         }
@@ -2649,10 +2667,17 @@ export default function AdminCommissionsPage() {
                                             </span>
                                             <button
                                                 type="button"
-                                                onClick={openBulkUsersComposer}
+                                                onClick={() => openBulkUsersComposer("email")}
                                                 className="rounded-lg bg-brand-700 hover:bg-brand-800 px-3 py-1.5 font-extrabold text-white shadow-2xs"
                                             >
-                                                Send Message ({selectedUserIds.length})
+                                                Email Selected ({selectedUserIds.length})
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => openBulkUsersComposer("in_app")}
+                                                className="rounded-lg border border-brand-300 bg-brand-50 hover:bg-brand-100 px-2.5 py-1.5 font-bold text-brand-900"
+                                            >
+                                                In-App Alert
                                             </button>
                                             <button
                                                 type="button"
@@ -3336,7 +3361,11 @@ export default function AdminCommissionsPage() {
                         <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
                             <div>
                                 <h2 className="text-lg font-extrabold text-slate-900">
-                                    Send Message to {selectedUserIds.length} Selected User{selectedUserIds.length === 1 ? "" : "s"}
+                                    {bulkDelivery === "email"
+                                        ? `Email ${selectedUserIds.length} Selected User${selectedUserIds.length === 1 ? "" : "s"}`
+                                        : bulkDelivery === "both"
+                                          ? `Email & Alert ${selectedUserIds.length} Selected User${selectedUserIds.length === 1 ? "" : "s"}`
+                                          : `Send In-App Alert to ${selectedUserIds.length} Selected User${selectedUserIds.length === 1 ? "" : "s"}`}
                                 </h2>
                                 <p className="text-xs text-slate-500 mt-0.5">
                                     Use <code className="bg-slate-100 px-1 rounded">{"{first_name}"}</code> to personalize each user&apos;s alert automatically.
@@ -3369,6 +3398,29 @@ export default function AdminCommissionsPage() {
                                         </button>
                                     </span>
                                 ))}
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-slate-100 p-1">
+                            {(
+                                [
+                                    ["email", "Email Only"],
+                                    ["both", "Email + Bell"],
+                                    ["in_app", "In-App Bell"],
+                                ] as const
+                            ).map(([mKey, mLabel]) => (
+                                <button
+                                    key={mKey}
+                                    type="button"
+                                    onClick={() => setBulkDelivery(mKey)}
+                                    className={`rounded-lg py-1.5 text-xs font-extrabold transition ${
+                                        bulkDelivery === mKey
+                                            ? "bg-brand-700 text-white shadow-2xs"
+                                            : "text-slate-700 hover:bg-white/70"
+                                    }`}
+                                >
+                                    {mLabel}
+                                </button>
+                            ))}
                         </div>
 
                         <div className="flex flex-wrap items-center gap-1.5">
@@ -3453,7 +3505,11 @@ export default function AdminCommissionsPage() {
                             >
                                 {sendingBulkUsers
                                     ? "Sending..."
-                                    : `Send In-App Alert to ${selectedUserIds.length} User${selectedUserIds.length === 1 ? "" : "s"}`}
+                                    : bulkDelivery === "email"
+                                      ? `Send Email to ${selectedUserIds.length} Selected User${selectedUserIds.length === 1 ? "" : "s"}`
+                                      : bulkDelivery === "both"
+                                        ? `Send Email + Alert (${selectedUserIds.length})`
+                                        : `Send In-App Alert to ${selectedUserIds.length} User${selectedUserIds.length === 1 ? "" : "s"}`}
                             </button>
                             <div className="flex flex-wrap gap-1.5">
                                 <button
