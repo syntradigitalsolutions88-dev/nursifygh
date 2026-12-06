@@ -18,6 +18,20 @@ interface ReadyChallenger {
     program: string
     level: number
     wins: number
+    question_count: number
+    duration_minutes: number
+}
+
+interface DuelProposal {
+    proposal_id: string
+    from_user: {
+        user_id: string
+        name: string
+        program: string
+        level: number
+    }
+    question_count: number
+    duration_minutes: number
 }
 
 interface IndividualRank {
@@ -49,11 +63,15 @@ interface DuelPlayerState {
 interface ActiveMatch {
     match_id: string
     questions: BlitzQuestion[]
+    question_count?: number
+    duration_minutes?: number
     total_duration_seconds?: number
     players: Record<string, DuelPlayerState>
 }
 
-const UNIFORM_SECONDS = 600 // 10:00 uniform across all modes
+const SOLO_UNIFORM_SECONDS = 600 // 10:00 for Solo & Friday Showdowns
+const DEFAULT_DUEL_Q = 10
+const DEFAULT_DUEL_MINS = 7
 
 function formatClock(totalSeconds: number): string {
     const clamped = Math.max(0, Math.floor(totalSeconds))
@@ -93,7 +111,13 @@ export default function FridayNmcBlitz() {
     const [individuals, setIndividuals] = useState<IndividualRank[]>([])
     const [colleges, setColleges] = useState<CollegeRank[]>([])
 
+    // Agreed 1v1 Rules State (with Default: 10 Questions, 7 Mins)
+    const [duelQuestionCount, setDuelQuestionCount] = useState<number>(DEFAULT_DUEL_Q)
+    const [duelDurationMinutes, setDuelDurationMinutes] = useState<number>(DEFAULT_DUEL_MINS)
+    const [pendingProposal, setPendingProposal] = useState<DuelProposal | null>(null)
+
     const [roomCode, setRoomCode] = useState<string>("")
+    const [roomTermsLabel, setRoomTermsLabel] = useState<string>("")
     const [joinCodeInput, setJoinCodeInput] = useState<string>("")
     const [duelMsg, setDuelMsg] = useState<string>("")
     const [busyDuel, setBusyDuel] = useState(false)
@@ -111,7 +135,8 @@ export default function FridayNmcBlitz() {
     const [winnerId, setWinnerId] = useState<string | null>(null)
     const [questions, setQuestions] = useState<BlitzQuestion[]>([])
     const [qIndex, setQIndex] = useState(0)
-    const [sessionTimeLeft, setSessionTimeLeft] = useState(UNIFORM_SECONDS)
+    const [sessionTotalSeconds, setSessionTotalSeconds] = useState(SOLO_UNIFORM_SECONDS)
+    const [sessionTimeLeft, setSessionTimeLeft] = useState(SOLO_UNIFORM_SECONDS)
     const [selectedOpt, setSelectedOpt] = useState<number | null>(null)
     const [hiddenOptions, setHiddenOptions] = useState<number[]>([])
     const [usedFiftyFifty, setUsedFiftyFifty] = useState(false)
@@ -130,12 +155,13 @@ export default function FridayNmcBlitz() {
 
     const flashToast = (msg: string) => {
         setCopiedToast(msg)
-        window.setTimeout(() => setCopiedToast(""), 3000)
+        window.setTimeout(() => setCopiedToast(""), 3500)
     }
 
     const startDuelClient = useCallback((match: ActiveMatch) => {
         submittedRef.current = false
         setTimedOutAutoSubmit(false)
+        setPendingProposal(null)
         setActiveMatch(match)
         setWinnerId(null)
         setSessionToken("")
@@ -144,7 +170,9 @@ export default function FridayNmcBlitz() {
         setAntiCheatWarning("")
         setQuestions(match.questions || [])
         setQIndex(0)
-        setSessionTimeLeft(match.total_duration_seconds || UNIFORM_SECONDS)
+        const totalSec = match.total_duration_seconds || DEFAULT_DUEL_MINS * 60
+        setSessionTotalSeconds(totalSec)
+        setSessionTimeLeft(totalSec)
         setSelectedOpt(null)
         setHiddenOptions([])
         setUsedFiftyFifty(false)
@@ -167,6 +195,7 @@ export default function FridayNmcBlitz() {
             setOpenChallengers(d.open_challengers || [])
             setIndividuals(d.individuals || [])
             setColleges(d.colleges || [])
+            setPendingProposal(d.pending_proposal || null)
 
             if (d.active_match_id && mode === "lobby") {
                 const syncRes = await api.post("/academics/blitz/duel/", {
@@ -198,7 +227,7 @@ export default function FridayNmcBlitz() {
             const currentRunMode = mode
             setMode("summary")
 
-            const elapsed = Math.max(5, Math.min(UNIFORM_SECONDS, Math.round((Date.now() - startedAt) / 1000)))
+            const elapsed = Math.max(5, Math.min(sessionTotalSeconds, Math.round((Date.now() - startedAt) / 1000)))
             if (currentRunMode === "solo" || currentRunMode === "friday") {
                 try {
                     await api.post("/academics/blitz/submit/", {
@@ -245,6 +274,7 @@ export default function FridayNmcBlitz() {
             mode,
             questions.length,
             sessionToken,
+            sessionTotalSeconds,
             startedAt,
             streak,
             tabSwitches,
@@ -302,11 +332,19 @@ export default function FridayNmcBlitz() {
         return () => window.clearInterval(id)
     }, [activeMatchId, mode])
 
-    async function handleToggleReady() {
+    async function handleToggleReady(overrideQ?: number, overrideM?: number) {
         setTogglingReady(true)
         setDuelMsg("")
+        const nextReady = overrideQ !== undefined || overrideM !== undefined ? true : !isReady
+        const qVal = overrideQ ?? duelQuestionCount
+        const mVal = overrideM ?? duelDurationMinutes
         try {
-            const res = await api.post("/academics/blitz/duel/", { action: "TOGGLE_READY", ready: !isReady })
+            const res = await api.post("/academics/blitz/duel/", {
+                action: "TOGGLE_READY",
+                ready: nextReady,
+                question_count: qVal,
+                duration_minutes: mVal,
+            })
             setIsReady(Boolean(res.data?.is_ready))
         } catch {
             setDuelMsg("Unable to update 1v1 status right now.")
@@ -315,12 +353,27 @@ export default function FridayNmcBlitz() {
         }
     }
 
+    function handleRuleChange(newQ: number, newM: number) {
+        setDuelQuestionCount(newQ)
+        setDuelDurationMinutes(newM)
+        if (isReady) {
+            handleToggleReady(newQ, newM)
+        }
+    }
+
     async function handleCreateFriendRoom() {
         setBusyDuel(true)
         setDuelMsg("")
         try {
-            const res = await api.post("/academics/blitz/duel/", { action: "CREATE_ROOM" })
-            if (res.data?.room_code) setRoomCode(res.data.room_code)
+            const res = await api.post("/academics/blitz/duel/", {
+                action: "CREATE_ROOM",
+                question_count: duelQuestionCount,
+                duration_minutes: duelDurationMinutes,
+            })
+            if (res.data?.room_code) {
+                setRoomCode(res.data.room_code)
+                setRoomTermsLabel(`${res.data.question_count} Qs • ${res.data.duration_minutes} Mins`)
+            }
         } catch {
             setDuelMsg("Could not create duel room.")
         } finally {
@@ -361,6 +414,43 @@ export default function FridayNmcBlitz() {
         }
     }
 
+    async function handleProposeCustomDuel(ch: ReadyChallenger) {
+        setBusyDuel(true)
+        setDuelMsg("")
+        try {
+            await api.post("/academics/blitz/duel/", {
+                action: "PROPOSE_DUEL",
+                opponent_id: ch.user_id,
+                question_count: duelQuestionCount,
+                duration_minutes: duelDurationMinutes,
+            })
+            flashToast(`Sent ${duelQuestionCount} Qs • ${duelDurationMinutes}m proposal to ${ch.name}!`)
+        } catch (err: unknown) {
+            const msg = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail
+            setDuelMsg(msg || "Could not send proposal.")
+        } finally {
+            setBusyDuel(false)
+        }
+    }
+
+    async function handleRespondProposal(accept: boolean) {
+        setBusyDuel(true)
+        try {
+            const res = await api.post("/academics/blitz/duel/", {
+                action: "RESPOND_PROPOSAL",
+                accept,
+            })
+            setPendingProposal(null)
+            if (res.data?.accepted && res.data?.match) {
+                startDuelClient(res.data.match)
+            }
+        } catch {
+            setPendingProposal(null)
+        } finally {
+            setBusyDuel(false)
+        }
+    }
+
     async function startQuestionRun(
         runMode: "solo" | "friday",
         activityMode: FridayActivityMode = "friday_cup",
@@ -389,7 +479,9 @@ export default function FridayNmcBlitz() {
             setWinnerId(null)
             setQuestions(list)
             setQIndex(0)
-            setSessionTimeLeft(Number(res.data?.total_duration_seconds || UNIFORM_SECONDS))
+            const totalSec = Number(res.data?.total_duration_seconds || SOLO_UNIFORM_SECONDS)
+            setSessionTotalSeconds(totalSec)
+            setSessionTimeLeft(totalSec)
             setSelectedOpt(null)
             setHiddenOptions([])
             setUsedFiftyFifty(false)
@@ -417,7 +509,7 @@ export default function FridayNmcBlitz() {
 
     function useTimeBoost() {
         if (usedFreeze || selectedOpt !== null) return
-        setSessionTimeLeft((prev) => Math.min(UNIFORM_SECONDS, prev + 30))
+        setSessionTimeLeft((prev) => Math.min(sessionTotalSeconds, prev + 30))
         setUsedFreeze(true)
         if (soundOn) playTone(660, 0.12)
     }
@@ -434,7 +526,7 @@ export default function FridayNmcBlitz() {
         if (isCorrect) {
             nextStreak = streak + 1
             const baseMult = nextStreak >= 5 ? 3 : nextStreak >= 3 ? 2 : nextStreak >= 2 ? 1.5 : 1
-            const paceBonus = Math.round((sessionTimeLeft / UNIFORM_SECONDS) * 50)
+            const paceBonus = Math.round((sessionTimeLeft / Math.max(1, sessionTotalSeconds)) * 50)
             const earned = Math.round((100 + paceBonus) * baseMult * modeXpMultiplier)
             nextXp = xpScore + earned
             nextCorrect = correctCount + 1
@@ -507,7 +599,9 @@ export default function FridayNmcBlitz() {
                     <div className="rounded-2xl bg-slate-900 text-white p-4 shadow-lg border border-slate-700 space-y-2.5">
                         <div className="flex items-center justify-between text-xs font-extrabold">
                             <span className="text-emerald-400">YOU • {xpScore} XP (Q{Math.min(qIndex + 1, questions.length)}/{questions.length})</span>
-                            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px]">LIVE 1V1</span>
+                            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px]">
+                                1V1 • {questions.length} Qs / {Math.round(sessionTotalSeconds / 60)}m
+                            </span>
                             <span className="text-sky-300">{opponentState.name} • {opponentState.score} XP (Q{opponentState.q_index}/{questions.length})</span>
                         </div>
                         <div className="grid grid-cols-2 gap-2">
@@ -612,7 +706,7 @@ export default function FridayNmcBlitz() {
             <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm space-y-5">
                 {timedOutAutoSubmit && (
                     <div className="rounded-xl bg-amber-100 border border-amber-300 text-amber-950 px-3 py-2 text-xs font-extrabold">
-                        ⏱️ 10:00 Time Limit Reached — Automatically Submitted!
+                        ⏱️ Time Limit Reached — Automatically Submitted!
                     </div>
                 )}
 
@@ -728,7 +822,7 @@ export default function FridayNmcBlitz() {
                         <div>
                             <h2 className="text-xl sm:text-2xl font-black tracking-tight">24/7 N&amp;MC Blitz &amp; 1v1 Peer Challenge</h2>
                             <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                                Uniform 10-minute auto-submit clock across all challenges. Turn ON your 1v1 request or generate a friend code to battle head-to-head.
+                                Agree on your 1v1 question count &amp; time limit (Default: 10 Qs • 7 Mins) or accept an online challenger in 1 tap.
                             </p>
                         </div>
                     </div>
@@ -737,20 +831,121 @@ export default function FridayNmcBlitz() {
                         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
                             <div>
                                 <h3 className="text-sm sm:text-base font-black text-slate-900">⚔️ Live 1v1 Peer Challenge (All Day)</h3>
-                                <p className="text-xs text-slate-500">Turn ON Ready to appear in the lobby, or accept an online challenger below.</p>
+                                <p className="text-xs text-slate-500">Pick your preferred questions &amp; timer below, then go Ready or generate a code.</p>
                             </div>
                             <button
                                 type="button"
                                 disabled={togglingReady}
-                                onClick={handleToggleReady}
+                                onClick={() => handleToggleReady()}
                                 className={`rounded-xl px-4 py-2.5 text-xs font-black transition-all flex items-center gap-2 ${
                                     isReady ? "bg-emerald-600 text-white shadow-md ring-2 ring-emerald-300" : "bg-slate-900 text-white hover:bg-slate-800"
                                 }`}
                             >
                                 <span className={`h-2.5 w-2.5 rounded-full ${isReady ? "bg-white animate-ping" : "bg-slate-400"}`} />
-                                {isReady ? "READY FOR 1V1 (WAITING...)" : "Turn ON 1v1 Request"}
+                                {isReady
+                                    ? `READY (${duelQuestionCount} Qs • ${duelDurationMinutes}m)`
+                                    : "Turn ON 1v1 Request"}
                             </button>
                         </div>
+
+                        {/* Agreed 1v1 Match Rules Selector with Default Preset */}
+                        <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                    ⚙️ Your 1v1 Match Terms
+                                </span>
+                                {duelQuestionCount === DEFAULT_DUEL_Q && duelDurationMinutes === DEFAULT_DUEL_MINS ? (
+                                    <span className="rounded-full bg-emerald-100 text-emerald-800 px-2.5 py-0.5 text-[10px] font-extrabold">
+                                        Default: 10 Qs • 7 Mins
+                                    </span>
+                                ) : (
+                                    <button
+                                        type="button"
+                                        onClick={() => handleRuleChange(DEFAULT_DUEL_Q, DEFAULT_DUEL_MINS)}
+                                        className="text-[11px] font-extrabold text-brand-700 underline"
+                                    >
+                                        Reset to Default (10 Qs • 7m)
+                                    </button>
+                                )}
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div className="space-y-1.5">
+                                    <p className="text-[11px] font-bold text-slate-500">Number of Questions</p>
+                                    <div className="grid grid-cols-4 gap-1.5">
+                                        {[5, 10, 15, 20].map((qOpt) => (
+                                            <button
+                                                key={qOpt}
+                                                type="button"
+                                                onClick={() => handleRuleChange(qOpt, duelDurationMinutes)}
+                                                className={`rounded-lg py-1.5 text-xs font-black border transition-all ${
+                                                    duelQuestionCount === qOpt
+                                                        ? "bg-slate-900 text-white border-slate-900"
+                                                        : "bg-white text-slate-700 border-slate-200 hover:border-slate-400"
+                                                }`}
+                                            >
+                                                {qOpt} Qs{qOpt === DEFAULT_DUEL_Q ? "*" : ""}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className="space-y-1.5">
+                                    <p className="text-[11px] font-bold text-slate-500">Time Limit (Auto-Submit)</p>
+                                    <div className="grid grid-cols-4 gap-1.5">
+                                        {[3, 5, 7, 10].map((mOpt) => (
+                                            <button
+                                                key={mOpt}
+                                                type="button"
+                                                onClick={() => handleRuleChange(duelQuestionCount, mOpt)}
+                                                className={`rounded-lg py-1.5 text-xs font-black border transition-all ${
+                                                    duelDurationMinutes === mOpt
+                                                        ? "bg-brand-600 text-white border-brand-600"
+                                                        : "bg-white text-slate-700 border-slate-200 hover:border-slate-400"
+                                                }`}
+                                            >
+                                                {mOpt}m{mOpt === DEFAULT_DUEL_MINS ? "*" : ""}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Incoming Custom Rule Proposal Card */}
+                        {pendingProposal && (
+                            <div className="rounded-xl bg-amber-50 border-2 border-amber-400 p-3.5 space-y-2.5 shadow-sm">
+                                <div className="flex items-center justify-between gap-2">
+                                    <p className="text-xs sm:text-sm font-black text-amber-950">
+                                        ⚔️ {pendingProposal.from_user.name} proposes a 1v1 Duel!
+                                    </p>
+                                    <span className="rounded-full bg-amber-200 text-amber-950 px-2.5 py-0.5 text-[10px] font-black">
+                                        {pendingProposal.question_count} Qs • {pendingProposal.duration_minutes} Mins
+                                    </span>
+                                </div>
+                                <p className="text-xs text-amber-900">
+                                    Do you agree to battle for <strong>{pendingProposal.question_count} questions</strong> in <strong>{pendingProposal.duration_minutes} minutes</strong>?
+                                </p>
+                                <div className="flex gap-2">
+                                    <button
+                                        type="button"
+                                        disabled={busyDuel}
+                                        onClick={() => handleRespondProposal(true)}
+                                        className="flex-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-2"
+                                    >
+                                        ✅ Agree &amp; Start Battle
+                                    </button>
+                                    <button
+                                        type="button"
+                                        disabled={busyDuel}
+                                        onClick={() => handleRespondProposal(false)}
+                                        className="rounded-lg bg-white border border-amber-300 text-amber-900 font-extrabold text-xs px-3 py-2"
+                                    >
+                                        Decline
+                                    </button>
+                                </div>
+                            </div>
+                        )}
 
                         {duelMsg && (
                             <p className="rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold px-3 py-2">{duelMsg}</p>
@@ -763,40 +958,78 @@ export default function FridayNmcBlitz() {
                             {openChallengers.length === 0 ? (
                                 <div className="rounded-xl bg-slate-50 border border-dashed border-slate-200 p-4 text-center text-xs text-slate-500">
                                     {isReady
-                                        ? "Your 1v1 request is LIVE! Stay on this screen—when another student taps Accept, your battle starts automatically."
+                                        ? `Your 1v1 request (${duelQuestionCount} Qs • ${duelDurationMinutes}m) is LIVE! When a classmate accepts or proposes terms, you'll see it right here.`
                                         : "No open challenger waiting right now. Turn ON your 1v1 Request above or send a Friend Code below!"}
                                 </div>
                             ) : (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                    {openChallengers.map((ch) => (
-                                        <div key={ch.user_id} className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3 flex items-center justify-between gap-2">
-                                            <div className="min-w-0">
-                                                <p className="text-xs sm:text-sm font-black text-slate-900 truncate">{ch.name}</p>
-                                                <p className="text-[11px] text-slate-600 font-semibold">{ch.program} • L{ch.level} • {ch.wins} {ch.wins === 1 ? "Win" : "Wins"}</p>
+                                    {openChallengers.map((ch) => {
+                                        const differs =
+                                            ch.question_count !== duelQuestionCount ||
+                                            ch.duration_minutes !== duelDurationMinutes
+                                        return (
+                                            <div key={ch.user_id} className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3 space-y-2.5">
+                                                <div className="flex items-start justify-between gap-2">
+                                                    <div className="min-w-0">
+                                                        <p className="text-xs sm:text-sm font-black text-slate-900 truncate">{ch.name}</p>
+                                                        <p className="text-[11px] text-slate-600 font-semibold">
+                                                            {ch.program} • L{ch.level} • {ch.wins} {ch.wins === 1 ? "Win" : "Wins"}
+                                                        </p>
+                                                    </div>
+                                                    <span className="shrink-0 rounded-md bg-white border border-emerald-200 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800">
+                                                        {ch.question_count} Qs • {ch.duration_minutes}m
+                                                    </span>
+                                                </div>
+
+                                                <div className="flex gap-1.5">
+                                                    <button
+                                                        type="button"
+                                                        disabled={busyDuel}
+                                                        onClick={() => handleAcceptOpenDuel(ch.user_id)}
+                                                        className="flex-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-2 px-2.5"
+                                                    >
+                                                        Accept ({ch.question_count} Qs • {ch.duration_minutes}m) ⚔️
+                                                    </button>
+                                                    {differs && (
+                                                        <button
+                                                            type="button"
+                                                            disabled={busyDuel}
+                                                            onClick={() => handleProposeCustomDuel(ch)}
+                                                            className="shrink-0 rounded-lg bg-white border border-slate-300 hover:border-brand-500 text-slate-800 font-extrabold text-[11px] px-2.5 py-2"
+                                                            title={`Propose your ${duelQuestionCount} Qs • ${duelDurationMinutes}m rules`}
+                                                        >
+                                                            Propose {duelQuestionCount}Q/{duelDurationMinutes}m
+                                                        </button>
+                                                    )}
+                                                </div>
                                             </div>
-                                            <button type="button" disabled={busyDuel} onClick={() => handleAcceptOpenDuel(ch.user_id)} className="shrink-0 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs px-3 py-2">
-                                                Accept ⚔️
-                                            </button>
-                                        </div>
-                                    ))}
+                                        )
+                                    })}
                                 </div>
                             )}
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
                             <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
-                                <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">Challenge a Friend (Create Code)</p>
+                                <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
+                                    Challenge a Friend ({duelQuestionCount} Qs • {duelDurationMinutes}m)
+                                </p>
                                 {roomCode ? (
                                     <div className="space-y-2">
                                         <div className="flex items-center justify-between rounded-lg bg-white border border-brand-300 px-3 py-2">
-                                            <span className="font-mono font-black text-sm text-brand-800">{roomCode}</span>
+                                            <div>
+                                                <span className="font-mono font-black text-sm text-brand-800">{roomCode}</span>
+                                                {roomTermsLabel && (
+                                                    <span className="ml-2 text-[10px] font-bold text-slate-500">({roomTermsLabel})</span>
+                                                )}
+                                            </div>
                                             <button type="button" onClick={() => { navigator.clipboard?.writeText(roomCode); flashToast(`Copied code ${roomCode}!`) }} className="text-xs font-extrabold text-brand-700 underline">
                                                 Copy
                                             </button>
                                         </div>
                                         <button
                                             type="button"
-                                            onClick={() => shareWhatsApp(`⚔️ I'm challenging you to a live 1v1 N&MC Nursing Duel on NursifyGH!\n\nOpen https://nursifygh.vercel.app/leaderboard?blitz=1 and enter my Duel Code: *${roomCode}*`)}
+                                            onClick={() => shareWhatsApp(`⚔️ I'm challenging you to a live 1v1 N&MC Nursing Duel (${duelQuestionCount} Qs • ${duelDurationMinutes} Mins) on NursifyGH!\n\nOpen https://nursifygh.vercel.app/leaderboard?blitz=1 and enter my Duel Code: *${roomCode}*`)}
                                             className="w-full rounded-lg bg-emerald-600 text-white font-extrabold text-xs py-2"
                                         >
                                             📲 Send Code on WhatsApp
@@ -804,7 +1037,7 @@ export default function FridayNmcBlitz() {
                                     </div>
                                 ) : (
                                     <button type="button" disabled={busyDuel} onClick={handleCreateFriendRoom} className="w-full rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs py-2.5">
-                                        Generate Friend Duel Code
+                                        Generate Friend Code ({duelQuestionCount} Qs • {duelDurationMinutes}m)
                                     </button>
                                 )}
                             </div>

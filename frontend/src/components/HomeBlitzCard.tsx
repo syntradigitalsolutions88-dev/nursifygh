@@ -58,14 +58,14 @@ export default function HomeBlitzCard() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-1">
                     <h3 className="text-base sm:text-lg font-black tracking-tight">
-                        {isFriday ? "Friday Inter-School Cup & 1v1 Duels" : "Live 1v1 Nursing Duels & 10-Min Blitz"}
+                        {isFriday ? "Friday Inter-School Cup & 1v1 Duels" : "Live 1v1 Nursing Duels & N&MC Blitz"}
                     </h3>
                     <p className="text-xs text-slate-300 leading-relaxed">
                         {myStats
                             ? `Your Rank: #${myStats.rank} • ${myStats.total_xp} Blitz XP • ${myStats.duel_wins} Duel ${myStats.duel_wins === 1 ? "Win" : "Wins"}`
                             : topLeader
                             ? `#1 Leader: ${topLeader.name} (${topLeader.total_xp} XP) — Enter the arena to claim your rank!`
-                            : "Challenge a classmate head-to-head with a friend code or play a 10-minute N&MC Sprint."}
+                            : "Set your duel questions & timer (Default: 10 Qs • 7 Mins) and battle classmates live."}
                     </p>
                 </div>
 
