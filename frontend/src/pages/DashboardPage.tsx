@@ -228,8 +228,9 @@ export default function DashboardPage() {
                                         {getProgramCode(user.program)} • {user.level_display}
                                     </span>
                                 </div>
-                                <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/15 border border-amber-300/30 px-2.5 py-1 text-xs font-extrabold text-amber-200 whitespace-nowrap">
-                                    🔥 {streakDays > 0 ? `${streakDays}-Day Streak` : "Start 1-Day Streak"}
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 border border-amber-300/30 pl-1.5 pr-2.5 py-0.5 text-xs font-extrabold text-amber-200 whitespace-nowrap">
+                                    <img src="/images/features/streak.svg" alt="" className="h-4 w-4 rounded-sm object-cover" />
+                                    <span>{streakDays > 0 ? `${streakDays}-Day Streak` : "Start 1-Day Streak"}</span>
                                 </span>
                             </div>
 
@@ -281,30 +282,39 @@ export default function DashboardPage() {
                         </div>
 
                         {/* 1-Tap Retention Strip: Daily Streak + Weak Topic Rescue + Inter-School League */}
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                             <Link
                                 to="/cbt-simulator"
-                                className="flex items-center justify-between rounded-xl border border-emerald-400/25 bg-emerald-500/15 hover:bg-emerald-500/25 px-3 py-2 text-xs font-bold text-emerald-100 transition-colors"
+                                className="flex items-center justify-between gap-2 rounded-xl border border-emerald-400/25 bg-emerald-500/15 hover:bg-emerald-500/25 px-3 py-2 text-xs font-bold text-emerald-100 transition-colors"
                             >
-                                <span>⚡ Keep Streak Alive</span>
-                                <span className="text-emerald-300 font-black">10-Q Drill →</span>
+                                <span className="flex items-center gap-2 min-w-0">
+                                    <img src="/images/features/streak.svg" alt="" className="h-6 w-6 rounded-lg shrink-0 shadow-xs" />
+                                    <span className="truncate">Keep Streak Alive</span>
+                                </span>
+                                <span className="text-emerald-300 font-black shrink-0">10-Q Drill →</span>
                             </Link>
                             <button
                                 type="button"
                                 onClick={() => setActiveTab("recall")}
-                                className="flex items-center justify-between rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-2 text-xs font-bold text-slate-100 transition-colors"
+                                className="flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-2 text-xs font-bold text-slate-100 transition-colors"
                             >
-                                <span>🎯 Weak Topic Rescue</span>
-                                <span className="text-amber-300 font-black">
+                                <span className="flex items-center gap-2 min-w-0">
+                                    <img src="/images/features/target-rescue.svg" alt="" className="h-6 w-6 rounded-lg shrink-0 shadow-xs" />
+                                    <span className="truncate">Weak Topic Rescue</span>
+                                </span>
+                                <span className="text-amber-300 font-black shrink-0">
                                     {missedCount + dueCount > 0 ? `${missedCount + dueCount} Due →` : "Review →"}
                                 </span>
                             </button>
                             <Link
                                 to="/leaderboard?blitz=1"
-                                className="flex items-center justify-between rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-2 text-xs font-bold text-slate-100 transition-colors"
+                                className="flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-2 text-xs font-bold text-slate-100 transition-colors"
                             >
-                                <span>🏆 Inter-School Cup</span>
-                                <span className="text-emerald-300 font-black">Rep School →</span>
+                                <span className="flex items-center gap-2 min-w-0">
+                                    <img src="/images/features/leaderboard.svg" alt="" className="h-6 w-6 rounded-lg shrink-0 shadow-xs" />
+                                    <span className="truncate">Inter-School Cup</span>
+                                </span>
+                                <span className="text-emerald-300 font-black shrink-0">Rep School →</span>
                             </Link>
                         </div>
 

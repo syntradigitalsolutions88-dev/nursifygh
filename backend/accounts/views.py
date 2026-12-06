@@ -703,13 +703,31 @@ class AmbassadorStatsView(APIView):
             if c.referred_student_id
         }
 
+        def _mask_name(raw_name: str) -> str:
+            parts = [p for p in (raw_name or "").strip().split() if p]
+            if not parts:
+                return "Student"
+            if len(parts) == 1:
+                return parts[0]
+            return f"{parts[0]} {parts[-1][0].upper()}."
+
+        def _mask_email(raw_email: str) -> str:
+            em = (raw_email or "").strip()
+            if "@" not in em:
+                return em[:2] + "***" if em else ""
+            local, domain = em.split("@", 1)
+            prefix = local[:2] if len(local) >= 2 else local[:1]
+            return f"{prefix}***@{domain}"
+
         recent = []
         for r in referred_users.order_by("-date_joined")[:20]:
             comm = commission_by_student.get(r.id)
+            masked_name = _mask_name(r.full_name)
+            masked_email = _mask_email(r.email)
             recent.append({
-                "email": r.email,
-                "referred_email": r.email,
-                "full_name": r.full_name,
+                "email": masked_email,
+                "referred_email": masked_email,
+                "full_name": masked_name,
                 "joined": r.date_joined.isoformat(),
                 "date": (comm.created_at.isoformat() if comm else r.date_joined.isoformat()),
                 "status": "CONFIRMED" if r.has_paid else "PENDING",

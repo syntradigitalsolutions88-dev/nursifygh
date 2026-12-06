@@ -759,11 +759,11 @@ export default function AmbassadorPage() {
                                         <div key={`${r.referred_email}-${i}`} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5 hover:bg-slate-50 transition-colors">
                                             <div className="flex items-center gap-3 min-w-0">
                                                 <div className={`h-9 w-9 rounded-full flex items-center justify-center font-bold text-sm shrink-0 ${isConfirmed ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}>
-                                                    {r.referred_email.charAt(0).toUpperCase()}
+                                                    {(r.full_name || r.referred_email || "S").charAt(0).toUpperCase()}
                                                 </div>
                                                 <div className="min-w-0">
                                                     <p className="text-sm font-semibold text-slate-900 truncate">
-                                                        {r.full_name ? `${r.full_name} (${r.referred_email})` : r.referred_email}
+                                                        {r.full_name ? `${r.full_name} · ${r.referred_email}` : r.referred_email}
                                                     </p>
                                                     <p className="text-xs text-slate-600 mt-0.5">
                                                         Joined {new Date(r.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
