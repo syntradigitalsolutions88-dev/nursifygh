@@ -73,45 +73,25 @@ async function readFileAsRawBase64(file: File): Promise<string> {
 
 function parseMcqBlocks(mcqSection: string): GeneratedMcq[] {
     const cleaned = mcqSection.replace(/\*\*/g, "").trim()
-    const blocks = cleaned
-        .split(/\n(?=(?:Q\s*)?\d+[:.)]\s)/i)
-        .map((b) => b.trim())
-        .filter(Boolean)
-
+    const blocks = cleaned.split(/\n(?=(?:Q\s*)?\d+[:.)]\s)/i).map((b) => b.trim()).filter(Boolean)
     const parsed: GeneratedMcq[] = []
     for (const block of blocks) {
         const lines = block.split("\n").map((l) => l.trim()).filter(Boolean)
         if (lines.length < 4) continue
-
         const stem = lines[0].replace(/^(?:Question\s+|Q\s*)?\d+[:.)]\s*/i, "").trim()
         const opts: string[] = []
         let correctIdx = 0
         let rationale = "Verified against Ghanaian MoH/N&MC clinical standards."
-
         for (const line of lines.slice(1)) {
-            const optMatch = line.match(/^\(?([A-D])[).:\-]\s*(.+)$/i)
-            if (optMatch && opts.length < 4) {
-                opts.push(optMatch[2].trim())
-                continue
-            }
-            const ansMatch = line.match(/^(?:CORRECT\s+)?ANS(?:WER)?[:\s\-]+\(?([A-D])\)?/i)
-            if (ansMatch) {
-                correctIdx = Math.max(0, Math.min(3, ansMatch[1].toUpperCase().charCodeAt(0) - 65))
-                continue
-            }
-            const ratMatch = line.match(/^(?:RAT(?:IONALE)?|EXPLANATION)[:\s\-]+(.+)$/i)
-            if (ratMatch) {
-                rationale = ratMatch[1].trim()
-            }
+            const mOpt = line.match(/^\(?([A-D])[).:\-]\s*(.+)$/i)
+            if (mOpt && opts.length < 4) { opts.push(mOpt[2].trim()); continue }
+            const mAns = line.match(/^(?:CORRECT\s+)?ANS(?:WER)?[:\s\-]+\(?([A-D])\)?/i)
+            if (mAns) { correctIdx = Math.max(0, Math.min(3, mAns[1].toUpperCase().charCodeAt(0) - 65)); continue }
+            const mRat = line.match(/^(?:RAT(?:IONALE)?|EXPLANATION)[:\s\-]+(.+)$/i)
+            if (mRat) { rationale = mRat[1].trim() }
         }
-
         if (stem && opts.length >= 4) {
-            parsed.push({
-                stem,
-                options: opts.slice(0, 4),
-                correct_index: correctIdx,
-                rationale,
-            })
+            parsed.push({ stem, options: opts.slice(0, 4), correct_index: correctIdx, rationale })
         }
     }
     return parsed
@@ -301,126 +281,77 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
 
     async function generateStudyPack() {
         if (!imagePreview && !docBase64 && pastedNotes.trim().length < 20) {
-            setErrorMsg("Snap a photo, pick an image from your gallery, upload a PDF/DOCX/PPTX file, or paste at least 20 characters of notes.")
+            setErrorMsg("Snap a photo, pick an image, upload a PDF/DOCX/PPTX file, or paste at least 20 characters of notes.")
             return
         }
-
-        setLoading(true)
-        setErrorMsg("")
-        setPack(null)
-        setSelectedAnswers({})
-        setCbtSubmitted(false)
-        setCardsSavedCount(0)
-        stopAudio()
-
-        const firstBatchTarget = Math.min(questionCount, 20)
-        const sourceDesc = imagePreview
-            ? "Transcribe and extract all clinical/academic concepts from the uploaded lecture note or whiteboard photo."
-            : docBase64
-            ? `Extract and structure all key academic and clinical concepts from the attached file (${fileName}).`
+        setLoading(true); setErrorMsg(""); setPack(null); setSelectedAnswers({}); setCbtSubmitted(false); setCardsSavedCount(0); stopAudio()
+        const batch1Count = Math.min(questionCount, 20)
+        const srcDesc = imagePreview ? "Transcribe and extract all clinical/academic concepts from the uploaded lecture note or whiteboard photo."
+            : docBase64 ? `Extract and structure all key academic and clinical concepts from the attached file (${fileName}).`
             : "Analyze and structure the student's lecture notes below."
-
         const instruction = [
             "You are the NursifyGH Academic Study Pack Generator for Ghanaian nursing and midwifery students (N&MC Ghana).",
-            courseHint ? `Course / Topic Focus: ${courseHint}.` : "",
-            sourceDesc,
+            courseHint ? `Course / Topic Focus: ${courseHint}.` : "", srcDesc,
             "Do NOT output JSON. Output ONLY these exact delimiter sections in order:",
-            "===TITLE===",
-            "<Concise study pack title>",
-            "===TAG===",
-            "<Relevant course tag>",
-            "===NOTES===",
-            "<Structured, presentation-ready study guide (~300 words) with 4-5 clear ## section headings (e.g. ## Overview & Pathophysiology, ## Clinical Features & Assessment, ## Ghana MoH / GHS Nursing Management, ## High-Yield N&MC Exam Keys) and crisp - bullet points>",
-            "===AUDIO===",
-            "<A natural 80-word spoken revision summary suitable for listening aloud>",
+            "===TITLE===", "<Concise study pack title>",
+            "===TAG===", "<Relevant course tag>",
+            "===NOTES===", "<Structured study guide (~300 words) with 4-5 clear ## section headings and crisp - bullet points>",
+            "===AUDIO===", "<A natural 80-word spoken revision summary suitable for listening aloud>",
             "===MCQS===",
-            `Generate ${firstBatchTarget} distinct, high-yield N&MC scenario & knowledge MCQs covering every part of the notes. Use this exact repeated format for all ${firstBatchTarget} questions:`,
-            "Q1: <Question stem>",
-            "A) <Option A>",
-            "B) <Option B>",
-            "C) <Option C>",
-            "D) <Option D>",
-            "ANS: <A, B, C, or D>",
-            "RAT: <One-sentence clinical rationale>",
+            `Generate ${batch1Count} distinct N&MC scenario & knowledge MCQs. Use this exact format for all ${batch1Count} questions:`,
+            "Q1: <Question stem>", "A) <Option A>", "B) <Option B>", "C) <Option C>", "D) <Option D>",
+            "ANS: <A, B, C, or D>", "RAT: <One-sentence clinical rationale>",
             pastedNotes.trim() ? `\n--- STUDENT NOTES ---\n${pastedNotes.trim()}` : "",
-        ]
-            .filter(Boolean)
-            .join("\n")
-
+        ].filter(Boolean).join("\n")
         try {
             const res = await api.post("/academics/tutor/", {
-                prompt: instruction,
-                mode: "study_pack",
+                prompt: instruction, mode: "study_pack",
                 image_data_url: imagePreview || undefined,
                 document_base64: docBase64 || undefined,
                 document_name: docBase64 ? fileName : undefined,
                 department: courseHint || undefined,
             })
             const reply = String(res.data?.reply || "")
-            if (!reply) {
-                throw new Error("Empty response from AI study generator.")
-            }
-            if (res.data?.live_llm_used === false) {
-                setErrorMsg(reply)
-                return
-            }
+            if (!reply) throw new Error("Empty response from AI study generator.")
+            if (res.data?.live_llm_used === false) { setErrorMsg(reply); return }
             const parsed = parseStudyPackFromReply(reply, courseHint || fileName || "Lecture Study Pack")
-
-            // If user requested more questions (e.g. 25-40) or batch 1 returned fewer than target, fetch a second batch
             if (parsed.mcqs.length < questionCount) {
                 const needed = questionCount - parsed.mcqs.length
-                const existingStems = parsed.mcqs.map((q, i) => `${i + 1}. ${q.stem}`).join("\n")
-                const batch2Prompt = [
-                    `Generate ${needed} MORE unique N&MC exam MCQs (numbered Q${parsed.mcqs.length + 1} to Q${questionCount}) on "${parsed.title}" (${parsed.course_tag}) based on the study material below.`,
-                    "Do NOT repeat any of these existing questions:",
-                    existingStems,
+                const existing = parsed.mcqs.map((q, i) => `${i + 1}. ${q.stem}`).join("\n")
+                const batch2 = [
+                    `Generate ${needed} MORE unique N&MC exam MCQs (Q${parsed.mcqs.length + 1} to Q${questionCount}) on "${parsed.title}" (${parsed.course_tag}).`,
+                    "Do NOT repeat any of these questions:", existing,
                     "Output ONLY the questions in this exact format:",
-                    `Q${parsed.mcqs.length + 1}: <Question stem>`,
-                    "A) <Option A>",
-                    "B) <Option B>",
-                    "C) <Option C>",
-                    "D) <Option D>",
-                    "ANS: <A, B, C, or D>",
-                    "RAT: <One-sentence clinical rationale>",
+                    `Q${parsed.mcqs.length + 1}: <Question stem>`, "A) <Option A>", "B) <Option B>", "C) <Option C>", "D) <Option D>",
+                    "ANS: <A, B, C, or D>", "RAT: <One-sentence clinical rationale>",
                     `\n--- STUDY MATERIAL ---\n${parsed.summary_notes}`,
                     pastedNotes.trim() ? `\n${pastedNotes.trim().slice(0, 4000)}` : "",
                 ].join("\n")
-
                 try {
                     const res2 = await api.post("/academics/tutor/", {
-                        prompt: batch2Prompt,
-                        mode: "study_pack",
+                        prompt: batch2, mode: "study_pack",
                         document_base64: docBase64 || undefined,
                         document_name: docBase64 ? fileName : undefined,
                         department: courseHint || undefined,
                     })
                     const reply2 = String(res2.data?.reply || "")
                     if (reply2 && res2.data?.live_llm_used !== false) {
-                        const extra = parseMcqBlocks(reply2)
-                        const seenStems = new Set(parsed.mcqs.map((q) => q.stem.toLowerCase()))
-                        for (const item of extra) {
-                            if (!seenStems.has(item.stem.toLowerCase()) && parsed.mcqs.length < questionCount) {
-                                seenStems.add(item.stem.toLowerCase())
-                                parsed.mcqs.push(item)
+                        const seen = new Set(parsed.mcqs.map((q) => q.stem.toLowerCase()))
+                        for (const item of parseMcqBlocks(reply2)) {
+                            if (!seen.has(item.stem.toLowerCase()) && parsed.mcqs.length < questionCount) {
+                                seen.add(item.stem.toLowerCase()); parsed.mcqs.push(item)
                             }
                         }
                     }
-                } catch {
-                    // Keep batch 1 questions if batch 2 times out
-                }
+                } catch {}
             }
-
-            setPack(parsed)
-            setResultTab(parsed.mcqs.length > 0 ? "notes" : "notes")
+            setPack(parsed); setResultTab("notes")
         } catch (err: unknown) {
-            const detail =
-                (err as { response?: { data?: { detail?: string; error?: string } } })?.response?.data?.detail ||
-                (err as { response?: { data?: { error?: string } } })?.response?.data?.error ||
-                (err instanceof Error ? err.message : "Could not generate study pack. Please try again.")
+            const detail = (err as { response?: { data?: { detail?: string; error?: string } } })?.response?.data?.detail
+                || (err as { response?: { data?: { error?: string } } })?.response?.data?.error
+                || (err instanceof Error ? err.message : "Could not generate study pack. Please try again.")
             setErrorMsg(detail)
-        } finally {
-            setLoading(false)
-        }
+        } finally { setLoading(false) }
     }
 
     function savePackToFlashcards() {
@@ -607,6 +538,17 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                     className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs text-gray-900 focus:border-teal-600 focus:outline-none"
                 />
             </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+                <span className="text-[11px] font-extrabold text-slate-700">In-App N&amp;MC Questions:</span>
+                <div className="flex flex-wrap gap-1.5">
+                    {[15, 20, 30, 40].map((cnt) => (
+                        <button key={cnt} type="button" onClick={() => setQuestionCount(cnt)}
+                            className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold transition ${questionCount === cnt ? "bg-teal-700 text-white shadow-2xs" : "bg-white border border-slate-200 text-slate-700 hover:bg-teal-50"}`}>
+                            {cnt} Qs
+                        </button>
+                    ))}
+                </div>
+            </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
                 <span className="text-[11px] font-extrabold text-slate-700">N&amp;MC Practice Questions:</span>
@@ -656,12 +598,7 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                         <div className="flex flex-wrap gap-1.5">
                             <button
                                 type="button"
-                                onClick={() => {
-                                    const mcqAppendix = pack.mcqs.length
-                                        ? "\n\n## Practice CBT Questions & Answer Key\n" + pack.mcqs.map((q, i) => `- Q${i + 1}: ${q.stem} [Ans: ${String.fromCharCode(65 + q.correct_index)}) ${q.options[q.correct_index]}] — ${q.rationale}`).join("\n")
-                                        : ""
-                                    exportAsPdf(pack.title, pack.course_tag, pack.summary_notes + mcqAppendix)
-                                }}
+                                onClick={() => exportAsPdf(pack.title, pack.course_tag, pack.summary_notes)}
                                 className="rounded-lg bg-brand-700 hover:bg-brand-800 px-3 py-1.5 text-xs font-bold text-white"
                             >
                                 Download PDF
