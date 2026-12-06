@@ -245,9 +245,17 @@ export default function AdminCommissionsPage() {
         }
     })
     const [manualSelectedUserId, setManualSelectedUserId] = useState<string>("")
-    const [manualSubject, setManualSubject] = useState("Welcome to the NursifyGH Family!")
+    const [manualSubject, setManualSubject] = useState("Welcome to NursifyGH — Quick Guide & Phone App Setup")
     const [manualMessage, setManualMessage] = useState(
-        "Hi there! Welcome to NursifyGH (https://nursifygh.vercel.app) — we're glad to have you with us. Explore your free trial quizzes, AI Tutor Photo Solver, OSCE checklists, and NANDA care plans anytime!"
+        "Hi there! Welcome to NursifyGH (https://nursifygh.vercel.app) — we're glad to have you on board.\n\n" +
+        "During your free access, you can explore:\n" +
+        "• N&MC Past Question Quizzes & Timed CBT Simulator\n" +
+        "• AI Tutor & Photo Solver (snap any question or handout for instant explanations & study packs)\n" +
+        "• 10-Minute OSCE Checklists, Pharmacology Dosage Drills & NANDA Care Plans\n\n" +
+        "For faster 1-tap access and lower data usage, install NursifyGH onto your phone home screen:\n" +
+        "• Android (Chrome): Open https://nursifygh.vercel.app, tap the 3 dots at the top right, and select \"Install app\" or \"Add to Home screen\".\n" +
+        "• iPhone (Safari): Open https://nursifygh.vercel.app, tap the Share icon at the bottom, and select \"Add to Home Screen\".\n\n" +
+        "If you need any help getting started, reply right here. Wishing you the very best in your studies and clinicals!"
     )
     const [manualCopiedNote, setManualCopiedNote] = useState<string | null>(null)
     const [sentUserIds, setSentUserIds] = useState<string[]>(() => {
@@ -406,6 +414,7 @@ export default function AdminCommissionsPage() {
     }
 
     type OutreachPresetKey =
+    | "welcome_install"
         | "course_rep_vip"
         | "expired_winback"
         | "feedback_improve"
@@ -692,6 +701,13 @@ export default function AdminCommissionsPage() {
             preview: "Invite trial users to unlock all 19,789+ questions & install NursifyGH on their phone home screen.",
         },
         {
+            key: "welcome_install",
+            label: "Complete Welcome + Install App on Phone",
+            category: "Conversion & Trial",
+            badge: "All-in-One",
+            preview: "Complete welcome guide covering NursifyGH study tools plus step-by-step Android & iPhone home-screen install instructions.",
+        },
+        {
             key: "install_app",
             label: "Install App on Home Screen",
             category: "Study & Features",
@@ -921,6 +937,19 @@ export default function AdminCommissionsPage() {
             setManualMessage(
                 `Hi ${firstName}! Quick update from NursifyGH: please log in to your Ambassador Dashboard (${appUrl}/ambassador)${refCode ? ` (Code: ${refCode})` : ""} and save your Mobile Money Network, MoMo Phone Number, and exact Registered MoMo Account Name under "Mobile Money (MoMo) Payout Details".\n\n` +
                 `Saving it there ensures we send your referral commissions straight to your MoMo wallet without any delay.`
+            )
+        } else if (presetKey === "welcome_install") {
+            setManualSubject(`Welcome to NursifyGH, ${firstName} — Quick Guide & Phone App Setup`)
+            setManualMessage(
+                `Hi ${firstName}! Welcome to NursifyGH (${appUrl}) — we're glad to have you on board.\n\n` +
+                `During your free access, you can explore:\n` +
+                `• N&MC Past Question Quizzes & Timed CBT Simulator\n` +
+                `• AI Tutor & Photo Solver (snap any question or handout for instant explanations & study packs)\n` +
+                `• 10-Minute OSCE Checklists, Pharmacology Dosage Drills & NANDA Care Plans\n\n` +
+                `For faster 1-tap access and lower data usage, install NursifyGH onto your phone home screen:\n` +
+                `• Android (Chrome): Open ${appUrl}, tap the 3 dots at the top right, and select "Install app" or "Add to Home screen".\n` +
+                `• iPhone (Safari): Open ${appUrl}, tap the Share icon at the bottom, and select "Add to Home Screen".\n\n` +
+                `If you ever need help navigating anything, reply right here or message ${OUTREACH_SENDER_PHONE}. Wishing you success in your studies and clinicals!`
             )
         } else if (presetKey === "install_app") {
             setManualSubject(`Quick Tip: Install NursifyGH on Your Phone Home Screen, ${firstName}`)
@@ -1358,10 +1387,26 @@ export default function AdminCommissionsPage() {
         setSelectedUserIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
     }
 
-    function applyBulkUserPreset(preset: "install_app" | "check_in" | "upgrade_pass" | "ambassador") {
+    function applyBulkUserPreset(preset: "welcome_install" | "install_app" | "check_in" | "upgrade_pass" | "ambassador") {
         const appUrl = "https://nursifygh.vercel.app"
         setBulkUserFeedback("")
-        if (preset === "install_app") {
+        if (preset === "welcome_install") {
+            setBulkType("INFO")
+            setBulkTitle("Welcome to NursifyGH, {first_name} — Quick Guide & Phone App Setup")
+            setBulkBody(
+                `Hi {first_name}! Welcome to NursifyGH (${appUrl}) — we're glad to have you on board.\n\n` +
+                `During your free access, you can explore:\n` +
+                `• N&MC Past Question Quizzes & Timed CBT Simulator\n` +
+                `• AI Tutor & Photo Solver (snap any question or handout for instant explanations & study packs)\n` +
+                `• 10-Minute OSCE Checklists, Pharmacology Dosage Drills & NANDA Care Plans\n\n` +
+                `For faster 1-tap access and lower data usage, install NursifyGH onto your phone home screen:\n` +
+                `• Android (Chrome): Open ${appUrl}, tap the 3 dots at the top right, and select "Install app" or "Add to Home screen".\n` +
+                `• iPhone (Safari): Open ${appUrl}, tap the Share icon at the bottom, and select "Add to Home Screen".\n\n` +
+                `If you need any help getting started, reply right here. Wishing you the very best in your studies and clinicals!`
+            )
+            setBulkActionUrl("/dashboard")
+            setBulkActionLabel("Open NursifyGH")
+        } else if (preset === "install_app") {
             setBulkType("FEATURE")
             setBulkTitle("Install NursifyGH on Your Mobile Home Screen, {first_name}")
             setBulkBody(
@@ -1405,7 +1450,7 @@ export default function AdminCommissionsPage() {
         const chosen = allList.filter((u) => selectedUserIds.includes(u.id))
         const mostlyUninstalled =
             chosen.length > 0 && chosen.filter((u) => !u.app_installed).length >= chosen.length / 2
-        applyBulkUserPreset(mostlyUninstalled ? "install_app" : "check_in")
+        applyBulkUserPreset(mostlyUninstalled ? "welcome_install" : "check_in")
         setBulkUserModalOpen(true)
     }
 
@@ -3427,6 +3472,7 @@ export default function AdminCommissionsPage() {
                             <span className="text-[11px] font-bold text-slate-500 mr-1">Presets:</span>
                             {(
                                 [
+                                    ["welcome_install", "Welcome + Install App"],
                                     ["install_app", "Install App Reminder"],
                                     ["check_in", "Study Check-In"],
                                     ["upgrade_pass", "Semester Pass"],
