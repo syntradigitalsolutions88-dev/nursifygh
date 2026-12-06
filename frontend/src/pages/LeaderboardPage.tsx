@@ -368,7 +368,7 @@ export default function LeaderboardPage() {
                                                             )}
                                                         </p>
                                                         <p className="text-xs text-gray-500 font-medium">
-                                                            {entry.total_quizzes} quizzes
+                                                            {entry.total_quizzes} {entry.total_quizzes === 1 ? "quiz" : "quizzes"}
                                                         </p>
                                                     </div>
                                                 </div>

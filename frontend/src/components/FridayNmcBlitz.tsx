@@ -556,7 +556,7 @@ export default function FridayNmcBlitz() {
                                                 )}
                                             </div>
                                             <div className="text-xs text-gray-600">
-                                                {cand.total_quizzes} quizzes completed
+                                                {cand.total_quizzes} {cand.total_quizzes === 1 ? "quiz" : "quizzes"} completed
                                             </div>
                                         </div>
                                     </div>
