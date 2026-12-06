@@ -276,6 +276,11 @@ export default function FridayNmcBlitz() {
                     )
                 }
 
+                if (d.started_match && d.started_match.match_id && mode !== "duel") {
+                    setSentInviteNotice("")
+                    startDuelClient(d.started_match as ActiveMatch)
+                }
+
                 if (!light) {
                     if (Array.isArray(d.individuals)) setIndividuals(d.individuals)
                     if (Array.isArray(d.colleges)) setColleges(d.colleges)
@@ -291,7 +296,7 @@ export default function FridayNmcBlitz() {
 
     useEffect(() => {
         fetchLobby(false)
-    }, [fetchLobby])
+    }, [fetchLobby, startDuelClient])
 
     useEffect(() => {
         const fastPoll = isReady || Boolean(activeRoom) || mode === "summary" || Boolean(sentInviteNotice)
