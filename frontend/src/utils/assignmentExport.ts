@@ -8,6 +8,20 @@ export interface GroupMember {
     indexNumber: string
 }
 
+export interface ExtraCoverField {
+    label: string
+    value: string
+}
+
+export interface CoverFieldVisibility {
+    showProgrammeLevel?: boolean
+    showIndexNumber?: boolean
+    showLecturer?: boolean
+    showCitationStyle?: boolean
+    showSubmissionDate?: boolean
+    showBlankLinesWhenEmpty?: boolean
+}
+
 export interface AssignmentCoverMeta {
     institution: string
     department: string
@@ -27,7 +41,74 @@ export interface AssignmentCoverMeta {
     fontFamily: "Times New Roman" | "Arial"
     lineSpacing: "1.5" | "2.0"
     includeDeclaration?: boolean
+    declarationText?: string
+    coverVisibility?: CoverFieldVisibility
+    extraCoverFields?: ExtraCoverField[]
     crestDataUrl?: string
+}
+
+function buildCoverMetaLines(meta: AssignmentCoverMeta): string[] {
+    const vis = meta.coverVisibility || {}
+    const showProg = vis.showProgrammeLevel !== false
+    const showIdx = vis.showIndexNumber !== false
+    const showLec = vis.showLecturer !== false
+    const showCit = vis.showCitationStyle !== false
+    const showDate = vis.showSubmissionDate !== false
+    const allowBlanks = Boolean(vis.showBlankLinesWhenEmpty)
+
+    const lines: string[] = []
+    if (meta.submissionMode === "GROUP") {
+        if (meta.groupName.trim()) {
+            lines.push(`GROUP: ${meta.groupName.trim()}`)
+        }
+        const validMembers = meta.groupMembers.filter((m) => m.name.trim() || m.indexNumber.trim())
+        if (validMembers.length > 0) {
+            lines.push("GROUP MEMBERS:")
+            validMembers.forEach((m, idx) => {
+                const idxPart = showIdx && m.indexNumber.trim() ? ` - Index No: ${m.indexNumber.trim()}` : ""
+                lines.push(`  ${idx + 1}. ${m.name.trim() || "Member"}${idxPart}`)
+            })
+        } else if (meta.studentName.trim() || allowBlanks) {
+            const idxPart = showIdx ? ` - Index No: ${meta.indexNumber.trim() || (allowBlanks ? "________________________" : "")}` : ""
+            lines.push(`  1. ${meta.studentName.trim() || "________________________"}${idxPart.replace(/ - Index No: $/, "")}`)
+        }
+    } else {
+        if (meta.studentName.trim() || allowBlanks) {
+            lines.push(`STUDENT NAME: ${meta.studentName.trim() || "________________________"}`)
+        }
+        if (showIdx && (meta.indexNumber.trim() || allowBlanks)) {
+            lines.push(`INDEX NUMBER: ${meta.indexNumber.trim() || "________________________"}`)
+        }
+    }
+
+    if (showProg) {
+        const progPart = [meta.programme.trim(), meta.level.trim() ? `(${meta.level.trim()})` : ""].filter(Boolean).join(" ")
+        if (progPart) lines.push(`PROGRAMME / LEVEL: ${progPart}`)
+    }
+
+    if (showLec) {
+        const lecVal = meta.lecturerName.trim() || (allowBlanks ? "________________________" : "")
+        if (lecVal) lines.push(`LECTURER / PRECEPTOR: ${lecVal}`)
+    }
+
+    if (showCit && meta.citationStyle.trim()) {
+        lines.push(`CITATION FORMAT: ${meta.citationStyle.trim()}`)
+    }
+
+    if (showDate) {
+        const dateVal = meta.submissionDate.trim() || (allowBlanks ? "________________________" : "")
+        if (dateVal) lines.push(`DATE OF SUBMISSION: ${dateVal}`)
+    }
+
+    for (const extra of meta.extraCoverFields || []) {
+        const lbl = extra.label.trim()
+        const val = extra.value.trim() || (allowBlanks ? "________________________" : "")
+        if (lbl && val) {
+            lines.push(`${lbl.toUpperCase()}: ${val}`)
+        }
+    }
+
+    return lines
 }
 
 type DocBlock =
@@ -322,8 +403,11 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         centerLine(line, cy, true, 11.5)
         cy -= 16
     }
-    cy -= 5
-    centerLine(`${meta.programme} (${meta.level})`, cy, false, 11)
+    const progLine = [meta.programme.trim(), meta.level.trim() ? `(${meta.level.trim()})` : ""].filter(Boolean).join(" ")
+    if ((meta.coverVisibility?.showProgrammeLevel !== false) && progLine) {
+        cy -= 5
+        centerLine(progLine, cy, false, 11)
+    }
     coverOps.push("ET")
 
     if (jpeg) {
@@ -356,26 +440,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     centerLine("========================================================", cy, false, 10)
     cy -= 24
 
-    const leftMeta: string[] = []
-    if (meta.submissionMode === "GROUP") {
-        leftMeta.push(`GROUP: ${meta.groupName || "Study Group"}`)
-        leftMeta.push("GROUP MEMBERS:")
-        const validMembers = meta.groupMembers.filter((m) => m.name.trim() || m.indexNumber.trim())
-        if (validMembers.length > 0) {
-            validMembers.forEach((m, idx) => {
-                leftMeta.push(`  ${idx + 1}. ${m.name.trim() || "Member"}  -  Index No: ${m.indexNumber.trim() || "N/A"}`)
-            })
-        } else {
-            leftMeta.push(`  1. ${meta.studentName || "Student"}  -  Index No: ${meta.indexNumber || "N/A"}`)
-        }
-    } else {
-        leftMeta.push(`STUDENT NAME: ${meta.studentName || "________________________"}`)
-        leftMeta.push(`INDEX NUMBER: ${meta.indexNumber || "________________________"}`)
-    }
-    leftMeta.push(`PROGRAMME / LEVEL: ${meta.programme} (${meta.level})`)
-    leftMeta.push(`LECTURER / PRECEPTOR: ${meta.lecturerName || "________________________"}`)
-    leftMeta.push(`CITATION FORMAT: ${meta.citationStyle}`)
-    leftMeta.push(`DATE OF SUBMISSION: ${meta.submissionDate || new Date().toLocaleDateString("en-GB")}`)
+    const leftMeta: string[] = buildCoverMetaLines(meta)
 
     for (const row of leftMeta) {
         for (const wrapped of wrapLines(row, 68)) {
@@ -389,6 +454,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         coverOps.push(`/F2 9.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (DECLARATION OF ORIGINALITY) Tj`)
         cy -= 14
         const declText =
+            (meta.declarationText || "").trim() ||
             "I/We declare that this assignment is my/our original academic work and that all clinical guidelines, textbooks, and literature sources used have been properly cited."
         for (const dLine of wrapLines(declText, 76)) {
             coverOps.push(`/F1 9.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${escapePdf(dLine)}) Tj`)
@@ -1102,16 +1168,27 @@ export function exportAssignmentPptx(
               }`
             : `Presented by: ${meta.studentName || "Student"}${meta.indexNumber ? ` (${meta.indexNumber})` : ""}`
 
+    const pptxCoverBullets: string[] = [
+        meta.institution,
+        [meta.department, (meta.coverVisibility?.showProgrammeLevel !== false) ? [meta.programme, meta.level ? `(${meta.level})` : ""].filter(Boolean).join(" ") : ""].filter(Boolean).join(" • "),
+        [meta.courseCode, meta.courseTitle].filter(Boolean).join(": "),
+        presenterLine,
+    ]
+    const lecAndDate: string[] = []
+    if ((meta.coverVisibility?.showLecturer !== false) && meta.lecturerName.trim()) {
+        lecAndDate.push(`Lecturer: ${meta.lecturerName.trim()}`)
+    }
+    if ((meta.coverVisibility?.showSubmissionDate !== false) && meta.submissionDate.trim()) {
+        lecAndDate.push(meta.submissionDate.trim())
+    }
+    if (lecAndDate.length > 0) {
+        pptxCoverBullets.push(lecAndDate.join(" • "))
+    }
+
     slides.push({
         isCover: true,
         title: meta.assignmentTitle,
-        bullets: [
-            meta.institution,
-            `${meta.department} • ${meta.programme} (${meta.level})`,
-            [meta.courseCode, meta.courseTitle].filter(Boolean).join(": "),
-            presenterLine,
-            `Lecturer: ${meta.lecturerName || "Course Lecturer"} • ${meta.submissionDate}`,
-        ].filter(Boolean),
+        bullets: pptxCoverBullets.filter(Boolean),
         notes: `Good day. Today we present on ${meta.assignmentTitle} for ${meta.courseCode || meta.programme}.`,
     })
 

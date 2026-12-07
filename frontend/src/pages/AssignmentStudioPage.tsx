@@ -8,6 +8,7 @@ import {
     exportAssignmentPptx,
     PPTX_TEMPLATES,
     type AssignmentCoverMeta,
+    type ExtraCoverField,
     type GroupMember,
     type PptxTemplateId,
 } from "../utils/assignmentExport"
@@ -270,6 +271,18 @@ export default function AssignmentStudioPage() {
 
     const [assignmentType, setAssignmentType] = useState<"ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR" | "PRACTICUM">("ESSAY")
     const [includeDeclaration, setIncludeDeclaration] = useState<boolean>(true)
+    const [declarationText, setDeclarationText] = useState<string>(
+        "I/We declare that this assignment is my/our original academic work and that all clinical guidelines, textbooks, and literature sources used have been properly cited."
+    )
+    const [showProgrammeLevel, setShowProgrammeLevel] = useState<boolean>(true)
+    const [showIndexNumber, setShowIndexNumber] = useState<boolean>(true)
+    const [showLecturer, setShowLecturer] = useState<boolean>(true)
+    const [showCitationStyle, setShowCitationStyle] = useState<boolean>(true)
+    const [showSubmissionDate, setShowSubmissionDate] = useState<boolean>(true)
+    const [showBlankLinesWhenEmpty, setShowBlankLinesWhenEmpty] = useState<boolean>(false)
+    const [extraCoverFields, setExtraCoverFields] = useState<ExtraCoverField[]>([])
+    const [newFieldLabel, setNewFieldLabel] = useState<string>("")
+    const [newFieldValue, setNewFieldValue] = useState<string>("")
     const [citationStyle, setCitationStyle] = useState<string>("APA 7th Edition")
     const [fontFamily, setFontFamily] = useState<"Times New Roman" | "Arial">("Times New Roman")
     const [lineSpacing, setLineSpacing] = useState<"1.5" | "2.0">("1.5")
@@ -629,6 +642,16 @@ ${formattedCitations.trim()}`
         fontFamily,
         lineSpacing,
         includeDeclaration,
+        declarationText,
+        coverVisibility: {
+            showProgrammeLevel,
+            showIndexNumber,
+            showLecturer,
+            showCitationStyle,
+            showSubmissionDate,
+            showBlankLinesWhenEmpty,
+        },
+        extraCoverFields,
         crestDataUrl: crestDataUrl || undefined,
     })
 
@@ -1003,15 +1026,116 @@ ${formattedCitations.trim()}`
                                 </div>
                             </div>
 
-                            <label className="flex items-center gap-2.5 pt-2 border-t border-slate-100 text-xs font-semibold text-slate-700 cursor-pointer">
-                                <input
-                                    type="checkbox"
-                                    checked={includeDeclaration}
-                                    onChange={(e) => setIncludeDeclaration(e.target.checked)}
-                                    className="h-4 w-4 accent-teal-700 rounded cursor-pointer"
-                                />
-                                <span>Include Student Declaration of Originality &amp; Signature Line on Cover Page</span>
-                            </label>
+                            <div className="pt-2 border-t border-slate-100 space-y-2.5">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                        Cover Page Fields &amp; School Rules
+                                    </span>
+                                    <label className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 cursor-pointer">
+                                        <input
+                                            type="checkbox"
+                                            checked={showBlankLinesWhenEmpty}
+                                            onChange={(e) => setShowBlankLinesWhenEmpty(e.target.checked)}
+                                            className="h-3.5 w-3.5 accent-teal-700 rounded cursor-pointer"
+                                        />
+                                        <span>Show blank lines when empty</span>
+                                    </label>
+                                </div>
+
+                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs text-slate-700">
+                                    <label className="flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" checked={showProgrammeLevel} onChange={(e) => setShowProgrammeLevel(e.target.checked)} className="h-3.5 w-3.5 accent-teal-700 rounded cursor-pointer" />
+                                        <span>Programme &amp; Level</span>
+                                    </label>
+                                    <label className="flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" checked={showIndexNumber} onChange={(e) => setShowIndexNumber(e.target.checked)} className="h-3.5 w-3.5 accent-teal-700 rounded cursor-pointer" />
+                                        <span>Index / ID Number</span>
+                                    </label>
+                                    <label className="flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" checked={showLecturer} onChange={(e) => setShowLecturer(e.target.checked)} className="h-3.5 w-3.5 accent-teal-700 rounded cursor-pointer" />
+                                        <span>Lecturer Name</span>
+                                    </label>
+                                    <label className="flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" checked={showCitationStyle} onChange={(e) => setShowCitationStyle(e.target.checked)} className="h-3.5 w-3.5 accent-teal-700 rounded cursor-pointer" />
+                                        <span>Citation Format</span>
+                                    </label>
+                                    <label className="flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" checked={showSubmissionDate} onChange={(e) => setShowSubmissionDate(e.target.checked)} className="h-3.5 w-3.5 accent-teal-700 rounded cursor-pointer" />
+                                        <span>Submission Date</span>
+                                    </label>
+                                    <label className="flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" checked={includeDeclaration} onChange={(e) => setIncludeDeclaration(e.target.checked)} className="h-3.5 w-3.5 accent-teal-700 rounded cursor-pointer" />
+                                        <span>Declaration</span>
+                                    </label>
+                                </div>
+
+                                {includeDeclaration && (
+                                    <div>
+                                        <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                                            Declaration Statement
+                                        </label>
+                                        <input
+                                            type="text"
+                                            value={declarationText}
+                                            onChange={(e) => setDeclarationText(e.target.value)}
+                                            className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800"
+                                        />
+                                    </div>
+                                )}
+
+                                <div className="space-y-1.5">
+                                    <span className="block text-[11px] font-bold text-slate-700">
+                                        Add Custom Cover Field (e.g. Hall, Academic Year, Semester, Ward)
+                                    </span>
+                                    <div className="grid grid-cols-1 sm:grid-cols-5 gap-1.5">
+                                        <input
+                                            type="text"
+                                            value={newFieldLabel}
+                                            onChange={(e) => setNewFieldLabel(e.target.value)}
+                                            placeholder="Field name (e.g. Academic Year)"
+                                            className="sm:col-span-2 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800"
+                                        />
+                                        <input
+                                            type="text"
+                                            value={newFieldValue}
+                                            onChange={(e) => setNewFieldValue(e.target.value)}
+                                            placeholder="Value (e.g. 2026/2027)"
+                                            className="sm:col-span-2 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800"
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                if (!newFieldLabel.trim() || !newFieldValue.trim()) return
+                                                setExtraCoverFields((prev) => [...prev, { label: newFieldLabel.trim(), value: newFieldValue.trim() }])
+                                                setNewFieldLabel("")
+                                                setNewFieldValue("")
+                                            }}
+                                            className="rounded-lg bg-slate-800 hover:bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-white cursor-pointer"
+                                        >
+                                            + Add
+                                        </button>
+                                    </div>
+                                    {extraCoverFields.length > 0 && (
+                                        <div className="flex flex-wrap gap-1.5 pt-1">
+                                            {extraCoverFields.map((f, idx) => (
+                                                <span
+                                                    key={`${f.label}-${idx}`}
+                                                    className="inline-flex items-center gap-1 rounded-md bg-slate-100 border border-slate-200 px-2 py-0.5 text-[11px] text-slate-800"
+                                                >
+                                                    <strong>{f.label}:</strong> {f.value}
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setExtraCoverFields((prev) => prev.filter((_, i) => i !== idx))}
+                                                        className="ml-1 text-rose-600 font-bold hover:underline cursor-pointer"
+                                                    >
+                                                        ×
+                                                    </button>
+                                                </span>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
                         </div>
 
                         {/* Card 2: Assignment Template & Question */}
@@ -1176,9 +1300,11 @@ ${formattedCitations.trim()}`
                                 <p className="text-[11px] sm:text-xs font-semibold uppercase text-slate-700">
                                     {department || "FACULTY / DEPARTMENT"}
                                 </p>
-                                <p className="text-[11px] text-slate-600">
-                                    {programme} ({level})
-                                </p>
+                                {showProgrammeLevel && (programme.trim() || level.trim()) && (
+                                    <p className="text-[11px] text-slate-600">
+                                        {[programme.trim(), level.trim() ? `(${level.trim()})` : ""].filter(Boolean).join(" ")}
+                                    </p>
+                                )}
 
                                 {crestDataUrl && (
                                     <div className="flex justify-center py-1">
@@ -1202,36 +1328,60 @@ ${formattedCitations.trim()}`
                                 <div className="text-left text-[11px] text-slate-700 space-y-1 pt-1">
                                     {submissionMode === "GROUP" ? (
                                         <>
-                                            <p>
-                                                <strong>Group:</strong> {groupName || "Group 1"}
-                                            </p>
-                                            <p>
-                                                <strong>Members:</strong>{" "}
-                                                {groupMembers
-                                                    .filter((m) => m.name.trim())
-                                                    .map((m) => `${m.name}${m.indexNumber ? ` (${m.indexNumber})` : ""}`)
-                                                    .join(", ") || "Add group members on the left"}
-                                            </p>
+                                            {groupName.trim() && (
+                                                <p>
+                                                    <strong>Group:</strong> {groupName.trim()}
+                                                </p>
+                                            )}
+                                            {(groupMembers.some((m) => m.name.trim()) || studentName.trim()) && (
+                                                <p>
+                                                    <strong>Members:</strong>{" "}
+                                                    {groupMembers
+                                                        .filter((m) => m.name.trim())
+                                                        .map((m) => `${m.name}${showIndexNumber && m.indexNumber ? ` (${m.indexNumber})` : ""}`)
+                                                        .join(", ") || studentName.trim()}
+                                                </p>
+                                            )}
                                         </>
                                     ) : (
                                         <>
-                                            <p>
-                                                <strong>Student:</strong> {studentName || "Your Full Name"}
-                                            </p>
-                                            <p>
-                                                <strong>Index No:</strong> {indexNumber || "Your Index Number"}
-                                            </p>
+                                            {(studentName.trim() || showBlankLinesWhenEmpty) && (
+                                                <p>
+                                                    <strong>Student:</strong> {studentName.trim() || "________________________"}
+                                                </p>
+                                            )}
+                                            {showIndexNumber && (indexNumber.trim() || showBlankLinesWhenEmpty) && (
+                                                <p>
+                                                    <strong>Index No:</strong> {indexNumber.trim() || "________________________"}
+                                                </p>
+                                            )}
                                         </>
                                     )}
-                                    <p>
-                                        <strong>Lecturer:</strong> {lecturerName || "Lecturer / Preceptor"}
-                                    </p>
-                                    <p>
-                                        <strong>Format:</strong> {citationStyle} • {lineSpacing} spacing
-                                    </p>
-                                    <p>
-                                        <strong>Date:</strong> {submissionDate}
-                                    </p>
+                                    {showLecturer && (lecturerName.trim() || showBlankLinesWhenEmpty) && (
+                                        <p>
+                                            <strong>Lecturer:</strong> {lecturerName.trim() || "________________________"}
+                                        </p>
+                                    )}
+                                    {extraCoverFields.map((ef, idx) => (
+                                        <p key={`${ef.label}-${idx}`}>
+                                            <strong>{ef.label}:</strong> {ef.value}
+                                        </p>
+                                    ))}
+                                    {showCitationStyle && (
+                                        <p>
+                                            <strong>Format:</strong> {citationStyle} • {lineSpacing} spacing
+                                        </p>
+                                    )}
+                                    {showSubmissionDate && (submissionDate.trim() || showBlankLinesWhenEmpty) && (
+                                        <p>
+                                            <strong>Date:</strong> {submissionDate.trim() || "________________________"}
+                                        </p>
+                                    )}
+                                    {includeDeclaration && (
+                                        <p className="pt-1 border-t border-slate-200 text-[10px] italic text-slate-600">
+                                            {declarationText}
+                                        </p>
+                                    )}
                                 </div>
                             </div>
                         </div>
