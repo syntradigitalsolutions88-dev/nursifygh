@@ -68,7 +68,7 @@ export default function DashboardPage() {
     const [activeTab, setActiveTab] = useState<DashboardTab>("overview")
     const [quickRefOpen, setQuickRefOpen] = useState(false)
     const [courseSemFilter, setCourseSemFilter] = useState<"ALL" | "1" | "2">("ALL")
-    const [studioSubTab, setStudioSubTab] = useState<"snap" | "audio" | "campus" | "exam">("snap")
+    const [studioSubTab, setStudioSubTab] = useState<"audio" | "campus" | "exam">("audio")
     const [hideAmbassadorBanner, setHideAmbassadorBanner] = useState(() => {
         try {
             return sessionStorage.getItem("nursify_hide_amb_banner_v1") === "1"
@@ -592,6 +592,11 @@ export default function DashboardPage() {
                             </div>
                         </Link>
 
+                        {/* Dedicated Main Dashboard Space: Snap to Study Pack */}
+                        <section aria-label="Snap to Study Pack">
+                            <SnapToStudyPack />
+                        </section>
+
                         {/* 2x2 Illustrated Clinical & Study Features Grid */}
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                             <button
@@ -1055,12 +1060,6 @@ export default function DashboardPage() {
                             </div>
                         </div>
 
-                        <SnapToStudyPack compact onExpandStudio={() => {
-                                setActiveTab("studio")
-                                setStudioSubTab("snap")
-                            }}
-                        />
-
                         <SmartFlashcardDeck />
                     </div>
                 )}
@@ -1070,9 +1069,8 @@ export default function DashboardPage() {
                 ========================================================= */}
                 {activeTab === "studio" && (
                     <div className="space-y-4">
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 rounded-xl border border-slate-200 bg-slate-100 p-1">
+                        <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-200 bg-slate-100 p-1">
                             {[
-                                { id: "snap", label: "Snap Notes" },
                                 { id: "audio", label: "Ward Audio" },
                                 { id: "campus", label: "Campus Pulse" },
                                 { id: "exam", label: "Exam Target" },
@@ -1081,7 +1079,7 @@ export default function DashboardPage() {
                                     key={sub.id}
                                     type="button"
                                     onClick={() =>
-                                        setStudioSubTab(sub.id as "snap" | "audio" | "campus" | "exam")
+                                        setStudioSubTab(sub.id as "audio" | "campus" | "exam")
                                     }
                                     className={`rounded-lg py-2 px-2 text-xs sm:text-sm font-bold transition-all ${
                                         studioSubTab === sub.id
@@ -1094,7 +1092,6 @@ export default function DashboardPage() {
                             ))}
                         </div>
 
-                        {studioSubTab === "snap" && <SnapToStudyPack />}
                         {studioSubTab === "audio" && <WardWalkAudioPlayer />}
                         {studioSubTab === "campus" && <CampusStudyPulse />}
                         {studioSubTab === "exam" && <ExamCountdown />}
