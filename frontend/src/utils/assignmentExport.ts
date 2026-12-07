@@ -851,10 +851,246 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
     triggerDownload(blob, `${sanitizeFile(meta.courseCode || meta.assignmentTitle)}.docx`)
 }
 
-export function exportAssignmentPptx(meta: AssignmentCoverMeta, bodyMarkdown: string) {
-    // Plain, white, uncrowded academic seminar slides with speaker notes
+export type PptxTemplateId =
+    | "visual_clinical_rounds"
+    | "visual_public_health"
+    | "visual_maternal_ward"
+    | "visual_research_data"
+    | "clean_classic_white"
+    | "clean_moh_executive"
+    | "clean_seminar_grid"
+    | "clean_editorial_serif"
+
+export interface PptxTemplateOption {
+    id: PptxTemplateId
+    name: string
+    category: "ILLUSTRATED" | "MINIMALIST"
+    badge: string
+    description: string
+    primaryHex: string
+    accentHex: string
+    bgHex: string
+}
+
+export const PPTX_TEMPLATES: PptxTemplateOption[] = [
+    {
+        id: "visual_clinical_rounds",
+        name: "Clinical Rounds Visual",
+        category: "ILLUSTRATED",
+        badge: "Illustrated • Clinical",
+        description: "Deep emerald clinical header, embedded medical-concept visual panel, and structured ward bullets.",
+        primaryHex: "065F46",
+        accentHex: "0D9488",
+        bgHex: "F8FAFC",
+    },
+    {
+        id: "visual_public_health",
+        name: "Public Health & CHPS Infographic",
+        category: "ILLUSTRATED",
+        badge: "Illustrated • Infographic",
+        description: "Cobalt & teal infographic artwork panel with numbered pillar badges for community and health policy talks.",
+        primaryHex: "1E3A8A",
+        accentHex: "0284C7",
+        bgHex: "F8FAFC",
+    },
+    {
+        id: "visual_maternal_ward",
+        name: "Maternal & Ward Care Visual",
+        category: "ILLUSTRATED",
+        badge: "Illustrated • Midwifery",
+        description: "Burgundy & warm rose clinical visual panel tailored for midwifery, paediatrics, and bedside case defenses.",
+        primaryHex: "881337",
+        accentHex: "E11D48",
+        bgHex: "FFFBFB",
+    },
+    {
+        id: "visual_research_data",
+        name: "Health Informatics & Data Visual",
+        category: "ILLUSTRATED",
+        badge: "Illustrated • Data & Tech",
+        description: "Slate-navy & cyan systems diagram artwork ideal for HIT, epidemiology, biostatistics, and research seminars.",
+        primaryHex: "0F172A",
+        accentHex: "0891B2",
+        bgHex: "F8FAFC",
+    },
+    {
+        id: "clean_classic_white",
+        name: "Academic Classic White",
+        category: "MINIMALIST",
+        badge: "No Images • Pure White",
+        description: "Plain white, uncrowded academic slides with crisp dark typography and zero decorative clutter.",
+        primaryHex: "0F172A",
+        accentHex: "0F766E",
+        bgHex: "FFFFFF",
+    },
+    {
+        id: "clean_moh_executive",
+        name: "MoH Clinical Executive",
+        category: "MINIMALIST",
+        badge: "No Images • Clean Rule",
+        description: "Pure white canvas with a sharp top institutional accent rule, section tag, and balanced spacing.",
+        primaryHex: "115E59",
+        accentHex: "0F766E",
+        bgHex: "FFFFFF",
+    },
+    {
+        id: "clean_seminar_grid",
+        name: "University Seminar Two-Column",
+        category: "MINIMALIST",
+        badge: "No Images • Structured Grid",
+        description: "Plain white slides organizing key points into balanced side-by-side cards for rapid lecturer review.",
+        primaryHex: "1E293B",
+        accentHex: "2563EB",
+        bgHex: "FFFFFF",
+    },
+    {
+        id: "clean_editorial_serif",
+        name: "Editorial Serif Defense",
+        category: "MINIMALIST",
+        badge: "No Images • Formal Serif",
+        description: "Classic Georgia serif academic typography on clean white paper for formal viva and thesis defenses.",
+        primaryHex: "1C1917",
+        accentHex: "78350F",
+        bgHex: "FFFFFF",
+    },
+]
+
+function renderSlideIllustrationJpeg(
+    tpl: PptxTemplateOption,
+    slideIndex: number,
+    slideTitle: string,
+    bullets: string[]
+): Uint8Array | null {
+    if (typeof document === "undefined") return null
+    try {
+        const canvas = document.createElement("canvas")
+        canvas.width = 640
+        canvas.height = 760
+        const ctx = canvas.getContext("2d")
+        if (!ctx) return null
+
+        const pColor = `#${tpl.primaryHex}`
+        const aColor = `#${tpl.accentHex}`
+
+        // Crisp card background
+        ctx.fillStyle = "#FFFFFF"
+        ctx.fillRect(0, 0, 640, 760)
+
+        // Top gradient banner
+        const grad = ctx.createLinearGradient(0, 0, 640, 230)
+        grad.addColorStop(0, pColor)
+        grad.addColorStop(1, aColor)
+        ctx.fillStyle = grad
+        ctx.fillRect(0, 0, 640, 230)
+
+        // Subtle geometric rings in header
+        ctx.strokeStyle = "rgba(255,255,255,0.16)"
+        ctx.lineWidth = 3
+        ctx.beginPath()
+        ctx.arc(540, 70, 95, 0, Math.PI * 2)
+        ctx.stroke()
+        ctx.beginPath()
+        ctx.arc(540, 70, 55, 0, Math.PI * 2)
+        ctx.stroke()
+
+        // Medical / Academic Cross + Pulse Vector Badge
+        ctx.fillStyle = "rgba(255,255,255,0.18)"
+        ctx.beginPath()
+        ctx.roundRect(36, 34, 68, 68, 16)
+        ctx.fill()
+
+        ctx.fillStyle = "#FFFFFF"
+        ctx.fillRect(63, 48, 14, 40)
+        ctx.fillRect(50, 61, 40, 14)
+
+        // Section Label
+        ctx.fillStyle = "rgba(255,255,255,0.88)"
+        ctx.font = "bold 18px sans-serif"
+        ctx.fillText(`SECTION 0${slideIndex}`, 122, 62)
+
+        ctx.fillStyle = "#FFFFFF"
+        ctx.font = "bold 22px sans-serif"
+        const shortTitle = slideTitle.length > 34 ? `${slideTitle.slice(0, 31)}...` : slideTitle
+        ctx.fillText(shortTitle, 122, 92)
+
+        // ECG / Data trend line inside header
+        ctx.strokeStyle = "rgba(255,255,255,0.75)"
+        ctx.lineWidth = 3
+        ctx.beginPath()
+        ctx.moveTo(36, 175)
+        ctx.lineTo(150, 175)
+        ctx.lineTo(175, 142)
+        ctx.lineTo(202, 205)
+        ctx.lineTo(230, 132)
+        ctx.lineTo(256, 190)
+        ctx.lineTo(280, 175)
+        ctx.lineTo(604, 175)
+        ctx.stroke()
+
+        // Key Pillar Cards inside lower visual canvas
+        const pillars = (bullets.length > 0 ? bullets : [slideTitle]).slice(0, 3)
+        pillars.forEach((item, i) => {
+            const y = 264 + i * 152
+            ctx.fillStyle = "#F8FAFC"
+            ctx.strokeStyle = "#CBD5E1"
+            ctx.lineWidth = 2
+            ctx.beginPath()
+            ctx.roundRect(32, y, 576, 128, 16)
+            ctx.fill()
+            ctx.stroke()
+
+            // Numbered badge
+            ctx.fillStyle = i % 2 === 0 ? pColor : aColor
+            ctx.beginPath()
+            ctx.arc(76, y + 64, 24, 0, Math.PI * 2)
+            ctx.fill()
+
+            ctx.fillStyle = "#FFFFFF"
+            ctx.font = "bold 20px sans-serif"
+            ctx.textAlign = "center"
+            ctx.fillText(String(i + 1), 76, y + 71)
+            ctx.textAlign = "left"
+
+            // Wrapped label text
+            ctx.fillStyle = "#0F172A"
+            ctx.font = "bold 19px sans-serif"
+            const cleanItem = item.replace(/^•\s*/, "")
+            const line1 = cleanItem.slice(0, 38)
+            const line2 = cleanItem.length > 38 ? cleanItem.slice(38, 74) + (cleanItem.length > 74 ? "..." : "") : ""
+            ctx.fillText(line1, 118, y + 56)
+            if (line2) {
+                ctx.fillStyle = "#475569"
+                ctx.font = "17px sans-serif"
+                ctx.fillText(line2, 118, y + 86)
+            }
+        })
+
+        // Outer border
+        ctx.strokeStyle = "#E2E8F0"
+        ctx.lineWidth = 4
+        ctx.strokeRect(2, 2, 636, 756)
+
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.88)
+        const decoded = decodeJpegDataUrl(dataUrl)
+        return decoded ? decoded.bytes : null
+    } catch {
+        return null
+    }
+}
+
+export function exportAssignmentPptx(
+    meta: AssignmentCoverMeta,
+    bodyMarkdown: string,
+    templateId: PptxTemplateId = "clean_classic_white"
+) {
+    const tpl = PPTX_TEMPLATES.find((t) => t.id === templateId) || PPTX_TEMPLATES[4]
+    const isIllustrated = tpl.category === "ILLUSTRATED"
+    const isSerif = tpl.id === "clean_editorial_serif"
+    const isGrid = tpl.id === "clean_seminar_grid"
+    const fontName = isSerif ? "Georgia" : "Calibri"
+
     const blocks = parseMarkdownBlocks(bodyMarkdown)
-    const slides: Array<{ title: string; bullets: string[]; notes: string }> = []
+    const slides: Array<{ title: string; bullets: string[]; notes: string; isCover?: boolean }> = []
 
     const presenterLine =
         meta.submissionMode === "GROUP"
@@ -867,6 +1103,7 @@ export function exportAssignmentPptx(meta: AssignmentCoverMeta, bodyMarkdown: st
             : `Presented by: ${meta.studentName || "Student"}${meta.indexNumber ? ` (${meta.indexNumber})` : ""}`
 
     slides.push({
+        isCover: true,
         title: meta.assignmentTitle,
         bullets: [
             meta.institution,
@@ -878,6 +1115,20 @@ export function exportAssignmentPptx(meta: AssignmentCoverMeta, bodyMarkdown: st
         notes: `Good day. Today we present on ${meta.assignmentTitle} for ${meta.courseCode || meta.programme}.`,
     })
 
+    // Build an Agenda / Outline Slide from top-level headings
+    const outlineHeadings = blocks
+        .filter((b): b is { kind: "heading"; text: string } => b.kind === "heading")
+        .map((h) => h.text)
+        .slice(0, 7)
+
+    if (outlineHeadings.length >= 2) {
+        slides.push({
+            title: "Presentation Outline & Learning Objectives",
+            bullets: outlineHeadings,
+            notes: `In this seminar presentation, we will examine: ${outlineHeadings.join("; ")}.`,
+        })
+    }
+
     let curTitle = "Overview"
     let curBullets: string[] = []
     let curNotes: string[] = []
@@ -887,7 +1138,7 @@ export function exportAssignmentPptx(meta: AssignmentCoverMeta, bodyMarkdown: st
             slides.push({
                 title: curTitle,
                 bullets: curBullets.slice(0, 6),
-                notes: curNotes.join(" ").slice(0, 1200) || curTitle,
+                notes: curNotes.join(" ").slice(0, 1600) || curTitle,
             })
         }
         curBullets = []
@@ -908,14 +1159,56 @@ export function exportAssignmentPptx(meta: AssignmentCoverMeta, bodyMarkdown: st
             })
         } else {
             curNotes.push(blk.text)
-            const shortPoint = blk.text.length > 135 ? `${blk.text.slice(0, 132)}...` : blk.text
-            curBullets.push(shortPoint)
-            if (curBullets.length >= 5) {
-                flushSlide()
+            const sentences = blk.text
+                .split(/(?<=[.!?])\s+/)
+                .map((s) => s.trim())
+                .filter((s) => s.length > 18)
+            if (sentences.length >= 2 && blk.kind === "paragraph") {
+                for (const s of sentences.slice(0, 3)) {
+                    curBullets.push(s.length > 145 ? `${s.slice(0, 142)}...` : s)
+                    if (curBullets.length >= 5) flushSlide()
+                }
+            } else {
+                const shortPoint = blk.text.length > 145 ? `${blk.text.slice(0, 142)}...` : blk.text
+                curBullets.push(shortPoint)
+                if (curBullets.length >= 5) {
+                    flushSlide()
+                }
             }
         }
     }
     flushSlide()
+
+    const entries: ZipEntry[] = []
+    const mediaOverrides: string[] = []
+    let mediaCounter = 0
+
+    // Optional uploaded school crest on Cover Slide
+    const crestDecoded = decodeJpegDataUrl(meta.crestDataUrl)
+    let crestMediaName = ""
+    if (crestDecoded) {
+        mediaCounter += 1
+        crestMediaName = `image${mediaCounter}.jpg`
+        entries.push({ path: `ppt/media/${crestMediaName}`, content: crestDecoded.bytes })
+    }
+
+    const slideImageMap = new Map<number, string>()
+    if (isIllustrated) {
+        slides.forEach((sl, idx) => {
+            if (sl.isCover) return
+            const imgBytes = renderSlideIllustrationJpeg(tpl, idx, sl.title, sl.bullets)
+            if (imgBytes) {
+                mediaCounter += 1
+                const mName = `image${mediaCounter}.jpg`
+                entries.push({ path: `ppt/media/${mName}`, content: imgBytes })
+                slideImageMap.set(idx, mName)
+            }
+        })
+    }
+
+    if (mediaCounter > 0) {
+        mediaOverrides.push(`<Default Extension="jpg" ContentType="image/jpeg"/>`)
+    }
 
     const presentationXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
@@ -933,8 +1226,9 @@ export function exportAssignmentPptx(meta: AssignmentCoverMeta, bodyMarkdown: st
 
     const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.presentationml.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
+  ${mediaOverrides.join("\n  ")}
   <Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
   ${slides.map((_, idx) => `<Override PartName="/ppt/slides/slide${idx + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`).join("\n  ")}
   ${slides.map((_, idx) => `<Override PartName="/ppt/notesSlides/notesSlide${idx + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml"/>`).join("\n  ")}
@@ -945,52 +1239,187 @@ export function exportAssignmentPptx(meta: AssignmentCoverMeta, bodyMarkdown: st
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>
 </Relationships>`
 
-    const entries: ZipEntry[] = [
+    entries.push(
         { path: "[Content_Types].xml", content: contentTypes },
         { path: "_rels/.rels", content: rootRels },
         { path: "ppt/presentation.xml", content: presentationXml },
-        { path: "ppt/_rels/presentation.xml.rels", content: presRels },
-    ]
+        { path: "ppt/_rels/presentation.xml.rels", content: presRels }
+    )
 
     slides.forEach((sl, idx) => {
         const sNum = idx + 1
-        const bulletParas = sl.bullets
-            .map(
-                (b) =>
-                    `<a:p><a:pPr marL="285750" indent="-285750"><a:spcBef><a:spcPts val="1000"/></a:spcBef><a:buChar char="•"/></a:pPr>` +
-                    `<a:r><a:rPr lang="en-GB" sz="2000"><a:solidFill><a:srgbClr val="1E293B"/></a:solidFill><a:latin typeface="Calibri"/></a:rPr><a:t>${escapeXml(b)}</a:t></a:r></a:p>`
-            )
-            .join("")
+        const slideImg = sl.isCover ? crestMediaName : slideImageMap.get(idx) || ""
+        const hasSlideImg = Boolean(slideImg)
 
-        const slideXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+        const relsList = [
+            `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide" Target="../notesSlides/notesSlide${sNum}.xml"/>`,
+        ]
+        if (hasSlideImg) {
+            relsList.push(
+                `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${slideImg}"/>`
+            )
+        }
+
+        const buildBulletXml = (items: string[], sz = 1850) =>
+            items
+                .map(
+                    (b) =>
+                        `<a:p><a:pPr marL="260000" indent="-260000"><a:spcBef><a:spcPts val="900"/></a:spcBef><a:buChar char="•"/></a:pPr>` +
+                        `<a:r><a:rPr lang="en-GB" sz="${sz}"><a:solidFill><a:srgbClr val="1E293B"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(b)}</a:t></a:r></a:p>`
+                )
+                .join("")
+
+        let bodyShapesXml = ""
+
+        if (sl.isCover) {
+            const coverBg = isIllustrated ? tpl.primaryHex : "FFFFFF"
+            const titleColor = isIllustrated ? "FFFFFF" : tpl.primaryHex
+            const metaColor = isIllustrated ? "E2E8F0" : "334155"
+            const badgeText = [meta.courseCode, meta.courseTitle].filter(Boolean).join(" • ") || meta.programme
+
+            const crestXml = hasSlideImg
+                ? `<p:pic>
+                    <p:nvPicPr><p:cNvPr id="10" name="Crest"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr>
+                    <p:blipFill><a:blip r:embed="rId2"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>
+                    <p:spPr><a:xfrm><a:off x="9800000" y="760000"/><a:ext cx="1524000" cy="1524000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
+                  </p:pic>`
+                : ""
+
+            const coverMetaParas = sl.bullets
+                .map(
+                    (b) =>
+                        `<a:p><a:pPr><a:spcBef><a:spcPts val="600"/></a:spcBef></a:pPr>` +
+                        `<a:r><a:rPr lang="en-GB" sz="1700"><a:solidFill><a:srgbClr val="${metaColor}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(b)}</a:t></a:r></a:p>`
+                )
+                .join("")
+
+            bodyShapesXml = `
+              <p:sp>
+                <p:nvSpPr><p:cNvPr id="5" name="AccentBar"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
+                <p:spPr>
+                  <a:xfrm><a:off x="0" y="0"/><a:ext cx="12192000" cy="180000"/></a:xfrm>
+                  <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  <a:solidFill><a:srgbClr val="${tpl.accentHex}"/></a:solidFill>
+                </p:spPr>
+              </p:sp>
+              <p:sp>
+                <p:nvSpPr><p:cNvPr id="6" name="CourseKicker"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
+                <p:spPr><a:xfrm><a:off x="760000" y="760000"/><a:ext cx="8800000" cy="480000"/></a:xfrm></p:spPr>
+                <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1600" b="1"><a:solidFill><a:srgbClr val="${isIllustrated ? "99F6E4" : tpl.accentHex}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(badgeText.toUpperCase())}</a:t></a:r></a:p></p:txBody>
+              </p:sp>
+              <p:sp>
+                <p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>
+                <p:spPr><a:xfrm><a:off x="760000" y="1350000"/><a:ext cx="8800000" cy="2100000"/></a:xfrm></p:spPr>
+                <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="3200" b="1"><a:solidFill><a:srgbClr val="${titleColor}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(sl.title)}</a:t></a:r></a:p></p:txBody>
+              </p:sp>
+              <p:sp>
+                <p:nvSpPr><p:cNvPr id="3" name="CoverMeta"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr>
+                <p:spPr><a:xfrm><a:off x="760000" y="3700000"/><a:ext cx="10500000" cy="2400000"/></a:xfrm></p:spPr>
+                <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>${coverMetaParas}</p:txBody>
+              </p:sp>
+              ${crestXml}`
+
+            const slideXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
   <p:cSld>
-    <p:bg><p:bgPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>
+    <p:bg><p:bgPr><a:solidFill><a:srgbClr val="${coverBg}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>
     <p:spTree>
       <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
       <p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>
-      <p:sp>
-        <p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>
-        <p:spPr><a:xfrm><a:off x="685800" y="457200"/><a:ext cx="10820400" cy="1143000"/></a:xfrm></p:spPr>
-        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="2800" b="1"><a:solidFill><a:srgbClr val="0F172A"/></a:solidFill><a:latin typeface="Calibri"/></a:rPr><a:t>${escapeXml(sl.title)}</a:t></a:r></a:p></p:txBody>
-      </p:sp>
-      <p:sp>
-        <p:nvSpPr><p:cNvPr id="3" name="Content"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr>
-        <p:spPr><a:xfrm><a:off x="685800" y="1752600"/><a:ext cx="10820400" cy="4343400"/></a:xfrm></p:spPr>
-        <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>${bulletParas}</p:txBody>
-      </p:sp>
+      ${bodyShapesXml}
+    </p:spTree>
+  </p:cSld>
+</p:sld>`
+            entries.push({ path: `ppt/slides/slide${sNum}.xml`, content: slideXml })
+        } else {
+            const topRuleXml =
+                tpl.id !== "clean_classic_white"
+                    ? `<p:sp>
+                        <p:nvSpPr><p:cNvPr id="5" name="TopRule"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
+                        <p:spPr>
+                          <a:xfrm><a:off x="685800" y="1480000"/><a:ext cx="10820400" cy="36000"/></a:xfrm>
+                          <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                          <a:solidFill><a:srgbClr val="${tpl.accentHex}"/></a:solidFill>
+                        </p:spPr>
+                      </p:sp>`
+                    : ""
+
+            if (isIllustrated && hasSlideImg) {
+                bodyShapesXml = `
+                  ${topRuleXml}
+                  <p:sp>
+                    <p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>
+                    <p:spPr><a:xfrm><a:off x="685800" y="380000"/><a:ext cx="10820400" cy="980000"/></a:xfrm></p:spPr>
+                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="2600" b="1"><a:solidFill><a:srgbClr val="${tpl.primaryHex}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(sl.title)}</a:t></a:r></a:p></p:txBody>
+                  </p:sp>
+                  <p:sp>
+                    <p:nvSpPr><p:cNvPr id="3" name="ContentLeft"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr>
+                    <p:spPr><a:xfrm><a:off x="685800" y="1680000"/><a:ext cx="6700000" cy="4350000"/></a:xfrm></p:spPr>
+                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>${buildBulletXml(sl.bullets, 1800)}</p:txBody>
+                  </p:sp>
+                  <p:pic>
+                    <p:nvPicPr><p:cNvPr id="11" name="SlideIllustration"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr>
+                    <p:blipFill><a:blip r:embed="rId2"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>
+                    <p:spPr><a:xfrm><a:off x="7680000" y="1680000"/><a:ext cx="3820000" cy="4350000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
+                  </p:pic>`
+            } else if (isGrid && sl.bullets.length >= 2) {
+                const mid = Math.ceil(sl.bullets.length / 2)
+                const leftItems = sl.bullets.slice(0, mid)
+                const rightItems = sl.bullets.slice(mid)
+                bodyShapesXml = `
+                  ${topRuleXml}
+                  <p:sp>
+                    <p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>
+                    <p:spPr><a:xfrm><a:off x="685800" y="380000"/><a:ext cx="10820400" cy="980000"/></a:xfrm></p:spPr>
+                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="2600" b="1"><a:solidFill><a:srgbClr val="${tpl.primaryHex}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(sl.title)}</a:t></a:r></a:p></p:txBody>
+                  </p:sp>
+                  <p:sp>
+                    <p:nvSpPr><p:cNvPr id="3" name="LeftCol"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr>
+                    <p:spPr><a:xfrm><a:off x="685800" y="1700000"/><a:ext cx="5180000" cy="4320000"/></a:xfrm></p:spPr>
+                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>${buildBulletXml(leftItems, 1850)}</p:txBody>
+                  </p:sp>
+                  <p:sp>
+                    <p:nvSpPr><p:cNvPr id="6" name="RightCol"/><p:cNvSpPr/></p:nvSpPr>
+                    <p:spPr><a:xfrm><a:off x="6240000" y="1700000"/><a:ext cx="5260000" cy="4320000"/></a:xfrm></p:spPr>
+                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>${buildBulletXml(rightItems, 1850)}</p:txBody>
+                  </p:sp>`
+            } else {
+                bodyShapesXml = `
+                  ${topRuleXml}
+                  <p:sp>
+                    <p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>
+                    <p:spPr><a:xfrm><a:off x="685800" y="420000"/><a:ext cx="10820400" cy="1020000"/></a:xfrm></p:spPr>
+                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="2700" b="1"><a:solidFill><a:srgbClr val="${tpl.primaryHex}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(sl.title)}</a:t></a:r></a:p></p:txBody>
+                  </p:sp>
+                  <p:sp>
+                    <p:nvSpPr><p:cNvPr id="3" name="Content"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr>
+                    <p:spPr><a:xfrm><a:off x="685800" y="1720000"/><a:ext cx="10820400" cy="4320000"/></a:xfrm></p:spPr>
+                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>${buildBulletXml(sl.bullets, 1950)}</p:txBody>
+                  </p:sp>`
+            }
+
+            const slideXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld>
+    <p:bg><p:bgPr><a:solidFill><a:srgbClr val="${tpl.bgHex}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>
+    <p:spTree>
+      <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
+      <p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>
+      ${bodyShapesXml}
       <p:sp>
         <p:nvSpPr><p:cNvPr id="4" name="Footer"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
         <p:spPr><a:xfrm><a:off x="685800" y="6248400"/><a:ext cx="10820400" cy="365760"/></a:xfrm></p:spPr>
-        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1200"><a:solidFill><a:srgbClr val="64748B"/></a:solidFill></a:rPr><a:t>${escapeXml(`${meta.institution}  |  Slide ${sNum} of ${slides.length}`)}</a:t></a:r></a:p></p:txBody>
+        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1150"><a:solidFill><a:srgbClr val="64748B"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(`${meta.institution}  •  ${tpl.name}  |  Slide ${sNum} of ${slides.length}`)}</a:t></a:r></a:p></p:txBody>
       </p:sp>
     </p:spTree>
   </p:cSld>
 </p:sld>`
+            entries.push({ path: `ppt/slides/slide${sNum}.xml`, content: slideXml })
+        }
 
         const slideRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide" Target="../notesSlides/notesSlide${sNum}.xml"/>
+  ${relsList.join("\n  ")}
 </Relationships>`
 
         const notesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -1009,7 +1438,6 @@ export function exportAssignmentPptx(meta: AssignmentCoverMeta, bodyMarkdown: st
 </p:notes>`
 
         entries.push(
-            { path: `ppt/slides/slide${sNum}.xml`, content: slideXml },
             { path: `ppt/slides/_rels/slide${sNum}.xml.rels`, content: slideRelsXml },
             { path: `ppt/notesSlides/notesSlide${sNum}.xml`, content: notesXml }
         )
@@ -1019,5 +1447,5 @@ export function exportAssignmentPptx(meta: AssignmentCoverMeta, bodyMarkdown: st
         entries,
         "application/vnd.openxmlformats-officedocument.presentationml.presentation"
     )
-    triggerDownload(blob, `${sanitizeFile(meta.courseCode || meta.assignmentTitle)}_Slides.pptx`)
+    triggerDownload(blob, `${sanitizeFile(meta.courseCode || meta.assignmentTitle)}_${tpl.id}.pptx`)
 }

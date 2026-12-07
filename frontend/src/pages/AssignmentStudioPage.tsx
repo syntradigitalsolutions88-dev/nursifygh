@@ -6,8 +6,10 @@ import {
     exportAssignmentDocx,
     exportAssignmentPdf,
     exportAssignmentPptx,
+    PPTX_TEMPLATES,
     type AssignmentCoverMeta,
     type GroupMember,
+    type PptxTemplateId,
 } from "../utils/assignmentExport"
 
 interface SchoolPreset {
@@ -220,17 +222,22 @@ const QUICK_SOURCE_PRESETS: Array<{ label: string; snippet: string }> = [
     {
         label: "+ GHS STGs",
         snippet:
-            "Source Type: Clinical Standard / Guideline | Organization: Ministry of Health, Ghana & Ghana Health Service (GHS) | Document: Standard Treatment Guidelines (STGs) | Role: Official clinical management & therapeutic guidelines in Ghana [Verify exact edition year & publisher details on copy]",
+            "Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.",
     },
     {
-        label: "+ WHO Guidelines",
+        label: "+ WHO Digital Health",
         snippet:
-            "Source Type: Clinical & Public Health Guideline | Organization: World Health Organization (WHO) | Document: WHO Clinical Practice / Public Health Guidelines | Location: Geneva, Switzerland | Role: Evidence-based international clinical & public health recommendations [Verify exact guideline title & publication year]",
+            "World Health Organization. (2022). Global strategy on digital health 2020–2025. World Health Organization. https://www.who.int/publications/i/item/9789240020924",
     },
     {
-        label: "+ NANDA-I",
+        label: "+ NANDA-I (2024)",
         snippet:
-            "Source Type: Nursing Taxonomy Reference | Organization: NANDA International (NANDA-I) | Document: NANDA International Nursing Diagnoses: Definitions and Classification | Editors: T. Heather Herdman, Shigemi Kamitsuru, Camila Takao Lopes | Publisher: Thieme | Role: Standardized nursing diagnosis taxonomy, defining characteristics & related factors [Verify exact edition & year]",
+            "Herdman, T. H., Kamitsuru, S., & Lopes, C. T. (Eds.). (2024). NANDA International nursing diagnoses: Definitions and classification, 2024–2026 (13th ed.). Thieme.",
+    },
+    {
+        label: "+ N&MC Ghana Code",
+        snippet:
+            "Nursing and Midwifery Council of Ghana. (2017). Code of professional conduct for nurses and midwives in Ghana. N&MC Ghana.",
     },
 ]
 
@@ -273,6 +280,9 @@ export default function AssignmentStudioPage() {
     const [extraInstructions, setExtraInstructions] = useState<string>("")
     const [referenceNotes, setReferenceNotes] = useState<string>("")
 
+    const [deepResearch, setDeepResearch] = useState<boolean>(true)
+    const [selectedPptxTemplate, setSelectedPptxTemplate] = useState<PptxTemplateId>("visual_clinical_rounds")
+    const [formattedPaperTitle, setFormattedPaperTitle] = useState<string>("")
     const [loading, setLoading] = useState<boolean>(false)
     const [errorMsg, setErrorMsg] = useState<string>("")
     const [generatedContent, setGeneratedContent] = useState<string>("")
@@ -549,6 +559,7 @@ ${formattedCitations.trim()}`
                 assignment_type: assignmentType,
                 citation_style: citationStyle,
                 word_target: wordTarget,
+                deep_research: deepResearch,
                 extra_instructions: [
                     `Paper approach: ${paperApproach}.`,
                     extraInstructions.trim(),
@@ -560,6 +571,8 @@ ${formattedCitations.trim()}`
             if (!text) {
                 throw new Error("Empty assignment returned. Please try again.")
             }
+            const cleanTitle = String(res.data?.title || "").trim()
+            if (cleanTitle) setFormattedPaperTitle(cleanTitle)
             setGeneratedContent(text)
             saveCurrentAssignmentToHistory(text)
         } catch (err: unknown) {
@@ -604,7 +617,7 @@ ${formattedCitations.trim()}`
         level: level.trim() || "Level 200",
         courseCode: courseCode.trim(),
         courseTitle: courseTitle.trim(),
-        assignmentTitle: topic.trim() || "Academic Assignment",
+        assignmentTitle: formattedPaperTitle.trim() || topic.trim() || "Academic Assignment",
         submissionMode,
         studentName: studentName.trim(),
         indexNumber: indexNumber.trim(),
@@ -1114,6 +1127,19 @@ ${formattedCitations.trim()}`
                                 </div>
                             )}
 
+                            <label className="flex items-start gap-2.5 rounded-xl border border-teal-200 bg-teal-50/70 p-3 text-xs text-slate-800 cursor-pointer">
+                                <input
+                                    type="checkbox"
+                                    checked={deepResearch}
+                                    onChange={(e) => setDeepResearch(e.target.checked)}
+                                    className="mt-0.5 h-4 w-4 accent-teal-700 rounded cursor-pointer"
+                                />
+                                <span>
+                                    <strong className="text-teal-950">Active Deep Research &amp; Full Word-Count Engine:</strong>{" "}
+                                    Expands all sections to full university depth with verified Ghana MoH/GHS, WHO, and textbook citations.
+                                </span>
+                            </label>
+
                             <button
                                 type="button"
                                 onClick={handleGenerate}
@@ -1470,7 +1496,7 @@ ${formattedCitations.trim()}`
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                     <button
                                         type="button"
                                         onClick={() => exportAssignmentPdf(buildCoverMeta(), generatedContent)}
@@ -1485,12 +1511,69 @@ ${formattedCitations.trim()}`
                                     >
                                         Download Word (.docx)
                                     </button>
+                                </div>
+
+                                {/* 8-Template PowerPoint Presentation Studio */}
+                                <div className="rounded-xl border border-amber-200/90 bg-amber-50/50 p-3 space-y-2.5">
+                                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                                        <div>
+                                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">
+                                                PowerPoint Presentation Studio (8 Templates)
+                                            </span>
+                                            <p className="text-[11px] text-slate-600">
+                                                Choose <strong>Illustrated</strong> (with visual panels) or <strong>No Images</strong> (clean minimalist) + Speaker Notes:
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-0.5">
+                                        {PPTX_TEMPLATES.map((tpl) => {
+                                            const active = selectedPptxTemplate === tpl.id
+                                            return (
+                                                <button
+                                                    key={tpl.id}
+                                                    type="button"
+                                                    onClick={() => setSelectedPptxTemplate(tpl.id)}
+                                                    className={`text-left rounded-lg border p-2 transition cursor-pointer ${
+                                                        active
+                                                            ? "border-amber-600 bg-white ring-2 ring-amber-500/30"
+                                                            : "border-slate-200 bg-white/80 hover:bg-white"
+                                                    }`}
+                                                >
+                                                    <div className="flex items-center justify-between gap-1">
+                                                        <span className="text-[11px] font-extrabold text-slate-900 truncate">
+                                                            {tpl.name}
+                                                        </span>
+                                                        <span
+                                                            className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold ${
+                                                                tpl.category === "ILLUSTRATED"
+                                                                    ? "bg-teal-100 text-teal-900"
+                                                                    : "bg-slate-100 text-slate-700"
+                                                            }`}
+                                                        >
+                                                            {tpl.category === "ILLUSTRATED" ? "With Visuals" : "No Images"}
+                                                        </span>
+                                                    </div>
+                                                    <p className="mt-0.5 text-[10px] text-slate-600 line-clamp-2">
+                                                        {tpl.description}
+                                                    </p>
+                                                </button>
+                                            )
+                                        })}
+                                    </div>
+
                                     <button
                                         type="button"
-                                        onClick={() => exportAssignmentPptx(buildCoverMeta(), generatedContent)}
-                                        className="rounded-xl bg-amber-600 hover:bg-amber-700 px-3 py-2.5 text-xs font-extrabold text-white shadow-2xs cursor-pointer"
+                                        onClick={() =>
+                                            exportAssignmentPptx(
+                                                buildCoverMeta(),
+                                                generatedContent,
+                                                selectedPptxTemplate
+                                            )
+                                        }
+                                        className="w-full rounded-xl bg-amber-600 hover:bg-amber-700 px-3.5 py-2.5 text-xs font-extrabold text-white shadow-2xs cursor-pointer"
                                     >
-                                        Seminar Slides (.pptx)
+                                        Download PowerPoint (.pptx) — {PPTX_TEMPLATES.find((t) => t.id === selectedPptxTemplate)?.name}
                                     </button>
                                 </div>
 

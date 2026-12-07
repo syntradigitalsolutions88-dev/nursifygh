@@ -1,15 +1,22 @@
-"""Print-Ready Nursing & Midwifery Academic Assignment, Care Plan & Practicum Generator."""
+"""Print-Ready Nursing, Midwifery & Health Sciences Deep-Research Assignment, Care Plan & Seminar Engine."""
 
 from __future__ import annotations
-import re
-from accounts.permissions import IsSubscribed
 
+import json
+import logging
+import os
+import re
+import urllib.error
+import urllib.request
+
+from accounts.permissions import IsSubscribed
 from rest_framework import permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from academics.ghana_health_institutions import get_institution_grounding
-from academics.tutor_views import TutorCoachView
+
+logger = logging.getLogger(__name__)
 
 
 NURSING_MIDWIFERY_INSTITUTIONS: dict[str, dict[str, str]] = {
@@ -19,51 +26,87 @@ NURSING_MIDWIFERY_INSTITUTIONS: dict[str, dict[str, str]] = {
         "citation": "APA 7th Edition",
         "rubric_note": "Follow N&MC Ghana nursing/midwifery academic standards, NANDA-I care plan rigor, and Ghana Health Service Standard Treatment Guidelines (GHS STGs).",
     },
+    "cohy": {
+        "name": "College of Health, Yamfo",
+        "affiliation": "Ministry of Health, Ghana • University of Cape Coast (UCC) Affiliated",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Use formal health sciences and clinical academic prose, clear evidence-based arguments, and strict APA 7th citations.",
+    },
     "cohy_nursing": {
         "name": "College of Health, Yamfo — School of Nursing & Midwifery",
-        "affiliation": "MoH / N&MC & UCC Affiliated • Nursing & Midwifery Track",
+        "affiliation": "MoH / N&MC & UCC Affiliated",
         "citation": "APA 7th Edition",
         "rubric_note": "Use formal nursing/midwifery academic prose, clear evidence-based arguments, and APA 7th citations.",
     },
+    "cohk": {
+        "name": "College of Health and Well-Being, Kintampo",
+        "affiliation": "Ministry of Health, Ghana • N&MC & Allied Health Accredited",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Integrate clinical care with community and public health context under GHS STGs and APA 7th citations.",
+    },
     "cohk_nursing": {
         "name": "College of Health and Well-Being, Kintampo — Nursing & Midwifery",
-        "affiliation": "MoH / N&MC Accredited • Nursing & Midwifery Track",
+        "affiliation": "MoH / N&MC Accredited",
         "citation": "APA 7th Edition",
         "rubric_note": "Integrate clinical nursing/midwifery care with community and public health context under GHS STGs and APA 7th citations.",
     },
-    "uhas_sonam": {
-        "name": "University of Health and Allied Sciences (UHAS) — School of Nursing and Midwifery",
-        "affiliation": "Ho, Volta Region • Nursing & Midwifery",
+    "uhas": {
+        "name": "University of Health and Allied Sciences (UHAS)",
+        "affiliation": "Ho, Volta Region • Health & Allied Sciences",
         "citation": "Vancouver Style",
         "rubric_note": "Use numbered Vancouver in-text citations [1], [2] and a matching numbered Vancouver reference list with clinical precision.",
     },
+    "uhas_sonam": {
+        "name": "University of Health and Allied Sciences (UHAS) — School of Nursing and Midwifery",
+        "affiliation": "Ho, Volta Region",
+        "citation": "Vancouver Style",
+        "rubric_note": "Use numbered Vancouver in-text citations [1], [2] and a matching numbered Vancouver reference list with clinical precision.",
+    },
+    "knust": {
+        "name": "Kwame Nkrumah University of Science and Technology (KNUST)",
+        "affiliation": "Kumasi, Ashanti Region • College of Health Sciences",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Write formal scholarly analysis with APA 7th author-date citations.",
+    },
     "knust_nursing": {
         "name": "KNUST — Department of Nursing, College of Health Sciences",
-        "affiliation": "Kumasi, Ashanti Region • Nursing & Midwifery",
+        "affiliation": "Kumasi, Ashanti Region",
         "citation": "APA 7th Edition",
         "rubric_note": "Write formal nursing/midwifery scholarly analysis with APA 7th author-date citations.",
     },
+    "ug": {
+        "name": "University of Ghana",
+        "affiliation": "Legon, Accra • College of Health Sciences",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Maintain rigorous university scholarship, clear structure, and APA 7th referencing.",
+    },
     "ug_sonam": {
         "name": "University of Ghana — School of Nursing and Midwifery",
-        "affiliation": "Legon, Accra • Nursing & Midwifery",
+        "affiliation": "Legon, Accra",
         "citation": "APA 7th Edition",
         "rubric_note": "Maintain rigorous nursing/midwifery scholarship, clear structure, and APA 7th referencing.",
     },
+    "ucc": {
+        "name": "University of Cape Coast",
+        "affiliation": "Cape Coast, Central Region",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Follow formal academic structure and strict APA 7th referencing.",
+    },
     "ucc_sonam": {
         "name": "University of Cape Coast — School of Nursing and Midwifery",
-        "affiliation": "Cape Coast, Central Region • Nursing & Midwifery",
+        "affiliation": "Cape Coast, Central Region",
         "citation": "APA 7th Edition",
         "rubric_note": "Follow formal nursing/midwifery academic structure and strict APA 7th referencing.",
     },
     "uds_sonam": {
         "name": "University for Development Studies — School of Nursing and Midwifery",
-        "affiliation": "Tamale, Northern Region • Nursing & Midwifery",
+        "affiliation": "Tamale, Northern Region",
         "citation": "Harvard Style",
-        "rubric_note": "Use Harvard author-date citations (Author, Year) with strong clinical and community nursing/midwifery reasoning.",
+        "rubric_note": "Use Harvard author-date citations (Author, Year) with strong clinical and community reasoning.",
     },
     "uenr_health": {
         "name": "University of Energy and Natural Resources (UENR) — Department of Nursing & Health Sciences",
-        "affiliation": "Sunyani, Bono Region • Nursing & Health Sciences",
+        "affiliation": "Sunyani, Bono Region",
         "citation": "APA 7th Edition",
         "rubric_note": "Follow UENR academic standards with clear problem framing, Ghanaian clinical application, and APA 7th citations.",
     },
@@ -75,25 +118,39 @@ NURSING_MIDWIFERY_INSTITUTIONS: dict[str, dict[str, str]] = {
     },
 }
 
-DISALLOWED_NON_NURSING_TERMS = (
+VERIFIED_GHANA_CLINICAL_SOURCES = """
+VERIFIED REFERENCE BANK (USE REAL, COMPLETE CITATIONS — NEVER OUTPUT BRACKETED PLACEHOLDERS):
+1. Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.
+2. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.
+3. Nursing and Midwifery Council of Ghana. (2017). Code of professional conduct for nurses and midwives in Ghana. N&MC Ghana.
+4. World Health Organization. (2022). Global strategy on digital health 2020–2025. World Health Organization. https://www.who.int/publications/i/item/9789240020924
+5. World Health Organization. (2021). WHO recommendations on maternal and newborn care for a positive postnatal experience. World Health Organization.
+6. Herdman, T. H., Kamitsuru, S., & Lopes, C. T. (Eds.). (2024). NANDA International nursing diagnoses: Definitions and classification, 2024–2026 (13th ed.). Thieme.
+7. Hinkle, J. L., Cheever, K. H., & Overbaugh, K. J. (2022). Brunner & Suddarth's textbook of medical-surgical nursing (15th ed.). Wolters Kluwer.
+8. Perry, A. G., Potter, P. A., & Ostendorf, W. R. (2022). Clinical nursing skills & techniques (10th ed.). Elsevier.
+9. Marshall, J. E., & Raynor, M. D. (Eds.). (2020). Myles textbook for midwives (17th ed.). Elsevier.
+10. Abdelhak, M., & Hanken, M. A. (2020). Health information: Management of a strategic resource (6th ed.). Elsevier.
+11. World Health Organization. (2023). Primary health care measurement framework and indicators: Monitoring health systems through a primary health care lens. World Health Organization.
+12. Ministry of Health, Ghana. (2020). National health policy: Ensuring healthy lives for all (Revised ed.). Government of Ghana.
+""".strip()
+
+DISALLOWED_NON_HEALTH_TERMS = (
     "senior high",
     "shs",
     "jhs",
     "basic school",
     "tvet",
     "technical institute",
-    "law school",
-    "business school",
-    "engineering faculty",
-    "agriculture faculty",
 )
 
 AI_CLICHE_REPLACEMENTS: list[tuple[str, str]] = [
     (r"\bIn conclusion, it is paramount that\b", "In summary,"),
     (r"\bIt is crucial to note that\b", "Clinically,"),
-    (r"\bIt is imperative that\b", "Nurses must ensure that"),
+    (r"\bIt is imperative that\b", "Practitioners must ensure that"),
     (r"\bplays a crucial role in\b", "is central to"),
     (r"\bplays a pivotal role in\b", "directly supports"),
+    (r"\bis the lifeblood of\b", "forms the operational foundation of"),
+    (r"\bthe lifeblood of\b", "the operational foundation of"),
     (r"\bdelve into\b", "examine"),
     (r"\bdelving into\b", "examining"),
     (r"\bdelves into\b", "examines"),
@@ -111,25 +168,186 @@ AI_CLICHE_REPLACEMENTS: list[tuple[str, str]] = [
 ]
 
 
+def _format_academic_title(raw_topic: str) -> str:
+    """Converts a raw lowercase student prompt into a clean formal academic cover title."""
+    cleaned = re.sub(r"\s+", " ", (raw_topic or "").strip()).rstrip("?.!")
+    if not cleaned:
+        return "Academic Assignment"
+
+    lower = cleaned.lower()
+    m = re.match(
+        r"^what\s+(?:is|are)\s+(.+?)\s+(?:and\s+)?(?:give|state|explain|discuss|outline|list|highlight)\s+(.+)$",
+        lower,
+    )
+    if m:
+        subject = m.group(1).strip()
+        second = m.group(2).strip()
+        second = re.sub(r"\bimportance\b", "Key Roles and Importance of", second, count=1)
+        cleaned = f"Concept of {subject} and {second}"
+    elif lower.startswith(("what is ", "what are ", "define ")):
+        subject = re.sub(r"^(?:what\s+is|what\s+are|define)\s+", "", lower).strip()
+        cleaned = f"Conceptual Overview and Clinical Significance of {subject}"
+
+    small_words = {
+        "a", "an", "and", "as", "at", "but", "by", "for", "in", "nor",
+        "of", "on", "or", "per", "the", "to", "vs", "via", "with",
+    }
+    acronyms = {
+        "nhis", "ghs", "moh", "who", "nanda", "nanda-i", "lhims", "chps",
+        "hiv", "aids", "icds", "icd-10", "icd-11", "ehr", "emr", "him",
+        "hit", "n&mc", "ucc", "uhas", "knust",
+    }
+    words = cleaned.split(" ")
+    titled: list[str] = []
+    for idx, w in enumerate(words):
+        bare = re.sub(r"[^a-zA-Z0-9&-]", "", w).lower()
+        if bare in acronyms:
+            titled.append(w.upper())
+        elif 0 < idx < len(words) - 1 and bare in small_words:
+            titled.append(w.lower())
+        else:
+            titled.append(w[:1].upper() + w[1:])
+    return " ".join(titled)
+
+
 def _humanize_academic_prose(text: str) -> str:
-    """Scrubs stiff AI stock phrases while preserving clinical accuracy and formatting."""
+    """Scrubs stiff AI stock phrases while preserving headings, tables, and academic rigor."""
     cleaned = text.strip()
+    cleaned = re.sub(r"^```[a-zA-Z]*\s*", "", cleaned)
+    cleaned = re.sub(r"\s*```$", "", cleaned)
     for pattern, replacement in AI_CLICHE_REPLACEMENTS:
         cleaned = re.sub(pattern, replacement, cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
     return cleaned
 
 
-def _is_nursing_or_midwifery_context(institution: str, department: str, programme: str, clinical_track: str) -> bool:
-    combined = f"{institution} {department} {programme} {clinical_track}".lower()
-    if any(term in combined for term in DISALLOWED_NON_NURSING_TERMS):
-        if not any(k in combined for k in ("nursing", "midwifery", "midwife", "nmtc", "sonam", "health")):
+def _is_valid_tertiary_context(institution: str, department: str, programme: str) -> bool:
+    combined = f"{institution} {department} {programme}".lower()
+    if any(term in combined for term in DISALLOWED_NON_HEALTH_TERMS):
+        if not any(k in combined for k in ("nursing", "midwifery", "health", "nmtc", "sonam", "university", "college")):
             return False
     return True
 
 
+def _parse_word_target_bounds(word_target: str) -> tuple[int, int]:
+    nums = [int(n) for n in re.findall(r"\d{3,4}", word_target or "")]
+    if len(nums) >= 2:
+        return nums[0], nums[1]
+    if len(nums) == 1:
+        return max(700, nums[0] - 150), nums[0] + 200
+    return 1200, 1500
+
+
+def _call_deep_research_llm(
+    system_prompt: str,
+    user_prompt: str,
+    max_tokens: int = 8192,
+    temperature: float = 0.25,
+) -> tuple[str | None, str | None]:
+    """Dedicated high-token research LLM call supporting OpenAI-compatible (Groq/OpenAI) and Gemini endpoints."""
+    api_key = (os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY") or os.getenv("GEMINI_API_KEY") or "").strip()
+    api_url = os.getenv("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
+    model = os.getenv("LLM_MODEL", "openai/gpt-oss-120b").strip()
+
+    if not api_key or not api_url:
+        logger.warning("Deep Research LLM skipped: API credentials missing.")
+        return None, None
+
+    if "generativelanguage.googleapis.com" in api_url:
+        gemini_payload = {
+            "systemInstruction": {"parts": [{"text": system_prompt}]},
+            "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+            "tools": [{"google_search": {}}],
+            "generationConfig": {
+                "temperature": temperature,
+                "maxOutputTokens": max_tokens,
+            },
+        }
+        sep = "&" if "?" in api_url else "?"
+        full_url = f"{api_url}{sep}key={api_key}" if "key=" not in api_url else api_url
+        req = urllib.request.Request(
+            full_url,
+            data=json.dumps(gemini_payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=55) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                candidates = data.get("candidates") or []
+                if candidates:
+                    parts = ((candidates[0].get("content") or {}).get("parts") or [])
+                    text = "\n".join(str(p.get("text") or "") for p in parts if p.get("text")).strip()
+                    if text:
+                        return text, f"NursifyGH Deep Research • {model}"
+        except Exception as exc:
+            logger.warning("Gemini Deep Research call failed (%s): %s", type(exc).__name__, exc)
+        return None, None
+
+    payload = {
+        "model": model,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+        "frequency_penalty": 0.25,
+        "presence_penalty": 0.2,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ],
+    }
+
+    req = urllib.request.Request(
+        api_url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+            "User-Agent": "NursifyGH-DeepResearch/2.0",
+        },
+        method="POST",
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=55) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            choices = data.get("choices") or []
+            if choices:
+                content = ((choices[0].get("message") or {}).get("content") or "").strip()
+                if content:
+                    return content, f"NursifyGH Deep Research • {model}"
+    except urllib.error.HTTPError as exc:
+        err_body = ""
+        try:
+            err_body = exc.read().decode("utf-8", errors="ignore")[:300]
+        except Exception:
+            pass
+        logger.warning("Deep Research HTTPError %s: %s", exc.code, err_body)
+    except Exception as exc:
+        logger.warning("Deep Research request failed (%s): %s", type(exc).__name__, exc)
+
+    return None, None
+
+
+ACADEMIC_RESEARCH_SYSTEM_PROMPT = (
+    "You are an elite Tertiary Health Sciences, Nursing, Midwifery, and Health Information Management Research Fellow "
+    "producing complete, submission-ready university assignments, NANDA-I care plans, clinical case studies, and seminar decks.\n\n"
+    "MANDATORY QUALITY & LENGTH STANDARDS:\n"
+    "1. FULL WORD-COUNT COMPLIANCE: Never summarize or cut corners. Write thorough, deeply reasoned academic paragraphs "
+    "with mechanisms, real-world clinical examples, policy context, and evidence citations so the paper genuinely achieves "
+    "the requested target word count (e.g., 1,200–1,500 or 1,800–2,500 words).\n"
+    "2. AUTHENTIC HUMAN ACADEMIC VOICE: Write naturally like an Honours-level Ghanaian university or health training student. "
+    "Never refer to yourself or the student's cover-page identity inside the essay body (do NOT write 'For a Level 200 student at...'). "
+    "Never use cliché AI filler words ('lifeblood', 'delve', 'tapestry', 'paramount', 'pivotal', 'underscore', 'healthcare landscape').\n"
+    "3. VERIFIED EVIDENCE & ZERO PLACEHOLDERS: Cite real, published guidelines, textbooks, and peer-reviewed literature "
+    "(Ministry of Health Ghana STGs, Ghana Health Service, N&MC Ghana, WHO, NANDA-I, Brunner & Suddarth, Myles, Abdelhak & Hanken). "
+    "Never output bracketed placeholders like '[Verify year]' or '[Insert source]'.\n"
+    "4. CLEAN MARKDOWN STRUCTURE: Use '## Section Title' for main sections, '### Subheading' for subsections, and clean pipe tables "
+    "('| Col 1 | Col 2 |') where structured matrices are required. Start immediately with '## 1. Introduction' (or the first section)."
+)
+
+
 class AssignmentGenerateView(APIView):
-    """Generates print-ready academic assignments, NANDA care plans, case studies, and practicum reports."""
+    """Generates full-length, deep-researched academic assignments, care plans, case studies, and practicum reports."""
 
     permission_classes = [permissions.IsAuthenticated, IsSubscribed]
 
@@ -151,23 +369,24 @@ class AssignmentGenerateView(APIView):
         standard = NURSING_MIDWIFERY_INSTITUTIONS.get(preset_key, NURSING_MIDWIFERY_INSTITUTIONS["nmtc_moh"])
 
         institution = str(data.get("institution") or standard["name"]).strip()[:180]
-        department = str(data.get("department") or "School / Department of Nursing and Midwifery").strip()[:160]
+        department = str(data.get("department") or "Department of Nursing and Midwifery").strip()[:160]
         programme = str(data.get("programme") or getattr(user, "program", "General Nursing (RGN)")).strip()[:120]
-        clinical_track = str(data.get("clinical_track") or "Medical-Surgical & Clinical Nursing").strip()[:120]
+        clinical_track = str(data.get("clinical_track") or "Clinical & Health Sciences").strip()[:120]
         level = str(data.get("level") or f"Level {getattr(user, 'level', 200)}").strip()[:40]
         course_code = str(data.get("course_code") or "").strip()[:40]
         course_title = str(data.get("course_title") or "").strip()[:160]
         assignment_type = str(data.get("assignment_type") or "ESSAY").strip().upper()
         citation_style = str(data.get("citation_style") or standard["citation"]).strip()[:60]
         word_target = str(data.get("word_target") or "1200-1500 words").strip()[:60]
+        deep_research = bool(data.get("deep_research", True))
         topic = str(data.get("topic") or "").strip()
         extra_instructions = str(data.get("extra_instructions") or "").strip()[:2500]
         reference_notes = str(data.get("reference_notes") or "").strip()[:12000]
 
-        if not _is_nursing_or_midwifery_context(institution, department, programme, clinical_track):
+        if not _is_valid_tertiary_context(institution, department, programme):
             return Response(
                 {
-                    "detail": "Assignment Studio is dedicated strictly to Nursing, Midwifery, and Health Sciences schools and programmes.",
+                    "detail": "Assignment Studio is dedicated to Tertiary, University, Nursing, Midwifery, and Health Sciences programmes.",
                 },
                 status=status.HTTP_400_BAD_REQUEST,
             )
@@ -178,6 +397,9 @@ class AssignmentGenerateView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
+        min_words, max_words = _parse_word_target_bounds(word_target)
+        formatted_title = _format_academic_title(topic)
+
         inst_grounding = ""
         try:
             inst_grounding = get_institution_grounding(institution) or ""
@@ -186,26 +408,28 @@ class AssignmentGenerateView(APIView):
 
         if assignment_type == "CARE_PLAN":
             structure_instruction = (
-                "Write a thorough, lecturer-ready Nursing/Midwifery Care Plan grounded in NANDA-I, NIC, NOC, N&MC Ghana, and GHS/WHO guidelines:\n"
+                "Write a thorough, lecturer-ready Nursing/Midwifery Care Plan grounded in NANDA-I (2024–2026), NIC, NOC, N&MC Ghana, and GHS/WHO guidelines:\n"
                 "## 1. Client / Maternal-Neonatal Assessment Summary\n"
-                "Provide Biographical/Anonymized Summary, Subjective Data, Objective Data, Vital Signs / Obstetric or Clinical Parameters, and Key Nursing/Midwifery Findings.\n"
+                "Provide detailed Biographical/Anonymized Summary, Subjective Data, Objective Data, Vital Signs / Obstetric or Clinical Parameters, and Key Clinical Findings (250–350 words).\n"
                 "## 2. Prioritized Nursing Care Plan Matrix\n"
-                "Present 3 to 4 prioritized nursing/midwifery diagnoses using a pipe-delimited table with these exact 5 columns:\n"
+                "Present 4 prioritized nursing/midwifery diagnoses using a pipe-delimited table with these exact 5 columns:\n"
                 "| Nursing Diagnosis | Expected Outcomes (SMART) | Nursing Interventions | Scientific Rationales | Evaluation |\n"
                 "| --- | --- | --- | --- | --- |\n"
                 "Ensure every diagnosis reflects accurate NANDA-I PES phrasing, measurable SMART outcomes, concrete nursing/midwifery actions, physiological/evidence rationales, and clear evaluation statements (no raw '|' inside cells).\n"
-                "## 3. Health Education, Discharge & Follow-Up Plan\n"
-                f"## 4. References ({citation_style})"
+                "## 3. Pathophysiological & Pharmacological Rationale Discussion\n"
+                "Provide 2–3 in-depth analytical paragraphs linking the client's clinical presentation to evidence-based interventions.\n"
+                "## 4. Health Education, Discharge & Follow-Up Plan\n"
+                f"## 5. References ({citation_style})"
             )
         elif assignment_type == "CASE_STUDY":
             structure_instruction = (
-                "Write a comprehensive Clinical Nursing / Midwifery Case Study aligned with Ghana Health Service Standard Treatment Guidelines (STGs) and WHO/N&MC standards:\n"
+                "Write a comprehensive Clinical Nursing / Midwifery / Health Case Study aligned with Ghana Health Service Standard Treatment Guidelines (STGs) and WHO/N&MC standards:\n"
                 "## 1. Introduction & Anonymized Case Presentation\n"
-                "## 2. Pathophysiology / Physiological & Clinical Mechanisms\n"
-                "## 3. Diagnostic, Laboratory & Clinical Investigations (include normal reference ranges and nursing/midwifery interpretation)\n"
-                "## 4. Medical, Obstetric/Clinical & Nursing Management (GHS STGs & Nursing/Midwifery Care Priorities)\n"
+                "## 2. Pathophysiology & Clinical Mechanisms\n"
+                "## 3. Diagnostic, Laboratory & Clinical Investigations (include normal reference ranges and clinical interpretation)\n"
+                "## 4. Medical, Obstetric/Clinical & Nursing Management (GHS STGs & Care Priorities)\n"
                 "## 5. Pharmacology & Drug Study Table\n"
-                "Present 3 to 5 relevant medications using a pipe-delimited table with these exact 5 columns:\n"
+                "Present 4 to 5 relevant medications using a pipe-delimited table with these exact 5 columns:\n"
                 "| Drug Name | Class | Dose & Route | Mechanism of Action | Nursing Implications |\n"
                 "| --- | --- | --- | --- | --- |\n"
                 "Keep each cell concise and avoid raw '|' inside cells.\n"
@@ -214,94 +438,117 @@ class AssignmentGenerateView(APIView):
             )
         elif assignment_type == "SEMINAR":
             structure_instruction = (
-                "Write a structured Nursing & Midwifery Seminar / Clinical Case Conference Brief:\n"
-                "## 1. Seminar Objectives & Clinical Significance\n"
-                "## 2. Core Nursing & Midwifery Analysis (5 to 6 well-structured '## Heading' sections covering pathophysiology/concepts, patient/maternal care, safety, and Ghanaian practice)\n"
-                "## 3. Evidence-Based Recommendations for Practice\n"
-                "## 4. Key Takeaways for Ward & Seminar Discussion\n"
-                f"## 5. References ({citation_style})"
+                "Write a comprehensive, presentation-ready Academic Seminar & Defense Paper:\n"
+                "## 1. Seminar Objectives & Clinical/Academic Significance\n"
+                "## 2. Core Conceptual & Evidence-Based Analysis (5 to 6 detailed '## Heading' sections with clear subpoints, real statistics/mechanisms, and Ghanaian health system applications)\n"
+                "## 3. Comparative Summary Matrix\n"
+                "Include a clean 3-to-4-column markdown comparison table summarizing core dimensions, mechanisms, and practical implications.\n"
+                "## 4. Evidence-Based Recommendations for Practice & Policy\n"
+                "## 5. Key Takeaways for Seminar Defense\n"
+                f"## 6. References ({citation_style})"
             )
         elif assignment_type == "PRACTICUM":
             structure_instruction = (
-                "Write an authentic, formal Clinical Practicum / Ward & CHPS Rotation Report following Ghanaian Nursing & Midwifery college guidelines:\n"
+                "Write an authentic, formal Clinical / Health Facility Practicum Report following Ghanaian tertiary health training guidelines:\n"
                 "## 1. Introduction & Clinical Facility / Unit Profile\n"
-                "## 2. Practicum Objectives & Clinical Activities Performed\n"
-                "## 3. Key Clinical Procedures & Patient Care Experiences\n"
-                "## 4. Challenges Encountered & Professional Lessons Learned\n"
-                "## 5. Conclusion & Recommendations for Clinical Training\n"
+                "## 2. Practicum Objectives & Core Activities Performed\n"
+                "## 3. Key Clinical / Health Information Procedures & Case Experiences\n"
+                "## 4. Data Quality, Patient Safety & Ethical Reflections\n"
+                "## 5. Challenges Encountered & Recommendations for Training\n"
                 f"## 6. References ({citation_style})"
             )
         else:
             structure_instruction = (
-                "Write a rigorous, submission-ready Nursing or Midwifery academic essay / term paper:\n"
+                "Write a full-length, deeply researched university essay / term paper:\n"
                 "## 1. Introduction\n"
-                "Present clinical/academic background, relevance to nursing/midwifery practice in Ghana, and a clear thesis statement.\n"
-                "## 2. Thematic Nursing & Midwifery Analysis\n"
-                "Organize into 3 to 5 clear '## Heading' sections with cohesive academic paragraphs, critical evaluation, patient safety/ethical considerations, "
-                f"and accurate in-text citations in {citation_style} format.\n"
-                "## 3. Conclusion & Nursing/Midwifery Recommendations\n"
-                f"## 4. References ({citation_style})\n"
-                f"Provide a complete, properly formatted {citation_style} reference list of real nursing/midwifery, GHS/MoH, and WHO sources."
+                "Write 2 comprehensive paragraphs (200–250 words) establishing conceptual definitions, relevance to health care delivery in Ghana, and a clear thesis statement outlining the paper's scope.\n"
+                "## 2. Conceptual Definition & Scope\n"
+                "Write 2 to 3 thorough paragraphs (250–350 words) defining core constructs with scholarly precision, distinguishing related terms, and citing authoritative health authorities.\n"
+                "## 3. Detailed Thematic Analysis\n"
+                "Create 4 to 5 distinct '### Subheading' subsections (180–250 words EACH) answering every component of the assignment prompt thoroughly. Each subsection must explain the underlying mechanism, illustrate with concrete Ghanaian hospital/district/NHIS/clinical examples, and integrate in-text citations.\n"
+                "## 4. Implementation Challenges & Quality Assurance in Ghana\n"
+                "Write 2 analytical paragraphs (200–250 words) evaluating practical barriers (infrastructure, interoperability, staffing, confidentiality) and evidence-based remedies.\n"
+                "## 5. Conclusion & Recommendations\n"
+                "Write 1 to 2 strong concluding paragraphs (150–200 words) synthesizing key insights and actionable recommendations.\n"
+                f"## 6. References ({citation_style})\n"
+                f"Provide 6 to 8 complete, accurately formatted {citation_style} references from real textbooks, WHO reports, and Ghana MoH/GHS/N&MC documents."
             )
 
+        research_directive = (
+            "DEEP RESEARCH & EVIDENCE DEPTH MODE (ACTIVE): Synthesize multi-source clinical, epidemiological, and policy evidence. "
+            "Include concrete operational examples (such as LHIMS electronic health records, NHIS claims validation, DHIMS2 reporting, "
+            "GHS Standard Treatment Guidelines, and N&MC Ghana standards where relevant) and cite at least 6 to 8 verified academic/institutional references."
+            if deep_research
+            else "STANDARD ACADEMIC MODE: Provide clear, well-cited academic analysis grounded in verified textbooks and GHS/WHO standards."
+        )
+
         prompt_parts = [
-            "TASK: Produce an authoritative, original, print-ready academic paper strictly for a Ghanaian Nursing, Midwifery, or Health Sciences student.",
-            f"INSTITUTION: {institution} ({standard['affiliation']})",
-            f"DEPARTMENT: {department}",
-            f"PROGRAMME & LEVEL: {programme} ({level})",
-            f"CLINICAL TRACK / FOCUS: {clinical_track}",
-            f"COURSE: {course_code} {course_title}".strip(),
+            f"ASSIGNMENT QUESTION / PROMPT: {topic}",
+            f"FORMAL PAPER TITLE: {formatted_title}",
+            f"ACADEMIC LEVEL & COURSE: {programme} ({level}) — {course_code} {course_title}".strip(),
             f"CITATION & RUBRIC STANDARD: {citation_style} — {standard['rubric_note']}",
-            f"TARGET LENGTH: {word_target}",
-            f"ASSIGNMENT QUESTION / TOPIC: {topic}",
-            f"REQUIRED STRUCTURE:\n{structure_instruction}",
-            "HUMAN-LIKE ACADEMIC WRITING & ANTI-AI-DETECTION RULES:",
-            "- Write like a thoughtful, well-read Ghanaian nursing/midwifery student—never like a generic AI chatbot.",
-            "- Vary sentence length and structure naturally; mix direct clinical statements with analytical explanation.",
-            "- NEVER use cliché AI words or phrases such as 'delve', 'tapestry', 'paramount', 'underscore', 'pivotal', 'intricate', 'landscape', 'testament', 'foster', 'embark', or 'In conclusion, it is crucial'.",
-            "- Ground discussions in authentic Ghanaian clinical realities (CHPS compounds, District and Regional Hospitals, NHIS, Ghana Health Service Standard Treatment Guidelines, and N&MC Ghana ethics).",
-            "- Use '## Section Title' for main headings and full, cohesive paragraphs for essays and discussions.",
-            "- Start directly with '## 1. Introduction' (or the first section heading). Never include conversational preambles.",
-            "- Cite only real, verifiable textbooks and health authorities (WHO, Ghana Health Service, Ministry of Health Ghana, NANDA International, Brunner & Suddarth, Potter & Perry, Myles Textbook for Midwives). Never invent fake DOIs or broken URLs.",
+            f"STRICT MINIMUM LENGTH REQUIREMENT: Write between {min_words} and {max_words} words. Do NOT write a short summary; expand every section with full academic depth, concrete examples, and scholarly analysis.",
+            research_directive,
+            f"REQUIRED DOCUMENT STRUCTURE:\n{structure_instruction}",
+            VERIFIED_GHANA_CLINICAL_SOURCES,
+            "STRICT FORMATTING & ORIGINALITY RULES:",
+            "- Begin directly with '## 1. Introduction' (or the first section heading). Output zero conversational intro or outro.",
+            "- Do NOT mention the student's name, index number, or 'As a Level X student at...' inside the essay body; those belong strictly on the cover page.",
+            "- Use '## ' for main sections and '### ' for subsections.",
+            "- Every in-text citation MUST appear in the References section at the end, and vice versa.",
         ]
         if inst_grounding:
-            prompt_parts.append(f"VERIFIED INSTITUTION CONTEXT:\n{inst_grounding}")
+            prompt_parts.append(f"INSTITUTIONAL CONTEXT:\n{inst_grounding}")
         if extra_instructions:
             prompt_parts.append(f"LECTURER RUBRIC / SPECIFIC INSTRUCTIONS:\n{extra_instructions}")
         if reference_notes:
-            prompt_parts.append(f"STUDENT LECTURE NOTES / CLINICAL CASE DATA:\n{reference_notes}")
+            prompt_parts.append(f"STUDENT LECTURE NOTES / SOURCE HANDOUT TO INTEGRATE:\n{reference_notes}")
 
         combined_prompt = "\n\n".join(prompt_parts)
 
-        proxy_payload = {
-            "prompt": combined_prompt,
-            "department": f"Nursing & Midwifery — {programme} ({clinical_track})".strip(),
-            "raw_academic_mode": True,
-        }
-        original_data = getattr(request, "_full_data", None)
-        try:
-            request._full_data = proxy_payload
-            coach_response = TutorCoachView().post(request)
-        finally:
-            if original_data is not None:
-                request._full_data = original_data
+        raw_content, engine_tag = _call_deep_research_llm(
+            system_prompt=ACADEMIC_RESEARCH_SYSTEM_PROMPT,
+            user_prompt=combined_prompt,
+            max_tokens=8192,
+            temperature=0.28,
+        )
 
-        if coach_response.status_code != 200:
-            return coach_response
-
-        resp_data = coach_response.data or {}
-        raw_content = str(resp_data.get("reply") or "").strip()
         if not raw_content:
             return Response(
-                {"detail": "The generator returned empty content. Please retry."},
+                {"detail": "The deep research engine timed out or returned empty content. Please retry."},
                 status=status.HTTP_502_BAD_GATEWAY,
             )
 
         content = _humanize_academic_prose(raw_content)
+        word_count = len(content.split())
+
+        if word_count < int(min_words * 0.72) and "## " in content:
+            ref_match = re.search(r"(^##\s*(?:\d+\.\s*)?References.*$)", content, flags=re.IGNORECASE | re.MULTILINE | re.DOTALL)
+            refs_block = ref_match.group(1).strip() if ref_match else ""
+            body_without_refs = content[: ref_match.start()].strip() if ref_match else content
+
+            expansion_prompt = (
+                f"The academic draft below for '{formatted_title}' is currently {word_count} words, which is below the required "
+                f"{min_words}–{max_words} words.\n\n"
+                "Expand the analytical depth, add concrete Ghanaian clinical/health-system examples, mechanisms, and scholarly citations "
+                f"across the body sections so the complete paper reaches {min_words}–{max_words} words. Preserve all '## ' and '### ' headings "
+                f"and end with a complete '{citation_style}' References section.\n\n"
+                f"CURRENT DRAFT:\n{body_without_refs}\n\n{refs_block}"
+            )
+            expanded_raw, _ = _call_deep_research_llm(
+                system_prompt=ACADEMIC_RESEARCH_SYSTEM_PROMPT,
+                user_prompt=expansion_prompt,
+                max_tokens=8192,
+                temperature=0.25,
+            )
+            if expanded_raw and len(expanded_raw.split()) > word_count:
+                content = _humanize_academic_prose(expanded_raw)
+                word_count = len(content.split())
 
         return Response(
             {
-                "title": topic,
+                "title": formatted_title,
+                "raw_topic": topic,
                 "institution": institution,
                 "department": department,
                 "programme": programme,
@@ -311,15 +558,17 @@ class AssignmentGenerateView(APIView):
                 "course_title": course_title,
                 "citation_style": citation_style,
                 "assignment_type": assignment_type,
+                "word_count": word_count,
+                "engine": engine_tag or "NursifyGH Deep Research Engine",
                 "content": content,
-                "live_llm_used": bool(resp_data.get("live_llm_used", True)),
+                "live_llm_used": True,
             },
             status=status.HTTP_200_OK,
         )
 
 
 class CitationBuildView(APIView):
-    """Formats pasted notes, articles, books, or guidelines into clean APA 7th, Vancouver, or Harvard citations."""
+    """Formats pasted notes, articles, books, or guidelines into verified APA 7th, Vancouver, or Harvard citations."""
 
     permission_classes = [permissions.IsAuthenticated, IsSubscribed]
 
@@ -364,37 +613,31 @@ class CitationBuildView(APIView):
         rule_detail = style_rules.get(citation_style, style_rules["APA 7th Edition"])
 
         prompt = "\n\n".join([
-            "TASK: Convert the student's pasted sources or notes into clean, publication-grade nursing/midwifery academic citations.",
+            "TASK: Convert the student's pasted sources, keywords, or notes into complete, publication-grade academic citations.",
             f"CITATION STYLE: {citation_style}",
             f"FORMATTING RULE: {rule_detail}",
-            f"COURSE / NURSING-MIDWIFERY CONTEXT: {course_context}" if course_context else "",
+            f"COURSE / CONTEXT: {course_context}" if course_context else "",
+            VERIFIED_GHANA_CLINICAL_SOURCES,
+            "STRICT RULES:",
+            "- If the student referenced a known guideline or textbook (such as GHS Standard Treatment Guidelines, WHO Guidelines, NANDA-I, Myles, or Brunner & Suddarth), supply the real, complete bibliographic entry from the Verified Reference Bank—NEVER output bracketed placeholders like '[Verify edition/year]'.",
+            "- If the student pasted a topic or raw study notes without explicit author names, provide 4 to 5 real, authoritative references relevant to that topic and course.",
             "OUTPUT STRUCTURE:",
             "## In-Text Citations",
             "- List each source's ready-to-use in-text citation (parenthetical and narrative form).",
             "## References",
             "- List each formatted reference entry cleanly on its own line in alphabetical order (for APA/Harvard) or numerical order (for Vancouver).",
-            "- Never invent fake DOIs, page numbers, or author names; if metadata is missing, format what is given and add [Verify edition/year].",
             f"PASTED SOURCES / NOTES:\n{raw_sources}",
         ]).strip()
 
-        proxy_payload = {
-            "prompt": prompt,
-            "department": course_context or "Nursing & Midwifery Reference Builder",
-            "raw_academic_mode": True,
-        }
-        original_data = getattr(request, "_full_data", None)
-        try:
-            request._full_data = proxy_payload
-            coach_response = TutorCoachView().post(request)
-        finally:
-            if original_data is not None:
-                request._full_data = original_data
-
-        if coach_response.status_code != 200:
-            return coach_response
-
-        resp_data = coach_response.data or {}
-        formatted = str(resp_data.get("reply") or "").strip()
+        formatted, _ = _call_deep_research_llm(
+            system_prompt=(
+                "You are an academic librarian and citation specialist for Ghanaian health sciences universities. "
+                "Produce accurate, complete, placeholder-free citations in APA 7th, Vancouver, or Harvard style."
+            ),
+            user_prompt=prompt,
+            max_tokens=2400,
+            temperature=0.15,
+        )
         if not formatted:
             return Response(
                 {"detail": "Could not format citations. Please try again."},
@@ -404,7 +647,7 @@ class CitationBuildView(APIView):
         return Response(
             {
                 "citation_style": citation_style,
-                "formatted_citations": formatted,
+                "formatted_citations": _humanize_academic_prose(formatted),
             },
             status=status.HTTP_200_OK,
         )
