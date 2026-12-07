@@ -1,6 +1,7 @@
-"""Print-Ready Nursing & Midwifery Academic Assignment & Care Plan Generator."""
+"""Print-Ready Nursing & Midwifery Academic Assignment, Care Plan & Practicum Generator."""
 
 from __future__ import annotations
+import re
 from accounts.permissions import IsSubscribed
 
 from rest_framework import permissions, status
@@ -34,7 +35,7 @@ NURSING_MIDWIFERY_INSTITUTIONS: dict[str, dict[str, str]] = {
         "name": "University of Health and Allied Sciences (UHAS) — School of Nursing and Midwifery",
         "affiliation": "Ho, Volta Region • Nursing & Midwifery",
         "citation": "Vancouver Style",
-        "rubric_note": "Use numbered Vancouver in-text citations [1], [2] and a matching numbered Vancouver reference list with clinical/research precision.",
+        "rubric_note": "Use numbered Vancouver in-text citations [1], [2] and a matching numbered Vancouver reference list with clinical precision.",
     },
     "knust_nursing": {
         "name": "KNUST — Department of Nursing, College of Health Sciences",
@@ -60,6 +61,18 @@ NURSING_MIDWIFERY_INSTITUTIONS: dict[str, dict[str, str]] = {
         "citation": "Harvard Style",
         "rubric_note": "Use Harvard author-date citations (Author, Year) with strong clinical and community nursing/midwifery reasoning.",
     },
+    "uenr_health": {
+        "name": "University of Energy and Natural Resources (UENR) — Department of Nursing & Health Sciences",
+        "affiliation": "Sunyani, Bono Region • Nursing & Health Sciences",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Follow UENR academic standards with clear problem framing, Ghanaian clinical application, and APA 7th citations.",
+    },
+    "chag_private": {
+        "name": "Christian Health / Private University Department of Nursing & Midwifery",
+        "affiliation": "N&MC Accredited • Valley View / Central / Pentecost / Christian Service",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Maintain ethical patient-centered scholarship, N&MC Ghana standards, and APA 7th citations.",
+    },
 }
 
 DISALLOWED_NON_NURSING_TERMS = (
@@ -75,17 +88,48 @@ DISALLOWED_NON_NURSING_TERMS = (
     "agriculture faculty",
 )
 
+AI_CLICHE_REPLACEMENTS: list[tuple[str, str]] = [
+    (r"\bIn conclusion, it is paramount that\b", "In summary,"),
+    (r"\bIt is crucial to note that\b", "Clinically,"),
+    (r"\bIt is imperative that\b", "Nurses must ensure that"),
+    (r"\bplays a crucial role in\b", "is central to"),
+    (r"\bplays a pivotal role in\b", "directly supports"),
+    (r"\bdelve into\b", "examine"),
+    (r"\bdelving into\b", "examining"),
+    (r"\bdelves into\b", "examines"),
+    (r"\ba testament to\b", "evidence of"),
+    (r"\brich tapestry of\b", "range of"),
+    (r"\btapestry of\b", "network of"),
+    (r"\bunderscores the importance of\b", "highlights the need for"),
+    (r"\bunderscore the importance of\b", "highlight the need for"),
+    (r"\bhealthcare landscape\b", "health system"),
+    (r"\bever-evolving landscape\b", "changing clinical environment"),
+    (r"\bnavigate the complexities of\b", "manage"),
+    (r"\bfoster a culture of\b", "promote"),
+    (r"\bmoreover,\s+", "In addition, "),
+    (r"\bfurthermore,\s+", "Beyond this, "),
+]
+
+
+def _humanize_academic_prose(text: str) -> str:
+    """Scrubs stiff AI stock phrases while preserving clinical accuracy and formatting."""
+    cleaned = text.strip()
+    for pattern, replacement in AI_CLICHE_REPLACEMENTS:
+        cleaned = re.sub(pattern, replacement, cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned
+
 
 def _is_nursing_or_midwifery_context(institution: str, department: str, programme: str, clinical_track: str) -> bool:
     combined = f"{institution} {department} {programme} {clinical_track}".lower()
     if any(term in combined for term in DISALLOWED_NON_NURSING_TERMS):
-        if not any(k in combined for k in ("nursing", "midwifery", "midwife", "nmtc", "sonam")):
+        if not any(k in combined for k in ("nursing", "midwifery", "midwife", "nmtc", "sonam", "health")):
             return False
     return True
 
 
 class AssignmentGenerateView(APIView):
-    """Generates print-ready academic assignments, NANDA care plans, and case studies for Nursing & Midwifery schools."""
+    """Generates print-ready academic assignments, NANDA care plans, case studies, and practicum reports."""
 
     permission_classes = [permissions.IsAuthenticated, IsSubscribed]
 
@@ -123,14 +167,14 @@ class AssignmentGenerateView(APIView):
         if not _is_nursing_or_midwifery_context(institution, department, programme, clinical_track):
             return Response(
                 {
-                    "detail": "Assignment Studio is dedicated strictly to Nursing and Midwifery schools and programmes (NMTCs and Nursing/Midwifery departments).",
+                    "detail": "Assignment Studio is dedicated strictly to Nursing, Midwifery, and Health Sciences schools and programmes.",
                 },
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
         if not topic:
             return Response(
-                {"detail": "Please enter the nursing or midwifery assignment question or topic."},
+                {"detail": "Please enter the assignment question or topic."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
@@ -142,58 +186,67 @@ class AssignmentGenerateView(APIView):
 
         if assignment_type == "CARE_PLAN":
             structure_instruction = (
-                "Write a thorough, lecturer-ready Nursing/Midwifery Care Plan grounded in NANDA-I, NIC, NOC, N&MC Ghana, and GHS/WHO guidelines:\\n"
-                "## 1. Client / Maternal-Neonatal Assessment Summary\\n"
-                "Provide Biographical/Anonymized Summary, Subjective Data, Objective Data, Vital Signs / Obstetric or Clinical Parameters, and Key Nursing/Midwifery Findings.\\n"
-                "## 2. Prioritized Nursing Care Plan Matrix\\n"
-                "Present 3 to 4 prioritized nursing/midwifery diagnoses using a pipe-delimited table with these exact 5 columns:\\n"
-                "| Nursing Diagnosis | Expected Outcomes (SMART) | Nursing Interventions | Scientific Rationales | Evaluation |\\n"
-                "| --- | --- | --- | --- | --- |\\n"
-                "Ensure every diagnosis reflects accurate NANDA-I phrasing, measurable outcomes, concrete nursing/midwifery actions, physiological/evidence rationales, and clear evaluation statements (no raw '|' inside cells).\\n"
-                "## 3. Health Education, Discharge & Follow-Up Plan\\n"
+                "Write a thorough, lecturer-ready Nursing/Midwifery Care Plan grounded in NANDA-I, NIC, NOC, N&MC Ghana, and GHS/WHO guidelines:\n"
+                "## 1. Client / Maternal-Neonatal Assessment Summary\n"
+                "Provide Biographical/Anonymized Summary, Subjective Data, Objective Data, Vital Signs / Obstetric or Clinical Parameters, and Key Nursing/Midwifery Findings.\n"
+                "## 2. Prioritized Nursing Care Plan Matrix\n"
+                "Present 3 to 4 prioritized nursing/midwifery diagnoses using a pipe-delimited table with these exact 5 columns:\n"
+                "| Nursing Diagnosis | Expected Outcomes (SMART) | Nursing Interventions | Scientific Rationales | Evaluation |\n"
+                "| --- | --- | --- | --- | --- |\n"
+                "Ensure every diagnosis reflects accurate NANDA-I PES phrasing, measurable SMART outcomes, concrete nursing/midwifery actions, physiological/evidence rationales, and clear evaluation statements (no raw '|' inside cells).\n"
+                "## 3. Health Education, Discharge & Follow-Up Plan\n"
                 f"## 4. References ({citation_style})"
             )
         elif assignment_type == "CASE_STUDY":
             structure_instruction = (
-                "Write a comprehensive Clinical Nursing / Midwifery Case Study aligned with Ghana Health Service Standard Treatment Guidelines (STGs) and WHO/N&MC standards:\\n"
-                "## 1. Introduction & Anonymized Case Presentation\\n"
-                "## 2. Pathophysiology / Physiological & Clinical Mechanisms\\n"
-                "## 3. Diagnostic, Laboratory & Clinical Investigations (include normal reference ranges and nursing/midwifery interpretation)\\n"
-                "## 4. Medical, Obstetric/Clinical & Nursing Management (GHS STGs & Nursing/Midwifery Care Priorities)\\n"
-                "## 5. Pharmacology & Drug Study Table\\n"
-                "Present 3 to 5 relevant medications using a pipe-delimited table with these exact 5 columns:\\n"
-                "| Drug Name | Class | Dose & Route | Mechanism of Action | Nursing Implications |\\n"
-                "| --- | --- | --- | --- | --- |\\n"
-                "Keep each cell concise and avoid raw '|' inside cells.\\n"
-                "## 6. Complications Prevention, Prognosis & Discharge Teaching\\n"
+                "Write a comprehensive Clinical Nursing / Midwifery Case Study aligned with Ghana Health Service Standard Treatment Guidelines (STGs) and WHO/N&MC standards:\n"
+                "## 1. Introduction & Anonymized Case Presentation\n"
+                "## 2. Pathophysiology / Physiological & Clinical Mechanisms\n"
+                "## 3. Diagnostic, Laboratory & Clinical Investigations (include normal reference ranges and nursing/midwifery interpretation)\n"
+                "## 4. Medical, Obstetric/Clinical & Nursing Management (GHS STGs & Nursing/Midwifery Care Priorities)\n"
+                "## 5. Pharmacology & Drug Study Table\n"
+                "Present 3 to 5 relevant medications using a pipe-delimited table with these exact 5 columns:\n"
+                "| Drug Name | Class | Dose & Route | Mechanism of Action | Nursing Implications |\n"
+                "| --- | --- | --- | --- | --- |\n"
+                "Keep each cell concise and avoid raw '|' inside cells.\n"
+                "## 6. Complications Prevention, Prognosis & Discharge Teaching\n"
                 f"## 7. References ({citation_style})"
             )
         elif assignment_type == "SEMINAR":
             structure_instruction = (
-                "Write a structured Nursing & Midwifery Seminar / Clinical Case Conference Brief:\\n"
-                "## 1. Seminar Objectives & Clinical Significance\\n"
-                "## 2. Core Nursing & Midwifery Analysis (5 to 6 well-structured '## Heading' sections covering pathophysiology/concepts, patient/maternal care, safety, and Ghanaian practice)\\n"
-                "## 3. Evidence-Based Recommendations for Practice\\n"
-                "## 4. Key Takeaways for Ward & Seminar Discussion\\n"
+                "Write a structured Nursing & Midwifery Seminar / Clinical Case Conference Brief:\n"
+                "## 1. Seminar Objectives & Clinical Significance\n"
+                "## 2. Core Nursing & Midwifery Analysis (5 to 6 well-structured '## Heading' sections covering pathophysiology/concepts, patient/maternal care, safety, and Ghanaian practice)\n"
+                "## 3. Evidence-Based Recommendations for Practice\n"
+                "## 4. Key Takeaways for Ward & Seminar Discussion\n"
                 f"## 5. References ({citation_style})"
+            )
+        elif assignment_type == "PRACTICUM":
+            structure_instruction = (
+                "Write an authentic, formal Clinical Practicum / Ward & CHPS Rotation Report following Ghanaian Nursing & Midwifery college guidelines:\n"
+                "## 1. Introduction & Clinical Facility / Unit Profile\n"
+                "## 2. Practicum Objectives & Clinical Activities Performed\n"
+                "## 3. Key Clinical Procedures & Patient Care Experiences\n"
+                "## 4. Challenges Encountered & Professional Lessons Learned\n"
+                "## 5. Conclusion & Recommendations for Clinical Training\n"
+                f"## 6. References ({citation_style})"
             )
         else:
             structure_instruction = (
-                "Write a rigorous, submission-ready Nursing or Midwifery academic essay / term paper:\\n"
-                "## 1. Introduction\\n"
-                "Present clinical/academic background, relevance to nursing/midwifery practice in Ghana, and a clear thesis statement.\\n"
-                "## 2. Thematic Nursing & Midwifery Analysis\\n"
+                "Write a rigorous, submission-ready Nursing or Midwifery academic essay / term paper:\n"
+                "## 1. Introduction\n"
+                "Present clinical/academic background, relevance to nursing/midwifery practice in Ghana, and a clear thesis statement.\n"
+                "## 2. Thematic Nursing & Midwifery Analysis\n"
                 "Organize into 3 to 5 clear '## Heading' sections with cohesive academic paragraphs, critical evaluation, patient safety/ethical considerations, "
-                f"and accurate in-text citations in {citation_style} format.\\n"
-                "## 3. Conclusion & Nursing/Midwifery Recommendations\\n"
-                f"## 4. References ({citation_style})\\n"
+                f"and accurate in-text citations in {citation_style} format.\n"
+                "## 3. Conclusion & Nursing/Midwifery Recommendations\n"
+                f"## 4. References ({citation_style})\n"
                 f"Provide a complete, properly formatted {citation_style} reference list of real nursing/midwifery, GHS/MoH, and WHO sources."
             )
 
         prompt_parts = [
-            "TASK: Produce an authoritative, original, print-ready academic paper strictly for a Ghanaian Nursing or Midwifery student.",
-            "SCOPE LOCK: Nursing and Midwifery education and clinical practice ONLY.",
-            f"NURSING/MIDWIFERY SCHOOL: {institution} ({standard['affiliation']})",
+            "TASK: Produce an authoritative, original, print-ready academic paper strictly for a Ghanaian Nursing, Midwifery, or Health Sciences student.",
+            f"INSTITUTION: {institution} ({standard['affiliation']})",
             f"DEPARTMENT: {department}",
             f"PROGRAMME & LEVEL: {programme} ({level})",
             f"CLINICAL TRACK / FOCUS: {clinical_track}",
@@ -202,11 +255,14 @@ class AssignmentGenerateView(APIView):
             f"TARGET LENGTH: {word_target}",
             f"ASSIGNMENT QUESTION / TOPIC: {topic}",
             f"REQUIRED STRUCTURE:\n{structure_instruction}",
-            "ACADEMIC & CLINICAL STANDARDS:",
-            "- Write in crisp, natural, scholarly English ready to print and submit directly to a nursing/midwifery lecturer.",
-            "- Use '## Section Title' for main headings and '- Item' only where itemized clinical points aid readability; write full, well-structured paragraphs for essays and discussions.",
-            "- Never include conversational filler like 'Sure' or 'Here is your assignment'. Start directly with the academic content.",
-            "- Never invent fake statutes, unverified drug doses, or fabricated statistics; stay aligned with N&MC Ghana, GHS STGs, and WHO guidance.",
+            "HUMAN-LIKE ACADEMIC WRITING & ANTI-AI-DETECTION RULES:",
+            "- Write like a thoughtful, well-read Ghanaian nursing/midwifery student—never like a generic AI chatbot.",
+            "- Vary sentence length and structure naturally; mix direct clinical statements with analytical explanation.",
+            "- NEVER use cliché AI words or phrases such as 'delve', 'tapestry', 'paramount', 'underscore', 'pivotal', 'intricate', 'landscape', 'testament', 'foster', 'embark', or 'In conclusion, it is crucial'.",
+            "- Ground discussions in authentic Ghanaian clinical realities (CHPS compounds, District and Regional Hospitals, NHIS, Ghana Health Service Standard Treatment Guidelines, and N&MC Ghana ethics).",
+            "- Use '## Section Title' for main headings and full, cohesive paragraphs for essays and discussions.",
+            "- Start directly with '## 1. Introduction' (or the first section heading). Never include conversational preambles.",
+            "- Cite only real, verifiable textbooks and health authorities (WHO, Ghana Health Service, Ministry of Health Ghana, NANDA International, Brunner & Suddarth, Potter & Perry, Myles Textbook for Midwives). Never invent fake DOIs or broken URLs.",
         ]
         if inst_grounding:
             prompt_parts.append(f"VERIFIED INSTITUTION CONTEXT:\n{inst_grounding}")
@@ -234,12 +290,14 @@ class AssignmentGenerateView(APIView):
             return coach_response
 
         resp_data = coach_response.data or {}
-        content = str(resp_data.get("reply") or "").strip()
-        if not content:
+        raw_content = str(resp_data.get("reply") or "").strip()
+        if not raw_content:
             return Response(
                 {"detail": "The generator returned empty content. Please retry."},
                 status=status.HTTP_502_BAD_GATEWAY,
             )
+
+        content = _humanize_academic_prose(raw_content)
 
         return Response(
             {
@@ -292,8 +350,7 @@ class CitationBuildView(APIView):
         style_rules = {
             "APA 7th Edition": (
                 "Format every reference strictly according to APA 7th Edition rules (Surname, Initial(s). (Year). Title in sentence case. "
-                "Source/Publisher/Journal Volume(Issue), pages. DOI/URL where applicable) and provide matching author-date in-text citations "
-                "such as (Author, Year) or Author (Year)."
+                "Source/Publisher/Journal Volume(Issue), pages.) and provide matching author-date in-text citations (Author, Year)."
             ),
             "Vancouver Style": (
                 "Format every reference strictly according to Vancouver biomedical/health citation rules (numbered [1], [2] in order; "
@@ -313,10 +370,10 @@ class CitationBuildView(APIView):
             f"COURSE / NURSING-MIDWIFERY CONTEXT: {course_context}" if course_context else "",
             "OUTPUT STRUCTURE:",
             "## In-Text Citations",
-            "- List each source's ready-to-use in-text citation (both parenthetical and narrative form where helpful).",
-            "## Reference List",
+            "- List each source's ready-to-use in-text citation (parenthetical and narrative form).",
+            "## References",
             "- List each formatted reference entry cleanly on its own line in alphabetical order (for APA/Harvard) or numerical order (for Vancouver).",
-            "- Do not invent fake DOIs, page numbers, or author names; if a pasted note lacks bibliographic metadata, format what is clearly given and add a brief [Verify details] tag.",
+            "- Never invent fake DOIs, page numbers, or author names; if metadata is missing, format what is given and add [Verify edition/year].",
             f"PASTED SOURCES / NOTES:\n{raw_sources}",
         ]).strip()
 

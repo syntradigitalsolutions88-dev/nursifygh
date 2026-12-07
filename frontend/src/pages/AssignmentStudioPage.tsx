@@ -85,13 +85,31 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
         lineSpacing: "2.0",
     },
     {
-        id: "uds",
-        label: "University for Development Studies (UDS)",
+        id: "uds_sonam",
+        label: "University for Development Studies (UDS — Harvard)",
         institution: "University for Development Studies",
         defaultDepartment: "School of Nursing and Midwifery",
         citationStyle: "Harvard Style",
         fontFamily: "Times New Roman",
-        lineSpacing: "1.5",
+        lineSpacing: "2.0",
+    },
+    {
+        id: "uenr_health",
+        label: "University of Energy and Natural Resources (UENR)",
+        institution: "University of Energy and Natural Resources (UENR)",
+        defaultDepartment: "Department of Nursing and Health Sciences",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "2.0",
+    },
+    {
+        id: "chag_private",
+        label: "Valley View / Central / Pentecost / Christian Service Nursing",
+        institution: "Department of Nursing and Midwifery",
+        defaultDepartment: "Faculty of Health and Medical Sciences",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "2.0",
     },
     {
         id: "custom",
@@ -159,7 +177,7 @@ interface SavedAssignmentRecord {
     indexNumber: string
     groupName: string
     groupMembers: GroupMember[]
-    assignmentType: "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR"
+    assignmentType: "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR" | "PRACTICUM"
     citationStyle: string
     fontFamily: "Times New Roman" | "Arial"
     lineSpacing: "1.5" | "2.0"
@@ -243,7 +261,8 @@ export default function AssignmentStudioPage() {
         { name: "", indexNumber: "" },
     ])
 
-    const [assignmentType, setAssignmentType] = useState<"ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR">("ESSAY")
+    const [assignmentType, setAssignmentType] = useState<"ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR" | "PRACTICUM">("ESSAY")
+    const [includeDeclaration, setIncludeDeclaration] = useState<boolean>(true)
     const [citationStyle, setCitationStyle] = useState<string>("APA 7th Edition")
     const [fontFamily, setFontFamily] = useState<"Times New Roman" | "Arial">("Times New Roman")
     const [lineSpacing, setLineSpacing] = useState<"1.5" | "2.0">("1.5")
@@ -596,6 +615,7 @@ ${formattedCitations.trim()}`
         citationStyle,
         fontFamily,
         lineSpacing,
+        includeDeclaration,
         crestDataUrl: crestDataUrl || undefined,
     })
 
@@ -969,6 +989,16 @@ ${formattedCitations.trim()}`
                                     </select>
                                 </div>
                             </div>
+
+                            <label className="flex items-center gap-2.5 pt-2 border-t border-slate-100 text-xs font-semibold text-slate-700 cursor-pointer">
+                                <input
+                                    type="checkbox"
+                                    checked={includeDeclaration}
+                                    onChange={(e) => setIncludeDeclaration(e.target.checked)}
+                                    className="h-4 w-4 accent-teal-700 rounded cursor-pointer"
+                                />
+                                <span>Include Student Declaration of Originality &amp; Signature Line on Cover Page</span>
+                            </label>
                         </div>
 
                         {/* Card 2: Assignment Template & Question */}
@@ -982,18 +1012,19 @@ ${formattedCitations.trim()}`
                                 </h2>
                             </div>
 
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                                 {[
                                     { id: "ESSAY", label: "Term Paper / Essay" },
                                     { id: "CARE_PLAN", label: "NANDA Care Plan" },
                                     { id: "CASE_STUDY", label: "Clinical Case Study" },
                                     { id: "SEMINAR", label: "Seminar Brief" },
+                                    { id: "PRACTICUM", label: "Practicum Report" },
                                 ].map((t) => (
                                     <button
                                         key={t.id}
                                         type="button"
                                         onClick={() =>
-                                            setAssignmentType(t.id as "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR")
+                                            setAssignmentType(t.id as "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR" | "PRACTICUM")
                                         }
                                         className={`rounded-xl border px-2.5 py-2.5 text-xs font-bold text-center transition ${
                                             assignmentType === t.id

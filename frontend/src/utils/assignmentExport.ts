@@ -1,8 +1,7 @@
 // Print-ready Institutional Assignment Exporter (.pdf, .docx, .pptx)
-// Renders formal cover pages (with optional school crest), structured tables for NANDA Care Plans
-// and Clinical Drug Studies, institutional typography/margins, and citations with 0 MB server storage.
-
-import { exportAsPptx } from "./documentExport"
+// Renders formal cover pages (with optional school crest, bordered group members table, and Declaration of Originality),
+// unnumbered cover page + Arabic page numbers starting on Body Page 1, page break before References with 0.5" hanging indents,
+// structured tables for NANDA Care Plans and Clinical Drug Studies, and plain-white academic seminar slides.
 
 export interface GroupMember {
     name: string
@@ -27,6 +26,7 @@ export interface AssignmentCoverMeta {
     citationStyle: string
     fontFamily: "Times New Roman" | "Arial"
     lineSpacing: "1.5" | "2.0"
+    includeDeclaration?: boolean
     crestDataUrl?: string
 }
 
@@ -72,6 +72,11 @@ function splitPipeRow(line: string): string[] {
     return raw.split("|").map((c) => stripMd(c))
 }
 
+function isReferencesHeading(text: string): boolean {
+    const clean = text.replace(/^[0-9.]+\s*/, "").trim().toLowerCase()
+    return clean.startsWith("references") || clean.startsWith("bibliography") || clean.startsWith("reference list")
+}
+
 function parseMarkdownBlocks(markdown: string): DocBlock[] {
     const blocks: DocBlock[] = []
     const lines = markdown.split(/\r?\n/)
@@ -84,7 +89,6 @@ function parseMarkdownBlocks(markdown: string): DocBlock[] {
             continue
         }
 
-        // Detect Markdown pipe table block
         if (trimmed.includes("|") && splitPipeRow(trimmed).length >= 2) {
             const tableRows: string[][] = []
             while (i < lines.length) {
@@ -296,10 +300,10 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     const isSerif = meta.fontFamily === "Times New Roman"
     const regFont = isSerif ? "Times-Roman" : "Helvetica"
     const boldFont = isSerif ? "Times-Bold" : "Helvetica-Bold"
-    const lineStep = meta.lineSpacing === "2.0" ? 20 : 16.5
+    const lineStep = meta.lineSpacing === "2.0" ? 21 : 17
     const jpeg = decodeJpegDataUrl(meta.crestDataUrl)
 
-    // Page 1: Formal Institutional Cover Page
+    // Page 1: Unnumbered Institutional Cover Page
     const coverOps: string[] = ["BT"]
     const centerLine = (txt: string, y: number, bold: boolean, size: number) => {
         const safe = toPdfSafe(txt)
@@ -308,49 +312,49 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         coverOps.push(`${bold ? "/F2" : "/F1"} ${size} Tf 1 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)} Tm (${escapePdf(safe)}) Tj`)
     }
 
-    let cy = 755
+    let cy = 762
     for (const line of wrapLines(meta.institution.toUpperCase(), 44)) {
         centerLine(line, cy, true, 14.5)
         cy -= 20
     }
-    cy -= 4
+    cy -= 3
     for (const line of wrapLines(meta.department.toUpperCase(), 50)) {
         centerLine(line, cy, true, 11.5)
-        cy -= 17
+        cy -= 16
     }
-    cy -= 6
+    cy -= 5
     centerLine(`${meta.programme} (${meta.level})`, cy, false, 11)
     coverOps.push("ET")
 
     if (jpeg) {
-        const maxSide = 86
+        const maxSide = 82
         const aspect = jpeg.width / jpeg.height
         const imgW = aspect >= 1 ? maxSide : maxSide * aspect
         const imgH = aspect >= 1 ? maxSide / aspect : maxSide
         const imgX = (595 - imgW) / 2
         const imgY = cy - imgH - 8
         coverOps.push(`q ${imgW.toFixed(1)} 0 0 ${imgH.toFixed(1)} ${imgX.toFixed(1)} ${imgY.toFixed(1)} cm /Im1 Do Q`)
-        cy = imgY - 18
+        cy = imgY - 16
     } else {
-        cy -= 22
+        cy -= 20
     }
 
     coverOps.push("BT")
     centerLine("========================================================", cy, false, 10)
-    cy -= 22
+    cy -= 20
     const courseBanner = [meta.courseCode, meta.courseTitle].filter(Boolean).join(": ") || "ACADEMIC ASSIGNMENT"
     for (const line of wrapLines(courseBanner.toUpperCase(), 46)) {
         centerLine(line, cy, true, 12.5)
         cy -= 18
     }
-    cy -= 8
+    cy -= 6
     for (const line of wrapLines(meta.assignmentTitle, 48)) {
         centerLine(line, cy, true, 12)
-        cy -= 18
+        cy -= 17
     }
-    cy -= 6
+    cy -= 4
     centerLine("========================================================", cy, false, 10)
-    cy -= 28
+    cy -= 24
 
     const leftMeta: string[] = []
     if (meta.submissionMode === "GROUP") {
@@ -359,10 +363,10 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         const validMembers = meta.groupMembers.filter((m) => m.name.trim() || m.indexNumber.trim())
         if (validMembers.length > 0) {
             validMembers.forEach((m, idx) => {
-                leftMeta.push(`  ${idx + 1}. ${m.name.trim() || "Member"}  —  Index No: ${m.indexNumber.trim() || "N/A"}`)
+                leftMeta.push(`  ${idx + 1}. ${m.name.trim() || "Member"}  -  Index No: ${m.indexNumber.trim() || "N/A"}`)
             })
         } else {
-            leftMeta.push(`  1. ${meta.studentName || "Student"}  —  Index No: ${meta.indexNumber || "N/A"}`)
+            leftMeta.push(`  1. ${meta.studentName || "Student"}  -  Index No: ${meta.indexNumber || "N/A"}`)
         }
     } else {
         leftMeta.push(`STUDENT NAME: ${meta.studentName || "________________________"}`)
@@ -376,33 +380,47 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     for (const row of leftMeta) {
         for (const wrapped of wrapLines(row, 68)) {
             coverOps.push(`/F2 10.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${escapePdf(wrapped)}) Tj`)
-            cy -= 18
+            cy -= 17
         }
+    }
+
+    if (meta.includeDeclaration !== false && cy > 110) {
+        cy -= 12
+        coverOps.push(`/F2 9.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (DECLARATION OF ORIGINALITY) Tj`)
+        cy -= 14
+        const declText =
+            "I/We declare that this assignment is my/our original academic work and that all clinical guidelines, textbooks, and literature sources used have been properly cited."
+        for (const dLine of wrapLines(declText, 76)) {
+            coverOps.push(`/F1 9.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${escapePdf(dLine)}) Tj`)
+            cy -= 14
+        }
+        cy -= 10
+        coverOps.push(`/F1 9.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (Signature: _______________________      Date: ___________________) Tj`)
     }
     coverOps.push("ET")
 
-    // Build body pages with full structured table rendering
+    // Build body pages (1-inch margins = 72pt; Arabic page numbering starts at 1 on Body Page 1)
     const blocks = parseMarkdownBlocks(bodyMarkdown)
     const bodyPageOps: string[][] = []
     let curOps: string[] = []
-    let y = 768
-    const leftMargin = 54
-    const contentWidth = 487 // 595 - 2*54
-    const bottomLimit = 68
+    let y = 755
+    const leftMargin = 72
+    const contentWidth = 451 // 595 - 2*72 (strict 1-inch margins)
+    const bottomLimit = 72
+    let inReferences = false
 
     const startNewBodyPage = () => {
         if (curOps.length > 0) {
             bodyPageOps.push(curOps)
         }
         curOps = []
-        y = 768
+        y = 755
     }
 
     startNewBodyPage()
 
-    // Title banner on first body page
     curOps.push("BT")
-    for (const tLine of wrapLines(meta.assignmentTitle.toUpperCase(), 62)) {
+    for (const tLine of wrapLines(meta.assignmentTitle.toUpperCase(), 56)) {
         curOps.push(`/F2 12 Tf 1 0 0 1 ${leftMargin} ${y.toFixed(1)} Tm (${escapePdf(tLine)}) Tj`)
         y -= 18
     }
@@ -416,26 +434,6 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
             const maxCharsPerCell = Math.max(10, Math.floor((colW - 10) / 5.2))
             const cellLineH = 11.5
             const padV = 6
-
-            const renderRow = (cells: string[], isHeader: boolean) => {
-                const wrappedCells = cells.map((c) => wrapLines(c || "-", maxCharsPerCell))
-                const maxLines = Math.max(1, ...wrappedCells.map((wc) => wc.length))
-                const rowH = maxLines * cellLineH + padV * 2
-
-                if (y - rowH < bottomLimit) {
-                    startNewBodyPage()
-                    if (isHeader === false && blk.headers.length > 0) {
-                        // Repeat header on continued page
-                        const hWrapped = blk.headers.map((c) => wrapLines(c || "-", maxCharsPerCell))
-                        const hLines = Math.max(1, ...hWrapped.map((wc) => wc.length))
-                        const hRowH = hLines * cellLineH + padV * 2
-                        drawSinglePdfRow(curOps, hWrapped, hRowH, leftMargin, y, colW, cellLineH, padV, true)
-                        y -= hRowH
-                    }
-                }
-                drawSinglePdfRow(curOps, wrappedCells, rowH, leftMargin, y, colW, cellLineH, padV, isHeader)
-                y -= rowH
-            }
 
             const drawSinglePdfRow = (
                 ops: string[],
@@ -481,6 +479,25 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
                 }
             }
 
+            const renderRow = (cells: string[], isHeader: boolean) => {
+                const wrappedCells = cells.map((c) => wrapLines(c || "-", maxCharsPerCell))
+                const maxLines = Math.max(1, ...wrappedCells.map((wc) => wc.length))
+                const rowH = maxLines * cellLineH + padV * 2
+
+                if (y - rowH < bottomLimit) {
+                    startNewBodyPage()
+                    if (!isHeader && blk.headers.length > 0) {
+                        const hWrapped = blk.headers.map((c) => wrapLines(c || "-", maxCharsPerCell))
+                        const hLines = Math.max(1, ...hWrapped.map((wc) => wc.length))
+                        const hRowH = hLines * cellLineH + padV * 2
+                        drawSinglePdfRow(curOps, hWrapped, hRowH, leftMargin, y, colW, cellLineH, padV, true)
+                        y -= hRowH
+                    }
+                }
+                drawSinglePdfRow(curOps, wrappedCells, rowH, leftMargin, y, colW, cellLineH, padV, isHeader)
+                y -= rowH
+            }
+
             y -= 4
             renderRow(blk.headers, true)
             for (const r of blk.rows) {
@@ -491,8 +508,15 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         }
 
         const isHeading = blk.kind === "heading"
-        const prefix = blk.kind === "bullet" ? "- " : ""
-        const wrapped = wrapLines(prefix + blk.text, isHeading ? 66 : 78)
+        if (isHeading && isReferencesHeading(blk.text)) {
+            inReferences = true
+            if (curOps.length > 0) {
+                startNewBodyPage()
+            }
+        }
+
+        const prefix = blk.kind === "bullet" && !inReferences ? "- " : ""
+        const wrapped = wrapLines(prefix + blk.text, isHeading ? 60 : 72)
         const neededH = wrapped.length * (isHeading ? lineStep + 4 : lineStep) + (isHeading ? 12 : 6)
 
         if (y - neededH < bottomLimit) {
@@ -500,11 +524,12 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         }
 
         curOps.push("BT")
-        if (isHeading) y -= 5
-        for (const w of wrapped) {
-            curOps.push(`${isHeading ? "/F2 11.5" : "/F1 11"} Tf 1 0 0 1 ${leftMargin} ${y.toFixed(1)} Tm (${escapePdf(w)}) Tj`)
+        if (isHeading) y -= 4
+        wrapped.forEach((w, lineIdx) => {
+            const xPos = !isHeading && inReferences && lineIdx > 0 ? leftMargin + 28 : leftMargin
+            curOps.push(`${isHeading ? "/F2 12" : "/F1 11.5"} Tf 1 0 0 1 ${xPos} ${y.toFixed(1)} Tm (${escapePdf(w)}) Tj`)
             y -= isHeading ? lineStep + 3 : lineStep
-        }
+        })
         y -= isHeading ? 6 : 5
         curOps.push("ET")
     }
@@ -517,7 +542,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     }
 
     const pageStreams: string[] = [coverOps.join("\n")]
-    const totalAllPages = 1 + bodyPageOps.length
+    const totalBodyPages = bodyPageOps.length
 
     bodyPageOps.forEach((bOps, pIdx) => {
         const headerOp = [
@@ -525,9 +550,10 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
             `/F1 8.5 Tf 1 0 0 1 ${leftMargin} 798 Tm (${escapePdf(`${meta.courseCode || meta.institution}  |  ${meta.studentName || meta.groupName}`)}) Tj`,
             "ET",
         ]
+        // Academic pagination: Cover page unnumbered; Arabic Page 1 begins on Introduction page
         const footerOp = [
             "BT",
-            `/F1 9 Tf 1 0 0 1 268 38 Tm (Page ${pIdx + 2} of ${totalAllPages}) Tj`,
+            `/F1 9.5 Tf 1 0 0 1 272 42 Tm (Page ${pIdx + 1} of ${totalBodyPages}) Tj`,
             "ET",
         ]
         pageStreams.push([...headerOp, ...bOps, ...footerOp].join("\n"))
@@ -616,16 +642,16 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="${spaceAfter}"/></w:pPr><w:r><w:rPr>${rFonts}${bold ? "<w:b/>" : ""}<w:sz w:val="${sizeHalfPts}"/><w:szCs w:val="${sizeHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(text)}</w:t></w:r></w:p>`
 
     const metaRow = (label: string, value: string) =>
-        `<w:p><w:pPr><w:spacing w:after="120" w:line="320" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(label)}: </w:t></w:r><w:r><w:rPr>${rFonts}<w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(value)}</w:t></w:r></w:p>`
+        `<w:p><w:pPr><w:spacing w:after="110" w:line="320" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(label)}: </w:t></w:r><w:r><w:rPr>${rFonts}<w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(value)}</w:t></w:r></w:p>`
 
     let crestBlock = ""
     if (jpeg) {
-        const maxSideEmu = 1020000
+        const maxSideEmu = 980000
         const aspect = jpeg.width / jpeg.height
         const cx = aspect >= 1 ? maxSideEmu : Math.round(maxSideEmu * aspect)
         const cy = aspect >= 1 ? Math.round(maxSideEmu / aspect) : maxSideEmu
         crestBlock =
-            `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="200"/></w:pPr>` +
+            `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="180"/></w:pPr>` +
             `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">` +
             `<wp:extent cx="${cx}" cy="${cy}"/>` +
             `<wp:docPr id="1" name="SchoolCrest"/>` +
@@ -638,45 +664,8 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
             `</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`
     }
 
-    const coverBlocks: string[] = [
-        centerPara(meta.institution.toUpperCase(), 32, true, 120),
-        centerPara(meta.department.toUpperCase(), 26, true, 100),
-        centerPara(`${meta.programme} — ${meta.level}`, 24, false, 200),
-        ...(crestBlock ? [crestBlock] : []),
-        centerPara([meta.courseCode, meta.courseTitle].filter(Boolean).join(": ").toUpperCase(), 28, true, 180),
-        centerPara(meta.assignmentTitle, 26, true, 380),
-    ]
-
-    if (meta.submissionMode === "GROUP") {
-        coverBlocks.push(metaRow("GROUP NAME", meta.groupName || "Study Group"))
-        const members = meta.groupMembers.filter((m) => m.name.trim() || m.indexNumber.trim())
-        if (members.length > 0) {
-            members.forEach((m, idx) => {
-                coverBlocks.push(metaRow(`MEMBER ${idx + 1}`, `${m.name.trim() || "Member"} (Index No: ${m.indexNumber.trim() || "N/A"})`))
-            })
-        } else {
-            coverBlocks.push(metaRow("MEMBER 1", `${meta.studentName || "Student"} (Index No: ${meta.indexNumber || "N/A"})`))
-        }
-    } else {
-        coverBlocks.push(metaRow("STUDENT NAME", meta.studentName || "________________________"))
-        coverBlocks.push(metaRow("INDEX NUMBER", meta.indexNumber || "________________________"))
-    }
-
-    coverBlocks.push(
-        metaRow("PROGRAMME & LEVEL", `${meta.programme} (${meta.level})`),
-        metaRow("LECTURER / PRECEPTOR", meta.lecturerName || "________________________"),
-        metaRow("CITATION STANDARD", meta.citationStyle),
-        metaRow("SUBMISSION DATE", meta.submissionDate || new Date().toLocaleDateString("en-GB")),
-        `<w:p><w:r><w:br w:type="page"/></w:r></w:p>`,
-        centerPara(meta.assignmentTitle.toUpperCase(), 26, true, 240)
-    )
-
-    const blocks = parseMarkdownBlocks(bodyMarkdown)
-    const bodyBlocks: string[] = []
-
-    const buildWordTable = (headers: string[], rows: string[][]): string => {
+    const buildWordTable = (headers: string[], rows: string[][], headerFill = "0F766E"): string => {
         const cols = Math.max(1, headers.length)
-        // A4 width (11906) minus 2*1440 margins = 9026 dxa
         const totalDxa = 9026
         const colDxa = Math.floor(totalDxa / cols)
         const gridCols = Array.from({ length: cols }, () => `<w:gridCol w:w="${colDxa}"/>`).join("")
@@ -693,19 +682,19 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
             `<w:insideH w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/>` +
             `<w:insideV w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/>` +
             `</w:tblBorders>` +
-            `<w:tblCellMar><w:top w:w="90" w:type="dxa"/><w:bottom w:w="90" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar>` +
+            `<w:tblCellMar><w:top w:w="85" w:type="dxa"/><w:bottom w:w="85" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar>` +
             `</w:tblPr>`
 
         const makeRowXml = (cells: string[], isHdr: boolean) => {
             const tcXml = Array.from({ length: cols }, (_, idx) => {
                 const txt = cells[idx] || "-"
-                const shd = isHdr ? `<w:shd w:val="clear" w:color="auto" w:fill="0F766E"/>` : ""
+                const shd = isHdr ? `<w:shd w:val="clear" w:color="auto" w:fill="${headerFill}"/>` : ""
                 const color = isHdr ? `<w:color w:val="FFFFFF"/>` : `<w:color w:val="0F172A"/>`
                 const bold = isHdr ? `<w:b/>` : ""
                 return (
                     `<w:tc><w:tcPr><w:tcW w:w="${colDxa}" w:type="dxa"/>${shd}</w:tcPr>` +
                     `<w:p><w:pPr><w:spacing w:after="40" w:line="240" w:lineRule="auto"/></w:pPr>` +
-                    `<w:r><w:rPr>${rFonts}${bold}${color}<w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr>` +
+                    `<w:r><w:rPr>${rFonts}${bold}${color}<w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr>` +
                     `<w:t xml:space="preserve">${escapeXml(txt)}</w:t></w:r></w:p></w:tc>`
                 )
             }).join("")
@@ -717,23 +706,98 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         return `<w:tbl>${tblPr}<w:tblGrid>${gridCols}</w:tblGrid>${allRowsXml}</w:tbl><w:p/>`
     }
 
+    const coverBlocks: string[] = [
+        centerPara(meta.institution.toUpperCase(), 32, true, 110),
+        centerPara(meta.department.toUpperCase(), 26, true, 90),
+        centerPara(`${meta.programme} — ${meta.level}`, 24, false, 180),
+        ...(crestBlock ? [crestBlock] : []),
+        centerPara([meta.courseCode, meta.courseTitle].filter(Boolean).join(": ").toUpperCase(), 28, true, 160),
+        centerPara(meta.assignmentTitle, 26, true, 260),
+    ]
+
+    if (meta.submissionMode === "GROUP") {
+        coverBlocks.push(metaRow("GROUP NAME", meta.groupName || "Study Group"))
+        const members = meta.groupMembers.filter((m) => m.name.trim() || m.indexNumber.trim())
+        const tableRows =
+            members.length > 0
+                ? members.map((m, idx) => [String(idx + 1), m.name.trim() || "Member", m.indexNumber.trim() || "N/A"])
+                : [["1", meta.studentName || "Student", meta.indexNumber || "N/A"]]
+        coverBlocks.push(buildWordTable(["S/N", "Student Full Name", "Index Number"], tableRows, "1E293B"))
+    } else {
+        coverBlocks.push(metaRow("STUDENT NAME", meta.studentName || "________________________"))
+        coverBlocks.push(metaRow("INDEX NUMBER", meta.indexNumber || "________________________"))
+    }
+
+    coverBlocks.push(
+        metaRow("PROGRAMME & LEVEL", `${meta.programme} (${meta.level})`),
+        metaRow("LECTURER / PRECEPTOR", meta.lecturerName || "________________________"),
+        metaRow("CITATION STANDARD", meta.citationStyle),
+        metaRow("SUBMISSION DATE", meta.submissionDate || new Date().toLocaleDateString("en-GB"))
+    )
+
+    if (meta.includeDeclaration !== false) {
+        coverBlocks.push(
+            `<w:p><w:pPr><w:spacing w:before="200" w:after="60"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="22"/></w:rPr><w:t>DECLARATION OF ORIGINALITY</w:t></w:r></w:p>`,
+            `<w:p><w:pPr><w:jc w:val="both"/><w:spacing w:after="160" w:line="300" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">I/We declare that this assignment is my/our original academic work and that all clinical guidelines, textbooks, and literature sources used have been properly cited.</w:t></w:r></w:p>`,
+            `<w:p><w:pPr><w:spacing w:after="120"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">Signature: ___________________________          Date: _______________________</w:t></w:r></w:p>`
+        )
+    }
+
+    // Section break so Cover Page is unnumbered and Body Page 1 starts Arabic numbering at 1
+    coverBlocks.push(
+        `<w:p><w:pPr><w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:pPr></w:p>`,
+        centerPara(meta.assignmentTitle.toUpperCase(), 26, true, 240)
+    )
+
+    const blocks = parseMarkdownBlocks(bodyMarkdown)
+    const bodyBlocks: string[] = []
+    let inReferences = false
+
     for (const blk of blocks) {
         if (blk.kind === "table") {
             bodyBlocks.push(buildWordTable(blk.headers, blk.rows))
         } else if (blk.kind === "heading") {
+            if (isReferencesHeading(blk.text)) {
+                inReferences = true
+                bodyBlocks.push(`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`)
+            }
             bodyBlocks.push(
                 `<w:p><w:pPr><w:spacing w:before="220" w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
             )
         } else if (blk.kind === "bullet") {
-            bodyBlocks.push(
-                `<w:p><w:pPr><w:ind w:left="420"/><w:spacing w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">•  ${escapeXml(blk.text)}</w:t></w:r></w:p>`
-            )
+            if (inReferences) {
+                bodyBlocks.push(
+                    `<w:p><w:pPr><w:ind w:left="720" w:hanging="720"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                )
+            } else {
+                bodyBlocks.push(
+                    `<w:p><w:pPr><w:ind w:left="420"/><w:spacing w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">•  ${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                )
+            }
         } else {
-            bodyBlocks.push(
-                `<w:p><w:pPr><w:jc w:val="both"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
-            )
+            if (inReferences) {
+                bodyBlocks.push(
+                    `<w:p><w:pPr><w:ind w:left="720" w:hanging="720"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                )
+            } else {
+                bodyBlocks.push(
+                    `<w:p><w:pPr><w:jc w:val="both"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                )
+            }
         }
     }
+
+    const footerXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:p>
+    <w:pPr><w:jc w:val="center"/></w:pPr>
+    <w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r>
+    <w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>
+    <w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r>
+    <w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:t>1</w:t></w:r>
+    <w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>
+  </w:p>
+</w:ftr>`
 
     const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
@@ -741,6 +805,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
   <Default Extension="xml" ContentType="application/xml"/>
   ${jpeg ? `<Default Extension="jpg" ContentType="image/jpeg"/>` : ""}
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  <Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
 </Types>`
 
     const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -750,15 +815,21 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
 
     const docRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rIdFooter1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>
   ${jpeg ? `<Relationship Id="rIdCrest" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/crest.jpg"/>` : ""}
 </Relationships>`
 
     const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
   <w:body>
     ${coverBlocks.join("\n    ")}
     ${bodyBlocks.join("\n    ")}
-    <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>
+    <w:sectPr>
+      <w:footerReference w:type="default" r:id="rIdFooter1"/>
+      <w:pgNumType w:start="1"/>
+      <w:pgSz w:w="11906" w:h="16838"/>
+      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/>
+    </w:sectPr>
   </w:body>
 </w:document>`
 
@@ -766,6 +837,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         { path: "[Content_Types].xml", content: contentTypes },
         { path: "_rels/.rels", content: rels },
         { path: "word/_rels/document.xml.rels", content: docRels },
+        { path: "word/footer1.xml", content: footerXml },
         { path: "word/document.xml", content: documentXml },
     ]
     if (jpeg) {
@@ -780,6 +852,172 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
 }
 
 export function exportAssignmentPptx(meta: AssignmentCoverMeta, bodyMarkdown: string) {
-    const sub = `${meta.institution} • ${meta.courseCode || meta.programme} (${meta.level})`
-    exportAsPptx(meta.assignmentTitle, sub, bodyMarkdown)
+    // Plain, white, uncrowded academic seminar slides with speaker notes
+    const blocks = parseMarkdownBlocks(bodyMarkdown)
+    const slides: Array<{ title: string; bullets: string[]; notes: string }> = []
+
+    const presenterLine =
+        meta.submissionMode === "GROUP"
+            ? `${meta.groupName || "Study Group"}: ${
+                  meta.groupMembers
+                      .filter((m) => m.name.trim())
+                      .map((m) => `${m.name}${m.indexNumber ? ` (${m.indexNumber})` : ""}`)
+                      .join(", ") || meta.studentName || "Students"
+              }`
+            : `Presented by: ${meta.studentName || "Student"}${meta.indexNumber ? ` (${meta.indexNumber})` : ""}`
+
+    slides.push({
+        title: meta.assignmentTitle,
+        bullets: [
+            meta.institution,
+            `${meta.department} • ${meta.programme} (${meta.level})`,
+            [meta.courseCode, meta.courseTitle].filter(Boolean).join(": "),
+            presenterLine,
+            `Lecturer: ${meta.lecturerName || "Course Lecturer"} • ${meta.submissionDate}`,
+        ].filter(Boolean),
+        notes: `Good day. Today we present on ${meta.assignmentTitle} for ${meta.courseCode || meta.programme}.`,
+    })
+
+    let curTitle = "Overview"
+    let curBullets: string[] = []
+    let curNotes: string[] = []
+
+    const flushSlide = () => {
+        if (curBullets.length > 0) {
+            slides.push({
+                title: curTitle,
+                bullets: curBullets.slice(0, 6),
+                notes: curNotes.join(" ").slice(0, 1200) || curTitle,
+            })
+        }
+        curBullets = []
+        curNotes = []
+    }
+
+    for (const blk of blocks) {
+        if (blk.kind === "heading") {
+            flushSlide()
+            curTitle = blk.text
+        } else if (blk.kind === "table") {
+            flushSlide()
+            const tableBullets = blk.rows.slice(0, 5).map((r) => r.filter(Boolean).join(" — "))
+            slides.push({
+                title: curTitle,
+                bullets: tableBullets.length > 0 ? tableBullets : [blk.headers.join(" | ")],
+                notes: blk.rows.map((r) => r.join(": ")).join(". "),
+            })
+        } else {
+            curNotes.push(blk.text)
+            const shortPoint = blk.text.length > 135 ? `${blk.text.slice(0, 132)}...` : blk.text
+            curBullets.push(shortPoint)
+            if (curBullets.length >= 5) {
+                flushSlide()
+            }
+        }
+    }
+    flushSlide()
+
+    const presentationXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:sldIdLst>
+    ${slides.map((_, idx) => `<p:sldId id="${256 + idx}" r:id="rId${idx + 1}"/>`).join("\n    ")}
+  </p:sldIdLst>
+  <p:sldSz cx="12192000" cy="6858000"/>
+  <p:notesSz cx="6858000" cy="9144000"/>
+</p:presentation>`
+
+    const presRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${slides.map((_, idx) => `<Relationship Id="rId${idx + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${idx + 1}.xml"/>`).join("\n  ")}
+</Relationships>`
+
+    const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
+  ${slides.map((_, idx) => `<Override PartName="/ppt/slides/slide${idx + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`).join("\n  ")}
+  ${slides.map((_, idx) => `<Override PartName="/ppt/notesSlides/notesSlide${idx + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml"/>`).join("\n  ")}
+</Types>`
+
+    const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>
+</Relationships>`
+
+    const entries: ZipEntry[] = [
+        { path: "[Content_Types].xml", content: contentTypes },
+        { path: "_rels/.rels", content: rootRels },
+        { path: "ppt/presentation.xml", content: presentationXml },
+        { path: "ppt/_rels/presentation.xml.rels", content: presRels },
+    ]
+
+    slides.forEach((sl, idx) => {
+        const sNum = idx + 1
+        const bulletParas = sl.bullets
+            .map(
+                (b) =>
+                    `<a:p><a:pPr marL="285750" indent="-285750"><a:spcBef><a:spcPts val="1000"/></a:spcBef><a:buChar char="•"/></a:pPr>` +
+                    `<a:r><a:rPr lang="en-GB" sz="2000"><a:solidFill><a:srgbClr val="1E293B"/></a:solidFill><a:latin typeface="Calibri"/></a:rPr><a:t>${escapeXml(b)}</a:t></a:r></a:p>`
+            )
+            .join("")
+
+        const slideXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld>
+    <p:bg><p:bgPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>
+    <p:spTree>
+      <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
+      <p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>
+      <p:sp>
+        <p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>
+        <p:spPr><a:xfrm><a:off x="685800" y="457200"/><a:ext cx="10820400" cy="1143000"/></a:xfrm></p:spPr>
+        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="2800" b="1"><a:solidFill><a:srgbClr val="0F172A"/></a:solidFill><a:latin typeface="Calibri"/></a:rPr><a:t>${escapeXml(sl.title)}</a:t></a:r></a:p></p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr><p:cNvPr id="3" name="Content"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr>
+        <p:spPr><a:xfrm><a:off x="685800" y="1752600"/><a:ext cx="10820400" cy="4343400"/></a:xfrm></p:spPr>
+        <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>${bulletParas}</p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr><p:cNvPr id="4" name="Footer"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
+        <p:spPr><a:xfrm><a:off x="685800" y="6248400"/><a:ext cx="10820400" cy="365760"/></a:xfrm></p:spPr>
+        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1200"><a:solidFill><a:srgbClr val="64748B"/></a:solidFill></a:rPr><a:t>${escapeXml(`${meta.institution}  |  Slide ${sNum} of ${slides.length}`)}</a:t></a:r></a:p></p:txBody>
+      </p:sp>
+    </p:spTree>
+  </p:cSld>
+</p:sld>`
+
+        const slideRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide" Target="../notesSlides/notesSlide${sNum}.xml"/>
+</Relationships>`
+
+        const notesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:notes xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld>
+    <p:spTree>
+      <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
+      <p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>
+      <p:sp>
+        <p:nvSpPr><p:cNvPr id="2" name="Notes"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr>
+        <p:spPr><a:xfrm><a:off x="685800" y="685800"/><a:ext cx="5486400" cy="7500000"/></a:xfrm></p:spPr>
+        <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1400"/><a:t>${escapeXml(sl.notes)}</a:t></a:r></a:p></p:txBody>
+      </p:sp>
+    </p:spTree>
+  </p:cSld>
+</p:notes>`
+
+        entries.push(
+            { path: `ppt/slides/slide${sNum}.xml`, content: slideXml },
+            { path: `ppt/slides/_rels/slide${sNum}.xml.rels`, content: slideRelsXml },
+            { path: `ppt/notesSlides/notesSlide${sNum}.xml`, content: notesXml }
+        )
+    })
+
+    const blob = buildZip(
+        entries,
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    )
+    triggerDownload(blob, `${sanitizeFile(meta.courseCode || meta.assignmentTitle)}_Slides.pptx`)
 }
