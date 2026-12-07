@@ -11,7 +11,6 @@ import GhanaQuickRefDrawer from "../components/GhanaQuickRefDrawer"
 import PwaInstallPrompt from "../components/PwaInstallPrompt"
 import SmartFlashcardDeck from "../components/SmartFlashcardDeck"
 import WardWalkAudioPlayer from "../components/WardWalkAudioPlayer"
-import SnapToStudyPack from "../components/SnapToStudyPack"
 import CampusStudyPulse from "../components/CampusStudyPulse"
 import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
 import { loadFlashcardDeck } from "../utils/flashcardDeck"
@@ -592,10 +591,38 @@ export default function DashboardPage() {
                             </div>
                         </Link>
 
-                        {/* Dedicated Main Dashboard Space: Snap to Study Pack */}
-                        <section aria-label="Snap to Study Pack">
-                            <SnapToStudyPack />
-                        </section>
+                        {/* Featured Illustrated Snap-to-Study-Pack Redirect Card */}
+                        <Link
+                            to="/study-pack"
+                            className="block rounded-2xl border border-teal-200/90 bg-gradient-to-r from-emerald-950 via-teal-900 to-slate-900 p-4 sm:p-5 text-white shadow-sm hover:shadow-md transition-all"
+                        >
+                            <div className="flex items-center justify-between gap-3.5">
+                                <div className="flex items-center gap-3.5 min-w-0">
+                                    <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-white/10 border border-white/15 p-1.5 shadow-inner">
+                                        <img
+                                            src="/images/features/snap-study-pack.svg"
+                                            alt="Snap to Study Pack"
+                                            className="h-full w-full object-contain rounded-xl"
+                                        />
+                                    </div>
+                                    <div className="space-y-1 min-w-0">
+                                        <span className="inline-flex items-center rounded-full bg-emerald-400/20 border border-emerald-300/35 px-2.5 py-0.5 text-xs font-bold text-emerald-200">
+                                            Snap to Study Pack • Vision &amp; Doc AI
+                                        </span>
+                                        <h2 className="text-base sm:text-lg font-extrabold text-white leading-snug">
+                                            Snap Any Handout → Notes, PDF, Slides &amp; MCQs
+                                        </h2>
+                                        <p className="text-sm text-teal-100/90">
+                                            Upload a photo, PDF, or Word handout to generate structured notes, slides, audio, and 20 practice MCQs.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <span className="shrink-0 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 px-3.5 py-2.5 text-sm font-extrabold shadow-xs">
+                                    Open →
+                                </span>
+                            </div>
+                        </Link>
 
                         {/* 2x2 Illustrated Clinical & Study Features Grid */}
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">

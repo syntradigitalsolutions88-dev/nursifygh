@@ -14,6 +14,7 @@ import StudyPlannerPage from "./pages/StudyPlannerPage"
 import CbtSimulatorPage from "./pages/CbtSimulatorPage"
 import TheoryPracticalPage from "./pages/TheoryPracticalPage"
 import AiTutorPage from "./pages/AiTutorPage"
+import StudyPackPage from "./pages/StudyPackPage"
 import AssignmentStudioPage from "./pages/AssignmentStudioPage"
 import AppContactPage from "./pages/AppContactPage"
 import AppHelpPage from "./pages/AppHelpPage"
@@ -128,6 +129,14 @@ export default function App() {
           <ProtectedRoute>
             <PaywallGate feature="AI Nursing Tutor" description="Clinical reasoning coaching, NANDA care plan guidance, and exam explanations.">
               <AiTutorPage />
+            </PaywallGate>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/study-pack" element={
+          <ProtectedRoute>
+            <PaywallGate feature="Snap to Study Pack" description="Convert lecture handouts, photos, and documents into structured study notes, PDFs, slides, and practice MCQs.">
+              <StudyPackPage />
             </PaywallGate>
           </ProtectedRoute>
         } />
