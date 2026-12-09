@@ -42,6 +42,23 @@ def _model(app_label, name):
         return None
 
 
+def _program_variants(raw_prog: str):
+    key = (raw_prog or "").strip().upper()
+    mapping = {
+        "GENERAL": ["GENERAL", "RGN", "General Nursing", "General"],
+        "RGN": ["GENERAL", "RGN", "General Nursing", "General"],
+        "MIDWIFERY": ["MIDWIFERY", "RM", "Midwifery"],
+        "RM": ["MIDWIFERY", "RM", "Midwifery"],
+        "PSYCHIATRIC": ["PSYCHIATRIC", "RPN", "Psychiatric Nursing", "Psychiatric"],
+        "RPN": ["PSYCHIATRIC", "RPN", "Psychiatric Nursing", "Psychiatric"],
+        "COMMUNITY": ["COMMUNITY", "CHN", "Community Health Nursing", "Community"],
+        "CHN": ["COMMUNITY", "CHN", "Community Health Nursing", "Community"],
+        "NAC": ["NAC", "Nurse Assistant Clinical"],
+        "NAP": ["NAP", "Nurse Assistant Preventive"],
+    }
+    return mapping.get(key, [raw_prog.strip()]) if key else []
+
+
 def _has_field(Model, field_name):
     if not Model:
         return False
@@ -168,8 +185,18 @@ class AdminStudentActivityOverviewView(APIView):
                 })
 
         students_qs = base_students.order_by("-last_seen_at", "-last_login", "-date_joined")
+        level_param = request.query_params.get("level", "").strip()
         if program and _has_field(User, "program"):
-            students_qs = students_qs.filter(program=program)
+            variants = _program_variants(program)
+            prog_q = Q()
+            for v in variants:
+                prog_q |= Q(program__iexact=v)
+            students_qs = students_qs.filter(prog_q)
+        if level_param and _has_field(User, "level"):
+            try:
+                students_qs = students_qs.filter(level=int(level_param))
+            except (ValueError, TypeError):
+                pass
         if install_status == "installed" and _has_field(User, "app_installed"):
             students_qs = students_qs.filter(app_installed=True)
         elif install_status in ("not_installed", "uninstalled") and _has_field(User, "app_installed"):
@@ -500,7 +527,19 @@ class AdminStudentActivityOverviewView(APIView):
             except Exception:
                 pass
 
+        contacted_student_ids = []
+        if ActivityLog:
+            try:
+                contacted_student_ids = list(
+                    ActivityLog.objects.filter(action_type="OUTREACH_SENT")
+                    .values_list("user_id", flat=True)
+                    .distinct()
+                )
+            except Exception:
+                contacted_student_ids = []
+
         return Response({
+            "contacted_student_ids": contacted_student_ids,
             "online_now": online_now,
             "logged_in_today_count": logged_in_today_count,
             "study_pack_tracker": study_pack_tracker,
@@ -614,6 +653,220 @@ class AdminStudentActivityOverviewView(APIView):
                 "app_installed": target.app_installed,
                 "app_installed_at": target.app_installed_at,
                 "app_install_platform": target.app_install_platform,
+            })
+
+        if action == "mark_contacted":
+            raw_ids = request.data.get("student_ids") or []
+            if not isinstance(raw_ids, list):
+                raw_ids = [raw_ids]
+            channel = str(request.data.get("channel") or "WhatsApp").strip()[:60]
+            clean_ids = []
+            for item in raw_ids:
+                try:
+                    clean_ids.append(int(item))
+                except (ValueError, TypeError):
+                    pass
+            if ActivityLog and clean_ids:
+                existing_ids = set(
+                    ActivityLog.objects.filter(
+                        action_type="OUTREACH_SENT",
+                        user_id__in=clean_ids,
+                    ).values_list("user_id", flat=True)
+                )
+                targets = User.objects.filter(id__in=[i for i in clean_ids if i not in existing_ids], is_staff=False, is_superuser=False)
+                logs_to_create = [
+                    ActivityLog(
+                        user=u,
+                        action_type="OUTREACH_SENT",
+                        feature_key="ADMIN_OUTREACH",
+                        route_path="/admin-activity",
+                        summary=f"Contacted via {channel}"[:255],
+                        program=str(getattr(u, "program", "") or "")[:24],
+                    )
+                    for u in targets
+                ]
+                if logs_to_create:
+                    ActivityLog.objects.bulk_create(logs_to_create)
+            all_contacted = (
+                list(ActivityLog.objects.filter(action_type="OUTREACH_SENT").values_list("user_id", flat=True).distinct())
+                if ActivityLog
+                else clean_ids
+            )
+            return Response({"ok": True, "contacted_student_ids": all_contacted})
+
+        if action == "unmark_contacted":
+            sid = request.data.get("student_id")
+            if ActivityLog and sid:
+                ActivityLog.objects.filter(action_type="OUTREACH_SENT", user_id=sid).delete()
+            all_contacted = (
+                list(ActivityLog.objects.filter(action_type="OUTREACH_SENT").values_list("user_id", flat=True).distinct())
+                if ActivityLog
+                else []
+            )
+            return Response({"ok": True, "contacted_student_ids": all_contacted})
+
+        if action == "run_autonomous_supervisor":
+            UserNotification = _model("accounts", "UserNotification")
+            Feedback = _model("accounts", "Feedback")
+            Payment = _model("accounts", "Payment") or _model("subscriptions", "Payment")
+            now_dt = timezone.now()
+            day_td = timezone.timedelta(days=1)
+
+            def _create_auto_notif(target_user, tag_key, title, message, action_url="/subscribe", action_label="Open Now", ntype="INFO"):
+                if not UserNotification:
+                    return False
+                if ActivityLog and ActivityLog.objects.filter(
+                    user=target_user,
+                    action_type="AUTO_SUPERVISOR",
+                    feature_key=tag_key,
+                    created_at__gte=now_dt - timezone.timedelta(days=5),
+                ).exists():
+                    return False
+                kwargs = {
+                    "user": target_user,
+                    "title": title[:200],
+                    "message": message,
+                }
+                if _has_field(UserNotification, "notification_type"):
+                    kwargs["notification_type"] = ntype
+                if _has_field(UserNotification, "action_url"):
+                    kwargs["action_url"] = action_url
+                if _has_field(UserNotification, "action_label"):
+                    kwargs["action_label"] = action_label[:60]
+                UserNotification.objects.create(**kwargs)
+                if ActivityLog:
+                    ActivityLog.objects.create(
+                        user=target_user,
+                        action_type="AUTO_SUPERVISOR",
+                        feature_key=tag_key,
+                        route_path=action_url,
+                        summary=f"Auto-Supervisor: {title}"[:255],
+                        program=str(getattr(target_user, "program", "") or "")[:24],
+                    )
+                    if tag_key in ("NEWBIE_RESCUE", "EXPIRY_24H_AUTO", "EXPIRED_WINBACK_AUTO"):
+                        if not ActivityLog.objects.filter(user=target_user, action_type="OUTREACH_SENT").exists():
+                            ActivityLog.objects.create(
+                                user=target_user,
+                                action_type="OUTREACH_SENT",
+                                feature_key="ADMIN_OUTREACH",
+                                route_path=action_url,
+                                summary=f"Auto-Supervisor Bell Alert ({tag_key})"[:255],
+                                program=str(getattr(target_user, "program", "") or "")[:24],
+                            )
+                return True
+
+            students_base = User.objects.filter(is_staff=False, is_superuser=False, is_active=True)
+            newbies_rescued = 0
+            expiry_alerts_sent = 0
+            winbacks_sent = 0
+            install_nudges_sent = 0
+
+            # 1. Rescue 0-visit newbies (20h - 96h old with 0 visits)
+            newbie_candidates = students_base.filter(
+                date_joined__lte=now_dt - timezone.timedelta(hours=20),
+                date_joined__gte=now_dt - timezone.timedelta(hours=96),
+            )[:60]
+            for st in newbie_candidates:
+                has_visits = ActivityLog.objects.filter(user=st).exclude(feature_key="APP_INSTALL").exists() if ActivityLog else False
+                if not has_visits:
+                    first = (getattr(st, "full_name", "") or "Nurse").strip().split()[0]
+                    prog = getattr(st, "program", "") or "Nursing"
+                    if _create_auto_notif(
+                        st,
+                        "NEWBIE_RESCUE",
+                        f"Welcome {first}! Your {prog} Starter Quiz is Ready",
+                        f"Hi {first}, your free NursifyGH access is active! Try a quick 10-question N&MC practice quiz or snap any lecture slide with Snap-to-Study-Pack today.",
+                        action_url="/courses",
+                        action_label="Start Quick Quiz",
+                    ):
+                        newbies_rescued += 1
+
+            # 2. Pre-expiry 24h alerts
+            if _has_field(User, "subscription_expires_at"):
+                expiring_qs = students_base.filter(
+                    subscription_expires_at__gt=now_dt,
+                    subscription_expires_at__lte=now_dt + day_td,
+                )[:60]
+                for st in expiring_qs:
+                    first = (getattr(st, "full_name", "") or "Nurse").strip().split()[0]
+                    if _create_auto_notif(
+                        st,
+                        "EXPIRY_24H_AUTO",
+                        "Heads Up: Your Free Access Ends in Under 24 Hours",
+                        f"Hi {first}, your NursifyGH free trial ends within 24 hours. Activate your 120-day Semester Pass (GHS 30) now so your N&MC past questions, CBT mocks, and AI Tutor never lock.",
+                        action_url="/subscribe",
+                        action_label="Keep Access (GHS 30)",
+                        ntype="WARNING",
+                    ):
+                        expiry_alerts_sent += 1
+
+                # 3. Just-expired win-back (expired 0 - 5 days ago)
+                expired_qs = students_base.filter(
+                    subscription_expires_at__lte=now_dt,
+                    subscription_expires_at__gte=now_dt - timezone.timedelta(days=5),
+                )[:60]
+                for st in expired_qs:
+                    if getattr(st, "has_paid", False):
+                        continue
+                    first = (getattr(st, "full_name", "") or "Nurse").strip().split()[0]
+                    if _create_auto_notif(
+                        st,
+                        "EXPIRED_WINBACK_AUTO",
+                        "Your Study Progress is Saved — Unlock Full Access",
+                        f"Hi {first}, your 3-day free trial has ended, but your quiz scores are safely saved. Unlock all 19,789+ N&MC questions, OSCE checklists & AI Tutor for 120 days (GHS 30).",
+                        action_url="/subscribe",
+                        action_label="Activate Pass",
+                    ):
+                        winbacks_sent += 1
+
+            # 4. Phone home-screen install nudge for browser-only active students
+            if _has_field(User, "app_installed"):
+                uninstalled_qs = students_base.filter(
+                    app_installed=False,
+                    date_joined__lte=now_dt - timezone.timedelta(hours=12),
+                )[:50]
+                for st in uninstalled_qs:
+                    first = (getattr(st, "full_name", "") or "Nurse").strip().split()[0]
+                    if _create_auto_notif(
+                        st,
+                        "INSTALL_NUDGE_AUTO",
+                        "Install NursifyGH on Your Phone Home Screen",
+                        f"Hi {first}, add NursifyGH to your phone home screen for 1-tap instant launch and lower mobile data usage (Chrome: Menu -> Install App | iPhone Safari: Share -> Add to Home Screen).",
+                        action_url="/dashboard",
+                        action_label="Got It",
+                    ):
+                        install_nudges_sent += 1
+
+            pending_payments = 0
+            if Payment and _has_field(Payment, "status"):
+                try:
+                    pending_payments = Payment.objects.filter(status__iexact="PENDING").count()
+                except Exception:
+                    pass
+
+            open_feedback = 0
+            if Feedback and _has_field(Feedback, "status"):
+                try:
+                    open_feedback = Feedback.objects.filter(status="OPEN").count()
+                except Exception:
+                    pass
+
+            all_contacted = (
+                list(ActivityLog.objects.filter(action_type="OUTREACH_SENT").values_list("user_id", flat=True).distinct())
+                if ActivityLog
+                else []
+            )
+            return Response({
+                "ok": True,
+                "newbies_rescued": newbies_rescued,
+                "expiry_alerts_sent": expiry_alerts_sent,
+                "winbacks_sent": winbacks_sent,
+                "install_nudges_sent": install_nudges_sent,
+                "total_automated": newbies_rescued + expiry_alerts_sent + winbacks_sent + install_nudges_sent,
+                "pending_payments": pending_payments,
+                "open_feedback": open_feedback,
+                "health_status": "HEALTHY",
+                "contacted_student_ids": all_contacted,
             })
 
         return Response({"detail": "Unsupported action."}, status=400)

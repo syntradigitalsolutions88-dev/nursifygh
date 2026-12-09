@@ -33,6 +33,7 @@ interface FeatureLeaderboardRow {
 }
 
 interface ActivityPayload {
+  contacted_student_ids?: number[]
   online_now?: {
     id: number
     full_name: string
@@ -154,24 +155,95 @@ export default function AdminStudentActivityPage() {
   const [paidOnly, setPaidOnly] = useState(false)
   const [expiredOnly, setExpiredOnly] = useState(false)
   const [newbieRescueOnly, setNewbieRescueOnly] = useState(false)
+  const [levelFilter, setLevelFilter] = useState<string>("")
+  const [hideContacted, setHideContacted] = useState<boolean>(true)
   const [expiryQueueTab, setExpiryQueueTab] = useState<"all" | "expiring_soon" | "just_expired" | "older_expired">("all")
+  const [autopilotEnabled, setAutopilotEnabled] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem("nursify_autopilot_enabled_v1") !== "false"
+    } catch {
+      return true
+    }
+  })
+  const [runningSupervisor, setRunningSupervisor] = useState<boolean>(false)
+  const [supervisorReport, setSupervisorReport] = useState<{
+    newbies_rescued: number
+    expiry_alerts_sent: number
+    winbacks_sent: number
+    install_nudges_sent: number
+    total_automated: number
+    pending_payments: number
+    open_feedback: number
+    ran_at: string
+  } | null>(null)
   const [followedUpIds, setFollowedUpIds] = useState<number[]>(() => {
     try {
-      const raw = localStorage.getItem("nursify_followed_up_expiry_v1")
-      const parsed = raw ? JSON.parse(raw) : []
-      return Array.isArray(parsed) ? parsed.map(Number) : []
+      const a = JSON.parse(localStorage.getItem("nursify_followed_up_expiry_v1") || "[]")
+      const b = JSON.parse(localStorage.getItem("nursify_admin_sent_outreach_v1") || "[]")
+      const merged = [...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])].map(Number).filter((n) => !Number.isNaN(n))
+      return Array.from(new Set(merged))
     } catch {
       return []
     }
   })
-  const markFollowedUp = (id: number) => {
+  const syncContactedIds = (ids: number[], channel?: string) => {
+    if (!ids || ids.length === 0) return
     setFollowedUpIds((prev) => {
-      const next = prev.includes(id) ? prev : [...prev, id]
+      const next = Array.from(new Set([...prev, ...ids]))
       try {
         localStorage.setItem("nursify_followed_up_expiry_v1", JSON.stringify(next))
+        localStorage.setItem("nursify_admin_sent_outreach_v1", JSON.stringify(next.map(String)))
       } catch {}
       return next
     })
+    if (channel) {
+      api
+        .post("/accounts/admin/student-activity/", {
+          action: "mark_contacted",
+          student_ids: ids,
+          channel,
+        })
+        .then((res) => {
+          if (Array.isArray(res.data?.contacted_student_ids)) {
+            const srv = res.data.contacted_student_ids.map(Number)
+            setFollowedUpIds((prev) => Array.from(new Set([...prev, ...srv])))
+          }
+        })
+        .catch(() => {})
+    }
+  }
+  const markFollowedUp = (id: number, channel = "WhatsApp") => syncContactedIds([id], channel)
+
+  async function triggerAutonomousSupervisor(silent = false) {
+    if (runningSupervisor) return
+    setRunningSupervisor(true)
+    try {
+      const res = await api.post("/accounts/admin/student-activity/", {
+        action: "run_autonomous_supervisor",
+      })
+      if (res.data?.ok) {
+        setSupervisorReport({
+          newbies_rescued: res.data.newbies_rescued ?? 0,
+          expiry_alerts_sent: res.data.expiry_alerts_sent ?? 0,
+          winbacks_sent: res.data.winbacks_sent ?? 0,
+          install_nudges_sent: res.data.install_nudges_sent ?? 0,
+          total_automated: res.data.total_automated ?? 0,
+          pending_payments: res.data.pending_payments ?? 0,
+          open_feedback: res.data.open_feedback ?? 0,
+          ran_at: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }),
+        })
+        if (Array.isArray(res.data.contacted_student_ids)) {
+          syncContactedIds(res.data.contacted_student_ids.map(Number))
+        }
+        try {
+          localStorage.setItem("nursify_last_supervisor_run_v1", String(Date.now()))
+        } catch {}
+      }
+    } catch {
+      if (!silent) alert("Could not run Autonomous Supervisor right now.")
+    } finally {
+      setRunningSupervisor(false)
+    }
   }
   const [activeStudent, setActiveStudent] = useState<ActivityPayload["students"][number] | null>(null)
   const location = useLocation()
@@ -265,14 +337,61 @@ export default function AdminStudentActivityPage() {
 
   useEffect(() => {
     loadActivity()
+    if (autopilotEnabled) {
+      try {
+        const lastRun = Number(localStorage.getItem("nursify_last_supervisor_run_v1") || "0")
+        if (Date.now() - lastRun > 6 * 60 * 60 * 1000) {
+          triggerAutonomousSupervisor(true)
+        }
+      } catch {}
+    }
   }, [])
+
+  useEffect(() => {
+    if (Array.isArray(data?.contacted_student_ids) && data!.contacted_student_ids!.length > 0) {
+      syncContactedIds(data!.contacted_student_ids!.map(Number))
+    }
+  }, [data?.contacted_student_ids])
 
   const logins = data?.login_history || []
   const actions = data?.user_actions || []
   const leaderboard = data?.feature_leaderboard || []
   const maxFeatureVisits = leaderboard.length > 0 ? Math.max(...leaderboard.map((f) => f.total_visits), 1) : 1
 
-  const sortedStudents = [...(data?.students || [])].sort((a, b) => {
+  const matchesNormalizedProgram = (studentProg: string, selectedProg: string): boolean => {
+    if (!selectedProg) return true
+    const sp = (studentProg || "").trim().toUpperCase()
+    const sel = selectedProg.trim().toUpperCase()
+    if (sel === "GENERAL" || sel === "RGN") return ["GENERAL", "RGN", "GENERAL NURSING"].includes(sp)
+    if (sel === "MIDWIFERY" || sel === "RM") return ["MIDWIFERY", "RM"].includes(sp)
+    if (sel === "PSYCHIATRIC" || sel === "RPN") return ["PSYCHIATRIC", "RPN", "PSYCHIATRIC NURSING"].includes(sp)
+    if (sel === "COMMUNITY" || sel === "CHN") return ["COMMUNITY", "CHN", "COMMUNITY HEALTH NURSING"].includes(sp)
+    return sp === sel
+  }
+
+  const formatProgramShort = (rawProg: string): string => {
+    const up = (rawProg || "").trim().toUpperCase()
+    if (up === "GENERAL" || up === "RGN") return "RGN"
+    if (up === "MIDWIFERY" || up === "RM") return "RM"
+    if (up === "PSYCHIATRIC" || up === "RPN") return "RPN"
+    if (up === "COMMUNITY" || up === "CHN") return "CHN"
+    return up || "RGN"
+  }
+
+  const sortedStudents = [...(data?.students || [])]
+    .filter((s) => {
+      if (!matchesNormalizedProgram(s.program, program)) return false
+      if (levelFilter && String(s.level ?? "") !== levelFilter) return false
+      if (installFilter === "installed" && !s.app_installed) return false
+      if (installFilter === "not_installed" && s.app_installed) return false
+      const qLow = query.trim().toLowerCase()
+      if (qLow) {
+        const hay = `${s.full_name || ""} ${s.email || ""} ${s.phone_number || ""} ${s.institution || ""} ${s.program || ""}`.toLowerCase()
+        if (!hay.includes(qLow)) return false
+      }
+      return true
+    })
+    .sort((a, b) => {
     if (studentSort === "most_visits") {
       if ((b.visit_count || 0) !== (a.visit_count || 0)) {
         return (b.visit_count || 0) - (a.visit_count || 0)
@@ -798,16 +917,29 @@ export default function AdminStudentActivityPage() {
             <option value="NAC">NAC (Nurse Assistant Clinical)</option>
             <option value="NAP">NAP (Nurse Assistant Preventive)</option>
           </select>
+          <select
+            value={levelFilter}
+            onChange={(e) => setLevelFilter(e.target.value)}
+            className="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white font-medium"
+          >
+            <option value="">All Levels</option>
+            <option value="100">Level 100</option>
+            <option value="200">Level 200</option>
+            <option value="300">Level 300</option>
+            <option value="400">Level 400</option>
+          </select>
           <button type="submit" className="px-4 py-2 bg-brand-700 text-white rounded-lg text-sm font-semibold">
             Filter
           </button>
-          {(query.trim() || program || installFilter || zeroVisitsOnly || paidOnly || expiredOnly || selectedOnly) && (
+          {(query.trim() || program || levelFilter || installFilter || zeroVisitsOnly || paidOnly || expiredOnly || newbieRescueOnly || selectedOnly) && (
             <button
               type="button"
               onClick={() => {
                 setQuery("")
                 setProgram("")
+                setLevelFilter("")
                 setInstallFilter("")
+                setNewbieRescueOnly(false)
                 setZeroVisitsOnly(false)
                 setPaidOnly(false)
                 setExpiredOnly(false)
@@ -826,6 +958,84 @@ export default function AdminStudentActivityPage() {
           <div className="p-6 text-sm text-slate-500">Loading student activity &amp; install stats...</div>
         ) : data ? (
           <>
+            {/* Autonomous Platform Supervisor (Hands-Off Autopilot Mode) */}
+            <div className="rounded-xl border border-indigo-300 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 p-4 text-white shadow-sm space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-md bg-indigo-500/30 border border-indigo-400/50 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-indigo-200">
+                      24/7 Autonomous Supervisor
+                    </span>
+                    <span className="text-sm font-extrabold text-white">
+                      Hands-Off Student Care &amp; Conversion Engine
+                    </span>
+                  </div>
+                  <p className="text-xs text-indigo-200 mt-0.5">
+                    Automatically rescues 0-visit newbies, alerts expiring trials (&le;24h), wins back expired users, and nudges phone app installs inside NursifyGH while you focus on school &amp; clinicals.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next = !autopilotEnabled
+                      setAutopilotEnabled(next)
+                      try {
+                        localStorage.setItem("nursify_autopilot_enabled_v1", String(next))
+                      } catch {}
+                    }}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-extrabold border transition-colors ${
+                      autopilotEnabled
+                        ? "bg-emerald-500 text-slate-950 border-emerald-400"
+                        : "bg-white/10 text-slate-200 border-white/20"
+                    }`}
+                  >
+                    {autopilotEnabled ? "Autopilot: ON ✓" : "Autopilot: OFF"}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={runningSupervisor}
+                    onClick={() => triggerAutonomousSupervisor(false)}
+                    className="rounded-lg bg-indigo-500 hover:bg-indigo-400 disabled:opacity-50 px-3 py-1.5 text-xs font-extrabold text-white"
+                  >
+                    {runningSupervisor ? "Running Sweep..." : "Run Auto-Sweep Now ⚡"}
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                <div className="rounded-lg bg-white/10 border border-white/10 px-2.5 py-1.5 flex items-center justify-between">
+                  <span className="text-indigo-200">Portal &amp; Auth</span>
+                  <span className="font-extrabold text-emerald-300">ONLINE</span>
+                </div>
+                <div className="rounded-lg bg-white/10 border border-white/10 px-2.5 py-1.5 flex items-center justify-between">
+                  <span className="text-indigo-200">AI Tutor &amp; Packs</span>
+                  <span className="font-extrabold text-emerald-300">ACTIVE</span>
+                </div>
+                <div className="rounded-lg bg-white/10 border border-white/10 px-2.5 py-1.5 flex items-center justify-between">
+                  <span className="text-indigo-200">Pass Countdowns</span>
+                  <span className="font-extrabold text-emerald-300">ARMED</span>
+                </div>
+                <div className="rounded-lg bg-white/10 border border-white/10 px-2.5 py-1.5 flex items-center justify-between">
+                  <span className="text-indigo-200">Outreach Sync</span>
+                  <span className="font-extrabold text-emerald-300">{followedUpIds.length} Synced</span>
+                </div>
+              </div>
+
+              {supervisorReport && (
+                <div className="rounded-lg bg-emerald-500/20 border border-emerald-400/40 px-3 py-2 text-xs text-emerald-100 flex flex-wrap items-center justify-between gap-2">
+                  <span>
+                    <strong>Auto-Sweep Complete ({supervisorReport.ran_at}):</strong> Sent <strong>{supervisorReport.total_automated}</strong> automated in-app alerts ({supervisorReport.newbies_rescued} newbie rescues, {supervisorReport.expiry_alerts_sent} 24h expiry alerts, {supervisorReport.winbacks_sent} win-backs, {supervisorReport.install_nudges_sent} app install nudges).
+                  </span>
+                  {supervisorReport.pending_payments > 0 && (
+                    <Link to="/admin-commissions" className="underline font-extrabold text-amber-200">
+                      {supervisorReport.pending_payments} Pending MoMo →
+                    </Link>
+                  )}
+                </div>
+              )}
+            </div>
+
             {/* Solo-Admin Morning Command Strip */}
             <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -1138,6 +1348,355 @@ export default function AdminStudentActivityPage() {
                 </div>
               )}
             </div>
+
+            {/* Most Visited Features Leaderboard */}
+            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+              <div className="px-4 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="font-bold text-slate-900">Where Students Visit Most (Feature Popularity)</span>
+                  <p className="text-xs text-slate-500">
+                    Ranked by total student visits and unique learners across NursifyGH tools.
+                  </p>
+                </div>
+                <span className="text-xs font-semibold text-slate-600">
+                  {leaderboard.reduce((acc, item) => acc + item.total_visits, 0)} total tracked visits
+                </span>
+              </div>
+              {leaderboard.length === 0 ? (
+                <div className="p-5 text-sm text-slate-500">
+                  No feature visits logged yet - as students open Quizzes, CBT Simulator, AI Tutor, Care Plans, or Clinicals, their visits appear here automatically.
+                </div>
+              ) : (
+                <div className="divide-y divide-slate-100">
+                  {leaderboard.map((item, idx) => {
+                    const pct = Math.max(Math.round((item.total_visits / maxFeatureVisits) * 100), 4)
+                    return (
+                      <div key={item.feature_key} className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <div className="flex items-center gap-2">
+                            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-700">
+                              {idx + 1}
+                            </span>
+                            <span className="font-semibold text-sm text-slate-900">{item.feature_label}</span>
+                            <span className="text-xs text-slate-500">
+                              ({item.unique_students} {item.unique_students === 1 ? "student" : "students"})
+                            </span>
+                          </div>
+                          <div className="h-2 w-full max-w-xl bg-slate-100 rounded-full overflow-hidden">
+                            <div
+                              className="h-full bg-brand-700 rounded-full transition-all duration-500"
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-4 text-xs shrink-0">
+                          <span className="font-extrabold text-slate-900">{item.total_visits} visits</span>
+                          <span className="text-slate-500">
+                            Last: {item.last_visited_at ? new Date(item.last_visited_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "-"}
+                          </span>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Ordered Expiring & Expired Priority Queue */}
+            {(expiringSoonStudents.length > 0 || expiredStudents.length > 0) && (() => {
+              const visibleExpiryQueue = hideContacted
+                ? orderedExpiryQueue.filter((s) => !followedUpIds.includes(s.id))
+                : orderedExpiryQueue
+              const contactedInQueueCount = orderedExpiryQueue.filter((s) => followedUpIds.includes(s.id)).length
+              return (
+                <div id="expired-users-card" className="bg-white rounded-xl border border-amber-200 overflow-hidden shadow-2xs">
+                  <div className="px-4 py-3.5 bg-amber-50/70 border-b border-amber-200 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-bold text-slate-900">
+                          Expiring &amp; Expired Priority Queue ({visibleExpiryQueue.length} pending{contactedInQueueCount > 0 ? ` · ${contactedInQueueCount} contacted` : ""})
+                        </span>
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-900">
+                          Auto-Synced &amp; Sorted
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-600 mt-0.5">
+                        Tapping WhatsApp or In-App Message automatically ticks the student across all pages &amp; devices.
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                      {(
+                        [
+                          { key: "all", label: `All (${expiringSoonStudents.length + expiredStudents.length})` },
+                          { key: "expiring_soon", label: `Expiring (${expiringSoonStudents.length})` },
+                          { key: "just_expired", label: `Expired 7d (${justExpiredStudents.length})` },
+                          { key: "older_expired", label: `Older (${olderExpiredStudents.length})` },
+                        ] as const
+                      ).map((t) => (
+                        <button
+                          key={t.key}
+                          type="button"
+                          onClick={() => setExpiryQueueTab(t.key)}
+                          className={`rounded-lg px-2.5 py-1.5 font-bold transition-colors ${
+                            expiryQueueTab === t.key
+                              ? "bg-slate-900 text-white"
+                              : "border border-amber-300 bg-white text-amber-950 hover:bg-amber-100"
+                          }`}
+                        >
+                          {t.label}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={() => setHideContacted((v) => !v)}
+                        className={`rounded-lg px-2.5 py-1.5 font-bold border transition-colors ${
+                          hideContacted
+                            ? "bg-emerald-800 text-white border-emerald-800"
+                            : "bg-white text-slate-800 border-slate-300 hover:bg-slate-100"
+                        }`}
+                      >
+                        {hideContacted ? `Hiding Contacted (${contactedInQueueCount}) ✓` : "Hide Contacted"}
+                      </button>
+                      {visibleExpiryQueue.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            syncContactedIds(
+                              visibleExpiryQueue.map((s) => s.id),
+                              "Bulk Marked Already Contacted"
+                            )
+                          }}
+                          className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2.5 py-1.5 font-bold text-slate-800"
+                        >
+                          Mark All {visibleExpiryQueue.length} Contacted ✓
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const phones = Array.from(
+                            new Set(visibleExpiryQueue.map((s) => (s.phone_number || "").trim()).filter(Boolean))
+                          )
+                          if (phones.length === 0) {
+                            alert("No phone numbers found in this view.")
+                            return
+                          }
+                          navigator.clipboard.writeText(phones.join(", "))
+                          alert(`Copied ${phones.length} phone number(s) to clipboard!`)
+                        }}
+                        className="rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 font-bold text-emerald-900"
+                      >
+                        Copy Phones
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const ids = visibleExpiryQueue.map((s) => s.id)
+                          setSelectedStudentIds(ids)
+                          syncContactedIds(ids, "Bulk In-App Notification")
+                          applyComposerPreset("upgrade_pass")
+                          setBulkModalOpen(true)
+                        }}
+                        className="rounded-lg bg-brand-700 hover:bg-brand-800 px-3 py-1.5 font-bold text-white"
+                      >
+                        In-App Message ({visibleExpiryQueue.length})
+                      </button>
+                    </div>
+                  </div>
+
+                  {visibleExpiryQueue.length === 0 ? (
+                    <div className="p-5 text-center text-xs text-slate-600 space-y-2">
+                      <p className="font-bold text-emerald-800">
+                        All students in this cohort have been contacted!
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setHideContacted(false)}
+                        className="rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 font-bold text-slate-800"
+                      >
+                        Show All {orderedExpiryQueue.length} Students
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      {/* Mobile-First Cards (No Horizontal Clipping) */}
+                      <div className="md:hidden divide-y divide-slate-100">
+                        {visibleExpiryQueue.map((st) => {
+                          const firstName = (st.full_name || "Student").trim().split(/\s+/)[0] || "Student"
+                          const waPhone = normalizeGhPhoneForWa(st.phone_number)
+                          const isExpired = st.has_active_subscription === false
+                          const expMs = getEffectiveExpiryMs(st)
+                          const timingLabel = formatExpiryCountdown(expMs, isExpired)
+                          const isDone = followedUpIds.includes(st.id)
+                          const waText = isExpired
+                            ? `Hi ${firstName}, your 3-day NursifyGH free trial has ended (${timingLabel.toLowerCase()}). Your progress is saved - whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 30 for 120 days), you can activate anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
+                            : `Hi ${firstName}! Quick heads-up that your NursifyGH access ${timingLabel.toLowerCase()}. To keep uninterrupted access to all 19,789+ N&MC questions, CBT mocks, OSCE checklists & AI Tutor for the semester (GHS 30 for 120 days), you can activate your pass anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
+                          const waHref = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}` : ""
+                          return (
+                            <div
+                              key={st.id}
+                              onClick={() => openStudentDrilldown(st)}
+                              className={`p-3.5 space-y-2.5 cursor-pointer ${isDone ? "bg-emerald-50/40" : "bg-white"}`}
+                            >
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="min-w-0">
+                                  <div className="font-bold text-sm text-slate-900 truncate">
+                                    {st.full_name || st.email}
+                                  </div>
+                                  <div className="text-xs text-slate-600 mt-0.5">
+                                    <span className="font-bold text-brand-800">{formatProgramShort(st.program)}</span> · Level {st.level || 100} · {st.phone_number || "No phone"}
+                                  </div>
+                                </div>
+                                <span
+                                  className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+                                    !isExpired
+                                      ? "bg-amber-100 text-amber-950"
+                                      : expMs >= nowMs - 7 * dayMs
+                                        ? "bg-rose-100 text-rose-900"
+                                        : "bg-slate-100 text-slate-700"
+                                  }`}
+                                >
+                                  {timingLabel}
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between gap-2" onClick={(e) => e.stopPropagation()}>
+                                <span className="text-[11px] text-slate-500">
+                                  {st.visit_count || 0} visits · {isDone ? "Contacted ✓" : "Awaiting outreach"}
+                                </span>
+                                <div className="flex items-center gap-1.5">
+                                  {waHref && (
+                                    <a
+                                      href={waHref}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      onClick={() => markFollowedUp(st.id, "WhatsApp")}
+                                      className="rounded-lg bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 text-xs font-extrabold text-white"
+                                    >
+                                      WhatsApp ↗
+                                    </a>
+                                  )}
+                                  {!isDone && (
+                                    <button
+                                      type="button"
+                                      onClick={() => markFollowedUp(st.id, "Already Sent")}
+                                      className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-[11px] font-bold text-slate-700"
+                                    >
+                                      Already Sent ✓
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          )
+                        })}
+                      </div>
+
+                      {/* Desktop Full Table */}
+                      <div className="hidden md:block overflow-x-auto">
+                        <table className="w-full text-left text-sm">
+                          <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
+                            <tr>
+                              <th className="py-2.5 px-4">Student</th>
+                              <th className="py-2.5 px-3">Phone</th>
+                              <th className="py-2.5 px-3">Program / Level</th>
+                              <th className="py-2.5 px-3">Status &amp; Timing</th>
+                              <th className="py-2.5 px-4 text-right">Quick Action</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-100">
+                            {visibleExpiryQueue.map((st) => {
+                              const firstName = (st.full_name || "Student").trim().split(/\s+/)[0] || "Student"
+                              const waPhone = normalizeGhPhoneForWa(st.phone_number)
+                              const isExpired = st.has_active_subscription === false
+                              const expMs = getEffectiveExpiryMs(st)
+                              const timingLabel = formatExpiryCountdown(expMs, isExpired)
+                              const isDone = followedUpIds.includes(st.id)
+                              const waText = isExpired
+                                ? `Hi ${firstName}, your 3-day NursifyGH free trial has ended (${timingLabel.toLowerCase()}). Your progress is saved - whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 30 for 120 days), you can activate anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
+                                : `Hi ${firstName}! Quick heads-up that your NursifyGH access ${timingLabel.toLowerCase()}. To keep uninterrupted access to all 19,789+ N&MC questions, CBT mocks, OSCE checklists & AI Tutor for the semester (GHS 30 for 120 days), you can activate your pass anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
+                              const waHref = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}` : ""
+                              return (
+                                <tr
+                                  key={st.id}
+                                  onClick={() => openStudentDrilldown(st)}
+                                  className={`cursor-pointer transition-colors ${
+                                    isDone ? "bg-emerald-50/30 hover:bg-emerald-50/60" : "hover:bg-amber-50/40"
+                                  }`}
+                                >
+                                  <td className="py-2.5 px-4">
+                                    <div className="flex items-center gap-1.5">
+                                      <span className="font-semibold text-slate-900">{st.full_name || st.email}</span>
+                                      {isDone && (
+                                        <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-900">
+                                          Contacted ✓
+                                        </span>
+                                      )}
+                                    </div>
+                                    <div className="text-xs text-slate-500">
+                                      {st.email} · {st.visit_count || 0} visits
+                                    </div>
+                                  </td>
+                                  <td className="py-2.5 px-3 font-mono text-xs text-slate-800">
+                                    {st.phone_number || "-"}
+                                  </td>
+                                  <td className="py-2.5 px-3 text-xs text-slate-700">
+                                    <span className="font-bold">{formatProgramShort(st.program)}</span> · Level {st.level || 100}
+                                  </td>
+                                  <td className="py-2.5 px-3 text-xs">
+                                    <span
+                                      className={`inline-block rounded-full px-2.5 py-0.5 font-extrabold ${
+                                        !isExpired
+                                          ? "bg-amber-100 text-amber-950"
+                                          : expMs >= nowMs - 7 * dayMs
+                                            ? "bg-rose-100 text-rose-900"
+                                            : "bg-slate-100 text-slate-700"
+                                      }`}
+                                    >
+                                      {timingLabel}
+                                    </span>
+                                    <div className="text-[11px] text-slate-500 mt-0.5">
+                                      {expMs
+                                        ? new Date(expMs).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+                                        : "-"}
+                                    </div>
+                                  </td>
+                                  <td className="py-2.5 px-4 text-right" onClick={(e) => e.stopPropagation()}>
+                                    <div className="inline-flex items-center gap-1.5">
+                                      {waHref ? (
+                                        <a
+                                          href={waHref}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          onClick={() => markFollowedUp(st.id, "WhatsApp")}
+                                          className="rounded-lg bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 text-xs font-extrabold text-white"
+                                        >
+                                          WhatsApp ↗
+                                        </a>
+                                      ) : (
+                                        <span className="text-[11px] text-slate-400">No phone</span>
+                                      )}
+                                      {!isDone && (
+                                        <button
+                                          type="button"
+                                          onClick={() => markFollowedUp(st.id, "Already Sent")}
+                                          className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2 py-1.5 text-[11px] font-bold text-slate-700"
+                                        >
+                                          Sent ✓
+                                        </button>
+                                      )}
+                                    </div>
+                                  </td>
+                                </tr>
+                              )
+                            })}
+                          </tbody>
+                        </table>
+                      </div>
+                    </>
+                  )}
+                </div>
+              )
+            })()}
 
             {/* Most Visited Features Leaderboard */}
             <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">

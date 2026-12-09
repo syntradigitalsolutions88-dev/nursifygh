@@ -298,6 +298,19 @@ export default function AdminCommissionsPage() {
     const authUser = user as (typeof user & { id?: number; is_staff?: boolean; is_superuser?: boolean }) | null
     const isStaff = Boolean(authUser?.is_staff || authUser?.is_superuser)
 
+    useEffect(() => {
+        if (!isStaff) return
+        api
+            .get("/accounts/admin/student-activity/")
+            .then((res) => {
+                if (Array.isArray(res.data?.contacted_student_ids)) {
+                    const srv = res.data.contacted_student_ids.map(String)
+                    setSentUserIds((prev) => Array.from(new Set([...prev, ...srv])))
+                }
+            })
+            .catch(() => {})
+    }, [isStaff])
+
     const { data, isLoading, isError, refetch } = useQuery<AdminOverviewResponse>({
         queryKey: ["admin-commissions-overview"],
         queryFn: async () => {
@@ -1896,7 +1909,17 @@ export default function AdminCommissionsPage() {
                                     if (manualGroupFilter === "ambassadors" && !isAmbassadorUser(u)) return false
                                     if (manualGroupFilter === "not_installed" && (u.is_staff || u.app_installed)) return false
                                     if (manualGroupFilter === "installed" && (u.is_staff || !u.app_installed)) return false
-                                    if (manualProgramFilter !== "all" && String(u.program || "").toUpperCase() !== manualProgramFilter) return false
+                                    if (manualProgramFilter !== "all") {
+                                        const up = String(u.program || "").trim().toUpperCase()
+                                        const sel = manualProgramFilter.toUpperCase()
+                                        const matchesProg =
+                                            sel === "GENERAL" ? ["GENERAL", "RGN", "GENERAL NURSING"].includes(up)
+                                            : sel === "MIDWIFERY" ? ["MIDWIFERY", "RM"].includes(up)
+                                            : sel === "PSYCHIATRIC" ? ["PSYCHIATRIC", "RPN", "PSYCHIATRIC NURSING"].includes(up)
+                                            : sel === "COMMUNITY" ? ["COMMUNITY", "CHN", "COMMUNITY HEALTH NURSING"].includes(up)
+                                            : up === sel
+                                        if (!matchesProg) return false
+                                    }
                                     if (manualLevelFilter !== "all" && String(u.level ?? "") !== manualLevelFilter) return false
                                     if (manualInstitutionFilter !== "all" && (u.institution || "").trim() !== manualInstitutionFilter) return false
                                     if (manualUnsentOnly && sentUserIds.includes(String(u.id))) return false
@@ -2275,6 +2298,24 @@ export default function AdminCommissionsPage() {
                                                             Clear Sent ({sentUserIds.length})
                                                         </button>
                                                     )}
+                                                    {unsentInFiltered.length > 0 && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                                const idsToMark = unsentInFiltered.map((u) => Number(u.id)).filter((n) => !Number.isNaN(n))
+                                                                setSentUserIds((prev) => Array.from(new Set([...prev, ...idsToMark.map(String)])))
+                                                                api.post("/accounts/admin/student-activity/", {
+                                                                    action: "mark_contacted",
+                                                                    student_ids: idsToMark,
+                                                                    channel: "Bulk Marked in Outreach",
+                                                                }).catch(() => {})
+                                                                setManualCopiedNote(`Marked ${idsToMark.length} student(s) as already contacted across all pages!`)
+                                                            }}
+                                                            className="rounded-lg border border-emerald-300 bg-emerald-50 px-2 py-1 text-[10px] font-extrabold text-emerald-900 hover:bg-emerald-100"
+                                                        >
+                                                            Mark {unsentInFiltered.length} Already Sent ✓
+                                                        </button>
+                                                    )}
                                                     <button
                                                         type="button"
                                                         disabled={unsentInFiltered.length === 0}
@@ -2411,8 +2452,14 @@ export default function AdminCommissionsPage() {
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 onClick={() => {
-                                                    if (selectedUser && !sentUserIds.includes(String(selectedUser.id))) {
-                                                        setSentUserIds((prev) => [...prev, String(selectedUser.id)])
+                                                    if (selectedUser) {
+                                                        const sid = String(selectedUser.id)
+                                                        if (!sentUserIds.includes(sid)) setSentUserIds((prev) => [...prev, sid])
+                                                        api.post("/accounts/admin/student-activity/", {
+                                                            action: "mark_contacted",
+                                                            student_ids: [Number(selectedUser.id)],
+                                                            channel: "WhatsApp Outreach",
+                                                        }).catch(() => {})
                                                     }
                                                 }}
                                                 className="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white hover:bg-emerald-700"
