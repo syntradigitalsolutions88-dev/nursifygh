@@ -16,8 +16,9 @@ import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
 import { loadFlashcardDeck } from "../utils/flashcardDeck"
 import { listOfflinePacks } from "../utils/offlineExamPack"
 import HomeBlitzCard from "../components/HomeBlitzCard"
+import VibeHubTab from "../components/VibeHubTab"
 
-type DashboardTab = "overview" | "courses" | "recall" | "studio"
+type DashboardTab = "overview" | "courses" | "recall" | "studio" | "vibe"
 
 function getGreeting(): string {
     const hour = new Date().getHours()
@@ -504,7 +505,7 @@ export default function DashboardPage() {
                 {/* 4-Tab Dashboard Workspace Menu */}
                 <nav
                     aria-label="Dashboard workspace menu"
-                    className="grid grid-cols-4 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-2xs"
+                    className="grid grid-cols-5 gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 shadow-2xs"
                 >
                     {[
                         { id: "overview", label: "Overview" },
@@ -522,6 +523,10 @@ export default function DashboardPage() {
                             id: "studio",
                             label: "Studio",
                             badge: offlineCount > 0 ? String(offlineCount) : undefined,
+                        },
+                        {
+                            id: "vibe",
+                            label: "Vibe Hub ✨",
                         },
                     ].map((tab) => {
                         const isActive = activeTab === tab.id
@@ -1123,6 +1128,17 @@ export default function DashboardPage() {
                         {studioSubTab === "campus" && <CampusStudyPulse />}
                         {studioSubTab === "exam" && <ExamCountdown />}
                     </div>
+                )}
+
+                {/* =========================================================
+                    TAB 5: CAMPUS VIBE HUB (Moods, Spin, Status Card & Gist Wall)
+                ========================================================= */}
+                {activeTab === "vibe" && (
+                    <VibeHubTab
+                        user={user}
+                        programCode={getProgramCode(user.program || "")}
+                        formatProgramLabel={formatProgram}
+                    />
                 )}
             </div>
 

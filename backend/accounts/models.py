@@ -469,3 +469,42 @@ class UserActivityLog(models.Model):
         ordering = ["-created_at"]
         verbose_name = "User Activity Log"
         verbose_name_plural = "User Activity Logs"
+
+
+class VibePost(models.Model):
+    """Campus confessions, ward gist, and motivational posts for the Nursify Vibe Hub."""
+
+    CATEGORY_CHOICES = [
+        ("WARD_GIST", "Ward Gist"),
+        ("CONFESSION", "Confession"),
+        ("MOTIVATION", "Motivation"),
+        ("HOSTEL_LIFE", "Hostel & Campus"),
+    ]
+
+    user = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.CASCADE,
+        related_name="vibe_posts",
+    )
+    category = models.CharField(max_length=24, choices=CATEGORY_CHOICES, default="WARD_GIST", db_index=True)
+    body = models.CharField(max_length=320)
+    is_anonymous = models.BooleanField(default=True)
+    program = models.CharField(max_length=24, blank=True, default="")
+    level = models.PositiveSmallIntegerField(default=100)
+
+    laugh_count = models.PositiveIntegerField(default=0)
+    heart_count = models.PositiveIntegerField(default=0)
+    pray_count = models.PositiveIntegerField(default=0)
+    fire_count = models.PositiveIntegerField(default=0)
+    report_count = models.PositiveIntegerField(default=0)
+    is_hidden = models.BooleanField(default=False, db_index=True)
+
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Campus Vibe Post"
+        verbose_name_plural = "Campus Vibe Posts"
+
+    def __str__(self):
+        return f"[{self.category}] {self.body[:50]}"

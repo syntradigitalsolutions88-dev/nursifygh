@@ -1,4 +1,5 @@
 from .activity_tracker_view import AdminStudentActivityOverviewView, AutonomousHeartbeatView, TelemetryEventView
+from .vibe_hub_view import VibeHubFeedView, VibePostReactView
 """URL configuration for the accounts app."""
 
 from django.urls import path
@@ -40,6 +41,8 @@ urlpatterns = [
     path("admin/student-activity/", AdminStudentActivityOverviewView.as_view(), name="admin-student-activity"),
     path("telemetry/event/", TelemetryEventView.as_view(), name="telemetry-event"),
     path("autopilot-heartbeat/", AutonomousHeartbeatView.as_view(), name="autopilot-heartbeat"),
+    path("vibe-hub/", VibeHubFeedView.as_view(), name="vibe-hub"),
+    path("vibe-hub/<int:post_id>/react/", VibePostReactView.as_view(), name="vibe-hub-react"),
     path("register/", RegisterView.as_view(), name="register"),
     path("login/", LoginView.as_view(), name="login"),
     path("token/refresh/", TokenRefreshView.as_view(), name="token-refresh"),
