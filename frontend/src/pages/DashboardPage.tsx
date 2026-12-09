@@ -313,20 +313,7 @@ export default function DashboardPage() {
                                     </p>
                                 </div>
                             </button>
-                            <Link
-                                to="/leaderboard?blitz=1"
-                                className="group flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 hover:bg-white/15 p-2.5 transition-all"
-                            >
-                                <img
-                                    src="/images/features/inter-school-cup.svg"
-                                    alt="Inter-School League"
-                                    className="h-11 w-11 rounded-xl shrink-0 shadow-md ring-1 ring-white/15 group-hover:scale-105 transition-transform"
-                                />
-                                <div className="min-w-0 flex-1">
-                                    <p className="text-xs font-extrabold text-white truncate">Inter-School Cup</p>
-                                    <p className="text-[11px] font-bold text-emerald-300 mt-0.5">Represent School →</p>
-                                </div>
-                            </Link>
+                            
                         </div>
 
                         {/* Performance Metrics Bar */}
@@ -746,14 +733,14 @@ export default function DashboardPage() {
                                     <div className="min-w-0">
                                         <div className="flex flex-wrap items-center gap-2">
                                             <span className="rounded-full bg-amber-400/20 border border-amber-300/40 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-200">
-                                                Live Arena · Cohort Ranks · Friday Blitz
+                                                Live Arena · Cohort Ranks
                                             </span>
                                         </div>
                                         <h3 className="text-base sm:text-lg font-extrabold text-white mt-1">
                                             Student Leaderboard
                                         </h3>
                                         <p className="text-xs sm:text-sm text-teal-100/90 mt-0.5 leading-relaxed">
-                                            Compete in Live AI Quiz Arena, check your cohort rank &amp; average score, and join Friday NMC Blitz challenges.
+                                            Compete in Live AI Quiz Arena and check your cohort rank &amp; average score.
                                         </p>
                                     </div>
                                 </div>
@@ -947,18 +934,51 @@ export default function DashboardPage() {
                             </div>
                         )}
 
-                        <div className="rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-white flex items-center justify-between gap-2">
-                            <div className="min-w-0">
-                                <span className="text-xs sm:text-sm font-black text-white">Nursify Vibe Hub</span>
-                                <span className="hidden sm:inline text-xs text-slate-400"> • Inter-School Wars, Study Blitz, Wall &amp; Allowance</span>
+                        <div
+                            onClick={() => navigate("/vibe-hub")}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") navigate("/vibe-hub")
+                            }}
+                            className="group cursor-pointer overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-white shadow-sm hover:border-teal-400/60 transition-all grid grid-cols-1 sm:grid-cols-12"
+                        >
+                            <div className="sm:col-span-5 relative h-36 sm:h-full min-h-[132px] overflow-hidden bg-slate-900">
+                                <img
+                                    src="/images/features/vibe-hub-fun.jpg"
+                                    onError={(e) => {
+                                        const img = e.currentTarget
+                                        if (!img.dataset.fallback) {
+                                            img.dataset.fallback = "1"
+                                            img.src = "/images/features/inter-school-cup.svg"
+                                            img.className = "h-full w-full object-contain p-4"
+                                        }
+                                    }}
+                                    alt="Students celebrating together in Nursify Vibe Hub"
+                                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                />
+                                <span className="absolute top-2.5 left-2.5 rounded-full bg-slate-950/80 backdrop-blur-xs border border-teal-400/40 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-300">
+                                    Campus Lounge
+                                </span>
                             </div>
-                            <button
-                                type="button"
-                                onClick={() => navigate("/vibe-hub")}
-                                className="shrink-0 rounded-lg bg-teal-400 hover:bg-teal-300 text-slate-950 font-black text-xs px-3 py-1.5 transition-colors"
-                            >
-                                Enter Lounge →
-                            </button>
+                            <div className="sm:col-span-7 p-4 flex flex-col justify-between gap-3">
+                                <div className="space-y-1">
+                                    <div className="text-base sm:text-lg font-black tracking-tight text-white">
+                                        Nursify Vibe Hub
+                                    </div>
+                                    <p className="text-xs text-slate-300 leading-relaxed">
+                                        Friday N&amp;MC Blitz, 2–4P Duels, Inter-School Wars, Tertiary Games, Campus Wall, Daily Spin &amp; Allowance Tracker.
+                                    </p>
+                                </div>
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="text-[11px] font-bold text-teal-300">
+                                        All Programs &amp; Levels
+                                    </span>
+                                    <span className="rounded-xl bg-teal-400 group-hover:bg-teal-300 text-slate-950 font-black text-xs px-3.5 py-2 transition-colors">
+                                        Enter Vibe Hub →
+                                    </span>
+                                </div>
+                            </div>
                         </div>
                         <WhatsAppCommunityBanner compact showWelcomeModal />
 

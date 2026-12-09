@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import api from "../api/client"
 import WhatsAppCommunityBanner from "./WhatsAppCommunityBanner"
 import CampusStudyPulse from "./CampusStudyPulse"
+import FridayNmcBlitz from "./FridayNmcBlitz"
 
 interface VibePostItem {
   id: number
@@ -35,7 +36,7 @@ interface VibeHubTabProps {
   onBackToDashboard?: () => void
 }
 
-type VibeSection = "hub" | "games" | "wall" | "wars" | "roster"
+type VibeSection = "blitz" | "wars" | "games" | "wall" | "hub" | "roster"
 
 const MOOD_OPTIONS = [
   {
@@ -116,7 +117,7 @@ export default function VibeHubTab({
   onJumpToCourses,
   onBackToDashboard,
 }: VibeHubTabProps) {
-  const [section, setSection] = useState<VibeSection>("hub")
+  const [section, setSection] = useState<VibeSection>("blitz")
   const [posts, setPosts] = useState<VibePostItem[]>([])
   const [loading, setLoading] = useState<boolean>(true)
   const [sortMode, setSortMode] = useState<"recent" | "trending">("recent")
@@ -478,8 +479,9 @@ export default function VibeHubTab({
           </div>
         </div>
 
-        <div className="grid grid-cols-5 gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
           {[
+            { id: "blitz", label: "⚡ Blitz" },
             { id: "wars", label: "Wars" },
             { id: "games", label: "Games" },
             { id: "wall", label: `Wall (${filteredPosts.length})` },
@@ -502,6 +504,13 @@ export default function VibeHubTab({
           })}
         </div>
       </div>
+
+      {/* Headline Arena: Friday N&MC Blitz & 2-4 Player Duels */}
+      {section === "blitz" && (
+        <div className="space-y-3">
+          <FridayNmcBlitz />
+        </div>
+      )}
 
       {/* Space 1: Daily Check-In Spin, Campus Artwork & Status Card */}
       {section === "hub" && (
