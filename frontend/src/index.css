@@ -271,3 +271,10 @@ body.nursify-dark select {
   color: #f8fafc !important;
   border-color: #334155 !important;
 }
+
+/* Mobile typography & card balance */
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+  }
+}
