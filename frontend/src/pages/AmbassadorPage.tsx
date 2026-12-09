@@ -268,14 +268,15 @@ export default function AmbassadorPage() {
     if ((stats.confirmed_referrals ?? 0) >= 10) badge = { title: "Campus Legend", color: "text-amber-900 bg-amber-50 border-amber-300" }
 
     async function sharePromoMessage(text: string) {
-        if (typeof navigator !== "undefined" && typeof navigator.share === "function" && referralLink) {
+        if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
             try {
-                await navigator.share({
-                    title: "NursifyGH - Nursing & Midwifery Exam Prep",
-                    text,
-                    url: referralLink,
-                })
-                return
+                const res = await fetch("/og-preview.jpg")
+                const blob = await res.blob()
+                const file = new File([blob], "NursifyGH.jpg", { type: "image/jpeg" })
+                if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
+                    await navigator.share({ files: [file], text })
+                    return
+                }
             } catch (err) {
                 if ((err as { name?: string })?.name === "AbortError") return
             }
