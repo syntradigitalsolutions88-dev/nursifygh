@@ -672,31 +672,36 @@ export default function DashboardPage() {
                                     setActiveTab("studio")
                                     setStudioSubTab("audio")
                                 }}
-                                className="text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-4 shadow-2xs transition-all flex flex-col justify-between gap-3"
+                                className="col-span-2 text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-3.5 sm:p-4 shadow-2xs transition-all flex items-center justify-between gap-3"
                             >
-                                <div className="flex items-center justify-between gap-2">
-                                    <div className="h-11 w-11 rounded-xl bg-teal-50 border border-teal-200/80 p-1.5 flex items-center justify-center shrink-0">
+                                <div className="flex items-center gap-3 min-w-0">
+                                    <div className="h-12 w-16 rounded-xl bg-teal-50 border border-teal-200/80 overflow-hidden shrink-0">
                                         <img
                                             src="/images/features/ward-audio.jpg"
                                             onError={(e) => { e.currentTarget.src = "/images/features/courses.svg" }}
                                             alt="Ward Walk Audio"
-                                            className="h-full w-full object-cover rounded-lg"
+                                            className="h-full w-full object-cover"
                                         />
                                     </div>
-                                    {offlineCount > 0 && (
-                                        <span className="rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-xs font-bold text-teal-800 tabular-nums">
-                                            {offlineCount} saved
-                                        </span>
-                                    )}
+                                    <div className="min-w-0">
+                                        <div className="flex items-center gap-2">
+                                            <p className="text-base font-bold text-slate-900">
+                                                Ward Audio
+                                            </p>
+                                            {offlineCount > 0 && (
+                                                <span className="rounded-full bg-teal-50 border border-teal-200 px-2 py-0.5 text-[11px] font-bold text-teal-800 tabular-nums">
+                                                    {offlineCount} saved
+                                                </span>
+                                            )}
+                                        </div>
+                                        <p className="text-xs sm:text-sm text-slate-600 truncate">
+                                            Hands-free audio revision on your walk to ward or class
+                                        </p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <p className="text-base font-bold text-slate-900">
-                                        Ward Audio
-                                    </p>
-                                    <p className="text-sm font-semibold text-teal-700 mt-0.5">
-                                        Listen hands-free →
-                                    </p>
-                                </div>
+                                <span className="shrink-0 text-xs sm:text-sm font-bold text-teal-700">
+                                    Listen →
+                                </span>
                             </button>
 
                             
@@ -753,12 +758,7 @@ export default function DashboardPage() {
                                     >
                                         Open Leaderboard →
                                     </Link>
-                                    <Link
-                                        to="/leaderboard?blitz=1"
-                                        className="rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold px-3 py-2.5 text-xs sm:text-sm transition-colors whitespace-nowrap"
-                                    >
-                                        Friday Blitz
-                                    </Link>
+                                    
                                 </div>
                             </div>
                         </div>
