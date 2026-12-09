@@ -70,10 +70,10 @@ const MOOD_OPTIONS = [
 ]
 
 const QUICK_STARTERS = [
-  "Early morning ward handover goes much smoother when notes are ready.",
-  "Remembering why we chose this profession helps on long clinical weeks.",
-  "Balancing hostel meals, transport, and study hours takes real planning.",
-  "Appreciation to classmates sharing notes and encouraging one another.",
+  { label: "Handover Gist", text: "Early morning ward handover goes much smoother when notes are ready." },
+  { label: "Clinical Why", text: "Remembering why we chose this profession helps on long clinical weeks." },
+  { label: "Hostel & Meals", text: "Balancing hostel meals, transport, and study hours takes real planning." },
+  { label: "Class Shoutout", text: "Appreciation to classmates sharing notes and encouraging one another." },
 ]
 
 
@@ -297,6 +297,16 @@ export default function VibeHubTab({
       setFeedbackMsg(err?.response?.data?.detail || "Could not post right now.")
     } finally {
       setSubmittingPost(false)
+    }
+  }
+
+  async function handleDeletePost(postId: number) {
+    try {
+      await api.delete(`/accounts/vibe-hub/${postId}/`)
+      setPosts((prev) => prev.filter((p) => p.id !== postId))
+      setFeedbackMsg("Post removed.")
+    } catch {
+      setFeedbackMsg("Could not delete post right now.")
     }
   }
 
@@ -627,15 +637,15 @@ export default function VibeHubTab({
               </label>
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="grid grid-cols-2 gap-1.5">
               {QUICK_STARTERS.map((s) => (
                 <button
-                  key={s}
+                  key={s.label}
                   type="button"
-                  onClick={() => setNewBody(s)}
-                  className="rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 text-left truncate max-w-full"
+                  onClick={() => setNewBody(s.text)}
+                  className="rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2.5 py-1.5 text-[11px] font-bold text-slate-700 text-left truncate"
                 >
-                  Use prompt: {s}
+                  + {s.label}
                 </button>
               ))}
             </div>
@@ -768,14 +778,25 @@ export default function VibeHubTab({
                           {p.category.replace("_", " ")}
                         </span>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => handleReact(p.id, "report")}
-                        title="Flag post"
-                        className="text-[11px] text-slate-400 hover:text-rose-600"
-                      >
-                        Flag
-                      </button>
+                      <div className="flex items-center gap-2">
+                        {p.is_mine && (
+                          <button
+                            type="button"
+                            onClick={() => handleDeletePost(p.id)}
+                            className="text-[11px] font-semibold text-slate-500 hover:text-rose-600"
+                          >
+                            Delete
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleReact(p.id, "report")}
+                          title="Flag post"
+                          className="text-[11px] text-slate-400 hover:text-rose-600"
+                        >
+                          Flag
+                        </button>
+                      </div>
                     </div>
 
                     <p className="text-sm text-slate-900 leading-relaxed">{p.body}</p>
