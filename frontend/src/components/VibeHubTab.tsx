@@ -697,7 +697,7 @@ export default function VibeHubTab({
                   onClick={() => setVibeTheme(th)}
                   className={`rounded-full px-2.5 py-1 text-[11px] font-black transition-colors ${
                     vibeTheme === th
-                      ? "bg-emerald-600 text-white"
+                      ? "bg-slate-700 text-white border border-slate-500/50"
                       : "bg-white/10 text-slate-300 hover:bg-white/15"
                   }`}
                 >
@@ -707,28 +707,6 @@ export default function VibeHubTab({
             })}
           </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5">
-              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-[11px] font-extrabold text-slate-200 tabular-nums">
-                {studyCountdownLabel}
-              </span>
-              {(["emerald", "indigo", "amber"] as const).map((th) => {
-                const labelMap = { emerald: "Teal", indigo: "Indigo", amber: "Dawn" }
-                return (
-                  <button
-                    key={th}
-                    type="button"
-                    onClick={() => setVibeTheme(th)}
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-black transition-colors ${
-                      vibeTheme === th
-                        ? "bg-emerald-600 text-white"
-                        : "bg-white/10 text-slate-300 hover:bg-white/15"
-                    }`}
-                  >
-                    {labelMap[th]}
-                  </button>
-                )
-              })}
-            </div>
         <div className="flex items-center gap-1.5 overflow-x-auto bg-slate-900 p-1.5 rounded-xl border border-slate-800">
           {[
             { id: "blitz", label: "⚡ Blitz & Duels" },
@@ -746,7 +724,7 @@ export default function VibeHubTab({
                 type="button"
                 onClick={() => setSection(item.id as VibeSection)}
                 className={`rounded-lg py-2 px-1.5 text-xs font-extrabold whitespace-nowrap transition-colors ${
-                  active ? "bg-emerald-600 text-white" : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                  active ? "bg-slate-700 text-white border border-slate-500/50" : "text-slate-300 hover:bg-slate-800 hover:text-white"
                 }`}
               >
                 {item.label}
@@ -791,7 +769,7 @@ export default function VibeHubTab({
                       }}
                       className={`rounded-lg px-2.5 py-1 text-xs font-extrabold ${
                         focusMinutes === m
-                          ? "bg-emerald-600 text-white"
+                          ? "bg-slate-700 text-white border border-slate-500/50"
                           : "bg-white/10 text-slate-200 hover:bg-white/15"
                       }`}
                     >
@@ -985,7 +963,7 @@ export default function VibeHubTab({
                 href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-slate-1000 hover:bg-emerald-600 text-white px-3 py-2 text-xs font-bold transition-colors"
+                className="rounded-lg bg-slate-1000 hover:bg-slate-700 text-white border border-slate-500/50 px-3 py-2 text-xs font-bold transition-colors"
               >
                 Share to WhatsApp ↗
               </a>
