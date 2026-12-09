@@ -11,7 +11,6 @@ import GhanaQuickRefDrawer from "../components/GhanaQuickRefDrawer"
 import PwaInstallPrompt from "../components/PwaInstallPrompt"
 import SmartFlashcardDeck from "../components/SmartFlashcardDeck"
 import WardWalkAudioPlayer from "../components/WardWalkAudioPlayer"
-import CampusStudyPulse from "../components/CampusStudyPulse"
 import { loadFlashcardDeck } from "../utils/flashcardDeck"
 import { listOfflinePacks } from "../utils/offlineExamPack"
 import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
@@ -69,7 +68,7 @@ export default function DashboardPage() {
 
     const [quickRefOpen, setQuickRefOpen] = useState(false)
     const [courseSemFilter, setCourseSemFilter] = useState<"ALL" | "1" | "2">("ALL")
-    const [studioSubTab, setStudioSubTab] = useState<"audio" | "campus" | "exam">("audio")
+    const [studioSubTab, setStudioSubTab] = useState<"audio" | "exam">("audio")
     const [hideAmbassadorBanner, setHideAmbassadorBanner] = useState(() => {
         try {
             return sessionStorage.getItem("nursify_hide_amb_banner_v1") === "1"
@@ -86,8 +85,7 @@ export default function DashboardPage() {
             setActiveTab("studio")
             setStudioSubTab("audio")
         } else if (tk === "campus_pulse") {
-            setActiveTab("studio")
-            setStudioSubTab("campus")
+            navigate("/vibe-hub")
         }
     }, [searchParams])
 
@@ -713,35 +711,7 @@ export default function DashboardPage() {
                                 </div>
                             </button>
 
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setActiveTab("studio")
-                                    setStudioSubTab("campus")
-                                }}
-                                className="text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-4 shadow-2xs transition-all flex flex-col justify-between gap-3"
-                            >
-                                <div className="flex items-center justify-between gap-2">
-                                    <div className="h-11 w-11 rounded-xl bg-sky-50 border border-sky-200/80 p-1.5 flex items-center justify-center shrink-0">
-                                        <img
-                                            src="/images/features/leaderboard.svg"
-                                            alt="Campus Pulse"
-                                            className="h-full w-full object-contain"
-                                        />
-                                    </div>
-                                    <span className="rounded-full bg-sky-50 border border-sky-200 px-2.5 py-0.5 text-xs font-bold text-sky-800">
-                                        NMTC
-                                    </span>
-                                </div>
-                                <div>
-                                    <p className="text-base font-bold text-slate-900">
-                                        Campus Pulse
-                                    </p>
-                                    <p className="text-sm font-semibold text-teal-700 mt-0.5">
-                                        Rank &amp; challenge →
-                                    </p>
-                                </div>
-                            </button>
+                            
                         </div>
 
                         {/* Horizontal Illustrated Clinical Toolkit Strip */}
@@ -977,24 +947,17 @@ export default function DashboardPage() {
                             </div>
                         )}
 
-                        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 text-white shadow-2xs flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                                <div className="text-xs font-extrabold uppercase tracking-wider text-teal-300">
-                                    Dedicated Student Lounge
-                                </div>
-                                <div className="text-sm sm:text-base font-black text-white">
-                                    Nursify Vibe Hub
-                                </div>
-                                <div className="text-xs text-slate-300">
-                                    Daily check-in spin, status cards, polls, campus wall, College Wars &amp; shift budget.
-                                </div>
+                        <div className="rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-white flex items-center justify-between gap-2">
+                            <div className="min-w-0">
+                                <span className="text-xs sm:text-sm font-black text-white">Nursify Vibe Hub</span>
+                                <span className="hidden sm:inline text-xs text-slate-400"> • Inter-School Wars, Study Blitz, Wall &amp; Allowance</span>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => navigate("/vibe-hub")}
-                                className="shrink-0 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-black text-xs px-4 py-2.5 transition-colors"
+                                className="shrink-0 rounded-lg bg-teal-400 hover:bg-teal-300 text-slate-950 font-black text-xs px-3 py-1.5 transition-colors"
                             >
-                                Open Vibe Hub →
+                                Enter Lounge →
                             </button>
                         </div>
                         <WhatsAppCommunityBanner compact showWelcomeModal />
@@ -1119,17 +1082,16 @@ export default function DashboardPage() {
                 ========================================================= */}
                 {activeTab === "studio" && (
                     <div className="space-y-4">
-                        <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-200 bg-slate-100 p-1">
+                        <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-200 bg-slate-100 p-1">
                             {[
                                 { id: "audio", label: "Ward Audio" },
-                                { id: "campus", label: "Campus Pulse" },
                                 { id: "exam", label: "Exam Target" },
                             ].map((sub) => (
                                 <button
                                     key={sub.id}
                                     type="button"
                                     onClick={() =>
-                                        setStudioSubTab(sub.id as "audio" | "campus" | "exam")
+                                        setStudioSubTab(sub.id as "audio" | "exam")
                                     }
                                     className={`rounded-lg py-2 px-2 text-xs sm:text-sm font-bold transition-all ${
                                         studioSubTab === sub.id
@@ -1143,7 +1105,6 @@ export default function DashboardPage() {
                         </div>
 
                         {studioSubTab === "audio" && <WardWalkAudioPlayer />}
-                        {studioSubTab === "campus" && <CampusStudyPulse />}
                         {studioSubTab === "exam" && <ExamCountdown />}
                     </div>
                 )}

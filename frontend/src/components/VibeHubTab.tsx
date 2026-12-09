@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import api from "../api/client"
 import WhatsAppCommunityBanner from "./WhatsAppCommunityBanner"
+import CampusStudyPulse from "./CampusStudyPulse"
 
 interface VibePostItem {
   id: number
@@ -62,6 +63,18 @@ const MOOD_OPTIONS = [
     quote: "Prepared steps, clean technique, and steady composure.",
   },
   {
+    id: "exam_grind",
+    label: "Exam Grind",
+    badge: "Semester Lock-In",
+    quote: "Past questions, lecture slides, and late-night revision paying off.",
+  },
+  {
+    id: "post_clinical",
+    label: "Post-Clinical",
+    badge: "Off-Duty Reset",
+    quote: "Uniform off, hydration up, recharging for tomorrow's rotation.",
+  },
+  {
     id: "campus_vibe",
     label: "Steady Pace",
     badge: "Campus Routine",
@@ -114,6 +127,7 @@ export default function VibeHubTab({
   const [isAnonymous, setIsAnonymous] = useState<boolean>(true)
   const [submittingPost, setSubmittingPost] = useState<boolean>(false)
   const [feedbackMsg, setFeedbackMsg] = useState<string>("")
+  const [squadCopied, setSquadCopied] = useState<boolean>(false)
 
   const [selectedMoodId, setSelectedMoodId] = useState<string>(() => {
     try {
@@ -467,7 +481,7 @@ export default function VibeHubTab({
         <div className="grid grid-cols-5 gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
           {[
             { id: "wars", label: "Wars" },
-            { id: "games", label: "Study Games" },
+            { id: "games", label: "Games" },
             { id: "wall", label: `Wall (${filteredPosts.length})` },
             { id: "hub", label: "Check-In" },
             { id: "roster", label: "Budget" },
@@ -601,6 +615,26 @@ export default function VibeHubTab({
             </div>
           </div>
           <canvas ref={canvasRef} className="hidden" />
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5">
+            <span className="text-xs text-slate-300">
+              Share your tertiary mood tag in class or hostel WhatsApp groups:
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                const tag = `Nursify Vibe (${programCode} L${user.level || 100}) — ${currentMood.badge}: "${currentMood.quote}"`
+                try {
+                  navigator.clipboard?.writeText(tag)
+                } catch {}
+                setSquadCopied(true)
+                setFeedbackMsg("Tertiary Vibe Tag copied!")
+                setTimeout(() => setSquadCopied(false), 2000)
+              }}
+              className="rounded-lg bg-teal-400 hover:bg-teal-300 text-slate-950 font-black text-xs px-3 py-1.5 transition-colors"
+            >
+              {squadCopied ? "Copied Tag ✓" : "Copy Vibe Tag"}
+            </button>
+          </div>
         </div>
       )}
 
@@ -840,8 +874,9 @@ export default function VibeHubTab({
         </div>
       )}
 
-      {/* Space 3: College Wars Standings */}
+      {/* Space 3: Inter-School College Wars & Campus Pulse */}
       {section === "wars" && (
+        <div className="space-y-4">
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-2.5">
           <div className="flex items-center justify-between">
             <h3 className="text-sm sm:text-base font-extrabold text-slate-900">College Wars</h3>
@@ -868,6 +903,8 @@ export default function VibeHubTab({
               </div>
             ))}
           </div>
+        </div>
+          <CampusStudyPulse />
         </div>
       )}
 
