@@ -34,6 +34,8 @@ interface FeatureLeaderboardRow {
 
 interface ActivityPayload {
   contacted_student_ids?: number[]
+  pending_payments_count?: number
+  supervisor_shift_logs?: Array<{ id: number; summary: string; created_at: string }>
   online_now?: {
     id: number
     full_name: string
@@ -971,7 +973,7 @@ export default function AdminStudentActivityPage() {
                     </span>
                   </div>
                   <p className="text-xs text-indigo-200 mt-0.5">
-                    Automatically rescues 0-visit newbies, alerts expiring trials (&le;24h), wins back expired users, and nudges phone app installs inside NursifyGH while you focus on school &amp; clinicals.
+                    Self-running 24/7 background supervisor: rescues 0-visit newbies, recovers abandoned MoMo checkouts, alerts expiring trials (&le;24h), wins back expired users, and recruits top learners as Ambassadors even while you sleep.
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -1021,6 +1023,33 @@ export default function AdminStudentActivityPage() {
                   <span className="font-extrabold text-emerald-300">{followedUpIds.length} Synced</span>
                 </div>
               </div>
+
+              {(data.pending_payments_count ?? 0) > 0 && (
+                <div className="rounded-lg bg-amber-400 text-slate-950 px-3 py-2 text-xs font-extrabold flex flex-wrap items-center justify-between gap-2">
+                  <span>
+                    💰 {data.pending_payments_count} MoMo Payment{(data.pending_payments_count ?? 0) === 1 ? "" : "s"} Waiting for 1-Tap Approval
+                  </span>
+                  <Link to="/admin-commissions" className="rounded-md bg-slate-950 text-white px-2.5 py-1 text-[11px] font-extrabold">
+                    Approve Now →
+                  </Link>
+                </div>
+              )}
+
+              {(data.supervisor_shift_logs || []).length > 0 && (
+                <div className="rounded-lg bg-white/5 border border-white/10 p-2.5 space-y-1">
+                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-300">
+                    While You Were Away — Autonomous Shift Log
+                  </div>
+                  {(data.supervisor_shift_logs || []).slice(0, 3).map((sl) => (
+                    <div key={sl.id} className="text-[11px] text-slate-200 flex items-center justify-between gap-2">
+                      <span className="truncate">{sl.summary}</span>
+                      <span className="shrink-0 text-[10px] text-indigo-300">
+                        {new Date(sl.created_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {supervisorReport && (
                 <div className="rounded-lg bg-emerald-500/20 border border-emerald-400/40 px-3 py-2 text-xs text-emerald-100 flex flex-wrap items-center justify-between gap-2">
@@ -1191,7 +1220,7 @@ export default function AdminStudentActivityPage() {
                               href={`https://wa.me/${waPhone}?text=${encodeURIComponent(quickWaText)}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              onClick={(e) => e.stopPropagation()}
+                              onClick={(e) => { e.stopPropagation(); markFollowedUp(ou.id, "WhatsApp Live") }}
                               className="shrink-0 rounded bg-emerald-500 hover:bg-emerald-400 px-2 py-0.5 text-[10px] font-extrabold text-slate-950"
                             >
                               WhatsApp ↗
@@ -1751,175 +1780,6 @@ export default function AdminStudentActivityPage() {
               )}
             </div>
 
-            {/* Ordered Expiring & Expired Priority Queue */}
-            {(expiringSoonStudents.length > 0 || expiredStudents.length > 0) && (
-              <div id="expired-users-card" className="bg-white rounded-xl border border-amber-200 overflow-hidden shadow-2xs">
-                <div className="px-4 py-3.5 bg-amber-50/70 border-b border-amber-200 flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-bold text-slate-900">
-                        Expiring &amp; Expired Priority Queue ({orderedExpiryQueue.length})
-                      </span>
-                      <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-900">
-                        Ordered: Expiring Soonest → Most Recently Expired
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-600 mt-0.5">
-                      Warmest leads sit at the top automatically. Tap WhatsApp to send a tailored pre-expiry or renewal message.
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                    {(
-                      [
-                        { key: "all", label: `All (${expiringSoonStudents.length + expiredStudents.length})` },
-                        { key: "expiring_soon", label: `Expiring Soon (${expiringSoonStudents.length})` },
-                        { key: "just_expired", label: `Just Expired 7d (${justExpiredStudents.length})` },
-                        { key: "older_expired", label: `Older (${olderExpiredStudents.length})` },
-                      ] as const
-                    ).map((t) => (
-                      <button
-                        key={t.key}
-                        type="button"
-                        onClick={() => setExpiryQueueTab(t.key)}
-                        className={`rounded-lg px-2.5 py-1.5 font-bold transition-colors ${
-                          expiryQueueTab === t.key
-                            ? "bg-slate-900 text-white"
-                            : "border border-amber-300 bg-white text-amber-950 hover:bg-amber-100"
-                        }`}
-                      >
-                        {t.label}
-                      </button>
-                    ))}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const phones = Array.from(
-                          new Set(orderedExpiryQueue.map((s) => (s.phone_number || "").trim()).filter(Boolean))
-                        )
-                        if (phones.length === 0) {
-                          alert("No phone numbers found in this view.")
-                          return
-                        }
-                        navigator.clipboard.writeText(phones.join(", "))
-                        alert(`Copied ${phones.length} phone number(s) to clipboard!`)
-                      }}
-                      className="rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 font-bold text-emerald-900"
-                    >
-                      Copy Phones
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedStudentIds(orderedExpiryQueue.map((s) => s.id))
-                        applyComposerPreset("upgrade_pass")
-                        setBulkModalOpen(true)
-                      }}
-                      className="rounded-lg bg-brand-700 hover:bg-brand-800 px-3 py-1.5 font-bold text-white"
-                    >
-                      In-App Message ({orderedExpiryQueue.length})
-                    </button>
-                  </div>
-                </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm">
-                    <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
-                      <tr>
-                        <th className="py-2.5 px-4">Student</th>
-                        <th className="py-2.5 px-3">Phone</th>
-                        <th className="py-2.5 px-3">Program / Level</th>
-                        <th className="py-2.5 px-3">Status &amp; Timing</th>
-                        <th className="py-2.5 px-4 text-right">Quick Action</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {orderedExpiryQueue.map((st) => {
-                        const firstName = (st.full_name || "Student").trim().split(/\s+/)[0] || "Student"
-                        const waPhone = normalizeGhPhoneForWa(st.phone_number)
-                        const isExpired = st.has_active_subscription === false
-                        const expMs = getEffectiveExpiryMs(st)
-                        const timingLabel = formatExpiryCountdown(expMs, isExpired)
-                        const isDone = followedUpIds.includes(st.id)
-                        const waText = isExpired
-                          ? `Hi ${firstName}, your 3-day NursifyGH free trial has ended (${timingLabel.toLowerCase()}). Your progress is saved - whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 30 for 120 days), you can activate anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
-                          : `Hi ${firstName}! Quick heads-up that your NursifyGH access ${timingLabel.toLowerCase()}. To keep uninterrupted access to all 19,789+ N&MC questions, CBT mocks, OSCE checklists & AI Tutor for the semester (GHS 30 for 120 days), you can activate your pass anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
-                        const waHref = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}` : ""
-                        return (
-                          <tr
-                            key={st.id}
-                            onClick={() => openStudentDrilldown(st)}
-                            className={`cursor-pointer transition-colors ${
-                              isDone ? "bg-emerald-50/30 hover:bg-emerald-50/60" : "hover:bg-amber-50/40"
-                            }`}
-                          >
-                            <td className="py-2.5 px-4">
-                              <div className="flex items-center gap-1.5">
-                                <span className="font-semibold text-slate-900">{st.full_name || st.email}</span>
-                                {isDone && (
-                                  <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-900">
-                                    Followed Up ✓
-                                  </span>
-                                )}
-                              </div>
-                              <div className="text-xs text-slate-500">
-                                {st.email} · {st.visit_count || 0} visits
-                              </div>
-                            </td>
-                            <td className="py-2.5 px-3 font-mono text-xs text-slate-800">
-                              {st.phone_number || "-"}
-                            </td>
-                            <td className="py-2.5 px-3 text-xs text-slate-700">
-                              {st.program || "RGN"} · Level {st.level || 100}
-                            </td>
-                            <td className="py-2.5 px-3 text-xs">
-                              <span
-                                className={`inline-block rounded-full px-2.5 py-0.5 font-extrabold ${
-                                  !isExpired
-                                    ? "bg-amber-100 text-amber-950"
-                                    : expMs >= nowMs - 7 * dayMs
-                                      ? "bg-rose-100 text-rose-900"
-                                      : "bg-slate-100 text-slate-700"
-                                }`}
-                              >
-                                {timingLabel}
-                              </span>
-                              <div className="text-[11px] text-slate-500 mt-0.5">
-                                {expMs
-                                  ? new Date(expMs).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
-                                  : "-"}
-                              </div>
-                            </td>
-                            <td className="py-2.5 px-4 text-right" onClick={(e) => e.stopPropagation()}>
-                              <div className="inline-flex items-center gap-1.5">
-                                {waHref ? (
-                                  <a
-                                    href={waHref}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={() => markFollowedUp(st.id)}
-                                    className="rounded-lg bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 text-xs font-extrabold text-white"
-                                  >
-                                    WhatsApp ↗
-                                  </a>
-                                ) : (
-                                  <span className="text-[11px] text-slate-400">No phone</span>
-                                )}
-                                <button
-                                  type="button"
-                                  onClick={() => markFollowedUp(st.id)}
-                                  className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2 py-1.5 text-[11px] font-bold text-slate-700"
-                                >
-                                  {isDone ? "✓" : "Done"}
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        )
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
 
             {/* Registered Students with App Install Status, Multi-Select & Drilldown */}
             <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">

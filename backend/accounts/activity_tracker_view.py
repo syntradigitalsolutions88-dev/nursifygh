@@ -4,7 +4,7 @@ from django.contrib.auth import get_user_model
 User = get_user_model()
 from django.db.models import Count, Max, Q
 from django.utils import timezone
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -63,6 +63,259 @@ def _has_field(Model, field_name):
     if not Model:
         return False
     return any(getattr(f, "name", None) == field_name for f in Model._meta.get_fields())
+
+
+def _run_autonomous_supervisor_engine(force: bool = False):
+    """Runs 24/7 self-operating student rescue, checkout recovery, expiry alerts & ambassador recruitment."""
+    ActivityLog = _model("accounts", "UserActivityLog")
+    UserNotification = _model("accounts", "UserNotification")
+    Feedback = _model("accounts", "Feedback")
+    Payment = _model("accounts", "Payment") or _model("subscriptions", "Payment")
+    now_dt = timezone.now()
+    day_td = timezone.timedelta(days=1)
+
+    if not force and ActivityLog:
+        try:
+            recent_run = ActivityLog.objects.filter(
+                action_type="AUTO_SUPERVISOR_RUN",
+                created_at__gte=now_dt - timezone.timedelta(hours=2),
+            ).exists()
+            if recent_run:
+                return {"skipped": True, "reason": "Ran within last 2 hours"}
+        except Exception:
+            pass
+
+    def _create_auto_notif(target_user, tag_key, title, message, action_url="/subscribe", action_label="Open Now", ntype="INFO"):
+        if not UserNotification:
+            return False
+        if ActivityLog and ActivityLog.objects.filter(
+            user=target_user,
+            action_type="AUTO_SUPERVISOR",
+            feature_key=tag_key,
+            created_at__gte=now_dt - timezone.timedelta(days=5),
+        ).exists():
+            return False
+        kwargs = {
+            "user": target_user,
+            "title": title[:200],
+            "message": message,
+        }
+        if _has_field(UserNotification, "notification_type"):
+            kwargs["notification_type"] = ntype
+        if _has_field(UserNotification, "action_url"):
+            kwargs["action_url"] = action_url
+        if _has_field(UserNotification, "action_label"):
+            kwargs["action_label"] = action_label[:60]
+        UserNotification.objects.create(**kwargs)
+        if ActivityLog:
+            ActivityLog.objects.create(
+                user=target_user,
+                action_type="AUTO_SUPERVISOR",
+                feature_key=tag_key,
+                route_path=action_url,
+                summary=f"Auto-Supervisor: {title}"[:255],
+                program=str(getattr(target_user, "program", "") or "")[:24],
+            )
+            if tag_key in ("NEWBIE_RESCUE", "EXPIRY_24H_AUTO", "EXPIRED_WINBACK_AUTO", "ABANDONED_MOMO_AUTO"):
+                if not ActivityLog.objects.filter(user=target_user, action_type="OUTREACH_SENT").exists():
+                    ActivityLog.objects.create(
+                        user=target_user,
+                        action_type="OUTREACH_SENT",
+                        feature_key="ADMIN_OUTREACH",
+                        route_path=action_url,
+                        summary=f"Auto-Supervisor Bell Alert ({tag_key})"[:255],
+                        program=str(getattr(target_user, "program", "") or "")[:24],
+                    )
+        return True
+
+    students_base = User.objects.filter(is_staff=False, is_superuser=False, is_active=True)
+    newbies_rescued = 0
+    checkout_recovered = 0
+    expiry_alerts_sent = 0
+    winbacks_sent = 0
+    install_nudges_sent = 0
+    ambassadors_invited = 0
+
+    # 1. Rescue 0-visit newbies (20h - 96h old with 0 visits)
+    for st in students_base.filter(
+        date_joined__lte=now_dt - timezone.timedelta(hours=20),
+        date_joined__gte=now_dt - timezone.timedelta(hours=96),
+    )[:60]:
+        has_visits = ActivityLog.objects.filter(user=st).exclude(feature_key="APP_INSTALL").exists() if ActivityLog else False
+        if not has_visits:
+            first = (getattr(st, "full_name", "") or "Nurse").strip().split()[0]
+            prog = getattr(st, "program", "") or "Nursing"
+            if _create_auto_notif(
+                st,
+                "NEWBIE_RESCUE",
+                f"Welcome {first}! Your {prog} Starter Quiz is Ready",
+                f"Hi {first}, your free NursifyGH access is active! Try a quick 10-question N&MC practice quiz or snap any lecture slide with Snap-to-Study-Pack today.",
+                action_url="/courses",
+                action_label="Start Quick Quiz",
+            ):
+                newbies_rescued += 1
+
+    # 2. Abandoned MoMo Checkout / Subscribe Intent Recovery (45m - 36h ago, unpaid)
+    if ActivityLog:
+        sub_visitors = (
+            ActivityLog.objects.filter(
+                feature_key="SUBSCRIBE_PAGE",
+                created_at__lte=now_dt - timezone.timedelta(minutes=45),
+                created_at__gte=now_dt - timezone.timedelta(hours=36),
+                user__is_staff=False,
+                user__is_superuser=False,
+            )
+            .values_list("user_id", flat=True)
+            .distinct()[:50]
+        )
+        for st in students_base.filter(id__in=sub_visitors):
+            if getattr(st, "has_paid", False):
+                continue
+            first = (getattr(st, "full_name", "") or "Nurse").strip().split()[0]
+            if _create_auto_notif(
+                st,
+                "ABANDONED_MOMO_AUTO",
+                "Need Help Activating Your GHS 30 Semester Pass?",
+                f"Hi {first}, we noticed you checked out the 120-day NursifyGH Semester Pass. If MoMo network delayed or you need instant activation help, tap below or send your MoMo screenshot on WhatsApp.",
+                action_url="/subscribe",
+                action_label="Complete Pass",
+            ):
+                checkout_recovered += 1
+
+    # 3. Pre-expiry 24h alerts & 4. Just-expired win-back (0 - 5 days)
+    if _has_field(User, "subscription_expires_at"):
+        for st in students_base.filter(
+            subscription_expires_at__gt=now_dt,
+            subscription_expires_at__lte=now_dt + day_td,
+        )[:60]:
+            first = (getattr(st, "full_name", "") or "Nurse").strip().split()[0]
+            if _create_auto_notif(
+                st,
+                "EXPIRY_24H_AUTO",
+                "Heads Up: Your Free Access Ends in Under 24 Hours",
+                f"Hi {first}, your NursifyGH free trial ends within 24 hours. Activate your 120-day Semester Pass (GHS 30) now so your N&MC past questions, CBT mocks, and AI Tutor never lock.",
+                action_url="/subscribe",
+                action_label="Keep Access (GHS 30)",
+                ntype="WARNING",
+            ):
+                expiry_alerts_sent += 1
+
+        for st in students_base.filter(
+            subscription_expires_at__lte=now_dt,
+            subscription_expires_at__gte=now_dt - timezone.timedelta(days=5),
+        )[:60]:
+            if getattr(st, "has_paid", False):
+                continue
+            first = (getattr(st, "full_name", "") or "Nurse").strip().split()[0]
+            if _create_auto_notif(
+                st,
+                "EXPIRED_WINBACK_AUTO",
+                "Your Study Progress is Saved — Unlock Full Access",
+                f"Hi {first}, your 3-day free trial has ended, but your quiz scores are safely saved. Unlock all 19,789+ N&MC questions, OSCE checklists & AI Tutor for 120 days (GHS 30).",
+                action_url="/subscribe",
+                action_label="Activate Pass",
+            ):
+                winbacks_sent += 1
+
+    # 5. Phone home-screen install nudge
+    if _has_field(User, "app_installed"):
+        for st in students_base.filter(
+            app_installed=False,
+            date_joined__lte=now_dt - timezone.timedelta(hours=12),
+        )[:50]:
+            first = (getattr(st, "full_name", "") or "Nurse").strip().split()[0]
+            if _create_auto_notif(
+                st,
+                "INSTALL_NUDGE_AUTO",
+                "Install NursifyGH on Your Phone Home Screen",
+                f"Hi {first}, add NursifyGH to your phone home screen for 1-tap instant launch and lower mobile data usage (Chrome: Menu -> Install App | iPhone Safari: Share -> Add to Home Screen).",
+                action_url="/dashboard",
+                action_label="Got It",
+            ):
+                install_nudges_sent += 1
+
+    # 6. Auto-recruit active learners (>=30 study logs) as Ambassadors
+    if ActivityLog and _has_field(User, "is_ambassador"):
+        top_active_ids = (
+            ActivityLog.objects.filter(user__is_staff=False, user__is_superuser=False, user__is_ambassador=False)
+            .values("user_id")
+            .annotate(cnt=Count("id"))
+            .filter(cnt__gte=30)
+            .values_list("user_id", flat=True)[:25]
+        )
+        for st in students_base.filter(id__in=top_active_ids):
+            first = (getattr(st, "full_name", "") or "Nurse").strip().split()[0]
+            if _create_auto_notif(
+                st,
+                "AMBASSADOR_INVITE_AUTO",
+                "Earn GHS 5 Per Classmate — You're Invited as a Campus Ambassador!",
+                f"Hi {first}, you're one of NursifyGH's top learners! Activate your free Ambassador link in 1 tap and earn GHS 5 MoMo commission for every classmate who activates a Semester Pass.",
+                action_url="/ambassador",
+                action_label="Activate Link",
+            ):
+                ambassadors_invited += 1
+
+    pending_payments = 0
+    if Payment and _has_field(Payment, "status"):
+        try:
+            pending_payments = Payment.objects.filter(status__iexact="PENDING").count()
+        except Exception:
+            pass
+
+    open_feedback = 0
+    if Feedback and _has_field(Feedback, "status"):
+        try:
+            open_feedback = Feedback.objects.filter(status="OPEN").count()
+        except Exception:
+            pass
+
+    total_automated = (
+        newbies_rescued
+        + checkout_recovered
+        + expiry_alerts_sent
+        + winbacks_sent
+        + install_nudges_sent
+        + ambassadors_invited
+    )
+
+    if ActivityLog:
+        actor = User.objects.filter(is_superuser=True).first() or User.objects.filter(is_staff=True).first()
+        if actor:
+            try:
+                ActivityLog.objects.create(
+                    user=actor,
+                    action_type="AUTO_SUPERVISOR_RUN",
+                    feature_key="SLEEP_PROOF_ENGINE",
+                    route_path="/admin-activity",
+                    summary=(
+                        f"Auto-Sweep: {total_automated} actions "
+                        f"({newbies_rescued} newbies, {checkout_recovered} checkouts, "
+                        f"{expiry_alerts_sent} 24h-expiry, {winbacks_sent} win-backs, "
+                        f"{install_nudges_sent} installs, {ambassadors_invited} ambassadors)"
+                    )[:255],
+                )
+            except Exception:
+                pass
+
+    all_contacted = (
+        list(ActivityLog.objects.filter(action_type="OUTREACH_SENT").values_list("user_id", flat=True).distinct())
+        if ActivityLog
+        else []
+    )
+    return {
+        "ok": True,
+        "newbies_rescued": newbies_rescued,
+        "checkout_recovered": checkout_recovered,
+        "expiry_alerts_sent": expiry_alerts_sent,
+        "winbacks_sent": winbacks_sent,
+        "install_nudges_sent": install_nudges_sent,
+        "ambassadors_invited": ambassadors_invited,
+        "total_automated": total_automated,
+        "pending_payments": pending_payments,
+        "open_feedback": open_feedback,
+        "health_status": "HEALTHY",
+        "contacted_student_ids": all_contacted,
+    }
 
 
 class TelemetryEventView(APIView):
@@ -538,7 +791,29 @@ class AdminStudentActivityOverviewView(APIView):
             except Exception:
                 contacted_student_ids = []
 
+        supervisor_shift_logs = []
+        if ActivityLog:
+            try:
+                for sr in ActivityLog.objects.filter(action_type="AUTO_SUPERVISOR_RUN").order_by("-created_at")[:8]:
+                    supervisor_shift_logs.append({
+                        "id": sr.pk,
+                        "summary": sr.summary,
+                        "created_at": sr.created_at,
+                    })
+            except Exception:
+                pass
+
+        pending_payments_count = 0
+        PaymentModel = _model("accounts", "Payment") or _model("subscriptions", "Payment")
+        if PaymentModel and _has_field(PaymentModel, "status"):
+            try:
+                pending_payments_count = PaymentModel.objects.filter(status__iexact="PENDING").count()
+            except Exception:
+                pass
+
         return Response({
+            "pending_payments_count": pending_payments_count,
+            "supervisor_shift_logs": supervisor_shift_logs,
             "contacted_student_ids": contacted_student_ids,
             "online_now": online_now,
             "logged_in_today_count": logged_in_today_count,
@@ -706,167 +981,29 @@ class AdminStudentActivityOverviewView(APIView):
             return Response({"ok": True, "contacted_student_ids": all_contacted})
 
         if action == "run_autonomous_supervisor":
-            UserNotification = _model("accounts", "UserNotification")
-            Feedback = _model("accounts", "Feedback")
-            Payment = _model("accounts", "Payment") or _model("subscriptions", "Payment")
-            now_dt = timezone.now()
-            day_td = timezone.timedelta(days=1)
-
-            def _create_auto_notif(target_user, tag_key, title, message, action_url="/subscribe", action_label="Open Now", ntype="INFO"):
-                if not UserNotification:
-                    return False
-                if ActivityLog and ActivityLog.objects.filter(
-                    user=target_user,
-                    action_type="AUTO_SUPERVISOR",
-                    feature_key=tag_key,
-                    created_at__gte=now_dt - timezone.timedelta(days=5),
-                ).exists():
-                    return False
-                kwargs = {
-                    "user": target_user,
-                    "title": title[:200],
-                    "message": message,
-                }
-                if _has_field(UserNotification, "notification_type"):
-                    kwargs["notification_type"] = ntype
-                if _has_field(UserNotification, "action_url"):
-                    kwargs["action_url"] = action_url
-                if _has_field(UserNotification, "action_label"):
-                    kwargs["action_label"] = action_label[:60]
-                UserNotification.objects.create(**kwargs)
-                if ActivityLog:
-                    ActivityLog.objects.create(
-                        user=target_user,
-                        action_type="AUTO_SUPERVISOR",
-                        feature_key=tag_key,
-                        route_path=action_url,
-                        summary=f"Auto-Supervisor: {title}"[:255],
-                        program=str(getattr(target_user, "program", "") or "")[:24],
-                    )
-                    if tag_key in ("NEWBIE_RESCUE", "EXPIRY_24H_AUTO", "EXPIRED_WINBACK_AUTO"):
-                        if not ActivityLog.objects.filter(user=target_user, action_type="OUTREACH_SENT").exists():
-                            ActivityLog.objects.create(
-                                user=target_user,
-                                action_type="OUTREACH_SENT",
-                                feature_key="ADMIN_OUTREACH",
-                                route_path=action_url,
-                                summary=f"Auto-Supervisor Bell Alert ({tag_key})"[:255],
-                                program=str(getattr(target_user, "program", "") or "")[:24],
-                            )
-                return True
-
-            students_base = User.objects.filter(is_staff=False, is_superuser=False, is_active=True)
-            newbies_rescued = 0
-            expiry_alerts_sent = 0
-            winbacks_sent = 0
-            install_nudges_sent = 0
-
-            # 1. Rescue 0-visit newbies (20h - 96h old with 0 visits)
-            newbie_candidates = students_base.filter(
-                date_joined__lte=now_dt - timezone.timedelta(hours=20),
-                date_joined__gte=now_dt - timezone.timedelta(hours=96),
-            )[:60]
-            for st in newbie_candidates:
-                has_visits = ActivityLog.objects.filter(user=st).exclude(feature_key="APP_INSTALL").exists() if ActivityLog else False
-                if not has_visits:
-                    first = (getattr(st, "full_name", "") or "Nurse").strip().split()[0]
-                    prog = getattr(st, "program", "") or "Nursing"
-                    if _create_auto_notif(
-                        st,
-                        "NEWBIE_RESCUE",
-                        f"Welcome {first}! Your {prog} Starter Quiz is Ready",
-                        f"Hi {first}, your free NursifyGH access is active! Try a quick 10-question N&MC practice quiz or snap any lecture slide with Snap-to-Study-Pack today.",
-                        action_url="/courses",
-                        action_label="Start Quick Quiz",
-                    ):
-                        newbies_rescued += 1
-
-            # 2. Pre-expiry 24h alerts
-            if _has_field(User, "subscription_expires_at"):
-                expiring_qs = students_base.filter(
-                    subscription_expires_at__gt=now_dt,
-                    subscription_expires_at__lte=now_dt + day_td,
-                )[:60]
-                for st in expiring_qs:
-                    first = (getattr(st, "full_name", "") or "Nurse").strip().split()[0]
-                    if _create_auto_notif(
-                        st,
-                        "EXPIRY_24H_AUTO",
-                        "Heads Up: Your Free Access Ends in Under 24 Hours",
-                        f"Hi {first}, your NursifyGH free trial ends within 24 hours. Activate your 120-day Semester Pass (GHS 30) now so your N&MC past questions, CBT mocks, and AI Tutor never lock.",
-                        action_url="/subscribe",
-                        action_label="Keep Access (GHS 30)",
-                        ntype="WARNING",
-                    ):
-                        expiry_alerts_sent += 1
-
-                # 3. Just-expired win-back (expired 0 - 5 days ago)
-                expired_qs = students_base.filter(
-                    subscription_expires_at__lte=now_dt,
-                    subscription_expires_at__gte=now_dt - timezone.timedelta(days=5),
-                )[:60]
-                for st in expired_qs:
-                    if getattr(st, "has_paid", False):
-                        continue
-                    first = (getattr(st, "full_name", "") or "Nurse").strip().split()[0]
-                    if _create_auto_notif(
-                        st,
-                        "EXPIRED_WINBACK_AUTO",
-                        "Your Study Progress is Saved — Unlock Full Access",
-                        f"Hi {first}, your 3-day free trial has ended, but your quiz scores are safely saved. Unlock all 19,789+ N&MC questions, OSCE checklists & AI Tutor for 120 days (GHS 30).",
-                        action_url="/subscribe",
-                        action_label="Activate Pass",
-                    ):
-                        winbacks_sent += 1
-
-            # 4. Phone home-screen install nudge for browser-only active students
-            if _has_field(User, "app_installed"):
-                uninstalled_qs = students_base.filter(
-                    app_installed=False,
-                    date_joined__lte=now_dt - timezone.timedelta(hours=12),
-                )[:50]
-                for st in uninstalled_qs:
-                    first = (getattr(st, "full_name", "") or "Nurse").strip().split()[0]
-                    if _create_auto_notif(
-                        st,
-                        "INSTALL_NUDGE_AUTO",
-                        "Install NursifyGH on Your Phone Home Screen",
-                        f"Hi {first}, add NursifyGH to your phone home screen for 1-tap instant launch and lower mobile data usage (Chrome: Menu -> Install App | iPhone Safari: Share -> Add to Home Screen).",
-                        action_url="/dashboard",
-                        action_label="Got It",
-                    ):
-                        install_nudges_sent += 1
-
-            pending_payments = 0
-            if Payment and _has_field(Payment, "status"):
-                try:
-                    pending_payments = Payment.objects.filter(status__iexact="PENDING").count()
-                except Exception:
-                    pass
-
-            open_feedback = 0
-            if Feedback and _has_field(Feedback, "status"):
-                try:
-                    open_feedback = Feedback.objects.filter(status="OPEN").count()
-                except Exception:
-                    pass
-
-            all_contacted = (
-                list(ActivityLog.objects.filter(action_type="OUTREACH_SENT").values_list("user_id", flat=True).distinct())
-                if ActivityLog
-                else []
-            )
-            return Response({
-                "ok": True,
-                "newbies_rescued": newbies_rescued,
-                "expiry_alerts_sent": expiry_alerts_sent,
-                "winbacks_sent": winbacks_sent,
-                "install_nudges_sent": install_nudges_sent,
-                "total_automated": newbies_rescued + expiry_alerts_sent + winbacks_sent + install_nudges_sent,
-                "pending_payments": pending_payments,
-                "open_feedback": open_feedback,
-                "health_status": "HEALTHY",
-                "contacted_student_ids": all_contacted,
-            })
+            result = _run_autonomous_supervisor_engine(force=True)
+            return Response(result)
 
         return Response({"detail": "Unsupported action."}, status=400)
+
+
+class AutonomousHeartbeatView(APIView):
+    """24/7 Sleep-Proof Heartbeat for UptimeRobot / Cron — checks DB health & runs autonomous supervisor."""
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        try:
+            total_users = User.objects.count()
+            result = _run_autonomous_supervisor_engine(force=False)
+            return Response({
+                "status": "HEALTHY",
+                "db": "CONNECTED",
+                "total_users": total_users,
+                "timestamp": timezone.now(),
+                "autopilot": result,
+            })
+        except Exception as exc:
+            return Response({"status": "DEGRADED", "error": str(exc)}, status=500)
+
+    def post(self, request):
+        return self.get(request)
