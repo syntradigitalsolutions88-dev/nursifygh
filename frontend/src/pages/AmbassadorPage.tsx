@@ -267,6 +267,22 @@ export default function AmbassadorPage() {
     if ((stats.confirmed_referrals ?? 0) >= 3) badge = { title: "Rising Star", color: "text-purple-800 bg-purple-50 border-purple-200" }
     if ((stats.confirmed_referrals ?? 0) >= 10) badge = { title: "Campus Legend", color: "text-amber-900 bg-amber-50 border-amber-300" }
 
+    async function sharePromoMessage(text: string) {
+        if (typeof navigator !== "undefined" && typeof navigator.share === "function" && referralLink) {
+            try {
+                await navigator.share({
+                    title: "NursifyGH - Nursing & Midwifery Exam Prep",
+                    text,
+                    url: referralLink,
+                })
+                return
+            } catch (err) {
+                if ((err as { name?: string })?.name === "AbortError") return
+            }
+        }
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer")
+    }
+
     const promoMessages: Record<PromoPresetKey, { label: string; badge: string; text: string }> = {
         all_levels: {
             label: "All Levels (100-400) Class Group",
@@ -274,8 +290,8 @@ export default function AmbassadorPage() {
             text:
                 `Good day mates! Sharing NursifyGH for students across ALL levels (Level 100, Level 200, Level 300 & Level 400) in RGN, RM, RPN, CHN, NAC & NAP.\n\n` +
                 `Whether you're revising for class quizzes, mid-sems, end-of-semester exams, OSCE practicals, ward clinicals, NANDA care plans, or final licensure-it has thousands of past questions with rationales, timed CBT practice, and an AI Tutor that solves question photos & files!\n\n` +
-                `Start here: ${referralLink}\n` +
-                `(Referral code: *${stats.referral_code}*)`,
+                `Start here (Referral code: *${stats.referral_code}*):\n\n` +
+                `${referralLink}`,
         },
         tiktok: {
             label: "TikTok / WhatsApp Status",
@@ -299,7 +315,8 @@ export default function AmbassadorPage() {
             badge: "Best for Direct Chat",
             text:
                 `Hey! Have you tried NursifyGH yet? It covers Level 100, 200, 300 & 400 courses, past questions, NANDA care plans, OSCE checklists, and an AI Tutor where you can snap any question photo or document for step-by-step answers. Register with my link so we can revise together:\n` +
-                `${referralLink} (Code: *${stats.referral_code}*)`,
+                `Use code *${stats.referral_code}* when signing up:\n\n` +
+                `${referralLink}`,
         },
     }
 
@@ -404,7 +421,7 @@ export default function AmbassadorPage() {
                                     <div className="flex flex-wrap gap-2 shrink-0">
                                         <button
                                             type="button"
-                                            onClick={() => window.open(`https://wa.me/?text=${encodeURIComponent(promoMessages.all_levels.text)}`, "_blank", "noopener,noreferrer")}
+                                            onClick={() => sharePromoMessage(promoMessages.all_levels.text)}
                                             className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-950 transition-all shadow-sm"
                                         >
                                             Share on WhatsApp
@@ -665,7 +682,7 @@ export default function AmbassadorPage() {
                                 </button>
                                 <button
                                     type="button"
-                                    onClick={() => window.open(`https://wa.me/?text=${encodeURIComponent(activePromo.text)}`, "_blank", "noopener,noreferrer")}
+                                    onClick={() => sharePromoMessage(activePromo.text)}
                                     className="rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white"
                                 >
                                     Send via WhatsApp

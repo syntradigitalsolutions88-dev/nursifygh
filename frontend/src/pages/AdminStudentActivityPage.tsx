@@ -863,7 +863,7 @@ export default function AdminStudentActivityPage() {
                       {expiredStudents.map((st) => {
                         const firstName = (st.full_name || "Student").trim().split(/\s+/)[0] || "Student"
                         const waPhone = normalizeGhPhoneForWa(st.phone_number)
-                        const waText = `Hi ${firstName}, your 3-day NursifyGH free trial has ended. Your progress is saved - whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 30 for 120 days), you can activate anytime at https://nursifygh.vercel.app/subscribe`
+                        const waText = `Hi ${firstName}, your 3-day NursifyGH free trial has ended. Your progress is saved - whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 30 for 120 days), you can activate anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
                         const waHref = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}` : ""
                         return (
                           <tr
@@ -1267,7 +1267,7 @@ export default function AdminStudentActivityPage() {
                       const isChecked = selectedStudentIds.includes(st.id)
                       const firstName = (st.full_name || "Student").trim().split(/\s+/)[0] || "Student"
                       const waPhone = st.has_active_subscription === false ? normalizeGhPhoneForWa(st.phone_number) : ""
-                      const waText = `Hi ${firstName}, your 3-day NursifyGH free trial has ended. Your progress is saved - whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 30 for 120 days), you can activate anytime at https://nursifygh.vercel.app/subscribe`
+                      const waText = `Hi ${firstName}, your 3-day NursifyGH free trial has ended. Your progress is saved - whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 30 for 120 days), you can activate anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
                       const waHref = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}` : ""
                       return (
                         <tr
