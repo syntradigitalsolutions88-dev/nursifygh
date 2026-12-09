@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="480" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="55%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#134e4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#bg)"/>
+  <circle cx="90" cy="64" r="46" fill="#2dd4bf" fill-opacity="0.18"/>
+  <circle cx="405" cy="72" r="58" fill="#fbbf24" fill-opacity="0.18"/>
+  <!-- Ground arc -->
+  <ellipse cx="240" cy="306" rx="220" ry="34" fill="#042f2e" fill-opacity="0.55"/>
+  <!-- Left student -->
+  <circle cx="148" cy="126" r="28" fill="#5c3317"/>
+  <path d="M126 116c6-16 38-16 44 0" fill="#1e1b18"/>
+  <path d="M138 133c5 6 15 6 20 0" stroke="#fef3c7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M106 270c4-56 20-84 42-84s38 28 42 84H106z" fill="#14b8a6"/>
+  <path d="M136 186l12 18 12-18" stroke="#042f2e" stroke-width="3" fill="none"/>
+  <!-- Raised high-five arms -->
+  <path d="M180 202l48-56" stroke="#5c3317" stroke-width="14" stroke-linecap="round"/>
+  <path d="M300 202l-48-56" stroke="#6b3e26" stroke-width="14" stroke-linecap="round"/>
+  <!-- Sparkles around high-five -->
+  <circle cx="240" cy="126" r="5" fill="#fde047"/>
+  <path d="M240 104v12M218 122l10 6M262 122l-10 6" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Right student -->
+  <circle cx="332" cy="126" r="28" fill="#6b3e26"/>
+  <path d="M308 118c4-18 44-18 48 0" fill="#18181b"/>
+  <path d="M322 133c5 6 15 6 20 0" stroke="#fef3c7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M290 270c4-56 20-84 42-84s38 28 42 84h-84z" fill="#f8fafc"/>
+  <rect x="314" y="212" width="36" height="44" rx="5" fill="#fbbf24"/>
+  <!-- Center celebrating student -->
+  <circle cx="240" cy="154" r="26" fill="#4a2810"/>
+  <path d="M231 160c5 5 13 5 18 0" stroke="#fef3c7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M202 276c4-48 18-72 38-72s34 24 38 72h-76z" fill="#0f172a"/>
+</svg>

@@ -950,8 +950,8 @@ export default function DashboardPage() {
                                         const img = e.currentTarget
                                         if (!img.dataset.fallback) {
                                             img.dataset.fallback = "1"
-                                            img.src = "/images/features/inter-school-cup.svg"
-                                            img.className = "h-full w-full object-contain p-4"
+                                            img.src = "/images/features/vibe-hub-students.svg"
+                                            img.className = "h-full w-full object-cover"
                                         }
                                     }}
                                     alt="Students celebrating together in Nursify Vibe Hub"
