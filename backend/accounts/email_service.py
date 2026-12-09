@@ -88,7 +88,7 @@ def send_email(to: str, subject: str, html: str, text: str | None = None) -> boo
     api_key = _get_api_key()
     if not api_key:
         LAST_EMAIL_ERROR = "Neither BREVO_API_KEY nor RESEND_API_KEY is set on server"
-        logger.warning("No email API key configured — cannot send email to %s", to)
+        logger.warning("No email API key configured - cannot send email to %s", to)
         return False
 
     resend.api_key = api_key
@@ -124,7 +124,7 @@ def send_welcome_email(*, to: str, full_name: str) -> bool:
     <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 32px 20px;">
       <h1 style="color: #0f172a; margin-bottom: 12px;">Welcome, {first_name} 👋</h1>
       <p style="color: #334155; line-height: 1.6;">
-        You've joined <strong>NursifyGH</strong> — the study companion for Ghanaian nursing students.
+        You've joined <strong>NursifyGH</strong> - the study companion for Ghanaian nursing students.
       </p>
       <a href="{frontend_url}/dashboard" style="display:inline-block; margin-top:16px; background:#047857; color:white; padding:12px 24px; text-decoration:none; border-radius:8px; font-weight:bold;">
         Open Dashboard →
@@ -142,7 +142,7 @@ def send_subscription_activated(*, to: str, full_name: str, expires_at) -> bool:
     subject = "Your NursifyGH Semester Pass is now active ✅"
     html = f"""
     <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 32px 20px;">
-      <h1 style="color: #0f172a; margin-bottom: 12px;">Payment Confirmed — You're in, {first_name} 🎉</h1>
+      <h1 style="color: #0f172a; margin-bottom: 12px;">Payment Confirmed - You're in, {first_name} 🎉</h1>
       <p style="color: #334155; line-height: 1.6;">
         Your NursifyGH access is now active until <strong>{expiry}</strong>.
       </p>

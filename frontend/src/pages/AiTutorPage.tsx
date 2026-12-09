@@ -59,7 +59,7 @@ const EXECUTIVE_TOOLS: DepartmentTool[] = [
     {
         id: "exec-all",
         label: "All-Purpose Genius Mode",
-        hint: "Ask anything—coding, business, academics, life, or strategy",
+        hint: "Ask anything-coding, business, academics, life, or strategy",
         promptPrefix: "",
     },
     {
@@ -134,7 +134,7 @@ const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {
                 id: "rgn-drill",
                 label: "RGN Licensure Drill (3 MCQs)",
                 hint: "Application & analysis exam questions",
-                promptPrefix: "Create 3 Ghanaian N&MC RGN licensure-style multiple-choice questions (A–D) with correct answers and clinical rationales on:",
+                promptPrefix: "Create 3 Ghanaian N&MC RGN licensure-style multiple-choice questions (A-D) with correct answers and clinical rationales on:",
             },
         ],
         sampleQuestions: [
@@ -178,7 +178,7 @@ const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {
                 id: "rm-drill",
                 label: "RM Licensure Drill (3 MCQs)",
                 hint: "Obstetric & midwifery board questions",
-                promptPrefix: "Create 3 Ghanaian N&MC Registered Midwifery (RM) licensure-style MCQs (A–D) with answers and rationales on:",
+                promptPrefix: "Create 3 Ghanaian N&MC Registered Midwifery (RM) licensure-style MCQs (A-D) with answers and rationales on:",
             },
         ],
         sampleQuestions: [
@@ -222,7 +222,7 @@ const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {
                 id: "rpn-drill",
                 label: "RPN Licensure Drill (3 MCQs)",
                 hint: "Psychiatric clinical judgment questions",
-                promptPrefix: "Create 3 Ghanaian N&MC Registered Mental Health Nursing (RPN) licensure-style MCQs (A–D) with rationales on:",
+                promptPrefix: "Create 3 Ghanaian N&MC Registered Mental Health Nursing (RPN) licensure-style MCQs (A-D) with rationales on:",
             },
         ],
         sampleQuestions: [
@@ -266,7 +266,7 @@ const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {
                 id: "chn-drill",
                 label: "CHN Licensure Drill (3 MCQs)",
                 hint: "Public health & RCH exam questions",
-                promptPrefix: "Create 3 Ghanaian N&MC Community Health Nursing (CHN) licensure-style MCQs (A–D) with rationales on:",
+                promptPrefix: "Create 3 Ghanaian N&MC Community Health Nursing (CHN) licensure-style MCQs (A-D) with rationales on:",
             },
         ],
         sampleQuestions: [
@@ -310,7 +310,7 @@ const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {
                 id: "nac-drill",
                 label: "NAC Exam Drill (3 MCQs)",
                 hint: "N&MC NAC licensure practice questions",
-                promptPrefix: "Create 3 Ghanaian N&MC Nurse Assistant Clinical (NAC) exam-style MCQs (A–D) with clear rationales on:",
+                promptPrefix: "Create 3 Ghanaian N&MC Nurse Assistant Clinical (NAC) exam-style MCQs (A-D) with clear rationales on:",
             },
         ],
         sampleQuestions: [
@@ -354,7 +354,7 @@ const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {
                 id: "nap-drill",
                 label: "NAP Exam Drill (3 MCQs)",
                 hint: "N&MC NAP licensure practice questions",
-                promptPrefix: "Create 3 Ghanaian N&MC Nurse Assistant Preventive (NAP) exam-style MCQs (A–D) with clear rationales on:",
+                promptPrefix: "Create 3 Ghanaian N&MC Nurse Assistant Preventive (NAP) exam-style MCQs (A-D) with clear rationales on:",
             },
         ],
         sampleQuestions: [
@@ -446,7 +446,7 @@ function formatCaptureError(err: unknown, sourceLabel = "file"): string {
     if (lower.includes("notallowederror") || lower.includes("permission")) {
         return `Camera or file access was blocked. Check browser permissions or choose an existing image/document from your device.`
     }
-    return `Could not read this ${sourceLabel}. It may be too large or unsupported—try a smaller image/PDF/Word file or type your question.`
+    return `Could not read this ${sourceLabel}. It may be too large or unsupported-try a smaller image/PDF/Word file or type your question.`
 }
 
 async function validateAndCompressImage(file: File): Promise<string> {
@@ -699,7 +699,7 @@ export default function AiTutorPage() {
                                               role: "tutor",
                                               framework: "Personal Executive AI • Unrestricted Super-Assistant",
                                               content:
-                                                  "Welcome back, Divine! Your Personal Executive AI Super-Assistant is active with full multi-domain power—use me for coding & debugging, Syntra Digital Solutions & NursifyGH business/marketing, HIM & biostatistics, N&MC exam authoring, live camera/photo & document analysis, or anything else you need.",
+                                                  "Welcome back, Divine! Your Personal Executive AI Super-Assistant is active with full multi-domain power-use me for coding & debugging, Syntra Digital Solutions & NursifyGH business/marketing, HIM & biostatistics, N&MC exam authoring, live camera/photo & document analysis, or anything else you need.",
                                           },
                                       ]
                                     : prev
@@ -773,7 +773,7 @@ export default function AiTutorPage() {
                         id: "welcome-1",
                         role: "tutor",
                         framework: `${cfg.badgeText} • AI Mentor Listening`,
-                        content: `Welcome to ${cfg.fullName} (${cfg.shortName})! Tell me what topic, procedure, or exam problem you want help with today—or tap Microphone, Live Camera, or Upload File.`,
+                        content: `Welcome to ${cfg.fullName} (${cfg.shortName})! Tell me what topic, procedure, or exam problem you want help with today-or tap Microphone, Live Camera, or Upload File.`,
                     },
                 ]
             }
@@ -857,7 +857,7 @@ export default function AiTutorPage() {
             }, 60)
         } catch {
             setStartingCamera(false)
-            showNotice("Live preview unavailable—opening camera capture.", "info")
+            showNotice("Live preview unavailable-opening camera capture.", "info")
             cameraInputRef.current?.click()
         }
     }
@@ -931,7 +931,7 @@ export default function AiTutorPage() {
         const userDisplayText =
             cleanTopic ||
             (docToSend
-                ? `Uploaded ${docToSend.name} — Summarize and explain key points.`
+                ? `Uploaded ${docToSend.name} - Summarize and explain key points.`
                 : "Describe everything in this image and explain or solve what is shown.")
 
         const apiPrompt = imgToSend
@@ -1110,7 +1110,7 @@ export default function AiTutorPage() {
                     <div className="fixed inset-0 z-50 bg-slate-950/90 flex flex-col items-center justify-center p-4">
                         <div className="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700 overflow-hidden shadow-2xl">
                             <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800 text-white">
-                                <span className="text-sm font-bold">Live Camera — Point at Notes, Question or Screen</span>
+                                <span className="text-sm font-bold">Live Camera - Point at Notes, Question or Screen</span>
                                 <button
                                     type="button"
                                     onClick={stopLiveCamera}
@@ -1249,7 +1249,7 @@ export default function AiTutorPage() {
                             </h1>
                             <p className="text-sm text-white/90 leading-relaxed">
                                 {executiveMode
-                                    ? "Ask anything without restrictions—build & debug apps, write Syntra Digital Solutions & NursifyGH content, analyze data/HIM topics, generate N&MC questions, or use live camera & study files."
+                                    ? "Ask anything without restrictions-build & debug apps, write Syntra Digital Solutions & NursifyGH content, analyze data/HIM topics, generate N&MC questions, or use live camera & study files."
                                     : dept.tagline}
                             </p>
                         </div>
@@ -1379,7 +1379,7 @@ export default function AiTutorPage() {
                                     )}
                                 </div>
                                 <p className="text-xs text-slate-600 mt-0.5">
-                                    Talk naturally—tell the AI what you&apos;re studying or struggling with, and it will listen and guide you step by step.
+                                    Talk naturally-tell the AI what you&apos;re studying or struggling with, and it will listen and guide you step by step.
                                 </p>
                             </button>
 
@@ -1541,7 +1541,7 @@ export default function AiTutorPage() {
                                                 : "What are we mastering in class or on the ward today?"}
                                         </h3>
                                         <p className="text-xs text-slate-600">
-                                            Pick a quick study action below—or type, speak, or snap a photo of any question or lecture note.
+                                            Pick a quick study action below-or type, speak, or snap a photo of any question or lecture note.
                                         </p>
                                     </div>
                                 </div>
@@ -1639,7 +1639,7 @@ export default function AiTutorPage() {
                                                     onClick={() =>
                                                         askTutor(
                                                             m.topicHint!,
-                                                            `Create 3 Ghanaian N&MC ${dept.shortName} multiple-choice questions (A–D) with answers and rationales on:`
+                                                            `Create 3 Ghanaian N&MC ${dept.shortName} multiple-choice questions (A-D) with answers and rationales on:`
                                                         )
                                                     }
                                                     className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-800 hover:bg-slate-100"

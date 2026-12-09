@@ -2,7 +2,7 @@
  * Help Center article data.
  *
  * Each article has a slug (used in URLs), title, category, and content.
- * Content is plain markdown — rendered by the HelpArticlePage component.
+ * Content is plain markdown - rendered by the HelpArticlePage component.
  */
 
 export type HelpCategory =
@@ -63,13 +63,13 @@ Creating your account takes about 2 minutes.
 
 1. Open nursifygh.com and click "Create an account" in the top-right corner.
 2. Fill in the form:
-   - Email address — use one you check often (e.g., a Gmail account).
-   - Full name — your name as it appears on your student ID.
-   - Phone number — a Ghanaian number (e.g., 0244123456).
-   - Nursing program — pick your track: General Nursing (RGN), Midwifery (RM), Psychiatric Nursing (RPN), or Community Health Nursing (CHN).
-   - Academic level — Level 100, 200, or 300.
-   - Institution — the name of your nursing college.
-   - Password — at least 8 characters. Use a mix of letters, numbers, and symbols.
+   - Email address - use one you check often (e.g., a Gmail account).
+   - Full name - your name as it appears on your student ID.
+   - Phone number - a Ghanaian number (e.g., 0244123456).
+   - Nursing program - pick your track: General Nursing (RGN), Midwifery (RM), Psychiatric Nursing (RPN), or Community Health Nursing (CHN).
+   - Academic level - Level 100, 200, or 300.
+   - Institution - the name of your nursing college.
+   - Password - at least 8 characters. Use a mix of letters, numbers, and symbols.
 3. Click "Create account".
 
 You'll be redirected to your dashboard immediately.
@@ -86,7 +86,7 @@ If you have any trouble, [contact support](/contact).`,
     {
         slug: "which-program",
         title: "Which nursing program should I choose?",
-        summary: "RGN, RM, RPN, CHN, NAC, or NAP — here is how to pick the right one.",
+        summary: "RGN, RM, RPN, CHN, NAC, or NAP - here is how to pick the right one.",
         category: "getting-started",
         content: `# Which nursing program should I choose?
 
@@ -114,7 +114,7 @@ Focused on community outreach, disease prevention, and primary health promotion 
 
 ## I'm not sure which one
 
-Ask your college's academic office — the program you're registered for is on your student record. If you're still unsure, [contact support](/contact) and we'll help.
+Ask your college's academic office - the program you're registered for is on your student record. If you're still unsure, [contact support](/contact) and we'll help.
 
 ## Can I change my program later?
 
@@ -122,8 +122,8 @@ Yes. Email [syntradigitalsolutions88@gmail.com](mailto:syntradigitalsolutions88@
     },
     {
         slug: "which-level",
-        title: "I chose the wrong level — can I change it?",
-        summary: "Level 100, 200, or 300 — how to fix your choice.",
+        title: "I chose the wrong level - can I change it?",
+        summary: "Level 100, 200, or 300 - how to fix your choice.",
         category: "getting-started",
         content: `# I chose the wrong level
 
@@ -135,13 +135,13 @@ Email [syntradigitalsolutions88@gmail.com](mailto:syntradigitalsolutions88@gmail
 
 ## If you've been using the platform
 
-Your level change takes effect immediately after we update it — your next visit to the dashboard will show the correct curriculum.
+Your level change takes effect immediately after we update it - your next visit to the dashboard will show the correct curriculum.
 
 ## Which level am I?
 
-- Level 100 — first year of your nursing diploma
-- Level 200 — second year
-- Level 300 — third (final) year
+- Level 100 - first year of your nursing diploma
+- Level 200 - second year
+- Level 300 - third (final) year
 
 If you're a university student (BSc Nursing/Midwifery), our content is currently aligned to the NMC diploma curriculum. Your university's course codes may differ. [Contact support](/contact) for guidance.`,
     },
@@ -161,9 +161,9 @@ A semester pass costs GHS 30 and gives you 120 days of full access to all course
 1. Log in and click the "Subscribe" button on your dashboard (or sidebar).
 2. The subscription page shows the price (GHS 30) and duration (120 days).
 3. Click "Pay GHS 30 with Paystack".
-4. You'll be redirected to Paystack's secure checkout — this is where you complete the payment.
+4. You'll be redirected to Paystack's secure checkout - this is where you complete the payment.
 5. Select your Mobile Money provider:
-   - MTN MoMo — most common
+   - MTN MoMo - most common
    - Vodafone Cash
    - AirtelTigo Money
    - Or use a card if you have one.
@@ -185,11 +185,11 @@ A semester pass costs GHS 30 and gives you 120 days of full access to all course
 
 ## Can I get a refund?
 
-Semester passes are non-refundable once activated. If you were charged twice or charged but not activated, [contact support](/contact) — we investigate every case.`,
+Semester passes are non-refundable once activated. If you were charged twice or charged but not activated, [contact support](/contact) - we investigate every case.`,
     },
     {
         slug: "expiry",
-        title: "My subscription expired — what happens?",
+        title: "My subscription expired - what happens?",
         summary: "What you lose, what stays, and how to renew.",
         category: "subscription",
         content: `# My subscription expired
@@ -205,8 +205,8 @@ Semester passes last 120 days. When your pass expires:
 ## What stays
 
 - Your account and password
-- Your quiz history — you can see past scores but cannot take new quizzes
-- Your saved care plans — readable but not editable
+- Your quiz history - you can see past scores but cannot take new quizzes
+- Your saved care plans - readable but not editable
 - Your profile and progress data
 
 ## How to renew
@@ -224,7 +224,7 @@ If you renew while your pass is still active, the new 120 days are added to the 
 
 ## Need help?
 
-[Contact support](/contact) — we respond within 24 hours.`,
+[Contact support](/contact) - we respond within 24 hours.`,
     },
     {
         slug: "payment-security",
@@ -246,7 +246,7 @@ Yes. NursifyGH never handles or stores your card number, MoMo PIN, or bank detai
 ## What we store
 
 We store only:
-- Your reference number (e.g., \`NSGH-xxxxx\`) — used to match the payment to your account.
+- Your reference number (e.g., \`NSGH-xxxxx\`) - used to match the payment to your account.
 - The amount (GHS 30).
 - The date and status (success/failed).
 
@@ -274,7 +274,7 @@ If your dashboard shows no courses, check these in order:
 
 Courses are behind a GHS 30 semester pass. Without an active subscription, you'll see a paywall:
 
-> "Subscription required — You need an active semester pass to access courses and quizzes."
+> "Subscription required - You need an active semester pass to access courses and quizzes."
 
 Fix: click "Subscribe" and complete the GHS 30 payment.
 
@@ -316,7 +316,7 @@ Still stuck? [Contact support](/contact).`,
 1. Log in and click "Courses" in the sidebar.
 2. Click a course with a green "X q" badge.
 3. The quiz loads with all questions for that course.
-4. For each question, click your chosen answer — it turns green to confirm selection.
+4. For each question, click your chosen answer - it turns green to confirm selection.
 5. You can change your answer before submitting.
 6. Click "Submit quiz" at the bottom.
 7. Results page shows:
@@ -335,7 +335,7 @@ Yes. From the results page, click "Try again" to retake. Each attempt is saved s
 
 ## Is there a time limit?
 
-Not currently. Quizzes are untimed for now. Timed mock exams are on the roadmap — you'll see them once they launch.
+Not currently. Quizzes are untimed for now. Timed mock exams are on the roadmap - you'll see them once they launch.
 
 ## Do I see my answers after submitting?
 
@@ -347,7 +347,7 @@ Yes. Every question shows:
     {
         slug: "understanding-rationale",
         title: "What is a rationale and why does it matter?",
-        summary: "The explanations after each quiz question — and why they're worth reading.",
+        summary: "The explanations after each quiz question - and why they're worth reading.",
         category: "courses-quizzes",
         content: `# What is a rationale?
 
@@ -355,7 +355,7 @@ A rationale is the explanation of why a specific answer is correct (or incorrect
 
 ## Why rationales matter
 
-NMC licensing exams and nursing college exams don't just test your memory — they test your clinical reasoning. Knowing "the answer is B" isn't enough. You need to know:
+NMC licensing exams and nursing college exams don't just test your memory - they test your clinical reasoning. Knowing "the answer is B" isn't enough. You need to know:
 
 - Why B is correct
 - Why A, C, and D are wrong
@@ -365,13 +365,13 @@ Rationales give you all of this.
 
 ## Where to find them
 
-- After each quiz — every question on the results page has a rationale.
-- After the marked answer — the "✓ correct" or "✗ your answer" badges help you see what to focus on.
+- After each quiz - every question on the results page has a rationale.
+- After the marked answer - the "✓ correct" or "✗ your answer" badges help you see what to focus on.
 
 ## How to use them for studying
 
-1. Take the quiz — don't worry about your score the first time.
-2. Read every rationale on the results page — even for questions you got right.
+1. Take the quiz - don't worry about your score the first time.
+2. Read every rationale on the results page - even for questions you got right.
 3. Write down the ones that surprised you.
 4. Retake the quiz a week later. Your score should improve significantly.
 
@@ -393,10 +393,10 @@ Nursing care plans (NCPs) are a core deliverable for clinical rotations. Nursify
 1. Click "Care Plans" in the sidebar.
 2. Click "+ New plan".
 3. Fill in the form:
-   - Plan title — a clear, specific name (e.g., "Post-caesarean — Risk for Infection").
-   - Patient scenario — describe the patient (age, presentation, relevant findings).
-   - Primary NANDA diagnosis — pick from the dropdown (grouped by domain).
-   - Make this plan public — check if you want other students to be able to browse and learn from it.
+   - Plan title - a clear, specific name (e.g., "Post-caesarean - Risk for Infection").
+   - Patient scenario - describe the patient (age, presentation, relevant findings).
+   - Primary NANDA diagnosis - pick from the dropdown (grouped by domain).
+   - Make this plan public - check if you want other students to be able to browse and learn from it.
 4. Click "Create plan".
 5. On the plan detail page, click "+ Add goal" to add SMART goals, and "+ Add intervention" to add interventions.
 
@@ -404,11 +404,11 @@ Nursing care plans (NCPs) are a core deliverable for clinical rotations. Nursify
 
 Each goal has 5 required fields:
 
-- S — Specific: What exactly will be achieved?
-- M — Measurable: How will progress be measured?
-- A — Achievable: Is this realistic given the patient's condition?
-- R — Relevant: Why does this matter for this patient?
-- T — Time-bound: By when?
+- S - Specific: What exactly will be achieved?
+- M - Measurable: How will progress be measured?
+- A - Achievable: Is this realistic given the patient's condition?
+- R - Relevant: Why does this matter for this patient?
+- T - Time-bound: By when?
 
 Example:
 > S: Patient will remain free from signs of infection
@@ -421,15 +421,15 @@ Example:
 
 Each intervention has 2 required fields:
 
-- Nursing action — what the nurse will do
-- Scientific rationale — why (this is mandatory; it's what determines marks)
+- Nursing action - what the nurse will do
+- Scientific rationale - why (this is mandatory; it's what determines marks)
 
 ## Sharing with your clinical instructor
 
 1. From the plan detail page, click "Share".
 2. You'll get a link like \`https://nursifygh.com/shared/abc123\`.
 3. Copy the link and send it to your instructor via WhatsApp.
-4. They open it — no account needed — and see your plan read-only.
+4. They open it - no account needed - and see your plan read-only.
 
 ## Making a plan public
 
@@ -438,7 +438,7 @@ Public plans appear in the Community Library, visible to other students. Toggle 
     {
         slug: "share-with-instructor",
         title: "How to share a care plan with your instructor",
-        summary: "One link — no account required for the instructor.",
+        summary: "One link - no account required for the instructor.",
         category: "care-plans",
         content: `# How to share a care plan with your instructor
 
@@ -453,7 +453,7 @@ Your clinical instructor probably doesn't want to create another account. That's
 
 ## What your instructor sees
 
-They open the link on any device — phone, tablet, laptop — without logging in. The full plan displays read-only:
+They open the link on any device - phone, tablet, laptop - without logging in. The full plan displays read-only:
 - Patient scenario
 - NANDA diagnosis
 - All SMART goals
@@ -462,8 +462,8 @@ They open the link on any device — phone, tablet, laptop — without logging i
 ## Link validity
 
 - Valid for 30 days from creation.
-- Revocable — if you need to remove access, [contact support](/contact).
-- Read-only — the instructor cannot edit or delete anything.
+- Revocable - if you need to remove access, [contact support](/contact).
+- Read-only - the instructor cannot edit or delete anything.
 
 ## What if my instructor needs to give feedback?
 
@@ -471,7 +471,7 @@ They can reply to your WhatsApp message with comments. Or if they want to rate y
 
 ## Privacy
 
-Only the plan you shared is visible via the link — your account, quiz history, and other plans stay private.`,
+Only the plan you shared is visible via the link - your account, quiz history, and other plans stay private.`,
     },
 
     // ---- Account ----
@@ -515,17 +515,17 @@ If a password fails, you'll see an error message explaining why.`,
 
 You can update these fields yourself:
 
-- Full name — via Profile → edit
-- Phone number — via Profile → edit
-- Institution — via Profile → edit
+- Full name - via Profile → edit
+- Phone number - via Profile → edit
+- Institution - via Profile → edit
 
 ## Fields that need support
 
 These require emailing [syntradigitalsolutions88@gmail.com](mailto:syntradigitalsolutions88@gmail.com) because they affect your curriculum access:
 
-- Email address — used for login
-- Level (100/200/300) — determines which courses you see
-- Program (General/Midwifery/Psychiatric/Community) — determines which electives you see
+- Email address - used for login
+- Level (100/200/300) - determines which courses you see
+- Program (General/Midwifery/Psychiatric/Community) - determines which electives you see
 
 For these, email us with your registered email, the change, and why. We'll update within 24 hours.
 

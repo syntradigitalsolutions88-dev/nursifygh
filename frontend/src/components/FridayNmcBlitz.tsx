@@ -272,7 +272,7 @@ export default function FridayNmcBlitz() {
                     const kindLabel = incomingProp.kind === "rematch" ? "Rematch Invite" : "Challenge"
                     triggerBackgroundChallengeAlert(
                         `${kindLabel} from ${incomingProp.from_user.name}!`,
-                        `${incomingProp.question_count} Questions • ${incomingProp.duration_minutes} Mins — Tap Accept to start`
+                        `${incomingProp.question_count} Questions • ${incomingProp.duration_minutes} Mins - Tap Accept to start`
                     )
                 }
 
@@ -468,7 +468,7 @@ export default function FridayNmcBlitz() {
             setIsReady(Boolean(res.data?.is_ready))
         } catch {
             setIsReady(previousReady)
-            setDuelMsg("Connection slow — could not update status. Tap again to retry.")
+            setDuelMsg("Connection slow - could not update status. Tap again to retry.")
         } finally {
             setSyncingReady(false)
             optimisticReadyLockUntil.current = 0
@@ -900,7 +900,7 @@ export default function FridayNmcBlitz() {
             <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm space-y-5">
                 {timedOutAutoSubmit && (
                     <div className="rounded-xl bg-amber-100 border border-amber-300 text-amber-950 px-3 py-2 text-xs font-extrabold">
-                        ⏱️ Time Limit Reached — Automatically Submitted!
+                        ⏱️ Time Limit Reached - Automatically Submitted!
                     </div>
                 )}
 
@@ -978,7 +978,7 @@ export default function FridayNmcBlitz() {
                         type="button"
                         onClick={() =>
                             shareWhatsApp(
-                                `⚡ I just scored ${xpScore} XP (${correctCount}/${questions.length}) in the NursifyGH N&MC Blitz Arena! Join a live 2–4 player clinical battle now: https://nursifygh.vercel.app/leaderboard?blitz=1`
+                                `⚡ I just scored ${xpScore} XP (${correctCount}/${questions.length}) in the NursifyGH N&MC Blitz Arena! Join a live 2-4 player clinical battle now: https://nursifygh.vercel.app/leaderboard?blitz=1`
                             )
                         }
                         className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-3"
@@ -1053,9 +1053,9 @@ export default function FridayNmcBlitz() {
                             </button>
                         </div>
                         <div>
-                            <h2 className="text-xl sm:text-2xl font-black tracking-tight">24/7 N&amp;MC Blitz &amp; 2–4 Player Battles</h2>
+                            <h2 className="text-xl sm:text-2xl font-black tracking-tight">24/7 N&amp;MC Blitz &amp; 2-4 Player Battles</h2>
                             <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                                Challenges and room starts require explicit acceptance—nothing launches automatically without your tap.
+                                Challenges and room starts require explicit acceptance-nothing launches automatically without your tap.
                             </p>
                         </div>
                     </div>
@@ -1233,7 +1233,7 @@ export default function FridayNmcBlitz() {
                                 <div className="rounded-xl bg-slate-50 border border-dashed border-slate-200 p-4 text-center text-xs text-slate-500">
                                     {isReady
                                         ? `Your ${duelMaxPlayers}-Player request (${duelQuestionCount} Qs • ${duelDurationMinutes}m) is LIVE! Sound chime & notifications are armed.`
-                                        : "No open challenger waiting right now. Turn ON your Battle Request above or create a 2–4 Player Room Code below!"}
+                                        : "No open challenger waiting right now. Turn ON your Battle Request above or create a 2-4 Player Room Code below!"}
                                 </div>
                             ) : (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1394,7 +1394,7 @@ export default function FridayNmcBlitz() {
                             <p className="text-xs text-slate-500 py-4 text-center">Loading live Blitz standings...</p>
                         ) : individuals.length === 0 ? (
                             <div className="rounded-xl bg-slate-50 p-5 text-center text-xs text-slate-500">
-                                No Blitz runs recorded yet. Play a <strong>15-Q Solo Sprint</strong> or win a <strong>2–4 Player Battle</strong> to claim #1!
+                                No Blitz runs recorded yet. Play a <strong>15-Q Solo Sprint</strong> or win a <strong>2-4 Player Battle</strong> to claim #1!
                             </div>
                         ) : (
                             <div className="divide-y divide-slate-100">

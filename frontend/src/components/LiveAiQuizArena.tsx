@@ -371,7 +371,7 @@ export default function LiveAiQuizArena({
                                 >
                                     {visibleCourses.map((c) => (
                                         <option key={c.id} value={c.id}>
-                                            {c.code} — {c.title} ({c.semester_display})
+                                            {c.code} - {c.title} ({c.semester_display})
                                         </option>
                                     ))}
                                 </select>
@@ -399,7 +399,7 @@ export default function LiveAiQuizArena({
                             </>
                         ) : (
                             <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3.5 text-xs text-slate-600">
-                                No courses published yet for {selectedProgram} Level {selectedLevel} in this semester filter—the AI will generate Level {selectedLevel} core curriculum questions automatically.
+                                No courses published yet for {selectedProgram} Level {selectedLevel} in this semester filter-the AI will generate Level {selectedLevel} core curriculum questions automatically.
                             </div>
                         )}
                     </div>
@@ -408,7 +408,7 @@ export default function LiveAiQuizArena({
                         <div className="text-xs text-slate-600 font-semibold">
                             {activeCourse ? (
                                 <span>
-                                    Target: <strong className="text-slate-900">{activeCourse.code} — {activeCourse.title}</strong>
+                                    Target: <strong className="text-slate-900">{activeCourse.code} - {activeCourse.title}</strong>
                                 </span>
                             ) : (
                                 <span>Level {selectedLevel} Core Assessment</span>

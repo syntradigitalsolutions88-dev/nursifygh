@@ -18,7 +18,7 @@ const features = [
     },
     {
         title: "Timed Semester & N&MC Mock Exams",
-        description: "Practice under real exam pressure for semester papers and N&MC exams—50 questions, 60 minutes, instant scoring, and weak-area breakdowns.",
+        description: "Practice under real exam pressure for semester papers and N&MC exams-50 questions, 60 minutes, instant scoring, and weak-area breakdowns.",
         icon: (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -39,7 +39,7 @@ const features = [
 const faqs = [
     {
         q: "Who is NursifyGH for?",
-        a: "All nursing and midwifery students in Ghana — General Nursing (RGN), Midwifery (RM), Psychiatric Nursing (RPN), Community Health Nursing (CHN), Nurse Assistant Clinical (NAC), and Nurse Assistant Preventive (NAP) — at Levels 100, 200, and 300 (Levels 100 and 200 for NAC & NAP), including those preparing for NMC licensing exams.",
+        a: "All nursing and midwifery students in Ghana - General Nursing (RGN), Midwifery (RM), Psychiatric Nursing (RPN), Community Health Nursing (CHN), Nurse Assistant Clinical (NAC), and Nurse Assistant Preventive (NAP) - at Levels 100, 200, and 300 (Levels 100 and 200 for NAC & NAP), including those preparing for NMC licensing exams.",
     },
     {
         q: "What courses are available?",
@@ -51,7 +51,7 @@ const faqs = [
     },
     {
         q: "Can I pay with Mobile Money?",
-        a: "Yes — MTN MoMo, Telecel Cash, or AT Money. Send the payment to our MoMo number, submit the transaction ID, and we activate your account within 24 hours.",
+        a: "Yes - MTN MoMo, Telecel Cash, or AT Money. Send the payment to our MoMo number, submit the transaction ID, and we activate your account within 24 hours.",
     },
     {
         q: "Is NursifyGH an official NMC platform?",
@@ -106,7 +106,7 @@ export default function LandingPage() {
                     </h1>
 
                     <p className="mt-6 max-w-2xl mx-auto text-lg text-brand-100/80 leading-relaxed">
-                        Whether you're tackling <strong className="text-white">Level 100 fundamentals, Level 200 clinicals, or Level 300 N&amp;MC licensing</strong>—master semester quizzes, timed mock exams, NANDA care plans, and your clinical logbook in one place. Built for <strong className="text-white">RGN, RM, RPN, CHN, NAC, and NAP</strong>.
+                        Whether you're tackling <strong className="text-white">Level 100 fundamentals, Level 200 clinicals, or Level 300 N&amp;MC licensing</strong>-master semester quizzes, timed mock exams, NANDA care plans, and your clinical logbook in one place. Built for <strong className="text-white">RGN, RM, RPN, CHN, NAC, and NAP</strong>.
                     </p>
 
                     <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -139,8 +139,8 @@ export default function LandingPage() {
                                     <div className="flex items-center justify-between mb-8">
                                         <div>
                                             <p className="text-sm font-medium text-gray-500">Good morning, Ama</p>
-                                            <p className="mt-1 text-2xl font-bold text-gray-900">Level 100 – 300 Study Dashboard</p>
-                                            <p className="mt-1 text-xs font-semibold text-brand-700">Level 100 – 300 · RGN · RM · RPN · CHN · NAC · NAP</p>
+                                            <p className="mt-1 text-2xl font-bold text-gray-900">Level 100 - 300 Study Dashboard</p>
+                                            <p className="mt-1 text-xs font-semibold text-brand-700">Level 100 - 300 · RGN · RM · RPN · CHN · NAC · NAP</p>
                                         </div>
                                         <div className="h-10 w-10 rounded-full bg-brand-100 flex items-center justify-center text-brand-700 font-bold">A</div>
                                     </div>
@@ -187,7 +187,7 @@ export default function LandingPage() {
                     <div className="text-center max-w-2xl mx-auto mb-16">
                         <h2 className="text-3xl font-bold text-gray-900 tracking-tight">Built for every level, every semester.</h2>
                         <p className="mt-4 text-lg text-gray-600">
-                            From your very first Level 100 quiz to Level 200 ward rotations and final N&MC licensing—everything you need in one place.
+                            From your very first Level 100 quiz to Level 200 ward rotations and final N&MC licensing-everything you need in one place.
                         </p>
                     </div>
 
@@ -274,7 +274,7 @@ export default function LandingPage() {
                             Everything You Need for Hostel Revision &amp; Clinical Ward Rounds
                         </h2>
                         <p className="mt-3 text-base text-gray-600">
-                            Built specifically for Ghanaian RGN, RM, RPN, CHN, NAC, and NAP students—accessible in one tap from the Study &amp; Ward Tools menu.
+                            Built specifically for Ghanaian RGN, RM, RPN, CHN, NAC, and NAP students-accessible in one tap from the Study &amp; Ward Tools menu.
                         </p>
                     </div>
 

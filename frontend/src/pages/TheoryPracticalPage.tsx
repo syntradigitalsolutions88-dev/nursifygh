@@ -470,7 +470,7 @@ export default function TheoryPracticalPage() {
 
     function handleCopyRevisionScript() {
         if (!activeItem) return
-        let text = `NursifyGH N&MC Revision Script — [${activeItem.program}] ${activeItem.title}\n`
+        let text = `NursifyGH N&MC Revision Script - [${activeItem.program}] ${activeItem.title}\n`
         if (activeItem.examType === "THEORY" && theoryResult) {
             text += `Score: ${theoryResult.earnedTotal}/${activeItem.totalMarks} (${theoryResult.pct}%)\n`
             if (theoryResult.overallFeedback) text += `Examiner Feedback: ${theoryResult.overallFeedback}\n`
@@ -748,7 +748,7 @@ export default function TheoryPracticalPage() {
                                             </span>
                                         </div>
                                         <p className="mt-1 text-xl font-extrabold">
-                                            Score: {theoryResult.earnedTotal} / {theoryResult.totalMarks} ({theoryResult.pct}%) —{" "}
+                                            Score: {theoryResult.earnedTotal} / {theoryResult.totalMarks} ({theoryResult.pct}%) -{" "}
                                             {theoryResult.pct >= passThreshold ? "PASS" : "NEEDS REVISION"}
                                         </p>
                                     </div>
@@ -947,7 +947,7 @@ export default function TheoryPracticalPage() {
                                         </div>
                                         <p className="mt-1 text-xl font-extrabold">
                                             Score: {writtenPracticalResult?.finalScore ?? seqPracticalResult?.finalScore} /{" "}
-                                            {activeItem.totalMarks} ({writtenPracticalResult?.pct ?? seqPracticalResult?.pct}%) —{" "}
+                                            {activeItem.totalMarks} ({writtenPracticalResult?.pct ?? seqPracticalResult?.pct}%) -{" "}
                                             {(writtenPracticalResult?.pct ?? seqPracticalResult?.pct ?? 0) >= passThreshold
                                                 ? "COMPETENT"
                                                 : "REPEAT STATION"}

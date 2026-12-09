@@ -32,7 +32,7 @@ const CBT_QUESTIONS: CbtQuestion[] = [
         ],
         correctKey: "A",
         rationale:
-            "Respiratory depression (<12–16/min) and loss of deep tendon reflexes indicate magnesium toxicity. Stopping the infusion immediately and having 10% calcium gluconate ready is essential.",
+            "Respiratory depression (<12-16/min) and loss of deep tendon reflexes indicate magnesium toxicity. Stopping the infusion immediately and having 10% calcium gluconate ready is essential.",
     },
     {
         id: "mw-2",
@@ -62,7 +62,7 @@ const CBT_QUESTIONS: CbtQuestion[] = [
         ],
         correctKey: "A",
         rationale:
-            "Persistent headache, visual disturbances, and epigastric pain in pre-eclampsia signal central nervous system irritability and hepatic/vascular involvement—urgent evaluation is vital.",
+            "Persistent headache, visual disturbances, and epigastric pain in pre-eclampsia signal central nervous system irritability and hepatic/vascular involvement-urgent evaluation is vital.",
     },
     {
         id: "mw-4",
@@ -102,8 +102,8 @@ const CBT_QUESTIONS: CbtQuestion[] = [
         prompt:
             "A 2-year-old with acute watery diarrhoea is lethargic, has sunken eyes, and drinks poorly when offered fluids. Which hydration classification and care priority fits best?",
         options: [
-            { key: "A", text: "Severe dehydration / danger signs—initiate urgent resuscitation/rehydration protocol and close monitoring" },
-            { key: "B", text: "No dehydration—send home with no follow-up or zinc" },
+            { key: "A", text: "Severe dehydration / danger signs-initiate urgent resuscitation/rehydration protocol and close monitoring" },
+            { key: "B", text: "No dehydration-send home with no follow-up or zinc" },
             { key: "C", text: "Withhold all oral and intravenous fluids for 12 hours" },
             { key: "D", text: "Give solid heavy meals immediately while ignoring lethargy" },
         ],
@@ -194,7 +194,7 @@ const CBT_QUESTIONS: CbtQuestion[] = [
         prompt:
             "Before administering any high-alert or intravenous medication, what is the safest nursing habit?",
         options: [
-            { key: "A", text: "Verify the patient, drug, dose, route, time, and expiry/concentration—and perform an independent double-check when indicated" },
+            { key: "A", text: "Verify the patient, drug, dose, route, time, and expiry/concentration-and perform an independent double-check when indicated" },
             { key: "B", text: "Rely on memory when the ward is busy without checking the label" },
             { key: "C", text: "Administer unlabeled syringes left on a trolley" },
             { key: "D", text: "Skip allergy checks for repeat admissions" },
@@ -226,7 +226,7 @@ const CBT_QUESTIONS: CbtQuestion[] = [
         prompt:
             "A classmate asks you for the name and diagnosis of a patient you cared for during clinical placement. Which principle governs your response?",
         options: [
-            { key: "A", text: "Patient confidentiality—do not share identifiable patient details outside authorised care duties" },
+            { key: "A", text: "Patient confidentiality-do not share identifiable patient details outside authorised care duties" },
             { key: "B", text: "Share the details as long as you do not post them on social media" },
             { key: "C", text: "Share the chart photos in a student group chat for study" },
             { key: "D", text: "Disclose information whenever someone asks politely" },
@@ -380,7 +380,7 @@ const CBT_QUESTIONS: CbtQuestion[] = [
         prompt:
             "What is the most reliable way to confirm a patient's identity before giving medication or taking a specimen?",
         options: [
-            { key: "A", text: "Ask the patient to state their full name and date of birth (or ID) and check against the wristband/chart—not just calling out a bed number" },
+            { key: "A", text: "Ask the patient to state their full name and date of birth (or ID) and check against the wristband/chart-not just calling out a bed number" },
             { key: "B", text: "Assume whoever is lying in Bed 4 is the patient listed for Bed 4" },
             { key: "C", text: "Ask a nearby visitor if the name sounds right" },
             { key: "D", text: "Rely only on the room sign" },
@@ -1183,7 +1183,7 @@ export default function CbtSimulatorPage() {
                 ) : (
                     <div className="space-y-4">
                         <Alert variant={scoreSummary.pct >= 70 ? "success" : "warning"}>
-                            Score: {scoreSummary.correct}/{scoreSummary.total} ({scoreSummary.pct}%) — Review the rationales below or drill missed questions to lock in accuracy.
+                            Score: {scoreSummary.correct}/{scoreSummary.total} ({scoreSummary.pct}%) - Review the rationales below or drill missed questions to lock in accuracy.
                         </Alert>
 
                         <div className="flex flex-wrap items-center justify-end gap-2">

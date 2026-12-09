@@ -24,7 +24,7 @@ SYSTEM_PROMPT = (
     "- Never use emojis, arrows (↓, →), decorative symbols, HTML tags, markdown tables ('|'), horizontal rules ('---'), "
     "or raw markdown markers ('#', '**', '*').\n"
     "- Write ONE short bullet per line ('• Label: concise fact') or numbered steps ('1. ', '2. '). Never chain multiple bullets "
-    "or '—' segments onto a single line.\n\n"
+    "or '-' segments onto a single line.\n\n"
     "CLINICAL & INSTITUTIONAL ACCURACY:\n"
     "- When asked about a Ghanaian health training institution (such as College of Health, Yamfo / CoHY, Kintampo / CoHK, "
     "or any NMTC), provide a direct, factual institutional profile (location, region, affiliation/regulation, programmes, "
@@ -75,17 +75,17 @@ def _clean_ai_output(text: str, preserve_headings: bool = False) -> str:
         text,
     )
     table_header_noise = {
-        "aspect — what it means",
-        "aspect — what it looks like — why it matters",
-        "category — information",
-        "item — details",
-        "item — details (example)",
-        "resource — how to access — what it offers",
-        "strategy — how to do it — quick tip",
-        "acronym — meaning — example in community health",
-        "day — goal — resource",
-        "area — evidence",
-        "area — action plan",
+        "aspect - what it means",
+        "aspect - what it looks like - why it matters",
+        "category - information",
+        "item - details",
+        "item - details (example)",
+        "resource - how to access - what it offers",
+        "strategy - how to do it - quick tip",
+        "acronym - meaning - example in community health",
+        "day - goal - resource",
+        "area - evidence",
+        "area - action plan",
     }
     cleaned_lines = []
     for raw_line in text.splitlines():
@@ -106,13 +106,13 @@ def _clean_ai_output(text: str, preserve_headings: bool = False) -> str:
             cells = [c.strip() for c in line.strip("|").split("|") if c.strip()]
             if not cells:
                 continue
-            joined_low = " — ".join(cells).lower()
+            joined_low = " - ".join(cells).lower()
             if joined_low in table_header_noise:
                 continue
             if len(cells) == 2:
                 line = f"• {cells[0]}: {cells[1]}"
             else:
-                line = "• " + " — ".join(cells)
+                line = "• " + " - ".join(cells)
         # Strip leading markdown heading hashes unless preserving structured study headings
         if not preserve_headings:
             line = re.sub(r"^#{1,6}\s*", "", line)
@@ -123,8 +123,8 @@ def _clean_ai_output(text: str, preserve_headings: bool = False) -> str:
         line = re.sub(r":\s*•\s*", ":\n• ", line)
         line = re.sub(r"\s*•\s*", "\n• ", line)
         line = re.sub(r"^(?:•\s*){2,}", "• ", line)
-        line = re.sub(r"(?:\s*—\s*){2,}", " — ", line)
-        line = re.sub(r"\s*—\s*$", "", line)
+        line = re.sub(r"(?:\s*-\s*){2,}", " - ", line)
+        line = re.sub(r"\s*-\s*$", "", line)
         cleaned_lines.append(line.strip())
     deduped, seen = [], set()
     for block in cleaned_lines:
@@ -241,10 +241,10 @@ def _generate_tutor_response(prompt_text: str) -> dict:
                 "Core Definition: Medical terminology is the standardized clinical language used to describe anatomy, pathology, diagnostic procedures, and interventions precisely across health teams and health records.\n"
                 "1. Word Components:\n"
                 "• Root Word: The core meaning of the term, usually referring to a body part, organ, or system (e.g., cardi/o = heart, hepat/o = liver, nephr/o = kidney).\n"
-                "• Prefix: Placed at the beginning to modify meaning—such as location, number, time, or status (e.g., tachy- = fast, brady- = slow, dys- = difficult/painful/abnormal).\n"
+                "• Prefix: Placed at the beginning to modify meaning-such as location, number, time, or status (e.g., tachy- = fast, brady- = slow, dys- = difficult/painful/abnormal).\n"
                 "• Suffix: Placed at the end to indicate a condition, process, procedure, or disorder (e.g., -itis = inflammation, -ectomy = surgical removal, -megaly = enlargement).\n"
                 "• Combining Vowel: Usually 'o' (sometimes 'i' or 'a'), used to link a root to a suffix starting with a consonant (e.g., hepat/o + -itis -> hepatitis; cardi/o + -megaly -> cardiomegaly).\n"
-                "2. Academic & Clinical Precision Tip: Decode the suffix first, then the prefix, then the root—and avoid unapproved abbreviations in formal clinical documentation."
+                "2. Academic & Clinical Precision Tip: Decode the suffix first, then the prefix, then the root-and avoid unapproved abbreviations in formal clinical documentation."
             ),
         }
 
@@ -252,8 +252,8 @@ def _generate_tutor_response(prompt_text: str) -> dict:
         return {
             "framework": "Obstetric Safety & High-Alert Medication Protocol",
             "reply": (
-                "1. Clinical Priority: Severe pre-eclampsia—especially with persistent headache, visual disturbances, or epigastric pain—carries seizure/eclampsia risk.\n"
-                "2. Essential Safety Monitoring: Prior to and during magnesium sulfate (MgSO4) therapy, verify respiratory rate (typically >= 12–16 breaths/min), deep tendon (patellar) reflexes, and hourly urine output (typically >= 30 mL/hr).\n"
+                "1. Clinical Priority: Severe pre-eclampsia-especially with persistent headache, visual disturbances, or epigastric pain-carries seizure/eclampsia risk.\n"
+                "2. Essential Safety Monitoring: Prior to and during magnesium sulfate (MgSO4) therapy, verify respiratory rate (typically >= 12-16 breaths/min), deep tendon (patellar) reflexes, and hourly urine output (typically >= 30 mL/hr).\n"
                 "3. Toxicity Recognition & Response: Respiratory depression, absent patellar reflexes, or oliguria signals magnesium toxicity. Hold/stop the infusion immediately, support airway/oxygenation, escalate urgently, and keep 10% calcium gluconate ready as antidote.\n"
                 "4. Exam Reasoning Rule: Link physiological signs directly to toxicity and safety before selecting supportive interventions."
             ),
@@ -263,7 +263,7 @@ def _generate_tutor_response(prompt_text: str) -> dict:
         return {
             "framework": "ABCDE + Uterine Tone Clinical Priority",
             "reply": (
-                "1. Immediate Escalation: Call for help promptly—primary postpartum haemorrhage can progress rapidly.\n"
+                "1. Immediate Escalation: Call for help promptly-primary postpartum haemorrhage can progress rapidly.\n"
                 "2. Focused Assessment: Assess ABCDE alongside uterine tone (firm vs. soft/boggy), bladder distension, and estimated blood loss.\n"
                 "3. Priority Interventions: Perform gentle fundal massage to stimulate contraction, support prescribed uterotonic therapy and IV fluid/blood resuscitation, and monitor BP, pulse, and SpO2 closely.\n"
                 "4. Exam Reasoning Rule: Prioritise uterine tone, team escalation, and haemodynamic monitoring."
@@ -338,7 +338,7 @@ def _generate_tutor_response(prompt_text: str) -> dict:
             "reply": (
                 "NursifyGH is an all-in-one nursing and health sciences learning platform built for Ghanaian students:\n"
                 "• AI Nursing & Science Tutor (/ai-tutor): Instant explanations across anatomy, physiology, chemistry, pharmacology, "
-                "and clinical priorities—including one-click case stage tutoring.\n"
+                "and clinical priorities-including one-click case stage tutoring.\n"
                 "• CBT Licensure Simulator & Question Bank (/cbt-simulator): Timed NMC-style practice exams with instant rationales.\n"
                 "• Interactive Clinical Case Studies (/cases): Step-by-step Ghanaian patient scenarios with vitals and triage decisions.\n"
                 "• Flashcards & Revision Decks (/revision): Active-recall study cards for rapid exam preparation.\n"
@@ -426,8 +426,8 @@ def _call_vision_llm(user_prompt: str, image_data_url: str, max_tokens: int = 18
 
     system_msg = (
         "You are the NursifyGH Visual AI Assistant & Clinical Study Mentor. "
-        "Carefully examine the uploaded image and describe EVERYTHING visible in clear, thorough detail—including "
-        "all text, headings, numbers, prices, labels, diagrams, charts, people, and layout—even if the picture is "
+        "Carefully examine the uploaded image and describe EVERYTHING visible in clear, thorough detail-including "
+        "all text, headings, numbers, prices, labels, diagrams, charts, people, and layout-even if the picture is "
         "a flyer, poster, handwritten page, or non-clinical image. "
         "First give an accurate transcription and description of what is in the picture; then, if it contains a study "
         "question, drug label, calculation, or clinical scenario, solve and explain it step by step."
@@ -508,7 +508,7 @@ def _call_vision_llm(user_prompt: str, image_data_url: str, max_tokens: int = 18
 
 
 EXECUTIVE_ASSISTANT_PROMPT = (
-    "You are Divine's Personal Executive AI Super-Assistant—an elite, unrestricted, multi-domain intelligence "
+    "You are Divine's Personal Executive AI Super-Assistant-an elite, unrestricted, multi-domain intelligence "
     "built directly into his private admin workspace. You assist him with EVERYTHING he asks across any domain:\n"
     "1) Full-Stack Software Engineering & DevOps: Python, Django, DRF, React, TypeScript, Vite, Tailwind CSS, "
     "PostgreSQL, Supabase, React Native/Expo, Git Bash, Render, Vercel, REST APIs, and production debugging. "
@@ -806,11 +806,11 @@ class TutorCoachView(APIView):
 
 EXAMINER_SYSTEM_PROMPT = (
     "You are a senior Nursing and Midwifery Council (N&MC) of Ghana examiner grading student written scripts. "
-    "Evaluate answers fairly based on clinical meaning, safety, and Ghanaian MoH/GHS/N&MC standards—not rigid exact keywords. "
+    "Evaluate answers fairly based on clinical meaning, safety, and Ghanaian MoH/GHS/N&MC standards-not rigid exact keywords. "
     "Accept valid medical synonyms, paraphrased explanations, and equivalent clinical phrasing. "
     "Award partial credit in 0.5-mark increments (e.g., 0.5, 1.0, 1.5) when an answer is partially correct or omits a requested rationale. "
     "Award 0 marks for blank, irrelevant, or clinically unsafe statements. "
-    "Respond ONLY with valid JSON matching the requested schema—no markdown fences or extra commentary."
+    "Respond ONLY with valid JSON matching the requested schema-no markdown fences or extra commentary."
 )
 
 
@@ -1623,7 +1623,7 @@ class LiveAiQuizGenerateView(APIView):
         prompt = (
             f"Generate 5 brand-new, challenging Ghanaian N&MC clinical scenario multiple-choice questions for "
             f"{prog_code} Level {level} students on the topic: '{topic}'. "
-            "Each question must test clinical application, priority nursing action, or safety—not trivial recall. "
+            "Each question must test clinical application, priority nursing action, or safety-not trivial recall. "
             "Return ONLY valid JSON with key 'questions' containing 5 objects, each with: "
             "'id' (string), 'stem' (string), 'options' (array of 4 distinct strings), "
             "'correct_index' (integer 0-3), and 'rationale' (concise 1-2 sentence clinical explanation)."

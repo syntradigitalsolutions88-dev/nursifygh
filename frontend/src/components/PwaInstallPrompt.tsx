@@ -68,7 +68,7 @@ export default function PwaInstallPrompt({ variant = "dashboard" }: PwaInstallPr
                         }
                         return true
                     } else {
-                        // App was uninstalled or lost — restore install prompt automatically!
+                        // App was uninstalled or lost - restore install prompt automatically!
                         setIsAppInstalled(false)
                         try {
                             if (localStorage.getItem("nursify_known_installed") === "1") {

@@ -220,7 +220,7 @@ export default function App() {
         {/* Clinicals */}
         <Route path="/clinicals" element={
           <ProtectedRoute>
-            <PaywallGate feature="Clinical Tracker" description="Log procedures with hospital, ward, and supervisor — ready for your N&MC booklet.">
+            <PaywallGate feature="Clinical Tracker" description="Log procedures with hospital, ward, and supervisor - ready for your N&MC booklet.">
               <ClinicalsPage />
             </PaywallGate>
           </ProtectedRoute>

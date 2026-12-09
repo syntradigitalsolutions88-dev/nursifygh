@@ -9,7 +9,7 @@ const STEPS = [
         title: "Welcome to NursifyGH",
         badge: "All 6 Cadres · RGN · RM · RPN · CHN · NAC · NAP",
         description:
-            "Your complete Ghanaian nursing & midwifery exam, ward, and clinical companion—built for fast revision even on low mobile data.",
+            "Your complete Ghanaian nursing & midwifery exam, ward, and clinical companion-built for fast revision even on low mobile data.",
         img: "/images/features/courses.svg",
         path: "/dashboard",
         cta: "Stay on Dashboard",
@@ -54,7 +54,7 @@ const STEPS = [
         title: "Draggable Nursify AI Assistant",
         badge: "Quick Reference on Every Page",
         description:
-            "Tap the floating green stethoscope 'Nursify AI' button anytime for instant definitions or drug checks—and drag it anywhere on your screen.",
+            "Tap the floating green stethoscope 'Nursify AI' button anytime for instant definitions or drug checks-and drag it anywhere on your screen.",
         img: "/images/features/cases.svg",
         path: "/dashboard",
         cta: "Got It",
@@ -99,7 +99,7 @@ const STEPS = [
         title: "Ward-Walk Audio & Offline Hostel Packs",
         badge: "New · Zero-Data Revision",
         description:
-            "Listen to spoken N&MC clinical pearls on your walk to the ward (0.9x–1.2x speed) or save full course packs for offline hostel study.",
+            "Listen to spoken N&MC clinical pearls on your walk to the ward (0.9x-1.2x speed) or save full course packs for offline hostel study.",
         img: "/images/features/courses.svg",
         path: "/dashboard?toolkit=audio_offline",
         cta: "Open Ward Audio & Offline →",

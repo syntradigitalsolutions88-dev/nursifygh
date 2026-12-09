@@ -110,7 +110,7 @@ export default function AmbassadorPage() {
             onDone()
             showToast(successLabel)
         } catch {
-            showToast("Couldn't auto-copy — select and copy manually.", "error")
+            showToast("Couldn't auto-copy - select and copy manually.", "error")
         }
     }
 
@@ -141,7 +141,7 @@ export default function AmbassadorPage() {
 
                         <div className="relative z-10 max-w-2xl mx-auto text-center space-y-4">
                             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 border border-amber-300/35 px-3.5 py-1 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-200">
-                                Student Ambassador Program · Levels 100–400
+                                Student Ambassador Program · Levels 100-400
                             </span>
 
                             <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
@@ -214,7 +214,7 @@ export default function AmbassadorPage() {
                             </div>
                             <div className="rounded-2xl border border-sky-200 bg-sky-50/60 p-4">
                                 <div className="text-[11px] font-extrabold uppercase tracking-wider text-sky-800">Step 2 · Share With Classmates</div>
-                                <h3 className="mt-1 font-bold text-slate-900 text-sm sm:text-base">Reach Levels 100–400 Across All 6 Tracks</h3>
+                                <h3 className="mt-1 font-bold text-slate-900 text-sm sm:text-base">Reach Levels 100-400 Across All 6 Tracks</h3>
                                 <p className="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
                                     Invite friends in RGN, RM, RPN, CHN, NAC, and NAP to practice quizzes, OSCEs, care plans, and AI Tutor study tools.
                                 </p>
@@ -273,7 +273,7 @@ export default function AmbassadorPage() {
             badge: "Best for WhatsApp Class & Level Groups",
             text:
                 `Good day mates! Sharing NursifyGH for students across ALL levels (Level 100, Level 200, Level 300 & Level 400) in RGN, RM, RPN, CHN, NAC & NAP.\n\n` +
-                `Whether you're revising for class quizzes, mid-sems, end-of-semester exams, OSCE practicals, ward clinicals, NANDA care plans, or final licensure—it has thousands of past questions with rationales, timed CBT practice, and an AI Tutor that solves question photos & files!\n\n` +
+                `Whether you're revising for class quizzes, mid-sems, end-of-semester exams, OSCE practicals, ward clinicals, NANDA care plans, or final licensure-it has thousands of past questions with rationales, timed CBT practice, and an AI Tutor that solves question photos & files!\n\n` +
                 `Start here: ${referralLink}\n` +
                 `(Referral code: *${stats.referral_code}*)`,
         },
@@ -281,7 +281,7 @@ export default function AmbassadorPage() {
             label: "TikTok / WhatsApp Status",
             badge: "Best for Reels, StudyTok & Status Posts",
             text:
-                `Nursing & midwifery students in Ghana (Level 100 to 400) — make semester revision, care plans, OSCEs & exam prep way easier with NursifyGH! Built for RGN, RM, RPN, CHN, NAC & NAP.\n\n` +
+                `Nursing & midwifery students in Ghana (Level 100 to 400) - make semester revision, care plans, OSCEs & exam prep way easier with NursifyGH! Built for RGN, RM, RPN, CHN, NAC & NAP.\n\n` +
                 `Try it with my link: ${referralLink}\n` +
                 `Referral Code: ${stats.referral_code}\n\n` +
                 `#NursifyGH #NursingGhana #MidwiferyGhana #GhanaNursingStudents #NursingSchoolGH`,
@@ -578,7 +578,7 @@ export default function AmbassadorPage() {
                                         </p>
                                         {payoutRequested && (
                                             <p className="text-xs text-emerald-950 font-semibold mt-2 bg-emerald-200/70 inline-block px-3 py-1 rounded-lg">
-                                                Payout noted for {stats.momo_network || "MoMo"} · {stats.momo_number || user?.phone_number || "profile phone"}{stats.momo_name ? ` (${stats.momo_name})` : ""} — admin will process and mark paid out.
+                                                Payout noted for {stats.momo_network || "MoMo"} · {stats.momo_number || user?.phone_number || "profile phone"}{stats.momo_name ? ` (${stats.momo_name})` : ""} - admin will process and mark paid out.
                                             </p>
                                         )}
                                     </div>

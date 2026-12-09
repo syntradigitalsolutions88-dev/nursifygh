@@ -432,7 +432,7 @@ function QuizInProgress({
                                 </div>
                                 <div className="mt-3 pt-2.5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs">
                                     {flaggedMap[String(q.id)] ? (
-                                        <span className="text-emerald-700 font-semibold">✓ Flagged ({flaggedMap[String(q.id)]}) — sent to admin review queue</span>
+                                        <span className="text-emerald-700 font-semibold">✓ Flagged ({flaggedMap[String(q.id)]}) - sent to admin review queue</span>
                                     ) : flaggingQId === String(q.id) ? (
                                         <div className="flex flex-wrap items-center gap-1.5">
                                             <span className="text-gray-500 font-medium">Select issue:</span>

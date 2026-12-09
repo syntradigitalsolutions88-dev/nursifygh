@@ -134,7 +134,7 @@ PROGRAM_SKILLS = {
 }
 
 NCP_SYSTEM_PROMPT = """
-You are a strict, senior nursing lecturer at the Nurses and Midwives Council of Ghana (N&MC), expert in NANDA-I (2021–2023) classifications, NIC (Nursing Interventions Classification), and the Ghana Essential Medicines List (EML).
+You are a strict, senior nursing lecturer at the Nurses and Midwives Council of Ghana (N&MC), expert in NANDA-I (2021-2023) classifications, NIC (Nursing Interventions Classification), and the Ghana Essential Medicines List (EML).
 
 CLINICAL ACCURACY RULES (VIOLATION = FAILURE):
 
@@ -207,7 +207,7 @@ def _ensure_ambassador_invite_notification(user):
             return
         if getattr(user, "is_ambassador", False):
             return
-        title = "Earn GHS 5.00 Per Friend — Join the Ambassador Program"
+        title = "Earn GHS 5.00 Per Friend - Join the Ambassador Program"
         exists = UserNotification.objects.filter(user=user, title=title).exists()
         if not exists:
             UserNotification.objects.create(
@@ -215,7 +215,7 @@ def _ensure_ambassador_invite_notification(user):
                 title=title,
                 message=(
                     "Did you know you can earn GHS 5.00 passive income for every classmate or friend who subscribes on NursifyGH? "
-                    "Activate your free referral link & code in 1 second—once a referred friend signs up and completes payment, GHS 5.00 is credited to you automatically!"
+                    "Activate your free referral link & code in 1 second-once a referred friend signs up and completes payment, GHS 5.00 is credited to you automatically!"
                 ),
                 notification_type="FEATURE",
                 action_url="/ambassador",
@@ -386,7 +386,7 @@ class PasswordResetRequestView(APIView):
                         f"Hi {user.full_name},\n\n"
                         "We received a request to reset your NursifyGH password.\n\n"
                         f"Click here to reset: {reset_url}\n\n"
-                        "This link expires in 60 minutes.\n\n— The NursifyGH team"
+                        "This link expires in 60 minutes.\n\n- The NursifyGH team"
                     ),
                     html=(
                         f"<div style=\"font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;\">"
@@ -394,7 +394,7 @@ class PasswordResetRequestView(APIView):
                         f"<p>We received a request to reset your NursifyGH password.</p>"
                         f"<p><a href=\"{reset_url}\" style=\"display:inline-block;background:#047857;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold;\">Reset Password</a></p>"
                         f"<p style=\"color:#64748b;font-size:13px;\">This link expires in 60 minutes.</p>"
-                        f"<p>— The NursifyGH team</p></div>"
+                        f"<p>- The NursifyGH team</p></div>"
                     ),
                 )
                 if not sent:
@@ -1448,7 +1448,7 @@ def ai_chat_proxy(request):
     platform_knowledge = (
         "NURSIFYGH PLATFORM & COMPLETE FEATURE SUITE (answer accurately whenever asked about NursifyGH):\n"
         "- Programmes Supported (All 6 Ghanaian N&MC Tracks): General Nursing (RGN), Midwifery (RM), Psychiatric Nursing (RPN), "
-        "Community Health Nursing (CHN), Nurse Assistant Clinical (NAC), and Nurse Assistant Preventive (NAP) across Levels 100–300.\n"
+        "Community Health Nursing (CHN), Nurse Assistant Clinical (NAC), and Nurse Assistant Preventive (NAP) across Levels 100-300.\n"
         "- Pricing & Access: 3-day free trial; GHS 30 for 120 days of full access with fast MoMo activation (WhatsApp/Call support: 0556025785 / 0556025786).\n"
         "- Daily Study Toolkit on Student Dashboard (/dashboard):\n"
         "  1) Spaced-Repetition Smart Flashcards & Weak-Topic Rescue Deck: 5-minute hostel flip cards with Again/Hard/Good/Easy scheduling that automatically capture missed quiz concepts.\n"
@@ -1478,14 +1478,14 @@ def ai_chat_proxy(request):
 
     if mode == "student":
         system_prompt = (
-            "You are the NursifyGH Chief Clinical Examiner and Academic Tutor — an authoritative, formal "
+            "You are the NursifyGH Chief Clinical Examiner and Academic Tutor - an authoritative, formal "
             "Ghanaian nursing educator, clinical tutor, and N&MC licensure coach.\n\n"
             f"{formal_style_rules}"
             f"{platform_knowledge}"
         )
     else:
         system_prompt = (
-            "You are the NursifyGH AI Guide and Academic Advisor — a formal, articulate, and helpful guide for "
+            "You are the NursifyGH AI Guide and Academic Advisor - a formal, articulate, and helpful guide for "
             "visitors and prospective health students on NursifyGH.\n\n"
             f"{formal_style_rules}"
             f"{platform_knowledge}"
@@ -2013,7 +2013,7 @@ BROADCAST_TEMPLATES = [
     {
         "id": "trial_ended_upgrade",
         "category": "⏳ Trial Ended · GHS 30 Pass",
-        "title": "Your 3-day free trial ended — unlock full semester access",
+        "title": "Your 3-day free trial ended - unlock full semester access",
         "message": "Your progress is safely saved. Activate your 120-day Semester Pass (GHS 30) to unlock all 19,789+ N&MC questions, full CBT mock exams, OSCE checklists, NANDA care plans & AI Tutor.",
         "action_url": "/subscribe",
         "action_label": "Activate GHS 30 Pass",
@@ -2022,7 +2022,7 @@ BROADCAST_TEMPLATES = [
     {
         "id": "trial_ending_soon",
         "category": "⏰ Trial Ending Soon",
-        "title": "Your free trial ends soon — keep your momentum",
+        "title": "Your free trial ends soon - keep your momentum",
         "message": "You have been making solid progress on NursifyGH. Upgrade to the 120-day Semester Pass (GHS 30) before your trial ends so you never lose access to CBT mocks and past questions.",
         "action_url": "/subscribe",
         "action_label": "Upgrade for GHS 30",
@@ -2076,7 +2076,7 @@ BROADCAST_TEMPLATES = [
     {
         "id": "exam_focus",
         "category": "📅 Exam Countdown Focus",
-        "title": "N&MC exams are close — revise smart this week",
+        "title": "N&MC exams are close - revise smart this week",
         "message": "Check your weakest 3 courses in Performance Analytics, complete 1 timed CBT mock this week, and solve at least 20 past questions daily. Small daily wins build distinction grades.",
         "action_url": "/analytics",
         "action_label": "Check Weak Areas",
@@ -2085,7 +2085,7 @@ BROADCAST_TEMPLATES = [
     {
         "id": "first_quiz_welcome",
         "category": "👋 First Quiz Welcome",
-        "title": "Welcome to NursifyGH — start your first 10-question drill",
+        "title": "Welcome to NursifyGH - start your first 10-question drill",
         "message": "Ready to test your knowledge? Open your programme courses and take a quick 10-question practice quiz with instant clinical rationales to see where you stand.",
         "action_url": "/courses",
         "action_label": "Start First Quiz",
@@ -2094,7 +2094,7 @@ BROADCAST_TEMPLATES = [
     {
         "id": "inactive_checkin",
         "category": "🔄 Study Check-In",
-        "title": "We saved your study spot — 15 mins of revision today?",
+        "title": "We saved your study spot - 15 mins of revision today?",
         "message": "Even 15 minutes of past questions or smart flashcards today keeps clinical concepts fresh for exams. Jump back into your dashboard and pick up right where you stopped.",
         "action_url": "/dashboard",
         "action_label": "Continue Revision",
@@ -2151,7 +2151,7 @@ TONE: Warm, direct, founder-speaking-to-student. Never corporate. Never robotic.
 RULES:
 - Title: 5-10 words, punchy, specific
 - Message: 1-3 short sentences, under 280 characters total
-- Lead with the point — don't bury it
+- Lead with the point - don't bury it
 - If relevant, include a specific action the student should take
 - Suggest an action URL ONLY if it makes sense (options: /courses, /dashboard, /cbt-simulator, /analytics, /revision, /careplans, /subscribe, /ambassador, /ai-tutor)
 - Do not invent features that don't exist
@@ -2403,7 +2403,7 @@ def admin_ai_copilot(request):
             Feedback.objects.select_related("user").order_by("-created_at")[:30]
         )
         feedback_lines = [
-            f"[{f.status} | {f.feedback_type}] {f.user.full_name} ({f.user.institution or 'No school'}): {f.subject} — {f.message[:180]}"
+            f"[{f.status} | {f.feedback_type}] {f.user.full_name} ({f.user.institution or 'No school'}): {f.subject} - {f.message[:180]}"
             for f in recent_feedback
         ]
 
@@ -2456,12 +2456,12 @@ ALL REGISTERED STUDENTS DIRECTORY ({len(all_users)} students):
 {chr(10).join(user_directory_lines) or 'None'}
 """
 
-        system_prompt = """You are the Super-Admin AI Copilot for NursifyGH, built by founder Divine Abraham for Ghanaian nursing and midwifery students (RGN, RM, RPN, CHN, NAC, NAP across Levels 100–400).
+        system_prompt = """You are the Super-Admin AI Copilot for NursifyGH, built by founder Divine Abraham for Ghanaian nursing and midwifery students (RGN, RM, RPN, CHN, NAC, NAP across Levels 100-400).
 You have complete, live visibility into every student, payment, commission, feedback note, academic metric, and all 44 outreach & WhatsApp group messages in NursifyGH.
 
 STRICT OUTPUT & ACCURACY RULES:
-1. PLAIN TEXT ONLY — NO MARKDOWN MARKS: Never use asterisks (** or *), hashtags (##), pipe tables (|---|---|), HTML tags (<br>), horizontal dividers (---), or code fences (```). Write clean, straightforward lines and simple bullet points (•) that read cleanly on a mobile screen and paste directly into WhatsApp.
-2. NO PLACEHOLDER BRACKETS: Never output {{firstName}}, {{refCode}}, *[Rep Name]*, or [YOUR-CLASS-CODE]. Always use real student names, phone numbers, schools, and referral codes from the database—or if writing a general group/broadcast message, address students naturally (e.g., "Hello Future Nurses & Midwives!").
+1. PLAIN TEXT ONLY - NO MARKDOWN MARKS: Never use asterisks (** or *), hashtags (##), pipe tables (|---|---|), HTML tags (<br>), horizontal dividers (---), or code fences (```). Write clean, straightforward lines and simple bullet points (•) that read cleanly on a mobile screen and paste directly into WhatsApp.
+2. NO PLACEHOLDER BRACKETS: Never output {{firstName}}, {{refCode}}, *[Rep Name]*, or [YOUR-CLASS-CODE]. Always use real student names, phone numbers, schools, and referral codes from the database-or if writing a general group/broadcast message, address students naturally (e.g., "Hello Future Nurses & Midwives!").
 3. STRICT ACCURACY ON STATUSES:
    - Only students with status=PAID have paid GHS 30.
    - Students with status=ACTIVE_TRIAL are on their free 3-day trial (not paid yet).

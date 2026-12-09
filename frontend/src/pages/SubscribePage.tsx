@@ -126,7 +126,7 @@ const INCLUDED_FEATURES = [
 const FAQS = [
     {
         q: "How fast is my account activated after paying?",
-        a: "Most Mobile Money payments are verified and activated within 15–60 minutes (always within 24 hours). You can also tap the WhatsApp button right after submitting for faster confirmation.",
+        a: "Most Mobile Money payments are verified and activated within 15-60 minutes (always within 24 hours). You can also tap the WhatsApp button right after submitting for faster confirmation.",
     },
     {
         q: "What happens to my remaining free trial days?",
@@ -238,7 +238,7 @@ export default function SubscribePage() {
                                       month: "long",
                                       year: "numeric",
                                   })
-                                : "—"}
+                                : "-"}
                         </strong>
                         .
                     </p>
@@ -281,7 +281,7 @@ export default function SubscribePage() {
                             </div>
                             <div className="flex items-center gap-2.5">
                                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white font-bold">2</span>
-                                <span className="text-gray-800">Confirming MoMo receipt (usually 15–60 mins)</span>
+                                <span className="text-gray-800">Confirming MoMo receipt (usually 15-60 mins)</span>
                             </div>
                             <div className="flex items-center gap-2.5 text-gray-500">
                                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gray-200 text-gray-700 font-bold">3</span>
@@ -496,7 +496,7 @@ export default function SubscribePage() {
                                 initiateMutation.mutate()
                             }}
                         >
-                            I&apos;ve Sent GHS {amountGhs} — Enter Transaction ID →
+                            I&apos;ve Sent GHS {amountGhs} - Enter Transaction ID →
                         </Button>
 
                         <div className="space-y-3 pt-1">
@@ -545,7 +545,7 @@ export default function SubscribePage() {
                         </div>
 
                         <div className="rounded-xl border border-gray-200 bg-gray-50 p-3 text-xs text-gray-700">
-                            Check your Mobile Money SMS receipt for the 10–11 digit{" "}
+                            Check your Mobile Money SMS receipt for the 10-11 digit{" "}
                             <strong className="text-gray-900">Transaction ID</strong> (e.g.{" "}
                             <span className="font-mono">42819045123</span>) and enter it below.
                         </div>

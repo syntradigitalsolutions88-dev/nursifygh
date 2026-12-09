@@ -58,7 +58,7 @@ function formatCaptureError(err: unknown, sourceLabel = "file"): string {
     if (lower.includes("notallowederror") || lower.includes("permission")) {
         return `Camera or file access was blocked. Check browser permissions or choose an existing image/document from your device.`
     }
-    return `Could not read this ${sourceLabel}. It may be too large or unsupported—try a smaller image/PDF/Word file or type your question.`
+    return `Could not read this ${sourceLabel}. It may be too large or unsupported-try a smaller image/PDF/Word file or type your question.`
 }
 
 function safeFileName(name: string): string {
@@ -355,7 +355,7 @@ useEffect(() => {
         const displayText =
             cleanText ||
             (docPayload
-                ? `Uploaded ${docPayload.name} — Summarize and explain key points.`
+                ? `Uploaded ${docPayload.name} - Summarize and explain key points.`
                 : "Analyze this image and explain key clinical/study points.")
 
         setInput("")
@@ -634,7 +634,7 @@ useEffect(() => {
                                         </h3>
                                         <p className="text-[11px] text-slate-600 leading-snug">
                                             {isAuthenticatedStudent
-                                                ? "What are we revising today—a tricky course topic, ward skill, care plan, or N&MC past questions?"
+                                                ? "What are we revising today-a tricky course topic, ward skill, care plan, or N&MC past questions?"
                                                 : "Preparing for nursing or midwifery exams in Ghana? Ask anything or tap below to see how NursifyGH helps you pass faster:"}
                                         </p>
                                     </div>

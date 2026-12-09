@@ -112,13 +112,13 @@ class UserAdmin(BaseUserAdmin):
             name = f" ({obj.momo_name})" if obj.momo_name else ""
             return format_html('<span style="font-weight: 600; color: #065f46;">{}{}{}</span>', net, obj.momo_number or "No number", name)
         if obj.is_ambassador:
-            return format_html('<span style="color: #b45309;">Not set (Profile: {})</span>', obj.phone_number or "—")
-        return "—"
+            return format_html('<span style="color: #b45309;">Not set (Profile: {})</span>', obj.phone_number or "-")
+        return "-"
 
     @admin.display(description="Unpaid Due (GHS)", ordering="unpaid_total")
     def unpaid_commission_display(self, obj):
         if not obj.is_ambassador and not getattr(obj, "total_commissions_count", 0):
-            return "—"
+            return "-"
         amount = obj.unpaid_total or 0
         if amount > 0:
             return format_html('<span style="color: #b45309; font-weight: bold;">GHS {}</span>', f"{amount:.2f}")
@@ -127,7 +127,7 @@ class UserAdmin(BaseUserAdmin):
     @admin.display(description="Expires On", ordering="subscription_expires_at")
     def expiry_date_display(self, obj):
         if not obj.subscription_expires_at:
-            return "—"
+            return "-"
         return timezone.localtime(obj.subscription_expires_at).strftime("%d %b %Y, %H:%M")
 
     @staticmethod
@@ -339,13 +339,13 @@ class AmbassadorCommissionAdmin(admin.ModelAdmin):
         amb = obj.ambassador
         if amb.momo_number or amb.momo_name:
             net = f"{amb.momo_network} · " if amb.momo_network else ""
-            name = f" — {amb.momo_name}" if amb.momo_name else ""
+            name = f" - {amb.momo_name}" if amb.momo_name else ""
             return f"{net}{amb.momo_number or 'No number'}{name}"
         return f"Profile phone: {amb.phone_number}" if amb.phone_number else "Not set"
 
     @admin.display(description="Referred Student", ordering="referred_student__email")
     def referred_student_email(self, obj):
-        return obj.referred_student.email if obj.referred_student else "—"
+        return obj.referred_student.email if obj.referred_student else "-"
 
     @admin.display(description="Payout Due")
     def payout_due_date_display(self, obj):

@@ -24,7 +24,7 @@ const DEFAULT_BROADCAST_TEMPLATES: BroadcastTemplate[] = [
   {
     id: "trial_ended_upgrade",
     category: "⏳ Trial Ended · GHS 30 Pass",
-    title: "Your 3-day free trial ended — unlock full semester access",
+    title: "Your 3-day free trial ended - unlock full semester access",
     message:
       "Your progress is safely saved. Activate your 120-day Semester Pass (GHS 30) to unlock all 19,789+ N&MC questions, full CBT mock exams, OSCE checklists, NANDA care plans & AI Tutor.",
     action_url: "/subscribe",
@@ -34,7 +34,7 @@ const DEFAULT_BROADCAST_TEMPLATES: BroadcastTemplate[] = [
   {
     id: "trial_ending_soon",
     category: "⏰ Trial Ending Soon",
-    title: "Your free trial ends soon — keep your momentum",
+    title: "Your free trial ends soon - keep your momentum",
     message:
       "You have been making solid progress on NursifyGH. Upgrade to the 120-day Semester Pass (GHS 30) before your trial ends so you never lose access to CBT mocks and past questions.",
     action_url: "/subscribe",
@@ -94,7 +94,7 @@ const DEFAULT_BROADCAST_TEMPLATES: BroadcastTemplate[] = [
   {
     id: "exam_focus",
     category: "📅 Exam Countdown Focus",
-    title: "N&MC exams are close — revise smart this week",
+    title: "N&MC exams are close - revise smart this week",
     message:
       "Check your weakest 3 courses in Performance Analytics, complete 1 timed CBT mock this week, and solve at least 20 past questions daily. Small daily wins build distinction grades.",
     action_url: "/analytics",
@@ -104,7 +104,7 @@ const DEFAULT_BROADCAST_TEMPLATES: BroadcastTemplate[] = [
   {
     id: "first_quiz_welcome",
     category: "👋 First Quiz Welcome",
-    title: "Welcome to NursifyGH — start your first 10-question drill",
+    title: "Welcome to NursifyGH - start your first 10-question drill",
     message:
       "Ready to test your knowledge? Open your programme courses and take a quick 10-question practice quiz with instant clinical rationales to see where you stand.",
     action_url: "/courses",
@@ -114,7 +114,7 @@ const DEFAULT_BROADCAST_TEMPLATES: BroadcastTemplate[] = [
   {
     id: "inactive_checkin",
     category: "🔄 Study Check-In",
-    title: "We saved your study spot — 15 mins of revision today?",
+    title: "We saved your study spot - 15 mins of revision today?",
     message:
       "Even 15 minutes of past questions or smart flashcards today keeps clinical concepts fresh for exams. Jump back into your dashboard and pick up right where you stopped.",
     action_url: "/dashboard",
@@ -350,7 +350,7 @@ export default function AdminNotificationsPage() {
     if (tpl.id === "inactive_checkin") {
       setAudienceSegment("past_inactive")
     }
-    setNotice(`Loaded "${tpl.category}" into New Broadcast below — review audience and tap Publish Broadcast.`)
+    setNotice(`Loaded "${tpl.category}" into New Broadcast below - review audience and tap Publish Broadcast.`)
     window.setTimeout(() => {
       document.getElementById("new-broadcast-form")?.scrollIntoView({ behavior: "smooth", block: "start" })
     }, 80)
@@ -641,14 +641,14 @@ export default function AdminNotificationsPage() {
                   </div>
                   <p className="text-[10px] text-slate-500">
                     {audienceSegment === "past_inactive"
-                      ? "Targeting past / inactive users — ideal for WhatsApp group invites & comeback check-ins."
+                      ? "Targeting past / inactive users - ideal for WhatsApp group invites & comeback check-ins."
                       : "Targeting all matching registered users."}
                   </p>
                   {audienceSegment === "past_inactive" && (
                     <button
                       type="button"
                       onClick={() => {
-                        setTitle("We Miss You on NursifyGH — Resume Your Revision")
+                        setTitle("We Miss You on NursifyGH - Resume Your Revision")
                         setMessage(
                           "Hi student, it has been a while since your last study session on NursifyGH.\n\n" +
                           "Jump back in to practice exam-style questions, review GHS Standard Treatment Guidelines & quick clinical references, and stay sharp for upcoming tests."
