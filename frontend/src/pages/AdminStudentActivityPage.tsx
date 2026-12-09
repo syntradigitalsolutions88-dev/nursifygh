@@ -36,6 +36,7 @@ interface ActivityPayload {
   contacted_student_ids?: number[]
   pending_payments_count?: number
   supervisor_shift_logs?: Array<{ id: number; summary: string; created_at: string }>
+  whatsapp_autopilot_queue?: Array<{ id: number; full_name: string; email: string; phone_number: string; program: string; level: number | string; cohort_tag: string; cohort_label: string; wa_message: string }>
   online_now?: {
     id: number
     full_name: string
@@ -168,6 +169,7 @@ export default function AdminStudentActivityPage() {
     }
   })
   const [runningSupervisor, setRunningSupervisor] = useState<boolean>(false)
+  const [waQueueExpanded, setWaQueueExpanded] = useState<boolean>(true)
   const [supervisorReport, setSupervisorReport] = useState<{
     newbies_rescued: number
     expiry_alerts_sent: number
@@ -1034,6 +1036,107 @@ export default function AdminStudentActivityPage() {
                   </Link>
                 </div>
               )}
+
+              {(() => {
+                const readyWaQueue = (data.whatsapp_autopilot_queue || []).filter(
+                  (item) => !followedUpIds.includes(item.id) && Boolean(normalizeGhPhoneForWa(item.phone_number))
+                )
+                const nextLead = readyWaQueue[0]
+                const nextWaUrl = nextLead
+                  ? `https://wa.me/${normalizeGhPhoneForWa(nextLead.phone_number)}?text=${encodeURIComponent(nextLead.wa_message)}`
+                  : ""
+                const founderSummaryText =
+                  `NURSIFYGH FOUNDER STATUS (${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" })})\n` +
+                  `• Total Students: ${data.total_students} (${data.installed_count} app installed)\n` +
+                  `• Logged In Today: ${data.logged_in_today_count ?? 0}\n` +
+                  `• Study Packs Today: ${data.study_pack_tracker?.today_packs ?? 0}\n` +
+                  `• Pending MoMo Approvals: ${data.pending_payments_count ?? 0}\n` +
+                  `• Ready WhatsApp Leads: ${readyWaQueue.length}`
+                return (
+                  <div className="rounded-xl bg-emerald-950/70 border border-emerald-400/30 p-3 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div className="text-xs font-extrabold text-emerald-200">
+                          100% Free WhatsApp Auto-Queue ({readyWaQueue.length} Pre-Written &amp; Ready)
+                        </div>
+                        <div className="text-[11px] text-emerald-100/80">
+                          Supervisor auto-detected your hottest leads &amp; wrote their messages. Tap once to open WhatsApp &amp; auto-tick.
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {nextLead && nextWaUrl && (
+                          <a
+                            href={nextWaUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => markFollowedUp(nextLead.id, `WhatsApp Auto-Queue (${nextLead.cohort_tag})`)}
+                            className="rounded-lg bg-emerald-400 hover:bg-emerald-300 px-3 py-1.5 text-xs font-black text-slate-950 shadow-xs"
+                          >
+                            Send Next ({(nextLead.full_name || "Student").split(/\s+/)[0]}) ⚡
+                          </a>
+                        )}
+                        <a
+                          href={`https://wa.me/?text=${encodeURIComponent(founderSummaryText)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-lg border border-emerald-400/40 bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-[11px] font-bold text-emerald-100"
+                        >
+                          Report to My WhatsApp ↗
+                        </a>
+                        {readyWaQueue.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => setWaQueueExpanded((v) => !v)}
+                            className="rounded-lg border border-white/20 px-2 py-1.5 text-[11px] font-bold text-white"
+                          >
+                            {waQueueExpanded ? "Hide" : `Show (${readyWaQueue.length})`}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    {waQueueExpanded && readyWaQueue.length > 0 && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        {readyWaQueue.slice(0, 6).map((lead) => {
+                          const href = `https://wa.me/${normalizeGhPhoneForWa(lead.phone_number)}?text=${encodeURIComponent(lead.wa_message)}`
+                          return (
+                            <div
+                              key={lead.id}
+                              className="rounded-lg bg-slate-950/80 border border-white/10 p-2.5 flex items-center justify-between gap-2"
+                            >
+                              <div className="min-w-0">
+                                <div className="text-xs font-extrabold text-white truncate">{lead.full_name}</div>
+                                <div className="text-[10px] text-emerald-300 font-bold">
+                                  {lead.cohort_label} · {formatProgramShort(lead.program)} L{lead.level || 100}
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-1 shrink-0">
+                                <a
+                                  href={href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={() => markFollowedUp(lead.id, `WhatsApp Auto-Queue (${lead.cohort_tag})`)}
+                                  className="rounded-md bg-emerald-500 hover:bg-emerald-400 px-2.5 py-1 text-[11px] font-extrabold text-slate-950"
+                                >
+                                  WhatsApp ↗
+                                </a>
+                                <button
+                                  type="button"
+                                  onClick={() => markFollowedUp(lead.id, "Skipped / Already Sent")}
+                                  title="Mark already contacted"
+                                  className="rounded-md border border-white/20 px-1.5 py-1 text-[10px] font-bold text-slate-300 hover:bg-white/10"
+                                >
+                                  ✓
+                                </button>
+                              </div>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )
+              })()}
 
               {(data.supervisor_shift_logs || []).length > 0 && (
                 <div className="rounded-lg bg-white/5 border border-white/10 p-2.5 space-y-1">

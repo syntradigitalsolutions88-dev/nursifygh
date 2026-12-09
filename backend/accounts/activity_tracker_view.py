@@ -107,6 +107,27 @@ def _run_autonomous_supervisor_engine(force: bool = False):
         if _has_field(UserNotification, "action_label"):
             kwargs["action_label"] = action_label[:60]
         UserNotification.objects.create(**kwargs)
+        try:
+            from django.conf import settings as dj_settings
+            from django.core.mail import send_mail as dj_send_mail
+            smtp_user = getattr(dj_settings, "EMAIL_HOST_USER", "") or ""
+            to_email = (getattr(target_user, "email", "") or "").strip()
+            if smtp_user and "@" in to_email and not to_email.endswith(".local"):
+                full_url = f"https://nursifygh.vercel.app{action_url}" if action_url.startswith("/") else action_url
+                email_body = (
+                    f"{message}\n\n"
+                    f"{action_label}: {full_url}\n\n"
+                    f"— NursifyGH Academic & Exam Prep Team"
+                )
+                dj_send_mail(
+                    subject=f"NursifyGH: {title}"[:180],
+                    message=email_body,
+                    from_email=getattr(dj_settings, "DEFAULT_FROM_EMAIL", None) or smtp_user,
+                    recipient_list=[to_email],
+                    fail_silently=True,
+                )
+        except Exception:
+            pass
         if ActivityLog:
             ActivityLog.objects.create(
                 user=target_user,
@@ -811,7 +832,123 @@ class AdminStudentActivityOverviewView(APIView):
             except Exception:
                 pass
 
+        whatsapp_autopilot_queue = []
+        try:
+            contacted_set = set(contacted_student_ids)
+            queued_ids = set()
+            day_td = timezone.timedelta(days=1)
+
+            def _enqueue_wa(u_obj, cohort_tag, cohort_label, wa_msg):
+                if not u_obj or u_obj.pk in contacted_set or u_obj.pk in queued_ids:
+                    return
+                phone_raw = (getattr(u_obj, "phone_number", "") or "").strip()
+                if not phone_raw:
+                    return
+                queued_ids.add(u_obj.pk)
+                whatsapp_autopilot_queue.append({
+                    "id": u_obj.pk,
+                    "full_name": getattr(u_obj, "full_name", "") or u_obj.email,
+                    "email": u_obj.email,
+                    "phone_number": phone_raw,
+                    "program": getattr(u_obj, "program", "") or "RGN",
+                    "level": getattr(u_obj, "level", "") or 100,
+                    "cohort_tag": cohort_tag,
+                    "cohort_label": cohort_label,
+                    "wa_message": wa_msg,
+                })
+
+            # Priority 1: Abandoned MoMo Checkout (visited /subscribe 30m-48h ago, unpaid)
+            if ActivityLog:
+                sub_ids = list(
+                    ActivityLog.objects.filter(
+                        feature_key="SUBSCRIBE_PAGE",
+                        created_at__lte=now_ts - timezone.timedelta(minutes=30),
+                        created_at__gte=now_ts - timezone.timedelta(hours=48),
+                        user__is_staff=False,
+                        user__is_superuser=False,
+                    )
+                    .values_list("user_id", flat=True)
+                    .distinct()[:25]
+                )
+                for u in base_students.filter(id__in=sub_ids):
+                    if getattr(u, "has_paid", False):
+                        continue
+                    first = (getattr(u, "full_name", "") or "Student").strip().split()[0]
+                    _enqueue_wa(
+                        u,
+                        "ABANDONED_MOMO",
+                        "MoMo Checkout Follow-Up",
+                        f"Hi {first}! I saw you checked out the NursifyGH 120-Day Semester Pass (GHS 30). Did MoMo network delay or do you need quick help activating your account? You can complete it anytime here or reply here for instant help:\n\nhttps://nursifygh.vercel.app/subscribe",
+                    )
+
+            # Priority 2: Expiring within 24 hours
+            if _has_field(User, "subscription_expires_at"):
+                for u in base_students.filter(
+                    subscription_expires_at__gt=now_ts,
+                    subscription_expires_at__lte=now_ts + day_td,
+                ).order_by("subscription_expires_at")[:25]:
+                    first = (getattr(u, "full_name", "") or "Student").strip().split()[0]
+                    hrs_left = max(1, int(round((u.subscription_expires_at - now_ts).total_seconds() / 3600)))
+                    _enqueue_wa(
+                        u,
+                        "EXPIRING_24H",
+                        f"Expires in {hrs_left}h",
+                        f"Hi {first}! Quick heads-up that your NursifyGH free access expires in about {hrs_left}h. Activate your 120-day Semester Pass (GHS 30) now so your N&MC past questions, CBT mocks, OSCE checklists & AI Tutor stay unlocked:\n\nhttps://nursifygh.vercel.app/subscribe",
+                    )
+
+                # Priority 3: Just Expired (0 - 5 days ago)
+                for u in base_students.filter(
+                    subscription_expires_at__lte=now_ts,
+                    subscription_expires_at__gte=now_ts - timezone.timedelta(days=5),
+                ).order_by("-subscription_expires_at")[:25]:
+                    if getattr(u, "has_paid", False):
+                        continue
+                    first = (getattr(u, "full_name", "") or "Student").strip().split()[0]
+                    _enqueue_wa(
+                        u,
+                        "JUST_EXPIRED",
+                        "Trial Ended · Win-Back",
+                        f"Hi {first}, your 3-day NursifyGH free trial has ended, but all your quiz progress is safely saved. Whenever you're ready to unlock all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for 120 days (GHS 30), activate anytime here:\n\nhttps://nursifygh.vercel.app/subscribe",
+                    )
+
+            # Priority 4: 0-Visit Newbies (12h - 96h old)
+            for u in base_students.filter(
+                date_joined__lte=now_ts - timezone.timedelta(hours=12),
+                date_joined__gte=now_ts - timezone.timedelta(hours=96),
+            ).order_by("-date_joined")[:25]:
+                has_vis = ActivityLog.objects.filter(user=u).exclude(feature_key="APP_INSTALL").exists() if ActivityLog else False
+                if not has_vis:
+                    first = (getattr(u, "full_name", "") or "Student").strip().split()[0]
+                    prog = getattr(u, "program", "") or "Nursing"
+                    _enqueue_wa(
+                        u,
+                        "NEWBIE_RESCUE",
+                        "0-Visit Newbie Rescue",
+                        f"Hi {first}! Welcome to NursifyGH. Your free {prog} trial is active—log in today to try a 10-question N&MC practice quiz or snap any lecture slide into instant study notes & MCQs:\n\nhttps://nursifygh.vercel.app/courses",
+                    )
+
+            # Priority 5: Top Active Learners (>=25 visits) Ambassador Recruitment
+            if ActivityLog and _has_field(User, "is_ambassador"):
+                top_ids = list(
+                    ActivityLog.objects.filter(user__is_staff=False, user__is_superuser=False, user__is_ambassador=False)
+                    .values("user_id")
+                    .annotate(cnt=Count("id"))
+                    .filter(cnt__gte=25)
+                    .values_list("user_id", flat=True)[:15]
+                )
+                for u in base_students.filter(id__in=top_ids):
+                    first = (getattr(u, "full_name", "") or "Student").strip().split()[0]
+                    _enqueue_wa(
+                        u,
+                        "AMBASSADOR_INVITE",
+                        "Top Learner · Ambassador Invite",
+                        f"Hi {first}! You're one of our most active learners on NursifyGH. Want to earn GHS 5 MoMo commission for every classmate who activates a Semester Pass with your referral link? Activate your free Ambassador link here:\n\nhttps://nursifygh.vercel.app/ambassador",
+                    )
+        except Exception:
+            whatsapp_autopilot_queue = []
+
         return Response({
+            "whatsapp_autopilot_queue": whatsapp_autopilot_queue[:40],
             "pending_payments_count": pending_payments_count,
             "supervisor_shift_logs": supervisor_shift_logs,
             "contacted_student_ids": contacted_student_ids,
