@@ -253,8 +253,8 @@ export default function AdminCommissionsPage() {
         "• AI Tutor & Photo Solver (snap any question or handout for instant explanations & study packs)\n" +
         "• 10-Minute OSCE Checklists, Pharmacology Dosage Drills & NANDA Care Plans\n\n" +
         "For faster 1-tap access and lower data usage, install NursifyGH onto your phone home screen:\n" +
-        "• Android (Chrome): Open https://nursifygh.vercel.app, tap the 3 dots at the top right, and select \"Install app\" or \"Add to Home screen\".\n" +
-        "• iPhone (Safari): Open https://nursifygh.vercel.app, tap the Share icon at the bottom, and select \"Add to Home Screen\".\n\n" +
+        "• Android (Chrome): Open https://nursifygh.vercel.app tap the 3 dots at the top right, and select \"Install app\" or \"Add to Home screen\".\n" +
+        "• iPhone (Safari): Open https://nursifygh.vercel.app tap the Share icon at the bottom, and select \"Add to Home Screen\".\n\n" +
         "If you need any help getting started, reply right here. Wishing you the very best in your studies and clinicals!"
     )
     const [manualCopiedNote, setManualCopiedNote] = useState<string | null>(null)
