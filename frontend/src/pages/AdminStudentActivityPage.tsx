@@ -862,6 +862,24 @@ export default function AdminStudentActivityPage() {
                 </button>
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const todayLabel = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+                    const digest =
+                      `NURSIFYGH SOLO ADMIN DIGEST (${todayLabel})\n` +
+                      `• Total Students: ${data.total_students} (App Installed: ${data.installed_count})\n` +
+                      `• Active Right Now: ${(data.online_now || []).length} | Logged In Today: ${data.logged_in_today_count ?? 0}\n` +
+                      `• Study Packs Generated: ${data.study_pack_tracker?.today_packs ?? 0} today (${data.study_pack_tracker?.total_packs ?? 0} total)\n` +
+                      `• Expiring Soon (≤7d): ${expiringSoonStudents.length} | Just Expired (7d): ${justExpiredStudents.length}\n` +
+                      `• 0-Visit Newbies (1–4d): ${newbieRescueStudents.length}`
+                    navigator.clipboard.writeText(digest)
+                    alert("Copied Today's Solo Admin Digest to clipboard!")
+                  }}
+                  className="rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-900 px-3 py-1.5 font-extrabold"
+                >
+                  Copy Daily Digest
+                </button>
                 <Link
                   to="/admin-commissions"
                   className="rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 font-extrabold"

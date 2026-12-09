@@ -512,6 +512,46 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                     </div>
                 </header>
 
+                {!isStaff && (() => {
+                    const expiryMs = user.subscription_expires_at ? new Date(user.subscription_expires_at).getTime() : 0
+                    const hoursLeft = expiryMs > Date.now() ? (expiryMs - Date.now()) / (1000 * 60 * 60) : 0
+                    if (!user.has_active_subscription && location.pathname !== "/subscribe") {
+                        return (
+                            <div className="bg-amber-950 text-amber-50 border-b border-amber-700/60 px-3 py-2 sm:px-6 lg:px-8 print:hidden">
+                                <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <span>
+                                        <strong>Your 3-day free access has ended</strong> — your quiz history is safely saved. Unlock all N&amp;MC past questions, CBT mocks, OSCE checklists &amp; AI Tutor for 120 days (GHS 30).
+                                    </span>
+                                    <Link
+                                        to="/subscribe"
+                                        className="shrink-0 rounded-lg bg-amber-400 hover:bg-amber-300 px-3 py-1 text-[11px] font-extrabold text-slate-950 transition-colors"
+                                    >
+                                        Activate GHS 30 Pass →
+                                    </Link>
+                                </div>
+                            </div>
+                        )
+                    }
+                    if (user.has_active_subscription && hoursLeft > 0 && hoursLeft <= 48 && location.pathname !== "/subscribe") {
+                        return (
+                            <div className="bg-emerald-950 text-emerald-50 border-b border-emerald-700/60 px-3 py-2 sm:px-6 lg:px-8 print:hidden">
+                                <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <span>
+                                        ⏳ <strong>Heads up:</strong> Your NursifyGH access expires in <strong>{Math.max(1, Math.round(hoursLeft))} hour{Math.round(hoursLeft) === 1 ? "" : "s"}</strong>. Activate or extend your 120-day Semester Pass (GHS 30) so your revision never pauses.
+                                    </span>
+                                    <Link
+                                        to="/subscribe"
+                                        className="shrink-0 rounded-lg bg-emerald-400 hover:bg-emerald-300 px-3 py-1 text-[11px] font-extrabold text-slate-950 transition-colors"
+                                    >
+                                        Keep Access (GHS 30) →
+                                    </Link>
+                                </div>
+                            </div>
+                        )
+                    }
+                    return null
+                })()}
+
                 {/* MAIN CONTENT - EXPANDS FULL WIDTH ON PRINT */}
                 <UnreadBroadcastBanner />
                 <main className="pb-40 lg:pb-24 print:pb-0">

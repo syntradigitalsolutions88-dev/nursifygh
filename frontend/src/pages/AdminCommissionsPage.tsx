@@ -1683,6 +1683,22 @@ export default function AdminCommissionsPage() {
                             >
                                 Send WhatsApp Confirmation ↗
                             </a>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    const first = (activatedBanner.name || "Student").trim().split(/\s+/)[0] || "Student"
+                                    const receipt =
+                                        `Hi ${first}! Your NursifyGH 120-Day Semester Pass is now ACTIVE.\n\n` +
+                                        `• Account: ${activatedBanner.email}\n` +
+                                        (activatedBanner.amountGhs ? `• Amount Confirmed: GHS ${parseFloat(activatedBanner.amountGhs).toFixed(2)}\n` : "") +
+                                        `• Access: Full N&MC Past Questions, CBT Mocks, OSCE Checklists, Care Plans & AI Tutor\n\n` +
+                                        `Open NursifyGH anytime: https://nursifygh.vercel.app/dashboard`
+                                    copyTextToClipboard(receipt, "WhatsApp activation receipt")
+                                }}
+                                className="rounded-lg border border-emerald-400 bg-white px-2.5 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100"
+                            >
+                                Copy Receipt
+                            </button>
                             {activatedBanner.studentId && (
                                 <Link
                                     to={`/admin-activity?focus=password&student_id=${activatedBanner.studentId}`}
@@ -2772,6 +2788,35 @@ export default function AdminCommissionsPage() {
                             )}
                         </div>
 
+                        {/* 1-Paste MoMo Payment Matcher */}
+                        <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-2.5 flex flex-col sm:flex-row sm:items-center gap-2">
+                            <span className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-950 shrink-0">
+                                1-Paste MoMo Matcher:
+                            </span>
+                            <input
+                                type="text"
+                                value={search}
+                                onChange={(e) => {
+                                    const val = e.target.value
+                                    setSearch(val)
+                                    if (val.trim()) {
+                                        setTab("payments")
+                                    }
+                                }}
+                                placeholder="Paste student MoMo phone, name, email, or transaction ref to approve fast..."
+                                className="flex-1 rounded-lg border border-indigo-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-indigo-600 focus:outline-none"
+                            />
+                            {search && (
+                                <button
+                                    type="button"
+                                    onClick={() => setSearch("")}
+                                    className="rounded-lg border border-indigo-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-indigo-900 hover:bg-indigo-100 shrink-0"
+                                >
+                                    Clear
+                                </button>
+                            )}
+                        </div>
+
                         <div className="flex flex-wrap gap-2 border-b border-border pb-3">
                             {(
                                 [
@@ -3120,6 +3165,40 @@ export default function AdminCommissionsPage() {
                                         Activate Ambassador
                                     </button>
                                 </form>
+
+                                {(() => {
+                                    const payableAmbs = filteredAmbassadors.filter((a) => parseFloat(a.unpaid_ghs || "0") >= 10)
+                                    const totalPayableGhs = payableAmbs.reduce((sum, a) => sum + parseFloat(a.unpaid_ghs || "0"), 0)
+                                    if (payableAmbs.length === 0) return null
+                                    return (
+                                        <div className="rounded-xl border border-emerald-300 bg-emerald-50/80 p-3 flex flex-wrap items-center justify-between gap-3">
+                                            <div>
+                                                <div className="text-xs font-extrabold text-emerald-950">
+                                                    1-Click Ambassador MoMo Payout Sheet: {payableAmbs.length} Ambassador{payableAmbs.length === 1 ? "" : "s"} Ready (Total: GHS {totalPayableGhs.toFixed(2)})
+                                                </div>
+                                                <div className="text-[11px] text-emerald-800">
+                                                    Includes all filtered ambassadors who reached the GHS 10.00 minimum payout threshold.
+                                                </div>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    const lines = payableAmbs.map((a, idx) => {
+                                                        const net = a.momo_network ? `${a.momo_network} ` : ""
+                                                        const num = a.momo_number || "NO MOMO SAVED"
+                                                        const acc = a.momo_name ? ` (${a.momo_name})` : ""
+                                                        return `${idx + 1}. ${a.full_name || a.email} — ${net}${num}${acc} — GHS ${parseFloat(a.unpaid_ghs || "0").toFixed(2)}`
+                                                    })
+                                                    const sheet = `NURSIFYGH AMBASSADOR PAYOUT SHEET (Total: GHS ${totalPayableGhs.toFixed(2)})\n\n` + lines.join("\n")
+                                                    copyTextToClipboard(sheet, `${payableAmbs.length}-ambassador MoMo payout sheet`)
+                                                }}
+                                                className="rounded-lg bg-emerald-700 hover:bg-emerald-800 px-3 py-1.5 text-xs font-extrabold text-white"
+                                            >
+                                                Copy MoMo Payout Sheet
+                                            </button>
+                                        </div>
+                                    )
+                                })()}
 
                                 <div className="rounded-2xl border border-border bg-white shadow-sm overflow-x-auto">
                                     <table className="w-full text-left text-xs sm:text-sm">
