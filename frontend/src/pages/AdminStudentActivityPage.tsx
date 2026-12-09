@@ -33,6 +33,45 @@ interface FeatureLeaderboardRow {
 }
 
 interface ActivityPayload {
+  online_now?: {
+    id: number
+    full_name: string
+    email: string
+    phone_number: string
+    program: string
+    level: number
+    last_seen_at: string | null
+    last_login: string | null
+    has_paid: boolean
+    has_active_subscription: boolean
+    current_feature?: string
+    current_route?: string
+  }[]
+  logged_in_today_count?: number
+  study_pack_tracker?: {
+    total_packs: number
+    today_packs: number
+    unique_students: number
+    top_users: {
+      user_id: number
+      full_name: string
+      email: string
+      program: string
+      level: number
+      packs_count: number
+      last_generated_at: string | null
+    }[]
+    recent_packs: {
+      id: number
+      user_id: number
+      user_name: string
+      user_email: string
+      program: string
+      level: number
+      summary: string
+      created_at: string | null
+    }[]
+  }
   total_students: number
   installed_count: number
   not_installed_count: number
@@ -103,6 +142,9 @@ interface ActivityPayload {
 
 export default function AdminStudentActivityPage() {
   const [data, setData] = useState<ActivityPayload | null>(null)
+  const [liveAlertBanner, setLiveAlertBanner] = useState<string | null>(null)
+  const [knownOnlineIds, setKnownOnlineIds] = useState<number[]>([])
+  const [liveSoundEnabled, setLiveSoundEnabled] = useState<boolean>(true)
   const [program, setProgram] = useState("")
   const [installFilter, setInstallFilter] = useState<"" | "installed" | "not_installed">("")
   const [studentSort, setStudentSort] = useState<"recent" | "most_visits" | "install_status">("recent")
@@ -135,6 +177,50 @@ export default function AdminStudentActivityPage() {
     setResetPwdFeedback(null)
   }, [activeStudent])
   const [query, setQuery] = useState("")
+
+  useEffect(() => {
+    const onlineList = data?.online_now || []
+    const currentIds = onlineList.map((o) => o.id)
+    if (knownOnlineIds.length > 0) {
+      const newlyOnline = onlineList.filter((o) => !knownOnlineIds.includes(o.id))
+      if (newlyOnline.length > 0) {
+        const names = newlyOnline.map((n) => `${n.full_name} (${n.program || "RGN"} L${n.level || 100})`).join(", ")
+        setLiveAlertBanner(`New Active Login Alert: ${names} just accessed NursifyGH!`)
+        if (liveSoundEnabled && typeof window !== "undefined" && "AudioContext" in window) {
+          try {
+            const ctx = new window.AudioContext()
+            const osc = ctx.createOscillator()
+            const gain = ctx.createGain()
+            osc.type = "sine"
+            osc.frequency.setValueAtTime(880, ctx.currentTime)
+            gain.gain.setValueAtTime(0.08, ctx.currentTime)
+            osc.connect(gain)
+            gain.connect(ctx.destination)
+            osc.start()
+            osc.stop(ctx.currentTime + 0.18)
+          } catch {}
+        }
+      }
+    }
+    setKnownOnlineIds(currentIds)
+  }, [data?.online_now])
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      api
+        .get("/accounts/admin/student-activity/", {
+          params: {
+            program: program || undefined,
+            q: query.trim() || undefined,
+            install_status: installFilter || undefined,
+          },
+        })
+        .then((res) => setData(res.data))
+        .catch(() => {})
+    }, 20000)
+    return () => window.clearInterval(timer)
+  }, [program, query, installFilter])
+
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
 
@@ -663,6 +749,112 @@ export default function AdminStudentActivityPage() {
           <div className="p-6 text-sm text-slate-500">Loading student activity &amp; install stats...</div>
         ) : data ? (
           <>
+            {/* Live Active Members Alert Banner */}
+            <div className="rounded-xl border border-emerald-300 bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 p-4 text-white shadow-sm space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <span className="relative flex h-3 w-3">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400" />
+                  </span>
+                  <div>
+                    <div className="text-sm font-extrabold">
+                      {(data.online_now || []).length} Active Member{(data.online_now || []).length === 1 ? "" : "s"} Accessing NursifyGH Right Now
+                    </div>
+                    <div className="text-xs text-emerald-200">
+                      {data.logged_in_today_count ?? 0} member{(data.logged_in_today_count ?? 0) === 1 ? "" : "s"} logged in today · Auto-refreshing every 20s
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setLiveSoundEnabled((v) => !v)}
+                    className={`rounded-lg px-2.5 py-1 text-[11px] font-bold border transition-colors ${
+                      liveSoundEnabled
+                        ? "border-emerald-400/50 bg-emerald-500/20 text-emerald-100"
+                        : "border-white/20 bg-white/10 text-slate-300"
+                    }`}
+                  >
+                    {liveSoundEnabled ? "Login Alert Chime: ON" : "Login Alert Chime: OFF"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => loadActivity(program, query, installFilter)}
+                    className="rounded-lg bg-white/15 hover:bg-white/25 px-2.5 py-1 text-[11px] font-bold text-white"
+                  >
+                    Refresh Now
+                  </button>
+                </div>
+              </div>
+
+              {liveAlertBanner && (
+                <div className="flex items-center justify-between gap-2 rounded-lg bg-amber-400/20 border border-amber-300/50 px-3 py-2 text-xs font-bold text-amber-100">
+                  <span>{liveAlertBanner}</span>
+                  <button
+                    type="button"
+                    onClick={() => setLiveAlertBanner(null)}
+                    className="rounded px-1.5 py-0.5 text-amber-200 hover:bg-amber-400/20"
+                  >
+                    ✕
+                  </button>
+                </div>
+              )}
+
+              {(data.online_now || []).length === 0 ? (
+                <p className="text-xs text-emerald-200/80">
+                  No student session pinged in the last 5 minutes. You will see an instant alert here as soon as a member logs in.
+                </p>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  {(data.online_now || []).map((ou) => {
+                    const matched = data.students.find((s) => s.id === ou.id)
+                    const firstName = (ou.full_name || "Student").trim().split(/\s+/)[0] || "Student"
+                    const waPhone = normalizeGhPhoneForWa(ou.phone_number)
+                    const quickWaText = `Hi ${firstName}! Saw you revising on NursifyGH right now - hope your study session is going smoothly! Let me know if you need any help.`
+                    return (
+                      <div
+                        key={ou.id}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => matched && openStudentDrilldown(matched)}
+                        onKeyDown={(e) => {
+                          if ((e.key === "Enter" || e.key === " ") && matched) {
+                            e.preventDefault()
+                            openStudentDrilldown(matched)
+                          }
+                        }}
+                        className="cursor-pointer text-left rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 p-2.5 transition-colors"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-extrabold text-white truncate">{ou.full_name}</span>
+                          <span className="shrink-0 rounded-full bg-emerald-400/25 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
+                            {ou.program || "RGN"} {ou.level ? `L${ou.level}` : ""}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between gap-2 mt-1">
+                          <div className="text-[11px] text-emerald-100 truncate">
+                            Using: <strong>{ou.current_feature || "Active"}</strong>
+                          </div>
+                          {waPhone && (
+                            <a
+                              href={`https://wa.me/${waPhone}?text=${encodeURIComponent(quickWaText)}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="shrink-0 rounded bg-emerald-500 hover:bg-emerald-400 px-2 py-0.5 text-[10px] font-extrabold text-slate-950"
+                            >
+                              WhatsApp ↗
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+
             {/* Top KPI Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="bg-white p-4 rounded-xl border border-slate-200">
@@ -731,6 +923,80 @@ export default function AdminStudentActivityPage() {
                   {leaderboard[0] ? `${leaderboard[0].total_visits} visits · ${leaderboard[0].unique_students} students` : "Visits log as students browse"}
                 </div>
               </div>
+            </div>
+
+            {/* Snap-to-Study-Pack Tracker */}
+            <div className="bg-white rounded-xl border border-purple-200 overflow-hidden shadow-xs">
+              <div className="px-4 py-3.5 border-b border-purple-100 bg-purple-50/60 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="font-bold text-purple-950">Snap-to-Study-Pack Tracker</span>
+                  <p className="text-xs text-purple-800">
+                    Tracks students converting lecture slides, PDFs, and question photos into AI Study Packs.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+                  <span className="rounded-lg bg-purple-900 text-white px-2.5 py-1">
+                    {data.study_pack_tracker?.total_packs ?? 0} Total Packs
+                  </span>
+                  <span className="rounded-lg bg-emerald-100 text-emerald-900 px-2.5 py-1">
+                    {data.study_pack_tracker?.today_packs ?? 0} Today
+                  </span>
+                  <span className="rounded-lg bg-slate-100 text-slate-800 px-2.5 py-1">
+                    {data.study_pack_tracker?.unique_students ?? 0} Students
+                  </span>
+                </div>
+              </div>
+
+              {(data.study_pack_tracker?.total_packs ?? 0) === 0 ? (
+                <div className="p-4 text-xs text-slate-500">
+                  No Snap-to-Study-Pack generations recorded yet. New packs generated by students will appear here automatically.
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
+                  <div className="p-4 space-y-2">
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500">Top Study Pack Creators</div>
+                    <div className="space-y-1.5">
+                      {(data.study_pack_tracker?.top_users || []).map((tu) => {
+                        const matched = data.students.find((s) => s.id === tu.user_id)
+                        return (
+                          <button
+                            key={tu.user_id}
+                            type="button"
+                            onClick={() => matched && openStudentDrilldown(matched)}
+                            className="w-full flex items-center justify-between gap-2 rounded-lg border border-slate-200 hover:border-purple-300 hover:bg-purple-50/40 px-3 py-2 text-left transition-colors"
+                          >
+                            <div className="min-w-0">
+                              <div className="text-xs font-bold text-slate-900 truncate">{tu.full_name}</div>
+                              <div className="text-[11px] text-slate-500">
+                                {tu.program || "RGN"} · Level {tu.level || 100}
+                              </div>
+                            </div>
+                            <span className="shrink-0 rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-extrabold text-purple-900">
+                              {tu.packs_count} pack{tu.packs_count === 1 ? "" : "s"}
+                            </span>
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+                  <div className="p-4 space-y-2">
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500">Recent Study Packs Generated</div>
+                    <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
+                      {(data.study_pack_tracker?.recent_packs || []).map((rp) => (
+                        <div key={rp.id} className="rounded-lg bg-slate-50 border border-slate-200/80 px-3 py-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-bold text-slate-900 truncate">{rp.user_name}</span>
+                            <span className="text-[10px] font-semibold text-slate-500 shrink-0">
+                              {rp.program || "RGN"} {rp.level ? `L${rp.level}` : ""}
+                            </span>
+                          </div>
+                          <div className="text-[11px] text-purple-900 font-medium mt-0.5 truncate">{rp.summary}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Most Visited Features Leaderboard */}

@@ -16,6 +16,7 @@ FEATURE_LABELS = {
     "CBT_SIMULATOR": "CBT Examination Simulator",
     "MOCK_EXAM": "60-Min Mock Exam",
     "AI_TUTOR": "AI Nursing Tutor",
+    "SNAP_STUDY_PACK": "Snap-to-Study-Pack Generator",
     "ASSIGNMENT_STUDIO": "Assignment & Academic Studio",
     "CARE_PLANS": "NANDA Care Plans",
     "CLINICAL_LOGBOOK": "Clinical & OSCE Logbook",
@@ -411,7 +412,98 @@ class AdminStudentActivityOverviewView(APIView):
             except Exception:
                 student_detail = None
 
+        now_ts = timezone.now()
+        active_cutoff = now_ts - timezone.timedelta(minutes=5)
+        online_q = Q(last_login__gte=active_cutoff)
+        if _has_field(User, "last_seen_at"):
+            online_q |= Q(last_seen_at__gte=active_cutoff)
+
+        online_qs = base_students.filter(online_q).order_by("-last_seen_at", "-last_login")[:50]
+        online_now = []
+        for ou in online_qs:
+            latest_feature = "Browsing Platform"
+            latest_route = "/dashboard"
+            if ActivityLog:
+                last_act = ActivityLog.objects.filter(user=ou).order_by("-created_at").first()
+                if last_act:
+                    fk = getattr(last_act, "feature_key", "") or ""
+                    latest_feature = FEATURE_LABELS.get(fk) or (fk.replace("_", " ").title() if fk else (last_act.summary or "Active"))
+                    latest_route = getattr(last_act, "route_path", "") or "/dashboard"
+            online_now.append({
+                "id": ou.pk,
+                "full_name": getattr(ou, "full_name", "") or ou.email,
+                "email": ou.email,
+                "phone_number": getattr(ou, "phone_number", "") if _has_field(User, "phone_number") else "",
+                "program": getattr(ou, "program", "") if _has_field(User, "program") else "",
+                "level": getattr(ou, "level", "") if _has_field(User, "level") else "",
+                "last_seen_at": getattr(ou, "last_seen_at", None),
+                "last_login": ou.last_login,
+                "has_paid": bool(getattr(ou, "has_paid", False)),
+                "has_active_subscription": bool(getattr(ou, "has_active_subscription", False)),
+                "current_feature": latest_feature,
+                "current_route": latest_route,
+            })
+
+        logged_in_today_count = base_students.filter(last_login__date=now_ts.date()).count()
+
+        study_pack_tracker = {
+            "total_packs": 0,
+            "today_packs": 0,
+            "unique_students": 0,
+            "top_users": [],
+            "recent_packs": [],
+        }
+        if ActivityLog and _has_field(ActivityLog, "feature_key"):
+            try:
+                sp_qs = ActivityLog.objects.filter(
+                    feature_key="SNAP_STUDY_PACK",
+                    user__is_staff=False,
+                    user__is_superuser=False,
+                )
+                if program:
+                    sp_qs = sp_qs.filter(Q(program=program) | Q(user__program=program))
+
+                study_pack_tracker["total_packs"] = sp_qs.count()
+                study_pack_tracker["today_packs"] = sp_qs.filter(created_at__date=now_ts.date()).count()
+                study_pack_tracker["unique_students"] = sp_qs.values("user_id").distinct().count()
+
+                top_sp_rows = (
+                    sp_qs.values("user_id", "user__full_name", "user__email", "user__program", "user__level")
+                    .annotate(packs_count=Count("id"), last_generated_at=Max("created_at"))
+                    .order_by("-packs_count", "-last_generated_at")[:8]
+                )
+                study_pack_tracker["top_users"] = [
+                    {
+                        "user_id": r["user_id"],
+                        "full_name": r["user__full_name"] or r["user__email"] or "Student",
+                        "email": r["user__email"] or "",
+                        "program": r["user__program"] or "",
+                        "level": r["user__level"] or "",
+                        "packs_count": r["packs_count"],
+                        "last_generated_at": r["last_generated_at"],
+                    }
+                    for r in top_sp_rows
+                ]
+
+                for sp_row in sp_qs.select_related("user").order_by("-created_at")[:15]:
+                    su = getattr(sp_row, "user", None)
+                    study_pack_tracker["recent_packs"].append({
+                        "id": sp_row.pk,
+                        "user_id": su.pk if su else 0,
+                        "user_name": (getattr(su, "full_name", "") or getattr(su, "email", "")) if su else "Student",
+                        "user_email": getattr(su, "email", "") if su else "",
+                        "program": sp_row.program or (getattr(su, "program", "") if su else ""),
+                        "level": getattr(su, "level", "") if su else "",
+                        "summary": sp_row.summary,
+                        "created_at": sp_row.created_at,
+                    })
+            except Exception:
+                pass
+
         return Response({
+            "online_now": online_now,
+            "logged_in_today_count": logged_in_today_count,
+            "study_pack_tracker": study_pack_tracker,
             "total_students": total_students_count,
             "student_detail": student_detail,
             "installed_count": installed_count,

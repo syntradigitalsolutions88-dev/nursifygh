@@ -741,6 +741,8 @@ class TutorCoachView(APIView):
         if image_data_url.startswith("data:image/"):
             vis_reply, vis_framework = _call_vision_llm(enriched, image_data_url, max_tokens=4096 if is_study_pack else 1800, preserve_headings=is_study_pack)
             if vis_reply and vis_framework:
+                if is_study_pack:
+                    _log_study_pack_generation(request.user, prompt, "Photo/Image")
                 return Response(
                     {
                         "reply": vis_reply,
@@ -802,6 +804,40 @@ class TutorCoachView(APIView):
         payload = _generate_tutor_response(prompt)
         payload["live_llm_used"] = False
         return Response(payload, status=status.HTTP_200_OK)
+
+
+def _log_study_pack_generation(user, prompt: str, source_kind: str = "Document/Topic"):
+    try:
+        if not user or not getattr(user, "is_authenticated", False):
+            return
+        if getattr(user, "is_staff", False) or getattr(user, "is_superuser", False):
+            return
+        low = (prompt or "").lower()
+        if "part 2" in low or "batch 2" in low:
+            return
+        from django.apps import apps
+        ActivityLog = apps.get_model("accounts", "UserActivityLog")
+        topic = ""
+        for line in (prompt or "").splitlines():
+            clean = line.strip().lstrip("#*- ").strip()
+            if not clean:
+                continue
+            if clean.lower().startswith(("topic:", "course:", "title:", "subject:")):
+                topic = clean.split(":", 1)[1].strip()
+                break
+            if not topic and len(clean) >= 4:
+                topic = clean
+        topic = (topic or "Study Pack")[:110]
+        ActivityLog.objects.create(
+            user=user,
+            action_type="STUDY_PACK_GENERATED",
+            feature_key="SNAP_STUDY_PACK",
+            route_path="/study-pack",
+            summary=f"Generated Study Pack ({source_kind}): {topic}"[:255],
+            program=str(getattr(user, "program", "") or "")[:24],
+        )
+    except Exception:
+        pass
 
 
 EXAMINER_SYSTEM_PROMPT = (

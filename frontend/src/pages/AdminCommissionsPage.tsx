@@ -236,6 +236,11 @@ export default function AdminCommissionsPage() {
     const [aiPrompt, setAiPrompt] = useState("")
     const [aiReply, setAiReply] = useState<string | null>(null)
 
+    const [manualProgramFilter, setManualProgramFilter] = useState<string>("all")
+    const [manualInstitutionFilter, setManualInstitutionFilter] = useState<string>("all")
+    const [manualLevelFilter, setManualLevelFilter] = useState<string>("all")
+    const [manualSearchQuery, setManualSearchQuery] = useState<string>("")
+    const [manualUnsentOnly, setManualUnsentOnly] = useState<boolean>(false)
     const [manualGroupFilter, setManualGroupFilter] = useState<"all" | "paid" | "trial" | "ambassadors" | "not_installed" | "installed">(() => {
 
         try {
@@ -1870,13 +1875,31 @@ export default function AdminCommissionsPage() {
                                 const installedCount = allUsers.filter((u) => !u.is_staff && Boolean(u.app_installed)).length
 
                                 const filteredUsers = allUsers.filter((u) => {
-                                    if (manualGroupFilter === "paid") return Boolean(u.has_paid || u.is_subscribed)
-                                    if (manualGroupFilter === "trial") return !u.has_paid && !u.is_subscribed
-                                    if (manualGroupFilter === "ambassadors") return isAmbassadorUser(u)
-                                    if (manualGroupFilter === "not_installed") return !u.is_staff && !u.app_installed
-                                    if (manualGroupFilter === "installed") return !u.is_staff && Boolean(u.app_installed)
+                                    if (manualGroupFilter === "paid" && !(u.has_paid || u.is_subscribed)) return false
+                                    if (manualGroupFilter === "trial" && (u.has_paid || u.is_subscribed)) return false
+                                    if (manualGroupFilter === "ambassadors" && !isAmbassadorUser(u)) return false
+                                    if (manualGroupFilter === "not_installed" && (u.is_staff || u.app_installed)) return false
+                                    if (manualGroupFilter === "installed" && (u.is_staff || !u.app_installed)) return false
+                                    if (manualProgramFilter !== "all" && String(u.program || "").toUpperCase() !== manualProgramFilter) return false
+                                    if (manualLevelFilter !== "all" && String(u.level ?? "") !== manualLevelFilter) return false
+                                    if (manualInstitutionFilter !== "all" && (u.institution || "").trim() !== manualInstitutionFilter) return false
+                                    if (manualUnsentOnly && sentUserIds.includes(String(u.id))) return false
+                                    const sq = manualSearchQuery.trim().toLowerCase()
+                                    if (sq) {
+                                        const hay = `${u.full_name || ""} ${u.email || ""} ${u.phone_number || ""} ${u.institution || ""}`.toLowerCase()
+                                        if (!hay.includes(sq)) return false
+                                    }
                                     return true
                                 })
+                                const unsentInFiltered = filteredUsers.filter((u) => !sentUserIds.includes(String(u.id)))
+                                const sentInFilteredCount = filteredUsers.length - unsentInFiltered.length
+                                const cohortPct = filteredUsers.length > 0 ? Math.round((sentInFilteredCount / filteredUsers.length) * 100) : 0
+                                const instCounts = new Map<string, number>()
+                                allUsers.forEach((u) => {
+                                    const inst = (u.institution || "").trim()
+                                    if (inst) instCounts.set(inst, (instCounts.get(inst) || 0) + 1)
+                                })
+                                const institutionOptions = Array.from(instCounts.entries()).sort((a, b) => b[1] - a[1])
                                 const selectedUser =
                                     filteredUsers.find((u) => String(u.id) === manualSelectedUserId) ||
                                     allUsers.find((u) => String(u.id) === manualSelectedUserId) ||
@@ -2134,6 +2157,130 @@ export default function AdminCommissionsPage() {
 
                                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">                                        </div>
 
+                                        {/* Cohort Filters: Program, Level, Search & Uncontacted Speed Controls */}
+                                        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-2.5 space-y-2">
+                                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                                <select
+                                                    value={manualProgramFilter}
+                                                    onChange={(e) => setManualProgramFilter(e.target.value)}
+                                                    className="w-full rounded-xl border border-border bg-white px-2.5 py-2 text-xs font-semibold text-on-surface"
+                                                >
+                                                    <option value="all">All Programs ({allUsers.length})</option>
+                                                    <option value="GENERAL">RGN · General ({allUsers.filter((u) => String(u.program || "").toUpperCase() === "GENERAL").length})</option>
+                                                    <option value="MIDWIFERY">RM · Midwifery ({allUsers.filter((u) => String(u.program || "").toUpperCase() === "MIDWIFERY").length})</option>
+                                                    <option value="PSYCHIATRIC">RPN · Psychiatric ({allUsers.filter((u) => String(u.program || "").toUpperCase() === "PSYCHIATRIC").length})</option>
+                                                    <option value="COMMUNITY">CHN · Community ({allUsers.filter((u) => String(u.program || "").toUpperCase() === "COMMUNITY").length})</option>
+                                                    <option value="NAC">NAC ({allUsers.filter((u) => String(u.program || "").toUpperCase() === "NAC").length})</option>
+                                                    <option value="NAP">NAP ({allUsers.filter((u) => String(u.program || "").toUpperCase() === "NAP").length})</option>
+                                                </select>
+
+                                                <select
+                                                    value={manualLevelFilter}
+                                                    onChange={(e) => setManualLevelFilter(e.target.value)}
+                                                    className="w-full rounded-xl border border-border bg-white px-2.5 py-2 text-xs font-semibold text-on-surface"
+                                                >
+                                                    <option value="all">All Levels</option>
+                                                    <option value="100">Level 100 ({allUsers.filter((u) => String(u.level ?? "") === "100").length})</option>
+                                                    <option value="200">Level 200 ({allUsers.filter((u) => String(u.level ?? "") === "200").length})</option>
+                                                    <option value="300">Level 300 ({allUsers.filter((u) => String(u.level ?? "") === "300").length})</option>
+                                                    <option value="400">Level 400 ({allUsers.filter((u) => String(u.level ?? "") === "400").length})</option>
+                                                </select>
+
+                                                <select
+                                                    value={manualInstitutionFilter}
+                                                    onChange={(e) => setManualInstitutionFilter(e.target.value)}
+                                                    className="w-full rounded-xl border border-border bg-white px-2.5 py-2 text-xs font-semibold text-on-surface"
+                                                >
+                                                    <option value="all">All Colleges ({institutionOptions.length})</option>
+                                                    {institutionOptions.map(([instName, cnt]) => (
+                                                        <option key={instName} value={instName}>
+                                                            {instName} ({cnt})
+                                                        </option>
+                                                    ))}
+                                                </select>
+
+                                                <input
+                                                    type="text"
+                                                    value={manualSearchQuery}
+                                                    onChange={(e) => setManualSearchQuery(e.target.value)}
+                                                    placeholder="Search name, phone, school..."
+                                                    className="w-full rounded-xl border border-border bg-white px-3 py-2 text-xs text-on-surface"
+                                                />
+                                            </div>
+
+                                            {/* Cohort Outreach Progress Bar */}
+                                            <div className="space-y-1">
+                                                <div className="flex items-center justify-between text-[11px] font-bold text-slate-700">
+                                                    <span>Cohort Progress: {sentInFilteredCount} of {filteredUsers.length} contacted ({cohortPct}%)</span>
+                                                    <span className="text-emerald-700">{unsentInFiltered.length} remaining</span>
+                                                </div>
+                                                <div className="h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
+                                                    <div className="h-full bg-emerald-600 transition-all" style={{ width: `${cohortPct}%` }} />
+                                                </div>
+                                            </div>
+
+                                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                                <div className="flex flex-wrap items-center gap-1.5">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setManualUnsentOnly((v) => !v)}
+                                                        className={`rounded-lg px-2.5 py-1 text-[11px] font-bold border transition-colors ${
+                                                            manualUnsentOnly
+                                                                ? "bg-brand-700 text-white border-brand-700"
+                                                                : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
+                                                        }`}
+                                                    >
+                                                        {manualUnsentOnly ? "Showing Uncontacted Only ✓" : `Uncontacted Only (${unsentInFiltered.length})`}
+                                                    </button>
+                                                    {(manualProgramFilter !== "all" || manualLevelFilter !== "all" || manualInstitutionFilter !== "all" || manualSearchQuery || manualUnsentOnly) && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                                setManualProgramFilter("all")
+                                                                setManualLevelFilter("all")
+                                                                setManualInstitutionFilter("all")
+                                                                setManualSearchQuery("")
+                                                                setManualUnsentOnly(false)
+                                                            }}
+                                                            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100"
+                                                        >
+                                                            Reset Cohort Filters
+                                                        </button>
+                                                    )}
+                                                </div>
+
+                                                <div className="flex items-center gap-1.5">
+                                                    {sentUserIds.length > 0 && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setSentUserIds([])}
+                                                            className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[10px] font-bold text-slate-600 hover:bg-slate-100"
+                                                        >
+                                                            Clear Sent ({sentUserIds.length})
+                                                        </button>
+                                                    )}
+                                                    <button
+                                                        type="button"
+                                                        disabled={unsentInFiltered.length === 0}
+                                                        onClick={() => {
+                                                            const nextTarget =
+                                                                unsentInFiltered.find((u) => String(u.id) !== String(selectedUser?.id || "")) ||
+                                                                unsentInFiltered[0] ||
+                                                                null
+                                                            if (nextTarget) {
+                                                                setManualSelectedUserId(String(nextTarget.id))
+                                                                applyManualPreset(activePresetKey, nextTarget)
+                                                                setManualCopiedNote(`Loaded next uncontacted student: ${nextTarget.full_name || nextTarget.email}`)
+                                                            }
+                                                        }}
+                                                        className="rounded-lg bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 px-3 py-1 text-[11px] font-extrabold text-white"
+                                                    >
+                                                        Next Unsent Student →
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
                                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                             <select
                                                 value={manualGroupFilter}
@@ -2184,7 +2331,7 @@ export default function AdminCommissionsPage() {
                                                 ) : (
                                                     filteredUsers.map((u) => (
                                                         <option key={u.id} value={String(u.id)}>
-                                                            {sentUserIds.includes(String(u.id)) ? "[SENT] " : ""}{u.full_name || "Unnamed"} - {u.phone_number || "No phone"} · {u.email}
+                                                            {sentUserIds.includes(String(u.id)) ? "[SENT] " : ""}{u.full_name || "Unnamed"} ({u.program || "RGN"} L{u.level || 100}) - {u.phone_number || "No phone"}
                                                         </option>
                                                     ))
                                                 )}
@@ -2247,10 +2394,39 @@ export default function AdminCommissionsPage() {
                                                 href={waHref}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
+                                                onClick={() => {
+                                                    if (selectedUser && !sentUserIds.includes(String(selectedUser.id))) {
+                                                        setSentUserIds((prev) => [...prev, String(selectedUser.id)])
+                                                    }
+                                                }}
                                                 className="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white hover:bg-emerald-700"
                                             >
                                                 WhatsApp {selectedUser?.phone_number ? `(${selectedUser.phone_number})` : ""} ↗
                                             </a>
+                                            {selectedUser && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        const currentId = String(selectedUser.id)
+                                                        const nextSent = sentUserIds.includes(currentId) ? sentUserIds : [...sentUserIds, currentId]
+                                                        setSentUserIds(nextSent)
+                                                        window.open(waHref, "_blank", "noopener,noreferrer")
+                                                        const nextTarget =
+                                                            filteredUsers.find((u) => String(u.id) !== currentId && !nextSent.includes(String(u.id))) ||
+                                                            null
+                                                        if (nextTarget) {
+                                                            setManualSelectedUserId(String(nextTarget.id))
+                                                            applyManualPreset(activePresetKey, nextTarget)
+                                                            setManualCopiedNote(`Sent to ${selectedUser.full_name || selectedUser.email} -> Loaded next: ${nextTarget.full_name || nextTarget.email}`)
+                                                        } else {
+                                                            setManualCopiedNote(`Completed all ${filteredUsers.length} students in this cohort!`)
+                                                        }
+                                                    }}
+                                                    className="inline-flex items-center justify-center rounded-xl bg-emerald-900 px-3 py-2.5 text-xs font-extrabold text-white hover:bg-emerald-950"
+                                                >
+                                                    WhatsApp &amp; Next →
+                                                </button>
+                                            )}
                                             <a
                                                 href={mailHref}
                                                 className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-bold text-white hover:bg-slate-800"
