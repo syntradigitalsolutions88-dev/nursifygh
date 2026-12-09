@@ -1217,12 +1217,12 @@ export default function DashboardPage() {
                             Assignment &amp; Academic Studio
                         </h3>
                         <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                            This feature is currently locked while final polishing is underway. Once unlocked, it works for <strong>ALL COURSES AND ALL ASSIGNMENTS — NOT ONLY CARE PLANS</strong>!
+                            This module is currently undergoing final preparation prior to release. Upon launch, it will support <strong>all tertiary courses and all academic assignment formats—not limited to care plans</strong>.
                         </p>
                         <div className="rounded-xl bg-teal-50 border border-teal-200 p-3 text-xs text-teal-950 space-y-1">
                             <p className="font-extrabold">What you will be able to generate:</p>
-                            <p>• Term papers, essays, seminar write-ups &amp; presentations for every course</p>
-                            <p>• FULL assignments, essays, reports, case studies &amp; care plans — NOT only care plans</p>
+                            <p>• Academic essays, term papers, seminar reports, and presentations across all courses</p>
+                            <p>• Comprehensive coursework assignments, case analyses, and care plans—not limited to care plans</p>
                             <p>• Print-ready formatting with your school&apos;s exact cover page</p>
                         </div>
                         <button
@@ -1230,7 +1230,7 @@ export default function DashboardPage() {
                             onClick={() => setAssignmentSoonOpen(false)}
                             className="w-full rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm py-2.5 transition-colors"
                         >
-                            Got It — Notify Me When Ready
+                            Acknowledge
                         </button>
                     </div>
                 </div>

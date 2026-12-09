@@ -615,7 +615,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                     </span>
                                 </div>
                                 <p className="text-[11px] font-semibold text-slate-700 mt-0.5">
-                                    For ALL courses &amp; ALL assignments — NOT only care plans
+                                    Covers all courses and all assignments—not only care plans
                                 </p>
                             </div>
                             <span className="shrink-0 text-xs font-black text-amber-900">Info →</span>
@@ -775,7 +775,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             Assignment &amp; Academic Studio
                         </h3>
                         <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                            This feature is locked while final updates are being completed. It supports <strong>ALL courses and ALL assignments — not only Care Plans</strong>!
+                            This module is currently undergoing final preparation prior to release and will support <strong>all tertiary courses and all academic assignment formats—not limited to care plans</strong>.
                         </p>
                         <button
                             type="button"

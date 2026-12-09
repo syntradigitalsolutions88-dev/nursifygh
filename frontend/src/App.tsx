@@ -64,7 +64,7 @@ function AssignmentLockedGate({ children }: { children: React.ReactNode }) {
           Assignment &amp; Academic Studio
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          We are putting the finishing touches on Assignment Studio. When it opens, it will handle <strong>all courses and all assignments — not only care plans</strong> — with formatted cover pages and print-ready exports.
+          Assignment Studio is currently undergoing final preparation before release. Once available, it will support <strong>all tertiary courses and all academic assignment types—not restricted to care plans</strong>—complete with structured cover pages and submission-ready exports.
         </p>
         <div className="flex flex-col gap-2 pt-1">
           <a
