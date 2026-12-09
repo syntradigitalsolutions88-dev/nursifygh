@@ -64,7 +64,20 @@ function getCountdownText(msLeft: number): string {
 export default function DashboardPage() {
     const { user } = useAuth()
     const [searchParams] = useSearchParams()
-    const [activeTab, setActiveTab] = useState<DashboardTab>("overview")
+    const [activeTab, setActiveTab] = useState<DashboardTab>(() => (window.location.hash === "#vibe" ? "vibe" : "overview"))
+    const isVibeStandalone = activeTab === "vibe"
+
+    function selectDashboardTab(nextTab: DashboardTab) {
+        setActiveTab(nextTab)
+        try {
+            if (nextTab === "vibe") {
+                window.history.replaceState(null, "", "#vibe")
+            } else if (window.location.hash === "#vibe") {
+                window.history.replaceState(null, "", window.location.pathname + window.location.search)
+            }
+        } catch {}
+    }
+
     const [quickRefOpen, setQuickRefOpen] = useState(false)
     const [courseSemFilter, setCourseSemFilter] = useState<"ALL" | "1" | "2">("ALL")
     const [studioSubTab, setStudioSubTab] = useState<"audio" | "campus" | "exam">("audio")
@@ -187,27 +200,31 @@ export default function DashboardPage() {
     return (
         <AppShell>
             <div className="max-w-5xl mx-auto space-y-5 pb-20">
-                        <div className="rounded-2xl border border-slate-800 bg-gradient-to-r from-slate-900 via-teal-950 to-slate-900 p-4 text-white shadow-sm flex flex-wrap items-center justify-between gap-3">
-                            <div className="space-y-0.5">
-                                <span className="inline-flex items-center rounded-full bg-teal-400/15 border border-teal-300/30 px-2.5 py-0.5 text-[11px] font-extrabold text-teal-200">
-                                    Student Entertainment Space
-                                </span>
-                                <h2 className="text-base sm:text-lg font-black text-white">
-                                    Nursify Vibe Hub — Check-In, Wall, Polls &amp; Status Card
-                                </h2>
-                                <p className="text-xs text-slate-300">
-                                    Daily spin, campus gist &amp; confessions, quick campus polls, College Wars, and WhatsApp status cards.
-                                </p>
-                            </div>
-                            <button
-                                type="button"
-                                onClick={() => setActiveTab("vibe")}
-                                className="shrink-0 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-black text-xs sm:text-sm px-4 py-2.5 shadow-xs transition-colors"
-                            >
-                                Open Vibe Hub →
-                            </button>
-                        </div>
-<PwaInstallPrompt />
+{!isVibeStandalone && (
+                            <>
+                                <div className="rounded-2xl border border-slate-800 bg-gradient-to-r from-slate-900 via-teal-950 to-slate-900 p-4 text-white shadow-sm flex flex-wrap items-center justify-between gap-3">
+                                    <div className="space-y-0.5">
+                                        <span className="inline-flex items-center rounded-full bg-teal-400/15 border border-teal-300/30 px-2.5 py-0.5 text-[11px] font-extrabold text-teal-200">
+                                            Student Entertainment Space
+                                        </span>
+                                        <h2 className="text-base sm:text-lg font-black text-white">
+                                            Nursify Vibe Hub — Check-In, Wall, Polls &amp; Status Card
+                                        </h2>
+                                        <p className="text-xs text-slate-300">
+                                            Daily spin, campus gist &amp; confessions, quick campus polls, College Wars, and WhatsApp status cards.
+                                        </p>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => selectDashboardTab("vibe")}
+                                        className="shrink-0 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-black text-xs sm:text-sm px-4 py-2.5 shadow-xs transition-colors"
+                                    >
+                                        Open Vibe Hub →
+                                    </button>
+                                </div>
+                                <PwaInstallPrompt />
+                            </>
+                        )}
 
                 {/* Slim Admin Bar (Staff Only) */}
                 {isStaff && (
@@ -521,6 +538,7 @@ export default function DashboardPage() {
                 )}
 
                 {/* 4-Tab Dashboard Workspace Menu */}
+{!isVibeStandalone && (
                 <nav
                     aria-label="Dashboard workspace menu"
                     className="grid grid-cols-5 gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 shadow-2xs"
@@ -552,7 +570,7 @@ export default function DashboardPage() {
                             <button
                                 key={tab.id}
                                 type="button"
-                                onClick={() => setActiveTab(tab.id as DashboardTab)}
+                                onClick={() => selectDashboardTab(tab.id as DashboardTab)}
                                 className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 rounded-xl py-2.5 px-1.5 text-xs sm:text-sm font-bold transition-all ${
                                     isActive
                                         ? "bg-slate-900 text-white shadow-2xs"
@@ -575,6 +593,7 @@ export default function DashboardPage() {
                         )
                     })}
                 </nav>
+                )}
 
                 {/* =========================================================
                     TAB 1: OVERVIEW (Illustrated Feature Cards + Normal Typography)
@@ -1157,7 +1176,8 @@ export default function DashboardPage() {
                         user={user}
                         programCode={getProgramCode(user.program || "")}
                         formatProgramLabel={formatProgram}
-                        onJumpToCourses={() => setActiveTab("courses")}
+                        onJumpToCourses={() => selectDashboardTab("courses")}
+                        onBackToDashboard={() => selectDashboardTab("overview")}
                     />
                 )}
             </div>

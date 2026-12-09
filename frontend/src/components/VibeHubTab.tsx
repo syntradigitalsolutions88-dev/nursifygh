@@ -31,6 +31,7 @@ interface VibeHubTabProps {
   programCode: string
   formatProgramLabel: (prog: string) => string
   onJumpToCourses?: () => void
+  onBackToDashboard?: () => void
 }
 
 type VibeSection = "hub" | "games" | "wall" | "wars" | "roster"
@@ -75,6 +76,8 @@ const QUICK_STARTERS = [
   "Appreciation to classmates sharing notes and encouraging one another.",
 ]
 
+
+
 const CATEGORIES = [
   { key: "WARD_GIST", label: "Ward Gist" },
   { key: "CONFESSION", label: "Confession" },
@@ -98,12 +101,14 @@ export default function VibeHubTab({
   programCode,
   formatProgramLabel,
   onJumpToCourses,
+  onBackToDashboard,
 }: VibeHubTabProps) {
   const [section, setSection] = useState<VibeSection>("hub")
   const [posts, setPosts] = useState<VibePostItem[]>([])
   const [loading, setLoading] = useState<boolean>(true)
   const [sortMode, setSortMode] = useState<"recent" | "trending">("recent")
   const [categoryFilter, setCategoryFilter] = useState<string>("ALL")
+  const [levelFilter, setLevelFilter] = useState<number>(0)
   const [newCategory, setNewCategory] = useState<string>("WARD_GIST")
   const [newBody, setNewBody] = useState<string>("")
   const [isAnonymous, setIsAnonymous] = useState<boolean>(true)
@@ -157,6 +162,15 @@ export default function VibeHubTab({
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const currentMood = MOOD_OPTIONS.find((m) => m.id === selectedMoodId) || MOOD_OPTIONS[3]
+
+  const filteredPosts = useMemo(() => {
+    if (levelFilter !== -1) return posts
+    const myProg = (programCode || "RGN").toUpperCase()
+    const myLvl = Number(user.level || 100)
+    return posts.filter(
+      (p) => (p.program || "RGN").toUpperCase() === myProg && Number(p.level || 100) === myLvl
+    )
+  }, [posts, levelFilter, programCode, user.level])
 
   async function loadFeed(nextSort = sortMode, nextCat = categoryFilter) {
     setLoading(true)
@@ -401,6 +415,35 @@ export default function VibeHubTab({
 
   return (
     <div className="space-y-4">
+      {/* Standalone Vibe Hub Dashboard Header */}
+      <div className="rounded-2xl border border-slate-800 bg-slate-950 px-4 py-3 text-white flex flex-wrap items-center justify-between gap-2 shadow-xs">
+        <div className="flex items-center gap-2.5">
+          {onBackToDashboard && (
+            <button
+              type="button"
+              onClick={onBackToDashboard}
+              className="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-extrabold text-white transition-colors"
+            >
+              ← Main Dashboard
+            </button>
+          )}
+          <div>
+            <div className="text-xs sm:text-sm font-black tracking-tight text-white">
+              Nursify Vibe Hub Dashboard — All Programs &amp; Levels
+            </div>
+            <div className="text-[11px] text-teal-200 font-semibold">
+              {programCode} Level {user.level || 100} • Vibe Level {vibeLevel} ({vibeXp} XP)
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 text-[11px] font-bold">
+          <span className="rounded-full bg-teal-500/15 border border-teal-400/25 px-2.5 py-1 text-teal-200">
+            {spunToday ? "Daily Spin ✓" : "Spin Ready"}
+          </span>
+        </div>
+      </div>
+
       {/* Clean, Easy-to-Navigate Vibe Hub Sub-Bar */}
       <div className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-2xs space-y-2">
         <div className="flex items-center justify-between gap-2 px-1">
@@ -421,7 +464,7 @@ export default function VibeHubTab({
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
           {[
             { id: "hub", label: "Check-In & Card" },
-            { id: "wall", label: `Campus Wall (${posts.length})` },
+            { id: "wall", label: `Campus Wall (${filteredPosts.length})` },
             { id: "wars", label: "College Wars" },
             { id: "roster", label: "Shift & Budget" },
           ].map((item) => {
@@ -649,6 +692,23 @@ export default function VibeHubTab({
           </form>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+              <span className="text-xs font-bold text-slate-600">
+                Open to everyone—no program or level filter needed to jump in.
+              </span>
+              <button
+                type="button"
+                onClick={() => setLevelFilter((prev) => (prev === -1 ? 0 : -1))}
+                className={`rounded-lg px-2.5 py-1 text-xs font-extrabold transition-colors ${
+                  levelFilter === -1
+                    ? "bg-teal-700 text-white"
+                    : "bg-slate-100 text-slate-800 hover:bg-slate-200"
+                }`}
+              >
+                {levelFilter === -1 ? `My Cohort (${programCode} L${user.level || 100}) ✓` : "My Cohort Only"}
+              </button>
+            </div>
+
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div className="flex flex-wrap items-center gap-1.5">
                 <button
@@ -698,13 +758,13 @@ export default function VibeHubTab({
 
             {loading ? (
               <div className="py-8 text-center text-sm text-slate-500">Loading campus wall...</div>
-            ) : posts.length === 0 ? (
+            ) : filteredPosts.length === 0 ? (
               <div className="py-8 text-center text-sm text-slate-500">
                 No posts in this category yet.
               </div>
             ) : (
               <div className="divide-y divide-slate-100">
-                {posts.map((p) => (
+                {filteredPosts.map((p) => (
                   <div key={p.id} className="py-3.5 space-y-2">
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-2">
