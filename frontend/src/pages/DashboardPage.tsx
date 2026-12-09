@@ -614,6 +614,59 @@ export default function DashboardPage() {
                         </Link>
 
                         {/* 2x2 Illustrated Clinical & Study Features Grid */}
+                        {/* Locked Assignment & Academic Studio (Visible on Desktop & Mobile) */}
+                        <div
+                            onClick={() => setAssignmentSoonOpen(true)}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") setAssignmentSoonOpen(true)
+                            }}
+                            className="group cursor-pointer overflow-hidden rounded-2xl border border-amber-300/90 bg-gradient-to-r from-slate-900 via-slate-900 to-teal-950 text-white shadow-xs hover:border-amber-400 transition-all grid grid-cols-12"
+                        >
+                            <div className="col-span-4 sm:col-span-4 relative min-h-[116px] overflow-hidden bg-slate-800">
+                                <img
+                                    src="/images/features/assignment-studio.jpg"
+                                    onError={(e) => {
+                                        const img = e.currentTarget
+                                        if (!img.dataset.fallback) {
+                                            img.dataset.fallback = "1"
+                                            img.src = "/images/features/careplans.svg"
+                                            img.className = "h-full w-full object-contain p-4 opacity-80"
+                                        }
+                                    }}
+                                    alt="Assignment and Academic Studio for all courses"
+                                    className="h-full w-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
+                                />
+                                <span className="absolute top-2 left-2 rounded-full bg-amber-400 text-slate-950 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide shadow-2xs">
+                                    🔒 Soon
+                                </span>
+                            </div>
+                            <div className="col-span-8 sm:col-span-8 p-3.5 sm:p-4 flex flex-col justify-between gap-2">
+                                <div className="space-y-1">
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                        <span className="text-sm sm:text-base font-black tracking-tight text-white">
+                                            Assignment Studio
+                                        </span>
+                                        <span className="rounded-full bg-teal-400/20 border border-teal-300/30 px-2 py-0.5 text-[10px] font-extrabold text-teal-200">
+                                            All Courses • Not Only Care Plans
+                                        </span>
+                                    </div>
+                                    <p className="text-xs text-slate-300 leading-snug">
+                                        Generate print-ready term papers, essays, case studies &amp; care plans across every course.
+                                    </p>
+                                </div>
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="text-[11px] font-bold text-amber-300">
+                                        Click to view launch info
+                                    </span>
+                                    <span className="rounded-lg bg-white/15 border border-white/20 text-amber-200 font-extrabold text-[11px] px-2.5 py-1">
+                                        🔒 Coming Soon
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                             <button
                                 type="button"
