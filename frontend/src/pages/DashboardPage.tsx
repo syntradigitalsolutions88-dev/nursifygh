@@ -12,7 +12,6 @@ import PwaInstallPrompt from "../components/PwaInstallPrompt"
 import SmartFlashcardDeck from "../components/SmartFlashcardDeck"
 import WardWalkAudioPlayer from "../components/WardWalkAudioPlayer"
 import CampusStudyPulse from "../components/CampusStudyPulse"
-import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
 import { loadFlashcardDeck } from "../utils/flashcardDeck"
 import { listOfflinePacks } from "../utils/offlineExamPack"
 import HomeBlitzCard from "../components/HomeBlitzCard"
@@ -980,7 +979,6 @@ export default function DashboardPage() {
                             </div>
                         )}
 
-                        <WhatsAppCommunityBanner compact showWelcomeModal />
                     </div>
                 )}
 

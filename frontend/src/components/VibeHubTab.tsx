@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import api from "../api/client"
+import WhatsAppCommunityBanner from "./WhatsAppCommunityBanner"
 
 interface VibePostItem {
   id: number
@@ -354,6 +355,8 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
 
   return (
     <div className="space-y-4">
+      <WhatsAppCommunityBanner compact showWelcomeModal />
+
       {/* 1. Mood Check, Daily Spin & Vibe XP Banner */}
       <div className="rounded-2xl border border-teal-200/80 bg-gradient-to-br from-slate-950 via-teal-950 to-indigo-950 p-4 sm:p-5 text-white shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
