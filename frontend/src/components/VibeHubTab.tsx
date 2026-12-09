@@ -35,46 +35,41 @@ interface VibeHubTabProps {
 const MOOD_OPTIONS = [
   {
     id: "night_shift",
-    label: "Night Shift Survivor 🌙",
-    badge: "3AM Ward Energy",
-    quote: "Vitals checked, drip flowing, caffeine carrying the whole shift.",
-    accent: "from-indigo-600 via-purple-600 to-fuchsia-600",
+    label: "Night Shift",
+    badge: "Night Rotation",
+    quote: "Steady vitals, careful handover notes, and calm focus through the night.",
   },
   {
     id: "allowance_watch",
-    label: "Allowance Watch 💸",
-    badge: "Hostel Survival Mode",
-    quote: "Living on vibes, boiled eggs, and pure clinical optimism.",
-    accent: "from-amber-500 via-orange-500 to-rose-500",
+    label: "Budgeting",
+    badge: "Allowance Track",
+    quote: "Keeping hostel and clinical expenses measured one day at a time.",
   },
   {
     id: "care_plan",
-    label: "Care Plan Warrior 📋",
-    badge: "NANDA Locked In",
-    quote: "Assessment sharp, diagnosis clear, interventions on point.",
-    accent: "from-emerald-500 via-teal-500 to-cyan-600",
+    label: "Care Planning",
+    badge: "Clinical Notes",
+    quote: "Clear assessment, accurate nursing diagnosis, and practical goals.",
   },
   {
     id: "osce_mode",
-    label: "OSCE & Ward Ready 🩺",
-    badge: "Clinical Main Character",
-    quote: "Stepson or matron asks anything—hands steady, rationale ready.",
-    accent: "from-cyan-500 via-sky-600 to-indigo-600",
+    label: "Ward & OSCE Prep",
+    badge: "Clinical Focus",
+    quote: "Prepared steps, clean technique, and steady composure.",
   },
   {
     id: "campus_vibe",
-    label: "Campus Soft Life ✨",
-    badge: "Golden Era",
-    quote: "Good hostel crew, zero drama, steady glow-up every week.",
-    accent: "from-pink-500 via-rose-500 to-amber-500",
+    label: "Steady Pace",
+    badge: "Campus Routine",
+    quote: "Consistent daily habits between lectures, wards, and rest.",
   },
 ]
 
 const QUICK_STARTERS = [
-  "5:30 AM ward rounds and everyone is pretending to be awake 😭",
-  "When the preceptor asks 'Why are you giving this drug?' with a smile...",
-  "Hostel power comes back the exact second you close your textbook 💀",
-  "Shoutout to everyone grinding clinicals & classes without giving up 🔥",
+  "Early morning ward handover goes much smoother when notes are ready.",
+  "Remembering why we chose this profession helps on long clinical weeks.",
+  "Balancing hostel meals, transport, and study hours takes real planning.",
+  "Appreciation to classmates sharing notes and encouraging one another.",
 ]
 
 const CATEGORIES = [
@@ -117,7 +112,6 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
   const [spinning, setSpinning] = useState<boolean>(false)
   const [spinAngle, setSpinAngle] = useState<number>(0)
   const [spinReward, setSpinReward] = useState<string>("")
-  const [showConfetti, setShowConfetti] = useState<boolean>(false)
   const [vibeXp, setVibeXp] = useState<number>(0)
   const [referralCode, setReferralCode] = useState<string>(user.referral_code || "")
 
@@ -241,7 +235,7 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
     if (spinning || spunToday) return
     setSpinning(true)
     setFeedbackMsg("")
-    setSpinAngle((prev) => prev + 1080)
+    setSpinAngle((prev) => prev + 720)
     try {
       const res = await api.post("/accounts/vibe-hub/", { action: "daily_spin" })
       setTimeout(() => {
@@ -249,9 +243,7 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
         setSpinning(false)
         setSpinReward(res.data?.reward || "+50 Vibe XP")
         setVibeXp(Number(res.data?.vibe_xp ?? vibeXp + 50))
-        setShowConfetti(true)
-        setTimeout(() => setShowConfetti(false), 2600)
-      }, 650)
+      }, 500)
     } catch (err: any) {
       setSpinning(false)
       setFeedbackMsg(err?.response?.data?.detail || "Could not complete daily spin right now.")
@@ -277,7 +269,7 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
         setVibeXp(res.data.vibe_xp)
       }
       setNewBody("")
-      setFeedbackMsg("Dropped on the Campus Wall! +25 Vibe XP")
+      setFeedbackMsg("Posted to the Campus Wall (+25 XP).")
     } catch (err: any) {
       setFeedbackMsg(err?.response?.data?.detail || "Could not post right now.")
     } finally {
@@ -306,82 +298,82 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
     if (!ctx) return ""
 
     const grad = ctx.createLinearGradient(0, 0, 720, 1080)
-    grad.addColorStop(0, "#1e1b4b")
-    grad.addColorStop(0.5, "#0f172a")
-    grad.addColorStop(1, "#042f2e")
+    grad.addColorStop(0, "#0f172a")
+    grad.addColorStop(0.55, "#115e59")
+    grad.addColorStop(1, "#0f172a")
     ctx.fillStyle = grad
     ctx.fillRect(0, 0, 720, 1080)
 
-    ctx.strokeStyle = "rgba(244, 114, 182, 0.5)"
-    ctx.lineWidth = 5
+    ctx.strokeStyle = "rgba(153, 246, 228, 0.35)"
+    ctx.lineWidth = 3
     ctx.strokeRect(28, 28, 664, 1024)
 
-    ctx.fillStyle = "#f472b6"
-    ctx.font = "bold 22px sans-serif"
-    ctx.fillText("NURSIFYGH • VIBE LOUNGE PASS", 64, 96)
+    ctx.fillStyle = "#99f6e4"
+    ctx.font = "bold 20px sans-serif"
+    ctx.fillText("NURSIFYGH • STUDENT STATUS CARD", 64, 96)
 
-    const displayName = (user.full_name || user.email || "Future Nurse").trim()
+    const displayName = (user.full_name || user.email || "Nursing Student").trim()
     ctx.fillStyle = "#ffffff"
-    ctx.font = "bold 46px sans-serif"
-    ctx.fillText(displayName.slice(0, 26), 64, 175)
+    ctx.font = "bold 44px sans-serif"
+    ctx.fillText(displayName.slice(0, 26), 64, 172)
 
-    ctx.fillStyle = "#67e8f9"
-    ctx.font = "bold 26px sans-serif"
-    const trackText = `${programCode} • Level ${user.level || 100} • Vibe Lv.${vibeLevel} (${vibeXp} XP)`
-    ctx.fillText(trackText.slice(0, 46), 64, 225)
+    ctx.fillStyle = "#cbd5e1"
+    ctx.font = "bold 24px sans-serif"
+    const trackText = `${programCode} • Level ${user.level || 100} • ${vibeXp} XP`
+    ctx.fillText(trackText.slice(0, 44), 64, 220)
 
     if (user.institution) {
-      ctx.fillStyle = "#e2e8f0"
-      ctx.font = "22px sans-serif"
-      ctx.fillText(String(user.institution).slice(0, 46), 64, 268)
+      ctx.fillStyle = "#94a3b8"
+      ctx.font = "21px sans-serif"
+      ctx.fillText(String(user.institution).slice(0, 46), 64, 262)
     }
 
-    ctx.fillStyle = "rgba(255,255,255,0.09)"
-    ctx.fillRect(64, 320, 592, 270)
+    ctx.fillStyle = "rgba(255,255,255,0.07)"
+    ctx.fillRect(64, 315, 592, 260)
 
-    ctx.fillStyle = "#fde047"
-    ctx.font = "bold 30px sans-serif"
-    ctx.fillText(currentMood.label, 96, 382)
+    ctx.fillStyle = "#f0fdfa"
+    ctx.font = "bold 28px sans-serif"
+    ctx.fillText(`${currentMood.label} (${currentMood.badge})`, 96, 372)
 
-    ctx.fillStyle = "#ffffff"
-    ctx.font = "italic 25px sans-serif"
+    ctx.fillStyle = "#e2e8f0"
+    ctx.font = "24px sans-serif"
     const words = `"${currentMood.quote}"`.split(" ")
     let line = ""
-    let y = 440
+    let y = 428
     for (const w of words) {
       const test = line ? `${line} ${w}` : w
       if (ctx.measureText(test).width > 520) {
         ctx.fillText(line, 96, y)
         line = w
-        y += 38
+        y += 36
       } else {
         line = test
       }
     }
     if (line) ctx.fillText(line, 96, y)
 
-    ctx.fillStyle = "rgba(236, 72, 153, 0.2)"
-    ctx.fillRect(64, 640, 592, 220)
+    ctx.fillStyle = "rgba(255,255,255,0.06)"
+    ctx.fillRect(64, 625, 592, 210)
 
-    ctx.fillStyle = "#f9a8d4"
-    ctx.font = "bold 22px sans-serif"
-    ctx.fillText("CHECK YOUR CAMPUS VIBE", 96, 695)
+    ctx.fillStyle = "#99f6e4"
+    ctx.font = "bold 20px sans-serif"
+    ctx.fillText("NURSIFYGH PLATFORM", 96, 678)
 
     ctx.fillStyle = "#ffffff"
-    ctx.font = "bold 28px sans-serif"
-    ctx.fillText("https://nursifygh.vercel.app", 96, 745)
-
-    ctx.fillStyle = "#fde047"
-    ctx.font = "bold 22px sans-serif"
-    ctx.fillText(
-      referralCode ? `Invite Code: ${referralCode}` : "GH Nursing & Health Student Lounge",
-      96,
-      798
-    )
+    ctx.font = "bold 26px sans-serif"
+    ctx.fillText("https://nursifygh.vercel.app", 96, 725)
 
     ctx.fillStyle = "#cbd5e1"
-    ctx.font = "20px sans-serif"
-    ctx.fillText("Post to WhatsApp Status & tag your ward squad", 64, 985)
+    ctx.font = "21px sans-serif"
+    ctx.fillText(
+      referralCode ? `Referral Code: ${referralCode}` : "Structured Study & Campus Community for GH Health Students",
+      96,
+      775
+    )
+
+    ctx.fillStyle = "#94a3b8"
+    ctx.font = "19px sans-serif"
+    ctx.fillText("Shareable Status Card • NursifyGH", 64, 985)
 
     return canvas.toDataURL("image/png")
   }
@@ -390,67 +382,58 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
     const dataUrl = buildVibeCardPng()
     if (!dataUrl) return
     const link = document.createElement("a")
-    link.download = `nursifygh-vibe-card-${programCode.toLowerCase()}.png`
+    link.download = `nursifygh-status-card-${programCode.toLowerCase()}.png`
     link.href = dataUrl
     link.click()
-    setFeedbackMsg("Status Card PNG saved! Drop it on your WhatsApp Status.")
+    setFeedbackMsg("Status card PNG saved to your device.")
   }
 
-  const shareText = `✨ ${currentMood.label} (${programCode} L${user.level || 100})\n"${currentMood.quote}"\n\nSpin your daily vibe & check the campus wall on NursifyGH:\nhttps://nursifygh.vercel.app${referralCode ? `?ref=${encodeURIComponent(referralCode)}` : ""}`
+  const shareText = `${currentMood.label} (${programCode} L${user.level || 100}) — "${currentMood.quote}"\n\nNursifyGH:\nhttps://nursifygh.vercel.app${referralCode ? `?ref=${encodeURIComponent(referralCode)}` : ""}`
 
   return (
-    <div className="space-y-4 relative">
-      {showConfetti && (
-        <div className="pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center">
-          <div className="rounded-full bg-gradient-to-r from-fuchsia-500 via-amber-400 to-emerald-400 px-5 py-2 text-xs sm:text-sm font-black text-slate-950 shadow-lg animate-bounce">
-            ✨ VIBE SPIN HIT! {spinReward} ✨
-          </div>
-        </div>
-      )}
-
-      {/* Neon Vibe Hero + Interactive Spin Dial + Live Status Card */}
-      <div className="rounded-3xl border border-fuchsia-400/30 bg-gradient-to-br from-[#13072e] via-[#1c0c47] to-[#082f49] p-4 sm:p-6 text-white shadow-lg space-y-5 overflow-hidden">
+    <div className="space-y-4">
+      {/* Top Calm Slate/Teal Hub Header + Daily Check-In Spin + Status Card */}
+      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5 text-white shadow-2xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/40 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-fuchsia-200">
-              <span>⚡ Nursify Vibe Lounge</span>
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 border border-teal-400/25 px-2.5 py-0.5 text-[11px] font-bold text-teal-200">
+              <span>Vibe Hub</span>
               <span>•</span>
-              <span>Lv.{vibeLevel}</span>
+              <span>Level {vibeLevel}</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-r from-white via-pink-200 to-cyan-200 bg-clip-text text-transparent">
-              Campus Moods, Spin Wheel &amp; Status Flex
+            <h2 className="text-lg sm:text-xl font-extrabold text-white">
+              Campus Check-In, Status Card &amp; Student Wall
             </h2>
-            <p className="text-xs sm:text-sm text-indigo-100/85 max-w-xl">
-              Pure {formatProgramLabel(user.program || "GENERAL")} energy—tap your mood, spin the wheel once a day, and drop a card on WhatsApp Status.
+            <p className="text-xs sm:text-sm text-slate-300">
+              {formatProgramLabel(user.program || "GENERAL")} • Clean daily check-in, shift/allowance tracking, and campus notes.
             </p>
           </div>
 
-          {/* Interactive Spin Wheel Trigger */}
-          <div className="flex items-center gap-3.5 bg-white/5 border border-white/15 rounded-2xl p-3">
+          <div className="flex items-center gap-3 rounded-xl bg-slate-800/90 border border-slate-700 px-3 py-2.5">
             <button
               type="button"
               disabled={spunToday || spinning}
               onClick={handleDailySpin}
-              aria-label="Spin Daily Vibe Wheel"
-              style={{ transform: `rotate(${spinAngle}deg)`, transition: "transform 650ms cubic-bezier(0.22, 1, 0.36, 1)" }}
-              className={`h-14 w-14 shrink-0 rounded-full border-4 flex items-center justify-center text-xl font-black shadow-md ${
+              aria-label="Daily Check-In Spin"
+              style={{ transform: `rotate(${spinAngle}deg)`, transition: "transform 500ms ease-out" }}
+              className={`h-11 w-11 shrink-0 rounded-full border-2 flex items-center justify-center text-base font-bold ${
                 spunToday
-                  ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-200 cursor-default"
-                  : "border-amber-300 bg-gradient-to-tr from-fuchsia-500 via-amber-400 to-cyan-400 text-slate-950 hover:scale-105 active:scale-95 cursor-pointer"
+                  ? "border-teal-500/40 bg-teal-950 text-teal-300 cursor-default"
+                  : "border-teal-300 bg-teal-500 text-slate-950 hover:bg-teal-400 cursor-pointer"
               }`}
             >
-              {spunToday ? "✓" : "🎡"}
+              {spunToday ? "✓" : "↻"}
             </button>
             <div className="space-y-1">
-              <div className="text-xs font-black text-amber-200">
-                {spinning ? "Spinning the vibe..." : spunToday ? "Today's Spin Claimed" : "Tap Wheel to Spin"}
+              <div className="text-xs font-bold text-white">
+                {spinning ? "Checking in..." : spunToday ? "Daily Spin Complete" : "Daily Check-In Spin"}
               </div>
-              <div className="text-[11px] text-indigo-200 font-semibold tabular-nums">
+              <div className="text-[11px] text-slate-300 tabular-nums">
                 {vibeXp} XP • {xpProgressPct}/100 to Lv.{vibeLevel + 1}
               </div>
-              <div className="h-1.5 w-28 rounded-full bg-white/15 overflow-hidden">
+              <div className="h-1.5 w-28 rounded-full bg-slate-700 overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-fuchsia-400 via-amber-300 to-cyan-300 transition-all duration-300"
+                  className="h-full bg-teal-400 transition-all duration-300"
                   style={{ width: `${xpProgressPct}%` }}
                 />
               </div>
@@ -459,13 +442,12 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
         </div>
 
         {spinReward && (
-          <div className="rounded-2xl bg-gradient-to-r from-amber-400/20 via-fuchsia-500/20 to-cyan-400/20 border border-amber-300/40 px-4 py-2.5 text-xs font-extrabold text-amber-100 flex items-center justify-between">
-            <span>🎉 Perk Unlocked: {spinReward}</span>
-            <span className="text-[11px] text-cyan-200">+50 XP</span>
+          <div className="rounded-xl bg-teal-950/80 border border-teal-500/30 px-3.5 py-2 text-xs font-bold text-teal-200">
+            Daily check-in recorded: {spinReward}
           </div>
         )}
 
-        {/* Mood Selector Pills */}
+        {/* Mood Selector */}
         <div className="flex flex-wrap gap-2">
           {MOOD_OPTIONS.map((m) => {
             const active = m.id === selectedMoodId
@@ -474,10 +456,10 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
                 key={m.id}
                 type="button"
                 onClick={() => handleSelectMood(m.id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-all ${
+                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                   active
-                    ? `bg-gradient-to-r ${m.accent} text-white shadow-md scale-[1.02]`
-                    : "bg-white/10 text-indigo-100 hover:bg-white/20 border border-white/10"
+                    ? "bg-teal-500 text-slate-950"
+                    : "bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700"
                 }`}
               >
                 {m.label}
@@ -486,95 +468,87 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
           })}
         </div>
 
-        {/* Live Glowing Status Card Preview */}
-        <div className="rounded-2xl bg-gradient-to-r from-white/10 via-fuchsia-500/10 to-cyan-500/10 border border-white/20 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1 min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-fuchsia-400/25 border border-fuchsia-300/40 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-pink-200">
-                {currentMood.badge}
-              </span>
-              <span className="text-xs font-extrabold text-cyan-200">
-                {programCode} • Level {user.level || 100}
-              </span>
+        {/* Status Card Bar */}
+        <div className="rounded-xl bg-slate-800/75 border border-slate-700/80 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-0.5 min-w-0">
+            <div className="text-xs font-bold text-teal-200">
+              {currentMood.badge} • {programCode} Level {user.level || 100}
             </div>
-            <p className="text-sm font-bold text-white italic">&ldquo;{currentMood.quote}&rdquo;</p>
+            <p className="text-xs sm:text-sm text-slate-100">&ldquo;{currentMood.quote}&rdquo;</p>
           </div>
-
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={handleDownloadVibeCard}
-              className="rounded-xl bg-white hover:bg-pink-50 text-slate-950 px-3.5 py-2 text-xs font-black transition-colors"
+              className="rounded-lg bg-white hover:bg-slate-100 text-slate-900 px-3 py-2 text-xs font-bold transition-colors"
             >
-              Download Card
+              Download PNG
             </button>
             <a
               href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 hover:brightness-105 text-slate-950 px-3.5 py-2 text-xs font-black transition-all"
+              className="rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 px-3 py-2 text-xs font-bold transition-colors"
             >
-              Status Flex ↗
+              Share to WhatsApp ↗
             </a>
           </div>
         </div>
         <canvas ref={canvasRef} className="hidden" />
       </div>
 
-      {/* College Wars + Ward Shift & Allowance */}
+      {/* College Wars + Ward Roster & Allowance */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-indigo-200/80 bg-gradient-to-b from-indigo-50/70 to-white p-4 shadow-2xs space-y-2.5">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-2.5">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-black text-slate-900">🏆 College Wars</h3>
-            <span className="rounded-full bg-fuchsia-100 border border-fuchsia-200 px-2.5 py-0.5 text-[10px] font-black text-fuchsia-900">
-              Live Heat
+            <h3 className="text-sm font-extrabold text-slate-900">College Wars</h3>
+            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
+              Campus Standings
             </span>
           </div>
-          <div className="space-y-1.5">
+          <div className="divide-y divide-slate-100">
             {collegeBoard.map((row, idx) => (
               <div
                 key={row.name}
-                className={`rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs ${
-                  row.isUserSchool
-                    ? "bg-emerald-50 border border-emerald-200 font-extrabold text-emerald-950"
-                    : "bg-white border border-slate-100 text-slate-800"
+                className={`py-2 px-2 flex items-center justify-between gap-2 text-xs rounded-lg ${
+                  row.isUserSchool ? "bg-teal-50/70 font-extrabold text-teal-950" : "text-slate-800"
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-5 font-black text-fuchsia-700">#{idx + 1}</span>
-                  <span className="truncate font-bold">{row.name}</span>
+                  <span className="w-5 font-bold text-slate-500">#{idx + 1}</span>
+                  <span className="truncate font-semibold">{row.name}</span>
                 </div>
-                <span className="shrink-0 font-black tabular-nums text-slate-900">{row.points} ⚡</span>
+                <span className="shrink-0 font-bold tabular-nums text-slate-900">{row.points} pts</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-teal-200/80 bg-gradient-to-b from-teal-50/60 to-white p-4 shadow-2xs space-y-3">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-black text-slate-900">🏥 Ward Roster &amp; Allowance</h3>
-            <span className="text-[11px] font-bold text-teal-800">Tap day to switch</span>
+            <h3 className="text-sm font-extrabold text-slate-900">Ward Roster &amp; Allowance</h3>
+            <span className="text-[11px] font-semibold text-slate-500">Tap day to cycle</span>
           </div>
           <div className="grid grid-cols-7 gap-1 text-center">
             {DAYS_OF_WEEK.map((d) => {
               const sh = shifts[d] || "Off"
               const pill =
                 sh === "Night"
-                  ? "bg-indigo-600 text-white border-indigo-700"
+                  ? "bg-slate-900 text-white border-slate-900"
                   : sh === "Afternoon"
-                    ? "bg-amber-400 text-slate-950 border-amber-500"
+                    ? "bg-amber-50 text-amber-950 border-amber-200"
                     : sh === "Morning"
-                      ? "bg-emerald-500 text-slate-950 border-emerald-600"
-                      : "bg-slate-100 text-slate-600 border-slate-200"
+                      ? "bg-teal-50 text-teal-950 border-teal-200"
+                      : "bg-slate-50 text-slate-600 border-slate-200"
               return (
                 <button
                   key={d}
                   type="button"
                   onClick={() => cycleDayShift(d)}
-                  className={`rounded-xl border p-1.5 transition-transform active:scale-95 ${pill}`}
+                  className={`rounded-lg border p-1.5 transition-colors ${pill}`}
                 >
-                  <div className="text-[10px] font-black">{d}</div>
-                  <div className="text-[10px] font-bold truncate mt-0.5">{sh === "Afternoon" ? "Aft" : sh}</div>
+                  <div className="text-[10px] font-bold">{d}</div>
+                  <div className="text-[10px] font-semibold truncate mt-0.5">{sh === "Afternoon" ? "Aft" : sh}</div>
                 </button>
               )
             })}
@@ -588,7 +562,7 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
                 min="0"
                 value={allowanceBudget}
                 onChange={(e) => updateBudget(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-slate-900"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-900"
               />
             </label>
             <label className="block text-xs">
@@ -598,49 +572,48 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
                 min="0"
                 value={allowanceSpent}
                 onChange={(e) => updateSpent(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-slate-900"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-900"
               />
             </label>
           </div>
-          <div className="rounded-xl bg-slate-900 text-white px-3 py-2 text-xs flex items-center justify-between">
-            <span className="font-bold text-slate-300">Left in Pocket:</span>
-            <span className={`font-black tabular-nums ${remainingGHS < 0 ? "text-rose-400" : "text-emerald-300"}`}>
+          <div className="rounded-lg bg-slate-50 border border-slate-200/80 px-3 py-2 text-xs flex items-center justify-between">
+            <span className="font-semibold text-slate-600">Remaining Balance:</span>
+            <span className={`font-extrabold tabular-nums ${remainingGHS < 0 ? "text-rose-700" : "text-teal-800"}`}>
               GHS {remainingGHS.toFixed(2)}
             </span>
           </div>
         </div>
       </div>
 
-      {/* Confession & Ward Gist Dropper */}
+      {/* Post Confession / Ward Gist */}
       <form
         onSubmit={handleCreatePost}
         className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm sm:text-base font-black text-slate-900">
-            💬 Drop a Confession or Ward Gist
+          <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+            Share a Ward Gist or Confession
           </h3>
-          <label className="inline-flex items-center gap-2 text-xs font-extrabold text-slate-700 cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
             <input
               type="checkbox"
               checked={isAnonymous}
               onChange={(e) => setIsAnonymous(e.target.checked)}
-              className="rounded border-slate-300 text-fuchsia-600 focus:ring-fuchsia-500"
+              className="rounded border-slate-300 text-brand-700 focus:ring-brand-600"
             />
-            Anon Mode
+            Post Anonymously
           </label>
         </div>
 
-        {/* 1-Tap Starter Pills */}
         <div className="flex flex-wrap gap-1.5">
           {QUICK_STARTERS.map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => setNewBody(s)}
-              className="rounded-full bg-fuchsia-50 hover:bg-fuchsia-100 border border-fuchsia-200/80 px-2.5 py-1 text-[11px] font-bold text-fuchsia-950 text-left truncate max-w-full"
+              className="rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 text-left truncate max-w-full"
             >
-              + {s}
+              Use prompt: {s}
             </button>
           ))}
         </div>
@@ -651,9 +624,9 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
               key={c.key}
               type="button"
               onClick={() => setNewCategory(c.key)}
-              className={`rounded-full px-3 py-1 text-xs font-extrabold transition-colors ${
+              className={`rounded-lg px-3 py-1 text-xs font-bold transition-colors ${
                 newCategory === c.key
-                  ? "bg-slate-950 text-white"
+                  ? "bg-slate-900 text-white"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
@@ -667,24 +640,24 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
           maxLength={320}
           value={newBody}
           onChange={(e) => setNewBody(e.target.value)}
-          placeholder="What's the real gist from ward, lecture hall, or hostel today?"
-          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-fuchsia-500 focus:outline-none"
+          placeholder="Write a helpful note, clinical observation, or campus update..."
+          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
         />
 
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs text-slate-500">
             {feedbackMsg ? (
-              <span className="font-extrabold text-emerald-700">{feedbackMsg}</span>
+              <span className="font-bold text-teal-800">{feedbackMsg}</span>
             ) : (
-              `${newBody.length}/320 • +25 Vibe XP per drop`
+              `${newBody.length}/320 • Respectful community guidelines apply`
             )}
           </span>
           <button
             type="submit"
             disabled={submittingPost || newBody.trim().length < 6}
-            className="rounded-xl bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:brightness-110 disabled:opacity-50 px-4 py-2 text-xs sm:text-sm font-black text-white shadow-xs"
+            className="rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 px-4 py-2 text-xs sm:text-sm font-bold text-white transition-colors"
           >
-            {submittingPost ? "Dropping..." : "Drop Vibe 🚀"}
+            {submittingPost ? "Posting..." : "Publish Post"}
           </button>
         </div>
       </form>
@@ -696,8 +669,8 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
             <button
               type="button"
               onClick={() => setCategoryFilter("ALL")}
-              className={`rounded-full px-3 py-1 text-xs font-extrabold ${
-                categoryFilter === "ALL" ? "bg-fuchsia-600 text-white" : "bg-slate-100 text-slate-700"
+              className={`rounded-lg px-3 py-1 text-xs font-bold ${
+                categoryFilter === "ALL" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"
               }`}
             >
               All
@@ -707,8 +680,8 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
                 key={c.key}
                 type="button"
                 onClick={() => setCategoryFilter(c.key)}
-                className={`rounded-full px-3 py-1 text-xs font-extrabold ${
-                  categoryFilter === c.key ? "bg-fuchsia-600 text-white" : "bg-slate-100 text-slate-700"
+                className={`rounded-lg px-3 py-1 text-xs font-bold ${
+                  categoryFilter === c.key ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"
                 }`}
               >
                 {c.label}
@@ -716,33 +689,33 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
             ))}
           </div>
 
-          <div className="flex items-center gap-1 text-xs font-extrabold">
+          <div className="flex items-center gap-1 text-xs font-bold">
             <button
               type="button"
               onClick={() => setSortMode("recent")}
-              className={`rounded-full px-3 py-1 ${
-                sortMode === "recent" ? "bg-slate-950 text-white" : "text-slate-600 hover:bg-slate-100"
+              className={`rounded-lg px-3 py-1 ${
+                sortMode === "recent" ? "bg-teal-700 text-white" : "text-slate-600 hover:bg-slate-100"
               }`}
             >
-              Fresh
+              Recent
             </button>
             <button
               type="button"
               onClick={() => setSortMode("trending")}
-              className={`rounded-full px-3 py-1 ${
-                sortMode === "trending" ? "bg-slate-950 text-white" : "text-slate-600 hover:bg-slate-100"
+              className={`rounded-lg px-3 py-1 ${
+                sortMode === "trending" ? "bg-teal-700 text-white" : "text-slate-600 hover:bg-slate-100"
               }`}
             >
-              Hot 🔥
+              Top Reacted
             </button>
           </div>
         </div>
 
         {loading ? (
-          <div className="py-8 text-center text-sm text-slate-500">Loading campus vibe wall...</div>
+          <div className="py-8 text-center text-sm text-slate-500">Loading campus wall...</div>
         ) : posts.length === 0 ? (
           <div className="py-8 text-center text-sm text-slate-500">
-            Quiet ward right now—be the first to drop a vibe above!
+            No posts in this category yet.
           </div>
         ) : (
           <div className="divide-y divide-slate-100">
@@ -750,10 +723,10 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
               <div key={p.id} className="py-3.5 space-y-2">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-indigo-50 border border-indigo-200/70 px-2.5 py-0.5 font-extrabold text-indigo-950">
+                    <span className="rounded-md bg-slate-100 px-2.5 py-0.5 font-bold text-slate-800">
                       {p.author_label}
                     </span>
-                    <span className="rounded-full bg-fuchsia-50 border border-fuchsia-200/70 px-2.5 py-0.5 font-bold text-fuchsia-900">
+                    <span className="rounded-md bg-teal-50 px-2.5 py-0.5 font-semibold text-teal-900">
                       {p.category.replace("_", " ")}
                     </span>
                   </div>
@@ -767,34 +740,34 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
                   </button>
                 </div>
 
-                <p className="text-sm text-slate-900 font-medium leading-relaxed">{p.body}</p>
+                <p className="text-sm text-slate-900 leading-relaxed">{p.body}</p>
 
                 <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                   <button
                     type="button"
                     onClick={() => handleReact(p.id, "laugh")}
-                    className="rounded-full border border-amber-200/80 bg-amber-50/70 hover:bg-amber-100 px-3 py-1 text-xs font-extrabold text-slate-900 active:scale-95 transition-transform"
+                    className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800"
                   >
                     😂 {p.laugh_count}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleReact(p.id, "heart")}
-                    className="rounded-full border border-rose-200/80 bg-rose-50/70 hover:bg-rose-100 px-3 py-1 text-xs font-extrabold text-slate-900 active:scale-95 transition-transform"
+                    className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800"
                   >
                     ❤️ {p.heart_count}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleReact(p.id, "pray")}
-                    className="rounded-full border border-indigo-200/80 bg-indigo-50/70 hover:bg-indigo-100 px-3 py-1 text-xs font-extrabold text-slate-900 active:scale-95 transition-transform"
+                    className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800"
                   >
                     🙏 {p.pray_count}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleReact(p.id, "fire")}
-                    className="rounded-full border border-orange-200/80 bg-orange-50/70 hover:bg-orange-100 px-3 py-1 text-xs font-extrabold text-slate-900 active:scale-95 transition-transform"
+                    className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800"
                   >
                     🔥 {p.fire_count}
                   </button>
