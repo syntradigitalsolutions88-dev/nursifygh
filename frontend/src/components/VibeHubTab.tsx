@@ -401,14 +401,29 @@ export default function VibeHubTab({
 
   return (
     <div className="space-y-4">
-      {/* Dedicated Vibe Hub Workspace Switcher */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-2 shadow-2xs flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap gap-1.5">
+      {/* Clean, Easy-to-Navigate Vibe Hub Sub-Bar */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-2xs space-y-2">
+        <div className="flex items-center justify-between gap-2 px-1">
+          <div className="text-xs font-extrabold text-slate-900">
+            Student Vibe Space • <span className="text-teal-700">Level {vibeLevel} ({vibeXp} XP)</span>
+          </div>
+          {onJumpToCourses && (
+            <button
+              type="button"
+              onClick={onJumpToCourses}
+              className="rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 px-2.5 py-1 text-xs font-extrabold text-teal-950"
+            >
+              Courses →
+            </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
           {[
             { id: "hub", label: "Check-In & Card" },
             { id: "wall", label: `Campus Wall (${posts.length})` },
             { id: "wars", label: "College Wars" },
-            { id: "roster", label: "Shift & Allowance" },
+            { id: "roster", label: "Shift & Budget" },
           ].map((item) => {
             const active = section === item.id
             return (
@@ -416,8 +431,8 @@ export default function VibeHubTab({
                 key={item.id}
                 type="button"
                 onClick={() => setSection(item.id as VibeSection)}
-                className={`rounded-xl px-3 py-2 text-xs font-extrabold transition-colors ${
-                  active ? "bg-slate-900 text-white" : "text-slate-700 hover:bg-slate-100"
+                className={`rounded-xl py-2 px-2.5 text-xs font-extrabold transition-colors ${
+                  active ? "bg-slate-900 text-white" : "bg-slate-50 text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {item.label}
@@ -425,33 +440,23 @@ export default function VibeHubTab({
             )
           })}
         </div>
-
-        {onJumpToCourses && (
-          <button
-            type="button"
-            onClick={onJumpToCourses}
-            className="rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 px-3 py-2 text-xs font-extrabold text-teal-950"
-          >
-            Go to Courses →
-          </button>
-        )}
       </div>
 
-      {/* Space 1: Daily Check-In Spin, Student Illustration & Status Card */}
+      {/* Space 1: Daily Check-In Spin, Campus Artwork & Status Card */}
       {section === "hub" && (
         <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5 text-white shadow-2xs space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            <div className="md:col-span-7 space-y-2">
+            <div className="md:col-span-7 space-y-2.5">
               <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 border border-teal-400/25 px-2.5 py-0.5 text-[11px] font-bold text-teal-200">
-                <span>Student Vibe Space</span>
+                <span>Daily Check-In</span>
                 <span>•</span>
-                <span>Level {vibeLevel}</span>
+                <span>{formatProgramLabel(user.program || "GENERAL")}</span>
               </div>
               <h2 className="text-lg sm:text-xl font-extrabold text-white">
-                Campus Check-In &amp; Status Card
+                Check In, Pick Your Mood &amp; Share Your Status Card
               </h2>
               <p className="text-xs sm:text-sm text-slate-300">
-                {formatProgramLabel(user.program || "GENERAL")} • Daily check-in spin, mood card for WhatsApp Status, and campus community tools.
+                Spin once a day for XP, customize your clinical mood quote, and save or share your status card in one tap.
               </p>
 
               <div className="flex items-center gap-3 rounded-xl bg-slate-800/90 border border-slate-700 px-3 py-2.5 w-fit">
