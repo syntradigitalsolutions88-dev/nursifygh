@@ -14,6 +14,7 @@ import StudyPlannerPage from "./pages/StudyPlannerPage"
 import CbtSimulatorPage from "./pages/CbtSimulatorPage"
 import TheoryPracticalPage from "./pages/TheoryPracticalPage"
 import AiTutorPage from "./pages/AiTutorPage"
+import VibeHubPage from "./pages/VibeHubPage"
 import StudyPackPage from "./pages/StudyPackPage"
 import AssignmentStudioPage from "./pages/AssignmentStudioPage"
 import AppContactPage from "./pages/AppContactPage"
@@ -130,6 +131,12 @@ export default function App() {
             <PaywallGate feature="AI Nursing Tutor" description="Clinical reasoning coaching, NANDA care plan guidance, and exam explanations.">
               <AiTutorPage />
             </PaywallGate>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/vibe-hub" element={
+          <ProtectedRoute>
+            <VibeHubPage />
           </ProtectedRoute>
         } />
 
