@@ -677,9 +677,10 @@ export default function DashboardPage() {
                                 <div className="flex items-center justify-between gap-2">
                                     <div className="h-11 w-11 rounded-xl bg-teal-50 border border-teal-200/80 p-1.5 flex items-center justify-center shrink-0">
                                         <img
-                                            src="/images/features/courses.svg"
+                                            src="/images/features/ward-audio.jpg"
+                                            onError={(e) => { e.currentTarget.src = "/images/features/courses.svg" }}
                                             alt="Ward Walk Audio"
-                                            className="h-full w-full object-contain"
+                                            className="h-full w-full object-cover rounded-lg"
                                         />
                                     </div>
                                     {offlineCount > 0 && (
@@ -933,6 +934,53 @@ export default function DashboardPage() {
                                 </Link>
                             </div>
                         )}
+
+                        <div
+                            onClick={() => navigate("/assignments")}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") navigate("/assignments")
+                            }}
+                            className="group cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-2xs hover:border-teal-400 transition-all grid grid-cols-1 sm:grid-cols-12"
+                        >
+                            <div className="sm:col-span-5 relative h-36 sm:h-full min-h-[132px] overflow-hidden bg-slate-100">
+                                <img
+                                    src="/images/features/assignment-studio.jpg"
+                                    onError={(e) => {
+                                        const img = e.currentTarget
+                                        if (!img.dataset.fallback) {
+                                            img.dataset.fallback = "1"
+                                            img.src = "/images/features/careplans.svg"
+                                            img.className = "h-full w-full object-contain p-5"
+                                        }
+                                    }}
+                                    alt="Students preparing formatted academic assignments"
+                                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                />
+                                <span className="absolute top-2.5 left-2.5 rounded-full bg-white/90 backdrop-blur-xs border border-slate-200 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-800">
+                                    Academic Studio
+                                </span>
+                            </div>
+                            <div className="sm:col-span-7 p-4 flex flex-col justify-between gap-3">
+                                <div className="space-y-1">
+                                    <div className="text-base sm:text-lg font-black tracking-tight text-slate-900">
+                                        Assignment &amp; Academic Studio
+                                    </div>
+                                    <p className="text-xs text-slate-600 leading-relaxed">
+                                        Generate print-ready term papers, NANDA care plans, and clinical case studies formatted to your school&apos;s exact cover page standards.
+                                    </p>
+                                </div>
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="text-[11px] font-bold text-teal-700">
+                                        DOCX • APA / Harvard • Cover Page
+                                    </span>
+                                    <span className="rounded-xl bg-teal-600 group-hover:bg-teal-700 text-white font-black text-xs px-3.5 py-2 transition-colors">
+                                        Open Studio →
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
 
                         <div
                             onClick={() => navigate("/vibe-hub")}

@@ -96,6 +96,21 @@ export default function WardWalkAudioPlayer() {
     }
 
     return (
+    <div className="space-y-3">
+      <div className="relative h-28 sm:h-36 w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-900">
+        <img
+          src="/images/features/ward-audio.jpg"
+          onError={(e) => { e.currentTarget.style.display = "none" }}
+          alt="Student listening to Ward Walk Audio on campus"
+          className="h-full w-full object-cover opacity-85"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/40 to-transparent flex items-end p-3.5">
+          <div>
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-300">Hands-Free Revision</span>
+            <p className="text-sm sm:text-base font-black text-white">Ward Walk Audio Player</p>
+          </div>
+        </div>
+      </div>
         <section className="rounded-2xl border border-border bg-white p-5 sm:p-6 shadow-sm space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -178,5 +193,6 @@ export default function WardWalkAudioPlayer() {
                 <p className="text-sm text-gray-700 leading-relaxed">{currentTrack.script}</p>
             </div>
         </section>
-    )
+      </div>
+  )
 }
