@@ -584,24 +584,24 @@ export default function DashboardPage() {
                             to="/study-pack"
                             className="block rounded-2xl border border-teal-200/90 bg-gradient-to-r from-emerald-950 via-teal-900 to-slate-900 p-4 sm:p-5 text-white shadow-sm hover:shadow-md transition-all"
                         >
-                            <div className="flex items-center justify-between gap-3.5">
-                                <div className="flex items-center gap-3.5 min-w-0">
-                                    <div className="h-16 w-24 sm:h-20 sm:w-32 rounded-xl border border-emerald-400/30 overflow-hidden shrink-0 bg-slate-900">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 min-w-0 flex-1">
+                                    <div className="w-full sm:w-36 h-36 sm:h-24 rounded-xl border border-emerald-400/30 overflow-hidden shrink-0 bg-slate-900">
                                         <img
                                             src="/images/features/snap-study-notes.jpg"
                                     onError={(e) => { const img = e.currentTarget; if (!img.dataset.fb) { img.dataset.fb = "1"; img.src = "/images/features/snap-study-pack.svg"; } }}
                                             alt="Snap to Study Pack"
-                                            className="h-full w-full object-contain rounded-xl"
+                                            className="h-full w-full object-cover object-center rounded-xl"
                                         />
                                     </div>
-                                    <div className="space-y-1 min-w-0">
-                                        <span className="inline-flex items-center rounded-full bg-emerald-400/20 border border-emerald-300/35 px-2.5 py-0.5 text-xs font-bold text-emerald-200">
+                                    <div className="space-y-1.5 min-w-0 flex-1">
+                                        <span className="inline-flex items-center rounded-full bg-emerald-400/20 border border-emerald-300/35 px-2.5 py-0.5 text-[11px] sm:text-xs font-bold text-emerald-200">
                                             Snap to Study Pack • Vision &amp; Doc AI
                                         </span>
                                         <h2 className="text-base sm:text-lg font-extrabold text-white leading-snug">
                                             Snap Any Handout → Notes, PDF, Slides &amp; MCQs
                                         </h2>
-                                        <p className="text-sm text-teal-100/90">
+                                        <p className="text-xs sm:text-sm text-teal-100/90 leading-relaxed">
                                             Upload a photo, PDF, or Word handout to generate structured notes, slides, audio, and 20 practice MCQs.
                                         </p>
                                     </div>
