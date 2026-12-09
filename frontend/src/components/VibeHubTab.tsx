@@ -662,21 +662,21 @@ export default function VibeHubTab({
               <div className="text-sm sm:text-base font-black tracking-tight text-white truncate">
                 Nursify Vibe Hub
               </div>
-              <div className="text-[11px] text-teal-200 font-semibold truncate">
+              <div className="text-[11px] text-slate-200 font-semibold truncate">
                 {programCode} • Level {user.level || 100} • Lv.{vibeLevel} ({vibeXp} XP)
               </div>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className="rounded-full bg-teal-500/15 border border-teal-400/25 px-2.5 py-1 text-[11px] font-bold text-teal-200">
+            <span className="rounded-full bg-slate-1000/15 border border-teal-400/25 px-2.5 py-1 text-[11px] font-bold text-slate-200">
               {spunToday ? "Spin Done ✓" : "Spin Ready"}
             </span>
             {onJumpToCourses && (
               <button
                 type="button"
                 onClick={onJumpToCourses}
-                className="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-slate-950 px-3 py-1.5 text-xs font-extrabold transition-colors"
+                className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-slate-950 px-3 py-1.5 text-xs font-extrabold transition-colors"
               >
                 Courses →
               </button>
@@ -685,7 +685,7 @@ export default function VibeHubTab({
         </div>
 
                   <div className="flex flex-wrap items-center gap-1.5">
-            <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-[11px] font-extrabold text-teal-200 tabular-nums">
+            <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-[11px] font-extrabold text-slate-200 tabular-nums">
               {studyCountdownLabel}
             </span>
             {(["emerald", "indigo", "amber"] as const).map((th) => {
@@ -708,7 +708,7 @@ export default function VibeHubTab({
           </div>
 
                     <div className="flex flex-wrap items-center gap-1.5">
-              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-[11px] font-extrabold text-teal-200 tabular-nums">
+              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-[11px] font-extrabold text-slate-200 tabular-nums">
                 {studyCountdownLabel}
               </span>
               {(["emerald", "indigo", "amber"] as const).map((th) => {
@@ -772,7 +772,7 @@ export default function VibeHubTab({
             <div className="rounded-2xl border border-slate-800 bg-slate-950 p-5 text-white shadow-2xs space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-300">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
                     Deep Study Lock-In • +50 XP
                   </span>
                   <h3 className="text-base sm:text-lg font-black text-white">
@@ -802,7 +802,7 @@ export default function VibeHubTab({
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-slate-900/90 py-6 text-center space-y-1">
-                <div className="text-4xl sm:text-5xl font-black tracking-tight tabular-nums text-teal-300">
+                <div className="text-4xl sm:text-5xl font-black tracking-tight tabular-nums text-emerald-300">
                   {mins}:{secs}
                 </div>
                 <p className="text-xs text-slate-400">
@@ -814,7 +814,7 @@ export default function VibeHubTab({
                 <button
                   type="button"
                   onClick={() => setFocusRunning((r) => !r)}
-                  className="flex-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-slate-950 font-black text-xs sm:text-sm py-2.5 transition-colors"
+                  className="flex-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-slate-950 font-black text-xs sm:text-sm py-2.5 transition-colors"
                 >
                   {focusRunning ? "Pause Timer" : "Start Focus Session"}
                 </button>
@@ -865,7 +865,7 @@ export default function VibeHubTab({
                       onClick={() => setSoundTrack(track.id as "none" | "rain" | "pad" | "breeze")}
                       className={`text-left rounded-xl border p-3 transition-all ${
                         active
-                          ? "border-teal-500 bg-teal-50 text-teal-950"
+                          ? "border-emerald-700 bg-slate-100 text-teal-950"
                           : "border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800"
                       }`}
                     >
@@ -885,7 +885,7 @@ export default function VibeHubTab({
         <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5 text-white shadow-2xs space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             <div className="md:col-span-7 space-y-2.5">
-              <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 border border-teal-400/25 px-2.5 py-0.5 text-[11px] font-bold text-teal-200">
+              <div className="inline-flex items-center gap-2 rounded-full bg-slate-1000/15 border border-teal-400/25 px-2.5 py-0.5 text-[11px] font-bold text-slate-200">
                 <span>Daily Check-In</span>
                 <span>•</span>
                 <span>{formatProgramLabel(user.program || "GENERAL")}</span>
@@ -906,8 +906,8 @@ export default function VibeHubTab({
                   style={{ transform: `rotate(${spinAngle}deg)`, transition: "transform 500ms ease-out" }}
                   className={`h-11 w-11 shrink-0 rounded-full border-2 flex items-center justify-center text-base font-bold ${
                     spunToday
-                      ? "border-teal-500/40 bg-teal-950 text-teal-300 cursor-default"
-                      : "border-teal-300 bg-teal-500 text-slate-950 hover:bg-teal-400 cursor-pointer"
+                      ? "border-emerald-700/40 bg-teal-950 text-emerald-300 cursor-default"
+                      : "border-slate-300 bg-slate-1000 text-slate-950 hover:bg-teal-400 cursor-pointer"
                   }`}
                 >
                   {spunToday ? "✓" : "↻"}
@@ -939,7 +939,7 @@ export default function VibeHubTab({
           </div>
 
           {spinReward && (
-            <div className="rounded-xl bg-teal-950/80 border border-teal-500/30 px-3.5 py-2 text-xs font-bold text-teal-200">
+            <div className="rounded-xl bg-teal-950/80 border border-emerald-700/30 px-3.5 py-2 text-xs font-bold text-slate-200">
               Daily check-in recorded: {spinReward}
             </div>
           )}
@@ -955,7 +955,7 @@ export default function VibeHubTab({
                   onClick={() => handleSelectMood(m.id)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                     active
-                      ? "bg-teal-500 text-slate-950"
+                      ? "bg-slate-1000 text-slate-950"
                       : "bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700"
                   }`}
                 >
@@ -968,7 +968,7 @@ export default function VibeHubTab({
           {/* Status Card Bar */}
           <div className="rounded-xl bg-slate-800/75 border border-slate-700/80 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5 min-w-0">
-              <div className="text-xs font-bold text-teal-200">
+              <div className="text-xs font-bold text-slate-200">
                 {currentMood.badge} • {programCode} Level {user.level || 100}
               </div>
               <p className="text-xs sm:text-sm text-slate-100">&ldquo;{currentMood.quote}&rdquo;</p>
@@ -985,7 +985,7 @@ export default function VibeHubTab({
                 href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-teal-500 hover:bg-emerald-600 text-white px-3 py-2 text-xs font-bold transition-colors"
+                className="rounded-lg bg-slate-1000 hover:bg-emerald-600 text-white px-3 py-2 text-xs font-bold transition-colors"
               >
                 Share to WhatsApp ↗
               </a>
@@ -1021,7 +1021,7 @@ export default function VibeHubTab({
                 setFeedbackMsg("Tertiary Vibe Tag copied!")
                 setTimeout(() => setSquadCopied(false), 2000)
               }}
-              className="rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-slate-950 font-black text-xs px-3 py-1.5 transition-colors"
+              className="rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-slate-950 font-black text-xs px-3 py-1.5 transition-colors"
             >
               {squadCopied ? "Copied Tag ✓" : "Copy Vibe Tag"}
             </button>
@@ -1047,7 +1047,7 @@ export default function VibeHubTab({
                 <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div>
-                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
+                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
                         Tertiary Student Debate • +15 XP
                       </span>
                       <h3 className="text-sm sm:text-base font-black text-slate-900">
@@ -1078,13 +1078,13 @@ export default function VibeHubTab({
                       }}
                       className={`text-left rounded-xl border p-3 text-xs font-bold transition-colors ${
                         wyrChoice === "A"
-                          ? "border-teal-500 bg-teal-50 text-teal-950"
+                          ? "border-emerald-700 bg-slate-100 text-teal-950"
                           : "border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800"
                       }`}
                     >
                       <div>{item.a}</div>
                       {wyrChoice && (
-                        <div className="mt-1.5 text-[11px] font-black text-teal-700">{item.pctA}% of students</div>
+                        <div className="mt-1.5 text-[11px] font-black text-slate-700">{item.pctA}% of students</div>
                       )}
                     </button>
                     <button
@@ -1134,7 +1134,7 @@ export default function VibeHubTab({
                     {tq.options.map((opt, idx) => {
                       const picked = triviaPicked === idx
                       const right = idx === tq.answerIdx
-                      let cls = "border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-teal-300 text-slate-800"
+                      let cls = "border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 text-slate-800"
                       if (triviaPicked !== null) {
                         if (right) cls = "border-emerald-500 bg-emerald-50 text-emerald-950"
                         else if (picked) cls = "border-rose-400 bg-rose-50 text-rose-950"
@@ -1172,7 +1172,7 @@ export default function VibeHubTab({
                           setTriviaPicked(null)
                           setTriviaIdx((i) => i + 1)
                         }}
-                        className="rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-slate-950 font-black px-3 py-1.5 text-xs shrink-0"
+                        className="rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-slate-950 font-black px-3 py-1.5 text-xs shrink-0"
                       >
                         Next Trivia →
                       </button>
@@ -1343,7 +1343,7 @@ export default function VibeHubTab({
                         <span className="rounded-md bg-slate-100 px-2.5 py-0.5 font-bold text-slate-800">
                           {p.author_label}
                         </span>
-                        <span className="rounded-md bg-teal-50 px-2.5 py-0.5 font-semibold text-teal-900">
+                        <span className="rounded-md bg-slate-100 px-2.5 py-0.5 font-semibold text-teal-900">
                           {p.category.replace("_", " ")}
                         </span>
                       </div>
@@ -1411,9 +1411,9 @@ export default function VibeHubTab({
       {/* Space 3: Inter-School College Wars & Campus Pulse */}
       {section === "wars" && (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-teal-500/30 bg-gradient-to-r from-slate-900 to-teal-950 p-4 text-white flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-2xl border border-emerald-700/30 bg-gradient-to-r from-slate-900 to-teal-950 p-4 text-white flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-teal-300">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
                 Inter-School Pride Boost
               </div>
               <div className="text-sm sm:text-base font-black">
@@ -1434,7 +1434,7 @@ export default function VibeHubTab({
                 setVibeXp((xp) => xp + 15)
                 setFeedbackMsg(`Rallied ${user.institution || "your college"}! +15 Vibe XP`)
               }}
-              className="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white disabled:opacity-60 text-slate-950 font-black text-xs px-4 py-2.5 transition-colors"
+              className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-60 text-slate-950 font-black text-xs px-4 py-2.5 transition-colors"
             >
               {schoolRallied ? "School Rallied ✓" : "Rally My School (+15 XP)"}
             </button>
@@ -1475,7 +1475,7 @@ export default function VibeHubTab({
               <div
                 key={row.name}
                 className={`py-2.5 px-2.5 flex items-center justify-between gap-2 text-xs rounded-lg ${
-                  row.isUserSchool ? "bg-teal-50/70 font-extrabold text-teal-950" : "text-slate-800"
+                  row.isUserSchool ? "bg-slate-100/70 font-extrabold text-teal-950" : "text-slate-800"
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -1507,7 +1507,7 @@ export default function VibeHubTab({
                   : sh === "Afternoon"
                     ? "bg-amber-50 text-amber-950 border-amber-200"
                     : sh === "Morning"
-                      ? "bg-teal-50 text-teal-950 border-teal-200"
+                      ? "bg-slate-100 text-teal-950 border-teal-200"
                       : "bg-slate-50 text-slate-600 border-slate-200"
               return (
                 <button
@@ -1633,7 +1633,7 @@ function VibeGamesPanel({
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="text-sm sm:text-base font-extrabold text-slate-900">Myth or Fact Quick Check</h3>
-          <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-bold text-teal-900">+25 XP</span>
+          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-teal-900">+25 XP</span>
         </div>
         <p className="text-sm font-semibold text-slate-900 leading-relaxed">{currentMyth.claim}</p>
         <div className="flex flex-wrap gap-2">
@@ -1653,7 +1653,7 @@ function VibeGamesPanel({
           </button>
         </div>
         {revealed && (
-          <div className="rounded-xl bg-teal-50/80 border border-teal-200/80 p-3 text-xs text-slate-800 leading-relaxed">
+          <div className="rounded-xl bg-slate-100/80 border border-teal-200/80 p-3 text-xs text-slate-800 leading-relaxed">
             <span className="font-extrabold text-teal-950">{currentMyth.answer}: </span>
             {currentMyth.detail}
           </div>
@@ -1680,12 +1680,12 @@ function VibeGamesPanel({
                 onClick={() => handleVote(opt)}
                 className={`w-full text-left rounded-xl border px-3 py-2 text-xs font-bold transition-colors flex items-center justify-between ${
                   picked
-                    ? "bg-teal-50 border-teal-400 text-teal-950"
+                    ? "bg-slate-100 border-teal-400 text-teal-950"
                     : "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800"
                 }`}
               >
                 <span>{opt}</span>
-                {picked && <span className="text-teal-700 font-extrabold">Voted ✓</span>}
+                {picked && <span className="text-slate-700 font-extrabold">Voted ✓</span>}
               </button>
             )
           })}
