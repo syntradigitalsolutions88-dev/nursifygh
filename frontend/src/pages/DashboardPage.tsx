@@ -16,6 +16,7 @@ import { loadFlashcardDeck } from "../utils/flashcardDeck"
 import { listOfflinePacks } from "../utils/offlineExamPack"
 import HomeBlitzCard from "../components/HomeBlitzCard"
 import VibeHubTab from "../components/VibeHubTab"
+import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
 
 type DashboardTab = "overview" | "courses" | "recall" | "studio" | "vibe"
 
@@ -979,6 +980,8 @@ export default function DashboardPage() {
                             </div>
                         )}
 
+                        <WhatsAppCommunityBanner compact showWelcomeModal />
+
                     </div>
                 )}
 
@@ -1136,6 +1139,7 @@ export default function DashboardPage() {
                         user={user}
                         programCode={getProgramCode(user.program || "")}
                         formatProgramLabel={formatProgram}
+                        onJumpToCourses={() => setActiveTab("courses")}
                     />
                 )}
             </div>

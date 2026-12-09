@@ -30,7 +30,10 @@ interface VibeHubTabProps {
   }
   programCode: string
   formatProgramLabel: (prog: string) => string
+  onJumpToCourses?: () => void
 }
+
+type VibeSection = "hub" | "wall" | "wars" | "roster"
 
 const MOOD_OPTIONS = [
   {
@@ -90,7 +93,13 @@ const RIVAL_COLLEGES = [
   { name: "Cape Coast Nursing & Midwifery", baseScore: 745 },
 ]
 
-export default function VibeHubTab({ user, programCode, formatProgramLabel }: VibeHubTabProps) {
+export default function VibeHubTab({
+  user,
+  programCode,
+  formatProgramLabel,
+  onJumpToCourses,
+}: VibeHubTabProps) {
+  const [section, setSection] = useState<VibeSection>("hub")
   const [posts, setPosts] = useState<VibePostItem[]>([])
   const [loading, setLoading] = useState<boolean>(true)
   const [sortMode, setSortMode] = useState<"recent" | "trending">("recent")
@@ -392,129 +401,374 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
 
   return (
     <div className="space-y-4">
-      {/* Top Calm Slate/Teal Hub Header + Daily Check-In Spin + Status Card */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5 text-white shadow-2xs space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 border border-teal-400/25 px-2.5 py-0.5 text-[11px] font-bold text-teal-200">
-              <span>Vibe Hub</span>
-              <span>•</span>
-              <span>Level {vibeLevel}</span>
-            </div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-white">
-              Campus Check-In, Status Card &amp; Student Wall
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300">
-              {formatProgramLabel(user.program || "GENERAL")} • Clean daily check-in, shift/allowance tracking, and campus notes.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-xl bg-slate-800/90 border border-slate-700 px-3 py-2.5">
-            <button
-              type="button"
-              disabled={spunToday || spinning}
-              onClick={handleDailySpin}
-              aria-label="Daily Check-In Spin"
-              style={{ transform: `rotate(${spinAngle}deg)`, transition: "transform 500ms ease-out" }}
-              className={`h-11 w-11 shrink-0 rounded-full border-2 flex items-center justify-center text-base font-bold ${
-                spunToday
-                  ? "border-teal-500/40 bg-teal-950 text-teal-300 cursor-default"
-                  : "border-teal-300 bg-teal-500 text-slate-950 hover:bg-teal-400 cursor-pointer"
-              }`}
-            >
-              {spunToday ? "✓" : "↻"}
-            </button>
-            <div className="space-y-1">
-              <div className="text-xs font-bold text-white">
-                {spinning ? "Checking in..." : spunToday ? "Daily Spin Complete" : "Daily Check-In Spin"}
-              </div>
-              <div className="text-[11px] text-slate-300 tabular-nums">
-                {vibeXp} XP • {xpProgressPct}/100 to Lv.{vibeLevel + 1}
-              </div>
-              <div className="h-1.5 w-28 rounded-full bg-slate-700 overflow-hidden">
-                <div
-                  className="h-full bg-teal-400 transition-all duration-300"
-                  style={{ width: `${xpProgressPct}%` }}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {spinReward && (
-          <div className="rounded-xl bg-teal-950/80 border border-teal-500/30 px-3.5 py-2 text-xs font-bold text-teal-200">
-            Daily check-in recorded: {spinReward}
-          </div>
-        )}
-
-        {/* Mood Selector */}
-        <div className="flex flex-wrap gap-2">
-          {MOOD_OPTIONS.map((m) => {
-            const active = m.id === selectedMoodId
+      {/* Dedicated Vibe Hub Workspace Switcher */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-2 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-1.5">
+          {[
+            { id: "hub", label: "Check-In & Card" },
+            { id: "wall", label: `Campus Wall (${posts.length})` },
+            { id: "wars", label: "College Wars" },
+            { id: "roster", label: "Shift & Allowance" },
+          ].map((item) => {
+            const active = section === item.id
             return (
               <button
-                key={m.id}
+                key={item.id}
                 type="button"
-                onClick={() => handleSelectMood(m.id)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
-                  active
-                    ? "bg-teal-500 text-slate-950"
-                    : "bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700"
+                onClick={() => setSection(item.id as VibeSection)}
+                className={`rounded-xl px-3 py-2 text-xs font-extrabold transition-colors ${
+                  active ? "bg-slate-900 text-white" : "text-slate-700 hover:bg-slate-100"
                 }`}
               >
-                {m.label}
+                {item.label}
               </button>
             )
           })}
         </div>
 
-        {/* Status Card Bar */}
-        <div className="rounded-xl bg-slate-800/75 border border-slate-700/80 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-0.5 min-w-0">
-            <div className="text-xs font-bold text-teal-200">
-              {currentMood.badge} • {programCode} Level {user.level || 100}
-            </div>
-            <p className="text-xs sm:text-sm text-slate-100">&ldquo;{currentMood.quote}&rdquo;</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={handleDownloadVibeCard}
-              className="rounded-lg bg-white hover:bg-slate-100 text-slate-900 px-3 py-2 text-xs font-bold transition-colors"
-            >
-              Download PNG
-            </button>
-            <a
-              href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 px-3 py-2 text-xs font-bold transition-colors"
-            >
-              Share to WhatsApp ↗
-            </a>
-          </div>
-        </div>
-        <canvas ref={canvasRef} className="hidden" />
+        {onJumpToCourses && (
+          <button
+            type="button"
+            onClick={onJumpToCourses}
+            className="rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 px-3 py-2 text-xs font-extrabold text-teal-950"
+          >
+            Go to Courses →
+          </button>
+        )}
       </div>
 
-      {/* College Wars + Ward Roster & Allowance */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      {/* Space 1: Daily Check-In Spin, Student Illustration & Status Card */}
+      {section === "hub" && (
+        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5 text-white shadow-2xs space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div className="md:col-span-7 space-y-2">
+              <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 border border-teal-400/25 px-2.5 py-0.5 text-[11px] font-bold text-teal-200">
+                <span>Student Vibe Space</span>
+                <span>•</span>
+                <span>Level {vibeLevel}</span>
+              </div>
+              <h2 className="text-lg sm:text-xl font-extrabold text-white">
+                Campus Check-In &amp; Status Card
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-300">
+                {formatProgramLabel(user.program || "GENERAL")} • Daily check-in spin, mood card for WhatsApp Status, and campus community tools.
+              </p>
+
+              <div className="flex items-center gap-3 rounded-xl bg-slate-800/90 border border-slate-700 px-3 py-2.5 w-fit">
+                <button
+                  type="button"
+                  disabled={spunToday || spinning}
+                  onClick={handleDailySpin}
+                  aria-label="Daily Check-In Spin"
+                  style={{ transform: `rotate(${spinAngle}deg)`, transition: "transform 500ms ease-out" }}
+                  className={`h-11 w-11 shrink-0 rounded-full border-2 flex items-center justify-center text-base font-bold ${
+                    spunToday
+                      ? "border-teal-500/40 bg-teal-950 text-teal-300 cursor-default"
+                      : "border-teal-300 bg-teal-500 text-slate-950 hover:bg-teal-400 cursor-pointer"
+                  }`}
+                >
+                  {spunToday ? "✓" : "↻"}
+                </button>
+                <div className="space-y-1">
+                  <div className="text-xs font-bold text-white">
+                    {spinning ? "Checking in..." : spunToday ? "Daily Spin Complete" : "Daily Check-In Spin"}
+                  </div>
+                  <div className="text-[11px] text-slate-300 tabular-nums">
+                    {vibeXp} XP • {xpProgressPct}/100 to Lv.{vibeLevel + 1}
+                  </div>
+                  <div className="h-1.5 w-28 rounded-full bg-slate-700 overflow-hidden">
+                    <div
+                      className="h-full bg-teal-400 transition-all duration-300"
+                      style={{ width: `${xpProgressPct}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="md:col-span-5">
+              <img
+                src="/images/vibe/student-vibe.svg"
+                alt="Nursing student in clinical scrubs with stethoscope and study card"
+                className="w-full h-40 sm:h-44 object-cover rounded-xl border border-slate-700/80"
+              />
+            </div>
+          </div>
+
+          {spinReward && (
+            <div className="rounded-xl bg-teal-950/80 border border-teal-500/30 px-3.5 py-2 text-xs font-bold text-teal-200">
+              Daily check-in recorded: {spinReward}
+            </div>
+          )}
+
+          {/* Mood Selector */}
+          <div className="flex flex-wrap gap-2">
+            {MOOD_OPTIONS.map((m) => {
+              const active = m.id === selectedMoodId
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => handleSelectMood(m.id)}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                    active
+                      ? "bg-teal-500 text-slate-950"
+                      : "bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700"
+                  }`}
+                >
+                  {m.label}
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Status Card Bar */}
+          <div className="rounded-xl bg-slate-800/75 border border-slate-700/80 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-0.5 min-w-0">
+              <div className="text-xs font-bold text-teal-200">
+                {currentMood.badge} • {programCode} Level {user.level || 100}
+              </div>
+              <p className="text-xs sm:text-sm text-slate-100">&ldquo;{currentMood.quote}&rdquo;</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleDownloadVibeCard}
+                className="rounded-lg bg-white hover:bg-slate-100 text-slate-900 px-3 py-2 text-xs font-bold transition-colors"
+              >
+                Download PNG
+              </button>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 px-3 py-2 text-xs font-bold transition-colors"
+              >
+                Share to WhatsApp ↗
+              </a>
+            </div>
+          </div>
+          <canvas ref={canvasRef} className="hidden" />
+        </div>
+      )}
+
+      {/* Space 2: Campus Confessions & Ward Gist Wall */}
+      {section === "wall" && (
+        <div className="space-y-4">
+          <form
+            onSubmit={handleCreatePost}
+            className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+                Share a Ward Gist or Confession
+              </h3>
+              <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={isAnonymous}
+                  onChange={(e) => setIsAnonymous(e.target.checked)}
+                  className="rounded border-slate-300 text-brand-700 focus:ring-brand-600"
+                />
+                Post Anonymously
+              </label>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {QUICK_STARTERS.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => setNewBody(s)}
+                  className="rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 text-left truncate max-w-full"
+                >
+                  Use prompt: {s}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {CATEGORIES.map((c) => (
+                <button
+                  key={c.key}
+                  type="button"
+                  onClick={() => setNewCategory(c.key)}
+                  className={`rounded-lg px-3 py-1 text-xs font-bold transition-colors ${
+                    newCategory === c.key
+                      ? "bg-slate-900 text-white"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+
+            <textarea
+              rows={2}
+              maxLength={320}
+              value={newBody}
+              onChange={(e) => setNewBody(e.target.value)}
+              placeholder="Write a helpful note, clinical observation, or campus update..."
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+            />
+
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs text-slate-500">
+                {feedbackMsg ? (
+                  <span className="font-bold text-teal-800">{feedbackMsg}</span>
+                ) : (
+                  `${newBody.length}/320 • Respectful community guidelines apply`
+                )}
+              </span>
+              <button
+                type="submit"
+                disabled={submittingPost || newBody.trim().length < 6}
+                className="rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 px-4 py-2 text-xs sm:text-sm font-bold text-white transition-colors"
+              >
+                {submittingPost ? "Posting..." : "Publish Post"}
+              </button>
+            </div>
+          </form>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setCategoryFilter("ALL")}
+                  className={`rounded-lg px-3 py-1 text-xs font-bold ${
+                    categoryFilter === "ALL" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"
+                  }`}
+                >
+                  All
+                </button>
+                {CATEGORIES.map((c) => (
+                  <button
+                    key={c.key}
+                    type="button"
+                    onClick={() => setCategoryFilter(c.key)}
+                    className={`rounded-lg px-3 py-1 text-xs font-bold ${
+                      categoryFilter === c.key ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"
+                    }`}
+                  >
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-1 text-xs font-bold">
+                <button
+                  type="button"
+                  onClick={() => setSortMode("recent")}
+                  className={`rounded-lg px-3 py-1 ${
+                    sortMode === "recent" ? "bg-teal-700 text-white" : "text-slate-600 hover:bg-slate-100"
+                  }`}
+                >
+                  Recent
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSortMode("trending")}
+                  className={`rounded-lg px-3 py-1 ${
+                    sortMode === "trending" ? "bg-teal-700 text-white" : "text-slate-600 hover:bg-slate-100"
+                  }`}
+                >
+                  Top Reacted
+                </button>
+              </div>
+            </div>
+
+            {loading ? (
+              <div className="py-8 text-center text-sm text-slate-500">Loading campus wall...</div>
+            ) : posts.length === 0 ? (
+              <div className="py-8 text-center text-sm text-slate-500">
+                No posts in this category yet.
+              </div>
+            ) : (
+              <div className="divide-y divide-slate-100">
+                {posts.map((p) => (
+                  <div key={p.id} className="py-3.5 space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <div className="flex items-center gap-2">
+                        <span className="rounded-md bg-slate-100 px-2.5 py-0.5 font-bold text-slate-800">
+                          {p.author_label}
+                        </span>
+                        <span className="rounded-md bg-teal-50 px-2.5 py-0.5 font-semibold text-teal-900">
+                          {p.category.replace("_", " ")}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleReact(p.id, "report")}
+                        title="Flag post"
+                        className="text-[11px] text-slate-400 hover:text-rose-600"
+                      >
+                        Flag
+                      </button>
+                    </div>
+
+                    <p className="text-sm text-slate-900 leading-relaxed">{p.body}</p>
+
+                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                      <button
+                        type="button"
+                        onClick={() => handleReact(p.id, "laugh")}
+                        className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800"
+                      >
+                        😂 {p.laugh_count}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleReact(p.id, "heart")}
+                        className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800"
+                      >
+                        ❤️ {p.heart_count}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleReact(p.id, "pray")}
+                        className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800"
+                      >
+                        🙏 {p.pray_count}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleReact(p.id, "fire")}
+                        className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800"
+                      >
+                        🔥 {p.fire_count}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Space 3: College Wars Standings */}
+      {section === "wars" && (
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-2.5">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-extrabold text-slate-900">College Wars</h3>
+            <h3 className="text-sm sm:text-base font-extrabold text-slate-900">College Wars</h3>
             <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
               Campus Standings
             </span>
           </div>
+          <p className="text-xs text-slate-600">
+            Standings reflect daily check-ins, community posts, and reactions across colleges.
+          </p>
           <div className="divide-y divide-slate-100">
             {collegeBoard.map((row, idx) => (
               <div
                 key={row.name}
-                className={`py-2 px-2 flex items-center justify-between gap-2 text-xs rounded-lg ${
+                className={`py-2.5 px-2.5 flex items-center justify-between gap-2 text-xs rounded-lg ${
                   row.isUserSchool ? "bg-teal-50/70 font-extrabold text-teal-950" : "text-slate-800"
                 }`}
               >
-                <div className="flex items-center gap-2 min-w-0">
+                <div className="flex items-center gap-2.5 min-w-0">
                   <span className="w-5 font-bold text-slate-500">#{idx + 1}</span>
                   <span className="truncate font-semibold">{row.name}</span>
                 </div>
@@ -523,10 +777,13 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
             ))}
           </div>
         </div>
+      )}
 
+      {/* Space 4: Ward Roster & Allowance Planner */}
+      {section === "roster" && (
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-extrabold text-slate-900">Ward Roster &amp; Allowance</h3>
+            <h3 className="text-sm sm:text-base font-extrabold text-slate-900">Ward Roster &amp; Allowance</h3>
             <span className="text-[11px] font-semibold text-slate-500">Tap day to cycle</span>
           </div>
           <div className="grid grid-cols-7 gap-1 text-center">
@@ -583,200 +840,7 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
             </span>
           </div>
         </div>
-      </div>
-
-      {/* Post Confession / Ward Gist */}
-      <form
-        onSubmit={handleCreatePost}
-        className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
-            Share a Ward Gist or Confession
-          </h3>
-          <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={isAnonymous}
-              onChange={(e) => setIsAnonymous(e.target.checked)}
-              className="rounded border-slate-300 text-brand-700 focus:ring-brand-600"
-            />
-            Post Anonymously
-          </label>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5">
-          {QUICK_STARTERS.map((s) => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => setNewBody(s)}
-              className="rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 text-left truncate max-w-full"
-            >
-              Use prompt: {s}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap gap-1.5">
-          {CATEGORIES.map((c) => (
-            <button
-              key={c.key}
-              type="button"
-              onClick={() => setNewCategory(c.key)}
-              className={`rounded-lg px-3 py-1 text-xs font-bold transition-colors ${
-                newCategory === c.key
-                  ? "bg-slate-900 text-white"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-              }`}
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
-
-        <textarea
-          rows={2}
-          maxLength={320}
-          value={newBody}
-          onChange={(e) => setNewBody(e.target.value)}
-          placeholder="Write a helpful note, clinical observation, or campus update..."
-          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
-        />
-
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs text-slate-500">
-            {feedbackMsg ? (
-              <span className="font-bold text-teal-800">{feedbackMsg}</span>
-            ) : (
-              `${newBody.length}/320 • Respectful community guidelines apply`
-            )}
-          </span>
-          <button
-            type="submit"
-            disabled={submittingPost || newBody.trim().length < 6}
-            className="rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 px-4 py-2 text-xs sm:text-sm font-bold text-white transition-colors"
-          >
-            {submittingPost ? "Posting..." : "Publish Post"}
-          </button>
-        </div>
-      </form>
-
-      {/* Live Campus Wall Feed */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setCategoryFilter("ALL")}
-              className={`rounded-lg px-3 py-1 text-xs font-bold ${
-                categoryFilter === "ALL" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"
-              }`}
-            >
-              All
-            </button>
-            {CATEGORIES.map((c) => (
-              <button
-                key={c.key}
-                type="button"
-                onClick={() => setCategoryFilter(c.key)}
-                className={`rounded-lg px-3 py-1 text-xs font-bold ${
-                  categoryFilter === c.key ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"
-                }`}
-              >
-                {c.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-1 text-xs font-bold">
-            <button
-              type="button"
-              onClick={() => setSortMode("recent")}
-              className={`rounded-lg px-3 py-1 ${
-                sortMode === "recent" ? "bg-teal-700 text-white" : "text-slate-600 hover:bg-slate-100"
-              }`}
-            >
-              Recent
-            </button>
-            <button
-              type="button"
-              onClick={() => setSortMode("trending")}
-              className={`rounded-lg px-3 py-1 ${
-                sortMode === "trending" ? "bg-teal-700 text-white" : "text-slate-600 hover:bg-slate-100"
-              }`}
-            >
-              Top Reacted
-            </button>
-          </div>
-        </div>
-
-        {loading ? (
-          <div className="py-8 text-center text-sm text-slate-500">Loading campus wall...</div>
-        ) : posts.length === 0 ? (
-          <div className="py-8 text-center text-sm text-slate-500">
-            No posts in this category yet.
-          </div>
-        ) : (
-          <div className="divide-y divide-slate-100">
-            {posts.map((p) => (
-              <div key={p.id} className="py-3.5 space-y-2">
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-md bg-slate-100 px-2.5 py-0.5 font-bold text-slate-800">
-                      {p.author_label}
-                    </span>
-                    <span className="rounded-md bg-teal-50 px-2.5 py-0.5 font-semibold text-teal-900">
-                      {p.category.replace("_", " ")}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleReact(p.id, "report")}
-                    title="Flag post"
-                    className="text-[11px] text-slate-400 hover:text-rose-600"
-                  >
-                    Flag
-                  </button>
-                </div>
-
-                <p className="text-sm text-slate-900 leading-relaxed">{p.body}</p>
-
-                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                  <button
-                    type="button"
-                    onClick={() => handleReact(p.id, "laugh")}
-                    className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800"
-                  >
-                    😂 {p.laugh_count}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleReact(p.id, "heart")}
-                    className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800"
-                  >
-                    ❤️ {p.heart_count}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleReact(p.id, "pray")}
-                    className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800"
-                  >
-                    🙏 {p.pray_count}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleReact(p.id, "fire")}
-                    className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800"
-                  >
-                    🔥 {p.fire_count}
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+      )}
 
       <WhatsAppCommunityBanner compact showWelcomeModal />
     </div>
