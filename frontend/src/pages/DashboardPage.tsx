@@ -649,11 +649,11 @@ export default function DashboardPage() {
                                             Assignment Studio
                                         </span>
                                         <span className="rounded-full bg-teal-400/20 border border-teal-300/30 px-2 py-0.5 text-[10px] font-extrabold text-teal-200">
-                                            ALL COURSES & ALL ASSIGNMENTS — NOT ONLY CARE PLANS
+                                            ALL COURSES & ALL ASSIGNMENTS
                                         </span>
                                     </div>
                                     <p className="text-xs text-slate-300 leading-snug">
-                                        Structured academic writing, term papers, case analyses, and care plans across all courses.
+                                        Structured academic writing, term papers, case analyses, and structured coursework across all courses.
                                     </p>
                                 </div>
                                 <div className="flex items-center justify-between gap-2">
@@ -1222,7 +1222,7 @@ export default function DashboardPage() {
                         <div className="rounded-xl bg-teal-50 border border-teal-200 p-3 text-xs text-teal-950 space-y-1">
                             <p className="font-extrabold">What you will be able to generate:</p>
                             <p>• Academic essays, term papers, seminar reports, and presentations across all courses</p>
-                            <p>• Comprehensive coursework assignments, case analyses, and care plans—not limited to care plans</p>
+                            <p>• Comprehensive coursework assignments, case analyses, and care plans across disciplines</p>
                             <p>• Print-ready formatting with your school&apos;s exact cover page</p>
                         </div>
                         <button

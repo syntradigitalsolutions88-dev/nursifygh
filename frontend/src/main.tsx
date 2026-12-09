@@ -1,3 +1,10 @@
+try {
+  if (localStorage.getItem("nursify_dark_mode_v1") === "1") {
+    document.documentElement.classList.add("dark")
+    document.body.classList.add("nursify-dark")
+  }
+} catch {}
+
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 import { BrowserRouter } from "react-router-dom"

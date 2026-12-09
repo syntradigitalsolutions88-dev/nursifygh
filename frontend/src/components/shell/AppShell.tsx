@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { getAdminFeedback } from "../../api/admin"
 import api from "../../api/client"
 import ChatWidget from "../support/ChatWidget"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom"
 import GhanaQuickRefDrawer from "../GhanaQuickRefDrawer"
 
@@ -112,6 +112,22 @@ const adminMobileNavItems: NavItem[] = [
 ]
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem("nursify_dark_mode_v1") === "1"
+    } catch {
+      return false
+    }
+  })
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("nursify_dark_mode_v1", darkMode ? "1" : "0")
+      document.documentElement.classList.toggle("dark", darkMode)
+      document.body.classList.toggle("nursify-dark", darkMode)
+    } catch {}
+  }, [darkMode])
+
     const { user, logout, refreshUser } = useAuth()
     const queryClient = useQueryClient()
     const [isRefreshing, setIsRefreshing] = useState(false)
@@ -287,7 +303,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             <p className="truncate text-xs font-medium text-on-surface">{user.full_name}</p>
                             <p className="truncate text-xs text-on-surface-muted">{user.level_display}</p>
                         </div>
-                        <button onClick={handleLogout} className="rounded p-1 text-on-surface-muted hover:bg-surface-inset hover:text-on-surface" aria-label="Log out" title="Log out">
+                                      <button
+                type="button"
+                onClick={() => setDarkMode((d) => !d)}
+                aria-label="Toggle dark mode"
+                className="rounded-lg border border-slate-300/70 bg-white/90 hover:bg-slate-100 px-2.5 py-1.5 text-xs font-extrabold text-slate-800 transition-colors"
+              >
+                {darkMode ? "Light" : "Dark"}
+              </button>
+              <button onClick={handleLogout} className="rounded p-1 text-on-surface-muted hover:bg-surface-inset hover:text-on-surface" aria-label="Log out" title="Log out">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg>
                         </button>
                     </div>
