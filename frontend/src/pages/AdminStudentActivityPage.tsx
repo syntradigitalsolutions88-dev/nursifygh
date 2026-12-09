@@ -324,9 +324,9 @@ export default function AdminStudentActivityPage() {
       setMsgActionLabel("View Pass")
     } else if (preset === "first_welcome") {
       setMsgType("SUCCESS")
-      setMsgTitle(`Welcome to NursifyGH, ${nameToken} — Start Your First Practice Session!`)
+      setMsgTitle(`Welcome to NursifyGH, ${nameToken} - Start Your First Practice Session!`)
       setMsgBody(
-        `Hi ${nameToken}! Welcome to NursifyGH (${appUrl}) — we noticed you registered and haven't opened a study tool yet. Try taking your first 10-question practice quiz, testing the 60-question CBT Simulator, or snapping any past question photo in the AI Tutor today, and tap "Install App" so it opens right from your phone home screen!`
+        `Hi ${nameToken}! Welcome to NursifyGH (${appUrl}) - we noticed you registered and haven't opened a study tool yet. Try taking your first 10-question practice quiz, testing the 60-question CBT Simulator, or snapping any past question photo in the AI Tutor today, and tap "Install App" so it opens right from your phone home screen!`
       )
       setMsgActionUrl("/courses")
       setMsgActionLabel("Start First Quiz")
@@ -748,7 +748,7 @@ export default function AdminStudentActivityPage() {
               </div>
               {leaderboard.length === 0 ? (
                 <div className="p-5 text-sm text-slate-500">
-                  No feature visits logged yet — as students open Quizzes, CBT Simulator, AI Tutor, Care Plans, or Clinicals, their visits appear here automatically.
+                  No feature visits logged yet - as students open Quizzes, CBT Simulator, AI Tutor, Care Plans, or Clinicals, their visits appear here automatically.
                 </div>
               ) : (
                 <div className="divide-y divide-slate-100">
@@ -776,7 +776,7 @@ export default function AdminStudentActivityPage() {
                         <div className="flex items-center gap-4 text-xs shrink-0">
                           <span className="font-extrabold text-slate-900">{item.total_visits} visits</span>
                           <span className="text-slate-500">
-                            Last: {item.last_visited_at ? new Date(item.last_visited_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "—"}
+                            Last: {item.last_visited_at ? new Date(item.last_visited_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "-"}
                           </span>
                         </div>
                       </div>
@@ -800,7 +800,7 @@ export default function AdminStudentActivityPage() {
                       </span>
                     </div>
                     <p className="text-xs text-slate-600 mt-0.5">
-                      Students whose free trial or Semester Pass has ended — tap WhatsApp to follow up or click a row to inspect.
+                      Students whose free trial or Semester Pass has ended - tap WhatsApp to follow up or click a row to inspect.
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -863,7 +863,7 @@ export default function AdminStudentActivityPage() {
                       {expiredStudents.map((st) => {
                         const firstName = (st.full_name || "Student").trim().split(/\s+/)[0] || "Student"
                         const waPhone = normalizeGhPhoneForWa(st.phone_number)
-                        const waText = `Hi ${firstName}, your 3-day NursifyGH free trial has ended. Your progress is saved — whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 30 for 120 days), you can activate anytime at https://nursifygh.vercel.app/subscribe`
+                        const waText = `Hi ${firstName}, your 3-day NursifyGH free trial has ended. Your progress is saved - whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 30 for 120 days), you can activate anytime at https://nursifygh.vercel.app/subscribe`
                         const waHref = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}` : ""
                         return (
                           <tr
@@ -876,11 +876,11 @@ export default function AdminStudentActivityPage() {
                               <div className="text-xs text-slate-500">{st.email}</div>
                             </td>
                             <td className="py-2.5 px-3 font-mono text-xs text-slate-800">
-                              {st.phone_number || "—"}
+                              {st.phone_number || "-"}
                             </td>
                             <td className="py-2.5 px-3 text-xs text-slate-700">
                               <div className="font-semibold">
-                                {st.program || "—"} {st.level ? `· L${st.level}` : ""}
+                                {st.program || "-"} {st.level ? `· L${st.level}` : ""}
                               </div>
                               {st.institution && <div className="text-slate-500 truncate max-w-[180px]">{st.institution}</div>}
                             </td>
@@ -935,7 +935,7 @@ export default function AdminStudentActivityPage() {
               <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span className="font-semibold text-slate-900">
-                    Students — App Install Status &amp; Feature Activity ({data.filtered_students_count})
+                    Students - App Install Status &amp; Feature Activity ({data.filtered_students_count})
                   </span>
                   <p className="text-[11px] text-slate-500">
                     Click any student to see every feature they visited &amp; send a message, or tick checkboxes to message multiple students.
@@ -1267,7 +1267,7 @@ export default function AdminStudentActivityPage() {
                       const isChecked = selectedStudentIds.includes(st.id)
                       const firstName = (st.full_name || "Student").trim().split(/\s+/)[0] || "Student"
                       const waPhone = st.has_active_subscription === false ? normalizeGhPhoneForWa(st.phone_number) : ""
-                      const waText = `Hi ${firstName}, your 3-day NursifyGH free trial has ended. Your progress is saved — whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 30 for 120 days), you can activate anytime at https://nursifygh.vercel.app/subscribe`
+                      const waText = `Hi ${firstName}, your 3-day NursifyGH free trial has ended. Your progress is saved - whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 30 for 120 days), you can activate anytime at https://nursifygh.vercel.app/subscribe`
                       const waHref = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}` : ""
                       return (
                         <tr
@@ -1316,7 +1316,7 @@ export default function AdminStudentActivityPage() {
                             <div className="font-semibold text-slate-800">
                               {st.program || "-"} {st.level ? `· L${st.level}` : ""}
                             </div>
-                            <div className="text-slate-500">{st.institution || "—"}</div>
+                            <div className="text-slate-500">{st.institution || "-"}</div>
                           </td>
                           <td className="py-2.5 px-3">
                             {st.app_installed ? (
@@ -1543,7 +1543,7 @@ export default function AdminStudentActivityPage() {
                       <tr key={att.id}>
                         <td className="py-2.5 px-4">{att.student_name}</td>
                         <td className="py-2.5 px-4">{att.program || "-"}</td>
-                        <td className="py-2.5 px-4">{att.course_code ? `${att.course_code} — ${att.course_title}` : "-"}</td>
+                        <td className="py-2.5 px-4">{att.course_code ? `${att.course_code} - ${att.course_title}` : "-"}</td>
                         <td className="py-2.5 px-4">{att.score ?? "-"}</td>
                       </tr>
                     ))}

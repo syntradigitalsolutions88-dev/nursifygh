@@ -97,9 +97,9 @@ interface AdminOverviewResponse {
 }
 
 function formatDateTime(iso?: string | null): string {
-    if (!iso) return "—"
+    if (!iso) return "-"
     const d = new Date(iso)
-    if (Number.isNaN(d.getTime())) return "—"
+    if (Number.isNaN(d.getTime())) return "-"
     return d.toLocaleString("en-GB", {
         day: "2-digit",
         month: "short",
@@ -111,9 +111,9 @@ function formatDateTime(iso?: string | null): string {
 }
 
 function formatDateOnly(iso?: string | null): string {
-    if (!iso) return "—"
+    if (!iso) return "-"
     const d = new Date(iso)
-    if (Number.isNaN(d.getTime())) return "—"
+    if (Number.isNaN(d.getTime())) return "-"
     return d.toLocaleDateString("en-GB", {
         day: "2-digit",
         month: "short",
@@ -245,9 +245,9 @@ export default function AdminCommissionsPage() {
         }
     })
     const [manualSelectedUserId, setManualSelectedUserId] = useState<string>("")
-    const [manualSubject, setManualSubject] = useState("Welcome to NursifyGH — Quick Guide & Phone App Setup")
+    const [manualSubject, setManualSubject] = useState("Welcome to NursifyGH - Quick Guide & Phone App Setup")
     const [manualMessage, setManualMessage] = useState(
-        "Hi there! Welcome to NursifyGH (https://nursifygh.vercel.app) — we're glad to have you on board.\n\n" +
+        "Hi there! Welcome to NursifyGH (https://nursifygh.vercel.app) - we're glad to have you on board.\n\n" +
         "During your free access, you can explore:\n" +
         "• N&MC Past Question Quizzes & Timed CBT Simulator\n" +
         "• AI Tutor & Photo Solver (snap any question or handout for instant explanations & study packs)\n" +
@@ -690,7 +690,7 @@ export default function AdminCommissionsPage() {
             key: "free_trial",
             label: "Free Trial Explorer Check-In",
             category: "Conversion & Trial",
-            badge: "Day 1–2",
+            badge: "Day 1-2",
             preview: "Check in on active trial students across RGN, RM, RPN, CHN, NAC & NAP and highlight CBT simulator.",
         },
         {
@@ -793,10 +793,10 @@ export default function AdminCommissionsPage() {
         },
         {
             key: "grp_247_blitz_duel",
-            label: "WhatsApp Group: 24/7 N&MC Blitz & 2–4P Battles",
+            label: "WhatsApp Group: 24/7 N&MC Blitz & 2-4P Battles",
             category: "WhatsApp Group",
             badge: "Live Arena",
-            preview: "Promote live 1v1 and 2–4 player peer battles with custom timers, sound alerts & rematches.",
+            preview: "Promote live 1v1 and 2-4 player peer battles with custom timers, sound alerts & rematches.",
         },
         {
             key: "grp_friday_interschool",
@@ -842,10 +842,10 @@ export default function AdminCommissionsPage() {
         },
         {
             key: "dm_blitz_rival_invite",
-            label: "DM: Challenge Classmates in 2–4P Blitz",
+            label: "DM: Challenge Classmates in 2-4P Blitz",
             category: "Study & Features",
             badge: "Direct DM",
-            preview: "Personal DM inviting a student to test the new 2–4 player live battle arena & study pack.",
+            preview: "Personal DM inviting a student to test the new 2-4 player live battle arena & study pack.",
         },
     ]
 
@@ -861,14 +861,14 @@ export default function AdminCommissionsPage() {
         const appUrl = "https://nursifygh.vercel.app"
 
         if (presetKey === "course_rep_vip") {
-            setManualSubject(`Quick Intro for Your Class — NursifyGH Study Platform`)
+            setManualSubject(`Quick Intro for Your Class - NursifyGH Study Platform`)
             setManualMessage(
-                `Hello ${firstName}! I'm Divine, creator of NursifyGH (${appUrl}) — built specifically for Ghanaian nursing and midwifery students across RGN, RM, RPN, CHN, NAC, and NAP.\n\n` +
+                `Hello ${firstName}! I'm Divine, creator of NursifyGH (${appUrl}) - built specifically for Ghanaian nursing and midwifery students across RGN, RM, RPN, CHN, NAC, and NAP.\n\n` +
                 `It gives your class 19,789+ N&MC and semester past questions, timed 60-question CBT mock exams, 10-minute OSCE checklists, NANDA-I care plans, and an AI Tutor that solves question photos.\n\n` +
                 `Since you lead your class, I'd love for you to test it free first and share your honest feedback. Inside the Ambassador menu, you can also grab your personal class link and earn GHS 5.00 MoMo for every colleague who activates a Semester Pass.`
             )
         } else if (presetKey === "expired_winback") {
-            setManualSubject(`Your NursifyGH Progress Is Saved — Unlock Full Semester Access, ${firstName}`)
+            setManualSubject(`Your NursifyGH Progress Is Saved - Unlock Full Semester Access, ${firstName}`)
             setManualMessage(
                 `Hi ${firstName}! Your 3-day free access on NursifyGH (${appUrl}) just ended, and all your quiz history and progress are safely saved.\n\n` +
                 `You can unlock 120 full days of unlimited access to all 19,789+ N&MC past questions, timed CBT mocks, OSCE stations, care plans, and AI Photo Solver for just GHS 30 (MoMo line: ${SUBSCRIBE_PAYMENT_PHONE}). Reply here if you need quick activation help!`
@@ -893,7 +893,7 @@ export default function AdminCommissionsPage() {
         } else if (presetKey === "zero_quiz_nudge") {
             setManualSubject(`Ready for Your First 10-Question N&MC Drill, ${firstName}?`)
             setManualMessage(
-                `Hi ${firstName}! Saw you created your NursifyGH account (${appUrl}) — welcome on board!\n\n` +
+                `Hi ${firstName}! Saw you created your NursifyGH account (${appUrl}) - welcome on board!\n\n` +
                 `Whenever you have 5 spare minutes today, open your programme courses and try a quick 10-question quiz with instant rationales. If anything isn't clear, reply right here and I'll guide you.`
             )
         } else if (presetKey === "class_blitz") {
@@ -904,17 +904,17 @@ export default function AdminCommissionsPage() {
         } else if (presetKey === "warm_welcome") {
             setManualSubject(`Welcome to NursifyGH, ${firstName}!`)
             setManualMessage(
-                `Hi ${firstName}! Welcome to NursifyGH — we're genuinely glad to have you with us.\n\n` +
-                `Take your time exploring ${appUrl}: try the past question quizzes, AI Tutor (you can snap any question photo), 10-minute OSCE checklists, and NANDA care plans during your free access. No pressure at all — if you ever need help navigating anything, just reply here. Wishing you the very best in your studies and clinicals!`
+                `Hi ${firstName}! Welcome to NursifyGH - we're genuinely glad to have you with us.\n\n` +
+                `Take your time exploring ${appUrl}: try the past question quizzes, AI Tutor (you can snap any question photo), 10-minute OSCE checklists, and NANDA care plans during your free access. No pressure at all - if you ever need help navigating anything, just reply here. Wishing you the very best in your studies and clinicals!`
             )
         } else if (presetKey === "free_trial") {
             setManualSubject(`Your Free NursifyGH Study Access Is Live, ${firstName}`)
             setManualMessage(
                 `Hello ${firstName}! Just checking in to make sure you're enjoying your free access on NursifyGH (${appUrl}).\n\n` +
-                `Whether you're in RGN, RM, RPN, CHN, NAC, or NAP, you can test the 60-question CBT simulator, pharmacology dosage drills, and AI Tutor right on your phone — and tap "Install App" so it opens like a native app with low data. Happy studying!`
+                `Whether you're in RGN, RM, RPN, CHN, NAC, or NAP, you can test the 60-question CBT simulator, pharmacology dosage drills, and AI Tutor right on your phone - and tap "Install App" so it opens like a native app with low data. Happy studying!`
             )
         } else if (presetKey === "share_friends") {
-            setManualSubject(`Study Smarter Together — Share NursifyGH With Your Course Mates`)
+            setManualSubject(`Study Smarter Together - Share NursifyGH With Your Course Mates`)
             setManualMessage(
                 `Hi ${firstName}! Revision is always easier when your study group and ward mates are on the same page.\n\n` +
                 `Feel free to share NursifyGH (${appUrl}) with your classmates in RGN, RM, RPN, CHN, NAC, or NAP so they can also practice past questions, OSCE checklists, and care plans ahead of exams. Together we pass!`
@@ -923,14 +923,14 @@ export default function AdminCommissionsPage() {
             setManualSubject(`Earn Extra Income as a NursifyGH Campus Ambassador, ${firstName}`)
             setManualMessage(
                 `Hi ${firstName}! Since you're already part of NursifyGH (${appUrl}), would you like to earn steady extra cash while helping your classmates pass?\n\n` +
-                `Join our NursifyGH Campus Ambassador Program — you get your personal referral link and code, and every time a course mate or friend activates a Semester Pass through you, you earn GHS 5.00 cash commission per paid student across Levels 100, 200, 300, and 400.\n\n` +
+                `Join our NursifyGH Campus Ambassador Program - you get your personal referral link and code, and every time a course mate or friend activates a Semester Pass through you, you earn GHS 5.00 cash commission per paid student across Levels 100, 200, 300, and 400.\n\n` +
                 `Open "Ambassador" in your menu or reply here and we'll set up your code right away.`
             )
         } else if (presetKey === "ambassador_boost") {
             setManualSubject(`Ambassador Tip: Grow Your Referrals This Week, ${firstName}`)
             setManualMessage(
                 `Hi ${firstName}! Keep sharing your NursifyGH referral link${refCode ? ` (Code: ${refCode})` : ""} in your class WhatsApp groups, study circles, and WhatsApp/TikTok status (${appUrl}).\n\n` +
-                `Encourage classmates to try the free access and install the app on their phone home screen first — once they test the CBT mock exams and AI Photo Solver, subscriptions follow naturally and your MoMo payout grows.`
+                `Encourage classmates to try the free access and install the app on their phone home screen first - once they test the CBT mock exams and AI Photo Solver, subscriptions follow naturally and your MoMo payout grows.`
             )
         } else if (presetKey === "ambassador_momo") {
             setManualSubject(`Action Needed: Add Your MoMo Details for NursifyGH Payouts, ${firstName}`)
@@ -939,9 +939,9 @@ export default function AdminCommissionsPage() {
                 `Saving it there ensures we send your referral commissions straight to your MoMo wallet without any delay.`
             )
         } else if (presetKey === "welcome_install") {
-            setManualSubject(`Welcome to NursifyGH, ${firstName} — Quick Guide & Phone App Setup`)
+            setManualSubject(`Welcome to NursifyGH, ${firstName} - Quick Guide & Phone App Setup`)
             setManualMessage(
-                `Hi ${firstName}! Welcome to NursifyGH (${appUrl}) — we're glad to have you on board.\n\n` +
+                `Hi ${firstName}! Welcome to NursifyGH (${appUrl}) - we're glad to have you on board.\n\n` +
                 `During your free access, you can explore:\n` +
                 `• N&MC Past Question Quizzes & Timed CBT Simulator\n` +
                 `• AI Tutor & Photo Solver (snap any question or handout for instant explanations & study packs)\n` +
@@ -967,7 +967,7 @@ export default function AdminCommissionsPage() {
                 `#NursifyGH #NursingGhana #MidwiferyGhana #GhanaNursingStudents #NMCGhana #StudyTokGH`
             )
         } else if (presetKey === "group_admin") {
-            setManualSubject("Respectful Introduction — NursifyGH Student Study Resource")
+            setManualSubject("Respectful Introduction - NursifyGH Student Study Resource")
             setManualMessage(
                 `Hello Admin, I hope you're doing well. My name is Divine Abraham, creator of NursifyGH (${appUrl}), a study companion built for Ghanaian nursing and midwifery trainees across RGN, RM, RPN, CHN, NAC, and NAP with past questions, OSCE checklists, and care plan tools.\n\n` +
                 `I wanted to reach out respectfully first to ask if there are any group guidelines I should follow before sharing helpful study tips with members. Thank you for managing the community!`
@@ -975,7 +975,7 @@ export default function AdminCommissionsPage() {
         } else if (presetKey === "exam_tip") {
             setManualSubject(`Quick Exam & Ward Tip from NursifyGH, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Quick study tip for this week: spend 15 minutes a day on the timed CBT Simulator and Pharmacology Dosage Calculator on NursifyGH (${appUrl}) — practicing under a real countdown builds speed and confidence before exam week. Keep pushing, future nurse/midwife!`
+                `Hi ${firstName}! Quick study tip for this week: spend 15 minutes a day on the timed CBT Simulator and Pharmacology Dosage Calculator on NursifyGH (${appUrl}) - practicing under a real countdown builds speed and confidence before exam week. Keep pushing, future nurse/midwife!`
             )
         } else if (presetKey === "push_sub") {
             setManualSubject(`Unlock Unlimited NursifyGH Access Anytime You're Ready, ${firstName}`)
@@ -986,15 +986,15 @@ export default function AdminCommissionsPage() {
         } else if (presetKey === "rgn_trial") {
             setManualSubject(`Test NursifyGH Free on Your Phone, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! Your NursifyGH access is ready at ${appUrl} — test your programme courses, 60-question CBT simulator, clinical case studies, pharmacology drills, flashcards, and AI Tutor right on your phone. Need any walkthrough help? Message ${OUTREACH_SENDER_PHONE}.`
+                `Hi ${firstName}! Your NursifyGH access is ready at ${appUrl} - test your programme courses, 60-question CBT simulator, clinical case studies, pharmacology drills, flashcards, and AI Tutor right on your phone. Need any walkthrough help? Message ${OUTREACH_SENDER_PHONE}.`
             )
         } else if (presetKey === "payment") {
-            setManualSubject("Payment Confirmed — Your NursifyGH Semester Pass Is Active!")
+            setManualSubject("Payment Confirmed - Your NursifyGH Semester Pass Is Active!")
             setManualMessage(
                 `Hi ${firstName}, your payment to ${SUBSCRIBE_PAYMENT_PHONE} is confirmed and your 120-day NursifyGH Semester Pass (${appUrl}) is now active! Log in to start practicing now, and tap "Install App" to add NursifyGH to your phone home screen for instant access.`
             )
         } else if (presetKey === "technical") {
-            setManualSubject("Quick NursifyGH Update — Faster Study Sessions")
+            setManualSubject("Quick NursifyGH Update - Faster Study Sessions")
             setManualMessage(
                 `Hi ${firstName}, we've rolled out speed and usability upgrades on NursifyGH (${appUrl}) so your study sessions stay fast and smooth. Refresh your app or browser to get the latest version, and message ${OUTREACH_SENDER_PHONE} anytime if you need help.`
             )
@@ -1006,17 +1006,17 @@ export default function AdminCommissionsPage() {
         } else if (presetKey === "wa_group_join") {
             setManualSubject(`Join the NursifyGH Student WhatsApp Group, ${firstName}`)
             setManualMessage(
-                `Hi ${firstName}! We are inviting NursifyGH learners into our Student WhatsApp Study Circle. It is a calm, zero-pressure group for daily N&MC clinical drills, Friday Blitz alerts, and practical ward tips — no noisy chat stress, and you can mute anytime.\n\n` +
+                `Hi ${firstName}! We are inviting NursifyGH learners into our Student WhatsApp Study Circle. It is a calm, zero-pressure group for daily N&MC clinical drills, Friday Blitz alerts, and practical ward tips - no noisy chat stress, and you can mute anytime.\n\n` +
                 `Join here: ${activeGroupLink}\n` +
                 `Platform: ${appUrl} · Questions: ${OUTREACH_SENDER_PHONE}`
             )
         } else if (presetKey === "past_user_reengage") {
             setManualSubject(`Quick Study Check-In & Group Invite for ${firstName}`)
             setManualMessage(
-                `Hello ${firstName}! It has been a while since we last saw you on NursifyGH (${appUrl}). Whenever exams, quizzes, or clinicals come up, your account is ready for quick practice — and you can also join our WhatsApp study circle for low-pressure revision drills: ${activeGroupLink}`
+                `Hello ${firstName}! It has been a while since we last saw you on NursifyGH (${appUrl}). Whenever exams, quizzes, or clinicals come up, your account is ready for quick practice - and you can also join our WhatsApp study circle for low-pressure revision drills: ${activeGroupLink}`
             )
         } else if (presetKey === "friday_blitz_post") {
-            setManualSubject(`Friday Blitz & Student Leaderboard — Ready to Test Yourself?`)
+            setManualSubject(`Friday Blitz & Student Leaderboard - Ready to Test Yourself?`)
             setManualMessage(
                 `FRIDAY BLITZ & NATIONAL COLLEGE LEADERBOARD\n\n` +
                 `Future Nurses & Midwives, it's Friday! Log in to NursifyGH (${appUrl}), take a timed sprint or CBT mock, and push your Nursing/Midwifery Training College higher on the live national leaderboard.\n\n` +
@@ -1030,7 +1030,7 @@ export default function AdminCommissionsPage() {
                 `Share our group link with your clinical group mates: ${activeGroupLink}`
             )
         } else if (presetKey === "group_welcome_pin") {
-            setManualSubject(`Welcome Note — NursifyGH Student WhatsApp Group`)
+            setManualSubject(`Welcome Note - NursifyGH Student WhatsApp Group`)
             setManualMessage(
                 `WELCOME TO THE NURSIFYGH OFFICIAL STUDY CIRCLE\n\n` +
                 `We're glad to have future Nurses and Midwives from across Ghana here! Every week in this group, we drop:\n` +
@@ -1042,7 +1042,7 @@ export default function AdminCommissionsPage() {
                 `Together we pass with distinction!`
             )
         } else if (presetKey === "grp_mon_clinical") {
-            setManualSubject(`Monday Clinical Case Challenge — NursifyGH`)
+            setManualSubject(`Monday Clinical Case Challenge - NursifyGH`)
             setManualMessage(
                 `HAPPY NEW WEEK, FUTURE NURSES & MIDWIVES!\n\n` +
                 `MONDAY CLINICAL PRIORITY CHALLENGE:\n` +
@@ -1058,7 +1058,7 @@ export default function AdminCommissionsPage() {
             setManualSubject(`Tuesday Pharmacology & Drug Calc Brainteaser`)
             setManualMessage(
                 `TUESDAY PHARMACOLOGY & DOSAGE DRILL\n\n` +
-                `Quick ward calculation — no calculator panic!\n` +
+                `Quick ward calculation - no calculator panic!\n` +
                 `A doctor prescribes 1,000 mL of Normal Saline to infuse over 8 hours using a macrodrip giving set with a drop factor of 20 gtt/mL.\n\n` +
                 `How many drops per minute (gtt/min) will you set the infusion to?\n` +
                 `A) 21 gtt/min\n` +
@@ -1068,10 +1068,10 @@ export default function AdminCommissionsPage() {
                 `Reply with your answer! Want unlimited instant dosage drills and pharmacology rationales? Open NursifyGH now: ${appUrl}`
             )
         } else if (presetKey === "grp_wed_osce") {
-            setManualSubject(`Wednesday OSCE Ward Station Pearl — NursifyGH`)
+            setManualSubject(`Wednesday OSCE Ward Station Pearl - NursifyGH`)
             setManualMessage(
                 `WEDNESDAY OSCE & WARD PRACTICAL PEARL\n\n` +
-                `Examiners don't just mark speed — they mark critical safety steps! Before touching any patient during your OSCE station, always remember the golden sequence:\n` +
+                `Examiners don't just mark speed - they mark critical safety steps! Before touching any patient during your OSCE station, always remember the golden sequence:\n` +
                 `1. Verify patient identity and explain the procedure clearly (informed consent)\n` +
                 `2. Perform hand hygiene and gather a complete sterile or clean tray\n` +
                 `3. Ensure privacy (screen or curtain) and comfortable positioning\n` +
@@ -1079,7 +1079,7 @@ export default function AdminCommissionsPage() {
                 `Practice 10-minute timed OSCE checklists across RGN, RM, RPN, CHN, NAC, and NAP at: ${appUrl}/careplans`
             )
         } else if (presetKey === "grp_thu_careplan") {
-            setManualSubject(`Thursday NANDA-I Care Plan Mastery — NursifyGH`)
+            setManualSubject(`Thursday NANDA-I Care Plan Mastery - NursifyGH`)
             setManualMessage(
                 `THURSDAY CARE PLAN HACK FOR WARD SUBMISSIONS\n\n` +
                 `Stuck writing nursing diagnoses, SMART goals, NIC interventions, and NOC evaluations for your ward book or clinical exam?\n\n` +
@@ -1087,7 +1087,7 @@ export default function AdminCommissionsPage() {
                 `Share this group with your clinical group mates so nobody struggles alone: ${activeGroupLink}`
             )
         } else if (presetKey === "grp_sat_cbt") {
-            setManualSubject(`Saturday 60-Question CBT Mock Marathon — NursifyGH`)
+            setManualSubject(`Saturday 60-Question CBT Mock Marathon - NursifyGH`)
             setManualMessage(
                 `SATURDAY 60-QUESTION N&MC CBT MARATHON\n\n` +
                 `Turn your Saturday into exam-ready confidence! Take a full 60-question timed CBT mock exam on NursifyGH today and see:\n` +
@@ -1097,7 +1097,7 @@ export default function AdminCommissionsPage() {
                 `Start your Saturday mock now: ${appUrl}`
             )
         } else if (presetKey === "grp_sun_blessing") {
-            setManualSubject(`Sunday Encouragement & Study Reset — NursifyGH`)
+            setManualSubject(`Sunday Encouragement & Study Reset - NursifyGH`)
             setManualMessage(
                 `HAPPY BLESSED SUNDAY, FUTURE NURSES & MIDWIVES!\n\n` +
                 `Whether you're resting after heavy clinical shifts or revising your lecture notes for the new week, remember why you started: patients will one day trust their lives to the skill and compassion you are building right now.\n\n` +
@@ -1123,10 +1123,10 @@ export default function AdminCommissionsPage() {
                 `Log in now to test your level: ${appUrl}`
             )
         } else if (presetKey === "grp_install_app") {
-            setManualSubject(`Quick Tip to Save Data on NursifyGH — Add to Home Screen`)
+            setManualSubject(`Quick Tip to Save Data on NursifyGH - Add to Home Screen`)
             setManualMessage(
                 `QUICK TIP TO SAVE DATA ON NURSIFYGH\n\n` +
-                `Welcome again to everyone who just joined! Before we drop tonight's practice questions, put NursifyGH on your phone home screen so it opens in 1 tap like a normal app, uses almost zero phone storage (under 2 MB — no Play Store needed), and saves your mobile data.\n\n` +
+                `Welcome again to everyone who just joined! Before we drop tonight's practice questions, put NursifyGH on your phone home screen so it opens in 1 tap like a normal app, uses almost zero phone storage (under 2 MB - no Play Store needed), and saves your mobile data.\n\n` +
                 `How to add it in 10 seconds:\n` +
                 `1. Open ${appUrl} (if it opens inside WhatsApp, tap the 3 dots at the top right and tap "Open in Chrome" or "Open in Safari" first).\n` +
                 `2. Android (Chrome): Tap the 3 dots at the top right, then tap "Install app" or "Add to Home screen".\n` +
@@ -1158,17 +1158,17 @@ export default function AdminCommissionsPage() {
                 `PEDIATRIC & IMCI WARD CHALLENGE\n\n` +
                 `A 14-month-old child is brought to the OPD with watery diarrhea for 3 days. On assessment, the child is lethargic/unconscious, has sunken eyes, drinks poorly, and a skin pinch goes back very slowly (> 2 seconds).\n\n` +
                 `Under IMCI guidelines, how do you classify and manage this child?\n` +
-                `A) No Dehydration — Plan A (home fluids)\n` +
-                `B) Some Dehydration — Plan B (75 mL/kg ORS over 4 hours)\n` +
-                `C) Severe Dehydration — Plan C (urgent IV Ringer's Lactate or Normal Saline and referral)\n` +
-                `D) Persistent Diarrhea — Vitamin A only\n\n` +
+                `A) No Dehydration - Plan A (home fluids)\n` +
+                `B) Some Dehydration - Plan B (75 mL/kg ORS over 4 hours)\n` +
+                `C) Severe Dehydration - Plan C (urgent IV Ringer's Lactate or Normal Saline and referral)\n` +
+                `D) Persistent Diarrhea - Vitamin A only\n\n` +
                 `Reply A, B, C, or D and practice more Pediatric Nursing MCQs on NursifyGH: ${appUrl}`
             )
         } else if (presetKey === "grp_psych_chn") {
             setManualSubject(`Psychiatric & Community Health High-Yield Pearl`)
             setManualMessage(
                 `PSYCHIATRIC & COMMUNITY HEALTH QUICK PEARL\n\n` +
-                `1. Therapeutic Communication Rule: Never argue with a hallucinating or delusional client, and never validate the delusion as real — acknowledge their feelings and gently orient to reality.\n` +
+                `1. Therapeutic Communication Rule: Never argue with a hallucinating or delusional client, and never validate the delusion as real - acknowledge their feelings and gently orient to reality.\n` +
                 `2. Ghana EPI Schedule Pearl: At Birth, a newborn receives BCG + OPV-0 (and Hep B birth dose where applicable).\n\n` +
                 `Built for RGN, RM, RPN, CHN, NAC, and NAP across all levels! Test yourself free today: ${appUrl}`
             )
@@ -1180,7 +1180,7 @@ export default function AdminCommissionsPage() {
                 `1. Your answer and short rationale to today's clinical question\n` +
                 `2. Any tough topic or course you want us to post next\n` +
                 `3. Your Nursing/Midwifery College name to rep your school\n\n` +
-                `Please keep chat focused strictly on nursing/midwifery studies and NursifyGH — we'll lock the chat back at the top of the hour so everyone gets a clean summary.`
+                `Please keep chat focused strictly on nursing/midwifery studies and NursifyGH - we'll lock the chat back at the top of the hour so everyone gets a clean summary.`
             )
         } else if (presetKey === "grp_close_chat_wrap") {
             setManualSubject(`Study Session Wrap-Up & Official Rationale`)
@@ -1193,7 +1193,7 @@ export default function AdminCommissionsPage() {
             setManualSubject(`Unlock Full 120-Day Semester Pass for Just GHS 30`)
             setManualMessage(
                 `STUDY SMARTER ALL SEMESTER FOR JUST GHS 30\n\n` +
-                `Less than the cost of one handout — and you get 120 full days of unlimited access on NursifyGH:\n` +
+                `Less than the cost of one handout - and you get 120 full days of unlimited access on NursifyGH:\n` +
                 `- 19,789+ N&MC and Semester Past Questions with full rationales\n` +
                 `- Timed 60-Question CBT Mock Exams\n` +
                 `- AI Tutor Photo Solver (snap any question)\n` +
@@ -1201,7 +1201,7 @@ export default function AdminCommissionsPage() {
                 `Activate your Semester Pass inside the app (${appUrl}) or MoMo ${SUBSCRIBE_PAYMENT_PHONE} and message ${OUTREACH_SENDER_PHONE} for instant activation.`
             )
         } else if (presetKey === "grp_ambassador_earn") {
-            setManualSubject(`Become a NursifyGH Campus Ambassador — Earn GHS 5/Student`)
+            setManualSubject(`Become a NursifyGH Campus Ambassador - Earn GHS 5/Student`)
             setManualMessage(
                 `HELP YOUR CLASSMATES PASS & EARN GHS 5.00 PER STUDENT\n\n` +
                 `Are you a Course Rep, SRC leader, or active student on campus? Join the NursifyGH Campus Ambassador Program:\n` +
@@ -1214,14 +1214,14 @@ export default function AdminCommissionsPage() {
             setManualMessage(
                 `WHICH TRAINING COLLEGE IS TOPPING THE NATIONAL LEADERBOARD?\n\n` +
                 `Students across Ghana are logging in daily to push their Nursing & Midwifery Training College to #1 on NursifyGH!\n\n` +
-                `Don't let your school fall behind — take a 10-question sprint or CBT mock right now at ${appUrl} and invite your classmates to join this group: ${activeGroupLink}`
+                `Don't let your school fall behind - take a 10-question sprint or CBT mock right now at ${appUrl} and invite your classmates to join this group: ${activeGroupLink}`
             )
         } else if (presetKey === "grp_247_blitz_duel") {
             setManualSubject(`24/7 N&MC Blitz and Multi-Player Clinical Revision Rooms`)
             setManualMessage(
                 `*24/7 N&MC BLITZ AND MULTI-PLAYER CLINICAL REVISION*\n\n` +
                 `Practise under timed examination conditions with classmates on NursifyGH:\n` +
-                `- *1v1 and 2–4 Player Rooms:* Create a room code and invite study partners.\n` +
+                `- *1v1 and 2-4 Player Rooms:* Create a room code and invite study partners.\n` +
                 `- *Custom Question Sets and Strict Timer:* Select 5, 10, 15, or 20 questions with a strict countdown clock.\n` +
                 `- *Confirmed Start and Rematch:* Sessions begin once participants accept.\n` +
                 `- *15-Question Solo Sprint:* Timed clinical drills with detailed rationales.\n\n` +
@@ -1249,12 +1249,12 @@ export default function AdminCommissionsPage() {
                 `Access the platform: ${appUrl}`
             )
         } else if (presetKey === "grp_night_study_drop") {
-            setManualSubject(`Late-Night Hostel Study Drop — 15 Mins Before Sleep`)
+            setManualSubject(`Late-Night Hostel Study Drop - 15 Mins Before Sleep`)
             setManualMessage(
                 `*EVENING REVISION REMINDER*\n\n` +
                 `Before you sleep tonight, invest just 15 focused minutes:\n` +
                 `• Take one 15-Q Blitz Sprint or 10-Q Quick Quiz\n` +
-                `• Read every clinical rationale—especially the ones you miss\n` +
+                `• Read every clinical rationale-especially the ones you miss\n` +
                 `• Save tough questions to your Smart Flashcards for tomorrow morning\n\n` +
                 `Consistency beats last-minute cramming. Log in now: ${appUrl}`
             )
@@ -1284,7 +1284,7 @@ export default function AdminCommissionsPage() {
             setManualMessage(
                 `*NOTICE FOR COURSE REPRESENTATIVES AND CLASS LEADERS*\n\n` +
                 `Want to organize a fun, high-yield 15-minute revision session for your class WhatsApp group tonight?\n` +
-                `Use NursifyGH's *2–4 Player Battle Room* or *Friday Inter-School Arena*—create a room code in 5 seconds, drop it in your class chat, and let your classmates compete live with instant rationales!\n\n` +
+                `Use NursifyGH's *2-4 Player Battle Room* or *Friday Inter-School Arena*-create a room code in 5 seconds, drop it in your class chat, and let your classmates compete live with instant rationales!\n\n` +
                 `Set up your class room here: ${appUrl}/leaderboard?blitz=1`
             )
         } else if (presetKey === "dm_blitz_rival_invite") {
@@ -1392,9 +1392,9 @@ export default function AdminCommissionsPage() {
         setBulkUserFeedback("")
         if (preset === "welcome_install") {
             setBulkType("INFO")
-            setBulkTitle("Welcome to NursifyGH, {first_name} — Quick Guide & Phone App Setup")
+            setBulkTitle("Welcome to NursifyGH, {first_name} - Quick Guide & Phone App Setup")
             setBulkBody(
-                `Hi {first_name}! Welcome to NursifyGH (${appUrl}) — we're glad to have you on board.\n\n` +
+                `Hi {first_name}! Welcome to NursifyGH (${appUrl}) - we're glad to have you on board.\n\n` +
                 `During your free access, you can explore:\n` +
                 `• N&MC Past Question Quizzes & Timed CBT Simulator\n` +
                 `• AI Tutor & Photo Solver (snap any question or handout for instant explanations & study packs)\n` +
@@ -2184,7 +2184,7 @@ export default function AdminCommissionsPage() {
                                                 ) : (
                                                     filteredUsers.map((u) => (
                                                         <option key={u.id} value={String(u.id)}>
-                                                            {sentUserIds.includes(String(u.id)) ? "[SENT] " : ""}{u.full_name || "Unnamed"} — {u.phone_number || "No phone"} · {u.email}
+                                                            {sentUserIds.includes(String(u.id)) ? "[SENT] " : ""}{u.full_name || "Unnamed"} - {u.phone_number || "No phone"} · {u.email}
                                                         </option>
                                                     ))
                                                 )}
@@ -2799,14 +2799,14 @@ export default function AdminCommissionsPage() {
                                                         />
                                                     </td>
                                                     <td className="px-4 py-3">
-                                                        <div className="font-bold text-on-surface">{u.full_name || "—"}</div>
+                                                        <div className="font-bold text-on-surface">{u.full_name || "-"}</div>
                                                         <div className="text-xs text-on-surface-muted">
                                                             {u.email} {u.phone_number ? `· ${u.phone_number}` : ""}
                                                         </div>
                                                     </td>
                                                     <td className="px-4 py-3 text-xs whitespace-nowrap">{formatDateTime(u.date_joined)}</td>
                                                     <td className="px-4 py-3 text-xs">
-                                                        <div>{u.program || "—"} {u.level ? `· L${u.level}` : ""}</div>
+                                                        <div>{u.program || "-"} {u.level ? `· L${u.level}` : ""}</div>
                                                         <div className="text-on-surface-muted">{u.institution || "School not set"}</div>
                                                         <div className="font-mono text-on-surface-muted">
                                                             {u.referral_code ? `Code: ${u.referral_code}` : ""}{" "}
@@ -2965,7 +2965,7 @@ export default function AdminCommissionsPage() {
                                                 return (
                                                     <tr key={a.id} className="hover:bg-surface-subtle/40">
                                                         <td className="px-4 py-3">
-                                                            <div className="font-bold text-on-surface">{a.full_name || "—"}</div>
+                                                            <div className="font-bold text-on-surface">{a.full_name || "-"}</div>
                                                             <div className="text-xs text-on-surface-muted">{a.email}</div>
                                                         </td>
                                                         <td className="px-4 py-3">
@@ -2999,7 +2999,7 @@ export default function AdminCommissionsPage() {
                                                                     </div>
                                                                 ) : (
                                                                     <div>
-                                                                        <div className="font-mono text-on-surface">{a.phone_number || "—"}</div>
+                                                                        <div className="font-mono text-on-surface">{a.phone_number || "-"}</div>
                                                                         <div className="text-[11px] font-semibold text-amber-700">
                                                                             MoMo details not set yet
                                                                         </div>
@@ -3110,7 +3110,7 @@ export default function AdminCommissionsPage() {
                                         {filteredReferrals.map((r) => (
                                             <tr key={r.student_id} className="hover:bg-surface-subtle/40">
                                                 <td className="px-4 py-3">
-                                                    <div className="font-bold text-on-surface">{r.student_name || "—"}</div>
+                                                    <div className="font-bold text-on-surface">{r.student_name || "-"}</div>
                                                     <div className="text-xs text-on-surface-muted">
                                                         {r.student_email} {r.student_phone ? `· ${r.student_phone}` : ""}
                                                     </div>
@@ -3231,13 +3231,13 @@ export default function AdminCommissionsPage() {
                                             (data.trashed_users || []).map((tu) => (
                                                 <tr key={tu.id} className="hover:bg-surface-subtle/40">
                                                     <td className="px-4 py-3">
-                                                        <div className="font-bold text-on-surface">{tu.full_name || "—"}</div>
+                                                        <div className="font-bold text-on-surface">{tu.full_name || "-"}</div>
                                                         <div className="text-xs text-on-surface-muted">
                                                             {tu.email} {tu.phone_number ? `· ${tu.phone_number}` : ""}
                                                         </div>
                                                     </td>
                                                     <td className="px-4 py-3 text-xs">
-                                                        <div>{tu.program || "—"} {tu.level ? `· L${tu.level}` : ""}</div>
+                                                        <div>{tu.program || "-"} {tu.level ? `· L${tu.level}` : ""}</div>
                                                         <div className="text-on-surface-muted">{tu.institution || "School not set"}</div>
                                                     </td>
                                                     <td className="px-4 py-3">
@@ -3286,7 +3286,7 @@ export default function AdminCommissionsPage() {
                                         {filteredPayments.map((p) => (
                                             <tr key={p.id} className="hover:bg-surface-subtle/40">
                                                 <td className="px-4 py-3">
-                                                    <div className="font-bold text-on-surface">{p.student_name || "—"}</div>
+                                                    <div className="font-bold text-on-surface">{p.student_name || "-"}</div>
                                                     <div className="text-xs text-on-surface-muted">
                                                         {p.student_email} {p.student_phone ? `· ${p.student_phone}` : ""}
                                                     </div>
