@@ -585,7 +585,7 @@ export default function DashboardPage() {
                         >
                             <div className="flex items-center justify-between gap-3.5">
                                 <div className="flex items-center gap-3.5 min-w-0">
-                                    <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-white/10 border border-white/15 p-1.5 shadow-inner">
+                                    <div className="h-16 w-24 sm:h-20 sm:w-32 rounded-xl border border-emerald-400/30 overflow-hidden shrink-0 bg-slate-900">
                                         <img
                                             src="/images/features/snap-study-notes.jpg"
                                     onError={(e) => { const img = e.currentTarget; if (!img.dataset.fb) { img.dataset.fb = "1"; img.src = "/images/features/snap-study-pack.svg"; } }}
