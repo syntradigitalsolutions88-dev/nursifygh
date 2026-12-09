@@ -35,7 +35,7 @@ export default function VibeHubPage() {
 
   return (
     <AppShell>
-      <div className="max-w-5xl mx-auto space-y-4 pb-20">
+      <div className="max-w-5xl mx-auto space-y-4 pb-24">
         <VibeHubTab
           user={user}
           programCode={getProgramCode(user.program || "")}

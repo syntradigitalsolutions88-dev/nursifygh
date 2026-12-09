@@ -415,7 +415,7 @@ export default function VibeHubTab({
 
   return (
     <div className="space-y-4">
-      {/* Unified Vibe Hub Header & Navigation */}
+      {/* Single Clean Vibe Hub Header & Navigation Strip */}
       <div className="rounded-2xl border border-slate-800 bg-slate-950 p-3.5 sm:p-4 text-white shadow-xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -454,7 +454,7 @@ export default function VibeHubTab({
           </div>
         </div>
 
-        <div className="grid grid-cols-4 gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+        <div className="grid grid-cols-4 gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
           {[
             { id: "hub", label: "Check-In" },
             { id: "wall", label: `Wall (${filteredPosts.length})` },
@@ -467,7 +467,7 @@ export default function VibeHubTab({
                 key={item.id}
                 type="button"
                 onClick={() => setSection(item.id as VibeSection)}
-                className={`rounded-lg py-2 px-2 text-xs font-extrabold whitespace-nowrap transition-colors ${
+                className={`rounded-lg py-2 px-1.5 text-xs font-extrabold whitespace-nowrap transition-colors ${
                   active ? "bg-teal-400 text-slate-950" : "text-slate-300 hover:bg-slate-800 hover:text-white"
                 }`}
               >
