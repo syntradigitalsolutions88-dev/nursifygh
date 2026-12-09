@@ -14,7 +14,6 @@ import WardWalkAudioPlayer from "../components/WardWalkAudioPlayer"
 import CampusStudyPulse from "../components/CampusStudyPulse"
 import { loadFlashcardDeck } from "../utils/flashcardDeck"
 import { listOfflinePacks } from "../utils/offlineExamPack"
-import HomeBlitzCard from "../components/HomeBlitzCard"
 import VibeHubTab from "../components/VibeHubTab"
 import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
 
@@ -188,7 +187,26 @@ export default function DashboardPage() {
     return (
         <AppShell>
             <div className="max-w-5xl mx-auto space-y-5 pb-20">
-                            <HomeBlitzCard />
+                        <div className="rounded-2xl border border-slate-800 bg-gradient-to-r from-slate-900 via-teal-950 to-slate-900 p-4 text-white shadow-sm flex flex-wrap items-center justify-between gap-3">
+                            <div className="space-y-0.5">
+                                <span className="inline-flex items-center rounded-full bg-teal-400/15 border border-teal-300/30 px-2.5 py-0.5 text-[11px] font-extrabold text-teal-200">
+                                    Student Entertainment Space
+                                </span>
+                                <h2 className="text-base sm:text-lg font-black text-white">
+                                    Nursify Vibe Hub — Check-In, Wall, Polls &amp; Status Card
+                                </h2>
+                                <p className="text-xs text-slate-300">
+                                    Daily spin, campus gist &amp; confessions, quick campus polls, College Wars, and WhatsApp status cards.
+                                </p>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => setActiveTab("vibe")}
+                                className="shrink-0 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-black text-xs sm:text-sm px-4 py-2.5 shadow-xs transition-colors"
+                            >
+                                Open Vibe Hub →
+                            </button>
+                        </div>
 <PwaInstallPrompt />
 
                 {/* Slim Admin Bar (Staff Only) */}
