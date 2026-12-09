@@ -52,6 +52,34 @@ import SharedPlanPage from "./pages/SharedPlanPage"
 import SubscribePage from "./pages/SubscribePage"
 import TermsPage from "./pages/TermsPage"
 
+function AssignmentLockedGate({ children }: { children: React.ReactNode }) {
+  void children
+  return (
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+      <div className="max-w-md w-full rounded-2xl border border-amber-300 bg-white p-6 shadow-lg text-center space-y-4">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-black text-amber-900">
+          🔒 Coming Soon • All Courses
+        </span>
+        <h1 className="text-xl font-black text-slate-900">
+          Assignment &amp; Academic Studio
+        </h1>
+        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          We are putting the finishing touches on Assignment Studio. When it opens, it will handle <strong>all courses and all assignments — not only care plans</strong> — with formatted cover pages and print-ready exports.
+        </p>
+        <div className="flex flex-col gap-2 pt-1">
+          <a
+            href="/dashboard"
+            className="w-full rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm py-2.5 transition-colors"
+          >
+            ← Back to Dashboard
+          </a>
+
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function App() {
   return (
     <>
@@ -121,7 +149,7 @@ export default function App() {
         <Route path="/assignments" element={
           <ProtectedRoute>
             <PaywallGate feature="Assignment & Academic Studio" description="Generate print-ready term papers, NANDA care plans, and clinical case studies formatted to your school's exact cover page and citation standards.">
-              <AssignmentStudioPage />
+              <AssignmentLockedGate><AssignmentStudioPage /></AssignmentLockedGate>
             </PaywallGate>
           </ProtectedRoute>
         } />

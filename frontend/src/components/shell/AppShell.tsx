@@ -119,6 +119,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     const location = useLocation()
     const [profileOpen, setProfileOpen] = useState(false)
     const [moreOpen, setMoreOpen] = useState(false)
+    const [assignmentAlertOpen, setAssignmentAlertOpen] = useState(false)
     const [globalWardRefOpen, setGlobalWardRefOpen] = useState(false)
 
     if (!user) return null
@@ -238,6 +239,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                 <NavLink
                                     key={item.to}
                                     to={item.to}
+                                    onClick={(e) => {
+                                        if (item.to === "/assignments") {
+                                            e.preventDefault()
+                                            setAssignmentAlertOpen(true)
+                                        }
+                                    }}
                                     end={item.end}
                                     className={({ isActive }) =>
                                         `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive ? "bg-brand-50 text-brand-800 font-semibold" : "text-on-surface-muted hover:text-on-surface hover:bg-surface-inset"}`
@@ -592,6 +599,28 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             </button>
                         </div>
 
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setMoreOpen(false)
+                                setAssignmentAlertOpen(true)
+                            }}
+                            className="w-full text-left rounded-2xl border border-amber-300 bg-amber-50/90 hover:bg-amber-100/80 p-3 flex items-center justify-between gap-3 transition-colors"
+                        >
+                            <div className="min-w-0">
+                                <div className="flex items-center gap-1.5">
+                                    <span className="text-xs font-black text-slate-900">Assignment Studio</span>
+                                    <span className="rounded-full bg-amber-400 text-slate-950 px-2 py-0.5 text-[10px] font-black">
+                                        🔒 Soon
+                                    </span>
+                                </div>
+                                <p className="text-[11px] font-semibold text-slate-700 mt-0.5">
+                                    For ALL courses &amp; assignments — not only care plans
+                                </p>
+                            </div>
+                            <span className="shrink-0 text-xs font-black text-amber-900">Info →</span>
+                        </button>
+
                         <div>
                             <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                                 Clinical &amp; Ward Practice
@@ -721,6 +750,43 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <OnboardingTour />
             </div>
             {!moreOpen && <ChatWidget compact />}
+            {assignmentAlertOpen && (
+                <div
+                    className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
+                    onClick={() => setAssignmentAlertOpen(false)}
+                >
+                    <div
+                        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl space-y-3.5"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-black text-amber-900">
+                                🔒 Launching Soon • All Courses
+                            </span>
+                            <button
+                                type="button"
+                                onClick={() => setAssignmentAlertOpen(false)}
+                                className="rounded-lg bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-xs font-bold text-slate-700"
+                            >
+                                Close
+                            </button>
+                        </div>
+                        <h3 className="text-lg font-black text-slate-900">
+                            Assignment &amp; Academic Studio
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            This feature is locked while final updates are being completed. It supports <strong>ALL courses and ALL assignments — not only Care Plans</strong>!
+                        </p>
+                        <button
+                            type="button"
+                            onClick={() => setAssignmentAlertOpen(false)}
+                            className="w-full rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm py-2.5 transition-colors"
+                        >
+                            Got It
+                        </button>
+                    </div>
+                </div>
+            )}
         </div>
     )
 }

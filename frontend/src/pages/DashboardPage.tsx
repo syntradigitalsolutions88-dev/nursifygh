@@ -67,6 +67,7 @@ export default function DashboardPage() {
     
 
     const [quickRefOpen, setQuickRefOpen] = useState(false)
+    const [assignmentSoonOpen, setAssignmentSoonOpen] = useState(false)
     const [courseSemFilter, setCourseSemFilter] = useState<"ALL" | "1" | "2">("ALL")
     const [studioSubTab, setStudioSubTab] = useState<"audio" | "exam">("audio")
     const [hideAmbassadorBanner, setHideAmbassadorBanner] = useState(() => {
@@ -937,53 +938,6 @@ export default function DashboardPage() {
                         )}
 
                         <div
-                            onClick={() => navigate("/assignments")}
-                            role="button"
-                            tabIndex={0}
-                            onKeyDown={(e) => {
-                                if (e.key === "Enter" || e.key === " ") navigate("/assignments")
-                            }}
-                            className="group cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-2xs hover:border-teal-400 transition-all grid grid-cols-1 sm:grid-cols-12"
-                        >
-                            <div className="sm:col-span-5 relative h-36 sm:h-full min-h-[132px] overflow-hidden bg-slate-100">
-                                <img
-                                    src="/images/features/assignment-studio.jpg"
-                                    onError={(e) => {
-                                        const img = e.currentTarget
-                                        if (!img.dataset.fallback) {
-                                            img.dataset.fallback = "1"
-                                            img.src = "/images/features/careplans.svg"
-                                            img.className = "h-full w-full object-contain p-5"
-                                        }
-                                    }}
-                                    alt="Students preparing formatted academic assignments"
-                                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                />
-                                <span className="absolute top-2.5 left-2.5 rounded-full bg-white/90 backdrop-blur-xs border border-slate-200 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-800">
-                                    Academic Studio
-                                </span>
-                            </div>
-                            <div className="sm:col-span-7 p-4 flex flex-col justify-between gap-3">
-                                <div className="space-y-1">
-                                    <div className="text-base sm:text-lg font-black tracking-tight text-slate-900">
-                                        Assignment &amp; Academic Studio
-                                    </div>
-                                    <p className="text-xs text-slate-600 leading-relaxed">
-                                        Generate print-ready term papers, NANDA care plans, and clinical case studies formatted to your school&apos;s exact cover page standards.
-                                    </p>
-                                </div>
-                                <div className="flex items-center justify-between gap-2">
-                                    <span className="text-[11px] font-bold text-teal-700">
-                                        DOCX • APA / Harvard • Cover Page
-                                    </span>
-                                    <span className="rounded-xl bg-teal-600 group-hover:bg-teal-700 text-white font-black text-xs px-3.5 py-2 transition-colors">
-                                        Open Studio →
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div
                             onClick={() => navigate("/vibe-hub")}
                             role="button"
                             tabIndex={0}
@@ -1185,6 +1139,49 @@ export default function DashboardPage() {
             </div>
 
             <GhanaQuickRefDrawer open={quickRefOpen} onClose={() => setQuickRefOpen(false)} />
+            {assignmentSoonOpen && (
+                <div
+                    className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
+                    onClick={() => setAssignmentSoonOpen(false)}
+                >
+                    <div
+                        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl space-y-3.5"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-black text-amber-900">
+                                🔒 Launching Soon • All Courses
+                            </span>
+                            <button
+                                type="button"
+                                onClick={() => setAssignmentSoonOpen(false)}
+                                className="rounded-lg bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-xs font-bold text-slate-700"
+                            >
+                                Close
+                            </button>
+                        </div>
+                        <h3 className="text-lg font-black text-slate-900">
+                            Assignment &amp; Academic Studio
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            This feature is currently locked while final polishing is underway. Once unlocked, it works for <strong>ALL courses and ALL assignments — not only Care Plans</strong>!
+                        </p>
+                        <div className="rounded-xl bg-teal-50 border border-teal-200 p-3 text-xs text-teal-950 space-y-1">
+                            <p className="font-extrabold">What you will be able to generate:</p>
+                            <p>• Term papers, essays, seminar write-ups &amp; presentations for every course</p>
+                            <p>• Clinical case studies &amp; NANDA care plans</p>
+                            <p>• Print-ready formatting with your school&apos;s exact cover page</p>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setAssignmentSoonOpen(false)}
+                            className="w-full rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm py-2.5 transition-colors"
+                        >
+                            Got It — Notify Me When Ready
+                        </button>
+                    </div>
+                </div>
+            )}
         </AppShell>
     )
 }

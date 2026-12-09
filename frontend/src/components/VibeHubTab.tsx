@@ -36,7 +36,35 @@ interface VibeHubTabProps {
   onBackToDashboard?: () => void
 }
 
-type VibeSection = "blitz" | "wars" | "games" | "wall" | "hub" | "roster"
+type VibeSection = "blitz" | "wars" | "games" | "focus" | "wall" | "hub" | "roster"
+
+
+const CAMPUS_WYR_LIST = [
+  {
+    prompt: "Exam Week Study Style:",
+    a: "4:00 AM Dawn Lock-In with quiet hostel corridor",
+    b: "10:00 PM Night Owl group drill with past questions",
+    pctA: 56,
+  },
+  {
+    prompt: "Clinical & Lecture Revision:",
+    a: "Handwritten color-coded summary sheets",
+    b: "20-question timed CBT drills on your phone",
+    pctA: 48,
+  },
+  {
+    prompt: "Lecture Hall Survival:",
+    a: "Front row right in front of the lecturer",
+    b: "Back row beside the only working power socket",
+    pctA: 37,
+  },
+  {
+    prompt: "Post-Ward Reset:",
+    a: "2-hour power nap immediately after afternoon handover",
+    b: "Light walk + Ward Audio recap before dinner",
+    pctA: 62,
+  },
+]
 
 const MOOD_OPTIONS = [
   {
@@ -128,6 +156,98 @@ export default function VibeHubTab({
   const [isAnonymous, setIsAnonymous] = useState<boolean>(true)
   const [submittingPost, setSubmittingPost] = useState<boolean>(false)
   const [feedbackMsg, setFeedbackMsg] = useState<string>("")
+  const [soundTrack, setSoundTrack] = useState<"none" | "rain" | "pad" | "breeze">("none")
+  const [focusMinutes, setFocusMinutes] = useState<number>(25)
+  const [focusSecondsLeft, setFocusSecondsLeft] = useState<number>(25 * 60)
+  const [focusRunning, setFocusRunning] = useState<boolean>(false)
+  const [wyrIndex, setWyrIndex] = useState<number>(0)
+  const [wyrChoice, setWyrChoice] = useState<"A" | "B" | null>(null)
+  const [schoolRallied, setSchoolRallied] = useState<boolean>(false)
+  const audioStopRef = useRef<(() => void) | null>(null)
+
+  useEffect(() => {
+    if (audioStopRef.current) {
+      audioStopRef.current()
+      audioStopRef.current = null
+    }
+    if (soundTrack === "none") return
+    try {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+      const ctx = new AudioCtx()
+      const master = ctx.createGain()
+      master.gain.value = 0.08
+      master.connect(ctx.destination)
+
+      if (soundTrack === "pad") {
+        const oscs = [220, 277.18, 329.63].map((freq) => {
+          const osc = ctx.createOscillator()
+          osc.type = "sine"
+          osc.frequency.value = freq
+          osc.connect(master)
+          osc.start()
+          return osc
+        })
+        audioStopRef.current = () => {
+          oscs.forEach((o) => {
+            try {
+              o.stop()
+            } catch {}
+          })
+          ctx.close().catch(() => {})
+        }
+      } else {
+        const bufferSize = ctx.sampleRate * 2
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate)
+        const data = buffer.getChannelData(0)
+        let lastOut = 0
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1
+          data[i] = soundTrack === "rain" ? (lastOut + 0.04 * white) / 1.04 : white * 0.35
+          lastOut = data[i]
+        }
+        const noise = ctx.createBufferSource()
+        noise.buffer = buffer
+        noise.loop = true
+        const filter = ctx.createBiquadFilter()
+        filter.type = "lowpass"
+        filter.frequency.value = soundTrack === "rain" ? 750 : 380
+        noise.connect(filter)
+        filter.connect(master)
+        noise.start()
+        audioStopRef.current = () => {
+          try {
+            noise.stop()
+          } catch {}
+          ctx.close().catch(() => {})
+        }
+      }
+    } catch {}
+
+    return () => {
+      if (audioStopRef.current) {
+        audioStopRef.current()
+        audioStopRef.current = null
+      }
+    }
+  }, [soundTrack])
+
+  useEffect(() => {
+    if (!focusRunning) return
+    const timer = window.setInterval(() => {
+      setFocusSecondsLeft((prev) => {
+        if (prev <= 1) {
+          setFocusRunning(false)
+          setVibeXp((xp) => xp + 50)
+          setFeedbackMsg("Lock-In Study Session complete! +50 Vibe XP earned.")
+          return focusMinutes * 60
+        }
+        return prev - 1
+      })
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [focusRunning, focusMinutes])
   const [squadCopied, setSquadCopied] = useState<boolean>(false)
 
   const [selectedMoodId, setSelectedMoodId] = useState<string>(() => {
@@ -479,14 +599,15 @@ export default function VibeHubTab({
           </div>
         </div>
 
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+        <div className="flex items-center gap-1.5 overflow-x-auto bg-slate-900 p-1.5 rounded-xl border border-slate-800">
           {[
-            { id: "blitz", label: "⚡ Blitz" },
-            { id: "wars", label: "Wars" },
-            { id: "games", label: "Games" },
-            { id: "wall", label: `Wall (${filteredPosts.length})` },
-            { id: "hub", label: "Check-In" },
-            { id: "roster", label: "Budget" },
+            { id: "blitz", label: "⚡ Blitz & Duels" },
+            { id: "wars", label: "🏆 College Wars" },
+            { id: "games", label: "🎮 Study Games" },
+            { id: "focus", label: "🎧 Focus DJ" },
+            { id: "wall", label: `💬 Wall (${filteredPosts.length})` },
+            { id: "hub", label: "🎡 Daily Spin" },
+            { id: "roster", label: "📅 Roster & Budget" },
           ].map((item) => {
             const active = section === item.id
             return (
@@ -511,6 +632,123 @@ export default function VibeHubTab({
           <FridayNmcBlitz />
         </div>
       )}
+
+      {/* Focus DJ: Offline Study Soundscapes & Lock-In Study Timer */}
+      {section === "focus" && (() => {
+        const mins = String(Math.floor(focusSecondsLeft / 60)).padStart(2, "0")
+        const secs = String(focusSecondsLeft % 60).padStart(2, "0")
+        return (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="rounded-2xl border border-slate-800 bg-slate-950 p-5 text-white shadow-2xs space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-300">
+                    Deep Study Lock-In • +50 XP
+                  </span>
+                  <h3 className="text-base sm:text-lg font-black text-white">
+                    Campus Focus Pomodoro Timer
+                  </h3>
+                </div>
+                <div className="flex items-center gap-1">
+                  {[15, 25, 45].map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => {
+                        setFocusRunning(false)
+                        setFocusMinutes(m)
+                        setFocusSecondsLeft(m * 60)
+                      }}
+                      className={`rounded-lg px-2.5 py-1 text-xs font-extrabold ${
+                        focusMinutes === m
+                          ? "bg-teal-400 text-slate-950"
+                          : "bg-white/10 text-slate-200 hover:bg-white/15"
+                      }`}
+                    >
+                      {m}m
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-white/10 bg-slate-900/90 py-6 text-center space-y-1">
+                <div className="text-4xl sm:text-5xl font-black tracking-tight tabular-nums text-teal-300">
+                  {mins}:{secs}
+                </div>
+                <p className="text-xs text-slate-400">
+                  {focusRunning ? "Focus mode active — stay locked in!" : "Pick a duration and start a distraction-free block"}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setFocusRunning((r) => !r)}
+                  className="flex-1 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-black text-xs sm:text-sm py-2.5 transition-colors"
+                >
+                  {focusRunning ? "Pause Timer" : "Start Focus Session"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFocusRunning(false)
+                    setFocusSecondsLeft(focusMinutes * 60)
+                  }}
+                  className="rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 text-white font-bold text-xs px-4 py-2.5"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">
+                    Zero Data • Works Offline
+                  </span>
+                  <h3 className="text-base sm:text-lg font-black text-slate-900">
+                    Ambient Study Soundscapes
+                  </h3>
+                </div>
+                {soundTrack !== "none" && (
+                  <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-900">
+                    Playing
+                  </span>
+                )}
+              </div>
+              <p className="text-xs text-slate-600">
+                Block out noisy hostel corridors or busy study halls with synthesized background audio generated right on your device:
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {[
+                  { id: "rain", title: "Hostel Roof Rain", desc: "Soft steady rainfall for reading" },
+                  { id: "pad", title: "Library Warm Chord", desc: "Calm harmonic ambient tone" },
+                  { id: "breeze", title: "Quiet Night Breeze", desc: "Low-frequency wind masking" },
+                  { id: "none", title: "Silence / Off", desc: "Stop background soundscape" },
+                ].map((track) => {
+                  const active = soundTrack === track.id
+                  return (
+                    <button
+                      key={track.id}
+                      type="button"
+                      onClick={() => setSoundTrack(track.id as "none" | "rain" | "pad" | "breeze")}
+                      className={`text-left rounded-xl border p-3 transition-all ${
+                        active
+                          ? "border-teal-500 bg-teal-50 text-teal-950"
+                          : "border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800"
+                      }`}
+                    >
+                      <div className="text-xs font-black">{track.title}</div>
+                      <div className="text-[11px] text-slate-500 mt-0.5">{track.desc}</div>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          </div>
+        )
+      })()}
 
       {/* Space 1: Daily Check-In Spin, Campus Artwork & Status Card */}
       {section === "hub" && (
@@ -647,8 +885,10 @@ export default function VibeHubTab({
         </div>
       )}
 
-      {/* Space 1B: Interactive Vibe Games, Myth vs Fact & Campus Polls */}
+      {/* Space 1B: Interactive Vibe Games, Myth vs Fact, Polls & Would You Rather */}
       {section === "games" && (
+        <div className="space-y-4">
+
         <VibeGamesPanel
           user={user}
           programCode={programCode}
@@ -657,6 +897,78 @@ export default function VibeHubTab({
             setFeedbackMsg(`+${pts} Vibe XP earned from Vibe Games!`)
           }}
         />
+
+          {(() => {
+            const item = CAMPUS_WYR_LIST[wyrIndex % CAMPUS_WYR_LIST.length]
+            return (
+              <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
+                      Tertiary Student Debate • +15 XP
+                    </span>
+                    <h3 className="text-sm sm:text-base font-black text-slate-900">
+                      Campus &amp; Clinical Would You Rather
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setWyrChoice(null)
+                      setWyrIndex((i) => i + 1)
+                    }}
+                    className="rounded-lg bg-slate-100 hover:bg-slate-200 px-3 py-1.5 text-xs font-bold text-slate-800"
+                  >
+                    Next Prompt →
+                  </button>
+                </div>
+                <p className="text-xs sm:text-sm font-extrabold text-slate-800">{item.prompt}</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!wyrChoice) {
+                        setVibeXp((xp) => xp + 15)
+                        setFeedbackMsg("Vote recorded! +15 Vibe XP")
+                      }
+                      setWyrChoice("A")
+                    }}
+                    className={`text-left rounded-xl border p-3 text-xs font-bold transition-colors ${
+                      wyrChoice === "A"
+                        ? "border-teal-500 bg-teal-50 text-teal-950"
+                        : "border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800"
+                    }`}
+                  >
+                    <div>{item.a}</div>
+                    {wyrChoice && (
+                      <div className="mt-1.5 text-[11px] font-black text-teal-700">{item.pctA}% of students</div>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!wyrChoice) {
+                        setVibeXp((xp) => xp + 15)
+                        setFeedbackMsg("Vote recorded! +15 Vibe XP")
+                      }
+                      setWyrChoice("B")
+                    }}
+                    className={`text-left rounded-xl border p-3 text-xs font-bold transition-colors ${
+                      wyrChoice === "B"
+                        ? "border-indigo-500 bg-indigo-50 text-indigo-950"
+                        : "border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800"
+                    }`}
+                  >
+                    <div>{item.b}</div>
+                    {wyrChoice && (
+                      <div className="mt-1.5 text-[11px] font-black text-indigo-700">{100 - item.pctA}% of students</div>
+                    )}
+                  </button>
+                </div>
+              </div>
+            )
+          })()}
+        </div>
       )}
 
       {/* Space 2: Campus Confessions & Ward Gist Wall */}
@@ -886,6 +1198,31 @@ export default function VibeHubTab({
       {/* Space 3: Inter-School College Wars & Campus Pulse */}
       {section === "wars" && (
         <div className="space-y-4">
+          <div className="rounded-2xl border border-teal-500/30 bg-gradient-to-r from-slate-900 to-teal-950 p-4 text-white flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-teal-300">
+                Inter-School Pride Boost
+              </div>
+              <div className="text-sm sm:text-base font-black">
+                {user.institution || "Your Nursing & Health College"}
+              </div>
+              <p className="text-xs text-slate-300">
+                Every Blitz sprint, study game, and daily check-in adds points to your school&apos;s national rank.
+              </p>
+            </div>
+            <button
+              type="button"
+              disabled={schoolRallied}
+              onClick={() => {
+                setSchoolRallied(true)
+                setVibeXp((xp) => xp + 15)
+                setFeedbackMsg(`Rallied ${user.institution || "your college"}! +15 Vibe XP`)
+              }}
+              className="rounded-xl bg-teal-400 hover:bg-teal-300 disabled:opacity-60 text-slate-950 font-black text-xs px-4 py-2.5 transition-colors"
+            >
+              {schoolRallied ? "School Rallied ✓" : "Rally My School (+15 XP)"}
+            </button>
+          </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-2.5">
           <div className="flex items-center justify-between">
             <h3 className="text-sm sm:text-base font-extrabold text-slate-900">College Wars</h3>
