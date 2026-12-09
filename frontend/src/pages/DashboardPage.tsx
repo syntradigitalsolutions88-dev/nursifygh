@@ -638,7 +638,7 @@ export default function DashboardPage() {
                                     alt="Assignment and Academic Studio for all courses"
                                     className="h-full w-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
                                 />
-                                <span className="absolute top-2 left-2 rounded-full bg-amber-400 text-slate-950 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide shadow-2xs">
+                                <span className="absolute top-2.5 left-3 rounded-full bg-amber-400 text-slate-950 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide shadow-2xs">
                                     Soon
                                 </span>
                             </div>
@@ -653,7 +653,7 @@ export default function DashboardPage() {
                                         </span>
                                     </div>
                                     <p className="text-xs text-slate-300 leading-snug">
-                                        Generate print-ready term papers, essays, case studies &amp; care plans across every course.
+                                        Structured academic writing, term papers, case analyses, and care plans across all courses.
                                     </p>
                                 </div>
                                 <div className="flex items-center justify-between gap-2">
