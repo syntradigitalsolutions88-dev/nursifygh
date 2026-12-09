@@ -36,34 +36,6 @@ export default function VibeHubPage() {
   return (
     <AppShell>
       <div className="max-w-5xl mx-auto space-y-4 pb-20">
-        <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => navigate("/dashboard")}
-              className="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 px-3 py-1.5 text-xs font-extrabold transition-colors"
-            >
-              ← Dashboard
-            </button>
-            <div>
-              <h1 className="text-base sm:text-lg font-black text-slate-900">
-                Nursify Vibe Hub
-              </h1>
-              <p className="text-xs text-slate-500">
-                {formatProgramLabel(user.program || "")} • Level {user.level || 100}
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => navigate("/courses")}
-            className="rounded-xl bg-teal-600 hover:bg-teal-700 text-white px-3.5 py-2 text-xs font-bold transition-colors"
-          >
-            Courses →
-          </button>
-        </div>
-
         <VibeHubTab
           user={user}
           programCode={getProgramCode(user.program || "")}

@@ -415,58 +415,51 @@ export default function VibeHubTab({
 
   return (
     <div className="space-y-4">
-      {/* Standalone Vibe Hub Dashboard Header */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-950 px-4 py-3 text-white flex flex-wrap items-center justify-between gap-2 shadow-xs">
-        <div className="flex items-center gap-2.5">
-          {onBackToDashboard && (
-            <button
-              type="button"
-              onClick={onBackToDashboard}
-              className="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-extrabold text-white transition-colors"
-            >
-              ← Main Dashboard
-            </button>
-          )}
-          <div>
-            <div className="text-xs sm:text-sm font-black tracking-tight text-white">
-              Nursify Vibe Hub Dashboard — All Programs &amp; Levels
+      {/* Unified Vibe Hub Header & Navigation */}
+      <div className="rounded-2xl border border-slate-800 bg-slate-950 p-3.5 sm:p-4 text-white shadow-xs space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            {onBackToDashboard && (
+              <button
+                type="button"
+                onClick={onBackToDashboard}
+                className="shrink-0 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-extrabold text-white transition-colors"
+              >
+                ← Dashboard
+              </button>
+            )}
+            <div className="min-w-0">
+              <div className="text-sm sm:text-base font-black tracking-tight text-white truncate">
+                Nursify Vibe Hub
+              </div>
+              <div className="text-[11px] text-teal-200 font-semibold truncate">
+                {programCode} • Level {user.level || 100} • Lv.{vibeLevel} ({vibeXp} XP)
+              </div>
             </div>
-            <div className="text-[11px] text-teal-200 font-semibold">
-              {programCode} Level {user.level || 100} • Vibe Level {vibeLevel} ({vibeXp} XP)
-            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <span className="rounded-full bg-teal-500/15 border border-teal-400/25 px-2.5 py-1 text-[11px] font-bold text-teal-200">
+              {spunToday ? "Spin Done ✓" : "Spin Ready"}
+            </span>
+            {onJumpToCourses && (
+              <button
+                type="button"
+                onClick={onJumpToCourses}
+                className="rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 px-3 py-1.5 text-xs font-extrabold transition-colors"
+              >
+                Courses →
+              </button>
+            )}
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-[11px] font-bold">
-          <span className="rounded-full bg-teal-500/15 border border-teal-400/25 px-2.5 py-1 text-teal-200">
-            {spunToday ? "Daily Spin ✓" : "Spin Ready"}
-          </span>
-        </div>
-      </div>
-
-      {/* Clean, Easy-to-Navigate Vibe Hub Sub-Bar */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-2xs space-y-2">
-        <div className="flex items-center justify-between gap-2 px-1">
-          <div className="text-xs font-extrabold text-slate-900">
-            Student Vibe Space • <span className="text-teal-700">Level {vibeLevel} ({vibeXp} XP)</span>
-          </div>
-          {onJumpToCourses && (
-            <button
-              type="button"
-              onClick={onJumpToCourses}
-              className="rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 px-2.5 py-1 text-xs font-extrabold text-teal-950"
-            >
-              Courses →
-            </button>
-          )}
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+        <div className="grid grid-cols-4 gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
           {[
-            { id: "hub", label: "Check-In & Card" },
-            { id: "wall", label: `Campus Wall (${filteredPosts.length})` },
-            { id: "wars", label: "College Wars" },
-            { id: "roster", label: "Shift & Budget" },
+            { id: "hub", label: "Check-In" },
+            { id: "wall", label: `Wall (${filteredPosts.length})` },
+            { id: "wars", label: "Wars" },
+            { id: "roster", label: "Budget" },
           ].map((item) => {
             const active = section === item.id
             return (
@@ -474,8 +467,8 @@ export default function VibeHubTab({
                 key={item.id}
                 type="button"
                 onClick={() => setSection(item.id as VibeSection)}
-                className={`rounded-xl py-2 px-2.5 text-xs font-extrabold transition-colors ${
-                  active ? "bg-slate-900 text-white" : "bg-slate-50 text-slate-700 hover:bg-slate-100"
+                className={`rounded-lg py-2 px-2 text-xs font-extrabold whitespace-nowrap transition-colors ${
+                  active ? "bg-teal-400 text-slate-950" : "text-slate-300 hover:bg-slate-800 hover:text-white"
                 }`}
               >
                 {item.label}
