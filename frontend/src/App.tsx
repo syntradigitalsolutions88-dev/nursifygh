@@ -58,7 +58,7 @@ function AssignmentLockedGate({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <div className="max-w-md w-full rounded-2xl border border-amber-300 bg-white p-6 shadow-lg text-center space-y-4">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-black text-amber-900">
-          🔒 Coming Soon • All Courses
+          Coming Soon • All Courses
         </span>
         <h1 className="text-xl font-black text-slate-900">
           Assignment &amp; Academic Studio

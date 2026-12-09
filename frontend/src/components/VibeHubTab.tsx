@@ -39,6 +39,28 @@ interface VibeHubTabProps {
 type VibeSection = "blitz" | "wars" | "games" | "focus" | "wall" | "hub" | "roster"
 
 
+
+const VIBE_TRIVIA_CHAIN = [
+  {
+    q: "Which cranial nerve controls facial expression and taste on the anterior two-thirds of the tongue?",
+    options: ["Facial Nerve (CN VII)", "Vagus Nerve (CN X)", "Trigeminal Nerve (CN V)"],
+    answerIdx: 0,
+    note: "CN VII (Facial nerve) innervates muscles of facial expression and anterior 2/3 tongue taste.",
+  },
+  {
+    q: "During active malaria care in Ghana, what is the gold-standard first-line treatment for uncomplicated Plasmodium falciparum?",
+    options: ["Oral Chloroquine", "Artemisinin-based Combination Therapy (ACT)", "IV Ceftriaxone alone"],
+    answerIdx: 1,
+    note: "ACT (such as Artemether-Lumefantrine) is the standard first-line treatment for uncomplicated falciparum malaria.",
+  },
+  {
+    q: "What does a normal resting adult respiratory rate range between?",
+    options: ["6–10 breaths/min", "12–20 breaths/min", "24–32 breaths/min"],
+    answerIdx: 1,
+    note: "Normal adult resting respiration is 12–20 breaths per minute.",
+  },
+]
+
 const CAMPUS_WYR_LIST = [
   {
     prompt: "Exam Week Study Style:",
@@ -162,7 +184,58 @@ export default function VibeHubTab({
   const [focusRunning, setFocusRunning] = useState<boolean>(false)
   const [wyrIndex, setWyrIndex] = useState<number>(0)
   const [wyrChoice, setWyrChoice] = useState<"A" | "B" | null>(null)
-  const [schoolRallied, setSchoolRallied] = useState<boolean>(false)
+  const [schoolRallied, setSchoolRallied] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem("nursify_school_rallied_v1") === "1"
+    } catch {
+      return false
+    }
+  })
+  const [triviaIdx, setTriviaIdx] = useState<number>(0)
+  const [triviaPicked, setTriviaPicked] = useState<number | null>(null)
+  const [triviaStreak, setTriviaStreak] = useState<number>(0)
+  const [vibeTheme, setVibeTheme] = useState<"emerald" | "indigo" | "amber">(() => {
+    try {
+      const t = localStorage.getItem("nursify_vibe_theme_v1")
+      return t === "indigo" || t === "amber" ? t : "emerald"
+    } catch {
+      return "emerald"
+    }
+  })
+  const [nowTick, setNowTick] = useState<number>(() => Date.now())
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNowTick(Date.now()), 1000)
+    return () => window.clearInterval(id)
+  }, [])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("nursify_vibe_theme_v1", vibeTheme)
+    } catch {}
+  }, [vibeTheme])
+
+  const studyCountdownLabel = (() => {
+    const d = new Date(nowTick)
+    const target = new Date(d)
+    target.setHours(20, 0, 0, 0)
+    if (d.getTime() >= target.getTime()) {
+      target.setDate(target.getDate() + 1)
+    }
+    const diffSec = Math.max(0, Math.floor((target.getTime() - d.getTime()) / 1000))
+    const hrs = String(Math.floor(diffSec / 3600)).padStart(2, "0")
+    const mins = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0")
+    const secs = String(diffSec % 60).padStart(2, "0")
+    return `${hrs}h ${mins}m ${secs}s to 8:00 PM Study`
+  })()
+
+  const [customStatusNote, setCustomStatusNote] = useState<string>(() => {
+    try {
+      return localStorage.getItem("nursify_vibe_note_v1") || ""
+    } catch {
+      return ""
+    }
+  })
   const audioStopRef = useRef<(() => void) | null>(null)
 
   useEffect(() => {
@@ -261,7 +334,19 @@ export default function VibeHubTab({
   const [spinning, setSpinning] = useState<boolean>(false)
   const [spinAngle, setSpinAngle] = useState<number>(0)
   const [spinReward, setSpinReward] = useState<string>("")
-  const [vibeXp, setVibeXp] = useState<number>(0)
+  const [vibeXp, setVibeXp] = useState<number>(() => {
+    try {
+      return Number(localStorage.getItem("nursify_vibe_xp_v1") || "0") || 0
+    } catch {
+      return 0
+    }
+  })
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("nursify_vibe_xp_v1", String(vibeXp))
+    } catch {}
+  }, [vibeXp])
   const [referralCode, setReferralCode] = useState<string>(user.referral_code || "")
 
   const [shifts, setShifts] = useState<Record<string, "Morning" | "Afternoon" | "Night" | "Off">>(() => {
@@ -599,6 +684,51 @@ export default function VibeHubTab({
           </div>
         </div>
 
+                  <div className="flex flex-wrap items-center gap-1.5">
+            <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-[11px] font-extrabold text-teal-200 tabular-nums">
+              {studyCountdownLabel}
+            </span>
+            {(["emerald", "indigo", "amber"] as const).map((th) => {
+              const labelMap = { emerald: "Teal", indigo: "Indigo", amber: "Dawn" }
+              return (
+                <button
+                  key={th}
+                  type="button"
+                  onClick={() => setVibeTheme(th)}
+                  className={`rounded-full px-2.5 py-1 text-[11px] font-black transition-colors ${
+                    vibeTheme === th
+                      ? "bg-teal-400 text-slate-950"
+                      : "bg-white/10 text-slate-300 hover:bg-white/15"
+                  }`}
+                >
+                  {labelMap[th]}
+                </button>
+              )
+            })}
+          </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5">
+              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-[11px] font-extrabold text-teal-200 tabular-nums">
+                {studyCountdownLabel}
+              </span>
+              {(["emerald", "indigo", "amber"] as const).map((th) => {
+                const labelMap = { emerald: "Teal", indigo: "Indigo", amber: "Dawn" }
+                return (
+                  <button
+                    key={th}
+                    type="button"
+                    onClick={() => setVibeTheme(th)}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-black transition-colors ${
+                      vibeTheme === th
+                        ? "bg-teal-400 text-slate-950"
+                        : "bg-white/10 text-slate-300 hover:bg-white/15"
+                    }`}
+                  >
+                    {labelMap[th]}
+                  </button>
+                )
+              })}
+            </div>
         <div className="flex items-center gap-1.5 overflow-x-auto bg-slate-900 p-1.5 rounded-xl border border-slate-800">
           {[
             { id: "blitz", label: "⚡ Blitz & Duels" },
@@ -866,10 +996,24 @@ export default function VibeHubTab({
             <span className="text-xs text-slate-300">
               Share your tertiary mood tag in class or hostel WhatsApp groups:
             </span>
+            <input
+              type="text"
+              maxLength={80}
+              value={customStatusNote}
+              onChange={(e) => {
+                setCustomStatusNote(e.target.value)
+                try {
+                  localStorage.setItem("nursify_vibe_note_v1", e.target.value)
+                } catch {}
+              }}
+              placeholder="Add a custom campus note (optional)..."
+              className="w-full sm:w-64 rounded-lg border border-white/15 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-teal-400"
+            />
             <button
               type="button"
               onClick={() => {
-                const tag = `Nursify Vibe (${programCode} L${user.level || 100}) — ${currentMood.badge}: "${currentMood.quote}"`
+                const extra = customStatusNote.trim() ? ` [${customStatusNote.trim()}]` : ""
+                const tag = `Nursify Vibe (${programCode} L${user.level || 100}) — ${currentMood.badge}${extra}: "${currentMood.quote}"`
                 try {
                   navigator.clipboard?.writeText(tag)
                 } catch {}
@@ -885,11 +1029,10 @@ export default function VibeHubTab({
         </div>
       )}
 
-      {/* Space 1B: Interactive Vibe Games, Myth vs Fact, Polls & Would You Rather */}
-      {section === "games" && (
-        <div className="space-y-4">
-
-        <VibeGamesPanel
+        {/* Space 1B: Interactive Vibe Games, Myth vs Fact, Polls & Would You Rather */}
+        {section === "games" && (
+          <div className="space-y-4">
+            <VibeGamesPanel
           user={user}
           programCode={programCode}
           onEarnXp={(pts) => {
@@ -898,78 +1041,148 @@ export default function VibeHubTab({
           }}
         />
 
-          {(() => {
-            const item = CAMPUS_WYR_LIST[wyrIndex % CAMPUS_WYR_LIST.length]
-            return (
-              <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div>
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
-                      Tertiary Student Debate • +15 XP
-                    </span>
-                    <h3 className="text-sm sm:text-base font-black text-slate-900">
-                      Campus &amp; Clinical Would You Rather
-                    </h3>
+            {(() => {
+              const item = CAMPUS_WYR_LIST[wyrIndex % CAMPUS_WYR_LIST.length]
+              return (
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
+                        Tertiary Student Debate • +15 XP
+                      </span>
+                      <h3 className="text-sm sm:text-base font-black text-slate-900">
+                        Campus &amp; Clinical Would You Rather
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setWyrChoice(null)
+                        setWyrIndex((i) => i + 1)
+                      }}
+                      className="rounded-lg bg-slate-100 hover:bg-slate-200 px-3 py-1.5 text-xs font-bold text-slate-800"
+                    >
+                      Next Prompt →
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setWyrChoice(null)
-                      setWyrIndex((i) => i + 1)
-                    }}
-                    className="rounded-lg bg-slate-100 hover:bg-slate-200 px-3 py-1.5 text-xs font-bold text-slate-800"
-                  >
-                    Next Prompt →
-                  </button>
+                  <p className="text-xs sm:text-sm font-extrabold text-slate-800">{item.prompt}</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!wyrChoice) {
+                          setVibeXp((xp) => xp + 15)
+                          setFeedbackMsg("Vote recorded! +15 Vibe XP")
+                        }
+                        setWyrChoice("A")
+                      }}
+                      className={`text-left rounded-xl border p-3 text-xs font-bold transition-colors ${
+                        wyrChoice === "A"
+                          ? "border-teal-500 bg-teal-50 text-teal-950"
+                          : "border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800"
+                      }`}
+                    >
+                      <div>{item.a}</div>
+                      {wyrChoice && (
+                        <div className="mt-1.5 text-[11px] font-black text-teal-700">{item.pctA}% of students</div>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!wyrChoice) {
+                          setVibeXp((xp) => xp + 15)
+                          setFeedbackMsg("Vote recorded! +15 Vibe XP")
+                        }
+                        setWyrChoice("B")
+                      }}
+                      className={`text-left rounded-xl border p-3 text-xs font-bold transition-colors ${
+                        wyrChoice === "B"
+                          ? "border-indigo-500 bg-indigo-50 text-indigo-950"
+                          : "border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800"
+                      }`}
+                    >
+                      <div>{item.b}</div>
+                      {wyrChoice && (
+                        <div className="mt-1.5 text-[11px] font-black text-indigo-700">{100 - item.pctA}% of students</div>
+                      )}
+                    </button>
+                  </div>
                 </div>
-                <p className="text-xs sm:text-sm font-extrabold text-slate-800">{item.prompt}</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!wyrChoice) {
-                        setVibeXp((xp) => xp + 15)
-                        setFeedbackMsg("Vote recorded! +15 Vibe XP")
+              )
+            })()}
+
+            {(() => {
+              const tq = VIBE_TRIVIA_CHAIN[triviaIdx % VIBE_TRIVIA_CHAIN.length]
+              return (
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">
+                        Streak Chain • +20 XP Each
+                      </span>
+                      <h3 className="text-sm sm:text-base font-black text-slate-900">
+                        Rapid Study Trivia Chain
+                      </h3>
+                    </div>
+                    <span className="rounded-full bg-amber-100 border border-amber-300 px-2.5 py-0.5 text-[11px] font-black text-amber-950">
+                      Streak: {triviaStreak}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm font-bold text-slate-800">{tq.q}</p>
+                  <div className="grid grid-cols-1 gap-2">
+                    {tq.options.map((opt, idx) => {
+                      const picked = triviaPicked === idx
+                      const right = idx === tq.answerIdx
+                      let cls = "border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-teal-300 text-slate-800"
+                      if (triviaPicked !== null) {
+                        if (right) cls = "border-emerald-500 bg-emerald-50 text-emerald-950"
+                        else if (picked) cls = "border-rose-400 bg-rose-50 text-rose-950"
+                        else cls = "border-slate-200 bg-white text-slate-400"
                       }
-                      setWyrChoice("A")
-                    }}
-                    className={`text-left rounded-xl border p-3 text-xs font-bold transition-colors ${
-                      wyrChoice === "A"
-                        ? "border-teal-500 bg-teal-50 text-teal-950"
-                        : "border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800"
-                    }`}
-                  >
-                    <div>{item.a}</div>
-                    {wyrChoice && (
-                      <div className="mt-1.5 text-[11px] font-black text-teal-700">{item.pctA}% of students</div>
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!wyrChoice) {
-                        setVibeXp((xp) => xp + 15)
-                        setFeedbackMsg("Vote recorded! +15 Vibe XP")
-                      }
-                      setWyrChoice("B")
-                    }}
-                    className={`text-left rounded-xl border p-3 text-xs font-bold transition-colors ${
-                      wyrChoice === "B"
-                        ? "border-indigo-500 bg-indigo-50 text-indigo-950"
-                        : "border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800"
-                    }`}
-                  >
-                    <div>{item.b}</div>
-                    {wyrChoice && (
-                      <div className="mt-1.5 text-[11px] font-black text-indigo-700">{100 - item.pctA}% of students</div>
-                    )}
-                  </button>
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          disabled={triviaPicked !== null}
+                          onClick={() => {
+                            setTriviaPicked(idx)
+                            if (right) {
+                              setTriviaStreak((s) => s + 1)
+                              setVibeXp((xp) => xp + 20)
+                              setFeedbackMsg("Clean hit! +20 Vibe XP added to your streak.")
+                            } else {
+                              setTriviaStreak(0)
+                              setFeedbackMsg("Streak reset—check the quick study note below.")
+                            }
+                          }}
+                          className={`w-full text-left rounded-xl border px-3 py-2 text-xs font-bold transition-colors ${cls}`}
+                        >
+                          {opt}
+                        </button>
+                      )
+                    })}
+                  </div>
+                  {triviaPicked !== null && (
+                    <div className="rounded-xl bg-slate-900 text-slate-100 p-3 text-xs flex flex-wrap items-center justify-between gap-2">
+                      <span className="flex-1">{tq.note}</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setTriviaPicked(null)
+                          setTriviaIdx((i) => i + 1)
+                        }}
+                        className="rounded-lg bg-teal-400 hover:bg-teal-300 text-slate-950 font-black px-3 py-1.5 text-xs shrink-0"
+                      >
+                        Next Trivia →
+                      </button>
+                    </div>
+                  )}
                 </div>
-              </div>
-            )
-          })()}
-        </div>
-      )}
+              )
+            })()}
+          </div>
+        )}
 
       {/* Space 2: Campus Confessions & Ward Gist Wall */}
       {section === "wall" && (
@@ -1215,12 +1428,36 @@ export default function VibeHubTab({
               disabled={schoolRallied}
               onClick={() => {
                 setSchoolRallied(true)
+                try {
+                  localStorage.setItem("nursify_school_rallied_v1", "1")
+                } catch {}
                 setVibeXp((xp) => xp + 15)
                 setFeedbackMsg(`Rallied ${user.institution || "your college"}! +15 Vibe XP`)
               }}
               className="rounded-xl bg-teal-400 hover:bg-teal-300 disabled:opacity-60 text-slate-950 font-black text-xs px-4 py-2.5 transition-colors"
             >
               {schoolRallied ? "School Rallied ✓" : "Rally My School (+15 XP)"}
+            </button>
+          </div>
+
+          <div className="rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50 via-white to-teal-50 p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-0.5">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">
+                Featured Inter-College Rivalry
+              </span>
+              <p className="text-sm font-black text-slate-900">
+                Berekum &amp; Yamfo Zone vs. Kintampo &amp; Korle-Bu
+              </p>
+              <p className="text-xs text-slate-600">
+                Top 5 colleges compete weekly on Blitz accuracy, check-ins, and study streaks.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSection("blitz")}
+              className="rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs px-3.5 py-2 transition-colors"
+            >
+              Score Points in Blitz →
             </button>
           </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-2.5">

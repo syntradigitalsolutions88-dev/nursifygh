@@ -639,7 +639,7 @@ export default function DashboardPage() {
                                     className="h-full w-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
                                 />
                                 <span className="absolute top-2 left-2 rounded-full bg-amber-400 text-slate-950 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide shadow-2xs">
-                                    🔒 Soon
+                                    Soon
                                 </span>
                             </div>
                             <div className="col-span-8 sm:col-span-8 p-3.5 sm:p-4 flex flex-col justify-between gap-2">
@@ -649,7 +649,7 @@ export default function DashboardPage() {
                                             Assignment Studio
                                         </span>
                                         <span className="rounded-full bg-teal-400/20 border border-teal-300/30 px-2 py-0.5 text-[10px] font-extrabold text-teal-200">
-                                            All Courses • Not Only Care Plans
+                                            ALL COURSES & ASSIGNMENTS • NOT ONLY CARE PLANS
                                         </span>
                                     </div>
                                     <p className="text-xs text-slate-300 leading-snug">
@@ -661,7 +661,7 @@ export default function DashboardPage() {
                                         Click to view launch info
                                     </span>
                                     <span className="rounded-lg bg-white/15 border border-white/20 text-amber-200 font-extrabold text-[11px] px-2.5 py-1">
-                                        🔒 Coming Soon
+                                        Coming Soon
                                     </span>
                                 </div>
                             </div>
@@ -1203,7 +1203,7 @@ export default function DashboardPage() {
                     >
                         <div className="flex items-center justify-between gap-2">
                             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-black text-amber-900">
-                                🔒 Launching Soon • All Courses
+                                Launching Soon • All Courses
                             </span>
                             <button
                                 type="button"
@@ -1217,12 +1217,12 @@ export default function DashboardPage() {
                             Assignment &amp; Academic Studio
                         </h3>
                         <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                            This feature is currently locked while final polishing is underway. Once unlocked, it works for <strong>ALL courses and ALL assignments — not only Care Plans</strong>!
+                            This feature is currently locked while final polishing is underway. Once unlocked, it works for <strong>ALL COURSES AND ALL ASSIGNMENTS — NOT ONLY CARE PLANS</strong>!
                         </p>
                         <div className="rounded-xl bg-teal-50 border border-teal-200 p-3 text-xs text-teal-950 space-y-1">
                             <p className="font-extrabold">What you will be able to generate:</p>
                             <p>• Term papers, essays, seminar write-ups &amp; presentations for every course</p>
-                            <p>• Clinical case studies &amp; NANDA care plans</p>
+                            <p>• FULL assignments, essays, reports, case studies &amp; care plans — NOT only care plans</p>
                             <p>• Print-ready formatting with your school&apos;s exact cover page</p>
                         </div>
                         <button

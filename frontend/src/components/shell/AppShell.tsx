@@ -611,11 +611,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                 <div className="flex items-center gap-1.5">
                                     <span className="text-xs font-black text-slate-900">Assignment Studio</span>
                                     <span className="rounded-full bg-amber-400 text-slate-950 px-2 py-0.5 text-[10px] font-black">
-                                        🔒 Soon
+                                        Soon
                                     </span>
                                 </div>
                                 <p className="text-[11px] font-semibold text-slate-700 mt-0.5">
-                                    For ALL courses &amp; assignments — not only care plans
+                                    For ALL courses &amp; ALL assignments — NOT only care plans
                                 </p>
                             </div>
                             <span className="shrink-0 text-xs font-black text-amber-900">Info →</span>
@@ -761,7 +761,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                     >
                         <div className="flex items-center justify-between gap-2">
                             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-black text-amber-900">
-                                🔒 Launching Soon • All Courses
+                                Launching Soon • All Courses
                             </span>
                             <button
                                 type="button"
