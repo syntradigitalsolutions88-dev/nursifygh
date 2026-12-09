@@ -5,6 +5,20 @@ import SnapToStudyPack from "../components/SnapToStudyPack"
 export default function StudyPackPage() {
     return (
         <AppShell>
+      <div className="max-w-4xl mx-auto mb-4 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 relative h-32 sm:h-40">
+        <img
+          src="/images/features/snap-study-notes.jpg"
+          onError={(e) => { e.currentTarget.style.display = "none" }}
+          alt="Student scanning handwritten lecture notes"
+          className="h-full w-full object-cover opacity-85"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/45 to-transparent flex items-end p-4">
+          <div>
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-300">Vision &amp; Doc AI</span>
+            <h2 className="text-base sm:text-lg font-black text-white">Snap Any Handout into Notes, Slides &amp; MCQs</h2>
+          </div>
+        </div>
+      </div>
             <div className="mx-auto max-w-4xl space-y-4 pb-10">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <Link
