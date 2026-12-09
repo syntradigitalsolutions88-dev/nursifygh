@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import api from "../api/client"
 
 interface VibePostItem {
@@ -46,6 +46,17 @@ const CATEGORIES = [
   { key: "HOSTEL_LIFE", label: "Hostel & Campus" },
 ]
 
+const DAYS_OF_WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+const SHIFT_CYCLE: Array<"Morning" | "Afternoon" | "Night" | "Off"> = ["Morning", "Afternoon", "Night", "Off"]
+
+const RIVAL_COLLEGES = [
+  { name: "College of Health Yamfo", baseScore: 840 },
+  { name: "Holy Family NMTC Berekum", baseScore: 815 },
+  { name: "Kintampo College of Health", baseScore: 790 },
+  { name: "Korle-Bu Nursing & Midwifery", baseScore: 770 },
+  { name: "Cape Coast Nursing & Midwifery", baseScore: 745 },
+]
+
 export default function VibeHubTab({ user, programCode, formatProgramLabel }: VibeHubTabProps) {
   const [posts, setPosts] = useState<VibePostItem[]>([])
   const [loading, setLoading] = useState<boolean>(true)
@@ -69,6 +80,38 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
   const [spinReward, setSpinReward] = useState<string>("")
   const [vibeXp, setVibeXp] = useState<number>(0)
   const [referralCode, setReferralCode] = useState<string>(user.referral_code || "")
+
+  // Ward Shift Roster (7 days) & GHS Allowance Tracker
+  const [shifts, setShifts] = useState<Record<string, "Morning" | "Afternoon" | "Night" | "Off">>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("nursify_ward_shifts_v1") || "{}")
+      return {
+        Mon: saved.Mon || "Morning",
+        Tue: saved.Tue || "Morning",
+        Wed: saved.Wed || "Afternoon",
+        Thu: saved.Thu || "Afternoon",
+        Fri: saved.Fri || "Night",
+        Sat: saved.Sat || "Off",
+        Sun: saved.Sun || "Off",
+      }
+    } catch {
+      return { Mon: "Morning", Tue: "Morning", Wed: "Afternoon", Thu: "Afternoon", Fri: "Night", Sat: "Off", Sun: "Off" }
+    }
+  })
+  const [allowanceBudget, setAllowanceBudget] = useState<string>(() => {
+    try {
+      return localStorage.getItem("nursify_allowance_budget_v1") || "600"
+    } catch {
+      return "600"
+    }
+  })
+  const [allowanceSpent, setAllowanceSpent] = useState<string>(() => {
+    try {
+      return localStorage.getItem("nursify_allowance_spent_v1") || "180"
+    } catch {
+      return "180"
+    }
+  })
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const currentMood = MOOD_OPTIONS.find((m) => m.id === selectedMoodId) || MOOD_OPTIONS[3]
@@ -100,6 +143,58 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
       localStorage.setItem("nursify_vibe_mood_v1", moodId)
     } catch {}
   }
+
+  function cycleDayShift(day: string) {
+    const cur = shifts[day] || "Off"
+    const next = SHIFT_CYCLE[(SHIFT_CYCLE.indexOf(cur) + 1) % SHIFT_CYCLE.length]
+    const updated = { ...shifts, [day]: next }
+    setShifts(updated)
+    try {
+      localStorage.setItem("nursify_ward_shifts_v1", JSON.stringify(updated))
+    } catch {}
+  }
+
+  function updateBudget(val: string) {
+    setAllowanceBudget(val)
+    try {
+      localStorage.setItem("nursify_allowance_budget_v1", val)
+    } catch {}
+  }
+
+  function updateSpent(val: string) {
+    setAllowanceSpent(val)
+    try {
+      localStorage.setItem("nursify_allowance_spent_v1", val)
+    } catch {}
+  }
+
+  const collegeBoard = useMemo(() => {
+    const userSchool = (user.institution || "").trim()
+    const boost = Math.max(25, vibeXp + posts.length * 10)
+    const rows = RIVAL_COLLEGES.map((c) => {
+      const isUserSchool =
+        userSchool.length > 2 &&
+        (c.name.toLowerCase().includes(userSchool.toLowerCase()) ||
+          userSchool.toLowerCase().includes(c.name.split(" ")[0].toLowerCase()))
+      return {
+        name: c.name,
+        points: c.baseScore + (isUserSchool ? boost : (posts.length * 3) % 45),
+        isUserSchool,
+      }
+    })
+    if (userSchool.length > 2 && !rows.some((r) => r.isUserSchool)) {
+      rows.push({
+        name: userSchool,
+        points: 785 + boost,
+        isUserSchool: true,
+      })
+    }
+    return rows.sort((a, b) => b.points - a.points).slice(0, 5)
+  }, [user.institution, vibeXp, posts.length])
+
+  const budgetNum = Math.max(0, Number(allowanceBudget) || 0)
+  const spentNum = Math.max(0, Number(allowanceSpent) || 0)
+  const remainingGHS = budgetNum - spentNum
 
   async function handleDailySpin() {
     if (spinning || spunToday) return
@@ -255,10 +350,7 @@ export default function VibeHubTab({ user, programCode, formatProgramLabel }: Vi
     setFeedbackMsg("Vibe Card PNG downloaded! Post it straight to your WhatsApp Status.")
   }
 
-  const shareText = `Nurse Vibe Check: ${currentMood.label} (${programCode} L${user.level || 100}) — "${currentMood.quote}"
-
-Check your campus vibe & get free study tools on NursifyGH:
-https://nursifygh.vercel.app${referralCode ? `?ref=${encodeURIComponent(referralCode)}` : ""}`
+  const shareText = `Nurse Vibe Check: ${currentMood.label} (${programCode} L${user.level || 100}) — "${currentMood.quote}"\n\nCheck your campus vibe & get free study tools on NursifyGH:\nhttps://nursifygh.vercel.app${referralCode ? `?ref=${encodeURIComponent(referralCode)}` : ""}`
 
   return (
     <div className="space-y-4">
@@ -357,7 +449,97 @@ https://nursifygh.vercel.app${referralCode ? `?ref=${encodeURIComponent(referral
         <canvas ref={canvasRef} className="hidden" />
       </div>
 
-      {/* 2. Post Confession / Ward Gist */}
+      {/* 2. College Wars & Ward Shift / Allowance Planner */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-2.5">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-extrabold text-slate-900">College Wars Leaderboard 🏆</h3>
+            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-900">
+              Live Campus Energy
+            </span>
+          </div>
+          <p className="text-xs text-slate-600">
+            Every spin, wall post, and reaction powers up your college&apos;s campus energy score.
+          </p>
+          <div className="divide-y divide-slate-100">
+            {collegeBoard.map((row, idx) => (
+              <div key={row.name} className="py-2 flex items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="w-5 font-black text-slate-500">#{idx + 1}</span>
+                  <span className={`font-bold truncate ${row.isUserSchool ? "text-emerald-800" : "text-slate-900"}`}>
+                    {row.name}
+                  </span>
+                </div>
+                <span className="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 font-extrabold text-slate-900 tabular-nums">
+                  {row.points} pts
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-extrabold text-slate-900">Ward Shift &amp; Allowance Planner 🏥</h3>
+            <span className="text-[11px] font-bold text-slate-500">Tap day to cycle shift</span>
+          </div>
+          <div className="grid grid-cols-7 gap-1 text-center">
+            {DAYS_OF_WEEK.map((d) => {
+              const sh = shifts[d] || "Off"
+              const badgeColor =
+                sh === "Night"
+                  ? "bg-indigo-100 text-indigo-900 border-indigo-200"
+                  : sh === "Afternoon"
+                    ? "bg-amber-100 text-amber-900 border-amber-200"
+                    : sh === "Morning"
+                      ? "bg-emerald-100 text-emerald-900 border-emerald-200"
+                      : "bg-slate-100 text-slate-600 border-slate-200"
+              return (
+                <button
+                  key={d}
+                  type="button"
+                  onClick={() => cycleDayShift(d)}
+                  className={`rounded-lg border p-1.5 transition-colors ${badgeColor}`}
+                >
+                  <div className="text-[10px] font-extrabold">{d}</div>
+                  <div className="text-[10px] font-bold truncate mt-0.5">{sh === "Afternoon" ? "Aft" : sh}</div>
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 pt-1">
+            <label className="block text-xs">
+              <span className="font-bold text-slate-700">Allowance / Budget (GHS)</span>
+              <input
+                type="number"
+                min="0"
+                value={allowanceBudget}
+                onChange={(e) => updateBudget(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold text-slate-900"
+              />
+            </label>
+            <label className="block text-xs">
+              <span className="font-bold text-slate-700">Spent So Far (GHS)</span>
+              <input
+                type="number"
+                min="0"
+                value={allowanceSpent}
+                onChange={(e) => updateSpent(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold text-slate-900"
+              />
+            </label>
+          </div>
+          <div className="rounded-lg bg-slate-50 px-3 py-2 text-xs flex items-center justify-between">
+            <span className="font-bold text-slate-600">Remaining Balance:</span>
+            <span className={`font-black tabular-nums ${remainingGHS < 0 ? "text-rose-700" : "text-emerald-800"}`}>
+              GHS {remainingGHS.toFixed(2)}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* 3. Post Confession / Ward Gist */}
       <form
         onSubmit={handleCreatePost}
         className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3"
@@ -421,7 +603,7 @@ https://nursifygh.vercel.app${referralCode ? `?ref=${encodeURIComponent(referral
         </div>
       </form>
 
-      {/* 3. Live Campus Wall Feed */}
+      {/* 4. Live Campus Wall Feed */}
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div className="flex flex-wrap items-center gap-1.5">
