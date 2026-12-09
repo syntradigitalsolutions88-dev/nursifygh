@@ -464,11 +464,12 @@ export default function VibeHubTab({
           </div>
         </div>
 
-        <div className="grid grid-cols-4 gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
+        <div className="grid grid-cols-5 gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
           {[
-            { id: "hub", label: "Check-In" },
-            { id: "wall", label: `Wall (${filteredPosts.length})` },
             { id: "wars", label: "Wars" },
+            { id: "games", label: "Study Games" },
+            { id: "wall", label: `Wall (${filteredPosts.length})` },
+            { id: "hub", label: "Check-In" },
             { id: "roster", label: "Budget" },
           ].map((item) => {
             const active = section === item.id
