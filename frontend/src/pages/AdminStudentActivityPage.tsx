@@ -153,6 +153,26 @@ export default function AdminStudentActivityPage() {
   const [zeroVisitsOnly, setZeroVisitsOnly] = useState(false)
   const [paidOnly, setPaidOnly] = useState(false)
   const [expiredOnly, setExpiredOnly] = useState(false)
+  const [newbieRescueOnly, setNewbieRescueOnly] = useState(false)
+  const [expiryQueueTab, setExpiryQueueTab] = useState<"all" | "expiring_soon" | "just_expired" | "older_expired">("all")
+  const [followedUpIds, setFollowedUpIds] = useState<number[]>(() => {
+    try {
+      const raw = localStorage.getItem("nursify_followed_up_expiry_v1")
+      const parsed = raw ? JSON.parse(raw) : []
+      return Array.isArray(parsed) ? parsed.map(Number) : []
+    } catch {
+      return []
+    }
+  })
+  const markFollowedUp = (id: number) => {
+    setFollowedUpIds((prev) => {
+      const next = prev.includes(id) ? prev : [...prev, id]
+      try {
+        localStorage.setItem("nursify_followed_up_expiry_v1", JSON.stringify(next))
+      } catch {}
+      return next
+    })
+  }
   const [activeStudent, setActiveStudent] = useState<ActivityPayload["students"][number] | null>(null)
   const location = useLocation()
   const [focusPasswordCard, setFocusPasswordCard] = useState(false)
@@ -270,9 +290,62 @@ export default function AdminStudentActivityPage() {
     return bTime - aTime
   })
 
+  const nowMs = Date.now()
+  const dayMs = 24 * 60 * 60 * 1000
+  const getEffectiveExpiryMs = (s: ActivityPayload["students"][number]): number => {
+    if (s.subscription_expires_at) {
+      const parsed = new Date(s.subscription_expires_at).getTime()
+      if (!Number.isNaN(parsed)) return parsed
+    }
+    if (s.date_joined) {
+      const joined = new Date(s.date_joined).getTime()
+      if (!Number.isNaN(joined)) return joined + 3 * dayMs
+    }
+    return 0
+  }
+  const formatExpiryCountdown = (expiryMs: number, isExpired: boolean): string => {
+    if (!expiryMs) return isExpired ? "Expired" : "Active"
+    const diffMs = Math.abs(expiryMs - nowMs)
+    const hours = Math.max(1, Math.round(diffMs / (60 * 60 * 1000)))
+    const days = Math.round(diffMs / dayMs)
+    if (!isExpired) {
+      return hours < 48 ? `Expires in ${hours}h` : `Expires in ${days}d`
+    }
+    return hours < 48 ? `Expired ${hours}h ago` : `Expired ${days}d ago`
+  }
+
   const paidStudents = sortedStudents.filter((s) => Boolean(s.has_paid))
-  const expiredStudents = sortedStudents.filter((s) => s.has_active_subscription === false)
+  const expiringSoonStudents = sortedStudents
+    .filter((s) => {
+      if (s.has_active_subscription === false) return false
+      const exp = getEffectiveExpiryMs(s)
+      return exp > nowMs && exp <= nowMs + 7 * dayMs
+    })
+    .sort((a, b) => getEffectiveExpiryMs(a) - getEffectiveExpiryMs(b))
+
+  const justExpiredStudents = sortedStudents
+    .filter((s) => s.has_active_subscription === false && getEffectiveExpiryMs(s) >= nowMs - 7 * dayMs)
+    .sort((a, b) => getEffectiveExpiryMs(b) - getEffectiveExpiryMs(a))
+
+  const olderExpiredStudents = sortedStudents
+    .filter((s) => s.has_active_subscription === false && getEffectiveExpiryMs(s) < nowMs - 7 * dayMs)
+    .sort((a, b) => getEffectiveExpiryMs(b) - getEffectiveExpiryMs(a))
+
+  const expiredStudents = [...justExpiredStudents, ...olderExpiredStudents]
+  const orderedExpiryQueue =
+    expiryQueueTab === "expiring_soon"
+      ? expiringSoonStudents
+      : expiryQueueTab === "just_expired"
+        ? justExpiredStudents
+        : expiryQueueTab === "older_expired"
+          ? olderExpiredStudents
+          : [...expiringSoonStudents, ...justExpiredStudents, ...olderExpiredStudents]
   const expiredIds = expiredStudents.map((s) => s.id)
+  const newbieRescueStudents = sortedStudents.filter((s) => {
+    if ((s.visit_count || 0) !== 0 || !s.date_joined) return false
+    const ageMs = nowMs - new Date(s.date_joined).getTime()
+    return ageMs >= 18 * 60 * 60 * 1000 && ageMs <= 96 * 60 * 60 * 1000
+  })
 
   const effectiveSelectedOnly = selectedOnly && selectedStudentIds.length > 0
   const displayedStudents = sortedStudents.filter((s) => {
@@ -280,6 +353,10 @@ export default function AdminStudentActivityPage() {
     if (zeroVisitsOnly && (s.visit_count || 0) !== 0) return false
     if (paidOnly && !s.has_paid) return false
     if (expiredOnly && s.has_active_subscription !== false) return false
+    if (newbieRescueOnly) {
+      const ageMs = s.date_joined ? nowMs - new Date(s.date_joined).getTime() : 0
+      if ((s.visit_count || 0) !== 0 || ageMs < 18 * 60 * 60 * 1000 || ageMs > 96 * 60 * 60 * 1000) return false
+    }
     return true
   })
 
@@ -749,6 +826,51 @@ export default function AdminStudentActivityPage() {
           <div className="p-6 text-sm text-slate-500">Loading student activity &amp; install stats...</div>
         ) : data ? (
           <>
+            {/* Solo-Admin Morning Command Strip */}
+            <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="font-extrabold uppercase tracking-wider text-slate-500 mr-1">Solo Daily Queue:</span>
+                <a
+                  href="#expired-users-card"
+                  onClick={() => setExpiryQueueTab("expiring_soon")}
+                  className="rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 px-2.5 py-1.5 font-extrabold transition-colors"
+                >
+                  ⏳ Expiring Soon ({expiringSoonStudents.length})
+                </a>
+                <a
+                  href="#expired-users-card"
+                  onClick={() => setExpiryQueueTab("just_expired")}
+                  className="rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-950 px-2.5 py-1.5 font-extrabold transition-colors"
+                >
+                  🔥 Just Expired 7d ({justExpiredStudents.length})
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setExpiredOnly(false)
+                    setPaidOnly(false)
+                    setZeroVisitsOnly(false)
+                    setNewbieRescueOnly((v) => !v)
+                  }}
+                  className={`rounded-lg px-2.5 py-1.5 font-extrabold transition-colors ${
+                    newbieRescueOnly
+                      ? "bg-purple-800 text-white"
+                      : "bg-purple-100 hover:bg-purple-200 text-purple-950"
+                  }`}
+                >
+                  🆘 0-Visit Newbies ({newbieRescueStudents.length})
+                </button>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <Link
+                  to="/admin-commissions"
+                  className="rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 font-extrabold"
+                >
+                  MoMo Approvals &amp; Payouts →
+                </Link>
+              </div>
+            </div>
+
             {/* Live Active Members Alert Banner */}
             <div className="rounded-xl border border-emerald-300 bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 p-4 text-white shadow-sm space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1052,65 +1174,72 @@ export default function AdminStudentActivityPage() {
               )}
             </div>
 
-            {/* Expired Trial / Pass Users Directory */}
-            {expiredStudents.length > 0 && (
+            {/* Ordered Expiring & Expired Priority Queue */}
+            {(expiringSoonStudents.length > 0 || expiredStudents.length > 0) && (
               <div id="expired-users-card" className="bg-white rounded-xl border border-amber-200 overflow-hidden shadow-2xs">
                 <div className="px-4 py-3.5 bg-amber-50/70 border-b border-amber-200 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="font-bold text-slate-900">
-                        Expired Trial / Pass Users ({expiredStudents.length})
+                        Expiring &amp; Expired Priority Queue ({orderedExpiryQueue.length})
                       </span>
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">
-                        Needs Follow-Up
+                      <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-900">
+                        Ordered: Expiring Soonest → Most Recently Expired
                       </span>
                     </div>
                     <p className="text-xs text-slate-600 mt-0.5">
-                      Students whose free trial or Semester Pass has ended - tap WhatsApp to follow up or click a row to inspect.
+                      Warmest leads sit at the top automatically. Tap WhatsApp to send a tailored pre-expiry or renewal message.
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setZeroVisitsOnly(false)
-                        setExpiredOnly((prev) => !prev)
-                      }}
-                      className={`rounded-lg px-2.5 py-1.5 font-bold transition-colors ${
-                        expiredOnly
-                          ? "bg-amber-700 text-white"
-                          : "border border-amber-300 bg-white text-amber-950 hover:bg-amber-100"
-                      }`}
-                    >
-                      {expiredOnly ? "Showing Expired in Table" : "Filter Table to Expired"}
-                    </button>
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                    {(
+                      [
+                        { key: "all", label: `All (${expiringSoonStudents.length + expiredStudents.length})` },
+                        { key: "expiring_soon", label: `Expiring Soon (${expiringSoonStudents.length})` },
+                        { key: "just_expired", label: `Just Expired 7d (${justExpiredStudents.length})` },
+                        { key: "older_expired", label: `Older (${olderExpiredStudents.length})` },
+                      ] as const
+                    ).map((t) => (
+                      <button
+                        key={t.key}
+                        type="button"
+                        onClick={() => setExpiryQueueTab(t.key)}
+                        className={`rounded-lg px-2.5 py-1.5 font-bold transition-colors ${
+                          expiryQueueTab === t.key
+                            ? "bg-slate-900 text-white"
+                            : "border border-amber-300 bg-white text-amber-950 hover:bg-amber-100"
+                        }`}
+                      >
+                        {t.label}
+                      </button>
+                    ))}
                     <button
                       type="button"
                       onClick={() => {
                         const phones = Array.from(
-                          new Set(expiredStudents.map((s) => (s.phone_number || "").trim()).filter(Boolean))
+                          new Set(orderedExpiryQueue.map((s) => (s.phone_number || "").trim()).filter(Boolean))
                         )
                         if (phones.length === 0) {
-                          alert("No phone numbers found for expired students.")
+                          alert("No phone numbers found in this view.")
                           return
                         }
                         navigator.clipboard.writeText(phones.join(", "))
-                        alert(`Copied ${phones.length} expired student phone number(s) to clipboard!`)
+                        alert(`Copied ${phones.length} phone number(s) to clipboard!`)
                       }}
                       className="rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 font-bold text-emerald-900"
                     >
-                      Copy Expired Phones
+                      Copy Phones
                     </button>
                     <button
                       type="button"
                       onClick={() => {
-                        setSelectedStudentIds(expiredIds)
+                        setSelectedStudentIds(orderedExpiryQueue.map((s) => s.id))
                         applyComposerPreset("upgrade_pass")
                         setBulkModalOpen(true)
                       }}
                       className="rounded-lg bg-brand-700 hover:bg-brand-800 px-3 py-1.5 font-bold text-white"
                     >
-                      In-App Message All ({expiredStudents.length})
+                      In-App Message ({orderedExpiryQueue.length})
                     </button>
                   </div>
                 </div>
@@ -1121,69 +1250,88 @@ export default function AdminStudentActivityPage() {
                         <th className="py-2.5 px-4">Student</th>
                         <th className="py-2.5 px-3">Phone</th>
                         <th className="py-2.5 px-3">Program / Level</th>
-                        <th className="py-2.5 px-3">Expired On</th>
+                        <th className="py-2.5 px-3">Status &amp; Timing</th>
                         <th className="py-2.5 px-4 text-right">Quick Action</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
-                      {expiredStudents.map((st) => {
+                      {orderedExpiryQueue.map((st) => {
                         const firstName = (st.full_name || "Student").trim().split(/\s+/)[0] || "Student"
                         const waPhone = normalizeGhPhoneForWa(st.phone_number)
-                        const waText = `Hi ${firstName}, your 3-day NursifyGH free trial has ended. Your progress is saved - whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 30 for 120 days), you can activate anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
+                        const isExpired = st.has_active_subscription === false
+                        const expMs = getEffectiveExpiryMs(st)
+                        const timingLabel = formatExpiryCountdown(expMs, isExpired)
+                        const isDone = followedUpIds.includes(st.id)
+                        const waText = isExpired
+                          ? `Hi ${firstName}, your 3-day NursifyGH free trial has ended (${timingLabel.toLowerCase()}). Your progress is saved - whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 30 for 120 days), you can activate anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
+                          : `Hi ${firstName}! Quick heads-up that your NursifyGH access ${timingLabel.toLowerCase()}. To keep uninterrupted access to all 19,789+ N&MC questions, CBT mocks, OSCE checklists & AI Tutor for the semester (GHS 30 for 120 days), you can activate your pass anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
                         const waHref = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}` : ""
                         return (
                           <tr
                             key={st.id}
                             onClick={() => openStudentDrilldown(st)}
-                            className="cursor-pointer hover:bg-amber-50/40 transition-colors"
+                            className={`cursor-pointer transition-colors ${
+                              isDone ? "bg-emerald-50/30 hover:bg-emerald-50/60" : "hover:bg-amber-50/40"
+                            }`}
                           >
                             <td className="py-2.5 px-4">
-                              <div className="font-semibold text-slate-900">{st.full_name || st.email}</div>
-                              <div className="text-xs text-slate-500">{st.email}</div>
+                              <div className="flex items-center gap-1.5">
+                                <span className="font-semibold text-slate-900">{st.full_name || st.email}</span>
+                                {isDone && (
+                                  <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-900">
+                                    Followed Up ✓
+                                  </span>
+                                )}
+                              </div>
+                              <div className="text-xs text-slate-500">
+                                {st.email} · {st.visit_count || 0} visits
+                              </div>
                             </td>
                             <td className="py-2.5 px-3 font-mono text-xs text-slate-800">
                               {st.phone_number || "-"}
                             </td>
                             <td className="py-2.5 px-3 text-xs text-slate-700">
-                              <div className="font-semibold">
-                                {st.program || "-"} {st.level ? `· L${st.level}` : ""}
-                              </div>
-                              {st.institution && <div className="text-slate-500 truncate max-w-[180px]">{st.institution}</div>}
+                              {st.program || "RGN"} · Level {st.level || 100}
                             </td>
                             <td className="py-2.5 px-3 text-xs">
-                              <span className="inline-flex items-center rounded-full bg-rose-50 border border-rose-200 px-2 py-0.5 font-semibold text-rose-800">
-                                {st.subscription_expires_at
-                                  ? new Date(st.subscription_expires_at).toLocaleDateString("en-GB", {
-                                      day: "numeric",
-                                      month: "short",
-                                      year: "numeric",
-                                    })
-                                  : st.has_paid
-                                    ? "Pass Expired"
-                                    : "Trial Expired"}
+                              <span
+                                className={`inline-block rounded-full px-2.5 py-0.5 font-extrabold ${
+                                  !isExpired
+                                    ? "bg-amber-100 text-amber-950"
+                                    : expMs >= nowMs - 7 * dayMs
+                                      ? "bg-rose-100 text-rose-900"
+                                      : "bg-slate-100 text-slate-700"
+                                }`}
+                              >
+                                {timingLabel}
                               </span>
+                              <div className="text-[11px] text-slate-500 mt-0.5">
+                                {expMs
+                                  ? new Date(expMs).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+                                  : "-"}
+                              </div>
                             </td>
-                            <td
-                              className="py-2.5 px-4 text-right"
-                              onClick={(e) => e.stopPropagation()}
-                            >
+                            <td className="py-2.5 px-4 text-right" onClick={(e) => e.stopPropagation()}>
                               <div className="inline-flex items-center gap-1.5">
-                                {waHref && (
+                                {waHref ? (
                                   <a
                                     href={waHref}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="rounded-lg bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1 text-xs font-bold text-white"
+                                    onClick={() => markFollowedUp(st.id)}
+                                    className="rounded-lg bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 text-xs font-extrabold text-white"
                                   >
-                                    WhatsApp
+                                    WhatsApp ↗
                                   </a>
+                                ) : (
+                                  <span className="text-[11px] text-slate-400">No phone</span>
                                 )}
                                 <button
                                   type="button"
-                                  onClick={() => openStudentDrilldown(st)}
-                                  className="rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700"
+                                  onClick={() => markFollowedUp(st.id)}
+                                  className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2 py-1.5 text-[11px] font-bold text-slate-700"
                                 >
-                                  Details
+                                  {isDone ? "✓" : "Done"}
                                 </button>
                               </div>
                             </td>
