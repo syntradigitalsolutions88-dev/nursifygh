@@ -649,7 +649,7 @@ export default function DashboardPage() {
                                             Assignment Studio
                                         </span>
                                         <span className="rounded-full bg-teal-400/20 border border-teal-300/30 px-2 py-0.5 text-[10px] font-extrabold text-teal-200">
-                                            ALL COURSES & ASSIGNMENTS • NOT ONLY CARE PLANS
+                                            ALL COURSES & ALL ASSIGNMENTS — NOT ONLY CARE PLANS
                                         </span>
                                     </div>
                                     <p className="text-xs text-slate-300 leading-snug">
@@ -658,7 +658,7 @@ export default function DashboardPage() {
                                 </div>
                                 <div className="flex items-center justify-between gap-2">
                                     <span className="text-[11px] font-bold text-amber-300">
-                                        Click to view launch info
+                                        Release notice • View details
                                     </span>
                                     <span className="rounded-lg bg-white/15 border border-white/20 text-amber-200 font-extrabold text-[11px] px-2.5 py-1">
                                         Coming Soon

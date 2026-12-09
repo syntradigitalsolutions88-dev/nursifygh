@@ -615,7 +615,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                     </span>
                                 </div>
                                 <p className="text-[11px] font-semibold text-slate-700 mt-0.5">
-                                    Covers all courses and all assignments—not only care plans
+                                    All tertiary courses and all assignment formats—not limited to care plans
                                 </p>
                             </div>
                             <span className="shrink-0 text-xs font-black text-amber-900">Info →</span>
