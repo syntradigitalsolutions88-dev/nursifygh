@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import WardLanguageBridge from "./WardLanguageBridge"
 
 type RefCategory =
     | "GHS STGs"
@@ -8,6 +9,7 @@ type RefCategory =
     | "Ghana Acts"
     | "EPI & Child"
     | "Maternal & IMCI"
+    | "Ward Languages"
 
 interface QuickRefCard {
     category: RefCategory
@@ -216,6 +218,7 @@ export default function GhanaQuickRefDrawer({ open, onClose }: Props) {
 
     const categories: Array<"ALL" | RefCategory> = [
         "ALL",
+        "Ward Languages",
         "GHS STGs",
         "Labs & Vitals",
         "NANDA Linkages",
@@ -261,13 +264,15 @@ export default function GhanaQuickRefDrawer({ open, onClose }: Props) {
                 </div>
 
                 <div className="border-b border-border bg-slate-50 p-4 space-y-3">
-                    <input
-                        type="text"
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Search STG malaria, PPH, K+, Hb, NANDA 00030, MgSO4, Act 857, IMNCI..."
-                        className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-900 focus:border-brand-600 focus:outline-none"
-                    />
+                    {activeCategory !== "Ward Languages" && (
+                        <input
+                            type="text"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            placeholder="Search STG malaria, PPH, K+, Hb, NANDA 00030, MgSO4, Act 857, IMNCI..."
+                            className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-900 focus:border-brand-600 focus:outline-none"
+                        />
+                    )}
                     <div className="flex flex-wrap gap-1.5">
                         {categories.map((cat) => (
                             <button
@@ -287,7 +292,9 @@ export default function GhanaQuickRefDrawer({ open, onClose }: Props) {
                 </div>
 
                 <div className="flex-1 overflow-y-auto p-4 sm:p-5 pb-28 sm:pb-10 space-y-4">
-                    {filtered.length === 0 ? (
+                    {activeCategory === "Ward Languages" ? (
+                        <WardLanguageBridge />
+                    ) : filtered.length === 0 ? (
                         <div className="rounded-2xl border border-dashed border-gray-300 p-8 text-center text-sm text-gray-500">
                             No pocket reference cards matched "{search}". Try searching "STG", "MgSO4", "K+", "NANDA", or "Act 857".
                         </div>
