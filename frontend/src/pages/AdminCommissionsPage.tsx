@@ -76,6 +76,12 @@ interface AdminOverviewResponse {
         total_earned: string
         unpaid_ghs: string
         paid_out_ghs: string
+        squad_total_invited?: number
+        squad_qualified?: number
+        squad_pending?: number
+        squad_unlocks_earned?: number
+        gift_passes_total?: number
+        gift_passes_redeemed?: number
     }
     ambassadors: {
         id: number
@@ -94,6 +100,8 @@ interface AdminOverviewResponse {
     }[]
     referrals: AdminReferralRow[]
     payments: AdminPaymentRow[]
+    squad_inviters?: any[]
+    gift_passes?: any[]
 }
 
 function formatDateTime(iso?: string | null): string {
@@ -161,7 +169,7 @@ function matchesDateFilter(
 export default function AdminCommissionsPage() {
     const { user } = useAuth()
     const queryClient = useQueryClient()
-    const [tab, setTab] = useState<"users" | "ambassadors" | "referrals" | "payments" | "trash">("users")
+    const [tab, setTab] = useState<"users" | "ambassadors" | "referrals" | "squad" | "payments" | "trash">("users")
     const [search, setSearch] = useState("")
     const [quickDate, setQuickDate] = useState<"all" | "today" | "month" | "year">("all")
     const [filterYear, setFilterYear] = useState("")
@@ -2633,6 +2641,14 @@ export default function AdminCommissionsPage() {
                                             value={`${data.summary.total_referrals} / ${data.summary.paid_users}`}
                                         />
                                     </div>
+                                    <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 flex flex-wrap items-center justify-between gap-3">
+                                        <div className="flex flex-wrap gap-6 text-xs">
+                                            <div><span className="font-bold text-emerald-800 uppercase">Squad Invites:</span> <strong className="text-sm text-emerald-950">{data.summary.squad_qualified ?? 0} / {data.summary.squad_total_invited ?? 0} qualified</strong></div>
+                                            <div><span className="font-bold text-teal-800 uppercase">3-Friend Unlocks:</span> <strong className="text-sm text-teal-950">{data.summary.squad_unlocks_earned ?? 0}</strong></div>
+                                            <div><span className="font-bold text-indigo-800 uppercase">Gift Passes:</span> <strong className="text-sm text-indigo-950">{data.summary.gift_passes_redeemed ?? 0} / {data.summary.gift_passes_total ?? 0} redeemed</strong></div>
+                                        </div>
+                                        <button type="button" onClick={() => setTab("squad")} className="rounded-xl bg-emerald-700 hover:bg-emerald-800 px-3 py-1.5 text-xs font-extrabold text-white">View Squad &amp; Gift Passes →</button>
+                                    </div>
 
                                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-on-surface-muted">
                                         <span>
@@ -2870,6 +2886,7 @@ export default function AdminCommissionsPage() {
                                     ["users", `All Users (${filteredUsers.length})`],
                                     ["ambassadors", `Ambassadors & Payouts (${filteredAmbassadors.length})`],
                                     ["referrals", `Referral Ledger (${filteredReferrals.length})`],
+                                    ["squad", `Squad & Gift Passes (${(data.squad_inviters || []).length + (data.gift_passes || []).length})`],
                                     ["payments", `Payments (${filteredPayments.length})`],
                                     ["trash", `Trash (${(data.trashed_users || []).length})`],
                                 ] as const
@@ -3569,6 +3586,39 @@ export default function AdminCommissionsPage() {
                                         )}
                                     </tbody>
                                 </table>
+                            </div>
+                        )}
+
+                        {tab === "squad" && (
+                            <div className="space-y-6">
+                                <div className="rounded-2xl border border-border bg-white shadow-sm overflow-x-auto">
+                                    <div className="px-4 py-3 bg-emerald-50/70 border-b border-border flex items-center justify-between">
+                                        <h3 className="text-sm font-extrabold text-emerald-950">Student Squad Inviters ({(data.squad_inviters || []).length})</h3>
+                                        <span className="text-xs font-bold text-emerald-800">{data.summary.squad_qualified ?? 0} Qualified · {data.summary.squad_pending ?? 0} Pending 1st Quiz</span>
+                                    </div>
+                                    <table className="w-full text-left text-xs sm:text-sm">
+                                        <thead className="bg-surface-subtle text-on-surface-muted uppercase text-[11px]"><tr><th className="px-4 py-3">Student</th><th className="px-4 py-3">Squad Code</th><th className="px-4 py-3">Qualified / Invited</th><th className="px-4 py-3">Unlocks</th></tr></thead>
+                                        <tbody className="divide-y divide-border">
+                                            {(data.squad_inviters || []).length === 0 ? <tr><td colSpan={4} className="px-4 py-6 text-center text-xs text-on-surface-muted">No Squad referrals yet.</td></tr> : (data.squad_inviters || []).map((inv: any) => (
+                                                <tr key={inv.id}><td className="px-4 py-3"><div className="font-bold">{inv.full_name || inv.email}</div><div className="text-xs text-on-surface-muted">{inv.institution || "NMTC"} · {inv.program} L{inv.level ?? "-"}</div></td><td className="px-4 py-3 font-mono font-bold text-brand-700">{inv.squad_code}</td><td className="px-4 py-3 font-bold text-emerald-800">{inv.qualified_count} / {inv.total_invited}</td><td className="px-4 py-3 font-bold">{inv.unlocks_earned} ({inv.slots_filled}/3) {inv.is_campus_leader ? "👑" : ""}</td></tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div className="rounded-2xl border border-border bg-white shadow-sm overflow-x-auto">
+                                    <div className="px-4 py-3 bg-indigo-50/70 border-b border-border flex items-center justify-between">
+                                        <h3 className="text-sm font-extrabold text-indigo-950">Bless-a-Friend Gift Passes ({(data.gift_passes || []).length})</h3>
+                                        <span className="text-xs font-bold text-indigo-800">{data.summary.gift_passes_redeemed ?? 0} Redeemed / {data.summary.gift_passes_total ?? 0} Total</span>
+                                    </div>
+                                    <table className="w-full text-left text-xs sm:text-sm">
+                                        <thead className="bg-surface-subtle text-on-surface-muted uppercase text-[11px]"><tr><th className="px-4 py-3">Gift Code</th><th className="px-4 py-3">Buyer</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Redeemed By</th></tr></thead>
+                                        <tbody className="divide-y divide-border">
+                                            {(data.gift_passes || []).length === 0 ? <tr><td colSpan={4} className="px-4 py-6 text-center text-xs text-on-surface-muted">No Gift Passes minted yet.</td></tr> : (data.gift_passes || []).map((gp: any) => (
+                                                <tr key={gp.id}><td className="px-4 py-3 font-mono font-extrabold text-indigo-800">{gp.code}</td><td className="px-4 py-3"><div className="font-bold">{gp.created_by_name}</div><div className="text-xs text-on-surface-muted">{gp.created_by_email}</div></td><td className="px-4 py-3">{gp.is_redeemed ? <span className="rounded-full bg-emerald-100 text-emerald-900 px-2 py-0.5 text-[11px] font-bold">REDEEMED</span> : <span className="rounded-full bg-amber-100 text-amber-900 px-2 py-0.5 text-[11px] font-bold">UNREDEEMED</span>}</td><td className="px-4 py-3">{gp.is_redeemed ? `${gp.redeemed_by_name} (${gp.redeemed_by_email})` : "Awaiting classmate"}</td></tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         )}
 

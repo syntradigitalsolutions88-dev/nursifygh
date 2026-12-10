@@ -35,7 +35,7 @@ logger = logging.getLogger(__name__)
 
 class CourseListView(generics.ListAPIView):
     serializer_class = CourseListSerializer
-    permission_classes = (permissions.IsAuthenticated, IsSubscribed)
+    permission_classes = (permissions.IsAuthenticated,)
     pagination_class = None
 
     def get_queryset(self):
@@ -67,7 +67,7 @@ class CourseListView(generics.ListAPIView):
 
 class CourseDetailView(generics.RetrieveAPIView):
     serializer_class = CourseDetailSerializer
-    permission_classes = (permissions.IsAuthenticated, IsSubscribed)
+    permission_classes = (permissions.IsAuthenticated,)
     lookup_field = "id"
 
     def get_queryset(self):
@@ -183,21 +183,27 @@ class CourseQuestionsSmartView(APIView):
             "total": len(prioritized),
             "unseen_count": len(unseen),
             "seen_count": sum(1 for q in questions if q.id in answered_ids),
-            "missed_count": len(missed_ids),
+            "missed_count": len(missed_ids), "is_free_tier": not getattr(request.user, "has_active_subscription", False), "daily_mcq_limit": 15, "daily_mcq_remaining": None if getattr(request.user, "has_active_subscription", False) else max(0, 15 - __import__("accounts.models", fromlist=["DailyUsageQuota"]).DailyUsageQuota.for_today(request.user).mcqs_used),
         })
 
 
 # ─── Quiz submit / history ────────────────────────────────────────────────────
 
 class QuizSubmitView(APIView):
-    permission_classes = (permissions.IsAuthenticated, IsSubscribed)
+    permission_classes = (permissions.IsAuthenticated,)
 
     def post(self, request, *args, **kwargs):
         serializer = QuizSubmissionSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
 
+        from accounts.models import DailyUsageQuota
         course = serializer.validated_data["course_id"]
         answers = serializer.validated_data["answers"]
+        request.user.deactivate_expired_subscription()
+        is_pro = bool(request.user.has_active_subscription or request.user.is_staff or request.user.is_superuser)
+        quota = None if is_pro else DailyUsageQuota.for_today(request.user)
+        if quota is not None and len(answers) > max(0, 15 - quota.mcqs_used):
+            return Response({"detail": f"You have {max(0, 15 - quota.mcqs_used)} free practice MCQs remaining today. Upgrade to Pro for unlimited drills."}, status=403)
 
         try:
             attempt = grade_and_persist_attempt(
@@ -208,12 +214,15 @@ class QuizSubmitView(APIView):
 
         # Return ONLY the ID so the frontend redirects instantly. 
         # The Results Page will fetch the detailed rationales on its own.
+        if quota is not None:
+            quota.mcqs_used = min(15, quota.mcqs_used + len(answers))
+            quota.save(update_fields=["mcqs_used"])
         return Response({"id": str(attempt.id)}, status=status.HTTP_201_CREATED)
 
 
 class QuizHistoryView(generics.ListAPIView):
     serializer_class = QuizAttemptResultSerializer
-    permission_classes = (permissions.IsAuthenticated, IsSubscribed)
+    permission_classes = (permissions.IsAuthenticated,)
 
     def get_queryset(self):
         return (

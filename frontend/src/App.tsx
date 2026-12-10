@@ -156,9 +156,7 @@ export default function App() {
 
         <Route path="/ai-tutor" element={
           <ProtectedRoute>
-            <PaywallGate feature="AI Nursing Tutor" description="Clinical reasoning coaching, NANDA care plan guidance, and exam explanations.">
-              <AiTutorPage />
-            </PaywallGate>
+            <AiTutorPage />
           </ProtectedRoute>
         } />
 
@@ -179,9 +177,7 @@ export default function App() {
         {/* Phase 1 Core Learning Modules */}
         <Route path="/revision" element={
           <ProtectedRoute>
-            <PaywallGate feature="Smart Revision Centre" description="Spaced-repetition flashcards, weak-topic drills, and daily revision streaks.">
-              <RevisionPage />
-            </PaywallGate>
+            <RevisionPage />
           </ProtectedRoute>
         } />
 
@@ -204,17 +200,13 @@ export default function App() {
         {/* Courses & Quizzes */}
         <Route path="/courses" element={
           <ProtectedRoute>
-            <PaywallGate feature="Courses & Quizzes" description="148 NMC courses with 1,000+ practice questions across all 4 departments.">
-              <CoursesPage />
-            </PaywallGate>
+            <CoursesPage />
           </ProtectedRoute>
         } />
 
         <Route path="/quizzes/:courseId" element={
           <ProtectedRoute>
-            <PaywallGate feature="Practice Quiz" description="Answer real NMC past questions with instant grading and rationales.">
-              <QuizPage />
-            </PaywallGate>
+            <QuizPage />
           </ProtectedRoute>
         } />
 
@@ -228,9 +220,7 @@ export default function App() {
 
         <Route path="/quizzes/results/:attemptId" element={
           <ProtectedRoute>
-            <PaywallGate feature="Quiz Results" description="Review your answers with clinical rationales for every question.">
-              <QuizResultsPage />
-            </PaywallGate>
+            <QuizResultsPage />
           </ProtectedRoute>
         } />
 

@@ -18,28 +18,11 @@ export default function CoursesPage() {
   const { data: courses, isLoading, error } = useQuery({
     queryKey: ["courses"],
     queryFn: listCourses,
-    enabled: !!user?.has_active_subscription,
+    enabled: !!user,
   })
 
   if (!user) return null
-
-  if (!user.has_active_subscription) {
-    return (
-      <AppShell>
-        <div className="max-w-2xl mx-auto rounded-2xl border-2 border-brand-300 bg-gradient-to-br from-brand-50 to-white p-10 text-center">
-          <h1 className="text-2xl font-bold text-brand-900">
-            Subscribe to unlock 2,113+ questions
-          </h1>
-          <p className="mt-2 text-sm text-brand-800 max-w-md mx-auto">
-            Get instant access to all courses, mock exams, clinical logbook, and AI care plans for GHS 30 per semester.
-          </p>
-          <Link to="/subscribe" className="mt-6 inline-block">
-            <Button size="lg">Subscribe for GHS 30 -&gt;</Button>
-          </Link>
-        </div>
-      </AppShell>
-    )
-  }
+  const isPro = Boolean(user.has_active_subscription || user.is_staff || user.is_superuser)
 
   const grouped = groupBySemester(courses ?? [])
   const q = search.trim().toLowerCase()
@@ -74,6 +57,12 @@ export default function CoursesPage() {
             {user.program_display} · {courseCount} courses available
           </p>
         </header>
+        {!isPro && (
+          <div className="rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 to-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div><p className="text-xs font-extrabold text-amber-950">Free Daily Practice Active · 15 N&amp;MC MCQs/day with instant rationales</p><p className="text-xs text-amber-800 mt-0.5">Pick any course below to take a practice quiz, or unlock unlimited drills &amp; 50-Q CBT mocks anytime.</p></div>
+            <Link to="/subscribe" className="shrink-0"><Button size="sm">Unlock Pro →</Button></Link>
+          </div>
+        )}
 
         {!isLoading && courses && (
           <div className="grid gap-3 sm:grid-cols-3">

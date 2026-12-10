@@ -31,7 +31,7 @@ export default function QuizPage() {
     const { data: questionData, isLoading } = useQuery({
         queryKey: ["quiz-questions", courseId, mode ?? "default", focusQuestion ?? "none"],
         queryFn: () => getSmartQuizQuestions(courseId!, { mode, focusQuestion }),
-        enabled: !!user?.has_active_subscription && !!courseId,
+        enabled: !!user && !!courseId,
     })
 
     useEffect(() => {
@@ -80,22 +80,19 @@ export default function QuizPage() {
         )
     }
 
+    const isPro = Boolean(user.has_active_subscription || user.is_staff || user.is_superuser)
+    const dailyMcqLimit = Number((questionData as any)?.daily_mcq_limit ?? 15)
+    const dailyMcqRemaining = isPro ? questions.length : Math.max(0, Number((questionData as any)?.daily_mcq_remaining ?? dailyMcqLimit))
     const totalQuestions = questions.length
-    const selectedCount = questionCount === "all" ? totalQuestions : Math.min(questionCount, totalQuestions)
+    const maxSelectable = isPro ? totalQuestions : Math.max(1, Math.min(totalQuestions, dailyMcqRemaining))
+    const selectedCount = questionCount === "all" ? maxSelectable : Math.min(questionCount, maxSelectable)
 
-    if (hasStarted) {
-        const quizQuestions = questions.slice(0, selectedCount)
-        return (
-            <QuizInProgress
-                questions={quizQuestions}
-                courseId={courseId!}
-                isReviewMode={isReviewMode}
-            />
-        )
+    if (hasStarted && (isPro || dailyMcqRemaining > 0)) {
+        return <QuizInProgress questions={questions.slice(0, selectedCount)} courseId={courseId!} isReviewMode={isReviewMode} />
     }
 
-    const presets = [5, 10, 20, 30, 50].filter((n) => n < totalQuestions)
-    if (totalQuestions > 0) presets.push(totalQuestions === questionCount ? 0 : totalQuestions)
+    const presets = [5, 10, 20, 30, 50].filter((n) => n < maxSelectable)
+    if (maxSelectable > 0) presets.push(maxSelectable === questionCount ? 0 : maxSelectable)
     const uniquePresets = Array.from(new Set(presets)).filter((n) => n > 0).slice(0, 4)
 
     return (
@@ -118,7 +115,7 @@ export default function QuizPage() {
                     {isReviewMode ? "Daily Review Drill" : "Practice Quiz"}
                     </p>
                     <h1 className="mt-1 text-3xl font-serif font-bold text-gray-900">
-                        {totalQuestions} question{totalQuestions === 1 ? "" : "s"} available
+                        {maxSelectable} question{maxSelectable === 1 ? "" : "s"} available
                     </h1>
                     <p className="mt-2 text-sm text-on-surface-muted">
                         {isReviewMode
@@ -181,6 +178,7 @@ export default function QuizPage() {
                     </div>
                 </div>
 
+                {!isPro && (<div className={`rounded-xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${dailyMcqRemaining > 0 ? "border-amber-300 bg-amber-50/80 text-amber-950" : "border-rose-300 bg-rose-50 text-rose-950"}`}><div><p className="text-sm font-bold">{dailyMcqRemaining > 0 ? `Free Daily Practice: ${dailyMcqRemaining} of ${dailyMcqLimit} MCQs remaining today` : `You've used all ${dailyMcqLimit} free practice MCQs for today`}</p><p className="text-xs opacity-90 mt-0.5">{dailyMcqRemaining > 0 ? "Complete this drill for instant rationales, or unlock Pro for unlimited questions." : "Resets tomorrow — or unlock unlimited drills & CBT mocks now."}</p></div><Link to="/subscribe" className="shrink-0"><Button size="sm">Unlock Pro →</Button></Link></div>)}
                 <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 space-y-6 shadow-sm">
                     <div>
                         <p className="text-lg font-bold text-gray-900">How many questions?</p>
@@ -191,22 +189,22 @@ export default function QuizPage() {
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         {uniquePresets.map((n) => {
-                            const isActive = (n === totalQuestions ? questionCount === "all" : questionCount === n)
+                            const isActive = (n === maxSelectable ? questionCount === "all" : questionCount === n)
                             return (
                                 <button
                                     key={n}
                                     type="button"
-                                    onClick={() => setQuestionCount(n === totalQuestions ? "all" : n)}
+                                    onClick={() => setQuestionCount(n === maxSelectable ? "all" : n)}
                                     className={`rounded-xl border-2 p-4 text-center transition-all ${isActive
                                             ? "border-brand-500 bg-brand-50 shadow-sm"
                                             : "border-gray-200 bg-white hover:border-brand-300 hover:bg-gray-50"
                                         }`}
                                 >
                                     <p className={`text-xl font-bold ${isActive ? "text-brand-800" : "text-gray-700"}`}>
-                                        {n === totalQuestions ? "All" : n}
+                                        {n === maxSelectable ? "All" : n}
                                     </p>
                                     <p className={`mt-0.5 text-[10px] uppercase tracking-wider font-semibold ${isActive ? "text-brand-600" : "text-gray-400"}`}>
-                                        {n === totalQuestions ? "Every Q" : "questions"}
+                                        {n === maxSelectable ? "Every Q" : "questions"}
                                     </p>
                                 </button>
                             )
@@ -215,18 +213,18 @@ export default function QuizPage() {
 
                     <div className="pt-4 border-t border-gray-100">
                         <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">
-                            Or enter a custom amount (1-{totalQuestions}):
+                            Or enter a custom amount (1-{maxSelectable}):
                         </label>
                         <input
                             type="number"
                             min={1}
-                            max={totalQuestions}
-                            value={questionCount === "all" ? totalQuestions : questionCount}
+                            max={maxSelectable}
+                            value={questionCount === "all" ? maxSelectable : questionCount}
                             onChange={(e) => {
                                 const v = parseInt(e.target.value)
                                 if (isNaN(v)) return
-                                const clamped = Math.max(1, Math.min(v, totalQuestions))
-                                setQuestionCount(clamped === totalQuestions ? "all" : clamped)
+                                const clamped = Math.max(1, Math.min(v, maxSelectable))
+                                setQuestionCount(clamped === maxSelectable ? "all" : clamped)
                             }}
                             className="mt-3 w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-lg font-semibold focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
                         />
@@ -299,7 +297,7 @@ function QuizInProgress({
         },
     })
 
-    const totalQuestions = questions.length
+    const maxSelectable = questions.length
     const answeredCount = Object.keys(answers).length
     const canSubmit = answeredCount > 0 && !submitMutation.isPending
 
@@ -357,13 +355,13 @@ function QuizInProgress({
                             <p className="text-[10px] font-bold text-brand-600 uppercase tracking-wider">
                                 {isReviewMode ? "Missed-Question Review" : "Practice Exam"}
                             </p>
-                            <p className="text-sm font-bold text-gray-900">{answeredCount} of {totalQuestions} answered</p>
+                            <p className="text-sm font-bold text-gray-900">{answeredCount} of {maxSelectable} answered</p>
                         </div>
                     </div>
 
                     <div className="flex items-center gap-3">
                         <a
-                            href={`https://wa.me/?text=${encodeURIComponent(`I am drilling ${totalQuestions} NMC questions on Nursify GH! Try beating my score: https://nursifygh.vercel.app/quizzes/${courseId}?challenge=80&by=Classmate`)}`}
+                            href={`https://wa.me/?text=${encodeURIComponent(`I am drilling ${maxSelectable} NMC questions on Nursify GH! Try beating my score: https://nursifygh.vercel.app/quizzes/${courseId}?challenge=80&by=Classmate`)}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="hidden sm:inline-flex items-center rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-colors"
@@ -380,7 +378,7 @@ function QuizInProgress({
                         <div className="w-24 sm:w-44 h-2.5 bg-gray-100 rounded-full overflow-hidden">
                             <div
                                 className="h-full bg-brand-500 transition-all duration-300"
-                                style={{ width: `${(answeredCount / totalQuestions) * 100}%` }}
+                                style={{ width: `${(answeredCount / maxSelectable) * 100}%` }}
                             />
                         </div>
                     </div>
@@ -484,10 +482,10 @@ function QuizInProgress({
                     <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div className="text-center sm:text-left">
                             <p className="text-sm font-bold text-gray-900">
-                                {answeredCount === totalQuestions ? "All questions answered!" : `${totalQuestions - answeredCount} questions remaining`}
+                                {answeredCount === maxSelectable ? "All questions answered!" : `${maxSelectable - answeredCount} questions remaining`}
                             </p>
                             <p className="text-xs text-gray-500 hidden sm:block">
-                                {answeredCount === totalQuestions ? "Click submit to see your score and rationales." : "You can still change your answers."}
+                                {answeredCount === maxSelectable ? "Click submit to see your score and rationales." : "You can still change your answers."}
                             </p>
                         </div>
 
