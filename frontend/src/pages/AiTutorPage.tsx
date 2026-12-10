@@ -1,3 +1,4 @@
+import OralVivaExaminer from "../components/OralVivaExaminer"
 import { useEffect, useRef, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 import ReactMarkdown from "react-markdown"
@@ -1104,6 +1105,9 @@ export default function AiTutorPage() {
 
     return (
         <AppShell>
+            <div className="max-w-5xl mx-auto px-4 pt-3">
+                <OralVivaExaminer />
+            </div>
             <div className="max-w-4xl mx-auto space-y-4 pb-28 sm:pb-10">
                 {/* Live Camera Modal */}
                 {liveCameraOpen && (

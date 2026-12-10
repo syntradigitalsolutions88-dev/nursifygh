@@ -1,3 +1,4 @@
+import UnfoldingWardCases from "../components/UnfoldingWardCases"
 import { Link } from "react-router-dom"
 import { buildAiTutorUrl } from "../utils/tutorPrompt"
 import { useMemo, useState } from "react"
@@ -230,6 +231,9 @@ export default function CasesPage() {
 
     return (
         <AppShell>
+            <div className="max-w-5xl mx-auto px-4 pt-4 pb-2">
+                <UnfoldingWardCases />
+            </div>
             <div className="max-w-3xl space-y-5 pb-24 sm:pb-8">
                 <div>
                     <h1 className="text-h1">Clinical Case Studies</h1>
