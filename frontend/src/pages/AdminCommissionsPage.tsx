@@ -1795,7 +1795,6 @@ export default function AdminCommissionsPage() {
                             </button>
                         </div>
                     </div>
-                        <div className="pt-2 border-t border-border"><AdminOutreachPanel /></div>
 
                     {workspaceOpen && (manualSectionTab === "ai" ? (
                         <div className="rounded-2xl border border-brand-200 bg-brand-50/50 p-3.5 sm:p-4 space-y-3">
@@ -1804,6 +1803,7 @@ export default function AdminCommissionsPage() {
                                     <div className="text-[11px] font-bold uppercase tracking-wider text-brand-700">
                                         Omniscient Super-Admin AI Copilot
                                     </div>
+                <div className="mt-4"><AdminOutreachPanel /></div>
                                     <p className="text-xs text-on-surface-muted">
                                         Knows every student, school, payment, commission, feedback note, quiz/OSCE stat &amp; drafts custom messages.
                                     </p>
