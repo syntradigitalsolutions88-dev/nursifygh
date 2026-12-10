@@ -521,24 +521,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
                             <button
                                 type="button"
-                                onClick={() => window.dispatchEvent(new Event("nursify:open-ward-languages"))}
-                                title="Ghanaian Ward Language Bridge (Twi, Ga, Ewe, Hausa)"
-                                className="inline-flex items-center gap-1 rounded-full border border-indigo-300 bg-indigo-50 px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-extrabold text-indigo-900 hover:bg-indigo-100 transition-colors cursor-pointer"
-                            >
-                                <span>Twi/Ga</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                onClick={() => window.dispatchEvent(new Event("nursify:open-ward-languages"))}
-                                title="Ghanaian Ward Language Bridge (Twi, Ga, Ewe, Hausa)"
-                                className="inline-flex items-center gap-1 rounded-full border border-indigo-300 bg-indigo-50 px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-extrabold text-indigo-900 hover:bg-indigo-100 transition-colors cursor-pointer"
-                            >
-                                <span>Twi/Ga</span>
-                            </button>
-
-                            <button
-                                type="button"
                                 onClick={() => setMoreOpen((prev) => !prev)}
                                 className="lg:hidden inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-colors"
                             >
