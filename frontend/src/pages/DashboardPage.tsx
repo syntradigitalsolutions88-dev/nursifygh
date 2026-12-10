@@ -101,13 +101,13 @@ export default function DashboardPage() {
     const { data: history } = useQuery({
         queryKey: ["quiz-history"],
         queryFn: getQuizHistory,
-        enabled: !!user?.has_active_subscription,
+        enabled: !!user,
     })
 
     const { data: allCourses } = useQuery({
         queryKey: ["courses"],
         queryFn: listCourses,
-        enabled: !!user?.has_active_subscription,
+        enabled: !!user,
     })
 
     const { data: subStatus } = useQuery({
