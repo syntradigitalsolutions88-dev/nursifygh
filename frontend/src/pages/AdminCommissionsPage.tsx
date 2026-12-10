@@ -1373,7 +1373,6 @@ export default function AdminCommissionsPage() {
         return (
             <AppShell>
                 <div className="max-w-2xl mx-auto py-12 px-4 text-center">
-      <div id="admin-outreach-top" className="m-4"><AdminOutreachPanel /></div>
                     <h1 className="text-xl font-bold text-on-surface">Admin Access Only</h1>
                     <p className="text-sm text-on-surface-muted mt-2">
                         This control center is restricted to staff/admin accounts.
@@ -1744,7 +1743,7 @@ export default function AdminCommissionsPage() {
                 {isLoading && <div className="p-10 text-center text-on-surface-muted">Loading admin data…</div>}
                 {isError && (
                     <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-                        Could not load admin overview. Make sure your account has staff/admin permissions.
+                        Admin overview is still loading or waking up on Render — tap Refresh Data to retry, or use Bulk Email & Personal WhatsApp below.
                     </div>
                 )}
 
@@ -4051,7 +4050,8 @@ function KpiCard({ label, value }: { label: string; value: string }) {
         <div className="rounded-xl border border-border bg-white p-5 shadow-sm">
             <p className="text-xs font-semibold text-on-surface-muted uppercase tracking-wider">{label}</p>
             <p className="mt-2 text-2xl font-black text-on-surface">{value}</p>
-                        <div className="mt-6"><AdminOutreachPanel /></div>
+            
+                <div className="mt-6"><AdminOutreachPanel /></div>
             </div>
     )
 }
