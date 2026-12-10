@@ -513,7 +513,7 @@ class MySubmissionsView(APIView):
 
 class WeakAreasView(APIView):
     """Return the student's weakest courses based on quiz accuracy."""
-    permission_classes = (permissions.IsAuthenticated, IsSubscribed)
+    permission_classes = (permissions.IsAuthenticated,)
 
     def get(self, request):
         from collections import defaultdict

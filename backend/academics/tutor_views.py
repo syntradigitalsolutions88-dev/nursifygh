@@ -665,9 +665,16 @@ class TutorCoachView(APIView):
         from accounts.models import DailyUsageQuota
         request.user.deactivate_expired_subscription()
         is_pro = bool(request.user.has_active_subscription or request.user.is_staff or request.user.is_superuser)
-        tutor_quota = None if is_pro else DailyUsageQuota.for_today(request.user)
-        if tutor_quota is not None and tutor_quota.ai_prompts_used >= DailyUsageQuota.FREE_DAILY_AI_PROMPTS:
-            return Response({"detail": "You've used all 3 free AI Tutor prompts for today. Upgrade to Pro for unlimited clinical coaching!"}, status=status.HTTP_403_FORBIDDEN)
+        is_pack_req = str(request.data.get("mode") or "").strip().lower() == "study_pack"
+        tutor_quota = None
+        if not is_pro:
+            if is_pack_req:
+                if int(getattr(request.user, "lifetime_study_packs_used", 0) or 0) >= DailyUsageQuota.FREE_LIFETIME_STUDY_PACKS:
+                    return Response({"detail": "You've used both of your 2 free lifetime Study Packs. Upgrade to Pro for unlimited Snap to Study Packs!"}, status=status.HTTP_403_FORBIDDEN)
+            else:
+                tutor_quota = DailyUsageQuota.for_today(request.user)
+                if tutor_quota.ai_prompts_used >= DailyUsageQuota.FREE_DAILY_AI_PROMPTS:
+                    return Response({"detail": "You've used all 3 free AI Tutor prompts for today. Upgrade to Pro for unlimited clinical coaching!"}, status=status.HTTP_403_FORBIDDEN)
         prompt = str(request.data.get("prompt") or "").strip()
         image_data_url = str(request.data.get("image_data_url") or "").strip()
         document_base64 = str(request.data.get("document_base64") or "").strip()
@@ -705,9 +712,13 @@ class TutorCoachView(APIView):
                 {"detail": "Please provide a question, task, or image."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
-        if tutor_quota is not None:
-            tutor_quota.ai_prompts_used = min(DailyUsageQuota.FREE_DAILY_AI_PROMPTS, tutor_quota.ai_prompts_used + 1)
-            tutor_quota.save(update_fields=["ai_prompts_used"])
+        if not is_pro:
+            if is_pack_req:
+                request.user.lifetime_study_packs_used = int(getattr(request.user, "lifetime_study_packs_used", 0) or 0) + 1
+                request.user.save(update_fields=["lifetime_study_packs_used"])
+            elif tutor_quota is not None:
+                tutor_quota.ai_prompts_used = min(DailyUsageQuota.FREE_DAILY_AI_PROMPTS, tutor_quota.ai_prompts_used + 1)
+                tutor_quota.save(update_fields=["ai_prompts_used"])
 
         if image_data_url and not prompt:
             prompt = (

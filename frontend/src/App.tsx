@@ -166,13 +166,7 @@ export default function App() {
           </ProtectedRoute>
         } />
 
-        <Route path="/study-pack" element={
-          <ProtectedRoute>
-            <PaywallGate feature="Snap to Study Pack" description="Convert lecture handouts, photos, and documents into structured study notes, PDFs, slides, and practice MCQs.">
-              <StudyPackPage />
-            </PaywallGate>
-          </ProtectedRoute>
-        } />
+        <Route path="/study-pack" element={<ProtectedRoute><StudyPackPage /></ProtectedRoute>} />
 
         {/* Phase 1 Core Learning Modules */}
         <Route path="/revision" element={

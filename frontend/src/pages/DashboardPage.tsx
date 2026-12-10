@@ -383,7 +383,7 @@ export default function DashboardPage() {
                         </div>
 
                         {/* Split Primary Action Row */}
-                        {user.has_active_subscription && (
+                        {true && (
                             <div className="grid grid-cols-12 gap-2.5">
                                 {lastAttempt ? (
                                     <Link
@@ -825,7 +825,7 @@ export default function DashboardPage() {
                         </div>
 
                         {/* Horizontal Swipeable Level Course Shelf */}
-                        {user.has_active_subscription && myLevelCourses.length > 0 && (
+                        {myLevelCourses.length > 0 && (
                             <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3">
                                 <div className="flex items-center justify-between gap-2">
                                     <div>
