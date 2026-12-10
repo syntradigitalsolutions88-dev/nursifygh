@@ -322,6 +322,8 @@ export default function AdminCommissionsPage() {
 
     const { data, isLoading, isError, refetch } = useQuery<AdminOverviewResponse>({
         queryKey: ["admin-commissions-overview"],
+        retry: 2,
+        retryDelay: 2500,
         queryFn: async () => {
             const res = await api.get("/accounts/admin/commissions-overview/")
             return res.data
@@ -1793,6 +1795,7 @@ export default function AdminCommissionsPage() {
                             </button>
                         </div>
                     </div>
+                        <div className="pt-2 border-t border-border"><AdminOutreachPanel /></div>
 
                     {workspaceOpen && (manualSectionTab === "ai" ? (
                         <div className="rounded-2xl border border-brand-200 bg-brand-50/50 p-3.5 sm:p-4 space-y-3">
@@ -4050,8 +4053,6 @@ function KpiCard({ label, value }: { label: string; value: string }) {
         <div className="rounded-xl border border-border bg-white p-5 shadow-sm">
             <p className="text-xs font-semibold text-on-surface-muted uppercase tracking-wider">{label}</p>
             <p className="mt-2 text-2xl font-black text-on-surface">{value}</p>
-            
-                <div className="mt-6"><AdminOutreachPanel /></div>
             </div>
     )
 }
