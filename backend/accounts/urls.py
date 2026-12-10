@@ -1,3 +1,4 @@
+from .outreach_views import admin_outreach_recipients, admin_send_bulk_email
 from .subscription_views import (
     ConsumeQuotaView,
     QualifySquadReferralView,
@@ -89,4 +90,6 @@ urlpatterns = [
     path("admin/broadcast-templates/", admin_broadcast_templates, name="admin-broadcast-templates"),
     path("admin/generate-broadcast/", admin_generate_broadcast, name="admin-generate-broadcast"),
     path("admin/ai-copilot/", admin_ai_copilot, name="admin-ai-copilot"),
+    path("admin/outreach/recipients/", admin_outreach_recipients, name="admin_outreach_recipients"),
+    path("admin/outreach/bulk-email/", admin_send_bulk_email, name="admin_send_bulk_email"),
 ]

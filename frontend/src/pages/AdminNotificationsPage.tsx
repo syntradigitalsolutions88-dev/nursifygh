@@ -1,3 +1,4 @@
+import AdminOutreachPanel from "../components/AdminOutreachPanel"
 import { useEffect, useState } from "react"
 import AppShell from "../components/shell/AppShell"
 import api from "../api/client"
@@ -545,7 +546,8 @@ export default function AdminNotificationsPage() {
         {error && <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
         {notice && <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{notice}</div>}
 
-        {tab === "broadcasts" ? (
+        <div className="mb-6"><AdminOutreachPanel /></div>
+          {tab === "broadcasts" ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-1 space-y-4">
               <div className="bg-amber-50/90 rounded-2xl border border-amber-300 p-4 space-y-2.5">
