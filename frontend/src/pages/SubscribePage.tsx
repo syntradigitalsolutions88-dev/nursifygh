@@ -356,7 +356,7 @@ export default function SubscribePage() {
                             </button>
                         </div>
                         <div className="mt-3 text-center">
-                            <Link to="/dashboard" className="text-xs font-semibold text-gray-500 hover:text-gray-900">
+                            <Link to="/" className="text-xs font-semibold text-gray-500 hover:text-gray-900">
                                 ← Back to Dashboard
                             </Link>
                         </div>
@@ -402,7 +402,7 @@ export default function SubscribePage() {
                             </div>
                         </div>
                         <Link
-                            to="/dashboard"
+                            to="/"
                             className="rounded-xl bg-emerald-700 hover:bg-emerald-800 px-4 py-2 text-xs font-extrabold text-white"
                         >
                             Back to Dashboard →

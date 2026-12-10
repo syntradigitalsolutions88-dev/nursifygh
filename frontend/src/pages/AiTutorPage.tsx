@@ -1011,7 +1011,7 @@ export default function AiTutorPage() {
                     id: `t-${Date.now() + 1}`,
                     role: "tutor",
                     content:
-                        "I could not reach the live AI server right now. Please check your internet connection and tap Send again.",
+                        "Your Free Trial AI limit has been reached — or the server is waking up. If you are on a Free Trial, subscribe to unlock unlimited 24/7 AI Mentor, Oral Viva & Past Questions (/subscription). Otherwise, wait 5 seconds and tap Send again.",
                     framework: `${activeScopeKey} Offline Notice`,
                 },
             ])
