@@ -24,7 +24,7 @@ const VIVA_TOPICS = [
 
 export default function OralVivaExaminer() {
     const { user } = useAuth()
-    const [open, setOpen] = useState(false)
+    const [open, setOpen] = useState<boolean>(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("viva") === "1")
     const [program, setProgram] = useState<string>(user?.program || "GENERAL")
     const [topic, setTopic] = useState<string>(VIVA_TOPICS[0])
     const [customTopic, setCustomTopic] = useState<string>("")

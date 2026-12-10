@@ -140,6 +140,17 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     const [assignmentAlertOpen, setAssignmentAlertOpen] = useState(false)
     const [globalWardRefOpen, setGlobalWardRefOpen] = useState(false)
 
+    useEffect(() => {
+        const openLangs = () => {
+            setGlobalWardRefOpen(true)
+            setTimeout(() => {
+                window.dispatchEvent(new CustomEvent("nursify:ward-ref-category", { detail: { category: "Ward Languages" } }))
+            }, 0)
+        }
+        window.addEventListener("nursify:open-ward-languages", openLangs)
+        return () => window.removeEventListener("nursify:open-ward-languages", openLangs)
+    }, [])
+
     if (!user) return null
 
     const authUser = user as (typeof user & { is_staff?: boolean; is_superuser?: boolean })
@@ -506,6 +517,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                 className="inline-flex items-center gap-1 rounded-full border border-teal-300 bg-teal-50 px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-extrabold text-teal-900 hover:bg-teal-100 transition-colors"
                             >
                                 <span>Ward Ref</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={() => window.dispatchEvent(new Event("nursify:open-ward-languages"))}
+                                title="Ghanaian Ward Language Bridge (Twi, Ga, Ewe, Hausa)"
+                                className="inline-flex items-center gap-1 rounded-full border border-indigo-300 bg-indigo-50 px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-extrabold text-indigo-900 hover:bg-indigo-100 transition-colors cursor-pointer"
+                            >
+                                <span>Twi/Ga</span>
                             </button>
 
                             <button

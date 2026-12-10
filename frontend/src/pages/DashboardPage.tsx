@@ -512,6 +512,35 @@ export default function DashboardPage() {
                     )
                 })()}
 
+                {/* 1-Tap Clinical & Ward Readiness Launchers (Mobile + Desktop) */}
+                <section aria-label="Clinical and ward readiness tools" className="grid grid-cols-3 gap-2 sm:gap-3">
+                    <button
+                        type="button"
+                        onClick={() => window.dispatchEvent(new Event("nursify:open-ward-languages"))}
+                        className="text-left rounded-2xl border border-teal-200 bg-teal-50/70 hover:bg-teal-100/70 p-3 sm:p-3.5 transition-colors cursor-pointer"
+                    >
+                        <span className="text-base sm:text-lg">🗣️</span>
+                        <p className="text-xs sm:text-sm font-extrabold text-teal-950 mt-1 leading-tight">Ward Languages</p>
+                        <p className="text-[10px] sm:text-xs text-teal-800 mt-0.5 line-clamp-1">Twi, Ga, Ewe, Hausa</p>
+                    </button>
+                    <Link
+                        to="/ai-tutor?viva=1"
+                        className="rounded-2xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100/70 p-3 sm:p-3.5 transition-colors"
+                    >
+                        <span className="text-base sm:text-lg">🎙️</span>
+                        <p className="text-xs sm:text-sm font-extrabold text-indigo-950 mt-1 leading-tight">AI Oral Viva</p>
+                        <p className="text-[10px] sm:text-xs text-indigo-800 mt-0.5 line-clamp-1">5-Q N&amp;MC Examiner</p>
+                    </Link>
+                    <Link
+                        to="/cases"
+                        className="rounded-2xl border border-amber-200 bg-amber-50/70 hover:bg-amber-100/70 p-3 sm:p-3.5 transition-colors"
+                    >
+                        <span className="text-base sm:text-lg">🩺</span>
+                        <p className="text-xs sm:text-sm font-extrabold text-amber-950 mt-1 leading-tight">Unfolding Cases</p>
+                        <p className="text-[10px] sm:text-xs text-amber-800 mt-0.5 line-clamp-1">Live Ward Vitals</p>
+                    </Link>
+                </section>
+
                 {/* 4-Tab Dashboard Workspace Menu */}
                 <nav
                     aria-label="Dashboard workspace menu"

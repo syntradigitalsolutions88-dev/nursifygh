@@ -206,6 +206,15 @@ export default function GhanaQuickRefDrawer({ open, onClose }: Props) {
     const [activeCategory, setActiveCategory] = useState<"ALL" | RefCategory>("ALL")
 
     useEffect(() => {
+        const onCat = (e: Event) => {
+            const cat = (e as CustomEvent<{ category?: "ALL" | RefCategory }>).detail?.category
+            if (cat) setActiveCategory(cat)
+        }
+        window.addEventListener("nursify:ward-ref-category", onCat)
+        return () => window.removeEventListener("nursify:ward-ref-category", onCat)
+    }, [])
+
+    useEffect(() => {
         if (!open) return
         const onKey = (e: KeyboardEvent) => {
             if (e.key === "Escape") onClose()
