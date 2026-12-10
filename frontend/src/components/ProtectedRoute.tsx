@@ -18,7 +18,14 @@ export default function ProtectedRoute({ children }: { children: React.ReactNode
     }
 
     if (!user) {
-        return <Navigate to="/login" state={{ from: location.pathname }} replace />
+        const fullFrom = `${location.pathname}${location.search}`
+        try {
+            const sp = new URLSearchParams(location.search)
+            const ref = (sp.get("ref") || sp.get("code") || "").trim().toUpperCase()
+            if (ref) localStorage.setItem("nursify_ref", ref)
+            if (fullFrom && fullFrom !== "/dashboard") sessionStorage.setItem("nursify_post_auth_redirect", fullFrom)
+        } catch {}
+        return <Navigate to="/login" state={{ from: fullFrom }} replace />
     }
 
     return <>{children}</>

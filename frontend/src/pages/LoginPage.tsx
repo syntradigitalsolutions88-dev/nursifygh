@@ -14,7 +14,7 @@ export default function LoginPage() {
     const { login } = useAuth()
     const navigate = useNavigate()
     const location = useLocation()
-    const rawFrom = (location.state as { from?: string } | null)?.from || ""
+    const rawFrom = (location.state as { from?: string } | null)?.from || sessionStorage.getItem("nursify_post_auth_redirect") || ""
     const from = rawFrom || "/dashboard"
 
     const [email, setEmail] = useState("")
@@ -47,6 +47,7 @@ export default function LoginPage() {
             const loggedInUser = await login({ email: email.trim(), password })
             sessionStorage.removeItem(FAIL_KEY)
             sessionStorage.removeItem(LOCK_KEY)
+            sessionStorage.removeItem("nursify_post_auth_redirect")
             const isStaff = Boolean(loggedInUser?.is_staff || loggedInUser?.is_superuser)
             const isDefaultTarget = !rawFrom || rawFrom === "/" || rawFrom === "/dashboard"
             if (isStaff && isDefaultTarget) {
@@ -103,7 +104,7 @@ export default function LoginPage() {
                 </Button>
             </form>
             <div className="mt-8 text-center text-sm text-on-surface-muted">
-                Don&apos;t have an account? <Link to="/register" className="font-semibold text-brand-700 hover:text-brand-800 hover:underline">Create one for free</Link>
+                Don&apos;t have an account? <Link to="/register" state={{ from: rawFrom }} className="font-semibold text-brand-700 hover:text-brand-800 hover:underline">Create one for free</Link>
             </div>
         </AuthLayout>
     )

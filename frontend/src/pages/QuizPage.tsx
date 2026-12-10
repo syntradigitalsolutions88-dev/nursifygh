@@ -41,6 +41,12 @@ export default function QuizPage() {
         }
     }, [questionData, limitParam])
 
+    useEffect(() => {
+        if (courseId && challengeScore) {
+            try { sessionStorage.setItem("nursify_active_challenge", JSON.stringify({ courseId, score: parseFloat(challengeScore), challenger: challengerName })) } catch {}
+        }
+    }, [courseId, challengeScore, challengerName])
+
     if (!user) return null
 
     if (isLoading) {
@@ -106,13 +112,13 @@ export default function QuizPage() {
                 </Link>
 
                 <div>
-                    <p className="text-[11px] font-bold text-brand-700 uppercase tracking-wider">
-                        {challengeScore && (
+                    {challengeScore && (
                         <div className="mb-3 rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2.5 text-xs font-bold text-emerald-950">
-                            🏆 Peer Challenge from {challengerName}: Beat their {challengeScore}% score on this quiz!
+                            🏆 Head-to-Head Battle vs. {challengerName}: Beat their {challengeScore}% score on this quiz!
                         </div>
                     )}
-                    {isReviewMode ? "Daily Review Drill" : "Practice Quiz"}
+                    <p className="text-[11px] font-bold text-brand-700 uppercase tracking-wider">
+                        {isReviewMode ? "Daily Review Drill" : "Practice Quiz"}
                     </p>
                     <h1 className="mt-1 text-3xl font-serif font-bold text-gray-900">
                         {maxSelectable} question{maxSelectable === 1 ? "" : "s"} available

@@ -476,29 +476,41 @@ export default function DashboardPage() {
                         return null
                     })()}
 
-                {/* Free / Expired Plan Status & 3-Tier Upgrade Prompt */}
-                {!user.has_active_subscription && (
-                    <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
-                        <div>
-                            <p className="text-xs font-bold uppercase tracking-wider text-amber-800">
-                                Free Mode • {subStatus?.quotas?.mcqs?.remaining ?? 15}/15 MCQs &amp; {subStatus?.quotas?.ai_prompts?.remaining ?? 3}/3 AI Prompts Left Today
-                            </p>
-                            <h2 className="text-base font-extrabold text-slate-900">
-                                Unlock Unlimited N&amp;MC Prep &amp; Assignment Exports from GHS 12
-                            </h2>
-                            <p className="text-xs text-slate-600 mt-0.5">
-                                Choose <strong>GHS 12</strong> (7-Day Sprint), <strong>GHS 30</strong> (30-Day Pass), or <strong>GHS 80</strong> (120-Day Semester Pass + Free Friend Gift Code).
-                            </p>
+                {/* Free / Expired Plan Status & Live Quota Meters */}
+                {!(user.has_active_subscription || (user as any).is_staff || (user as any).is_superuser) && (() => {
+                    const q = (subStatus as any)?.quotas || {}
+                    const mcqLeft = Math.max(0, Number(q.mcqs?.remaining ?? 15))
+                    const aiLeft = Math.max(0, Number(q.ai_prompts?.remaining ?? 3))
+                    const packUsed = Number((user as any)?.lifetime_study_packs_used ?? 0)
+                    const packLeft = Math.max(0, Number(q.study_packs?.remaining ?? (2 - packUsed)))
+                    return (
+                        <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50/90 via-white to-teal-50/40 p-4 sm:p-5 space-y-4 shadow-2xs">
+                            <div className="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">Free Plan • Daily &amp; Lifetime Allowances</p>
+                                    <h2 className="text-base font-extrabold text-slate-900 mt-0.5">Your Free N&amp;MC Study Quotas</h2>
+                                </div>
+                                <button type="button" onClick={() => openUpgradeModal({ defaultTier: "SEMESTER_120" })} className="shrink-0 rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2 text-xs sm:text-sm font-extrabold text-white shadow-xs cursor-pointer">
+                                    Unlock Unlimited Pro →
+                                </button>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <Link to="/courses" className="rounded-xl border border-slate-200 bg-white p-3 hover:border-teal-300 transition-colors">
+                                    <div className="flex items-center justify-between text-xs font-bold text-slate-700"><span>Practice MCQs</span><span className="text-teal-700">{mcqLeft}/15 today</span></div>
+                                    <div className="mt-2 h-1.5 w-full rounded-full bg-slate-100 overflow-hidden"><div className="h-full rounded-full bg-teal-600" style={{ width: `${Math.min(100, Math.round((mcqLeft / 15) * 100))}%` }} /></div>
+                                </Link>
+                                <Link to="/ai-tutor" className="rounded-xl border border-slate-200 bg-white p-3 hover:border-teal-300 transition-colors">
+                                    <div className="flex items-center justify-between text-xs font-bold text-slate-700"><span>AI Nursing Tutor</span><span className="text-indigo-700">{aiLeft}/3 today</span></div>
+                                    <div className="mt-2 h-1.5 w-full rounded-full bg-slate-100 overflow-hidden"><div className="h-full rounded-full bg-indigo-600" style={{ width: `${Math.min(100, Math.round((aiLeft / 3) * 100))}%` }} /></div>
+                                </Link>
+                                <Link to="/study-pack" className="rounded-xl border border-slate-200 bg-white p-3 hover:border-teal-300 transition-colors">
+                                    <div className="flex items-center justify-between text-xs font-bold text-slate-700"><span>Snap to Study Pack</span><span className="text-amber-700">{packLeft}/2 free</span></div>
+                                    <div className="mt-2 h-1.5 w-full rounded-full bg-slate-100 overflow-hidden"><div className="h-full rounded-full bg-amber-500" style={{ width: `${Math.min(100, Math.round((packLeft / 2) * 100))}%` }} /></div>
+                                </Link>
+                            </div>
                         </div>
-                        <button
-                            type="button"
-                            onClick={() => openUpgradeModal({ defaultTier: "SEMESTER_120" })}
-                            className="shrink-0 rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xs cursor-pointer"
-                        >
-                            Upgrade with MoMo →
-                        </button>
-                    </div>
-                )}
+                    )
+                })()}
 
                 {/* 4-Tab Dashboard Workspace Menu */}
                 <nav

@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
 
 import { getQuizAttempt } from "../api/courses"
+import { useAuth } from "../contexts/AuthContext"
 import { getSubscriptionStatus } from "../api/payments"
 import AppShell from "../components/shell/AppShell"
 import Badge from "../components/ui/Badge"
@@ -9,6 +10,7 @@ import Button from "../components/ui/Button"
 
 export default function QuizResultsPage() {
     const { attemptId } = useParams<{ attemptId: string }>()
+    const { user } = useAuth()
 
     const { data: subStatus } = useQuery({
         queryKey: ["subscription-status"],
@@ -112,6 +114,25 @@ export default function QuizResultsPage() {
                     </div>
                 </div>
 
+                {(() => {
+                    try {
+                        const raw = sessionStorage.getItem("nursify_active_challenge")
+                        if (!raw) return null
+                        const ch = JSON.parse(raw)
+                        if (String(ch.courseId) !== String(attempt.course_id) || isNaN(Number(ch.score))) return null
+                        const target = Number(ch.score)
+                        const won = scoreNum > target
+                        const tied = scoreNum === target
+                        return (
+                            <div className={`rounded-2xl border-2 p-5 text-center shadow-sm ${won ? "border-emerald-400 bg-emerald-50 text-emerald-950" : tied ? "border-amber-400 bg-amber-50 text-amber-950" : "border-indigo-300 bg-indigo-50 text-indigo-950"}`}>
+                                <p className="text-xs font-extrabold uppercase tracking-wider">{won ? "🏆 Victory! You Beat the Challenge" : tied ? "🤝 Dead Heat!" : "⚔️ Close Battle!"}</p>
+                                <p className="text-lg font-black mt-1">You: {attempt.score_percentage}% vs. {ch.challenger}: {target}%</p>
+                                <p className="text-xs mt-1 opacity-90">{won ? `You outscored ${ch.challenger} by ${(scoreNum - target).toFixed(0)}%! Send your score back on WhatsApp.` : `Try again to beat ${ch.challenger}'s ${target}% mark!`}</p>
+                            </div>
+                        )
+                    } catch { return null }
+                })()}
+
                 {/* Detailed Breakdown */}
                 <div className="space-y-6">
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
@@ -192,9 +213,18 @@ export default function QuizResultsPage() {
                 {(() => {
                     const squad = (subStatus as any)?.squad_referral
                     const squadCode: string = squad?.code || ""
-                    const inviteUrl = squadCode
-                        ? `${window.location.origin}/register?ref=${encodeURIComponent(squadCode)}`
-                        : `${window.location.origin}/register`
+                    const myFirst = (user?.full_name || "A classmate").trim().split(" ")[0]
+                    const qParams = new URLSearchParams()
+                    if (!isMockExam && attempt.course_id) {
+                        qParams.set("challenge", String(attempt.score_percentage))
+                        qParams.set("by", myFirst)
+                        qParams.set("limit", String(attempt.total_questions))
+                    }
+                    if (squadCode) qParams.set("ref", squadCode)
+                    const qsStr = qParams.toString()
+                    const inviteUrl = !isMockExam && attempt.course_id
+                        ? `${window.location.origin}/quizzes/${attempt.course_id}${qsStr ? `?${qsStr}` : ""}`
+                        : `${window.location.origin}/register${qsStr ? `?${qsStr}` : ""}`
                     const shareWhatsApp = () => {
                         const topicLabel = isMockExam ? "an N&MC Mock Exam" : (attempt.course_title || "a nursing quiz")
                         const codeLine = squadCode ? ` Use my Squad code ${squadCode} when registering:` : ""

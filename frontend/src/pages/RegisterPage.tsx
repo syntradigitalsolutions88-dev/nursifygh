@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react"
-import { Link, useNavigate, useSearchParams } from "react-router-dom"
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom"
 import { AxiosError } from "axios"
 
 import AuthLayout from "../components/shell/AuthLayout"
@@ -14,6 +14,7 @@ type FieldErrors = Record<string, string[]>
 export default function RegisterPage() {
     const { register } = useAuth()
     const navigate = useNavigate()
+    const location = useLocation()
     const [searchParams] = useSearchParams()
 
     const [form, setForm] = useState({
@@ -91,8 +92,14 @@ export default function RegisterPage() {
             } catch {
                 // ignore storage errors
             }
-            try { sessionStorage.setItem("nursify_just_registered", "1") } catch {}
-            navigate("/dashboard", { replace: true })
+            let nextUrl = "/dashboard"
+            try {
+                sessionStorage.setItem("nursify_just_registered", "1")
+                const candidate = (location.state as { from?: string } | null)?.from || searchParams.get("next") || sessionStorage.getItem("nursify_post_auth_redirect") || ""
+                sessionStorage.removeItem("nursify_post_auth_redirect")
+                if (candidate.startsWith("/") && !candidate.startsWith("/login") && !candidate.startsWith("/register")) nextUrl = candidate
+            } catch {}
+            navigate(nextUrl, { replace: true })
         } catch (err) {
             if (err instanceof AxiosError) {
                 if (err.response?.status === 400) {
