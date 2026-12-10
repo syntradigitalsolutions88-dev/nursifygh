@@ -1773,7 +1773,7 @@ export default function AdminCommissionsPage() {
                                 }}
                                 className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
                                     workspaceOpen && manualSectionTab === "outreach"
-                                        ? "bg-brand-700 text-white shadow-xs"
+? "bg-brand-700 text-white shadow-xs"
                                         : "text-on-surface hover:bg-white"
                                 }`}
                             >
@@ -1803,8 +1803,7 @@ export default function AdminCommissionsPage() {
                                     <div className="text-[11px] font-bold uppercase tracking-wider text-brand-700">
                                         Omniscient Super-Admin AI Copilot
                                     </div>
-                <div className="mt-4"><AdminOutreachPanel /></div>
-                                    <p className="text-xs text-on-surface-muted">
+<p className="text-xs text-on-surface-muted">
                                         Knows every student, school, payment, commission, feedback note, quiz/OSCE stat &amp; drafts custom messages.
                                     </p>
                                 </div>
@@ -1891,6 +1890,7 @@ export default function AdminCommissionsPage() {
                         </div>
                     ) : (
                         <div className="rounded-2xl border border-brand-200 bg-brand-50/40 p-3.5 sm:p-4 space-y-3">
+                            <div className="mb-4"><AdminOutreachPanel /></div>
                             {(() => {
                                 const allUsers = data?.users || []
                                 const ambassadorEmails = new Set(
