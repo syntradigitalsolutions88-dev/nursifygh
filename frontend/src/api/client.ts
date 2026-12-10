@@ -23,6 +23,7 @@ export const tokenStore = {
 }
 
 export const api = axios.create({
+    timeout: 65000,
     baseURL: API_BASE,
     headers: { "Content-Type": "application/json" },
 })
