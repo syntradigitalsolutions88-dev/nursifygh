@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from "react"
 import api from "../api/client"
 import { exportAsDocx, exportAsPdf, exportAsPptx } from "../utils/documentExport"
 import { loadFlashcardDeck, saveFlashcardDeck, type SmartFlashcard } from "../utils/flashcardDeck"
+import { useAuth } from "../contexts/AuthContext"
+import { consumeQuota } from "../api/payments"
+import { openUpgradeModal } from "./UpgradeModal"
 
 interface GeneratedMcq {
     stem: string
@@ -187,6 +190,8 @@ function parseStudyPackFromReply(rawReply: string, fallbackTopic: string): Study
 }
 
 export default function SnapToStudyPack({ compact = false, onExpandStudio }: SnapToStudyPackProps) {
+    const { user } = useAuth()
+    const isPro = Boolean(user?.has_active_subscription || user?.is_staff || user?.is_superuser)
     const cameraInputRef = useRef<HTMLInputElement>(null)
     const galleryInputRef = useRef<HTMLInputElement>(null)
     const docInputRef = useRef<HTMLInputElement>(null)
@@ -197,6 +202,7 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
     const [pastedNotes, setPastedNotes] = useState<string>("")
     const [courseHint, setCourseHint] = useState<string>("")
     const [questionCount, setQuestionCount] = useState<number>(20)
+    const [xrayMode, setXrayMode] = useState<boolean>(true)
     const [loading, setLoading] = useState<boolean>(false)
     const [errorMsg, setErrorMsg] = useState<string>("")
     const [pack, setPack] = useState<StudyPackResult | null>(null)
@@ -284,6 +290,17 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
             setErrorMsg("Snap a photo, pick an image, upload a PDF/DOCX/PPTX file, or paste at least 20 characters of notes.")
             return
         }
+        if (!isPro) {
+            try {
+                await consumeQuota("study_packs", 1)
+            } catch (err: unknown) {
+                const msg =
+                    (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail ||
+                    "You have used your 2 free Snap-to-Study-Pack conversions. Upgrade from GHS 12 for unlimited packs!"
+                openUpgradeModal({ defaultTier: "SPRINT_7", reason: msg })
+                return
+            }
+        }
         setLoading(true); setErrorMsg(""); setPack(null); setSelectedAnswers({}); setCbtSubmitted(false); setCardsSavedCount(0); stopAudio()
         const batch1Count = Math.min(questionCount, 20)
         const srcDesc = imagePreview ? "Transcribe and extract all clinical/academic concepts from the uploaded lecture note or whiteboard photo."
@@ -295,7 +312,9 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
             "Do NOT output JSON. Output ONLY these exact delimiter sections in order:",
             "===TITLE===", "<Concise study pack title>",
             "===TAG===", "<Relevant course tag>",
-            "===NOTES===", "<Structured study guide (~300 words) with 4-5 clear ## section headings and crisp - bullet points>",
+            "===NOTES===", xrayMode
+                ? "<Structured study guide (~350 words) with 4 clear ## section headings, crisp - bullet points, PLUS a mandatory final section ## N&MC Examiner Traps & Distractor Analysis listing 4 commonly confused clinical values, Ghanaian MoH STG first-line vs. second-line regimens, and classic exam distractors from this material>"
+                : "<Structured study guide (~300 words) with 4-5 clear ## section headings and crisp - bullet points>",
             "===AUDIO===", "<A natural 80-word spoken revision summary suitable for listening aloud>",
             "===MCQS===",
             `Generate ${batch1Count} distinct N&MC scenario & knowledge MCQs. Use this exact format for all ${batch1Count} questions:`,
@@ -539,7 +558,17 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                 />
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
-                <span className="text-[11px] font-extrabold text-slate-700">In-App N&amp;MC Practice Questions:</span>
+                <label className="inline-flex items-center gap-2 text-[11px] font-extrabold text-teal-900 cursor-pointer">
+                    <input
+                        type="checkbox"
+                        checked={xrayMode}
+                        onChange={(e) => setXrayMode(e.target.checked)}
+                        className="h-3.5 w-3.5 accent-teal-700 rounded cursor-pointer"
+                    />
+                    <span>Examiner-Trap X-Ray (STG &amp; Distractor Alerts)</span>
+                </label>
+                <div className="flex items-center gap-2">
+                <span className="text-[11px] font-extrabold text-slate-700">MCQs:</span>
                 <div className="flex flex-wrap gap-1.5">
                     {[15, 20, 30, 40].map((cnt) => (
                         <button
@@ -555,6 +584,7 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                             {cnt} Qs
                         </button>
                     ))}
+                </div>
                 </div>
             </div>
 
@@ -586,21 +616,21 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                         <div className="flex flex-wrap gap-1.5">
                             <button
                                 type="button"
-                                onClick={() => exportAsPdf(pack.title, pack.course_tag, pack.summary_notes)}
+                                onClick={() => { if (!isPro) { openUpgradeModal({ defaultTier: "SPRINT_7", reason: "Unlock PDF, Slides (.pptx) & Word (.docx) Study Pack exports from GHS 12." }); return; } exportAsPdf(pack.title, pack.course_tag, pack.summary_notes) }}
                                 className="rounded-lg bg-brand-700 hover:bg-brand-800 px-3 py-1.5 text-xs font-bold text-white"
                             >
                                 Download PDF
                             </button>
                             <button
                                 type="button"
-                                onClick={() => exportAsPptx(pack.title, pack.course_tag, pack.summary_notes)}
+                                onClick={() => { if (!isPro) { openUpgradeModal({ defaultTier: "SPRINT_7", reason: "Unlock PowerPoint (.pptx) Study Pack exports from GHS 12." }); return; } exportAsPptx(pack.title, pack.course_tag, pack.summary_notes) }}
                                 className="rounded-lg bg-amber-600 hover:bg-amber-700 px-3 py-1.5 text-xs font-bold text-white"
                             >
                                 Slides (.pptx)
                             </button>
                             <button
                                 type="button"
-                                onClick={() => exportAsDocx(pack.title, pack.course_tag, pack.summary_notes)}
+                                onClick={() => { if (!isPro) { openUpgradeModal({ defaultTier: "SPRINT_7", reason: "Unlock Word (.docx) Study Pack exports from GHS 12." }); return; } exportAsDocx(pack.title, pack.course_tag, pack.summary_notes) }}
                                 className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800"
                             >
                                 Word (.docx)

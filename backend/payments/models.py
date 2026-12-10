@@ -52,8 +52,37 @@ class PaymentStatus(models.TextChoices):
 
 
 # Business-rule constants. Override in settings if pricing changes.
-SEMESTER_PASS_PRICE_GHS = 30
+from decimal import Decimal
+
+SEMESTER_PASS_PRICE_GHS = 80
 SEMESTER_PASS_DURATION_DAYS = 120
+
+PLAN_CATALOG = {
+    "SPRINT_7": {
+        "code": "SPRINT_7",
+        "name": "7-Day Exam / Assignment Sprint",
+        "amount_ghs": Decimal("12.00"),
+        "duration_days": 7,
+        "shields": 0,
+        "gift_codes": 0,
+    },
+    "MONTHLY_30": {
+        "code": "MONTHLY_30",
+        "name": "30-Day Monthly Pass",
+        "amount_ghs": Decimal("30.00"),
+        "duration_days": 30,
+        "shields": 2,
+        "gift_codes": 0,
+    },
+    "SEMESTER_120": {
+        "code": "SEMESTER_120",
+        "name": "Full Semester Pass (120 Days)",
+        "amount_ghs": Decimal("80.00"),
+        "duration_days": 120,
+        "shields": 4,
+        "gift_codes": 1,
+    },
+}
 
 
 class PaymentTransaction(models.Model):
@@ -114,6 +143,12 @@ class PaymentTransaction(models.Model):
 
     # Cached snapshot of the user's subscription state *before* activation,
     # for audit trail. Populated by the webhook handler when SUCCESS.
+    plan_tier = models.CharField(
+        _("plan tier"),
+        max_length=24,
+        default="SEMESTER_120",
+        db_index=True,
+    )
     duration_days = models.PositiveSmallIntegerField(
         _("duration (days)"),
         default=SEMESTER_PASS_DURATION_DAYS,

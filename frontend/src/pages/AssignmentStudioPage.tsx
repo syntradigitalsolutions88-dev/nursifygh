@@ -1,6 +1,7 @@
 import { useState } from "react"
 import AppShell from "../components/shell/AppShell"
 import { useAuth } from "../contexts/AuthContext"
+import { openUpgradeModal } from "../components/UpgradeModal"
 import api from "../api/client"
 import {
     exportAssignmentDocx,
@@ -244,6 +245,16 @@ const QUICK_SOURCE_PRESETS: Array<{ label: string; snippet: string }> = [
 
 export default function AssignmentStudioPage() {
     const { user } = useAuth()
+    const isPro = Boolean(user?.has_active_subscription || user?.is_staff || user?.is_superuser)
+
+    function requireProForExport(actionLabel: string): boolean {
+        if (isPro) return true
+        openUpgradeModal({
+            defaultTier: "SPRINT_7",
+            reason: `Your assignment is formatted and ready! Unlock ${actionLabel} with the 7-Day Exam & Assignment Sprint (GHS 12) or Full Semester Pass (GHS 80).`,
+        })
+        return false
+    }
 
     const [presetId, setPresetId] = useState<string>("nmtc_moh")
     const [institution, setInstitution] = useState<string>(
@@ -393,6 +404,7 @@ export default function AssignmentStudioPage() {
 
     const handleDownloadReferencesDocx = () => {
         if (!formattedCitations.trim()) return
+        if (!requireProForExport("Word (.docx) Reference List downloads")) return
         const activeStyle = citationStyleInput || citationStyle
         const meta = buildCoverMeta()
         exportAssignmentDocx(
@@ -657,6 +669,7 @@ ${formattedCitations.trim()}`
 
     const handleCopy = async () => {
         if (!generatedContent) return
+        if (!requireProForExport("copying the full formatted assignment text")) return
         try {
             await navigator.clipboard.writeText(generatedContent)
             setCopied(true)
@@ -1649,14 +1662,14 @@ ${formattedCitations.trim()}`
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                     <button
                                         type="button"
-                                        onClick={() => exportAssignmentPdf(buildCoverMeta(), generatedContent)}
+                                        onClick={() => { if (requireProForExport("Print PDF downloads")) exportAssignmentPdf(buildCoverMeta(), generatedContent) }}
                                         className="rounded-xl bg-rose-600 hover:bg-rose-700 px-3 py-2.5 text-xs font-extrabold text-white shadow-2xs cursor-pointer"
                                     >
                                         Download Print PDF
                                     </button>
                                     <button
                                         type="button"
-                                        onClick={() => exportAssignmentDocx(buildCoverMeta(), generatedContent)}
+                                        onClick={() => { if (requireProForExport("Word (.docx) downloads")) exportAssignmentDocx(buildCoverMeta(), generatedContent) }}
                                         className="rounded-xl bg-blue-700 hover:bg-blue-800 px-3 py-2.5 text-xs font-extrabold text-white shadow-2xs cursor-pointer"
                                     >
                                         Download Word (.docx)
@@ -1714,21 +1727,38 @@ ${formattedCitations.trim()}`
 
                                     <button
                                         type="button"
-                                        onClick={() =>
+                                        onClick={() => {
+                                            if (!requireProForExport("PowerPoint (.pptx) presentation downloads")) return
                                             exportAssignmentPptx(
                                                 buildCoverMeta(),
                                                 generatedContent,
                                                 selectedPptxTemplate
                                             )
-                                        }
+                                        }}
                                         className="w-full rounded-xl bg-amber-600 hover:bg-amber-700 px-3.5 py-2.5 text-xs font-extrabold text-white shadow-2xs cursor-pointer"
                                     >
                                         Download PowerPoint (.pptx) — {PPTX_TEMPLATES.find((t) => t.id === selectedPptxTemplate)?.name}
                                     </button>
                                 </div>
 
+                                {!isPro && (
+                                    <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 flex flex-wrap items-center justify-between gap-2">
+                                        <p className="text-xs font-bold text-amber-950">
+                                            Free Preview Mode — Showing introduction &amp; outline. Unlock full text + Word (.docx), Slides (.pptx) &amp; PDF exports from GHS 12.
+                                        </p>
+                                        <button
+                                            type="button"
+                                            onClick={() => requireProForExport("Word (.docx), Slides (.pptx) & PDF downloads")}
+                                            className="rounded-lg bg-teal-700 hover:bg-teal-800 px-3 py-1.5 text-xs font-extrabold text-white cursor-pointer"
+                                        >
+                                            Unlock Exports (GHS 12) →
+                                        </button>
+                                    </div>
+                                )}
                                 <div className="max-h-[420px] overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
-                                    {generatedContent}
+                                    {isPro
+                                        ? generatedContent
+                                        : `${generatedContent.split(/\s+/).slice(0, 260).join(" ")}\n\n[... Full body sections, clinical tables, and complete reference list ready — unlock from GHS 12 to download .DOCX, .PPTX, or PDF ...]`}
                                 </div>
                             </div>
                         )}

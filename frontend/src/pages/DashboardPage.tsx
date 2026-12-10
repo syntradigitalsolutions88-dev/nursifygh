@@ -14,6 +14,8 @@ import WardWalkAudioPlayer from "../components/WardWalkAudioPlayer"
 import { loadFlashcardDeck } from "../utils/flashcardDeck"
 import { listOfflinePacks } from "../utils/offlineExamPack"
 import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
+import { getSubscriptionStatus } from "../api/payments"
+import { openUpgradeModal } from "../components/UpgradeModal"
 
 type DashboardTab = "overview" | "courses" | "recall" | "studio"
 
@@ -106,6 +108,13 @@ export default function DashboardPage() {
         queryKey: ["courses"],
         queryFn: listCourses,
         enabled: !!user?.has_active_subscription,
+    })
+
+    const { data: subStatus } = useQuery({
+        queryKey: ["subscription-status"],
+        queryFn: getSubscriptionStatus,
+        enabled: !!user,
+        staleTime: 60_000,
     })
 
     const { data: reviewData } = useQuery({
@@ -467,25 +476,27 @@ export default function DashboardPage() {
                         return null
                     })()}
 
-                {/* Expired Subscription Prompt */}
+                {/* Free / Expired Plan Status & 3-Tier Upgrade Prompt */}
                 {!user.has_active_subscription && (
-                    <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+                    <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
                         <div>
                             <p className="text-xs font-bold uppercase tracking-wider text-amber-800">
-                                {!user.has_paid && user.subscription_expires_at
-                                    ? "Free Trial Ended • Semester Pass (GHS 30)"
-                                    : "Semester Pass • GHS 30"}
+                                Free Mode • {subStatus?.quotas?.mcqs?.remaining ?? 15}/15 MCQs &amp; {subStatus?.quotas?.ai_prompts?.remaining ?? 3}/3 AI Prompts Left Today
                             </p>
-                            <h2 className="text-base font-bold text-slate-900">
-                                Unlock all 19,789+ NMC questions (120 days)
+                            <h2 className="text-base font-extrabold text-slate-900">
+                                Unlock Unlimited N&amp;MC Prep &amp; Assignment Exports from GHS 12
                             </h2>
                             <p className="text-xs text-slate-600 mt-0.5">
-                                Your quiz history and progress are saved. Activate anytime with MTN MoMo, Telecel Cash, or AT Money.
+                                Choose <strong>GHS 12</strong> (7-Day Sprint), <strong>GHS 30</strong> (30-Day Pass), or <strong>GHS 80</strong> (120-Day Semester Pass + Free Friend Gift Code).
                             </p>
                         </div>
-                        <Link to="/subscribe" className="shrink-0">
-                            <Button size="sm">Subscribe — GHS 30 →</Button>
-                        </Link>
+                        <button
+                            type="button"
+                            onClick={() => openUpgradeModal({ defaultTier: "SEMESTER_120" })}
+                            className="shrink-0 rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xs cursor-pointer"
+                        >
+                            Upgrade with MoMo →
+                        </button>
                     </div>
                 )}
 
@@ -614,15 +625,10 @@ export default function DashboardPage() {
                         </Link>
 
                         {/* 2x2 Illustrated Clinical & Study Features Grid */}
-                        {/* Locked Assignment & Academic Studio (Visible on Desktop & Mobile) */}
-                        <div
-                            onClick={() => setAssignmentSoonOpen(true)}
-                            role="button"
-                            tabIndex={0}
-                            onKeyDown={(e) => {
-                                if (e.key === "Enter" || e.key === " ") setAssignmentSoonOpen(true)
-                            }}
-                            className="group cursor-pointer overflow-hidden rounded-2xl border border-amber-300/90 bg-gradient-to-r from-slate-900 via-slate-900 to-teal-950 text-white shadow-xs hover:border-amber-400 transition-all grid grid-cols-12"
+                        {/* Live Assignment & Academic Studio Card */}
+                        <Link
+                            to="/assignments"
+                            className="group block overflow-hidden rounded-2xl border border-teal-400/60 bg-gradient-to-r from-slate-900 via-slate-900 to-teal-950 text-white shadow-xs hover:border-emerald-400 transition-all grid grid-cols-12"
                         >
                             <div className="col-span-4 sm:col-span-4 relative min-h-[116px] overflow-hidden bg-slate-800">
                                 <img
@@ -632,14 +638,14 @@ export default function DashboardPage() {
                                         if (!img.dataset.fallback) {
                                             img.dataset.fallback = "1"
                                             img.src = "/images/features/careplans.svg"
-                                            img.className = "h-full w-full object-contain p-4 opacity-80"
+                                            img.className = "h-full w-full object-contain p-4 opacity-85"
                                         }
                                     }}
                                     alt="Assignment and Academic Studio for all courses"
-                                    className="h-full w-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
+                                    className="h-full w-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
                                 />
-                                <span className="absolute top-2.5 left-3 rounded-full bg-amber-400 text-slate-950 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide shadow-2xs">
-                                    Soon
+                                <span className="absolute top-2.5 left-3 rounded-full bg-emerald-400 text-slate-950 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide shadow-2xs">
+                                    LIVE
                                 </span>
                             </div>
                             <div className="col-span-8 sm:col-span-8 p-3.5 sm:p-4 flex flex-col justify-between gap-2">
@@ -649,23 +655,23 @@ export default function DashboardPage() {
                                             Assignment Studio
                                         </span>
                                         <span className="rounded-full bg-teal-400/20 border border-teal-300/30 px-2 py-0.5 text-[10px] font-extrabold text-teal-200">
-                                            ALL COURSES & ALL ASSIGNMENTS
+                                            DOCX • PPTX • PDF
                                         </span>
                                     </div>
                                     <p className="text-xs text-slate-300 leading-snug">
-                                        Structured academic writing, term papers, case analyses, and structured coursework across all courses.
+                                        Generate school-compliant cover pages, NANDA-I care plans, term papers &amp; slides with APA/Vancouver citations.
                                     </p>
                                 </div>
                                 <div className="flex items-center justify-between gap-2">
-                                    <span className="text-[11px] font-bold text-amber-300">
-                                        Release notice • View details
+                                    <span className="text-[11px] font-bold text-emerald-300">
+                                        Free outline preview • Full export on Pro
                                     </span>
-                                    <span className="rounded-lg bg-white/15 border border-white/20 text-amber-200 font-extrabold text-[11px] px-2.5 py-1">
-                                        Coming Soon
+                                    <span className="rounded-lg bg-emerald-500 group-hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] px-3 py-1">
+                                        Open Studio →
                                     </span>
                                 </div>
                             </div>
-                        </div>
+                        </Link>
 
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                             <button
@@ -1036,6 +1042,93 @@ export default function DashboardPage() {
                                 </div>
                             </div>
                         </div>
+                        {/* 3-Friend Squad Referral & Bless-a-Friend Pass Card */}
+                        {subStatus?.squad_referral && (
+                            <div className="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-950 via-slate-900 to-teal-950 p-4 sm:p-5 text-white shadow-sm space-y-3.5">
+                                <div className="flex flex-wrap items-start justify-between gap-3">
+                                    <div>
+                                        <span className="inline-flex items-center rounded-full bg-indigo-400/20 border border-indigo-300/35 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-200">
+                                            Study Squad Pass • Invite 3 Classmates = 7 Days Free Pro
+                                        </span>
+                                        <h3 className="mt-1.5 text-base sm:text-lg font-black text-white">
+                                            Invite 3 Friends, Unlock 7 Days Free Pro
+                                        </h3>
+                                        <p className="text-xs text-slate-300 mt-0.5">
+                                            Share code <span className="font-mono font-extrabold text-amber-300">{subStatus.squad_referral.code}</span>. When 3 classmates sign up &amp; finish 1 practice drill, you get 7 days Pro automatically!
+                                        </p>
+                                    </div>
+                                    <span className="rounded-xl bg-white/10 border border-white/15 px-3 py-1.5 text-xs font-extrabold text-emerald-300 tabular-nums">
+                                        {subStatus.squad_referral.slots_filled}/3 Friends
+                                    </span>
+                                </div>
+
+                                {/* 3 Visual Slots */}
+                                <div className="grid grid-cols-3 gap-2">
+                                    {[0, 1, 2].map((slotIdx) => {
+                                        const filled = slotIdx < subStatus.squad_referral.slots_filled
+                                        return (
+                                            <div
+                                                key={slotIdx}
+                                                className={`rounded-xl border px-3 py-2 text-center text-xs font-extrabold ${
+                                                    filled
+                                                        ? "border-emerald-400 bg-emerald-500/20 text-emerald-200"
+                                                        : "border-white/15 bg-white/5 text-slate-400"
+                                                }`}
+                                            >
+                                                {filled ? `✓ Friend ${slotIdx + 1}` : `Slot ${slotIdx + 1}`}
+                                            </div>
+                                        )
+                                    })}
+                                </div>
+
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <a
+                                        href={`https://wa.me/?text=${encodeURIComponent(
+                                            `Join me on NursifyGH to revise 19,700+ N&MC past questions and generate formatted assignments! Register with my squad code ${subStatus.squad_referral.code} at ${window.location.origin}/register`
+                                        )}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs px-4 py-2 transition-colors"
+                                    >
+                                        Share on WhatsApp →
+                                    </a>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            navigator.clipboard?.writeText(
+                                                `${window.location.origin}/register?ref=${subStatus.squad_referral.code}`
+                                            )
+                                        }}
+                                        className="rounded-xl border border-white/20 bg-white/10 hover:bg-white/15 text-white font-bold text-xs px-3.5 py-2 transition-colors cursor-pointer"
+                                    >
+                                        Copy Invite Link
+                                    </button>
+                                </div>
+
+                                {subStatus.gift_codes && subStatus.gift_codes.length > 0 && (
+                                    <div className="rounded-xl border border-amber-300/40 bg-amber-400/15 p-3 flex flex-wrap items-center justify-between gap-2">
+                                        <div>
+                                            <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-200">
+                                                Your Bless-a-Friend 7-Day Gift Pass
+                                            </p>
+                                            <p className="text-xs text-amber-100">
+                                                Gift code: <span className="font-mono font-black text-white">{subStatus.gift_codes[0].code}</span> — share with any classmate!
+                                            </p>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                navigator.clipboard?.writeText(subStatus.gift_codes[0].code)
+                                            }
+                                            className="rounded-lg bg-amber-400 hover:bg-amber-300 px-3 py-1.5 text-xs font-black text-slate-950 cursor-pointer"
+                                        >
+                                            Copy Gift Code
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
                         <WhatsAppCommunityBanner compact showWelcomeModal />
 
                     </div>

@@ -22,7 +22,7 @@ class PaymentTransactionSerializer(serializers.ModelSerializer):
         fields = (
             "id", "provider", "provider_display",
             "reference", "provider_reference",
-            "amount_ghs", "status", "status_display",
+            "plan_tier", "amount_ghs", "status", "status_display",
             "duration_days", "authorization_url",
             "initiated_at", "completed_at",
         )
@@ -36,6 +36,12 @@ class InitiateCheckoutSerializer(serializers.Serializer):
         choices=PaymentProvider.choices,
         default=PaymentProvider.PAYSTACK,
     )
+    plan_tier = serializers.ChoiceField(
+        choices=["SPRINT_7", "MONTHLY_30", "SEMESTER_120"],
+        default="SEMESTER_120",
+        required=False,
+    )
+    callback_url = serializers.URLField(required=False, allow_blank=True)
     amount_ghs = serializers.DecimalField(
         max_digits=10, decimal_places=2, required=False,
         help_text="Optional. Defaults to the standard semester pass price.",

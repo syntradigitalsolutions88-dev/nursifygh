@@ -50,6 +50,10 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
         if not value or not str(value).strip():
             return ""
         value = str(value).strip().upper()
+        if value.startswith("NSQ-"):
+            if not User.objects.filter(squad_referral_code=value).exists():
+                raise serializers.ValidationError("Invalid classmate squad code.")
+            return value
         if not User.objects.filter(referral_code=value, is_ambassador=True).exists():
             raise serializers.ValidationError(
                 "Invalid referral code. Please confirm the code with the person who referred you."
@@ -58,10 +62,19 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data: dict) -> User:
         password = validated_data.pop("password")
-        if not validated_data.get("referred_by"):
+        raw_ref = (validated_data.get("referred_by") or "").strip().upper()
+        squad_inviter = None
+        if raw_ref.startswith("NSQ-"):
+            squad_inviter = User.objects.filter(squad_referral_code=raw_ref).first()
+            validated_data["referred_by"] = ""
+        elif not raw_ref:
             validated_data["referred_by"] = ""
 
         user = User.objects.create_user(password=password, **validated_data)
+        if squad_inviter and squad_inviter.id != user.id:
+            user.squad_referred_by = squad_inviter
+            user.save(update_fields=["squad_referred_by"])
+        user.ensure_squad_referral_code()
         user.start_trial(days=3)
         return user
 
@@ -79,7 +92,8 @@ class UserProfileSerializer(serializers.ModelSerializer):
             "program", "program_display",
             "institution", "exam_date", "has_seen_tour",
             "is_subscribed", "has_paid", "is_on_trial", "subscription_expires_at",
-            "has_active_subscription", "date_joined",
+            "has_active_subscription", "active_plan_tier", "streak_shields",
+            "lifetime_study_packs_used", "squad_referral_code", "date_joined",
             "is_staff", "is_superuser",
             "is_ambassador", "referral_code", "referred_by",
             "momo_network", "momo_number", "momo_name",

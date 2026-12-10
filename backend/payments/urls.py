@@ -12,12 +12,14 @@ from .views import (
     PaystackWebhookView,
     TransactionDetailView,
     TransactionListView,
+    VerifyPaystackPaymentView,
 )
 
 app_name = "payments"
 
 urlpatterns = [
     path("checkout/", InitiateCheckoutView.as_view(), name="checkout"),
+    path("verify/<str:reference>/", VerifyPaystackPaymentView.as_view(), name="verify-paystack"),
     path("transactions/", TransactionListView.as_view(), name="transaction-list"),
     path(
         "transactions/<uuid:id>/",

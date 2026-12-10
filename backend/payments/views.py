@@ -21,6 +21,7 @@ from .serializers import (
 )
 from .services import (
     initiate_paystack_checkout,
+    verify_paystack_transaction,
     process_hubtel_webhook,
     process_paystack_webhook,
     record_webhook_event,
@@ -132,9 +133,11 @@ class InitiateCheckoutView(APIView):
         serializer.is_valid(raise_exception=True)
 
         provider = serializer.validated_data["provider"]
+        plan_tier = serializer.validated_data.get("plan_tier") or "SEMESTER_120"
         amount = serializer.validated_data.get("amount_ghs")
         duration = serializer.validated_data.get("duration_days")
         reference = serializer.validated_data.get("reference") or None
+        callback_url = serializer.validated_data.get("callback_url") or None
 
         if provider != PaymentProvider.PAYSTACK:
             return Response(
@@ -144,9 +147,11 @@ class InitiateCheckoutView(APIView):
 
         txn = initiate_paystack_checkout(
             student=request.user,
+            plan_tier=plan_tier,
             amount_ghs=amount,
-            duration_days=duration or 120,
+            duration_days=duration,
             reference=reference,
+            callback_url=callback_url,
         )
         return Response(
             PaymentTransactionSerializer(txn).data,
@@ -419,3 +424,24 @@ class ManualPaymentSubmitView(APIView):
             "detail": "Payment submitted. We'll verify and activate your subscription within 24 hours.",
             "transaction": PaymentTransactionSerializer(txn).data,
         })
+
+
+class VerifyPaystackPaymentView(APIView):
+    """GET /api/payments/verify/<reference>/ — immediate post-checkout verification."""
+
+    permission_classes = (permissions.IsAuthenticated,)
+
+    def get(self, request, reference: str):
+        txn, message = verify_paystack_transaction(reference)
+        if not txn:
+            return Response({"detail": message}, status=status.HTTP_404_NOT_FOUND)
+        if txn.student_id != request.user.id and not request.user.is_staff:
+            return Response({"detail": "Not authorized for this transaction."}, status=status.HTTP_403_FORBIDDEN)
+        return Response(
+            {
+                "verified": txn.status == PaymentStatus.SUCCESS,
+                "message": message,
+                "transaction": PaymentTransactionSerializer(txn).data,
+            },
+            status=status.HTTP_200_OK,
+        )

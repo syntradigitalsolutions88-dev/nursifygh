@@ -14,6 +14,8 @@ import OnboardingTour from "../OnboardingTour"
 import NotificationBell from "../notifications/NotificationBell"
 import UnreadBroadcastBanner from "../notifications/UnreadBroadcastBanner"
 import FeedbackButton from "../feedback/FeedbackButton"
+import UpgradeModal, { openUpgradeModal } from "../UpgradeModal"
+import { getSubscriptionStatus } from "../../api/payments"
 
 interface NavItem {
     label: string
@@ -170,6 +172,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         },
     })
 
+    const { data: subStatus } = useQuery({
+        queryKey: ["subscription-status"],
+        queryFn: getSubscriptionStatus,
+        staleTime: 60_000,
+    })
+
     const currentNav = allNavItems.find((item) => {
         const [itemPath, itemQuery] = item.to.split("?")
         if (itemQuery) {
@@ -255,12 +263,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                 <NavLink
                                     key={item.to}
                                     to={item.to}
-                                    onClick={(e) => {
-                                        if (item.to === "/assignments") {
-                                            e.preventDefault()
-                                            setAssignmentAlertOpen(true)
-                                        }
-                                    }}
+
                                     end={item.end}
                                     className={({ isActive }) =>
                                         `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive ? "bg-brand-50 text-brand-800 font-semibold" : "text-on-surface-muted hover:text-on-surface hover:bg-surface-inset"}`
@@ -276,23 +279,58 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
                 <div className="px-3 pb-3">
                     {user.has_active_subscription ? (
-                        <div className="rounded-xl border border-border bg-white p-3">
-                            <div className="flex items-center gap-2">
-                                <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                                <p className="text-xs font-semibold text-on-surface">Semester Pass</p>
+                        <div className="rounded-xl border border-border bg-white p-3 space-y-1.5">
+                            <div className="flex items-center justify-between gap-1">
+                                <div className="flex items-center gap-1.5 min-w-0">
+                                    <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
+                                    <p className="text-xs font-bold text-on-surface truncate">
+                                        {!user.has_paid
+                                            ? "Free Trial"
+                                            : user.active_plan_tier === "SPRINT_7"
+                                              ? "7-Day Sprint"
+                                              : user.active_plan_tier === "MONTHLY_30"
+                                                ? "30-Day Pass"
+                                                : user.active_plan_tier === "SQUAD_REWARD"
+                                                  ? "Squad Pass"
+                                                  : "Semester Pass"}
+                                    </p>
+                                </div>
+                                {(subStatus?.streak_shields ?? user.streak_shields ?? 0) > 0 && (
+                                    <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-900">
+                                        {subStatus?.streak_shields ?? user.streak_shields} Shield
+                                    </span>
+                                )}
                             </div>
-                            <p className="mt-1 text-xs text-on-surface-muted">
+                            <p className="text-[11px] text-on-surface-muted">
                                 {user.subscription_expires_at
-                                    ? `Active until ${new Date(user.subscription_expires_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`
+                                    ? `Until ${new Date(user.subscription_expires_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} (${subStatus?.days_remaining ?? ""}d)`
                                     : "Active"}
                             </p>
+                            {!user.has_paid && (
+                                <button
+                                    type="button"
+                                    onClick={() => openUpgradeModal({ defaultTier: "SEMESTER_120" })}
+                                    className="w-full rounded-lg bg-teal-700 hover:bg-teal-800 py-1 text-[11px] font-extrabold text-white transition-colors"
+                                >
+                                    Lock In Pro (GHS 12+) →
+                                </button>
+                            )}
                         </div>
                     ) : (
-                        <Link to="/subscribe" className="block rounded-xl border border-brand-200 bg-brand-50 p-3 hover:bg-brand-100/80 transition-colors">
-                            <p className="text-xs font-bold text-brand-900">Semester Pass</p>
-                            <p className="mt-0.5 text-xs text-brand-700">GHS 30 · 120 days</p>
-                            <p className="mt-2 text-xs font-semibold text-brand-700">Subscribe →</p>
-                        </Link>
+                        <button
+                            type="button"
+                            onClick={() => openUpgradeModal({ defaultTier: "SEMESTER_120" })}
+                            className="w-full text-left rounded-xl border border-brand-200 bg-brand-50 p-3 hover:bg-brand-100/80 transition-colors cursor-pointer"
+                        >
+                            <div className="flex items-center justify-between">
+                                <p className="text-xs font-bold text-brand-900">Free Plan</p>
+                                <span className="text-[10px] font-extrabold text-brand-700">
+                                    {subStatus?.quotas?.mcqs?.remaining ?? 15}/15 Qs
+                                </span>
+                            </div>
+                            <p className="mt-0.5 text-[11px] text-brand-800">From GHS 12 · MoMo / Card</p>
+                            <p className="mt-1.5 text-xs font-extrabold text-brand-700">Upgrade to Pro →</p>
+                        </button>
                     )}
                 </div>
 
@@ -417,12 +455,16 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                         </div>
                         <div className="flex items-center gap-1 sm:gap-2 shrink-0 relative">
                             {!user.has_active_subscription && (
-                                <Link to="/subscribe" className="hidden sm:block">
+                                <button
+                                    type="button"
+                                    onClick={() => openUpgradeModal({ defaultTier: "SEMESTER_120" })}
+                                    className="hidden sm:block cursor-pointer"
+                                >
                                     <Badge variant="brand">
                                         <SubscribeIcon />
-                                        <span className="ml-1">Subscribe</span>
+                                        <span className="ml-1">Upgrade (GHS 12+)</span>
                                     </Badge>
-                                </Link>
+                                </button>
                             )}
 
                             <NotificationBell />
@@ -551,13 +593,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             <div className="bg-amber-950 text-amber-50 border-b border-amber-700/60 px-3 py-2 sm:px-6 lg:px-8 print:hidden">
                                 <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
                                     <span>
-                                        <strong>Your 3-day free access has ended</strong> — your quiz history is safely saved. Unlock all N&amp;MC past questions, CBT mocks, OSCE checklists &amp; AI Tutor for 120 days (GHS 30).
+                                        <strong>Your 3-day free access has ended</strong> — your quiz history is safely saved. You still have 15 free MCQs &amp; 3 AI Tutor prompts daily — or unlock unlimited CBT, OSCE &amp; Assignment Studio exports from GHS 12.
                                     </span>
                                     <Link
                                         to="/subscribe"
                                         className="shrink-0 rounded-lg bg-amber-400 hover:bg-amber-300 px-3 py-1 text-[11px] font-extrabold text-slate-950 transition-colors"
                                     >
-                                        Activate GHS 30 Pass →
+                                        Unlock Pro (GHS 12+) →
                                     </Link>
                                 </div>
                             </div>
@@ -623,27 +665,24 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             </button>
                         </div>
 
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setMoreOpen(false)
-                                setAssignmentAlertOpen(true)
-                            }}
-                            className="w-full text-left rounded-2xl border border-amber-300 bg-amber-50/90 hover:bg-amber-100/80 p-3 flex items-center justify-between gap-3 transition-colors"
+                        <Link
+                            to="/assignments"
+                            onClick={() => setMoreOpen(false)}
+                            className="w-full text-left rounded-2xl border border-teal-300 bg-teal-50/90 hover:bg-teal-100/80 p-3 flex items-center justify-between gap-3 transition-colors"
                         >
                             <div className="min-w-0">
                                 <div className="flex items-center gap-1.5">
                                     <span className="text-xs font-black text-slate-900">Assignment Studio</span>
-                                    <span className="rounded-full bg-amber-400 text-slate-950 px-2 py-0.5 text-[10px] font-black">
-                                        Soon
+                                    <span className="rounded-full bg-emerald-600 text-white px-2 py-0.5 text-[10px] font-black">
+                                        LIVE
                                     </span>
                                 </div>
                                 <p className="text-[11px] font-semibold text-slate-700 mt-0.5">
-                                    All tertiary courses and all assignment formats—not limited to care plans
+                                    Generate cover pages, essays, NANDA care plans &amp; Word/PPTX files
                                 </p>
                             </div>
-                            <span className="shrink-0 text-xs font-black text-amber-900">Info →</span>
-                        </button>
+                            <span className="shrink-0 text-xs font-black text-teal-900">Open →</span>
+                        </Link>
 
                         <div>
                             <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
@@ -774,6 +813,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <OnboardingTour />
             </div>
             {!moreOpen && <ChatWidget compact />}
+            <UpgradeModal />
             {assignmentAlertOpen && (
                 <div
                     className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"

@@ -1,3 +1,9 @@
+from .subscription_views import (
+    ConsumeQuotaView,
+    QualifySquadReferralView,
+    RedeemGiftCodeView,
+    SubscriptionStatusView,
+)
 from .activity_tracker_view import AdminStudentActivityOverviewView, AutonomousHeartbeatView, TelemetryEventView
 from .vibe_hub_view import VibeHubFeedView, VibePostReactView
 """URL configuration for the accounts app."""
@@ -47,6 +53,10 @@ urlpatterns = [
     path("login/", LoginView.as_view(), name="login"),
     path("token/refresh/", TokenRefreshView.as_view(), name="token-refresh"),
     path("me/", ProfileView.as_view(), name="profile"),
+    path("subscription-status/", SubscriptionStatusView.as_view(), name="subscription-status"),
+    path("quota/consume/", ConsumeQuotaView.as_view(), name="quota-consume"),
+    path("squad-referral/qualify/", QualifySquadReferralView.as_view(), name="squad-referral-qualify"),
+    path("gift-code/redeem/", RedeemGiftCodeView.as_view(), name="gift-code-redeem"),
     path("password/change/", PasswordChangeView.as_view(), name="password-change"),
     path("password/reset/request/", PasswordResetRequestView.as_view(), name="password-reset-request"),
     path("password/reset/confirm/", PasswordResetConfirmView.as_view(), name="password-reset-confirm"),

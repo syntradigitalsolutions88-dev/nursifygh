@@ -4,6 +4,7 @@
 
 export type StudentLevel = 100 | 200 | 300 | 400
 export type NursingProgram = "GENERAL" | "MIDWIFERY" | "PSYCHIATRIC" | "COMMUNITY" | "NAC" | "NAP"
+export type PlanTier = "FREE" | "SPRINT_7" | "MONTHLY_30" | "SEMESTER_120" | "SQUAD_REWARD"
 
 export interface User {
     is_staff?: boolean
@@ -24,6 +25,10 @@ export interface User {
     is_on_trial: boolean
     subscription_expires_at: string | null
     has_active_subscription: boolean
+    active_plan_tier?: PlanTier
+    streak_shields?: number
+    lifetime_study_packs_used?: number
+    squad_referral_code?: string | null
     date_joined: string
     is_ambassador: boolean
     referral_code: string | null
@@ -332,4 +337,43 @@ export interface AmbassadorStats {
   pending_referrals?: number
   confirmed_referrals?: number
   total_referrals?: number
+}
+
+
+export interface QuotaBucket {
+    used: number
+    limit: number | null
+    remaining: number | null
+}
+
+export interface SubscriptionStatusPayload {
+    is_pro: boolean
+    is_expired: boolean
+    is_on_trial: boolean
+    has_paid: boolean
+    active_plan_tier: PlanTier
+    subscription_expires_at: string | null
+    days_remaining: number
+    streak_shields: number
+    quotas: {
+        mcqs: QuotaBucket
+        ai_prompts: QuotaBucket
+        weak_rescue: QuotaBucket
+        ward_audio: QuotaBucket
+        study_packs: QuotaBucket
+    }
+    squad_referral: {
+        code: string
+        total_qualified: number
+        slots_filled: number
+        slots_required: number
+        unlocks_earned: number
+        campus_leader: boolean
+        recruits: Array<{ name: string; institution: string }>
+    }
+    gift_codes: Array<{
+        code: string
+        duration_days: number
+        created_at: string
+    }>
 }

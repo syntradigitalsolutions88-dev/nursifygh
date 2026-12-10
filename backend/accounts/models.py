@@ -26,6 +26,14 @@ class StudentLevel(models.IntegerChoices):
     LEVEL_300 = 300, _("Level 300")
 
 
+class PlanTier(models.TextChoices):
+    FREE = "FREE", _("Free / Standard")
+    SPRINT_7 = "SPRINT_7", _("7-Day Exam & Assignment Sprint")
+    MONTHLY_30 = "MONTHLY_30", _("30-Day Monthly Pass")
+    SEMESTER_120 = "SEMESTER_120", _("120-Day Full Semester Pass")
+    SQUAD_REWARD = "SQUAD_REWARD", _("Squad Referral Reward Pass")
+
+
 class NursingProgram(models.TextChoices):
     GENERAL = "GENERAL", _("General Nursing (RGN)")
     MIDWIFERY = "MIDWIFERY", _("Midwifery (RM)")
@@ -80,6 +88,42 @@ class User(AbstractBaseUser, PermissionsMixin):
     )
     subscription_expires_at = models.DateTimeField(_("subscription expires at"), null=True, blank=True)
     last_payment_reference = models.CharField(_("last payment reference"), max_length=100, blank=True)
+    active_plan_tier = models.CharField(
+        _("active plan tier"),
+        max_length=24,
+        choices=PlanTier.choices,
+        default=PlanTier.FREE,
+        db_index=True,
+    )
+    streak_shields = models.PositiveSmallIntegerField(
+        _("streak shields"),
+        default=0,
+        help_text=_("Automatic streak protectors granted by Monthly/Semester passes."),
+    )
+    lifetime_study_packs_used = models.PositiveSmallIntegerField(
+        _("lifetime study packs used"),
+        default=0,
+    )
+    squad_referral_code = models.CharField(
+        _("squad referral code"),
+        max_length=16,
+        blank=True,
+        null=True,
+        unique=True,
+        db_index=True,
+    )
+    squad_referred_by = models.ForeignKey(
+        "self",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="squad_recruits",
+    )
+    squad_qualified = models.BooleanField(
+        _("squad referral qualified"),
+        default=False,
+        db_index=True,
+    )
 
     # ── Referral & Ambassador System ──────────────────────────────
     is_ambassador = models.BooleanField(_("is ambassador"), default=False, db_index=True)
@@ -152,7 +196,19 @@ class User(AbstractBaseUser, PermissionsMixin):
     def __str__(self) -> str:
         return f"{self.full_name} <{self.email}> (L{self.level})"
 
-    def activate_subscription(self, *, days: int = 120, reference: str = "") -> None:
+    def ensure_squad_referral_code(self) -> str:
+        if self.squad_referral_code:
+            return self.squad_referral_code
+        import secrets
+        for _ in range(10):
+            candidate = f"NSQ-{secrets.token_hex(3).upper()}"
+            if not User.objects.filter(squad_referral_code=candidate).exists():
+                self.squad_referral_code = candidate
+                self.save(update_fields=["squad_referral_code"])
+                return candidate
+        return ""
+
+    def activate_subscription(self, *, days: int = 120, reference: str = "", plan_tier: str = "") -> None:
         """Extend or start the subscription. Used for admin approval of payments.
 
         FIX: When a referred student makes their FIRST successful payment
@@ -178,14 +234,27 @@ class User(AbstractBaseUser, PermissionsMixin):
             if self.subscription_expires_at and self.subscription_expires_at > now
             else now
         )
+        resolved_tier = plan_tier or (
+            PlanTier.SPRINT_7 if days <= 7 else (PlanTier.MONTHLY_30 if days <= 35 else PlanTier.SEMESTER_120)
+        )
+        shield_bonus = 4 if resolved_tier == PlanTier.SEMESTER_120 else (2 if resolved_tier == PlanTier.MONTHLY_30 else 0)
         self.subscription_expires_at = base + timedelta(days=days)
         self.is_subscribed = True
         self.has_paid = True
+        self.active_plan_tier = resolved_tier
+        self.streak_shields = min(10, (self.streak_shields or 0) + shield_bonus)
         if reference:
             self.last_payment_reference = reference
         self.save(update_fields=[
-            "is_subscribed", "has_paid", "subscription_expires_at", "last_payment_reference",
+            "is_subscribed", "has_paid", "subscription_expires_at",
+            "last_payment_reference", "active_plan_tier", "streak_shields",
         ])
+        if resolved_tier == PlanTier.SEMESTER_120:
+            try:
+                GiftPassCode.mint_for_user(self, days=7)
+            except Exception:
+                import logging
+                logging.getLogger(__name__).exception("GiftPassCode mint failed for %s", self.email)
         try:
             from .email_service import send_subscription_activated
             if self.email:
@@ -240,7 +309,8 @@ class User(AbstractBaseUser, PermissionsMixin):
             and self.subscription_expires_at <= timezone.now()
         ):
             self.is_subscribed = False
-            self.save(update_fields=["is_subscribed"])
+            self.active_plan_tier = PlanTier.FREE
+            self.save(update_fields=["is_subscribed", "active_plan_tier"])
             return True
         return False
 
@@ -508,3 +578,59 @@ class VibePost(models.Model):
 
     def __str__(self):
         return f"[{self.category}] {self.body[:50]}"
+
+
+class DailyUsageQuota(models.Model):
+    """Tracks daily feature usage for Free & Expired accounts (0 MB storage overhead)."""
+
+    FREE_DAILY_MCQS = 15
+    FREE_DAILY_AI_PROMPTS = 3
+    FREE_DAILY_WEAK_RESCUE = 5
+    FREE_DAILY_WARD_AUDIO = 2
+    FREE_WEEKLY_PACK_PREVIEWS = 1
+    FREE_LIFETIME_STUDY_PACKS = 2
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="daily_quotas")
+    usage_date = models.DateField(default=timezone.localdate, db_index=True)
+    mcqs_used = models.PositiveSmallIntegerField(default=0)
+    ai_prompts_used = models.PositiveSmallIntegerField(default=0)
+    weak_rescue_used = models.PositiveSmallIntegerField(default=0)
+    ward_audio_used = models.PositiveSmallIntegerField(default=0)
+    study_pack_previews_used = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "usage_date"], name="uniq_user_daily_quota"),
+        ]
+        ordering = ["-usage_date"]
+
+    @classmethod
+    def for_today(cls, user: User) -> "DailyUsageQuota":
+        obj, _ = cls.objects.get_or_create(user=user, usage_date=timezone.localdate())
+        return obj
+
+
+class GiftPassCode(models.Model):
+    """Shareable 7-day 'Bless-a-Friend' Sprint Pass code minted for Full Semester Pass buyers."""
+
+    code = models.CharField(max_length=20, unique=True, db_index=True)
+    created_by = models.ForeignKey(User, on_delete=models.CASCADE, related_name="created_gift_codes")
+    redeemed_by = models.ForeignKey(
+        User, on_delete=models.SET_NULL, null=True, blank=True, related_name="redeemed_gift_codes"
+    )
+    duration_days = models.PositiveSmallIntegerField(default=7)
+    is_redeemed = models.BooleanField(default=False, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    redeemed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    @classmethod
+    def mint_for_user(cls, user: User, days: int = 7) -> "GiftPassCode":
+        import secrets
+        for _ in range(10):
+            code = f"BLESS-{secrets.token_hex(3).upper()}"
+            if not cls.objects.filter(code=code).exists():
+                return cls.objects.create(code=code, created_by=user, duration_days=days)
+        raise RuntimeError("Could not generate unique GiftPassCode")

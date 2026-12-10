@@ -32,6 +32,7 @@ from django.utils import timezone
 
 from accounts.models import User
 from .models import (
+    PLAN_CATALOG,
     SEMESTER_PASS_DURATION_DAYS,
     SEMESTER_PASS_PRICE_GHS,
     PaymentProvider,
@@ -85,9 +86,11 @@ def verify_hubtel_signature(raw_body: bytes, signature_header: str) -> bool:
 def initiate_paystack_checkout(
     *,
     student: User,
+    plan_tier: str = "SEMESTER_120",
     amount_ghs: Decimal | None = None,
-    duration_days: int = SEMESTER_PASS_DURATION_DAYS,
+    duration_days: int | None = None,
     reference: str | None = None,
+    callback_url: str | None = None,
 ) -> PaymentTransaction:
     """
     Create a PaymentTransaction and, if configured, call Paystack to
@@ -99,7 +102,9 @@ def initiate_paystack_checkout(
     """
     import secrets
 
-    amount = amount_ghs if amount_ghs is not None else Decimal(SEMESTER_PASS_PRICE_GHS)
+    plan = PLAN_CATALOG.get(plan_tier, PLAN_CATALOG["SEMESTER_120"])
+    amount = amount_ghs if amount_ghs is not None else plan["amount_ghs"]
+    resolved_days = duration_days if duration_days is not None else plan["duration_days"]
     ref = reference or f"NSGH-{student.id.hex[:8]}-{secrets.token_hex(6)}"
 
     # Idempotency: reuse an existing PENDING transaction with the same reference.
@@ -113,8 +118,9 @@ def initiate_paystack_checkout(
         student=student,
         provider=PaymentProvider.PAYSTACK,
         reference=ref,
+        plan_tier=plan["code"],
         amount_ghs=amount,
-        duration_days=duration_days,
+        duration_days=resolved_days,
         status=PaymentStatus.PENDING,
     )
 
@@ -132,9 +138,12 @@ def initiate_paystack_checkout(
         "amount": int(amount * 100),  # pesewas
         "reference": ref,
         "currency": "GHS",
+        "channels": ["mobile_money", "card"],
+        "callback_url": callback_url or "https://nursifygh.vercel.app/checkout/callback",
         "metadata": {
             "student_id": str(student.id),
-            "duration_days": duration_days,
+            "plan_tier": plan["code"],
+            "duration_days": resolved_days,
         },
     }
 
@@ -247,6 +256,7 @@ def process_paystack_webhook(event: PaymentWebhookEvent) -> None:
         txn.student.activate_subscription(
             days=txn.duration_days,
             reference=txn.reference,
+            plan_tier=txn.plan_tier,
         )
     elif event_type in ("charge.failed", "charge.abandoned"):
         if txn.status == PaymentStatus.PENDING:
@@ -303,6 +313,7 @@ def process_hubtel_webhook(event: PaymentWebhookEvent) -> None:
         txn.student.activate_subscription(
             days=txn.duration_days,
             reference=txn.reference,
+            plan_tier=txn.plan_tier,
         )
     elif status in ("failed", "cancelled"):
         if txn.status == PaymentStatus.PENDING:
@@ -310,3 +321,41 @@ def process_hubtel_webhook(event: PaymentWebhookEvent) -> None:
 
     event.processed = True
     event.save(update_fields=["transaction", "processed"])
+
+
+@transaction.atomic
+def verify_paystack_transaction(reference: str) -> tuple[PaymentTransaction | None, str]:
+    """Verify a Paystack transaction reference directly with Paystack API and activate Pro immediately."""
+    txn = PaymentTransaction.objects.select_for_update().filter(reference=reference).first()
+    if not txn:
+        return None, "Transaction reference not found."
+    if txn.status == PaymentStatus.SUCCESS:
+        return txn, "Payment already verified and active."
+
+    secret = getattr(settings, "PAYSTACK_SECRET_KEY", "") or ""
+    if not secret:
+        return txn, "Paystack secret key is not configured on the server yet."
+
+    try:
+        resp = requests.get(
+            f"{PAYSTACK_API_BASE}/transaction/verify/{reference}",
+            headers={"Authorization": f"Bearer {secret}"},
+            timeout=15,
+        )
+        body = resp.json()
+    except requests.RequestException as exc:
+        logger.exception("Paystack verify failed for %s: %s", reference, exc)
+        return txn, "Could not reach Paystack to confirm payment. Please retry in a moment."
+
+    data = body.get("data") or {}
+    if body.get("status") and data.get("status") == "success":
+        txn.mark_success(provider_reference=str(data.get("reference") or reference))
+        txn.student.activate_subscription(
+            days=txn.duration_days,
+            reference=txn.reference,
+            plan_tier=txn.plan_tier,
+        )
+        return txn, "Payment verified! Your NursifyGH Pro pass is now active."
+
+    gateway_msg = str(data.get("gateway_response") or body.get("message") or "Payment not completed yet.")
+    return txn, gateway_msg
