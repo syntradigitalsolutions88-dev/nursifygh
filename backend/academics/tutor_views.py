@@ -1819,6 +1819,8 @@ class LiveAiQuizSubmitView(APIView):
         board.sort(key=lambda r: (-int(r.get("arena_points", 0)), -int(r.get("accuracy_pct", 0))))
         cache.set(ARENA_BOARD_CACHE_KEY, board[:30], timeout=60 * 60 * 24 * 30)
 
+        from accounts.subscription_views import try_qualify_squad_referral
+        try_qualify_squad_referral(request.user)
         return Response(
             {
                 "recorded_ranked": True,

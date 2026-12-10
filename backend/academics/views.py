@@ -337,6 +337,8 @@ class MockExamSubmitView(APIView):
         attempt.score_percentage = score
         attempt.save(update_fields=["correct_answers", "score_percentage"])
 
+        from accounts.subscription_views import try_qualify_squad_referral
+        try_qualify_squad_referral(request.user)
         return Response({
             "id": str(attempt.id),
             "attempt_id": str(attempt.id),
@@ -686,6 +688,8 @@ class PracticeAttemptLogView(APIView):
             score_percentage=score,
             completed_at=timezone.now(),
         )
+        from accounts.subscription_views import try_qualify_squad_referral
+        try_qualify_squad_referral(request.user)
         return Response({
             "recorded": True,
             "attempt_id": str(attempt.id),

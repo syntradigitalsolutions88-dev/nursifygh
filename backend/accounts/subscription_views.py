@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 from datetime import timedelta
 
 from django.db import transaction
@@ -189,39 +191,64 @@ class ConsumeQuotaView(APIView):
         return Response({"allowed": True, "is_pro": False, "status": build_subscription_payload(user)})
 
 
+@transaction.atomic
+def qualify_squad_referral(user_id: int) -> dict:
+    """Atomically qualify a squad-referred student on first completed drill and reward inviter every 3 recruits."""
+    user = User.objects.select_for_update().get(pk=user_id)
+    if user.squad_qualified or not user.squad_referred_by_id:
+        return {"qualified": bool(user.squad_qualified), "reward_granted": False}
+
+    user.squad_qualified = True
+    user.save(update_fields=["squad_qualified"])
+
+    inviter = User.objects.select_for_update().get(pk=user.squad_referred_by_id)
+    qualified_total = inviter.squad_recruits.filter(squad_qualified=True).count()
+    reward_granted = False
+
+    if qualified_total > 0 and qualified_total % 3 == 0:
+        bonus_days = 30 if qualified_total == 9 else 7
+        now = timezone.now()
+        base = (
+            inviter.subscription_expires_at
+            if (inviter.subscription_expires_at and inviter.subscription_expires_at > now)
+            else now
+        )
+        inviter.subscription_expires_at = base + timedelta(days=bonus_days)
+        inviter.is_subscribed = True
+        inviter.active_plan_tier = PlanTier.SQUAD_REWARD
+        inviter.save(update_fields=["subscription_expires_at", "is_subscribed", "active_plan_tier"])
+        reward_granted = True
+
+    return {
+        "qualified": True,
+        "inviter_qualified_count": qualified_total,
+        "reward_granted": reward_granted,
+    }
+
+
+def try_qualify_squad_referral(user) -> dict | None:
+    """Zero-overhead safe hook called after quiz, mock exam, CBT, arena, or Blitz completion."""
+    if not user or not getattr(user, "id", None):
+        return None
+    if getattr(user, "squad_qualified", True) or not getattr(user, "squad_referred_by_id", None):
+        return None
+    try:
+        res = qualify_squad_referral(user.id)
+        if res.get("qualified"):
+            user.squad_qualified = True
+        return res
+    except Exception:
+        logging.getLogger(__name__).exception("Squad referral qualification failed for user %s", getattr(user, "id", ""))
+        return None
+
+
 class QualifySquadReferralView(APIView):
     """Marks the current student's squad invite as qualified after completing their first drill."""
 
     permission_classes = [permissions.IsAuthenticated]
 
-    @transaction.atomic
     def post(self, request):
-        user = User.objects.select_for_update().get(pk=request.user.pk)
-        if user.squad_qualified or not user.squad_referred_by_id:
-            return Response({"qualified": user.squad_qualified, "reward_granted": False})
-
-        user.squad_qualified = True
-        user.save(update_fields=["squad_qualified"])
-
-        inviter = User.objects.select_for_update().get(pk=user.squad_referred_by_id)
-        qualified_total = inviter.squad_recruits.filter(squad_qualified=True).count()
-        reward_granted = False
-
-        if qualified_total > 0 and qualified_total % 3 == 0:
-            bonus_days = 30 if qualified_total == 9 else 7
-            now = timezone.now()
-            base = inviter.subscription_expires_at if (inviter.subscription_expires_at and inviter.subscription_expires_at > now) else now
-            inviter.subscription_expires_at = base + timedelta(days=bonus_days)
-            inviter.is_subscribed = True
-            inviter.active_plan_tier = PlanTier.SQUAD_REWARD
-            inviter.save(update_fields=["subscription_expires_at", "is_subscribed", "active_plan_tier"])
-            reward_granted = True
-
-        return Response({
-            "qualified": True,
-            "inviter_qualified_count": qualified_total,
-            "reward_granted": reward_granted,
-        })
+        return Response(qualify_squad_referral(request.user.pk))
 
 
 class RedeemGiftCodeView(APIView):

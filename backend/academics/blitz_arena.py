@@ -517,6 +517,8 @@ class BlitzSprintSubmitView(APIView):
             percentage=pct,
             seconds_taken=server_elapsed,
         )
+        from accounts.subscription_views import try_qualify_squad_referral
+        try_qualify_squad_referral(request.user)
 
         return Response(
             {

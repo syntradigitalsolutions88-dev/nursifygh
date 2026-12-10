@@ -105,4 +105,7 @@ def grade_and_persist_attempt(
         "correct_answers", "score_percentage", "completed_at",
     ])
 
+    from accounts.subscription_views import try_qualify_squad_referral
+    try_qualify_squad_referral(student)
+
     return attempt
