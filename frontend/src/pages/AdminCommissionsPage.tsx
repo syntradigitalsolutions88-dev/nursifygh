@@ -1,3 +1,4 @@
+import AdminOutreachPanel from "../components/AdminOutreachPanel"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useEffect, useState, type FormEvent } from "react"
 import { Link } from "react-router-dom"
@@ -4049,6 +4050,7 @@ function KpiCard({ label, value }: { label: string; value: string }) {
         <div className="rounded-xl border border-border bg-white p-5 shadow-sm">
             <p className="text-xs font-semibold text-on-surface-muted uppercase tracking-wider">{label}</p>
             <p className="mt-2 text-2xl font-black text-on-surface">{value}</p>
-        </div>
+                        <div className="mt-6"><AdminOutreachPanel /></div>
+            </div>
     )
 }
