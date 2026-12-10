@@ -35,8 +35,31 @@ def _audience_queryset(audience: str):
             Q(is_subscribed=False) | Q(subscription_expires_at__lte=now)
         ).order_by("-subscription_expires_at", "-date_joined")
     if audience == "trial_unpaid":
-        return qs.filter(has_paid=False).order_by("-date_joined")
+        paid_filter = Q(has_paid=False) if hasattr(User, "has_paid") else Q(is_subscribed=False)
+        return qs.filter(paid_filter).order_by("-date_joined")
     return qs.order_by("-date_joined")
+
+
+def _extract_phone(u: User) -> str:
+    for attr in ("phone_number", "whatsapp_number", "momo_number", "phone"):
+        val = (getattr(u, attr, "") or "").strip()
+        if val:
+            return val
+    return ""
+
+
+def _extract_full_name(u: User) -> tuple[str, str]:
+    full_name = (getattr(u, "full_name", "") or "").strip()
+    if not full_name:
+        parts = [
+            (getattr(u, "first_name", "") or "").strip(),
+            (getattr(u, "last_name", "") or "").strip(),
+        ]
+        full_name = " ".join([p for p in parts if p]).strip()
+    if not full_name:
+        full_name = (u.email.split("@")[0] if u.email else "Student").replace(".", " ").title()
+    first_name = full_name.split()[0] if full_name else "Student"
+    return full_name, first_name
 
 
 @api_view(["GET"])
@@ -51,7 +74,8 @@ def admin_outreach_recipients(request):
     whatsapp_count = 0
 
     for u in qs[:500]:
-        wa_phone = _to_ghana_wa_phone(getattr(u, "phone_number", ""))
+        raw_phone = _extract_phone(u)
+        wa_phone = _to_ghana_wa_phone(raw_phone)
         has_email = bool(u.email and "@" in u.email)
         if has_email:
             email_count += 1
@@ -66,15 +90,14 @@ def admin_outreach_recipients(request):
         else:
             sub_status = "Free / Unsubscribed"
 
-        full_name = (getattr(u, "full_name", "") or "").strip()
-        first_name = full_name.split()[0] if full_name else (u.email.split("@")[0] if u.email else "Student")
+        full_name, first_name = _extract_full_name(u)
 
         recipients.append({
             "id": str(u.id),
-            "full_name": full_name or first_name,
+            "full_name": full_name,
             "first_name": first_name,
             "email": u.email or "",
-            "phone_number": getattr(u, "phone_number", "") or "",
+            "phone_number": raw_phone,
             "wa_phone": wa_phone,
             "program": getattr(u, "program", "") or "RGN",
             "level": getattr(u, "level", "") or "",
@@ -143,8 +166,7 @@ def admin_send_bulk_email(request):
     rows = []
     for u in qs:
         if u.email and "@" in u.email:
-            full_name = (getattr(u, "full_name", "") or "").strip()
-            first_name = full_name.split()[0] if full_name else u.email.split("@")[0]
+            _, first_name = _extract_full_name(u)
             rows.append((u.email, first_name))
 
     if not rows:
