@@ -1373,6 +1373,7 @@ export default function AdminCommissionsPage() {
         return (
             <AppShell>
                 <div className="max-w-2xl mx-auto py-12 px-4 text-center">
+      <div id="admin-outreach-top" className="m-4"><AdminOutreachPanel /></div>
                     <h1 className="text-xl font-bold text-on-surface">Admin Access Only</h1>
                     <p className="text-sm text-on-surface-muted mt-2">
                         This control center is restricted to staff/admin accounts.
