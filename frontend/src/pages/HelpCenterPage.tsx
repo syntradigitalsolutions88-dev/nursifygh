@@ -39,32 +39,32 @@ export default function HelpCenterPage() {
                             </h2>
                         </div>
                         <Link to="/register" className="rounded-xl bg-brand-700 px-4 py-2 text-xs font-bold text-white hover:bg-brand-800">
-                            Start Free 3-Day Trial →
+                            Start Free Today →
                         </Link>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-sm">
                         <div className="rounded-xl border border-gray-200 bg-slate-50 p-4">
-                            <div className="font-bold text-gray-900">1. Smart Flashcards &amp; Audio</div>
+                            <div className="font-bold text-gray-900">1. Voice AI Oral Viva &amp; Tutor</div>
                             <p className="mt-1 text-xs text-gray-600 leading-relaxed">
-                                Open <strong>Study &amp; Ward Tools</strong> in the sidebar to flip spaced-repetition cards or play hands-free Ward-Walk audio pearls while commuting.
+                                Open <strong>AI Tutor → Oral Viva</strong> to answer spoken clinical panel questions by voice, or snap any tough question for step-by-step solutions.
                             </p>
                         </div>
                         <div className="rounded-xl border border-gray-200 bg-slate-50 p-4">
-                            <div className="font-bold text-gray-900">2. Offline Hostel Packs</div>
+                            <div className="font-bold text-gray-900">2. Ward Language Bridge &amp; Cases</div>
                             <p className="mt-1 text-xs text-gray-600 leading-relaxed">
-                                Save any course pack on <strong>Courses</strong> to revise full NMC rationales in your hostel even when mobile data is off.
+                                Tap <strong>Ward Languages</strong> on your dashboard for Twi, Ga, Ewe &amp; Hausa bedside audio, or manage live emergencies in <strong>Unfolding Cases</strong>.
                             </p>
                         </div>
                         <div className="rounded-xl border border-gray-200 bg-slate-50 p-4">
-                            <div className="font-bold text-gray-900">3. Care Plans, Diagrams &amp; OSCE</div>
+                            <div className="font-bold text-gray-900">3. Snap-to-Study-Pack &amp; Studio</div>
                             <p className="mt-1 text-xs text-gray-600 leading-relaxed">
-                                Use the <strong>Clinical Practical Workbench</strong> to explore 6-programme diagrams, grade NANDA-I care plans, and run the 10-min OSCE timer.
+                                Snap any handout or upload PDFs/DOCX to generate structured notes, 16:9 PowerPoint slides, 15–40 MCQs, and NANDA-I care plans.
                             </p>
                         </div>
                         <div className="rounded-xl border border-gray-200 bg-slate-50 p-4">
-                            <div className="font-bold text-gray-900">4. Partograph &amp; NMC Blitz</div>
+                            <div className="font-bold text-gray-900">4. Free Version &amp; Leaderboard</div>
                             <p className="mt-1 text-xs text-gray-600 leading-relaxed">
-                                Plot WHO Partograph Alert/Action lines in <strong>Pharmacology</strong> and sprint for your nursing college in the <strong>Friday Night NMC Blitz</strong>.
+                                Practice daily questions on the <strong>Free Version</strong>, check your live rank on the <strong>Cohort Leaderboard</strong> anytime, and join <strong>Vibe Study Hub</strong>.
                             </p>
                         </div>
                     </div>

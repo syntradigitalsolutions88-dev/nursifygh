@@ -143,6 +143,34 @@ const PLATFORM_FEATURES = [
         to: "/dashboard?toolkit=campus_pulse",
         img: "/images/features/analytics.svg",
     },
+    {
+        title: "20. Voice AI Oral Viva Examiner",
+        badge: "New • Spoken Grading",
+        desc: "Hear clinical panel questions spoken aloud, answer using your microphone, and get instant grading on missing critical steps.",
+        to: "/ai-tutor?viva=1",
+        img: "/images/features/clinicals.svg",
+    },
+    {
+        title: "21. Ward Language Bridge (Twi, Ga, Ewe & Hausa)",
+        badge: "New • Bedside Audio",
+        desc: "Practice essential hospital history-taking, OPD, labour ward & medication phrases in Twi, Ga, Ewe, and Hausa with audio.",
+        to: "/dashboard",
+        img: "/images/features/courses.svg",
+    },
+    {
+        title: "22. Unfolding Ward Cases (Live Vitals)",
+        badge: "New • Emergency Sim",
+        desc: "Stabilize deteriorating patients step-by-step in Eclampsia (MgSO4), PPH, DKA, and Severe Malaria with SBAR handover feedback.",
+        to: "/cases",
+        img: "/images/features/cases.svg",
+    },
+    {
+        title: "23. Snap-to-Study-Pack & Assignment Studio",
+        badge: "New • Notes, PPTX & DOCX",
+        desc: "Snap any handout photo or upload PDFs/DOCX to generate structured notes, 16:9 PowerPoint slides, 15–40 MCQs, and NANDA-I assignments.",
+        to: "/study-pack",
+        img: "/images/features/snap-study-pack.svg",
+    },
 ]
 
 export default function AppHelpPage() {
@@ -174,7 +202,7 @@ export default function AppHelpPage() {
                 {/* Visual Complete Feature Guide */}
                 <div>
                     <div className="flex items-center justify-between mb-3">
-                        <h2 className="text-h3">All 12 Platform Features Explained</h2>
+                        <h2 className="text-h3">All 23 Platform Features Explained</h2>
                         <span className="text-xs font-semibold text-brand-700">Tap any card to open</span>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

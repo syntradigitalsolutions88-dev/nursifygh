@@ -293,7 +293,7 @@ export default function LandingPage() {
                         Built for Ghanaian N&amp;MC-aligned Health Training Institutions
                     </p>
                     <div className="flex flex-wrap justify-center items-center gap-6 md:gap-14 text-gray-600">
-                        <span className="text-base sm:text-lg font-bold">College of Health, Yamfo</span>
+                        <span className="text-base sm:text-lg font-bold">Kumasi NMTC</span>
                         <span className="text-base sm:text-lg font-bold">Holy Family NMTC, Berekum</span>
                         <span className="text-base sm:text-lg font-bold">Sunyani NMTC</span>
                         <span className="text-base sm:text-lg font-bold">Korle-Bu &amp; 37 NMTC</span>

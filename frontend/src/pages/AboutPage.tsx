@@ -8,134 +8,94 @@ export default function AboutPage() {
     return (
         <div className="min-h-screen bg-surface">
             <PublicHeader />
-            <main className="container-page py-12 lg:py-16 max-w-3xl">
-                <h1 className="text-h1">About NursifyGH</h1>
-                <p className="mt-3 text-body text-on-surface-muted">
-                    A study platform built specifically for Ghanaian nursing and midwifery
-                    students. No more scattered WhatsApp PDFs, no more unclear answers.
-                    Just structured, curriculum-aligned content with explanations.
+            <main className="container-page py-12 lg:py-16 max-w-4xl">
+                <span className="inline-block rounded-full bg-brand-50 border border-brand-200 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-800">
+                    For Nursing &amp; Midwifery Students in Ghana
+                </span>
+                <h1 className="mt-3 text-h1">About NursifyGH</h1>
+                <p className="mt-3 text-body text-on-surface-muted leading-relaxed">
+                    NursifyGH is an AI-powered study, ward readiness, and N&amp;MC exam preparation platform built specifically for Ghanaian nursing and midwifery students across <strong>RGN, RM, RPN, CHN, NAC, and NAP</strong> programmes (Levels 100–300).
                 </p>
 
-                <section className="mt-12">
+                <section className="mt-10">
                     <h2 className="text-h2">Why we built this</h2>
-                    <p className="mt-3 text-body-sm text-on-surface-muted">
-                        Ghanaian nursing students currently rely on word-of-mouth past
-                        papers, photocopied handouts, and outdated PDFs. There's no
-                        centralized, curated, exam-aligned study resource. Learning happens
-                        through WhatsApp groups, but nothing is structured for a full
-                        semester.
-                    </p>
-                    <p className="mt-3 text-body-sm text-on-surface-muted">
-                        NursifyGH changes that. It mirrors the NMC-mandated diploma
-                        curriculum for RGN, RM, RPN, CHN, NAC, and NAP programs, with practice
-                        questions modeled on the exact exams students sit for. Every
-                        question includes a rationale explaining the answer — because
-                        knowing "the answer is B" doesn't help you pass the next question.
+                    <p className="mt-3 text-body-sm text-on-surface-muted leading-relaxed">
+                        Students in Ghana&apos;s Nursing and Midwifery Training Colleges (NMTCs) often rely on scattered WhatsApp PDFs, blurry past papers, and unverified answers. NursifyGH brings <strong>19,789+ N&amp;MC-aligned questions with rationales</strong>, timed CBT mock exams, spoken Oral Viva practice, local ward languages, and clinical simulators into one structured workspace.
                     </p>
                 </section>
 
-                <section className="mt-12">
-                    <h2 className="text-h2">What we offer</h2>
-                    <ul className="mt-3 space-y-3 text-body-sm text-on-surface-muted">
-                        <li className="flex gap-3">
-                            <span className="text-brand-600 text-lg">→</span>
-                            <div>
-                                <strong className="text-on-surface">NMC-aligned courses</strong>{" "}
-                                — every course in the NMC diploma curriculum for your level and
-                                program.
+                <section className="mt-10">
+                    <h2 className="text-h2">All New &amp; Core Platform Features</h2>
+                    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                        {[
+                            {
+                                title: "Free Daily Version + GHS 30 Semester Pass",
+                                desc: "Register for free and practice daily N&MC questions, check your Cohort Leaderboard rank, and join Vibe Study Hub at GHS 0 — or upgrade to a 120-day Semester Pass for unlimited full access.",
+                            },
+                            {
+                                title: "Voice AI Oral Viva Examiner",
+                                desc: "Listen to clinical panel questions spoken aloud, answer using your microphone, and receive instant grading on critical nursing steps and missed actions.",
+                            },
+                            {
+                                title: "Ward Language Bridge (Twi, Ga, Ewe & Hausa)",
+                                desc: "Communicate confidently on the ward with essential hospital history-taking, OPD, labour ward, and medication phrases with phonetics and tap-to-listen audio.",
+                            },
+                            {
+                                title: "Unfolding Ward Cases (Live Vitals)",
+                                desc: "Manage deteriorating patients step-by-step in Eclampsia (MgSO4), Postpartum Haemorrhage, DKA, and Severe Malaria with SBAR handover feedback.",
+                            },
+                            {
+                                title: "Snap-to-Study-Pack (Vision & Doc AI)",
+                                desc: "Snap a photo of any lecture handout or upload a PDF/Word file to generate structured notes, 16:9 PowerPoint slides, and 15–40 practice MCQs.",
+                            },
+                            {
+                                title: "Assignment & NANDA-I Care Plan Studio",
+                                desc: "Format school-compliant cover pages, NANDA-I/NIC/NOC care plans, seminar slides, and term papers in DOCX, PPTX, and PDF.",
+                            },
+                            {
+                                title: "24/7 AI Nursing Tutor (Photo Solver & Voice)",
+                                desc: "Snap any tough exam question or drug calculation for step-by-step explanations grounded in Ghana GHS/N&MC standards.",
+                            },
+                            {
+                                title: "Cohort Leaderboard, Friday Blitz & Vibe Hub",
+                                desc: "Track your live rank in your programme and level anytime, compete in timed NMC Blitz sprints, and collaborate in the Vibe Study Hub.",
+                            },
+                        ].map((item) => (
+                            <div key={item.title} className="rounded-2xl border border-border bg-white p-5 shadow-2xs">
+                                <h3 className="text-base font-bold text-on-surface">{item.title}</h3>
+                                <p className="mt-1.5 text-sm text-on-surface-muted leading-relaxed">{item.desc}</p>
                             </div>
-                        </li>
-                        <li className="flex gap-3">
-                            <span className="text-brand-600 text-lg">→</span>
-                            <div>
-                                <strong className="text-on-surface">
-                                    Practice questions with rationales
-                                </strong>{" "}
-                                — hundreds of exam-style questions, every one with a written
-                                explanation.
-                            </div>
-                        </li>
-                        <li className="flex gap-3">
-                            <span className="text-brand-600 text-lg">→</span>
-                            <div>
-                                <strong className="text-on-surface">
-                                    NANDA care plan builder
-                                </strong>{" "}
-                                — build structured NCPs with SMART goals and enforced rationales.
-                            </div>
-                        </li>
-                        <li className="flex gap-3">
-                            <span className="text-brand-600 text-lg">→</span>
-                            <div>
-                                <strong className="text-on-surface">
-                                    Share with your clinical instructor
-                                </strong>{" "}
-                                — generate a private link your instructor can open without an
-                                account.
-                            </div>
-                        </li>
-                        <li className="flex gap-3">
-                            <span className="text-brand-600 text-lg">→</span>
-                            <div>
-                                <strong className="text-on-surface">
-                                    Community care plan library
-                                </strong>{" "}
-                                — learn from care plans other students have shared publicly.
-                            </div>
-                        </li>
-                    </ul>
+                        ))}
+                    </div>
                 </section>
 
-                <section className="mt-12">
-                    <h2 className="text-h2">Pricing</h2>
-                    <p className="mt-3 text-body-sm text-on-surface-muted">
-                        A single <strong>semester pass</strong> costs{" "}
-                        <strong className="text-on-surface">GHS 30</strong> for{" "}
-                        <strong className="text-on-surface">120 days</strong> of full
-                        access. One payment, no monthly charges. Pay with MTN MoMo, Vodafone
-                        Cash, AirtelTigo Money, or card.
+                <section className="mt-10">
+                    <h2 className="text-h2">Transparent Student Pricing</h2>
+                    <p className="mt-3 text-body-sm text-on-surface-muted leading-relaxed">
+                        Start on the <strong>Free Version (GHS 0)</strong> with daily practice questions, readiness tracking, and Cohort Leaderboard access. Unlock unlimited mock exams, Voice AI Oral Viva, Snap-to-Study-Pack, and full clinical tools anytime with a <strong>120-day Semester Pass for GHS 30</strong> via MTN MoMo, Telecel Cash, or AT Money.
                     </p>
                 </section>
 
-                <section className="mt-12">
-                    <h2 className="text-h2">Who we are</h2>
-                    <p className="mt-3 text-body-sm text-on-surface-muted">
-                        NursifyGH is built by a small team of developers and nursing
-                        educators in Ghana. We're not a big corporation — we're students and
-                        former students who understand the exact pain points of nursing
-                        education in Ghana.
-                    </p>
-                </section>
-
-                <section className="mt-12">
+                <section className="mt-10 rounded-2xl border border-border bg-white p-6">
                     <h2 className="text-h2">Get in touch</h2>
-                    <p className="mt-3 text-body-sm text-on-surface-muted">
-                        Questions, feedback, or partnership ideas? We'd love to hear from
-                        you.
-                    </p>
-                    <div className="mt-4 space-y-2 text-body-sm">
+                    <div className="mt-3 space-y-1.5 text-body-sm">
                         <p className="text-on-surface-muted">
                             <strong className="text-on-surface">Email:</strong>{" "}
-                            <a
-                                href="mailto:syntradigitalsolutions88@gmail.com"
-                                className="text-brand-700 hover:underline"
-                            >
+                            <a href="mailto:syntradigitalsolutions88@gmail.com" className="text-brand-700 hover:underline">
                                 syntradigitalsolutions88@gmail.com
                             </a>
                         </p>
                         <p className="text-on-surface-muted">
-                            <strong className="text-on-surface">Phone:</strong>{" "}
-                            <a
-                                href="tel:+233556025786"
-                                className="text-brand-700 hover:underline"
-                            >
+                            <strong className="text-on-surface">Phone / WhatsApp:</strong>{" "}
+                            <a href="tel:+233556025786" className="text-brand-700 hover:underline">
                                 0556 025 786
                             </a>
                         </p>
                     </div>
-                    <Link to="/contact" className="mt-6 inline-block">
-                        <Button>Contact support</Button>
-                    </Link>
+                    <div className="mt-5 flex flex-wrap gap-3">
+                        <Link to="/contact"><Button>Contact support</Button></Link>
+                        <Link to="/help"><Button variant="secondary">Browse Help Center →</Button></Link>
+                    </div>
                 </section>
             </main>
             <Footer />

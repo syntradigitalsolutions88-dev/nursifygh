@@ -49,6 +49,62 @@ export const HELP_CATEGORIES: { value: HelpCategory; label: string; description:
 ]
 
 export const HELP_ARTICLES: HelpArticle[] = [
+    {
+        slug: "voice-viva-ward-languages-cases",
+        title: "How to use Voice AI Oral Viva, Ward Language Bridge & Unfolding Cases",
+        summary: "Train for clinical rotations, ward rounds, and oral examinations with voice AI and local Ghanaian bedside languages.",
+        category: "courses-quizzes",
+        content: `# Voice AI Oral Viva, Ward Language Bridge & Unfolding Cases
+
+NursifyGH includes three interactive clinical readiness tools accessible directly from your Student Dashboard and the **Study & Ward Tools** menu.
+
+## 1. Voice AI Oral Viva Examiner
+1. Tap **AI Oral Viva** on your dashboard or open **AI Tutor** and select Oral Viva mode.
+2. Listen to the examiner's clinical scenario question spoken aloud.
+3. Tap the microphone button to speak your nursing response and receive instant grading on critical actions and missed steps.
+
+## 2. Ward Language Bridge (Twi, Ga, Ewe & Hausa)
+1. Tap **Ward Languages** on your dashboard.
+2. Choose **Twi**, **Ga**, **Ewe**, or **Hausa**.
+3. Browse essential OPD, history-taking, labour ward, and medication phrases with phonetic spelling and tap-to-listen pronunciation.
+
+## 3. Unfolding Ward Cases (Live Vitals)
+1. Open **Unfolding Cases** from your dashboard or sidebar.
+2. Manage step-by-step emergencies including **Eclampsia (MgSO4 protocol)**, **Postpartum Haemorrhage (PPH)**, **Diabetic Ketoacidosis (DKA)**, and **Severe Malaria**.`,
+    },
+    {
+        slug: "snap-study-pack-and-assignment-studio",
+        title: "How to use Snap-to-Study-Pack & Assignment Studio (Notes, Slides & DOCX)",
+        summary: "Turn any nursing or midwifery handout, PDF, or Word document into revision notes, 16:9 PowerPoint slides, MCQs, and formatted assignments.",
+        category: "courses-quizzes",
+        content: `# Snap-to-Study-Pack & Assignment Studio
+
+## Snap-to-Study-Pack
+1. Open **Snap to Study Pack** from your dashboard or sidebar.
+2. Snap a clear photo of your lecture handout or upload a **PDF** or **DOCX** file.
+3. NursifyGH automatically generates structured summary notes, a downloadable **16:9 PowerPoint presentation**, and **15–40 practice MCQs**.
+
+## Assignment & Care Plan Studio
+1. Open **Assignment Studio** from your dashboard or sidebar.
+2. Generate school-compliant cover pages, NANDA-I care plans, seminar presentations, and term papers with APA/Vancouver citations in **DOCX**, **PPTX**, or **PDF**.`,
+    },
+    {
+        slug: "free-version-and-cohort-leaderboard",
+        title: "Using the Free Version, Cohort Leaderboard & Vibe Study Hub",
+        summary: "Learn what is included for free every day and how to check your live rank in your programme and level.",
+        category: "subscription",
+        content: `# Free Version, Cohort Leaderboard & Vibe Study Hub
+
+You do not need an active paid pass to start studying on NursifyGH.
+
+## Included in the Free Version (GHS 0)
+- **Daily N&MC Practice Questions:** Solve daily scenario MCQs across RGN, RM, RPN, CHN, NAC, and NAP.
+- **Live Exam Readiness & Streak Tracking:** Monitor your readiness percentage on your dashboard.
+- **Cohort Leaderboard:** View your live rank and mastery score among classmates in your level and programme anytime — even if your pass has expired.
+- **Vibe Study Hub:** Connect with fellow nursing and midwifery students across Ghana, share study updates, and participate in daily campus challenges.
+- **Free Previews:** Preview AI Tutor explanations, Snap-to-Study-Pack outlines, and Assignment Studio drafts before upgrading to the **GHS 30 120-Day Semester Pass**.`,
+    },
+
     // ---- Getting Started ----
     {
         slug: "create-account",
