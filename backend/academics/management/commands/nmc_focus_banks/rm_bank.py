@@ -756,3 +756,256 @@ QUESTIONS.extend([
         ],
     ),
 ])
+
+QUESTIONS.extend([
+    (
+        'A 32-week pregnant woman presents with a uterus measuring 38 cm symphysis-fundal height, tense shiny abdominal skin, and difficult-to-palpate fetal parts (confirmed polyhydramnios, AFI 27 cm). Which intrapartum risks require advance readiness?',
+        'Excess amniotic fluid (often linked to maternal diabetes, twins, or congenital swallowing defects) predisposes to abrupt umbilical cord prolapse upon membrane rupture, malpresentation, placental abruption after rapid decompression, and severe atonic PPH.',
+        [
+            ('No complications; safe for unassisted home birth', False),
+            ('Cord prolapse on rupture of membranes, malpresentation, placental abruption, and atonic PPH', True),
+            ('Severe intrauterine oliguria exclusively', False),
+            ('Spontaneous early uterine shrinkage by 10 cm', False),
+        ],
+    ),
+    (
+        'During antenatal ultrasound at 30 weeks, the Amniotic Fluid Index (AFI) measures 3.2 cm (severe oligohydramnios). Which fetal anomalies and labour risks are MOST closely associated?',
+        'Critically low amniotic fluid (<5 cm) can stem from premature rupture of membranes (PROM), uteroplacental insufficiency/IUGR, or fetal renal agenesis/urinary obstruction—increasing variable decelerations from umbilical cord compression and pulmonary hypoplasia if prolonged.',
+        [
+            ('Cord compression (variable decelerations), IUGR, fetal renal anomalies, and pulmonary hypoplasia', True),
+            ('Macrosomia over 5 kg in every case', False),
+            ('Excess breastmilk production before birth', False),
+            ('Complete immunity against placental abruption', False),
+        ],
+    ),
+    (
+        'A nulliparous mother in active labour complains of severe, relentless cramping low back pain between painful contractions with slow progress; abdominal palpation reveals a slight saucer-shaped hollow below the umbilicus. Which fetal position is suspected?',
+        "Occiput Posterior (OP / 'back-to-back') position presses the hard fetal occiput directly against the maternal sacrum, causing intense backache and slower labour progress. Hands-and-knees posture, forward leaning, hip squeezes, and pelvic rocking aid rotation toward OA.",
+        [
+            ('Left Occiput Anterior (LOA)', False),
+            ('Transverse shoulder lie', False),
+            ('Occiput Posterior (OP)', True),
+            ('Complete breech with flexed head', False),
+        ],
+    ),
+    (
+        'During vaginal examination in active labour, the midwife feels the fetal nose, orbital ridges, mouth, and chin (FACE presentation) with the chin resting posteriorly against the maternal sacrum (persistent mento-posterior). What is the safe mode of delivery?',
+        'A mento-anterior face presentation can flex under the symphysis pubis for vaginal delivery, whereas a persistent mento-posterior chin cannot extend further backward across the sacrum—vaginal delivery is mechanically IMPOSSIBLE and requires Caesarean section.',
+        [
+            ('Encourage forceful pushing until delivery completes', False),
+            ('Apply strong fundal pressure immediately', False),
+            ('Rotate using a wooden spatula', False),
+            ('Prepare for Caesarean section (persistent mento-posterior cannot deliver vaginally)', True),
+        ],
+    ),
+    (
+        'Why does a persistent BROW presentation at term require Caesarean delivery in a normal-sized maternal pelvis?',
+        'Brow presentation engages the widest anteroposterior skull diameter—the mentovertical diameter (~13.5–14 cm)—which exceeds normal maternal pelvic capacity, causing obstructed labour and uterine rupture if unaddressed.',
+        [
+            ('Mentovertical diameter (~13.5–14 cm) is too large to pass through a normal pelvis', True),
+            ('Suboccipitobregmatic diameter shrinks below 6 cm', False),
+            ('The fetus always breathes air directly before birth', False),
+            ('Oxytocin dissolves brow bones safely', False),
+        ],
+    ),
+    (
+        'Which fetal skull anteroposterior diameter engages during a normal, WELL-FLEXED vertex (occiput anterior) delivery at term?',
+        'Full head flexion brings the chin onto the chest so the smallest engaging AP diameter—the suboccipitobregmatic (9.5 cm)—glides smoothly through the pelvic canal.',
+        [
+            ('Mentovertical (13.5–14 cm)', False),
+            ('Suboccipitobregmatic (9.5 cm)', True),
+            ('Occipitofrontal (11.5 cm)', False),
+            ('Submentovertical (11.5 cm)', False),
+        ],
+    ),
+    (
+        'On postpartum day 4 after prolonged ruptured membranes, a mother has fever 38.9 C, chills, HR 116 bpm, foul-smelling lochia, and a boggy tender subinvoluted uterus. What is the priority management for puerperal sepsis (endometritis)?',
+        'Puerperal sepsis is a leading cause of maternal death in Ghana. Obtain blood/cervical cultures if available without delaying treatment, establish IV access/fluids, give prompt broad-spectrum IV antibiotics (e.g., ampicillin + gentamicin + metronidazole per GHS STG), and assess for retained placental tissue.',
+        [
+            ('Give oral paracetamol and send home for 5 days', False),
+            ('Advise douching with undiluted antiseptic bleach', False),
+            ('Initiate prompt IV fluids and broad-spectrum IV antibiotics while evaluating for retained products', True),
+            ('Stop breastfeeding permanently even if clinically unnecessary', False),
+        ],
+    ),
+    (
+        'A term newborn develops visible yellow jaundice across the face and upper chest just 14 HOURS after delivery. How MUST the midwife classify this jaundice?',
+        'Any jaundice appearing WITHIN THE FIRST 24 HOURS of life is ALWAYS pathological—never harmless physiological jaundice! Suspect haemolytic disease (ABO/Rh incompatibility), G6PD deficiency, or early neonatal sepsis, and investigate urgently with bilirubin level and prompt phototherapy.',
+        [
+            ('Harmless normal physiological jaundice needing sunlight only', False),
+            ('Routine breastfeeding hunger sign', False),
+            ('Normal Vernix staining on cheeks', False),
+            ('Pathological jaundice requiring urgent bilirubin testing, sepsis/haemolysis workup, and prompt treatment', True),
+        ],
+    ),
+    (
+        'A 4.4 kg macrosomic infant born to a mother with gestational diabetes becomes jittery, limp, and lets out a weak high-pitched cry 2 hours after birth. What is the FIRST bedside action?',
+        'Large-for-gestational-age infants of diabetic mothers suffer rebound hyperinsulinaemic hypoglycaemia once maternal glucose cuts off. Check capillary blood glucose IMMEDIATELY (treat <2.6 mmol/L per protocol with early feeding or IV 10% dextrose bolus if symptomatic/severe) and keep warm.',
+        [
+            ('Check capillary blood glucose immediately and intervene promptly (feeding or IV 10% dextrose if severe)', True),
+            ('Bathe in cool water for 10 minutes to wake the infant', False),
+            ('Leave sleeping quietly for 6 hours before checking', False),
+            ('Give oral salt water through a spoon', False),
+        ],
+    ),
+    (
+        'During vaginal examination on the partograph, fetal skull parietal bones overlap severely and CANNOT be pushed apart with gentle fingertip pressure (moulding graded +++). What does this signify?',
+        'Normal moulding is 0 or + (bones touching) or ++ (overlapping but easily reducible). Irreducible severe overlapping (+++) warns strongly of Cephalopelvic Disproportion (CPD) and impending obstructed labour—escalate immediately for obstetric/CS review!',
+        [
+            ('Wide spacious pelvis assuring easy rapid birth', False),
+            ('Severe irreducible moulding (+++) warning of CPD/obstructed labour requiring urgent escalation', True),
+            ('Normal first-stage cervical ripening', False),
+            ('Safe indication to double oxytocin drip rate', False),
+        ],
+    ),
+    (
+        "A mother in prolonged neglected labour develops a visible firm transverse groove across her lower abdomen (Bandl's ring), rising maternal pulse 128 bpm, extreme restlessness, and severe pain between contractions. What catastrophic event is imminent?",
+        "A pathological retraction ring (Bandl's ring) forms where the thickened upper segment forcefully retracts upward against a dangerously stretched paper-thin lower uterine segment—classic sign of IMPENDING uterine rupture! STOP any oxytocin immediately, resuscitate, and rush for emergency CS.",
+        [
+            ('Imminent uterine rupture — stop oxytocin, resuscitate, and expedite emergency CS immediately', True),
+            ('Normal Braxton Hicks cramp', False),
+            ('Full engagement ready for routine forceps at home', False),
+            ('Benign gastric gas distension', False),
+        ],
+    ),
+    (
+        'Despite active management of the third stage (oxytocin 10 IU IM and controlled cord traction), the placenta has NOT delivered after 35 minutes without heavy bleeding. What is the safe management for retained placenta?',
+        'Avoid aggressive yanking on the cord (causes cord snap or fatal uterine inversion). Verify the bladder is empty, establish large-bore IV access, send crossmatch blood, and arrange urgent manual removal of the placenta in theatre under analgesia/anaesthesia with prophylactic antibiotics.',
+        [
+            ('Pull sharply on the cord until the placenta tears free', False),
+            ('Discharge the mother home with oral iron tablets', False),
+            ('Empty bladder, start IV access/crossmatch, avoid forceful pulling, and prepare manual removal under anaesthesia', True),
+            ('Press violently downward on the upper abdomen with both elbows', False),
+        ],
+    ),
+    (
+        'While awaiting theatre during torrential refractory uterine atony bleeding postpartum, how does the midwife correctly execute internal bimanual uterine compression?',
+        'Insert one sterile-gloved hand shaped as a closed fist into the anterior vaginal fornix pressing gently upward against the anterior uterine wall, while the outer abdominal hand folds and compresses the posterior uterine fundus downward—sandwiching the uterus firmly to clamp bleeding spiral arteries.',
+        [
+            ('Place one clenched fist in the posterior rectum', False),
+            ('Massage only the upper chest wall firmly', False),
+            ('Apply tourniquets tightly around both thighs', False),
+            ('Press one fist inside the anterior vaginal fornix while the outer hand compresses the fundus downward', True),
+        ],
+    ),
+    (
+        'A midwife stabilizing a bleeding postpartum shock patient for referral applies a Non-Pneumatic Anti-Shock Garment (NASG). Which application and removal rule prevents fatal cardiovascular collapse?',
+        'Apply segments from bottom UPWARD (ankles 1 -> calves 2 -> thighs 3 -> pelvis 4 -> abdomen 5–6). NEVER remove suddenly or top-down—remove strictly after bleeding stops AND vitals stay stable for >=2 hrs, starting from segment 1 (ankles) upward pausing 15 minutes between segments while checking BP/HR!',
+        [
+            ('Apply from ankles upward; remove slowly from ankles upward only once stable (15 min per segment check)', True),
+            ('Apply starting at the chest downward; rip all straps off together in 5 seconds', False),
+            ('Apply strictly around the neck for airway control', False),
+            ('Keep only one thigh strapped loosely', False),
+        ],
+    ),
+    (
+        "During monochorionic twin pregnancy surveillance, ultrasound reveals one tiny pale donor twin with almost NO amniotic fluid ('stuck twin') beside a much larger plethoric recipient twin surrounded by polyhydramnios. Which complication is present?",
+        'Abnormal vascular anastomoses inside a shared monochorionic placenta shunt blood unevenly from donor to recipient—causing Twin-to-Twin Transfusion Syndrome (TTTS). Requires urgent tertiary fetal-medicine referral due to high perinatal mortality for both twins.',
+        [
+            ('Normal dizygotic height difference', False),
+            ('Twin-to-Twin Transfusion Syndrome (TTTS) requiring urgent specialist referral', True),
+            ('Simple maternal calcium deficiency', False),
+            ('Benign post-term weight gain', False),
+        ],
+    ),
+    (
+        'When inspecting the freshly cut umbilical cord stump immediately after birth, what vessel count is NORMAL, and what does a single umbilical artery alert the midwife to check?',
+        'A normal cord contains 3 vessels: 2 thick-walled umbilical arteries (carrying deoxygenated blood from fetus to placenta) and 1 wider umbilical vein (oxygenated blood back to fetus). A 2-vessel cord (single umbilical artery) warrants screening for occult renal, cardiac, or chromosomal anomalies.',
+        [
+            ('2 veins and 1 artery; single vein requires immediate transfusion', False),
+            ('1 artery and 1 vein only is the normal term anatomy', False),
+            ('2 arteries and 1 vein; single umbilical artery prompts screening for renal/cardiac anomalies', True),
+            ('4 equal vessels in every singleton birth', False),
+        ],
+    ),
+    (
+        "Which pelvic bony landmark inside the mother corresponds to Fetal Station '0' (confirming engagement of the presenting head)?",
+        'Station 0 marks alignment of the lowest bony point of the fetal skull directly at the level of the maternal ischial spines—above spines is negative (-1 to -5) and below spines approaching outlet is positive (+1 to +5).',
+        [
+            ('Xiphisternum tip', False),
+            ('Umbilicus', False),
+            ('Coccyx tip', False),
+            ('Maternal ischial spines', True),
+        ],
+    ),
+    (
+        'A 26-week pregnant Ghanaian woman feels fatigued and her antenatal Hb is 8.4 g/dL (moderate anaemia, stable, no shock). Alongside daily oral ferrous sulfate and folic acid, what Ghana-specific causes must be checked and treated?',
+        'In Ghana, malaria parasitaemia and hookworm infestation strongly drive maternal anaemia. Screen with malaria RDT/microscopy, ensure IPTp-SP & ITN use, provide single-dose albendazole/mebendazole (safe after 1st trimester), advise taking iron with Vitamin C (avoid tea), and recheck Hb in 4 weeks.',
+        [
+            ('Start daily oral iron/folate, screen/treat malaria and intestinal worms (deworming after 1st tri), and recheck Hb', True),
+            ('Withhold iron until after delivery to prevent dark stools', False),
+            ('Give emergency 4-unit whole blood transfusion immediately', False),
+            ('Advise swallowing iron tablets with hot tea to double absorption', False),
+        ],
+    ),
+    (
+        'An unimmunized primigravida books her first antenatal visit at 16 weeks gestation. When should she receive Td1 and Td2 to guarantee protection against neonatal tetanus for THIS baby?',
+        'Give Td1 immediately at first contact, and Td2 at least 4 weeks later (and ideally >=2 weeks prior to delivery so maternal IgG crosses the placenta cleanly). Complete Td3–Td5 on schedule afterward for lifelong childbearing protection.',
+        [
+            ('Wait until labour contractions start for Td1', False),
+            ('Td1 at first ANC contact, and Td2 at least 4 weeks later (at least 2 weeks before delivery)', True),
+            ('Skip Td completely during pregnancy', False),
+            ('Give Td1 and Td2 on the exact same morning', False),
+        ],
+    ),
+    (
+        "Under Ghana's Malaria in Pregnancy programme, how is IPTp-SP (Sulfadoxine-Pyrimethamine) administered at antenatal clinics?",
+        'Give 3 tablets (500 mg S / 25 mg P each) orally as Directly Observed Therapy (DOT) starting in the second trimester (from 16 weeks/quickening), spaced at least 4 weeks apart up to delivery—avoiding the first trimester and mothers on daily cotrimoxazole prophylaxis.',
+        [
+            ('Given home to swallow secretly only when fever strikes', False),
+            ('One half-tablet taken weekly starting at 4 weeks', False),
+            ('3 tablets under Directly Observed Therapy (DOT) starting 2nd trimester, >=4 weeks apart', True),
+            ('Given intravenously only during active labour', False),
+        ],
+    ),
+    (
+        'Why MUST a woman successfully evacuated for a complete hydatidiform mole (molar pregnancy) use reliable contraception for 6 to 12 months afterward?',
+        'Serial serum beta-hCG monitoring tracks whether residual trophoblastic tissue turns malignant (gestational trophoblastic neoplasia / choriocarcinoma). A new pregnancy naturally spikes beta-hCG, masking early detection of dangerous persistent malignancy.',
+        [
+            ('Because molar pregnancies sterilize the fallopian tubes permanently', False),
+            ('Because beta-hCG monitoring must confirm no malignant choriocarcinoma develops without a new pregnancy masking levels', True),
+            ('To guarantee identical twins in the next pregnancy', False),
+            ('Because oral contraceptives cure anaemia instantly', False),
+        ],
+    ),
+    (
+        'Following an operative vaginal delivery, a midwife identifies a deep perineal laceration extending cleanly through the external AND internal anal sphincter muscles WITHOUT breaching the rectal mucosa. How is this classified?',
+        '1st degree = skin/vaginal mucosa; 2nd degree = perineal muscles; 3rd degree = anal sphincter complex (3a/3b/3c); 4th degree = breaches anal/rectal mucosa. Requires specialist layered repair in theatre, broad-spectrum antibiotics, laxatives/stool softeners, and pelvic-floor follow-up.',
+        [
+            ('1st-degree tear repaired with adhesive tape', False),
+            ('2nd-degree tear left completely open', False),
+            ('4th-degree tear involving bladder neck', False),
+            ('3rd-degree tear requiring specialist theatre repair, antibiotics, and stool softeners', True),
+        ],
+    ),
+    (
+        'A newborn whose mother consumed heavy alcohol regularly throughout pregnancy exhibits growth restriction, microcephaly, short palpebral fissures, a smooth flat philtrum, and a thin upper lip. Which counseling point about alcohol in pregnancy is accurate?',
+        'These facial and growth anomalies define Fetal Alcohol Spectrum Disorder (FASD), causing irreversible neurodevelopmental disability. NO amount or timing of alcohol is safe during pregnancy—counsel complete abstinence and non-judgmental cessation support.',
+        [
+            ('There is NO safe amount or trimester for alcohol in pregnancy; counsel complete abstinence', True),
+            ('One glass of spirits nightly improves fetal brain myelination', False),
+            ('Only beer harms fetuses while wine is harmless', False),
+            ('FASD resolves fully with Vitamin C drops by age 2', False),
+        ],
+    ),
+    (
+        "Which four critical 'Pause Points' structure the WHO Safe Childbirth Checklist used to slash preventable maternal and newborn deaths?",
+        'Built around the highest-risk transitions: (1) On admission, (2) Just before pushing or Caesarean section, (3) Soon after birth (within 1 hour), and (4) Before discharge—verifying partograph, uterotonics, infection prevention, MgSO4 readiness, and newborn resuscitation/danger signs.',
+        [
+            ('Booking, week 20 scan, week 30 check, and 1-year birthday', False),
+            ('On admission, just before pushing/CS, soon after birth (within 1 hr), and before discharge', True),
+            ('Only during night-shift emergencies', False),
+            ('Admission billing, ward transfer, laundry count, and pharmacy close', False),
+        ],
+    ),
+    (
+        'A pregnant mother with gestational diabetes managed on diet walks in asking why her midwife insists on assessing fetal kick counts daily during the third trimester. What is the clinical value of reduced fetal movement?',
+        'Decreased fetal movements can precede intrauterine fetal death by hours to days as a fetus conserves oxygen under placental insufficiency. Teach prompt same-day hospital review whenever movement decreases noticeably—never wait 24 to 48 hours hoping it resumes.',
+        [
+            ('Normal fetuses stop moving completely during week 36', False),
+            ('Counting kicks cures gestational diabetes rapidly', False),
+            ('Reduced fetal movement is an early warning of fetal compromise/hypoxia requiring same-day assessment', True),
+            ('Mothers should wait 3 quiet days before visiting clinic', False),
+        ],
+    ),
+])

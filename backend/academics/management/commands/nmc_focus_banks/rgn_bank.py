@@ -756,3 +756,256 @@ QUESTIONS.extend([
         ],
     ),
 ])
+
+QUESTIONS.extend([
+    (
+        "A patient with Parkinson's disease stabilized on levodopa-carbidopa asks why his severe trembling worsens whenever he eats a large meat-heavy stew immediately with his tablets. Which dietary counseling point is accurate?",
+        'Dietary large neutral amino acids from high-protein meals compete directly with levodopa for intestinal absorption and transport across the blood-brain barrier. Take levodopa 30 to 60 minutes before protein-rich meals (or redistribute protein mainly to the evening meal).',
+        [
+            ('Take levodopa strictly with thick milk and roasted beef', False),
+            ('Space levodopa 30–60 minutes away from heavy high-protein meals to improve absorption', True),
+            ('Stop levodopa permanently whenever mild tremor recurs', False),
+            ('Substitute metoclopramide to speed levodopa uptake', False),
+        ],
+    ),
+    (
+        'A hospitalized smoker with small-cell lung carcinoma presents with mild confusion, serum sodium 120 mmol/L, concentrated urine (high osmolality), and NO peripheral oedema or dehydration. Which management priority fits Syndrome of Inappropriate ADH (SIADH)?',
+        'Excess ADH causes water retention and dilutional hyponatraemia with concentrated urine. Core management centers on strict fluid restriction (e.g., 800–1,000 mL/day), careful sodium monitoring (never raising Na+ >8–10 mmol/L in 24 hrs), seizure precautions, and treating the underlying tumour or trigger.',
+        [
+            ('Enforce fluid restriction, monitor serum Na+ closely, and maintain seizure precautions', True),
+            ('Infuse 4 litres of plain 5% dextrose rapidly', False),
+            ('Administer high-dose desmopressin nasal spray', False),
+            ('Encourage unlimited drinking water at bedside', False),
+        ],
+    ),
+    (
+        'Six hours after a closed tibial shaft fracture is immobilized in a plaster cast, the patient develops agonizing pain uncontrolled by morphine and severe sharp pain when the nurse passively stretches his toes. What is the FIRST priority?',
+        'Pain out of proportion to injury and pain on passive stretch are the earliest hallmark signs of acute compartment syndrome—loss of pulses and pallor appear LATE after irreversible necrosis! Immediately notify the surgeon to split/bivalve the cast and all padding down to skin, keep the limb at HEART level (not elevated high), and prepare for emergency fasciotomy.',
+        [
+            ('Elevate the casted leg tightly above shoulder level and give sleeping pills', False),
+            ('Wait until distal pulses disappear before calling the surgeon', False),
+            ('Alert the surgeon immediately to bivalve the cast down to skin, keep limb at heart level, and prepare for fasciotomy', True),
+            ('Wrap extra tight elastic crepe bandages around the cast', False),
+        ],
+    ),
+    (
+        'Forty-eight hours after sustaining a mid-shaft femur fracture in a road crash, a previously alert young man becomes acutely confused, hypoxic (SpO2 84%), tachycardic, and develops fine petechial spots across his chest and axillae. Which complication is occurring?',
+        'The classic triad of hypoxaemia, neurological confusion, and upper-body petechial rash 24 to 72 hours after long-bone fracture identifies Fat Embolism Syndrome (FES). Administer high-flow oxygen, support haemodynamics/ventilation, notify the team urgently, and stabilize the fracture early.',
+        [
+            ('Simple dehydration from fasting', False),
+            ('Late-stage anaphylaxis to plaster of Paris', False),
+            ('Acute osteomyelitis', False),
+            ('Fat Embolism Syndrome requiring high-flow oxygen, supportive ventilation, and urgent escalation', True),
+        ],
+    ),
+    (
+        'A patient with suspected pheochromocytoma (catecholamine-secreting adrenal tumour) awaits surgical resection with BP spikes of 230/130 mmHg. Why MUST alpha-adrenergic blockade precede beta-blockade during preoperative preparation?',
+        'Starting a beta-blocker alone blocks vasodilatory beta-2 receptors while leaving alpha-1 vasoconstriction completely unopposed, triggering lethal hypertensive crisis and pulmonary oedema. Establish alpha-blockade (e.g., phenoxybenzamine/doxazosin) FIRST, and NEVER deeply palpate the abdomen.',
+        [
+            ('Beta-blockers cause severe kidney failure without alpha-blockers', False),
+            ('Unopposed alpha-1 vasoconstriction after beta-blockade triggers catastrophic hypertensive crisis', True),
+            ('Alpha-blockers permanently dissolve adrenal tumours without surgery', False),
+            ('Deep abdominal palpation is needed first to burst the tumour', False),
+        ],
+    ),
+    (
+        'A heart-failure patient taking oral digoxin and furosemide complains of nausea, blurred vision with yellow-green halos around light bulbs, and a pulse of 46 bpm. Which electrolyte imbalance most strongly precipitates this toxicity?',
+        'Hypokalaemia (commonly driven by loop/thiazide diuretics like furosemide) allows digoxin to bind more avidly to myocardial Na+/K+-ATPase pumps, precipitating lethal digoxin toxicity and arrhythmias even at normal serum digoxin levels. Hold digoxin, check K+, Mg2+, renal function, and digoxin level immediately.',
+        [
+            ('Hypokalaemia (low serum potassium)', True),
+            ('Hypercalcaemia exclusively', False),
+            ('Mild hyponatraemia alone', False),
+            ('High serum Vitamin B12', False),
+        ],
+    ),
+    (
+        "Three months after starting lisinopril (ACE inhibitor) for hypertension, a Ghanaian patient wakes up with rapidly swelling lips, tongue, and a hoarse voice. What is the nurse's IMMEDIATE action?",
+        'ACE-inhibitor angioedema (bradykinin-mediated) can obstruct the airway rapidly and does NOT respond reliably to standard antihistamines alone. Secure the airway urgently (call resuscitation/ENT), give oxygen, stop lisinopril permanently, and document ACE-inhibitor allergy clearly.',
+        [
+            ('Give an extra lisinopril tablet with warm tea', False),
+            ('Reassure that lip swelling settles normally over 2 weeks', False),
+            ('Treat as an acute airway emergency, stop lisinopril permanently, and escalate immediately', True),
+            ('Discharge home with oral paracetamol only', False),
+        ],
+    ),
+    (
+        'When teaching an adult suspecting Pulmonary TB how to collect a valid morning sputum sample for GeneXpert/AFB microscopy in a Ghanaian clinic, which instruction produces the highest diagnostic yield?',
+        'Deep bronchial secretions coughed up FIRST thing in the morning before breakfast (rinsing mouth briefly with plain water only—no mouthwash) yield far more bacilli than watery saliva. Collect outdoors or in a well-ventilated sputum booth away from crowds.',
+        [
+            ('Spit thin clear saliva after gargling strong antiseptic mouthwash', False),
+            ('Collect directly inside a crowded closed waiting bay', False),
+            ('Wait until late evening after drinking heavy soup', False),
+            ('Cough deeply from the lungs first thing in the morning into a sterile container outdoors or in a ventilated booth', True),
+        ],
+    ),
+    (
+        'A Ghanaian male student with known Glucose-6-Phosphate Dehydrogenase (G6PD) deficiency develops sudden jaundice, dark cola-coloured urine, pallor, and low haemoglobin 3 days after taking an antimalarial course containing primaquine. What mechanism caused this crisis?',
+        'G6PD protects red blood cells from oxidative stress. Oxidant triggers (primaquine, dapsone, high-dose cotrimoxazole/sulfonamides, fava beans, naphthalene mothballs) induce rapid intravascular haemolysis—stop the offending agent immediately, hydrate aggressively to protect kidneys, and monitor Hb for transfusion.',
+        [
+            ('Acute intravascular haemolysis triggered by oxidative drug stress', True),
+            ('Vitamin K deficiency bleeding', False),
+            ('Normal benign rifampicin urine staining', False),
+            ('Severe iron overload toxicity', False),
+        ],
+    ),
+    (
+        'Two weeks after an untreated Group A beta-haemolytic streptococcal sore throat, a 9-year-old child presents with fever, migratory swollen painful knees and elbows, and a new soft systolic heart murmur. Which condition must be recognized early?',
+        'Acute Rheumatic Fever follows untreated strep throat via autoimmune cross-reactivity affecting heart valves, joints, brain (Sydenham chorea), and skin (Jones criteria). Prompt eradication with penicillin, anti-inflammatory care, and long-term secondary benzathine penicillin prophylaxis prevent chronic rheumatic heart disease.',
+        [
+            ('Acute bacterial meningitis', False),
+            ('Acute Rheumatic Fever (secondary prevention prevents permanent valve damage)', True),
+            ('Juvenile Type 1 diabetes', False),
+            ('Acute sickle-cell stroke', False),
+        ],
+    ),
+    (
+        'Ten days after recovering from impetigo skin sores, a 7-year-old boy presents with puffy eyelids (periorbital oedema), tea/cola-coloured urine, mild hypertension (134/88 mmHg), and low urine output. Which renal condition fits best?',
+        'Acute Post-Streptococcal Glomerulonephritis (PSGN) reflects immune-complex trapping inside glomeruli causing haematuria, oliguria, fluid retention, and hypertension. Monitor daily weight, strict I/O, BP, sodium/fluid limits, and renal function—most children recover fully with supportive care.',
+        [
+            ('Uncomplicated urinary tract cystitis', False),
+            ('Nephrotic syndrome with zero haematuria', False),
+            ('Acute Post-Streptococcal Glomerulonephritis (PSGN)', True),
+            ('Simple renal stone colic', False),
+        ],
+    ),
+    (
+        'Which hallmark laboratory and clinical triad specifically characterizes Nephrotic Syndrome in contrast to acute nephritic syndrome?',
+        'Glomerular basement-membrane leakiness in nephrotic syndrome causes massive proteinuria (>3.5 g/day in adults), severe hypoalbuminaemia, hyperlipidaemia, and dramatic generalized oedema (anasarca)—prioritize daily weights, skin integrity, IPC against infection, sodium restriction, and prescribed steroids/ACEi.',
+        [
+            ('Pure mild haematuria with normal serum albumin', False),
+            ('Markedly elevated serum albumin and dehydration', False),
+            ('Complete absence of oedema with hypercalcaemia', False),
+            ('Massive proteinuria, hypoalbuminaemia, hyperlipidaemia, and severe generalized oedema', True),
+        ],
+    ),
+    (
+        "A 4-week-old firstborn boy develops forceful projectile non-bilious vomiting right after every feed, stays ravenously hungry afterward, and has a small firm 'olive-shaped' mass palpable in the right upper quadrant. What acid-base abnormality is expected?",
+        'Hypertrophic pyloric stenosis blocks gastric outlet emptying without reaching bile ducts—losing copious gastric HCl and chloride causes hypochloraemic, hypokalaemic metabolic alkalosis. Correct fluids/electrolytes BEFORE surgical pyloromyotomy.',
+        [
+            ('Hypochloraemic, hypokalaemic metabolic alkalosis', True),
+            ('Hyperchloraemic metabolic acidosis', False),
+            ('Acute respiratory acidosis', False),
+            ('Severe hyperkalaemic renal failure', False),
+        ],
+    ),
+    (
+        "A 9-month-old infant suddenly pulls both knees tightly to the abdomen screaming in intermittent colicky waves, vomits, has a tender 'sausage-shaped' abdominal mass, and passes red mucoid 'currant-jelly' stool. What condition requires urgent surgical review?",
+        'Intussusception occurs when a proximal bowel segment telescopes into a distal segment, cutting off blood supply (venous congestion produces classic currant-jelly stool). Keep NPO, establish IV access/NG decompression, and expedite pneumatic/hydrostatic enema reduction or surgery.',
+        [
+            ('Simple infantile colic needing gripe water', False),
+            ('Intussusception requiring urgent decompression/reduction or surgical care', True),
+            ('Uncomplicated lactose intolerance', False),
+            ('Normal teething diarrhoea', False),
+        ],
+    ),
+    (
+        "While bathing a healthy-looking 3-year-old girl, a nurse discovers a smooth firm unilateral abdominal mass on the left flank (suspected Wilms' tumour / nephroblastoma). What critical bedside precaution MUST be placed immediately?",
+        "Avoid ALL unnecessary abdominal palpation! Mechanical pressure can rupture the fragile tumour capsule, seeding malignant cells into the peritoneal cavity and causing dangerous intra-abdominal bleeding. Post a 'DO NOT PALPATE ABDOMEN' sign above the bed and alert paediatrics urgently.",
+        [
+            ('Have every student examine the mass deeply twice per shift', False),
+            ('Massage gently with warm oil to shrink the swelling', False),
+            ("Post a 'Do Not Palpate Abdomen' sign immediately to prevent tumour rupture and peritoneal seeding", True),
+            ('Administer forceful warm-water enemas immediately', False),
+        ],
+    ),
+    (
+        'A patient admitted with suspected meningococcal meningitis (fever, stiff neck, petechial rash) begins IV ceftriaxone right away. How long must DROPLET precautions be maintained after effective antibiotic therapy starts?',
+        'Droplet transmission risk for Neisseria meningitidis persists until the patient completes 24 hours of effective antimicrobial therapy. Maintain surgical mask/eye protection within 1–2 metres and trace close contacts for chemoprophylaxis (e.g., ciprofloxacin or rifampicin).',
+        [
+            ('No isolation is needed once paracetamol is given', False),
+            ('Permanent lifelong airborne isolation', False),
+            ('Only 30 minutes after the first oral tablet', False),
+            ('Until 24 hours after initiation of effective antibiotic therapy', True),
+        ],
+    ),
+    (
+        "A patient's generalized tonic-clonic seizure continues uninterrupted past 5 minutes (status epilepticus). After securing airway/oxygen, which medication class is FIRST-line AND what bedside capillary test must never be missed?",
+        'Seizures lasting >=5 minutes risk irreversible neuronal injury and hypoxia. Give first-line IV/IM/buccal/rectal benzodiazepine (lorazepam or diazepam) immediately AND check capillary blood glucose right away—hypoglycaemia causes refractory seizures reversible immediately with dextrose!',
+        [
+            ('First-line benzodiazepine (diazepam/lorazepam) plus immediate bedside blood glucose check', True),
+            ('Oral phenytoin tablets crushed in cold water', False),
+            ('Waiting 20 minutes to confirm seizure naturally stops', False),
+            ('IV insulin push before checking glucose', False),
+        ],
+    ),
+    (
+        'A patient with acute pericarditis reports sharp substernal chest pain worsened sharply when lying flat or taking a deep breath, and RELIEVED by sitting upright leaning forward. Which classic auscultation finding supports this diagnosis?',
+        'Inflamed pericardial layers rubbing together produce a high-pitched scratchy leathery pericardial friction rub (often best heard at the left sternal border leaning forward at end-expiration). Treat pain/inflammation with NSAIDs and colchicine, while watching closely for cardiac tamponade.',
+        [
+            ('Wheezing heard exclusively in the ankles', False),
+            ('Scratchy, leathery pericardial friction rub', True),
+            ('Muffled absent bowel sounds', False),
+            ('High-pitched systolic carotid bruit only', False),
+        ],
+    ),
+    (
+        'A hospitalized patient with severe chronic COPD exacerbation is drowsy with SpO2 83% on room air. What target oxygen saturation range prevents worsening hypercapnic respiratory failure?',
+        'Excessive high-flow uncontrolled oxygen in chronic CO2 retainers worsens V/Q mismatch and blunts hypoxic respiratory drive, precipitating dangerous CO2 narcosis. Titrate controlled oxygen (e.g., Venturi mask) to target SpO2 88% to 92%, checking serial ABGs.',
+        [
+            ('100% strictly via non-rebreather mask for all COPD patients', False),
+            ('70% to 75% to induce sleep', False),
+            ('88% to 92% using controlled oxygen titration with ABG monitoring', True),
+            ('Withhold all oxygen permanently even at SpO2 65%', False),
+        ],
+    ),
+    (
+        'After a blunt chest road crash, a casualty exhibits severe dyspnoea, BP 72/44 mmHg, distended neck veins, absent breath sounds on the RIGHT chest, and the trachea visibly deviated to the LEFT. What immediate life-saving procedure is required BEFORE sending for chest X-ray?',
+        'Tension pneumothorax traps pressurized air collapsing the lung and kinking great veins, killing rapidly—NEVER delay for X-ray! Perform immediate needle thoracostomy (decompression) on the affected right side (2nd ICS midclavicular or 4th–5th ICS anterior axillary line), followed promptly by underwater-seal chest tube insertion.',
+        [
+            ('Send to radiology waiting bay for a routine upright X-ray first', False),
+            ('Give high-dose IV fluid boluses with zero chest intervention', False),
+            ('Start CPR only after intubation finishes', False),
+            ('Immediate needle decompression on the right chest followed by chest tube insertion (do not delay for X-ray)', True),
+        ],
+    ),
+    (
+        "A patient with longstanding epigastric ulcer pain develops abrupt agonizing generalized abdominal pain, a silent 'board-like' rigid abdomen, and HR 128 bpm. Upright chest X-ray shows free air under the diaphragm. What happened?",
+        'Pneumoperitoneum plus rigid board-like peritonitis signifies a perforated peptic ulcer leaking gastric acid/contents into the peritoneal cavity. Maintain strict NPO, insert NG tube, administer aggressive IV crystalloids and broad-spectrum IV antibiotics, and expedite emergency surgery.',
+        [
+            ('Perforated peptic ulcer requiring NPO, NG tube, IV fluids/antibiotics, and urgent surgery', True),
+            ('Benign constipation resolved by high-fibre cereals', False),
+            ('Simple urinary tract infection', False),
+            ('Mild indigestion treated with oral antacid tablets alone', False),
+        ],
+    ),
+    (
+        'Forty-eight hours after fresh surgical tracheostomy formation, the patient coughs violently and completely dislodges the tracheostomy tube out onto the bedsheets. What is the safest IMMEDIATE response?',
+        'Within the first 5 to 7 days, the fresh stoma tract is immature and easily collapses or forms a false passage if blindly jammed. Call emergency airway/anaesthesia help IMMEDIATELY, provide oxygen via face mask AND over the stoma/bag-valve-mask as needed, keep the patient calm—avoid blind forceful reinsertion.',
+        [
+            ('Jam the dirty dislodged tube blindly deep into the neck', False),
+            ('Call emergency airway help immediately, give oxygen via mask/stoma, and avoid blind forceful insertion into an immature tract', True),
+            ('Close the fresh neck hole tightly with thick waterproof tape', False),
+            ('Leave the bedside calmly to collect coffee first', False),
+        ],
+    ),
+    (
+        'A cirrhotic patient begins vomiting large volumes of bright-red blood from ruptured oesophageal varices. Alongside rapid large-bore IV access and airway protection, which IV medication lowers portal venous pressure?',
+        'Terlipressin or octreotide (somatostatin analogue) induces splanchnic vasoconstriction, rapidly lowering portal venous pressure and slowing acute variceal haemorrhage while preparing urgent endoscopic band ligation plus prophylactic IV antibiotics (e.g., ceftriaxone).',
+        [
+            ('Oral aspirin 300 mg chewed', False),
+            ('IV heparin bolus infusion', False),
+            ('IV octreotide or terlipressin (alongside resuscitation, antibiotics, and urgent endoscopy)', True),
+            ('Subcutaneous adrenaline into the abdomen', False),
+        ],
+    ),
+    (
+        "A surgeon asks the staff nurse to explain the surgical risks, alternatives, and complications of a complex bowel resection and obtain the patient's informed consent signature. What is the nurse's proper legal role?",
+        'The clinician PERFORMING the procedure (surgeon/physician) holds the legal duty to explain diagnosis, procedure, material risks, benefits, and alternatives so consent is truly informed. The nurse acts as witness to verify identity/voluntary signature and alerts the surgeon if the patient still has unanswered questions.',
+        [
+            ('Explain surgical complication rates solo so the surgeon saves time', False),
+            ('Sign on behalf of a nervous conscious adult patient', False),
+            ('Proceed with pre-op sedation before consent is discussed', False),
+            ('Ensure the performing surgeon explains the procedure/risks; witness the voluntary signature and escalate unanswered questions', True),
+        ],
+    ),
+    (
+        'In a nursing research study testing whether structured discharge teaching cuts 30-day readmissions, researchers obtain p = 0.03 (alpha = 0.05) and reject the null hypothesis. If in truth the teaching had ZERO effect, which statistical error occurred?',
+        'Rejecting a TRUE null hypothesis (claiming a real difference exists when none truly exists—a false positive) is a Type I error (probability bounded by alpha, e.g., 0.05). Failing to reject a FALSE null hypothesis (false negative) is a Type II error (beta).',
+        [
+            ('Type I error (alpha / false positive)', True),
+            ('Type II error (beta / false negative)', False),
+            ('Selection bias', False),
+            ('Zero statistical error', False),
+        ],
+    ),
+])
