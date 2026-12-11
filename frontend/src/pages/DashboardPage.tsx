@@ -14,6 +14,7 @@ import WardWalkAudioPlayer from "../components/WardWalkAudioPlayer"
 import { loadFlashcardDeck } from "../utils/flashcardDeck"
 import { listOfflinePacks } from "../utils/offlineExamPack"
 import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
+import StudentNotificationInbox from "../components/StudentNotificationInbox"
 import { getSubscriptionStatus } from "../api/payments"
 import { openUpgradeModal } from "../components/UpgradeModal"
 
@@ -253,6 +254,8 @@ export default function DashboardPage() {
                         </div>
                     </div>
                 )}
+
+                <StudentNotificationInbox />
 
                 {/* Executive Midnight-Slate Clinical Hero */}
                 <header className="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 p-6 sm:p-7 text-white shadow-lg relative overflow-hidden">
