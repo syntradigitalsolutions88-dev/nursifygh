@@ -724,6 +724,29 @@ export default function DashboardPage() {
                                     </div>
                                 </div>
 
+                        {/* Prosper's N&MC High-Yield Conditions & Rapid MCQ-Only Drill Launcher */}
+                        <Link
+                            to="/courses#nmc-focus"
+                            className="flex items-center justify-between gap-3 rounded-2xl border border-amber-300/80 bg-gradient-to-r from-amber-50 via-white to-teal-50 px-4 py-3.5 shadow-2xs hover:border-amber-400 hover:shadow-sm transition-all"
+                        >
+                            <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                    <span className="rounded-full bg-amber-500 text-slate-950 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">
+                                        N&amp;MC Focus
+                                    </span>
+                                    <span className="text-xs font-extrabold text-teal-900">
+                                        High-Yield Conditions &amp; Rapid MCQ-Only Drill
+                                    </span>
+                                </div>
+                                <p className="text-xs text-slate-600 mt-0.5 truncate">
+                                    Jump straight to top-tested N&amp;MC exam conditions and pure MCQ drills →
+                                </p>
+                            </div>
+                            <span className="shrink-0 rounded-xl bg-slate-900 text-amber-300 px-3 py-1.5 text-xs font-extrabold">
+                                Open →
+                            </span>
+                        </Link>
+
                                 <span className="w-full sm:w-auto text-center shrink-0 rounded-xl bg-emerald-400 group-hover:bg-emerald-300 text-slate-950 px-4 py-2.5 text-sm font-extrabold shadow-xs transition-colors">
                                     Ask AI Tutor →
                                 </span>

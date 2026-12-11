@@ -6,6 +6,7 @@ import { getSmartQuizQuestions, listCourses } from "../api/courses"
 import { listOfflinePacks, saveOfflineCoursePack } from "../utils/offlineExamPack"
 import { useAuth } from "../contexts/AuthContext"
 import AppShell from "../components/shell/AppShell"
+import NmcFocusHub from "../components/NmcFocusHub"
 import Button from "../components/ui/Button"
 import EmptyState from "../components/ui/EmptyState"
 import type { Course } from "../types/api"
@@ -105,6 +106,8 @@ export default function CoursesPage() {
             description={`No courses available for ${user.level_display} ${user.program_display} yet.`}
           />
         )}
+
+        {!isLoading && <NmcFocusHub courses={courses ?? []} />}
 
         {!isLoading && grouped.length > 0 && (
           <div className="space-y-6">
