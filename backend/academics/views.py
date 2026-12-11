@@ -43,7 +43,11 @@ class CourseListView(generics.ListAPIView):
         if user.is_superuser:
             qs = Course.objects.filter(is_published=True)
         else:
-            qs = Course.objects.filter(is_published=True, level=user.level, program=user.program)
+            qs = Course.objects.filter(
+                Q(level=user.level, program=user.program)
+                | Q(category="N&MC Focus", program=user.program),
+                is_published=True,
+            )
             
         qs = (
             qs.annotate(
@@ -75,7 +79,11 @@ class CourseDetailView(generics.RetrieveAPIView):
         if user.is_superuser:
             qs = Course.objects.filter(is_published=True)
         else:
-            qs = Course.objects.filter(is_published=True, level=user.level, program=user.program)
+            qs = Course.objects.filter(
+                Q(level=user.level, program=user.program)
+                | Q(category="N&MC Focus", program=user.program),
+                is_published=True,
+            )
             
         return qs.prefetch_related(
             Prefetch(
@@ -292,9 +300,9 @@ class MockExamSubmitView(APIView):
             )
         else:
             questions = Question.objects.filter(
+                Q(course__level=request.user.level, course__program=request.user.program)
+                | Q(course__category="N&MC Focus", course__program=request.user.program),
                 id__in=question_ids,
-                course__level=request.user.level,
-                course__program=request.user.program,
                 course__is_published=True,
                 is_published=True,
                 review_status="APPROVED",
