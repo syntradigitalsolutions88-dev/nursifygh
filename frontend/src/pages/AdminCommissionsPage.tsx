@@ -290,10 +290,29 @@ export default function AdminCommissionsPage() {
 
     const { data, isLoading, isError, refetch } = useQuery<AdminOverviewResponse>({
         queryKey: ["admin-commissions-overview"],
-        retry: 2,
-        retryDelay: 2500,
+        retry: 5,
+        retryDelay: (attempt) => Math.min(1500 * 2 ** attempt, 8000),
+        initialData: () => {
+            try {
+                const raw = localStorage.getItem("nursify_admin_commissions_cache_v1")
+                return raw ? (JSON.parse(raw) as AdminOverviewResponse) : undefined
+            } catch {
+                return undefined
+            }
+        },
+        initialDataUpdatedAt: () => {
+            try {
+                return Number(localStorage.getItem("nursify_admin_commissions_cache_ts") || "0") || undefined
+            } catch {
+                return undefined
+            }
+        },
         queryFn: async () => {
             const res = await api.get("/accounts/admin/commissions-overview/")
+            try {
+                localStorage.setItem("nursify_admin_commissions_cache_v1", JSON.stringify(res.data))
+                localStorage.setItem("nursify_admin_commissions_cache_ts", String(Date.now()))
+            } catch {}
             return res.data
         },
         enabled: isStaff,

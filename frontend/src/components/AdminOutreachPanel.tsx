@@ -22,57 +22,135 @@ interface CachedAudiencePayload {
     cachedAt: number
 }
 
-const PRESET_DRAFTS: { id: string; label: string; subject: string; body: string }[] = [
+interface FeatureDraftPreset {
+    id: string
+    pill: string
+    aiDirective: string
+    subject: string
+    body: string
+    groupPost: string
+}
+
+const FEATURE_PRESETS: FeatureDraftPreset[] = [
     {
-        id: "free_upgrade",
-        label: "Free Version + New Tools",
-        subject: "NursifyGH Now Has a FREE Version + Voice Oral Viva & Ward Languages 🩺",
-        body: `Hi {{first_name}} 👋, hope school and clinicals are going well!
+        id: "all_super_features",
+        pill: "🚀 All NursifyGH Features",
+        aiDirective: "Full showcase of NursifyGH's Free Version plus Voice AI Oral Viva, Ward Language Bridge (Twi/Ga/Ewe/Hausa), Unfolding Ward Cases, Snap-to-Study-Pack, AI Nursing Tutor, Cohort Leaderboard & Vibe Study Hub",
+        subject: "NursifyGH Now Has a FREE Version + Voice Oral Viva, Ward Languages & Study Packs 🩺",
+        body: `Hi {{first_name}} 👋, hope classes and ward rotations are going great!
 
-NursifyGH now has a FREE version — log in anytime to practice N&MC questions and use our new tools:
-- Free Daily MCQs, Readiness & Study Streaks
-- Voice AI Oral Viva (listen & speak answers)
-- Ward Language Bridge (Twi, Ga, Ewe & Hausa + audio)
-- Unfolding Ward Cases (Eclampsia, DKA, PPH & Malaria)
+NursifyGH now has a FREE version — log in anytime to practice N&MC questions and explore our newest clinical & study tools:
+- Free Daily Practice: RGN, RM, RPN, CHN & NAC/NAP MCQs + Readiness Score
+- Voice AI Oral Viva: Audio panel questions & spoken answer grading
+- Ward Language Bridge: Hospital Twi, Ga, Ewe & Hausa + audio pronunciation
+- Unfolding Ward Cases: Eclampsia, DKA, PPH & Severe Malaria simulations
+- Snap-to-Study-Pack: Turn lecture slides/PDFs into notes, PPTX & MCQs
+- Cohort Leaderboard & Vibe Study Hub: Live quiz battles & peer study lounge
 
-Come back and try it free: https://nursifygh.vercel.app`,
-    },
-    {
-        id: "expired_comeback",
-        label: "Come Back & Practice Free",
-        subject: "We Miss You on NursifyGH — Come Back & Practice Free 🩺",
-        body: `Hi {{first_name}} 👋, quick check-in on your N&MC prep and ward rotations!
-
-Even if your pass expired, you can still log in on NursifyGH for FREE to practice questions, try Voice Oral Viva, and use the Twi/Ga/Ewe/Hausa Ward Language Bridge.
-
-Jump back in here: https://nursifygh.vercel.app`,
-    },
-    {
-        id: "ward_exam_push",
-        label: "Short Exam & Ward Push",
-        subject: "Quick N&MC & Ward Study Boost on NursifyGH 🩺",
-        body: `Hi {{first_name}} 👋, stay sharp for exams and ward duties!
-
-Log in to NursifyGH today (Free access available) for quick N&MC drills, Ghanaian ward phrases (Twi/Ga/Ewe/Hausa), and step-by-step ward cases: https://nursifygh.vercel.app`,
-    },
-    {
-        id: "short_wa_ping",
-        label: "Ultra-Short WhatsApp Ping",
-        subject: "NursifyGH Free Access is Active for You 🩺",
-        body: `Hi {{first_name}} 👋! Quick reminder that NursifyGH now has a FREE version with daily N&MC quizzes, Voice Oral Viva & Twi/Ga/Ewe/Hausa Ward Phrases. Log in anytime: https://nursifygh.vercel.app`,
-    },
-]
-
-const DEFAULT_GROUP_MSG = `🩺 *NURSIFYGH UPDATE — NOW FREE TO USE + NEW CLINICAL TOOLS!* 🇬🇭
+Log in free right now: https://nursifygh.vercel.app`,
+        groupPost: `🩺 *NURSIFYGH UPDATE — NOW FREE TO USE + NEW CLINICAL & STUDY TOOLS!* 🇬🇭
 
 Hello Nursing & Midwifery students! Log in to *NursifyGH* for *FREE* and explore our latest upgrades:
 
-✅ *Free Practice & Quizzes:* Daily RGN/RM/RPN MCQs, Readiness & Streaks
-🎙️ *Voice AI Oral Viva:* Audio panel questions & voice answers
+✅ *Free Daily Practice:* RGN, RM, RPN, CHN & NAC/NAP MCQs + Readiness
+🎙️ *Voice AI Oral Viva:* Audio panel questions & spoken answer feedback
 🗣️ *Ward Language Bridge:* Hospital *Twi, Ga, Ewe & Hausa* + pronunciation
 🩺 *Unfolding Ward Cases:* *Eclampsia, DKA, PPH & Severe Malaria*
+📸 *Snap-to-Study-Pack:* Lecture slides & PDFs → Notes, Slides & MCQs
+🔥 *Cohort Leaderboard & Vibe Hub:* Inter-school quiz battles & study lounge
 
-Open now & refresh: 👉 https://nursifygh.vercel.app`
+Open now & refresh: 👉 https://nursifygh.vercel.app`,
+    },
+    {
+        id: "oral_viva_ward_lang",
+        pill: "🎙️ Oral Viva & Ward Languages",
+        aiDirective: "Voice AI Oral Viva examiner and Ward Language Bridge (Twi, Ga, Ewe & Hausa with audio pronunciation) for clinical confidence",
+        subject: "Practice Oral Viva by Voice & Speak Ward Twi/Ga/Ewe/Hausa on NursifyGH 🎙️🗣️",
+        body: `Hi {{first_name}} 👋, getting ready for ward rotations or practical exams?
+
+Try two new clinical tools on NursifyGH (Free access available):
+🎙️ Voice AI Oral Viva — listen to examiner questions and answer by voice with instant clinical scoring.
+🗣️ Ward Language Bridge — communicate confidently with patients in Twi, Ga, Ewe & Hausa with clear phonetic & audio guides.
+
+Try both free today: https://nursifygh.vercel.app`,
+        groupPost: `🎙️🗣️ *NEW ON NURSIFYGH: VOICE AI ORAL VIVA & WARD LANGUAGE BRIDGE!* 🇬🇭
+
+Build real confidence before your next ward round or practical viva:
+🎙️ *Voice AI Oral Viva:* Hear clinical panel questions aloud & speak your answers for instant grading.
+🗣️ *Ward Language Bridge:* Essential hospital & bedside phrases in *Twi, Ga, Ewe & Hausa* with pronunciation audio.
+
+Log in free & try them now: 👉 https://nursifygh.vercel.app`,
+    },
+    {
+        id: "snap_study_pack",
+        pill: "📸 Snap-to-Study-Pack",
+        aiDirective: "Snap-to-Study-Pack converting lecture slides, handouts, and PDFs into revision notes, 16:9 PowerPoint slides, and N&MC MCQs",
+        subject: "Turn Any Lecture Slide or PDF into Study Notes, Slides & MCQs 📸",
+        body: `Hi {{first_name}} 👋, drowning in lecture handouts or PDFs?
+
+Use Snap-to-Study-Pack on NursifyGH — snap a photo or upload any PDF/slide deck and AI instantly builds:
+- Clean, exam-focused clinical summary notes
+- Downloadable 16:9 PowerPoint slides (.pptx)
+- 15 to 40 N&MC-style practice MCQs with rationales
+
+Try it free now: https://nursifygh.vercel.app/study-pack`,
+        groupPost: `📸 *SNAP-TO-STUDY-PACK ON NURSIFYGH — TURN HANDOUTS INTO NOTES, SLIDES & MCQs!*
+
+Upload any lecture PDF, DOCX, PPTX, or handout photo and get:
+✅ Structured clinical study notes
+✅ Downloadable 16:9 PowerPoint slides (.pptx)
+✅ 15–40 N&MC practice MCQs with rationales
+
+Try it now: 👉 https://nursifygh.vercel.app/study-pack`,
+    },
+    {
+        id: "unfolding_cases_osce",
+        pill: "🩺 Ward Cases & OSCE",
+        aiDirective: "Unfolding Ward Cases (Eclampsia, DKA, PPH, Severe Malaria) plus 10-minute OSCE checklists, NANDA Care Plans & Drug Dosage Calculators",
+        subject: "Master Eclampsia, DKA, PPH & OSCE Stations Step-by-Step 🩺",
+        body: `Hi {{first_name}} 👋, sharpen your clinical judgment on NursifyGH!
+
+Manage deteriorating patients stage-by-stage with our Unfolding Ward Cases (Eclampsia, DKA, Postpartum Haemorrhage & Severe Malaria), plus 10-minute OSCE checklists, NANDA-I Care Plans, and Ghana STG Drug Calculators.
+
+Practice free today: https://nursifygh.vercel.app/cases`,
+        groupPost: `🩺 *UNFOLDING WARD CASES & OSCE TOOLKIT ON NURSIFYGH!*
+
+Practice managing real deteriorating ward emergencies step-by-step:
+🚨 *Eclampsia (MgSO4 Protocol)*
+🚨 *Postpartum Haemorrhage (PPH)*
+🚨 *Diabetic Ketoacidosis (DKA) & Severe Malaria*
+📋 Plus *10-Min OSCE Checklists, NANDA Care Plans & Drug Calculators*
+
+Start practicing: 👉 https://nursifygh.vercel.app/cases`,
+    },
+    {
+        id: "cohort_vibe_hub",
+        pill: "🔥 Cohort Blitz & Vibe Hub",
+        aiDirective: "Cohort Leaderboard, Friday Inter-School Blitz quiz battles, and Vibe Study Hub peer community",
+        subject: "Represent Your College on the Cohort Leaderboard & Vibe Study Hub 🔥",
+        body: `Hi {{first_name}} 👋, see how your college ranks across Ghana on NursifyGH!
+
+Jump into the Cohort Leaderboard & Blitz Arena for fast 15-question clinical sprints, or connect with fellow nursing & midwifery students inside the Vibe Study Hub.
+
+Join the cohort now: https://nursifygh.vercel.app/leaderboard`,
+        groupPost: `🔥💬 *COHORT LEADERBOARD, BLITZ BATTLES & VIBE STUDY HUB!*
+
+Represent your Nursing & Midwifery college across Ghana:
+🏆 *Cohort Leaderboard:* Climb the national & school rankings
+⚡ *15-Q Clinical Blitz:* Fast N&MC drills with rationales
+💬 *Vibe Study Hub:* Study discussions & peer support
+
+Jump in now: 👉 https://nursifygh.vercel.app/leaderboard`,
+    },
+    {
+        id: "short_wa_ping",
+        pill: "⚡ Short WhatsApp Ping",
+        aiDirective: "Ultra-short 3-line friendly WhatsApp check-in reminding the student that NursifyGH is free to use with new AI & clinical tools",
+        subject: "NursifyGH Free Access is Active for You 🩺",
+        body: `Hi {{first_name}} 👋! Quick reminder that NursifyGH now has a FREE version with daily N&MC quizzes, Voice Oral Viva, Snap-to-Study-Pack & Twi/Ga/Ewe/Hausa Ward Phrases. Log in anytime: https://nursifygh.vercel.app`,
+        groupPost: `🩺 *Quick Reminder:* NursifyGH now has a *FREE version* with daily N&MC quizzes, Voice Oral Viva, Snap-to-Study-Pack & Ward Languages! Log in free: 👉 https://nursifygh.vercel.app`,
+    },
+]
 
 function readCachedAudience(aud: string): CachedAudiencePayload | null {
     try {
@@ -99,12 +177,13 @@ export default function AdminOutreachPanel() {
     const [search, setSearch] = useState("")
     const [unmessagedOnly, setUnmessagedOnly] = useState(false)
 
-    const [groupMsg, setGroupMsg] = useState(DEFAULT_GROUP_MSG)
+    const [groupMsg, setGroupMsg] = useState(FEATURE_PRESETS[0].groupPost)
     const [copiedGroup, setCopiedGroup] = useState(false)
 
-    const [sharedMessage, setSharedMessage] = useState(PRESET_DRAFTS[0].body)
-    const [emailSubject, setEmailSubject] = useState(PRESET_DRAFTS[0].subject)
+    const [sharedMessage, setSharedMessage] = useState(FEATURE_PRESETS[0].body)
+    const [emailSubject, setEmailSubject] = useState(FEATURE_PRESETS[0].subject)
     const [aiTopic, setAiTopic] = useState("")
+    const [aiChannel, setAiChannel] = useState<"whatsapp" | "group" | "email">("whatsapp")
     const [generatingAi, setGeneratingAi] = useState(false)
     const [appliedBanner, setAppliedBanner] = useState("")
 
@@ -229,16 +308,16 @@ export default function AdminOutreachPanel() {
         setTimeout(() => setAppliedBanner(""), 4500)
     }
 
-    const generateAiMessage = async (customDirective?: string) => {
+    const generateAiMessage = async (customDirective?: string, presetFallback?: FeatureDraftPreset) => {
         if (generatingAi) return
         setGeneratingAi(true)
         setErrorMsg("")
         const customNote = (customDirective ?? aiTopic).trim()
         try {
             const res = await api.post("/accounts/admin/generate-broadcast/", {
-                topic: customNote
-                    ? `Write a friendly, concise, motivating message for Ghanaian nursing/midwifery students about: ${customNote}. Mention NursifyGH now has a FREE version plus Voice AI Oral Viva, Ward Language Bridge (Twi/Ga/Ewe/Hausa), and Unfolding Ward Cases. Include {{first_name}} and https://nursifygh.vercel.app.`
-                    : `Write a friendly, concise, motivating message inviting nursing/midwifery students back to NursifyGH. Mention it now has a FREE version plus Voice AI Oral Viva, Ward Language Bridge (Twi/Ga/Ewe/Hausa), and Unfolding Ward Cases. Include {{first_name}} and https://nursifygh.vercel.app.`,
+                mode: "outreach",
+                channel: aiChannel,
+                topic: customNote || FEATURE_PRESETS[0].aiDirective,
             })
             const draft =
                 res.data?.message ||
@@ -247,35 +326,53 @@ export default function AdminOutreachPanel() {
                 res.data?.content ||
                 ""
             const subj = res.data?.subject || res.data?.title || ""
+            const grp = res.data?.group_post || ""
+
             if (draft && typeof draft === "string" && draft.trim().length > 15) {
                 setSharedMessage(draft.trim())
                 if (subj && typeof subj === "string" && subj.trim().length > 4) {
                     setEmailSubject(subj.trim())
-                } else if (customNote) {
-                    setEmailSubject(`NursifyGH Update: ${customNote.slice(0, 60)} 🩺`)
                 }
-                setAppliedBanner("AI draft generated and loaded into the composer!")
+                if (grp && typeof grp === "string" && grp.trim().length > 15) {
+                    setGroupMsg(grp.trim())
+                }
+                setAppliedBanner("AI drafted both 1-on-1 message & WhatsApp Group post!")
+            } else if (presetFallback) {
+                setSharedMessage(presetFallback.body)
+                setEmailSubject(presetFallback.subject)
+                setGroupMsg(presetFallback.groupPost)
+                setAppliedBanner(`Loaded "${presetFallback.pill}" into 1-on-1 & Group composers!`)
             } else {
-                setSharedMessage(PRESET_DRAFTS[0].body)
-                setEmailSubject(PRESET_DRAFTS[0].subject)
-                setAppliedBanner("Loaded Free Version + New Clinical Tools draft!")
+                setSharedMessage(FEATURE_PRESETS[0].body)
+                setEmailSubject(FEATURE_PRESETS[0].subject)
+                setGroupMsg(FEATURE_PRESETS[0].groupPost)
+                setAppliedBanner("Loaded full NursifyGH Super-Features message!")
             }
         } catch {
-            const fallback = customNote
-                ? `Hi {{first_name}} 👋, quick update on ${customNote}!
+            if (presetFallback) {
+                setSharedMessage(presetFallback.body)
+                setEmailSubject(presetFallback.subject)
+                setGroupMsg(presetFallback.groupPost)
+                setAppliedBanner(`Loaded "${presetFallback.pill}" into 1-on-1 & Group composers!`)
+            } else if (customNote) {
+                setSharedMessage(
+                    `Hi {{first_name}} 👋, quick update on ${customNote}!
 
-NursifyGH now has a FREE version plus Voice AI Oral Viva, Ward Language Bridge (Twi/Ga/Ewe/Hausa), and Unfolding Ward Cases.
+NursifyGH now has a FREE version plus Voice AI Oral Viva, Ward Language Bridge (Twi/Ga/Ewe/Hausa), Unfolding Ward Cases, Snap-to-Study-Pack & Cohort Blitz.
 
 Log in free here: https://nursifygh.vercel.app`
-                : PRESET_DRAFTS[0].body
-            setSharedMessage(fallback)
-            if (customNote) {
-                setEmailSubject(`NursifyGH Update: ${customNote.slice(0, 60)} 🩺`)
+                )
+                setEmailSubject(`NursifyGH Update: ${customNote.slice(0, 58)} 🩺`)
+                setAppliedBanner("AI draft loaded into composer!")
+            } else {
+                setSharedMessage(FEATURE_PRESETS[0].body)
+                setEmailSubject(FEATURE_PRESETS[0].subject)
+                setGroupMsg(FEATURE_PRESETS[0].groupPost)
+                setAppliedBanner("Loaded full NursifyGH Super-Features message!")
             }
-            setAppliedBanner("AI draft loaded into the composer!")
         } finally {
             setGeneratingAi(false)
-            setTimeout(() => setAppliedBanner(""), 4000)
+            setTimeout(() => setAppliedBanner(""), 4200)
         }
     }
 
@@ -332,7 +429,7 @@ Log in free here: https://nursifygh.vercel.app`
                 <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
                         <h2 className="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
-                            All-Member Outreach (AI + Manual, Bulk Email &amp; 1-on-1 WhatsApp)
+                            All-Member Outreach (Super AI Writer, Bulk Email &amp; 1-on-1 WhatsApp)
                         </h2>
                         <p className="text-xs text-slate-600 mt-0.5">
                             <strong>{counts.total}</strong> students • <strong>{counts.email}</strong> Emails •{" "}
@@ -388,44 +485,71 @@ Log in free here: https://nursifygh.vercel.app`
                 </div>
             )}
 
-            {/* 1. Unified AI + Manual Message Composer */}
+            {/* 1. Unified Super AI + Manual Message Composer */}
             <div className="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 space-y-3">
                 <div>
                     <h3 className="text-sm font-extrabold text-slate-900">
-                        1. AI + Manual Message Composer
+                        1. Super AI + Manual Message Composer (All NursifyGH Features)
                     </h3>
                     <p className="text-[11px] text-slate-500 mt-0.5">
-                        Type your own message or tap an AI button below. <code>{"{{first_name}}"}</code> personalizes automatically for every student.
+                        Tap any feature below to load or let AI write tailored messages for 1-on-1 WhatsApp, Group Broadcast &amp; Email.
                     </p>
                 </div>
 
-                {/* Preset Templates */}
+                {/* One-Tap Feature Focus Pills */}
                 <div className="flex flex-wrap gap-1.5">
-                    {PRESET_DRAFTS.map((d) => (
+                    {FEATURE_PRESETS.map((d) => (
                         <button
                             key={d.id}
                             type="button"
                             onClick={() => {
                                 setSharedMessage(d.body)
                                 setEmailSubject(d.subject)
-                                setAppliedBanner(`Loaded "${d.label}" template.`)
-                                setTimeout(() => setAppliedBanner(""), 3000)
+                                setGroupMsg(d.groupPost)
+                                setAppliedBanner(`Loaded "${d.pill}" into 1-on-1 & Group composers.`)
+                                setTimeout(() => setAppliedBanner(""), 3200)
                             }}
-                            className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1.5 text-[11px] font-bold text-slate-800 cursor-pointer"
+                            className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-teal-300 px-2.5 py-1.5 text-[11px] font-bold text-slate-800 cursor-pointer transition-colors"
                         >
-                            {d.label}
+                            {d.pill}
                         </button>
                     ))}
                 </div>
 
-                {/* AI Prompt & Quick Tone Chips */}
-                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 space-y-2">
+                {/* AI Prompt & Channel/Tone Controls */}
+                <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-2.5 space-y-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                            AI Style:
+                        </span>
+                        {(
+                            [
+                                { id: "whatsapp", label: "💬 WhatsApp DM" },
+                                { id: "group", label: "📢 Group Blast" },
+                                { id: "email", label: "✉️ Email Campaign" },
+                            ] as const
+                        ).map((ch) => (
+                            <button
+                                key={ch.id}
+                                type="button"
+                                onClick={() => setAiChannel(ch.id)}
+                                className={`rounded-lg px-2 py-1 text-[10px] font-bold cursor-pointer ${
+                                    aiChannel === ch.id
+                                        ? "bg-teal-700 text-white"
+                                        : "bg-white border border-slate-200 text-slate-700"
+                                }`}
+                            >
+                                {ch.label}
+                            </button>
+                        ))}
+                    </div>
+
                     <div className="flex flex-col sm:flex-row gap-2">
                         <input
                             type="text"
                             value={aiTopic}
                             onChange={(e) => setAiTopic(e.target.value)}
-                            placeholder="Tell AI what to write (e.g., Free version, Oral Viva, Ward Languages)..."
+                            placeholder="Ask AI to write about any feature, exam prep, school, or offer..."
                             className="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-teal-600 focus:outline-none"
                         />
                         <button
@@ -434,14 +558,19 @@ Log in free here: https://nursifygh.vercel.app`
                             onClick={() => generateAiMessage()}
                             className="w-full sm:w-auto rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 px-4 py-2 text-xs font-extrabold text-white cursor-pointer shrink-0"
                         >
-                            {generatingAi ? "AI Drafting..." : "✨ Draft with AI"}
+                            {generatingAi ? "AI Writing..." : "✨ Draft with AI"}
                         </button>
                     </div>
+
                     <div className="flex flex-wrap gap-1.5">
                         <button
                             type="button"
                             disabled={generatingAi}
-                            onClick={() => generateAiMessage("Make it ultra-short (3 lines max) for fast WhatsApp reading")}
+                            onClick={() =>
+                                generateAiMessage(
+                                    "Make it ultra-short (3 lines max) for fast WhatsApp reading while highlighting Free access & new tools"
+                                )
+                            }
                             className="rounded-lg bg-white border border-slate-200 hover:bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-700 cursor-pointer"
                         >
                             ⚡ Make Shorter
@@ -449,18 +578,26 @@ Log in free here: https://nursifygh.vercel.app`
                         <button
                             type="button"
                             disabled={generatingAi}
-                            onClick={() => generateAiMessage("NursifyGH now has a FREE version + Voice Oral Viva & Ward Language Bridge")}
+                            onClick={() =>
+                                generateAiMessage(
+                                    "Warm welcome-back message for inactive/expired students showing they can practice FREE + use Voice Oral Viva & Ward Languages"
+                                )
+                            }
                             className="rounded-lg bg-white border border-slate-200 hover:bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-700 cursor-pointer"
                         >
-                            🆓 Free Version + New Tools
+                            💛 Win Back Inactive
                         </button>
                         <button
                             type="button"
                             disabled={generatingAi}
-                            onClick={() => generateAiMessage("Upcoming N&MC exams & ward clinical confidence")}
+                            onClick={() =>
+                                generateAiMessage(
+                                    "High-energy N&MC licensure exam & OSCE countdown push using CBT Mock Exams, Snap-to-Study-Pack, Voice Oral Viva & Cohort Blitz"
+                                )
+                            }
                             className="rounded-lg bg-white border border-slate-200 hover:bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-700 cursor-pointer"
                         >
-                            🎓 Exam &amp; Ward Push
+                            🎓 N&MC Exam Push
                         </button>
                     </div>
                 </div>
@@ -474,10 +611,10 @@ Log in free here: https://nursifygh.vercel.app`
                 />
 
                 <textarea
-                    rows={5}
+                    rows={6}
                     value={sharedMessage}
                     onChange={(e) => setSharedMessage(e.target.value)}
-                    placeholder="Type your message manually here or click an AI draft above..."
+                    placeholder="Type your message manually here or click any feature / AI button above..."
                     className="w-full rounded-xl border border-slate-200 p-3 text-xs text-slate-800 leading-relaxed focus:border-teal-600 focus:outline-none"
                 />
 

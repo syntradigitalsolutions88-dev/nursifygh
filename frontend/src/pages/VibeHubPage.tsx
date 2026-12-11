@@ -1,3 +1,5 @@
+import { useEffect } from "react"
+import api from "../api/client"
 import { useNavigate } from "react-router-dom"
 import AppShell from "../components/shell/AppShell"
 import VibeHubTab from "../components/VibeHubTab"
@@ -26,6 +28,21 @@ function formatProgramLabel(prog: string): string {
 }
 
 export default function VibeHubPage() {
+  useEffect(() => {
+    const k = "nursify_feat_ping_VIBE_STUDY_HUB"
+    try {
+      const last = Number(sessionStorage.getItem(k) || "0")
+      if (Date.now() - last < 15 * 60 * 1000) return
+      sessionStorage.setItem(k, String(Date.now()))
+    } catch {}
+    api.post("/accounts/telemetry/event/", {
+      event_type: "PAGE_VISIT",
+      feature_key: "VIBE_STUDY_HUB",
+      feature_label: "Vibe Study Hub",
+      route_path: "/vibe-hub",
+    }).catch(() => {})
+  }, [])
+
   const { user } = useAuth()
   const navigate = useNavigate()
 

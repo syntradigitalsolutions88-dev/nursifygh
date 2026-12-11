@@ -761,6 +761,8 @@ class AdminStudentActivityOverviewView(APIView):
             ("CLINICAL_LOGBOOK", "OSCE & Clinical Logbook", "OSCE stations & ward procedures", "📋"),
             ("QUIZ_PRACTICE", "Free Daily Practice", "N&MC RGN, RM, RPN, CHN & NAC/NAP MCQs", "✅"),
             ("CBT_SIMULATOR", "CBT & Mock Exams", "Timed licensure exam simulations", "🖥️"),
+            ("LEADERBOARD", "Cohort Leaderboard & Blitz", "Inter-school rankings & live quiz battles", "🔥"),
+            ("VIBE_STUDY_HUB", "Vibe Study Hub", "Peer study lounge & clinical discussions", "💬"),
         ]
         if ActivityLog and _has_field(ActivityLog, "feature_key"):
             try:

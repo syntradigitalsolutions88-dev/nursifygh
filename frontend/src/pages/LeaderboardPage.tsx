@@ -42,6 +42,21 @@ function formatProgramLabel(program?: string): string {
 }
 
 export default function LeaderboardPage() {
+  useEffect(() => {
+    const k = "nursify_feat_ping_LEADERBOARD"
+    try {
+      const last = Number(sessionStorage.getItem(k) || "0")
+      if (Date.now() - last < 15 * 60 * 1000) return
+      sessionStorage.setItem(k, String(Date.now()))
+    } catch {}
+    api.post("/accounts/telemetry/event/", {
+      event_type: "PAGE_VISIT",
+      feature_key: "LEADERBOARD",
+      feature_label: "Cohort Leaderboard & Blitz",
+      route_path: "/leaderboard",
+    }).catch(() => {})
+  }, [])
+
     const { user } = useAuth()
     const [searchParams] = useSearchParams()
     const [activeTab, setActiveTab] = useState<"arena" | "cohort" | "blitz">(() =>

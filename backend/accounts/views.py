@@ -856,7 +856,15 @@ class AdminCommissionsOverviewView(APIView):
         if not (request.user.is_staff or request.user.is_superuser):
             return Response({"error": "Admin access required."}, status=403)
 
+        from django.core.cache import cache
         from payments.models import PaymentTransaction
+
+        force_refresh = (request.query_params.get("refresh") or "").strip() == "1"
+        cache_key = "admin_commissions_overview_v2"
+        if not force_refresh:
+            cached_data = cache.get(cache_key)
+            if cached_data is not None:
+                return Response(cached_data)
 
         now = timezone.now()
         total_users = User.objects.count()
@@ -887,10 +895,24 @@ class AdminCommissionsOverviewView(APIView):
         unpaid_total = sum((c.amount_ghs for c in commissions if not c.is_paid_out), Decimal("0.00"))
         paid_out_total = total_earned - unpaid_total
 
+        ref_totals_by_code = {}
+        ref_paid_by_code = {}
+        for row in (
+            User.objects.exclude(referred_by__isnull=True)
+            .exclude(referred_by="")
+            .values("referred_by", "has_paid")
+            .annotate(cnt=models.Count("id"))
+        ):
+            ck = (row["referred_by"] or "").strip().upper()
+            if not ck:
+                continue
+            ref_totals_by_code[ck] = ref_totals_by_code.get(ck, 0) + row["cnt"]
+            if row["has_paid"]:
+                ref_paid_by_code[ck] = ref_paid_by_code.get(ck, 0) + row["cnt"]
+
         ambassador_rows = []
         for amb in ambassadors:
             code_key = (amb.referral_code or "").strip().upper()
-            refs = User.objects.filter(referred_by__iexact=amb.referral_code).exclude(id=amb.id) if amb.referral_code else User.objects.none()
             amb_comms = [c for c in commissions if c.ambassador_id == amb.id]
             amb_earned = sum((c.amount_ghs for c in amb_comms), Decimal("0.00"))
             amb_unpaid = sum((c.amount_ghs for c in amb_comms if not c.is_paid_out), Decimal("0.00"))
@@ -904,8 +926,8 @@ class AdminCommissionsOverviewView(APIView):
                 "momo_number": amb.momo_number or "",
                 "momo_name": amb.momo_name or "",
                 "referral_code": amb.referral_code or "",
-                "total_referrals": refs.count(),
-                "paid_referrals": refs.filter(has_paid=True).count(),
+                "total_referrals": ref_totals_by_code.get(code_key, 0),
+                "paid_referrals": ref_paid_by_code.get(code_key, 0),
                 "total_earned": str(amb_earned),
                 "unpaid_ghs": str(amb_unpaid),
                 "paid_out_ghs": str(amb_paid),
@@ -1055,7 +1077,13 @@ class AdminCommissionsActionView(APIView):
         if not (request.user.is_staff or request.user.is_superuser):
             return Response({"error": "Admin access required."}, status=403)
 
+        from django.core.cache import cache
         from payments.models import PaymentStatus, PaymentTransaction
+
+        cache.delete("admin_commissions_overview_v2")
+        cache.delete("admin_outreach_recipients_v2:all")
+        cache.delete("admin_outreach_recipients_v2:expired")
+        cache.delete("admin_outreach_recipients_v2:trial_unpaid")
 
         action = (request.data.get("action") or "").strip()
 
@@ -1767,7 +1795,7 @@ class AdminNotificationsOverviewView(APIView):
             for n in recent_personal
         ]
 
-        return Response({
+        payload = {
             "summary": {
                 "total_broadcasts": BroadcastNotification.objects.count(),
                 "live_broadcasts": BroadcastNotification.objects.filter(
@@ -2159,14 +2187,46 @@ def admin_generate_broadcast(request):
         return Response({"error": "Admin access required."}, status=403)
 
     topic = (request.data.get("topic") or "").strip()
-    if len(topic) < 5:
-        return Response({"error": "Please describe what the message is about (5+ characters)."}, status=400)
+    mode = (request.data.get("mode") or "notification").strip().lower()
+    channel = (request.data.get("channel") or "whatsapp").strip().lower()
+    if len(topic) < 3:
+        return Response({"error": "Please describe what the message is about."}, status=400)
 
     api_key = getattr(settings, "GROQ_API_KEY", None)
     if not api_key:
         return Response({"error": "AI is not configured."}, status=500)
 
-    system_prompt = """You are writing a short in-app notification for Ghanaian nursing students using NursifyGH, an NMC exam-prep platform.
+    if mode == "outreach":
+        system_prompt = f"""You are the Lead Student Success & Growth Copywriter for NursifyGH (https://nursifygh.vercel.app), Ghana's premier Nursing & Midwifery study, ward simulation, and N&MC licensure exam platform (for RGN, RM, RPN, CHN, NAC & NAP students).
+
+ALL REAL NURSIFYGH FEATURES YOU CAN HIGHLIGHT:
+1. FREE VERSION ACCESS: Students can log in anytime for FREE to practice N&MC past questions, track exam readiness, and build study streaks without paying first.
+2. Voice AI Oral Viva: Interactive audio panel examiner that asks nursing viva questions out loud and grades spoken student answers.
+3. Ward Language Bridge: Practical hospital & bedside phrases in Twi, Ga, Ewe, and Hausa with phonetic guides and audio pronunciation for clinical rotations.
+4. Unfolding Ward Cases: Step-by-step deteriorating patient simulations (Eclampsia, DKA, Postpartum Haemorrhage / PPH, Severe Malaria) with live vitals and SBAR handover.
+5. Snap-to-Study-Pack: Students snap or upload lecture slides, handouts, or PDFs and AI converts them into structured study notes, 16:9 PowerPoint slides (.pptx), and 15-40 N&MC CBT MCQs.
+6. 24/7 AI Nursing Tutor & Photo Solver: Instant clinical rationales and step-by-step explanations.
+7. Clinical & OSCE Toolkit: 10-minute OSCE checklists, NANDA-I Nursing Care Plans, Ghana STG Pharmacology & IV/paediatric dosage calculators.
+8. CBT Exam Simulator & 60-Min Mock Exams: Timed N&MC licensure exam practice.
+9. Cohort Leaderboard & Friday Inter-School Blitz: Live 1v1/class quiz battles and inter-college rankings across Ghana.
+10. Vibe Study Hub: Peer study lounge, clinical discussions, and campus collaboration.
+
+TARGET CHANNEL: {channel}
+RULES:
+- Tone: Warm, inspiring, practical, peer-to-founder Ghanaian nursing mentor tone. Never robotic or spammy.
+- Personalization: Include {{{{first_name}}}} naturally in the personal message (e.g., "Hi {{{{first_name}}}} 👋").
+- Include https://nursifygh.vercel.app clearly as the call-to-action link.
+- Keep formatting clean and scannable with bullet points and tasteful medical/study emojis (🩺 🎙️ 🗣️ 📸 🔥).
+- NEVER invent fake discounts or nonexistent features.
+
+Return ONLY valid JSON:
+{{
+  "subject": "Compelling email subject line (45-70 chars)",
+  "message": "Complete, ready-to-send personalized message using {{{{first_name}}}} and https://nursifygh.vercel.app",
+  "group_post": "Formatted WhatsApp Group broadcast version (using *bold* asterisks and bullet points, no {{{{first_name}}}})"
+}}"""
+    else:
+        system_prompt = """You are writing a short in-app notification for Ghanaian nursing students using NursifyGH, an NMC exam-prep platform.
 
 TONE: Warm, direct, founder-speaking-to-student. Never corporate. Never robotic. Occasionally warm emoji (max 1-2).
 
