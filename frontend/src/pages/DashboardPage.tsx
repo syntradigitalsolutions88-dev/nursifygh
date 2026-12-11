@@ -63,7 +63,6 @@ function getCountdownText(msLeft: number): string {
 
 export default function DashboardPage() {
     const { user } = useAuth()
-    const [howToUseOpen, setHowToUseOpen] = useState<boolean>(() => !user?.has_paid)
     const navigate = useNavigate()
     const [searchParams] = useSearchParams()
     const [activeTab, setActiveTab] = useState<DashboardTab>("overview")
@@ -78,17 +77,24 @@ export default function DashboardPage() {
         }
     })
 
+    useEffect(() => {
+        const syncTheme = () => {
+            try {
+                setDarkMode(localStorage.getItem("nursify_theme") === "dark")
+            } catch {}
+        }
+        window.addEventListener("nursify:theme-change", syncTheme)
+        return () => window.removeEventListener("nursify:theme-change", syncTheme)
+    }, [])
+
     const toggleDarkMode = () => {
         setDarkMode((prev) => {
             const next = !prev
             try {
                 localStorage.setItem("nursify_theme", next ? "dark" : "light")
             } catch {}
-            if (next) {
-                document.documentElement.classList.add("dark")
-            } else {
-                document.documentElement.classList.remove("dark")
-            }
+            document.documentElement.classList.toggle("dark", next)
+            window.dispatchEvent(new Event("nursify:theme-change"))
             return next
         })
     }
@@ -609,106 +615,6 @@ export default function DashboardPage() {
                     </Link>
                 </section>
 
-                                {/* Interactive "How to Use NursifyGH" Student Guide */}
-                <section aria-label="How to use NursifyGH" className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-2xs space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2.5 min-w-0">
-                            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-base">
-                                🧭
-                            </span>
-                            <div className="min-w-0">
-                                <h2 className="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight">
-                                    How to Use NursifyGH (Quick Start Guide)
-                                </h2>
-                                <p className="text-[11px] text-slate-500 truncate">
-                                    6 simple steps to master exams, clinical wards &amp; AI study tools
-                                </p>
-                            </div>
-                        </div>
-                        <button
-                            type="button"
-                            onClick={() => setHowToUseOpen((v) => !v)}
-                            className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 shrink-0 cursor-pointer"
-                        >
-                            {howToUseOpen ? "Hide Guide ▴" : "Show Guide ▾"}
-                        </button>
-                    </div>
-
-                    {howToUseOpen && (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
-                            {[
-                                {
-                                    step: "1",
-                                    title: "Daily N&MC Practice & Mocks",
-                                    desc: "Solve RGN, RM, RPN, CHN & NAC/NAP MCQs with instant rationales (free daily practice included) or take timed 60-min CBT mocks.",
-                                    to: "/courses",
-                                    cta: "Practice MCQs →",
-                                },
-                                {
-                                    step: "2",
-                                    title: "Snap-to-Study-Pack",
-                                    desc: "Snap any handout photo or upload lecture PDFs/slides to generate revision notes, 16:9 PowerPoint slides & practice MCQs.",
-                                    to: "/study-pack",
-                                    cta: "Create Study Pack →",
-                                },
-                                {
-                                    step: "3",
-                                    title: "Voice AI Oral Viva & Tutor",
-                                    desc: "Practice spoken oral viva panel questions out loud or snap any tough exam question for step-by-step AI explanations.",
-                                    to: "/ai-tutor?viva=1",
-                                    cta: "Start Oral Viva →",
-                                },
-                                {
-                                    step: "4",
-                                    title: "Ward Languages & Live Cases",
-                                    desc: "Learn hospital Twi, Ga, Ewe & Hausa phrases with audio and stabilize Eclampsia, PPH, DKA & Severe Malaria patients.",
-                                    to: "/cases",
-                                    cta: "Open Ward Cases →",
-                                },
-                                {
-                                    step: "5",
-                                    title: "OSCE, Care Plans & Partograph",
-                                    desc: "Run 10-minute OSCE station timers, build NANDA-I care plans, log procedures, and calculate IV drip & paediatric doses.",
-                                    to: "/theory-practical",
-                                    cta: "Clinical Workbench →",
-                                },
-                                {
-                                    step: "6",
-                                    title: "Cohort Leaderboard & Vibe Hub",
-                                    desc: "Check your live rank in your programme & level anytime, join Friday Blitz battles, and connect in the Vibe Study Hub.",
-                                    to: "/leaderboard",
-                                    cta: "View My Rank →",
-                                },
-                            ].map((item) => (
-                                <div
-                                    key={item.step}
-                                    className="rounded-xl border border-slate-200/90 bg-slate-50/60 p-3 flex flex-col justify-between gap-2"
-                                >
-                                    <div>
-                                        <div className="flex items-center gap-2">
-                                            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-teal-700 text-[10px] font-extrabold text-white">
-                                                {item.step}
-                                            </span>
-                                            <h3 className="text-xs font-extrabold text-slate-900">
-                                                {item.title}
-                                            </h3>
-                                        </div>
-                                        <p className="text-[11px] text-slate-600 mt-1.5 leading-relaxed">
-                                            {item.desc}
-                                        </p>
-                                    </div>
-                                    <Link
-                                        to={item.to}
-                                        className="text-[11px] font-extrabold text-teal-700 hover:text-teal-800 inline-flex items-center"
-                                    >
-                                        {item.cta}
-                                    </Link>
-                                </div>
-                            ))}
-                        </div>
-                    )}
-                </section>
-
                 {/* 4-Tab Dashboard Workspace Menu */}
                 <nav
                     aria-label="Dashboard workspace menu"
@@ -766,35 +672,39 @@ export default function DashboardPage() {
                 ========================================================= */}
                 {activeTab === "overview" && (
                     <div className="space-y-4">
-                        {/* Featured Illustrated AI Clinical Tutor Card */}
+                        {/* Featured Real-Photo AI Clinical Tutor Card */}
                         <Link
                             to="/ai-tutor"
-                            className="group block rounded-2xl border border-indigo-300/60 bg-gradient-to-r from-indigo-950 via-slate-900 to-teal-950 p-4 sm:p-5 text-white shadow-md hover:shadow-lg transition-all"
+                            className="group block rounded-2xl border border-indigo-400/40 bg-gradient-to-r from-indigo-950 via-slate-900 to-teal-950 p-4 sm:p-5 text-white shadow-md hover:shadow-lg transition-all"
                         >
-                            <div className="flex items-center justify-between gap-3.5">
-                                <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-                                    <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-2xl border-2 border-emerald-400/40 bg-slate-900 shadow-lg group-hover:scale-105 transition-transform">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 min-w-0 flex-1">
+                                    <div className="relative w-full sm:w-36 h-40 sm:h-24 rounded-xl border border-indigo-300/30 overflow-hidden shrink-0 bg-slate-900">
                                         <img
-                                            src="/images/features/ai-tutor-teaching.svg"
-                                            alt="AI Nurse Tutor teaching on digital board"
-                                            className="h-full w-full object-cover"
+                                            src="/images/features/assignment-studio.jpg"
+                                            alt="Nursing student studying with AI Tutor"
+                                            className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                                         />
-                                    </div>
-                                    <div className="space-y-1 min-w-0">
-                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 px-2.5 py-0.5 text-xs font-extrabold text-emerald-200">
+                                        <span className="sm:hidden absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-slate-950/85 border border-emerald-400/40 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-200">
                                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                                            AI Study Tutor • Interactive Teaching
+                                            AI Study Tutor • 24/7 Teaching
+                                        </span>
+                                    </div>
+                                    <div className="space-y-1.5 min-w-0 flex-1">
+                                        <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 px-2.5 py-0.5 text-xs font-extrabold text-emerald-200 whitespace-nowrap">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                                            AI Study Tutor • 24/7 Teaching
                                         </span>
                                         <h2 className="text-base sm:text-lg font-extrabold text-white leading-snug">
-                                            Your 24/7 AI Nursing Teacher &amp; Photo Solver
+                                            24/7 AI Nursing Tutor &amp; Photo Question Solver
                                         </h2>
-                                        <p className="text-xs sm:text-sm text-slate-200">
-                                            Ask or snap any N&amp;MC question, care plan, drug calculation, or OSCE topic for step-by-step teaching.
+                                        <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                            Ask or snap any N&amp;MC question, NANDA care plan, dosage math, or OSCE topic for step-by-step clinical explanations.
                                         </p>
                                     </div>
                                 </div>
 
-                                <span className="shrink-0 rounded-xl bg-emerald-400 group-hover:bg-emerald-300 text-slate-950 px-3.5 py-2.5 text-xs sm:text-sm font-extrabold shadow-xs transition-colors">
+                                <span className="w-full sm:w-auto text-center shrink-0 rounded-xl bg-emerald-400 group-hover:bg-emerald-300 text-slate-950 px-4 py-2.5 text-sm font-extrabold shadow-xs transition-colors">
                                     Ask AI Tutor →
                                 </span>
                             </div>

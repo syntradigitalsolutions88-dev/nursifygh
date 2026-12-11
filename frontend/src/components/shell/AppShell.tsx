@@ -137,6 +137,33 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     const location = useLocation()
     const [profileOpen, setProfileOpen] = useState(false)
     const [moreOpen, setMoreOpen] = useState(false)
+    const [isDark, setIsDark] = useState<boolean>(() => {
+        try {
+            return localStorage.getItem("nursify_theme") === "dark"
+        } catch {
+            return false
+        }
+    })
+
+    useEffect(() => {
+        const sync = () => {
+            try {
+                setIsDark(localStorage.getItem("nursify_theme") === "dark")
+            } catch {}
+        }
+        window.addEventListener("nursify:theme-change", sync)
+        return () => window.removeEventListener("nursify:theme-change", sync)
+    }, [])
+
+    const toggleGlobalTheme = () => {
+        const next = !isDark
+        setIsDark(next)
+        try {
+            localStorage.setItem("nursify_theme", next ? "dark" : "light")
+        } catch {}
+        document.documentElement.classList.toggle("dark", next)
+        window.dispatchEvent(new Event("nursify:theme-change"))
+    }
     const [assignmentAlertOpen, setAssignmentAlertOpen] = useState(false)
     const [globalWardRefOpen, setGlobalWardRefOpen] = useState(false)
 
@@ -508,6 +535,24 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                 >
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                                 </svg>
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={toggleGlobalTheme}
+                                title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                                aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                                className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-border bg-white text-on-surface hover:bg-surface-subtle transition-colors cursor-pointer"
+                            >
+                                {isDark ? (
+                                    <svg className="h-4 w-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.1">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                                    </svg>
+                                ) : (
+                                    <svg className="h-4 w-4 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.1">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                                    </svg>
+                                )}
                             </button>
 
                             <button
