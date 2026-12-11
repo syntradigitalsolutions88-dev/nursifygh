@@ -518,27 +518,54 @@ export default function DashboardPage() {
                     <button
                         type="button"
                         onClick={() => window.dispatchEvent(new Event("nursify:open-ward-languages"))}
-                        className="text-left rounded-2xl border border-teal-200 bg-teal-50/70 hover:bg-teal-100/70 p-3 sm:p-3.5 transition-colors cursor-pointer"
+                        className="text-left rounded-2xl border border-teal-200 bg-white hover:border-teal-400 p-3 sm:p-3.5 shadow-2xs transition-all cursor-pointer flex flex-col justify-between gap-2"
                     >
-                        <span className="text-base sm:text-lg">🗣️</span>
-                        <p className="text-xs sm:text-sm font-extrabold text-teal-950 mt-1 leading-tight">Ward Languages</p>
-                        <p className="text-[10px] sm:text-xs text-teal-800 mt-0.5 line-clamp-1">Twi, Ga, Ewe, Hausa</p>
+                        <div className="flex items-center justify-between gap-1.5">
+                            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 border border-teal-200 text-teal-700">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-5 w-5">
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802" />
+                                </svg>
+                            </span>
+                            <span className="hidden sm:inline-block rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-teal-800">Audio</span>
+                        </div>
+                        <div>
+                            <p className="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight">Ward Languages</p>
+                            <p className="text-[10px] sm:text-xs text-teal-700 font-semibold mt-0.5 line-clamp-1">Twi, Ga, Ewe, Hausa</p>
+                        </div>
                     </button>
                     <Link
                         to="/ai-tutor?viva=1"
-                        className="rounded-2xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100/70 p-3 sm:p-3.5 transition-colors"
+                        className="rounded-2xl border border-indigo-200 bg-white hover:border-indigo-400 p-3 sm:p-3.5 shadow-2xs transition-all flex flex-col justify-between gap-2"
                     >
-                        <span className="text-base sm:text-lg">🎙️</span>
-                        <p className="text-xs sm:text-sm font-extrabold text-indigo-950 mt-1 leading-tight">AI Oral Viva</p>
-                        <p className="text-[10px] sm:text-xs text-indigo-800 mt-0.5 line-clamp-1">5-Q N&amp;MC Examiner</p>
+                        <div className="flex items-center justify-between gap-1.5">
+                            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-5 w-5">
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+                                </svg>
+                            </span>
+                            <span className="hidden sm:inline-block rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-800">Voice AI</span>
+                        </div>
+                        <div>
+                            <p className="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight">AI Oral Viva</p>
+                            <p className="text-[10px] sm:text-xs text-indigo-700 font-semibold mt-0.5 line-clamp-1">5-Q Panel Examiner</p>
+                        </div>
                     </Link>
                     <Link
                         to="/cases"
-                        className="rounded-2xl border border-amber-200 bg-amber-50/70 hover:bg-amber-100/70 p-3 sm:p-3.5 transition-colors"
+                        className="rounded-2xl border border-amber-200 bg-white hover:border-amber-400 p-3 sm:p-3.5 shadow-2xs transition-all flex flex-col justify-between gap-2"
                     >
-                        <span className="text-base sm:text-lg">🩺</span>
-                        <p className="text-xs sm:text-sm font-extrabold text-amber-950 mt-1 leading-tight">Unfolding Cases</p>
-                        <p className="text-[10px] sm:text-xs text-amber-800 mt-0.5 line-clamp-1">Live Ward Vitals</p>
+                        <div className="flex items-center justify-between gap-1.5">
+                            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 border border-amber-200 text-amber-700">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-5 w-5">
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                                </svg>
+                            </span>
+                            <span className="hidden sm:inline-block rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">Live Vitals</span>
+                        </div>
+                        <div>
+                            <p className="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight">Unfolding Cases</p>
+                            <p className="text-[10px] sm:text-xs text-amber-700 font-semibold mt-0.5 line-clamp-1">Eclampsia, PPH, DKA</p>
+                        </div>
                     </Link>
                 </section>
 
@@ -767,48 +794,47 @@ export default function DashboardPage() {
                         </Link>
 
                         {/* 2x2 Illustrated Clinical & Study Features Grid */}
-                        {/* Live Assignment & Academic Studio Card */}
+                        {/* Live Assignment & Academic Studio Card (Wide Real Human Student Photography) */}
                         <Link
                             to="/assignments"
-                            className="group block overflow-hidden rounded-2xl border border-teal-400/60 bg-gradient-to-r from-slate-900 via-slate-900 to-teal-950 text-white shadow-xs hover:border-emerald-400 transition-all grid grid-cols-12"
+                            className="group overflow-hidden rounded-2xl border border-slate-200 bg-white hover:border-teal-400 shadow-2xs hover:shadow-sm transition-all flex flex-col sm:flex-row"
                         >
-                            <div className="col-span-4 sm:col-span-4 relative min-h-[116px] overflow-hidden bg-slate-800">
+                            <div className="relative h-44 w-full sm:h-auto sm:w-56 shrink-0 overflow-hidden bg-slate-900">
                                 <img
                                     src="/images/features/assignment-studio.jpg"
                                     onError={(e) => {
                                         const img = e.currentTarget
                                         if (!img.dataset.fallback) {
                                             img.dataset.fallback = "1"
-                                            img.src = "/images/features/careplans.svg"
-                                            img.className = "h-full w-full object-contain p-4 opacity-85"
+                                            img.src = "/images/features/osce-clinical.jpg"
                                         }
                                     }}
-                                    alt="Assignment and Academic Studio for all courses"
-                                    className="h-full w-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
+                                    alt="Nursing student preparing academic assignment on laptop"
+                                    className="h-full w-full object-cover object-center group-hover:scale-103 transition-transform duration-300"
                                 />
-                                <span className="absolute top-2.5 left-3 rounded-full bg-emerald-400 text-slate-950 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide shadow-2xs">
-                                    LIVE
+                                <span className="absolute top-3 left-3 rounded-full bg-slate-950/85 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider">
+                                    Academic Studio
                                 </span>
                             </div>
-                            <div className="col-span-8 sm:col-span-8 p-3.5 sm:p-4 flex flex-col justify-between gap-2">
-                                <div className="space-y-1">
-                                    <div className="flex flex-wrap items-center gap-1.5">
-                                        <span className="text-sm sm:text-base font-black tracking-tight text-white">
-                                            Assignment Studio
+                            <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3 bg-gradient-to-br from-slate-900 via-slate-900 to-teal-950 text-white">
+                                <div className="space-y-1.5">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <span className="text-base sm:text-lg font-extrabold tracking-tight text-white">
+                                            Assignment &amp; Care Plan Studio
                                         </span>
-                                        <span className="rounded-full bg-teal-400/20 border border-teal-300/30 px-2 py-0.5 text-[10px] font-extrabold text-teal-200">
+                                        <span className="rounded-full bg-teal-400/20 border border-teal-300/35 px-2.5 py-0.5 text-[10px] font-extrabold text-teal-200">
                                             DOCX • PPTX • PDF
                                         </span>
                                     </div>
-                                    <p className="text-xs text-slate-300 leading-snug">
-                                        Generate school-compliant cover pages, NANDA-I care plans, term papers &amp; slides with APA/Vancouver citations.
+                                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                        Format school-ready cover pages, NANDA-I nursing care plans, seminar slides &amp; referenced term papers in minutes.
                                     </p>
                                 </div>
-                                <div className="flex items-center justify-between gap-2">
-                                    <span className="text-[11px] font-bold text-emerald-300">
+                                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                    <span className="text-xs font-semibold text-emerald-300">
                                         Free outline preview • Full export on Pro
                                     </span>
-                                    <span className="rounded-lg bg-emerald-500 group-hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] px-3 py-1">
+                                    <span className="rounded-xl bg-emerald-400 group-hover:bg-emerald-300 text-slate-950 font-extrabold text-xs px-3.5 py-2">
                                         Open Studio →
                                     </span>
                                 </div>
@@ -878,13 +904,18 @@ export default function DashboardPage() {
                                 className="col-span-2 text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-3.5 sm:p-4 shadow-2xs transition-all flex items-center justify-between gap-3"
                             >
                                 <div className="flex items-center gap-3 min-w-0">
-                                    <div className="h-12 w-16 rounded-xl bg-teal-50 border border-teal-200/80 overflow-hidden shrink-0">
+                                    <div className="relative h-14 w-20 rounded-xl bg-teal-900 border border-teal-200 overflow-hidden shrink-0">
                                         <img
                                             src="/images/features/ward-audio.jpg"
-                                            onError={(e) => { e.currentTarget.src = "/images/features/courses.svg" }}
-                                            alt="Ward Walk Audio"
-                                            className="h-full w-full object-cover"
+                                            onError={(e) => { e.currentTarget.src = "/images/features/osce-clinical.jpg" }}
+                                            alt="Student nurse listening to Ward Walk Audio"
+                                            className="h-full w-full object-cover object-center"
                                         />
+                                        <span className="absolute bottom-1 right-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-slate-950/80 text-white">
+                                            <svg viewBox="0 0 20 20" fill="currentColor" className="h-3 w-3 ml-0.5">
+                                                <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                                            </svg>
+                                        </span>
                                     </div>
                                     <div className="min-w-0">
                                         <div className="flex items-center gap-2">
