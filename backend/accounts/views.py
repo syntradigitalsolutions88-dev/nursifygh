@@ -2202,15 +2202,31 @@ def admin_generate_broadcast(request):
     topic = (request.data.get("topic") or "").strip()
     mode = (request.data.get("mode") or "notification").strip().lower()
     channel = (request.data.get("channel") or "whatsapp").strip().lower()
-    if len(topic) < 3:
+    tone = (request.data.get("tone") or "hype").strip().lower()
+    current_message = (request.data.get("current_message") or "").strip()
+    if len(topic) < 3 and not current_message:
         return Response({"error": "Please describe what the message is about."}, status=400)
 
     api_key = getattr(settings, "GROQ_API_KEY", None)
     if not api_key:
         return Response({"error": "AI is not configured."}, status=500)
 
+    tone_guides = {
+        "hype": "Electric, exciting, high-energy, scroll-stopping, and ultra-convincing — make the student feel they are missing out on a massive advantage if they don't open NursifyGH right now.",
+        "humor": "Witty, entertaining, relatable Ghanaian nursing/midwifery student humor (mentioning ward rounds, strict matrons/preceptors, thick handouts, hostel night study, or clinic language moments) while staying respectful and persuasive.",
+        "clinical": "Sharp, practical, confidence-building clinical & ward-ready mentor tone focused on real patient care, OSCEs, and emergency protocols.",
+        "urgent": "High-stakes N&MC licensure exam countdown & academic urgency — motivating, action-driven, zero fluff.",
+        "warm": "Warm, encouraging, peer-to-founder VIP check-in reminding them NursifyGH has a FREE version waiting for them.",
+    }
+    chosen_tone = tone_guides.get(tone, tone_guides["hype"])
+
     if mode == "outreach":
-        system_prompt = f"""You are the Lead Student Success & Growth Copywriter for NursifyGH (https://nursifygh.vercel.app), Ghana's premier Nursing & Midwifery study, ward simulation, and N&MC licensure exam platform (for RGN, RM, RPN, CHN, NAC & NAP students).
+        remix_note = (
+            f"\nEXISTING DRAFT TO REMIX/UPGRADE:\n{current_message}\nMake this version noticeably punchier, more entertaining, and more convincing while keeping all facts accurate."
+            if current_message
+            else ""
+        )
+        system_prompt = f"""You are the Lead Viral Growth & Student Success Copywriter for NursifyGH (https://nursifygh.vercel.app), Ghana's #1 Nursing & Midwifery study, ward simulation, and N&MC licensure exam platform (for RGN, RM, RPN, CHN, NAC & NAP students).
 
 ALL REAL NURSIFYGH FEATURES YOU CAN HIGHLIGHT:
 1. FREE VERSION ACCESS: Students can log in anytime for FREE to practice N&MC past questions, track exam readiness, and build study streaks without paying first.
@@ -2225,18 +2241,21 @@ ALL REAL NURSIFYGH FEATURES YOU CAN HIGHLIGHT:
 10. Vibe Study Hub: Peer study lounge, clinical discussions, and campus collaboration.
 
 TARGET CHANNEL: {channel}
+STYLE & VIBE: {chosen_tone}{remix_note}
+
 RULES:
-- Tone: Warm, inspiring, practical, peer-to-founder Ghanaian nursing mentor tone. Never robotic or spammy.
-- Personalization: Include {{{{first_name}}}} naturally in the personal message (e.g., "Hi {{{{first_name}}}} 👋").
+- Start with a scroll-stopping hook in the first line.
+- Make it lively, entertaining, emotionally convincing, and tailored to Ghanaian nursing/midwifery student life.
+- Personalization: Include {{{{first_name}}}} naturally in the 1-on-1 message (e.g., "Hi {{{{first_name}}}} 👋" or "Yo {{{{first_name}}}} 👀").
 - Include https://nursifygh.vercel.app clearly as the call-to-action link.
-- Keep formatting clean and scannable with bullet points and tasteful medical/study emojis (🩺 🎙️ 🗣️ 📸 🔥).
-- NEVER invent fake discounts or nonexistent features.
+- Use clean spacing, punchy bullets, and expressive emojis (🔥 🩺 🎙️ 🗣️ 📸 🚨 🏆).
+- NEVER invent fake discounts, fake giveaways, or nonexistent features.
 
 Return ONLY valid JSON:
 {{
-  "subject": "Compelling email subject line (45-70 chars)",
-  "message": "Complete, ready-to-send personalized message using {{{{first_name}}}} and https://nursifygh.vercel.app",
-  "group_post": "Formatted WhatsApp Group broadcast version (using *bold* asterisks and bullet points, no {{{{first_name}}}})"
+  "subject": "Irresistible email subject line (45-70 chars)",
+  "message": "Complete, ready-to-send personalized 1-on-1 message using {{{{first_name}}}} and https://nursifygh.vercel.app",
+  "group_post": "Viral WhatsApp Group broadcast version (using *bold* asterisks, punchy formatting, and https://nursifygh.vercel.app, NO {{{{first_name}}}})"
 }}"""
     else:
         system_prompt = """You are writing a short in-app notification for Ghanaian nursing students using NursifyGH, an NMC exam-prep platform.
