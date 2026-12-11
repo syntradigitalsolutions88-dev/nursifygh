@@ -280,19 +280,31 @@ body.nursify-dark select {
 }
 
 /* ==========================================================================
-   Platform Dark Mode — Full-App Coverage (All Pages, Cards, Modals & Tools)
+   Platform Dark Mode — Tailwind v4 Token + Utility Full-App Coverage
    ========================================================================== */
 html.dark {
   color-scheme: dark;
   --color-surface: #090d16;
   --color-surface-elevated: #111827;
-  --color-surface-subtle: #1e293b;
+  --color-surface-subtle: #162033;
   --color-surface-inset: #0f172a;
   --color-border: #1e293b;
   --color-border-strong: #334155;
   --color-on-surface: #f8fafc;
   --color-on-surface-muted: #cbd5e1;
   --color-on-surface-subtle: #94a3b8;
+
+  /* Override Tailwind v4 light neutral tokens so bg-slate-50/70, bg-gray-100/80, etc. stay dark */
+  --color-slate-50: #131c2e;
+  --color-slate-100: #1a253b;
+  --color-slate-200: #26344d;
+  --color-gray-50: #131c2e;
+  --color-gray-100: #1a253b;
+  --color-gray-200: #26344d;
+  --color-zinc-50: #131c2e;
+  --color-zinc-100: #1a253b;
+  --color-neutral-50: #131c2e;
+  --color-stone-50: #131c2e;
 }
 
 html.dark,
@@ -346,13 +358,13 @@ html.dark .bg-emerald-50,
 html.dark [class*="bg-emerald-50/"],
 html.dark .bg-teal-50,
 html.dark [class*="bg-teal-50/"] {
-  background-color: rgba(6, 78, 59, 0.34) !important;
+  background-color: rgba(6, 78, 59, 0.36) !important;
 }
 
 html.dark .bg-brand-100,
 html.dark .bg-emerald-100,
 html.dark .bg-teal-100 {
-  background-color: rgba(6, 95, 70, 0.48) !important;
+  background-color: rgba(6, 95, 70, 0.5) !important;
 }
 
 html.dark .bg-indigo-50,
@@ -361,13 +373,13 @@ html.dark .bg-blue-50,
 html.dark [class*="bg-blue-50/"],
 html.dark .bg-sky-50,
 html.dark [class*="bg-sky-50/"] {
-  background-color: rgba(30, 58, 138, 0.34) !important;
+  background-color: rgba(30, 58, 138, 0.36) !important;
 }
 
 html.dark .bg-indigo-100,
 html.dark .bg-blue-100,
 html.dark .bg-sky-100 {
-  background-color: rgba(30, 64, 175, 0.48) !important;
+  background-color: rgba(30, 64, 175, 0.5) !important;
 }
 
 html.dark .bg-amber-50,
@@ -375,40 +387,40 @@ html.dark [class*="bg-amber-50/"],
 html.dark .bg-yellow-50,
 html.dark [class*="bg-yellow-50/"],
 html.dark .bg-orange-50 {
-  background-color: rgba(120, 53, 15, 0.34) !important;
+  background-color: rgba(120, 53, 15, 0.36) !important;
 }
 
 html.dark .bg-amber-100,
 html.dark .bg-yellow-100,
 html.dark .bg-orange-100 {
-  background-color: rgba(146, 64, 14, 0.48) !important;
+  background-color: rgba(146, 64, 14, 0.5) !important;
 }
 
 html.dark .bg-red-50,
 html.dark [class*="bg-red-50/"],
 html.dark .bg-rose-50,
 html.dark [class*="bg-rose-50/"] {
-  background-color: rgba(127, 29, 29, 0.34) !important;
+  background-color: rgba(127, 29, 29, 0.36) !important;
 }
 
 html.dark .bg-red-100,
 html.dark .bg-rose-100 {
-  background-color: rgba(153, 27, 27, 0.48) !important;
+  background-color: rgba(153, 27, 27, 0.5) !important;
 }
 
 html.dark .bg-purple-50,
 html.dark [class*="bg-purple-50/"],
 html.dark .bg-violet-50,
 html.dark [class*="bg-violet-50/"] {
-  background-color: rgba(88, 28, 135, 0.34) !important;
+  background-color: rgba(88, 28, 135, 0.36) !important;
 }
 
 html.dark .bg-purple-100,
 html.dark .bg-violet-100 {
-  background-color: rgba(107, 33, 168, 0.48) !important;
+  background-color: rgba(107, 33, 168, 0.5) !important;
 }
 
-/* Light pastel gradient banners (Free Quota banner, Trial banner, Feature cards) */
+/* Light pastel gradient banners */
 html.dark [class*="from-amber-50"],
 html.dark [class*="from-teal-50"],
 html.dark [class*="from-emerald-50"],
@@ -420,10 +432,10 @@ html.dark [class*="from-gray-50"],
 html.dark [class*="from-white"] {
   --tw-gradient-from: #111827 !important;
   --tw-gradient-via: #0f172a !important;
-  --tw-gradient-to: #132238 !important;
+  --tw-gradient-to: #162338 !important;
 }
 
-/* Keep explicit white pills on dark hero banners legible */
+/* Keep explicit white CTA buttons/pills on dark banners crisp */
 html.dark .bg-white.text-slate-950,
 html.dark .bg-white.text-gray-900 {
   background-color: #f8fafc !important;
@@ -533,27 +545,30 @@ html.dark .border-brand-300,
 html.dark .border-emerald-200,
 html.dark .border-emerald-300,
 html.dark .border-teal-200,
-html.dark .border-teal-300 {
-  border-color: rgba(16, 185, 129, 0.35) !important;
+html.dark .border-teal-300,
+html.dark [class*="border-teal-400"] {
+  border-color: rgba(20, 184, 166, 0.45) !important;
 }
 
 html.dark .border-indigo-200,
 html.dark .border-indigo-300,
 html.dark .border-blue-200,
-html.dark .border-blue-300 {
-  border-color: rgba(99, 102, 241, 0.35) !important;
+html.dark .border-blue-300,
+html.dark [class*="border-indigo-400"] {
+  border-color: rgba(99, 102, 241, 0.45) !important;
 }
 
 html.dark .border-amber-200,
-html.dark .border-amber-300 {
-  border-color: rgba(245, 158, 11, 0.35) !important;
+html.dark .border-amber-300,
+html.dark [class*="border-amber-400"] {
+  border-color: rgba(245, 158, 11, 0.45) !important;
 }
 
 html.dark .border-red-200,
 html.dark .border-red-300,
 html.dark .border-rose-200,
 html.dark .border-rose-300 {
-  border-color: rgba(239, 68, 68, 0.35) !important;
+  border-color: rgba(239, 68, 68, 0.45) !important;
 }
 
 /* Interactive hover surfaces */
