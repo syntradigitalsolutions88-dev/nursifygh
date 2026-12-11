@@ -6,6 +6,7 @@ import { getSmartQuizQuestions, submitQuiz } from "../api/courses"
 import { useAuth } from "../contexts/AuthContext"
 import AppShell from "../components/shell/AppShell"
 import GhanaQuickRefDrawer from "../components/GhanaQuickRefDrawer"
+import PaywallGate from "../components/PaywallGate"
 import Button from "../components/ui/Button"
 import { reportQuestionIssue, type FlagReason } from "../utils/questionFlags"
 import { addMistakeFlashcard } from "../utils/flashcardDeck"
@@ -28,10 +29,15 @@ export default function QuizPage() {
     )
     const [hasStarted, setHasStarted] = useState(false)
 
-    const { data: questionData, isLoading } = useQuery({
+    const { data: questionData, isLoading, isError, error } = useQuery({
         queryKey: ["quiz-questions", courseId, mode ?? "default", focusQuestion ?? "none"],
         queryFn: () => getSmartQuizQuestions(courseId!, { mode, focusQuestion }),
         enabled: !!user && !!courseId,
+        retry: (failureCount, err: any) => {
+            const code = err?.response?.status
+            if (code === 401 || code === 403) return false
+            return failureCount < 2
+        },
     })
 
     useEffect(() => {
@@ -54,6 +60,47 @@ export default function QuizPage() {
             <AppShell>
                 <div className="rounded-xl border border-border bg-white p-8 text-center animate-pulse">
                     <p className="text-on-surface-muted">Loading quiz…</p>
+                </div>
+            </AppShell>
+        )
+    }
+
+    if (isError) {
+        const errStatus = (error as any)?.response?.status
+        const errData = (error as any)?.response?.data
+        if (errStatus === 403) {
+            return (
+                <AppShell>
+                    <PaywallGate
+                        feature={
+                            errData?.course_code
+                                ? `N&MC Focus · ${errData.course_code}`
+                                : "N&MC Focus Licensure Drills"
+                        }
+                        description={
+                            errData?.detail ||
+                            "Unlock all 600+ N&MC Focus scenario questions across RGN, RM, RPN, CHN, NAC & NAP with full clinical rationales."
+                        }
+                    >
+                        {null}
+                    </PaywallGate>
+                </AppShell>
+            )
+        }
+        return (
+            <AppShell>
+                <div className="rounded-xl border border-dashed border-border bg-surface-subtle p-8 text-center">
+                    <p className="text-body-sm font-medium text-on-surface">
+                        Could not load quiz questions
+                    </p>
+                    <p className="mt-1 text-xs text-on-surface-muted">
+                        Please check your connection and try again.
+                    </p>
+                    <div className="mt-4">
+                        <Link to="/courses">
+                            <Button variant="secondary" size="sm">← Back to courses</Button>
+                        </Link>
+                    </div>
                 </div>
             </AppShell>
         )
@@ -90,7 +137,33 @@ export default function QuizPage() {
     const dailyMcqLimit = Number((questionData as any)?.daily_mcq_limit ?? 15)
     const dailyMcqRemaining = isPro ? questions.length : Math.max(0, Number((questionData as any)?.daily_mcq_remaining ?? dailyMcqLimit))
     const totalQuestions = questions.length
-    const maxSelectable = isPro ? totalQuestions : Math.max(1, Math.min(totalQuestions, dailyMcqRemaining))
+    const maxSelectable = isPro ? totalQuestions : Math.min(totalQuestions, dailyMcqRemaining)
+
+    if (!isPro && dailyMcqRemaining <= 0) {
+        return (
+            <AppShell>
+                <div className="max-w-lg mx-auto rounded-2xl border border-amber-200 bg-white p-6 text-center space-y-4 shadow-sm">
+                    <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
+                        Daily Free Limit Reached
+                    </p>
+                    <h1 className="text-xl font-bold text-gray-900">
+                        You have used today&apos;s {dailyMcqLimit} free MCQs
+                    </h1>
+                    <p className="text-sm text-gray-600 leading-relaxed">
+                        Your free quota resets tomorrow. Upgrade to the 120-day Semester Pass for unlimited daily MCQs plus all 600+ N&amp;MC Focus licensure drills.
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-2.5 justify-center pt-1">
+                        <Link to="/subscribe">
+                            <Button size="md">Unlock Unlimited — GHS 30 →</Button>
+                        </Link>
+                        <Link to="/courses">
+                            <Button variant="secondary" size="md">← Back to courses</Button>
+                        </Link>
+                    </div>
+                </div>
+            </AppShell>
+        )
+    }
     const selectedCount = questionCount === "all" ? maxSelectable : Math.min(questionCount, maxSelectable)
 
     if (hasStarted && (isPro || dailyMcqRemaining > 0)) {

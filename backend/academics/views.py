@@ -103,7 +103,7 @@ class CourseQuestionsSmartView(APIView):
       focused missed question first, then other unmastered missed questions
       ranked by miss frequency, followed by unseen and seen questions.
     """
-    permission_classes = (permissions.IsAuthenticated, IsSubscribed)
+    permission_classes = (permissions.IsAuthenticated,)
 
     def get(self, request, course_id):
         from collections import Counter
@@ -112,6 +112,19 @@ class CourseQuestionsSmartView(APIView):
             course = Course.objects.get(id=course_id, is_published=True)
         except Course.DoesNotExist:
             return Response({"error": "Course not found"}, status=404)
+
+        request.user.deactivate_expired_subscription()
+        is_pro = bool(request.user.has_active_subscription or request.user.is_staff or request.user.is_superuser)
+        if course.category == "N&MC Focus" and not is_pro:
+            return Response(
+                {
+                    "detail": "N&MC Focus Licensure Drills require an active Semester Pass (GHS 30 for 120 days).",
+                    "code": "nmc_focus_pro_required",
+                    "course_code": course.code,
+                    "course_title": course.title,
+                },
+                status=status.HTTP_403_FORBIDDEN,
+            )
 
         questions = list(
             Question.objects.filter(
@@ -191,7 +204,10 @@ class CourseQuestionsSmartView(APIView):
             "total": len(prioritized),
             "unseen_count": len(unseen),
             "seen_count": sum(1 for q in questions if q.id in answered_ids),
-            "missed_count": len(missed_ids), "is_free_tier": not getattr(request.user, "has_active_subscription", False), "daily_mcq_limit": 15, "daily_mcq_remaining": None if getattr(request.user, "has_active_subscription", False) else max(0, 15 - __import__("accounts.models", fromlist=["DailyUsageQuota"]).DailyUsageQuota.for_today(request.user).mcqs_used),
+            "missed_count": len(missed_ids),
+            "is_free_tier": not is_pro,
+            "daily_mcq_limit": 15,
+            "daily_mcq_remaining": None if is_pro else max(0, 15 - __import__("accounts.models", fromlist=["DailyUsageQuota"]).DailyUsageQuota.for_today(request.user).mcqs_used),
         })
 
 
@@ -209,6 +225,14 @@ class QuizSubmitView(APIView):
         answers = serializer.validated_data["answers"]
         request.user.deactivate_expired_subscription()
         is_pro = bool(request.user.has_active_subscription or request.user.is_staff or request.user.is_superuser)
+        if course.category == "N&MC Focus" and not is_pro:
+            return Response(
+                {
+                    "detail": "N&MC Focus Licensure Drills require an active Semester Pass (GHS 30 for 120 days).",
+                    "code": "nmc_focus_pro_required",
+                },
+                status=status.HTTP_403_FORBIDDEN,
+            )
         quota = None if is_pro else DailyUsageQuota.for_today(request.user)
         if quota is not None and len(answers) > max(0, 15 - quota.mcqs_used):
             return Response({"detail": f"You have {max(0, 15 - quota.mcqs_used)} free practice MCQs remaining today. Upgrade to Pro for unlimited drills."}, status=403)

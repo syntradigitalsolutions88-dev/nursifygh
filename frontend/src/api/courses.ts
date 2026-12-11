@@ -86,7 +86,11 @@ export async function getSmartQuizQuestions(
             })
         }
         return data
-    } catch (err) {
+    } catch (err: any) {
+        const statusCode = err?.response?.status
+        if (statusCode === 401 || statusCode === 403) {
+            throw err
+        }
         const cached = loadOfflinePackQuestions(courseId)
         if (cached.length > 0) {
             return {

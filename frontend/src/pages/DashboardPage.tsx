@@ -186,6 +186,7 @@ export default function DashboardPage() {
 
     const myLevelCourses = (allCourses || []).filter(
         (c) =>
+            c.category !== "N&MC Focus" &&
             String(c.program).toUpperCase() === String(user.program).toUpperCase() &&
             Number(c.level) === Number(user.level)
     )
