@@ -17,6 +17,10 @@ FEATURE_LABELS = {
     "MOCK_EXAM": "60-Min Mock Exam",
     "AI_TUTOR": "AI Nursing Tutor",
     "SNAP_STUDY_PACK": "Snap-to-Study-Pack Generator",
+    "VOICE_ORAL_VIVA": "Voice AI Oral Viva",
+    "WARD_LANGUAGE_BRIDGE": "Ward Language Bridge (Twi/Ga/Ewe/Hausa)",
+    "UNFOLDING_WARD_CASES": "Unfolding Ward Simulations",
+    "VIBE_STUDY_HUB": "Vibe Study Hub",
     "ASSIGNMENT_STUDIO": "Assignment & Academic Studio",
     "CARE_PLANS": "NANDA Care Plans",
     "CLINICAL_LOGBOOK": "Clinical & OSCE Logbook",
@@ -747,6 +751,57 @@ class AdminStudentActivityOverviewView(APIView):
 
         logged_in_today_count = base_students.filter(last_login__date=now_ts.date()).count()
 
+        new_features_tracker = []
+        TRACKED_FEATURE_SPECS = [
+            ("VOICE_ORAL_VIVA", "Voice AI Oral Viva", "Audio panel questions & spoken answers", "🎙️"),
+            ("WARD_LANGUAGE_BRIDGE", "Ward Language Bridge", "Hospital Twi, Ga, Ewe & Hausa + audio", "🗣️"),
+            ("UNFOLDING_WARD_CASES", "Unfolding Ward Cases", "Eclampsia, DKA, PPH & Severe Malaria", "🩺"),
+            ("SNAP_STUDY_PACK", "Snap-to-Study-Pack", "Lecture slides & PDFs to AI Study Packs", "📸"),
+            ("AI_TUTOR", "AI Nursing Tutor", "24/7 clinical & exam explanations", "🤖"),
+            ("CLINICAL_LOGBOOK", "OSCE & Clinical Logbook", "OSCE stations & ward procedures", "📋"),
+            ("QUIZ_PRACTICE", "Free Daily Practice", "N&MC RGN, RM, RPN, CHN & NAC/NAP MCQs", "✅"),
+            ("CBT_SIMULATOR", "CBT & Mock Exams", "Timed licensure exam simulations", "🖥️"),
+        ]
+        if ActivityLog and _has_field(ActivityLog, "feature_key"):
+            try:
+                nf_keys = [spec[0] for spec in TRACKED_FEATURE_SPECS]
+                nf_qs = ActivityLog.objects.filter(
+                    feature_key__in=nf_keys,
+                    user__is_staff=False,
+                    user__is_superuser=False,
+                )
+                if program:
+                    nf_qs = nf_qs.filter(Q(program=program) | Q(user__program=program))
+
+                all_agg = {
+                    r["feature_key"]: r
+                    for r in nf_qs.values("feature_key").annotate(
+                        total_uses=Count("id"),
+                        unique_students=Count("user_id", distinct=True),
+                        last_used_at=Max("created_at"),
+                    )
+                }
+                today_agg = {
+                    r["feature_key"]: r["today_uses"]
+                    for r in nf_qs.filter(created_at__date=now_ts.date())
+                    .values("feature_key")
+                    .annotate(today_uses=Count("id"))
+                }
+                for fkey, flabel, fdesc, ficon in TRACKED_FEATURE_SPECS:
+                    row_all = all_agg.get(fkey, {})
+                    new_features_tracker.append({
+                        "feature_key": fkey,
+                        "label": flabel,
+                        "description": fdesc,
+                        "icon": ficon,
+                        "total_uses": row_all.get("total_uses", 0),
+                        "today_uses": today_agg.get(fkey, 0),
+                        "unique_students": row_all.get("unique_students", 0),
+                        "last_used_at": row_all.get("last_used_at"),
+                    })
+            except Exception:
+                new_features_tracker = []
+
         study_pack_tracker = {
             "total_packs": 0,
             "today_packs": 0,
@@ -954,6 +1009,7 @@ class AdminStudentActivityOverviewView(APIView):
             "contacted_student_ids": contacted_student_ids,
             "online_now": online_now,
             "logged_in_today_count": logged_in_today_count,
+            "new_features_tracker": new_features_tracker,
             "study_pack_tracker": study_pack_tracker,
             "total_students": total_students_count,
             "student_detail": student_detail,

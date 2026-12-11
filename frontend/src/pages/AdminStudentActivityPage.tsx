@@ -52,6 +52,16 @@ interface ActivityPayload {
     current_route?: string
   }[]
   logged_in_today_count?: number
+  new_features_tracker?: {
+    feature_key: string
+    label: string
+    description: string
+    icon: string
+    total_uses: number
+    today_uses: number
+    unique_students: number
+    last_used_at: string | null
+  }[]
   study_pack_tracker?: {
     total_packs: number
     today_packs: number
@@ -1404,6 +1414,48 @@ export default function AdminStudentActivityPage() {
                 <div className="text-xs text-slate-500 mt-0.5">
                   {leaderboard[0] ? `${leaderboard[0].total_visits} visits · ${leaderboard[0].unique_students} students` : "Visits log as students browse"}
                 </div>
+              </div>
+            </div>
+
+            {/* New Features & Clinical Tools Adoption Tracker */}
+            <div className="bg-white rounded-xl border border-teal-200 overflow-hidden shadow-xs">
+              <div className="px-4 py-3.5 border-b border-teal-100 bg-teal-50/70 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="font-bold text-teal-950">New Features &amp; Clinical Tools Tracker</span>
+                  <p className="text-xs text-teal-800">
+                    Live student usage across Voice AI Oral Viva, Ward Language Bridge, Unfolding Cases, Snap-to-Study-Pack, AI Tutor &amp; Free Practice.
+                  </p>
+                </div>
+                <span className="rounded-lg bg-teal-900 text-white px-2.5 py-1 text-xs font-extrabold">
+                  {(data.new_features_tracker || []).reduce((acc, item) => acc + (item.total_uses || 0), 0)} Total Feature Uses
+                </span>
+              </div>
+              <div className="p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {(data.new_features_tracker || []).map((nf) => (
+                  <div
+                    key={nf.feature_key}
+                    className="rounded-xl border border-slate-200 bg-slate-50/60 p-3 flex flex-col justify-between gap-2"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+                          <span>{nf.icon}</span>
+                          <span className="truncate">{nf.label}</span>
+                        </div>
+                        <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-2">{nf.description}</p>
+                      </div>
+                      {nf.today_uses > 0 && (
+                        <span className="shrink-0 rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10px] font-extrabold">
+                          +{nf.today_uses} today
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center justify-between pt-2 border-t border-slate-200/80 text-[11px]">
+                      <span className="font-extrabold text-slate-900">{nf.total_uses} uses</span>
+                      <span className="font-semibold text-teal-700">{nf.unique_students} students</span>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 

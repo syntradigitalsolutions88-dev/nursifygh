@@ -57,6 +57,8 @@ function mapRouteToFeature(pathname: string): { key: string; label: string } | n
     if (p === "/cbt-simulator") return { key: "CBT_SIMULATOR", label: "CBT Examination Simulator" }
     if (p === "/mock-exam") return { key: "MOCK_EXAM", label: "60-Min Mock Exam" }
     if (p === "/ai-tutor") return { key: "AI_TUTOR", label: "AI Nursing Tutor" }
+    if (p === "/study-pack") return { key: "SNAP_STUDY_PACK", label: "Snap-to-Study-Pack Generator" }
+    if (p === "/vibe-hub") return { key: "VIBE_STUDY_HUB", label: "Vibe Study Hub" }
     if (p === "/assignments") return { key: "ASSIGNMENT_STUDIO", label: "Assignment & Academic Studio" }
     if (p === "/careplans" || p.startsWith("/careplans/")) return { key: "CARE_PLANS", label: "NANDA Care Plans" }
     if (p === "/clinicals") return { key: "CLINICAL_LOGBOOK", label: "Clinical & OSCE Logbook" }

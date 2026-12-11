@@ -37,6 +37,21 @@ function cleanForSpeech(md: string): string {
 }
 
 export default function OralVivaExaminer() {
+    useEffect(() => {
+        const k = "nursify_feat_ping_VOICE_ORAL_VIVA"
+        try {
+            const last = Number(sessionStorage.getItem(k) || "0")
+            if (Date.now() - last < 15 * 60 * 1000) return
+            sessionStorage.setItem(k, String(Date.now()))
+        } catch {}
+        api.post("/accounts/telemetry/event/", {
+            event_type: "PAGE_VISIT",
+            feature_key: "VOICE_ORAL_VIVA",
+            feature_label: "Voice AI Oral Viva",
+            route_path: "/ai-tutor#oral-viva",
+        }).catch(() => {})
+    }, [])
+
     const { user } = useAuth()
     const [open, setOpen] = useState<boolean>(
         () => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("viva") === "1"

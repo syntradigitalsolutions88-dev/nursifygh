@@ -1,4 +1,5 @@
-import { useRef, useState } from "react"
+import api from "../api/client"
+import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import { buildAiTutorUrl } from "../utils/tutorPrompt"
 
@@ -253,6 +254,21 @@ const UNFOLDING_CASES: UnfoldingCase[] = [
 ]
 
 export default function UnfoldingWardCases() {
+    useEffect(() => {
+        const k = "nursify_feat_ping_UNFOLDING_WARD_CASES"
+        try {
+            const last = Number(sessionStorage.getItem(k) || "0")
+            if (Date.now() - last < 15 * 60 * 1000) return
+            sessionStorage.setItem(k, String(Date.now()))
+        } catch {}
+        api.post("/accounts/telemetry/event/", {
+            event_type: "PAGE_VISIT",
+            feature_key: "UNFOLDING_WARD_CASES",
+            feature_label: "Unfolding Ward Simulations",
+            route_path: "/cases#unfolding",
+        }).catch(() => {})
+    }, [])
+
     const [activeCaseId, setActiveCaseId] = useState<string>(UNFOLDING_CASES[0].id)
     const [stageIdx, setStageIdx] = useState<number>(0)
     const [answers, setAnswers] = useState<Record<string, string>>({})

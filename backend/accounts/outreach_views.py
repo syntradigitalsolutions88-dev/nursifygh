@@ -2,6 +2,7 @@ import logging
 import re
 import threading
 from django.conf import settings
+from django.core.cache import cache
 from django.core.mail import send_mail
 from django.db.models import Q
 from django.utils import timezone
@@ -65,15 +66,24 @@ def _extract_full_name(u: User) -> tuple[str, str]:
 @api_view(["GET"])
 @permission_classes([permissions.IsAdminUser])
 def admin_outreach_recipients(request):
-    audience = (request.query_params.get("audience") or "expired").strip().lower()
+    audience = (request.query_params.get("audience") or "all").strip().lower()
+    force_refresh = (request.query_params.get("refresh") or "").strip() == "1"
+    cache_key = f"admin_outreach_recipients_v2:{audience}"
+
+    if not force_refresh:
+        cached_payload = cache.get(cache_key)
+        if cached_payload is not None:
+            return Response(cached_payload)
+
     qs = _audience_queryset(audience)
+    total_count = qs.count()
     now = timezone.now()
 
     recipients = []
     email_count = 0
     whatsapp_count = 0
 
-    for u in qs[:500]:
+    for u in qs[:600]:
         raw_phone = _extract_phone(u)
         wa_phone = _to_ghana_wa_phone(raw_phone)
         has_email = bool(u.email and "@" in u.email)
@@ -88,7 +98,7 @@ def admin_outreach_recipients(request):
         elif exp:
             sub_status = f"Expired ({exp.strftime('%d %b %Y')})"
         else:
-            sub_status = "Free / Unsubscribed"
+            sub_status = "Free Plan"
 
         full_name, first_name = _extract_full_name(u)
 
@@ -101,16 +111,19 @@ def admin_outreach_recipients(request):
             "wa_phone": wa_phone,
             "program": getattr(u, "program", "") or "RGN",
             "level": getattr(u, "level", "") or "",
+            "institution": getattr(u, "institution", "") or "",
             "status": sub_status,
         })
 
-    return Response({
+    payload = {
         "audience": audience,
-        "total": qs.count(),
+        "total": total_count,
         "email_count": email_count,
         "whatsapp_count": whatsapp_count,
         "recipients": recipients,
-    })
+    }
+    cache.set(cache_key, payload, timeout=60)
+    return Response(payload)
 
 
 def _send_bulk_emails_bg(rows: list[tuple[str, str]], subject: str, body_template: str, from_email: str) -> None:
@@ -138,7 +151,7 @@ def _send_bulk_emails_bg(rows: list[tuple[str, str]], subject: str, body_templat
 @api_view(["POST"])
 @permission_classes([permissions.IsAdminUser])
 def admin_send_bulk_email(request):
-    audience = (request.data.get("audience") or "expired").strip().lower()
+    audience = (request.data.get("audience") or "all").strip().lower()
     subject = (request.data.get("subject") or "").strip()
     message = (request.data.get("message") or "").strip()
     test_email = (request.data.get("test_email") or "").strip()

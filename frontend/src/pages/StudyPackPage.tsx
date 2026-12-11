@@ -1,8 +1,25 @@
+import { useEffect } from "react"
+import api from "../api/client"
 import { Link } from "react-router-dom"
 import AppShell from "../components/shell/AppShell"
 import SnapToStudyPack from "../components/SnapToStudyPack"
 
 export default function StudyPackPage() {
+    useEffect(() => {
+        const k = "nursify_feat_ping_SNAP_STUDY_PACK"
+        try {
+            const last = Number(sessionStorage.getItem(k) || "0")
+            if (Date.now() - last < 15 * 60 * 1000) return
+            sessionStorage.setItem(k, String(Date.now()))
+        } catch {}
+        api.post("/accounts/telemetry/event/", {
+            event_type: "PAGE_VISIT",
+            feature_key: "SNAP_STUDY_PACK",
+            feature_label: "Snap-to-Study-Pack Generator",
+            route_path: "/study-pack",
+        }).catch(() => {})
+    }, [])
+
     return (
         <AppShell>
       <div className="max-w-4xl mx-auto mb-4 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 relative h-32 sm:h-40">

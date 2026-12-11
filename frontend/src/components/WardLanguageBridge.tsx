@@ -363,6 +363,21 @@ const PHRASES: WardPhrase[] = [
 ]
 
 export default function WardLanguageBridge() {
+    useEffect(() => {
+        const k = "nursify_feat_ping_WARD_LANGUAGE_BRIDGE"
+        try {
+            const last = Number(sessionStorage.getItem(k) || "0")
+            if (Date.now() - last < 15 * 60 * 1000) return
+            sessionStorage.setItem(k, String(Date.now()))
+        } catch {}
+        api.post("/accounts/telemetry/event/", {
+            event_type: "PAGE_VISIT",
+            feature_key: "WARD_LANGUAGE_BRIDGE",
+            feature_label: "Ward Language Bridge (Twi/Ga/Ewe/Hausa)",
+            route_path: "/dashboard#ward-language",
+        }).catch(() => {})
+    }, [])
+
     const [lang, setLang] = useState<WardLang>("twi")
     const [category, setCategory] = useState<string>("All")
     const [search, setSearch] = useState<string>("")
