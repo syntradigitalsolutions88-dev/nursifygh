@@ -503,3 +503,256 @@ QUESTIONS.extend([
         ],
     ),
 ])
+
+QUESTIONS.extend([
+    (
+        "A term newborn delivered through thick meconium-stained amniotic fluid is limp and NOT breathing at birth (non-vigorous). Under current WHO/NRP guidelines, what is the CORRECT resuscitation approach?",
+        "Routine endotracheal intubation and tracheal suctioning are no longer recommended solely for meconium-stained fluid because they delay lifesaving ventilation. Immediately dry/warm, clear visible obstructive secretions gently from mouth/nose if present, and begin bag-and-mask PPV within the first Golden Minute if apnoeic/gasping.",
+        [
+            ("Delay all ventilation for 3 minutes to perform deep blind suctioning", False),
+            ("Slap the baby upside down aggressively", False),
+            ("Skip routine endotracheal suction; warm, clear obstructed airway gently if needed, and start PPV within 60 seconds", True),
+            ("Give oral dextrose water before drying", False),
+        ],
+    ),
+    (
+        "Why does haemoglobin normally dip slightly during the second trimester of a healthy pregnancy ('physiological anaemia of pregnancy')?",
+        "Maternal plasma volume expands dramatically (~45–50%) while red blood cell mass increases more modestly (~20–30%), producing natural haemodilution. Per WHO criteria, anaemia is Hb <11.0 g/dL (1st/3rd tri; <10.5 g/dL 2nd tri) and severe anaemia is <7.0 g/dL.",
+        [
+            ("Plasma volume expands faster than red blood cell mass (haemodilution)", True),
+            ("The bone marrow completely stops producing red cells in pregnancy", False),
+            ("Pregnancy normally causes continuous internal liver bleeding", False),
+            ("Healthy pregnant women require zero dietary iron", False),
+        ],
+    ),
+    (
+        "On a normal uncomplicated postpartum course, at roughly what daily rate does the uterine fundus involute back down into the true pelvis?",
+        "Immediately after birth the fundus lies near the umbilicus, descending steadily by roughly 1 cm (about 1 fingerbreadth) per day until it is no longer palpable abdominally by days 10 to 14 postpartum.",
+        [
+            ("5 cm per day—vanishing by day 2", False),
+            ("Remains at the umbilicus for 6 full weeks", False),
+            ("Rises upward by 2 cm daily", False),
+            ("Approximately 1 cm (1 fingerbreadth) per day, becoming non-palpable around days 10–14", True),
+        ],
+    ),
+    (
+        "On the classic modified WHO/GHS partograph, what is the minimum expected rate of cervical dilatation once a woman enters the active phase of first-stage labour?",
+        "Classic modified partographs plot active labour starting at 4 cm dilatation along the Alert Line at a minimum slope of 1 cm/hour. Crossing rightward toward the Action Line (4 hours right) flags slow/obstructed progress requiring urgent review.",
+        [
+            ("0.2 cm per hour", False),
+            ("1 cm per hour", True),
+            ("3 cm per hour", False),
+            ("4 cm every 20 minutes", False),
+        ],
+    ),
+    (
+        "During an assisted vaginal breech delivery after the fetal body and shoulders have emerged, which classic maneuver safely flexes and delivers the AFTERCOMING fetal head?",
+        "The Mauriceau-Smellie-Veit maneuver maintains head flexion using finger pressure on the maxilla/cheekbones alongside gentle traction over the shoulders (plus suprapubic pressure if needed) to protect the fragile cervical spine and brainstem—whereas Lovset's maneuver delivers extended arms.",
+        [
+            ("Mauriceau-Smellie-Veit maneuver", True),
+            ("McRoberts hyperflexion alone", False),
+            ("Brandt-Andrews cord traction", False),
+            ("Credé violent fundal squeezing", False),
+        ],
+    ),
+    (
+        "During vaginal pelvimetry, a midwife measures the diagonal conjugate (lower edge of symphysis pubis to sacral promontory) as 12.5 cm. How is the true obstetric conjugate estimated?",
+        "Subtract 1.5 to 2.0 cm from the diagonal conjugate to estimate the obstetric conjugate—the narrowest true AP inlet diameter through which the fetal head must descend (12.5 - 1.5/2.0 = ~10.5 to 11.0 cm).",
+        [
+            ("Add 3 cm to the diagonal conjugate", False),
+            ("Multiply the diagonal conjugate by 2", False),
+            ("Subtract 1.5 to 2.0 cm from the diagonal conjugate", True),
+            ("Both diameters are always identically equal", False),
+        ],
+    ),
+    (
+        "Which complication cluster specifically threatens a post-term pregnancy lasting beyond 42 completed weeks?",
+        "Ageing placental calcification degrades nutrient and oxygen transfer, producing oligohydramnios (cord compression), meconium-stained liquor/aspiration, macrosomia (if placenta remains vigorous), dysmaturity, and increased stillbirth risk.",
+        [
+            ("Hyperemesis gravidarum exclusively", False),
+            ("Early ectopic implantation", False),
+            ("Severe neural tube defect onset", False),
+            ("Placental insufficiency, oligohydramnios, meconium aspiration, macrosomia, and stillbirth", True),
+        ],
+    ),
+    (
+        "A woman at 12 weeks presents after an unsafe termination attempt with fever 39.2 C, rigors, foul vaginal bleeding, tender uterus, and open cervical os (septic incomplete miscarriage). What is the FIRST priority?",
+        "Sepsis with shock kills rapidly if delayed. Secure IV access, send blood/swab cultures, administer immediate broad-spectrum IV antibiotics and IV crystalloids FIRST to stabilize, then perform prompt uterine evacuation (MVA) to remove the infected retained tissue.",
+        [
+            ("Send home with oral paracetamol only", False),
+            ("Start broad-spectrum IV antibiotics and IV fluids promptly, then expedite uterine evacuation (MVA)", True),
+            ("Withhold antibiotics until fever drops on its own", False),
+            ("Pack the vagina tightly and wait 1 week", False),
+        ],
+    ),
+    (
+        "Under updated WHO/GHS Primary PPH bundle guidelines (supported by the WOMAN trial), what is the correct dose and timing for IV tranexamic acid (TXA) alongside uterotonics?",
+        "Administer 1 g (100 mg/mL) IV tranexamic acid slowly over 10 minutes as soon as possible and strictly within 3 hours of delivery; repeat a second 1 g dose if bleeding continues past 30 minutes or restarts within 24 hours.",
+        [
+            ("1 g IV slowly over 10 minutes within 3 hours of birth (may repeat once if bleeding persists)", True),
+            ("10 g IV rapid push 48 hours after birth", False),
+            ("250 mg orally only after blood transfusion finishes", False),
+            ("Contraindicated in all vaginal deliveries", False),
+        ],
+    ),
+    (
+        "A postpartum mother bleeding heavily has HR 122 bpm and systolic BP 96 mmHg. Calculate her obstetric Shock Index (SI) and interpret it.",
+        "Shock Index = HR / SBP = 122 / 96 = 1.27. Normal obstetric SI is 0.7 to <0.9. Values >=0.9 strongly warn of significant hypovolaemia/occult shock (and >=1.4 flags urgent transfusion/resuscitation threshold) BEFORE SBP plummets below 90 mmHg.",
+        [
+            ("0.79 — reassuring normal finding", False),
+            ("0.45 — mild dehydration only", False),
+            ("1.27 — abnormal (>=0.9), warning of significant obstetric haemorrhage and shock", True),
+            ("2.10 — normal postpartum tachycardia", False),
+        ],
+    ),
+    (
+        "A healthy woman who gave birth 3 weeks ago and is exclusively breastfeeding asks for Combined Oral Contraceptive pills (COCs). Why should the midwife recommend an alternative method?",
+        "Oestrogen in COCs increases postpartum thromboembolism (VTE) risk sharply and suppresses breastmilk production. Offer progestin-only pills (POPs), implants, DMPA (after 6 wks), IUD, or barrier condoms instead.",
+        [
+            ("They guarantee zero protection against pregnancy", False),
+            ("Oestrogen raises VTE risk and reduces breastmilk supply; offer progestin-only or non-hormonal options", True),
+            ("They cure postpartum anaemia instantly", False),
+            ("Contraception is unsafe for 2 full years postpartum", False),
+        ],
+    ),
+    (
+        "A preterm 32-week neonate exhibits nasal flaring, loud expiratory grunting, marked intercostal retractions, and RR 70/min within 2 hours of birth. What physiological problem causes the grunting sound?",
+        "Expiratory grunting is the infant's instinctive attempt to close the glottis partially during exhalation, generating intrinsic Positive End-Expiratory Pressure (PEEP) to stop surfactant-deficient alveoli from collapsing completely (atelectasis).",
+        [
+            ("Normal joyful newborn cooing", False),
+            ("Acute teething discomfort", False),
+            ("Mild hunger hiccups", False),
+            ("Closing the glottis to keep alveoli open (intrinsic PEEP) in respiratory distress/RDS", True),
+        ],
+    ),
+    (
+        "While caring for a term newborn receiving continuous phototherapy for hyperbilirubinaemia, which nursing intervention is ESSENTIAL?",
+        "Always shield both eyes with opaque eye patches (removed briefly during feeds for bonding/checks) to prevent retinal phototoxicity, avoid oily lotions (burn risk), monitor temperature/hydration, turn every 2 hours, and continue frequent breastfeeding to flush bilirubin in stool.",
+        [
+            ("Apply opaque eye shields, avoid oily lotions, monitor hydration/temp, reposition q2h, and keep breastfeeding", True),
+            ("Coat skin generously with thick palm oil under bright lamps", False),
+            ("Stop breastfeeding completely and leave eyes uncovered", False),
+            ("Keep baby wrapped heavily under wool blankets over the skin", False),
+        ],
+    ),
+    (
+        "An antenatal booking rapid syphilis test (RPR/treponemal test) comes back reactive in a 22-week pregnant woman. Which FIRST-line antibiotic prevents congenital syphilis and stillbirth?",
+        "IM benzathine penicillin G is the gold-standard treatment that crosses the placenta effectively to cure both mother and fetus—always counsel partner testing/treatment and avoid tetracyclines/doxycycline in pregnancy.",
+        [
+            ("Oral doxycycline for 14 days", False),
+            ("No treatment until baby turns 6 months", False),
+            ("IM benzathine penicillin G (plus partner treatment)", True),
+            ("Topical hydrocortisone cream", False),
+        ],
+    ),
+    (
+        "Four days postpartum, a mother stops sleeping completely, speaks rapidly with bizarre paranoia, and hears voices commanding her to throw her baby out the window. What diagnosis requires IMMEDIATE psychiatric emergency care?",
+        "Postpartum psychosis typically strikes abruptly in the first 1 to 2 weeks postpartum with hallucinations, delusions, mania, and acute infanticide/suicide risk. NEVER leave the mother unsupervised with the baby; initiate urgent psychiatric admission and stabilization.",
+        [
+            ("Mild transient baby blues", False),
+            ("Simple postpartum fatigue", False),
+            ("Normal lactational mood fluctuation", False),
+            ("Postpartum psychosis — immediate safety supervision and emergency psychiatric referral", True),
+        ],
+    ),
+    (
+        "A midwife examines a newborn's head 12 hours after a vacuum-assisted delivery and finds a firm fluid swelling on the right parietal bone that DOES NOT cross the sagittal suture line. How is this distinguished from caput succedaneum?",
+        "Cephalohematoma is subperiosteal bleeding bounded strictly by suture lines (often appears hours after birth, resolves slowly over weeks, and raises risk of neonatal jaundice as blood breaks down). Caput succedaneum is superficial oedema crossing suture lines.",
+        [
+            ("Caput succedaneum — crosses sutures and needs incision", False),
+            ("Cephalohematoma — subperiosteal bleed confined within suture lines; monitor closely for jaundice", True),
+            ("Depressed skull fracture — massage firmly flat", False),
+            ("Spina bifida cystica", False),
+        ],
+    ),
+    (
+        "The moment membranes rupture during labour, a woman experiences sudden bright-red painless bleeding accompanied by immediate acute fetal bradycardia (70 bpm) while maternal BP remains normal (118/74 mmHg). What rare emergency is likely?",
+        "Ruptured vasa praevia tears unprotected fetal umbilical vessels crossing the cervical os—the blood loss is FETAL (tiny circulating volume!), explaining sudden fetal distress/bradycardia while maternal haemodynamics appear normal. Requires immediate emergency CS and neonatal resuscitation.",
+        [
+            ("Ruptured vasa praevia (acute fetal haemorrhage — immediate emergency CS)", True),
+            ("Normal bloody show", False),
+            ("Placental abruption exclusively", False),
+            ("Mild cervical polyp bleeding", False),
+        ],
+    ),
+    (
+        "A primigravida with Type III Female Genital Mutilation (infibulation) enters active second-stage labour with tight scarred labial tissue obstructing crowning. What is the safe clinical management?",
+        "Skilled defibulation (opening the fused anterior scar carefully under local/regional analgesia with aseptic repair of cut edges) allows safe delivery without massive tearing, fistulae, or fetal hypoxia. Never re-infibulate postpartum.",
+        [
+            ("Apply heavy fundal pressure to force delivery through scar tissue", False),
+            ("Leave obstructed completely for 24 hours", False),
+            ("Perform careful defibulation under analgesia and counsel never to re-infibulate", True),
+            ("Discharge home to deliver unassisted", False),
+        ],
+    ),
+    (
+        "Under WHO/GHS Comprehensive Post-Abortion Care standards, why is Manual Vacuum Aspiration (MVA) preferred over sharp metal curettage (D&C) for first-trimester incomplete miscarriage?",
+        "MVA uses gentle handheld suction rather than sharp scraping, dramatically lowering rates of uterine perforation, cervical trauma, blood loss, and infection while requiring less anaesthesia and operating safely at district facilities.",
+        [
+            ("MVA guarantees mandatory general anaesthesia every time", False),
+            ("MVA carries 10 times higher perforation risk", False),
+            ("MVA is restricted solely to third-trimester deliveries", False),
+            ("MVA has lower perforation, bleeding, and infection risks with minimal anaesthesia needs", True),
+        ],
+    ),
+    (
+        "When assessing healing of a postpartum episiotomy incision using the REEDA scale, what do the letters stand for?",
+        "REEDA systematically documents perineal healing and detects early breakdown/infection: Redness, Edema, Ecchymosis (bruising), Discharge, and Approximation (wound edges cleanly closed).",
+        [
+            ("Respiration, Energy, Edema, Diet, Apgar", False),
+            ("Redness, Edema, Ecchymosis, Discharge, Approximation", True),
+            ("Rupture, Erythema, Effacement, Dilatation, Assessment", False),
+            ("Reflexes, Elasticity, Enzymes, Drugs, Anaemia", False),
+        ],
+    ),
+    (
+        "What daily dose of oral folic acid is recommended preconceptionally and through the first 12 weeks for a low-risk Ghanaian woman to prevent neural tube defects?",
+        "Standard primary prophylaxis is 400 mcg (0.4 mg) folic acid daily starting before conception through the end of the first trimester. High-risk women (previous NTD-affected pregnancy or taking certain anticonvulsants) require 4 to 5 mg daily.",
+        [
+            ("400 mcg (0.4 mg) daily (high-risk women require 4–5 mg daily)", True),
+            ("10 mcg once monthly", False),
+            ("50 mg three times daily", False),
+            ("Folic acid is harmful in the first trimester", False),
+        ],
+    ),
+    (
+        "A woman at 31 weeks gestation presents with preterm contractions, fever 38.8 C, maternal tachycardia, fetal tachycardia 176 bpm, and foul amniotic fluid (chorioamnionitis). Why are tocolytics strictly CONTRAINDICATED?",
+        "Suppressing contractions in active intra-amniotic infection traps bacteria inside the uterus, rapidly causing lethal maternal septic shock and fetal demise. Treat with IV broad-spectrum antibiotics and expedite safe delivery.",
+        [
+            ("Because tocolytics cure fever immediately alone", False),
+            ("Because delaying delivery in chorioamnionitis worsens fatal maternal-fetal sepsis", True),
+            ("Because preterm infants prefer infected fluid", False),
+            ("Because tocolytics are given only after 42 weeks", False),
+        ],
+    ),
+    (
+        "Why does untreated hypothermia (<36.5 C) in a newborn rapidly trigger hypoglycaemia and metabolic acidosis?",
+        "Cold stress drives norepinephrine release to metabolize brown adipose tissue for heat (non-shivering thermogenesis), rapidly consuming glucose and oxygen stores—generating hypoxia, anaerobic lactic acidosis, and depleted surfactant.",
+        [
+            ("Cold air strengthens lung surfactant permanently", False),
+            ("Shivering increases blood glucose production steadily", False),
+            ("Brown fat metabolism burns excess glucose and oxygen, provoking hypoglycaemia and acidosis", True),
+            ("Newborns cannot suffer metabolic stress from cold", False),
+        ],
+    ),
+    (
+        "A mother with a documented history of severe brittle ASTHMA suffers refractory uterine atony postpartum despite oxytocin. Which uterotonic drug is strictly CONTRAINDICATED in her care?",
+        "Carboprost (15-methyl prostaglandin F2-alpha) induces potent smooth-muscle bronchospasm and can trigger lethal status asthmaticus. Use misoprostol, tranexamic acid, bimanual compression, balloon tamponade, or ergometrine (only if normotensive) instead.",
+        [
+            ("Oral/sublingual misoprostol", False),
+            ("Tranexamic acid 1 g IV", False),
+            ("Oxytocin 10 IU IM", False),
+            ("Carboprost (prostaglandin F2-alpha)", True),
+        ],
+    ),
+    (
+        "For a vigorous term newborn who cries immediately and does NOT require urgent resuscitation, what benefit supports delayed cord clamping (1 to 3 minutes after birth)?",
+        "Waiting 1 to 3 minutes before clamping transfers valuable placental blood rich in red cells and iron, raising neonatal haematocrit and iron stores through infancy without elevating maternal PPH rates.",
+        [
+            ("Increases risk of maternal uterine rupture", False),
+            ("Prevents skin-to-skin warmth", False),
+            ("Boosts newborn iron stores and reduces early infant anaemia without raising PPH risk", True),
+            ("Lowers APGAR scores permanently", False),
+        ],
+    ),
+])

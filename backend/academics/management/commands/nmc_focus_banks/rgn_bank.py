@@ -503,3 +503,256 @@ QUESTIONS.extend([
         ],
     ),
 ])
+
+QUESTIONS.extend([
+    (
+        "A head-injury patient opens his eyes only to painful pressure (E2), makes incomprehensible moaning sounds (V2), and withdraws his arm from pain (M4). What is his Glasgow Coma Scale (GCS) score and priority airway action?",
+        "GCS = E2 + V2 + M4 = 8/15. A GCS of 8 or lower indicates severe brain injury with loss of protective airway reflexes ('GCS 8, intubate')—protect the cervical spine and prepare urgently for endotracheal intubation and airway support.",
+        [
+            ("GCS 10/15: observe hourly on a general ward", False),
+            ("GCS 8/15: severe injury requiring urgent airway protection/intubation preparation", True),
+            ("GCS 6/15: discharge home with oral paracetamol", False),
+            ("GCS 12/15: place completely flat with no monitoring", False),
+        ],
+    ),
+    (
+        "A doctor prescribes 750 mg IV cefuroxime. The vial contains 1.5 g of cefuroxime reconstituted to a total volume of 15 mL. How many millilitres should the nurse draw up?",
+        "Convert 1.5 g to 1,500 mg. Dose formula: (750 mg / 1,500 mg) x 15 mL = 0.5 x 15 mL = 7.5 mL.",
+        [
+            ("3.75 mL", False),
+            ("15 mL", False),
+            ("7.5 mL", True),
+            ("5.0 mL", False),
+        ],
+    ),
+    (
+        "An arterial blood gas from a patient with severe sepsis shows pH 7.22, PaCO2 40 mmHg, and HCO3- 16 mmol/L. How is this acid-base disorder interpreted?",
+        "Low pH (<7.35) denotes acidaemia. Because HCO3- is low (<22 mmol/L) while PaCO2 remains within normal range (35–45 mmHg), this is uncompensated metabolic acidosis—commonly driven by lactic acidosis, DKA, or kidney failure.",
+        [
+            ("Uncompensated metabolic acidosis", True),
+            ("Uncompensated respiratory acidosis", False),
+            ("Fully compensated metabolic alkalosis", False),
+            ("Uncompensated respiratory alkalosis", False),
+        ],
+    ),
+    (
+        "During an ambulatory peritoneal dialysis exchange, the patient notices the drained effluent bag is suddenly cloudy and reports mild diffuse abdominal cramps. What is the nurse's FIRST priority?",
+        "Cloudy peritoneal dialysate is the cardinal early sign of peritonitis—the most common serious complication of peritoneal dialysis. Obtain a sterile effluent sample for cell count/Gram stain/culture, notify the nephrologist immediately, and anticipate intraperitoneal antibiotics.",
+        [
+            ("Discard the cloudy bag immediately and tell the patient to ignore it", False),
+            ("Warm the next dialysis bag in boiling water", False),
+            ("Stop all future fluid exchanges permanently without medical review", False),
+            ("Collect a sterile sample for culture, notify the nephrologist promptly, and prepare intraperitoneal antibiotics", True),
+        ],
+    ),
+    (
+        "Which bedside safety rule MUST be posted above the bed of a chronic kidney disease patient who has a mature arteriovenous (AV) fistula in the left forearm?",
+        "Compression or venipuncture can thrombose or rupture the life-sustaining dialysis fistula. Never measure blood pressure, draw blood, or insert IV cannulas in the fistula arm; assess patency daily by feeling for a buzzing thrill and listening for a rushing bruit.",
+        [
+            ("Perform routine blood draws exclusively from the fistula vein", False),
+            ("No BP cuffs, IV lines, or venipuncture on the left arm; check thrill and bruit daily", True),
+            ("Wrap tight elastic bandages firmly around the fistula overnight", False),
+            ("Sleep directly on the left arm to maintain compression", False),
+        ],
+    ),
+    (
+        "A nurse accidentally sustains a hollow-bore needle-stick injury from a patient with unknown HIV status. What is the CORRECT immediate sequence for Post-Exposure Prophylaxis (PEP)?",
+        "Wash the puncture gently with soap and running water immediately—never squeeze harshly or scrub with bleach. Report at once to the IPC/PEP focal person for baseline testing and start antiretroviral PEP ideally within 1 to 2 hours (maximum 72 hours) for 28 days.",
+        [
+            ("Wash gently with soap and running water, report immediately, and initiate PEP within 72 hours (ideally <2 hrs)", True),
+            ("Squeeze forcefully until pale, soak in pure bleach, and report next month", False),
+            ("Wait 2 weeks for HIV symptoms before seeking medical review", False),
+            ("Start PEP for only 3 days after washing with dry tissue", False),
+        ],
+    ),
+    (
+        "Two days after severe closed head trauma, a patient passes 8 litres of pale dilute urine daily (specific gravity 1.002) with intense thirst and serum sodium climbing to 156 mmol/L. Which condition fits best?",
+        "Deficiency of antidiuretic hormone (ADH) after pituitary/brain trauma causes central Diabetes Insipidus—excessive dilute polyuria driving hypernatraemia and dehydration. Monitor hourly I/O, serum sodium, and daily weights while preparing desmopressin and careful hypotonic fluid replacement.",
+        [
+            ("Syndrome of Inappropriate ADH (SIADH)", False),
+            ("Acute oliguric renal failure", False),
+            ("Central Diabetes Insipidus", True),
+            ("Type 2 diabetes mellitus exclusively", False),
+        ],
+    ),
+    (
+        "A patient with untreated Graves' disease admitted with pneumonia develops fever 39.8 C, HR 158 bpm, severe agitation, and profuse vomiting (thyroid storm). Which antipyretic is strictly AVOIDED?",
+        "Aspirin (salicylates) displaces thyroid hormone (T4) from serum binding proteins, sharply spiking free circulating hormone and worsening fatal thyroid storm. Use paracetamol and physical cooling alongside beta-blockers and antithyroid therapy.",
+        [
+            ("Oral/IV paracetamol", False),
+            ("Tepid sponging and cooling blankets", False),
+            ("Prescribed propranolol", False),
+            ("Aspirin (salicylates)", True),
+        ],
+    ),
+    (
+        "A patient taking high-dose oral prednisolone for 2 years abruptly stops her tablets and arrives confused, vomiting, BP 70/42 mmHg, with hyponatraemia, hyperkalaemia, and hypoglycaemia. What emergency is occurring?",
+        "Sudden withdrawal of chronic steroids suppresses the HPA axis, causing acute adrenal (Addisonian) crisis. Immediate IV hydrocortisone, rapid isotonic 0.9% Normal Saline resuscitation, and IV dextrose correction prevent lethal cardiovascular collapse.",
+        [
+            ("Thyroid storm", False),
+            ("Acute Addisonian (adrenal) crisis requiring IV hydrocortisone, Normal Saline, and dextrose", True),
+            ("Cushing's syndrome from excess cortisol", False),
+            ("Chronic stable hypothyroidism", False),
+        ],
+    ),
+    (
+        "A 62-year-old woman presents with sudden agonizing right eye pain, blurred vision with rainbow halos around lamps, nausea, a fixed mid-dilated pupil, and a rock-hard eyeball. What ophthalmic emergency is suspected?",
+        "Acute angle-closure glaucoma rapidly causes irreversible optic nerve blindness within hours. Notify ophthalmology urgently to lower intraocular pressure (acetazolamide, timolol, pilocarpine); strictly avoid anticholinergic/mydriatic drops like atropine.",
+        [
+            ("Acute angle-closure glaucoma (avoid mydriatic drops and refer urgently)", True),
+            ("Simple allergic conjunctivitis requiring warm tea bags", False),
+            ("Mild dry-eye syndrome treated with atropine drops", False),
+            ("Routine presbyopia reading blur", False),
+        ],
+    ),
+    (
+        "A patient reports a sudden painless dark 'curtain' descending across his left visual field preceded by bright flashes of light and dozens of new black floaters. What is the priority nursing action?",
+        "Flashes, new floaters, and a painless curtain shadow are classic signs of acute retinal detachment. Protect visual rest, prevent straining/Valsalva, keep positioning as directed by the ophthalmologist, and escalate immediately for urgent surgical repair.",
+        [
+            ("Irrigate the eye forcefully with soapy water", False),
+            ("Encourage vigorous eye rubbing and heavy lifting", False),
+            ("Treat as suspected retinal detachment: avoid straining and expedite urgent ophthalmology care", True),
+            ("Schedule a routine optometry check in 6 months", False),
+        ],
+    ),
+    (
+        "A teenager arrives 3 hours after intentionally swallowing 24 tablets of 500 mg paracetamol (12 g total). Which specific antidote prevents fulminant hepatic necrosis?",
+        "N-acetylcysteine (NAC) restores hepatic glutathione reserves to neutralize the toxic paracetamol metabolite NAPQI—most effective when started within 8 hours of ingestion guided by timed serum paracetamol levels.",
+        [
+            ("Flumazenil", False),
+            ("Naloxone", False),
+            ("Protamine sulfate", False),
+            ("N-acetylcysteine (NAC)", True),
+        ],
+    ),
+    (
+        "During an acute Sickle Cell vaso-occlusive pain crisis, which bedside measure is CONTRAINDICATED because it worsens sickling and severe pain?",
+        "Cold compresses/ice packs induce local vasoconstriction, slowing capillary flow and triggering further red-cell sickling. Use warm compresses, aggressive hydration, scheduled adequate analgesia (avoiding pethidine/meperidine), and oxygen if hypoxic.",
+        [
+            ("Applying ice packs directly over painful joints", False),
+            ("Wait—applying ice packs IS contraindicated; maintain warmth, hydration, and scheduled analgesia", True),
+            ("Encouraging oral and IV hydration", False),
+            ("Monitoring SpO2 and giving oxygen if hypoxic", False),
+        ],
+    ),
+    (
+        "An unvaccinated labourer with a deep rusty nail puncture wound develops severe jaw stiffness (trismus), arched back spasms (opisthotonus), and risus sardonicus. Which environmental measure helps prevent lethal laryngospasm?",
+        "In tetanus, even slight noise, bright light, or sudden touch triggers exhausting generalized spasms and asphyxia. Nurse the patient in a quiet, dark, low-stimulation room with emergency airway/suction ready while giving TIG, metronidazole, muscle relaxants, and wound care.",
+        [
+            ("Bright flashing lights and loud frequent clapping checks", False),
+            ("A dark, quiet, low-stimulation room with airway/suction ready at bedside", True),
+            ("Daily icy shower baths to toughen muscles", False),
+            ("Routine unassisted oral feeding during spasms", False),
+        ],
+    ),
+    (
+        "Near the end of a rapid 2-unit packed red cell transfusion, an elderly heart-failure patient develops worsening dyspnoea, BP 184/106 mmHg, jugular venous distension, and diffuse crackles. What reaction is occurring?",
+        "Transfusion-Associated Circulatory Overload (TACO) presents with acute fluid overload and hypertension (unlike TRALI, which typically shows hypotension and non-cardiogenic oedema). Stop/pause the transfusion, sit upright, give high-flow O2, and prepare IV furosemide.",
+        [
+            ("Acute anaphylactic reaction", False),
+            ("Delayed haemolytic reaction", False),
+            ("Transfusion-Associated Circulatory Overload (TACO)", True),
+            ("Cold-agglutinin disease", False),
+        ],
+    ),
+    (
+        "Ten days after starting cotrimoxazole, a patient develops fever, painful oral/genital ulcerations, red eyes, and blistering sheets of skin peeling off on gentle rubbing (positive Nikolsky sign). What is the FIRST priority?",
+        "Stevens-Johnson Syndrome / Toxic Epidermal Necrolysis (SJS/TEN) is a life-threatening mucocutaneous drug reaction. Stop the suspected drug immediately and manage like a major burn—strict IPC, fluid/electrolyte replacement, sterile non-adherent dressings, analgesia, and ophthalmic protection.",
+        [
+            ("Rechallenge with a double dose of cotrimoxazole tomorrow", False),
+            ("Pop blisters roughly with dry cotton swabs", False),
+            ("Wrap tightly in adhesive plastic tape", False),
+            ("Stop the offending drug immediately and initiate burn-style fluid, skin, eye, and IPC care", True),
+        ],
+    ),
+    (
+        "A 4-year-old boy arrives with abrupt high fever, muffled voice, drooling saliva, tripod sitting posture, and soft stridor (suspected acute epiglottitis). Which action is strictly FORBIDDEN?",
+        "Inserting a tongue depressor, throat swab, or harsh oral exam can trigger instant total laryngospasm and fatal airway obstruction. Keep the child calm on the caregiver's lap, give blow-by oxygen if tolerated, and summon anaesthesia/ENT urgently for controlled intubation.",
+        [
+            ("Keeping the child calm upright in the caregiver's lap", False),
+            ("Examining the throat vigorously with a wooden tongue depressor", True),
+            ("Alerting anaesthesia/ENT immediately for controlled airway securing", False),
+            ("Monitoring oxygen saturation continuously", False),
+        ],
+    ),
+    (
+        "A trapped room-fire survivor arrives awake with facial burns, singed nasal hairs, black soot in sputum, and a hoarse voice. What is the HIGHEST immediate priority?",
+        "Facial burns, singed vibrissae, soot, and hoarseness signal inhalation thermal airway injury—rapid mucosal swelling can completely occlude the larynx within minutes. Prepare for early prophylactic endotracheal intubation and give 100% humidified oxygen.",
+        [
+            ("Prepare early prophylactic endotracheal intubation and administer 100% oxygen", True),
+            ("Apply antibiotic cream over facial burns first and observe tomorrow", False),
+            ("Give oral cold water to soothe the hoarse voice", False),
+            ("Keep supine with zero oxygen until SpO2 hits 75%", False),
+        ],
+    ),
+    (
+        "Six hours after transurethral resection of the prostate (TURP), continuous bladder irrigation (CBI) stops draining, the outflow turns bright red with clots, and the patient complains of intense lower abdominal spasms. What should the nurse do?",
+        "Clot obstruction causes painful bladder distension and stretches the prostatic capsule causing severe bleeding. Check tubing for kinks first, notify the surgeon, and perform gentle sterile manual irrigation per protocol—while watching for TUR syndrome (hyponatraemia, confusion).",
+        [
+            ("Turn the irrigation inflow wide open into the blocked bladder", False),
+            ("Remove the three-way catheter independently immediately", False),
+            ("Check for kinks, notify the surgeon, and prepare gentle sterile manual clot irrigation", True),
+            ("Give heavy oral sedatives and leave untouched overnight", False),
+        ],
+    ),
+    (
+        "Following a high-level cervical spine injury (C5), a trauma patient has BP 76/44 mmHg, warm dry pink extremities, and heart rate 46 bpm. Which shock type explains these vital signs?",
+        "Neurogenic shock destroys sympathetic vasoconstrictor and cardioaccelerator outflow, creating hypotension with WARM dry skin and paradoxical BRADYCARDIA—unlike hypovolaemic shock, which presents with cold clammy skin and tachycardia.",
+        [
+            ("Hypovolaemic haemorrhagic shock", False),
+            ("Septic warm shock exclusively", False),
+            ("Anaphylactic shock", False),
+            ("Neurogenic shock (loss of sympathetic tone)", True),
+        ],
+    ),
+    (
+        "Using the adult Wallace Rule of Nines, what is the estimated Total Body Surface Area (TBSA) burned if a patient sustains partial-thickness burns to the entire anterior trunk, entire left arm, and anterior surface of the right leg?",
+        "Anterior trunk = 18%; entire left arm = 9%; anterior right leg = 9%. Total TBSA = 18% + 9% + 9% = 36%.",
+        [
+            ("27%", False),
+            ("36%", True),
+            ("45%", False),
+            ("18%", False),
+        ],
+    ),
+    (
+        "During a mass-casualty bus crash START triage, an unresponsive victim is NOT breathing initially; after a simple jaw-thrust airway manoeuvre, the patient begins breathing spontaneously at 16/min. Which triage tag colour applies?",
+        "Under START triage, if an initially apnoeic casualty resumes breathing after repositioning the airway, tag RED (Immediate)—requiring life-saving intervention now. Only victims who remain apnoeic after airway opening are tagged BLACK (Expectant/Deceased).",
+        [
+            ("RED (Immediate priority)", True),
+            ("BLACK (Deceased/Expectant)", False),
+            ("GREEN (Walking wounded/Minor)", False),
+            ("YELLOW (Delayed stable)", False),
+        ],
+    ),
+    (
+        "A farmer in northern Ghana bitten by a carpet viper (Echis ocellatus) 6 hours ago arrives oozing blood from his gums and IV site; his blood fails to clot after 20 minutes in a clean dry glass tube (20WBCT). What is the definitive treatment?",
+        "A non-clotting 20-Minute Whole Blood Clotting Test (20WBCT) confirms systemic venom-induced consumption coagulopathy. Administer appropriate antivenom (effective against Echis ocellatus) immediately alongside resuscitation, airway readiness for anaphylaxis, and tetanus prophylaxis.",
+        [
+            ("Discharge home with oral paracetamol and cold compresses", False),
+            ("Infuse IV heparin immediately", False),
+            ("Apply a tight rope tourniquet above the knee", False),
+            ("Administer appropriate IV antivenom immediately with resuscitation and anaphylaxis readiness", True),
+        ],
+    ),
+    (
+        "Which positioning and instruction best prepare a patient safely for a bedside diagnostic thoracentesis?",
+        "Sitting upright leaning forward over a pillow on a bedside table spreads posterior intercostal spaces cleanly for needle access. Instruct the patient NOT to move, cough, or breathe deeply suddenly during insertion to minimize pneumothorax or lung laceration.",
+        [
+            ("Flat supine with knees locked straight while coughing deeply", False),
+            ("Prone face-down over the foot of the bed", False),
+            ("Sitting upright leaning forward over a padded bedside table; stay still and avoid coughing", True),
+            ("Side-lying on the affected side holding breath for 3 minutes", False),
+        ],
+    ),
+    (
+        "A patient collapses suddenly on the ward and the cardiac monitor displays chaotic, disorganized irregular wavy oscillations (Ventricular Fibrillation) with NO palpable carotid pulse. What is the FIRST electrical intervention?",
+        "Pulseless VT and VF are shockable cardiac-arrest rhythms requiring immediate high-quality CPR and UNSYNCHRONIZED defibrillation as soon as pads are applied (plus IV epinephrine per ACLS cycle). Synchronized cardioversion fails in VF because there are no discrete R waves.",
+        [
+            ("Immediate CPR and unsynchronized defibrillation", True),
+            ("Synchronized cardioversion at 20 Joules", False),
+            ("IV atropine 0.6 mg stat alone", False),
+            ("Waiting 5 minutes for a formal 12-lead ECG printout", False),
+        ],
+    ),
+])
