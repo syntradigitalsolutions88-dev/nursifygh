@@ -1052,7 +1052,7 @@ class AdminCommissionsOverviewView(APIView):
             "created_at": g.created_at.isoformat() if g.created_at else None,
         } for g in GiftPassCode.objects.select_related("created_by", "redeemed_by").order_by("-created_at")[:150]]
 
-        return Response({
+        payload = {
             "generated_at": now.isoformat(),
             "users": user_rows,
             "trashed_users": trashed_user_rows,
@@ -1066,7 +1066,9 @@ class AdminCommissionsOverviewView(APIView):
             },
             "ambassadors": ambassador_rows, "referrals": referral_ledger, "payments": payment_rows,
             "squad_inviters": squad_inviters, "gift_passes": gift_passes,
-        })
+        }
+        cache.set(cache_key, payload, timeout=60)
+        return Response(payload)
 
 
 
@@ -1795,7 +1797,7 @@ class AdminNotificationsOverviewView(APIView):
             for n in recent_personal
         ]
 
-        payload = {
+        return Response({
             "summary": {
                 "total_broadcasts": BroadcastNotification.objects.count(),
                 "live_broadcasts": BroadcastNotification.objects.filter(
