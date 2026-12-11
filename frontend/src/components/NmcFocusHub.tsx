@@ -341,6 +341,20 @@ export default function NmcFocusHub({ courses }: { courses: Course[] }) {
   const topics = HIGH_YIELD_BY_CADRE[selectedCadre] || HIGH_YIELD_BY_CADRE.GENERAL
   const readyCourses = useMemo(() => courses.filter((c) => c.question_count > 0), [courses])
 
+  const focusCodeByCadre: Record<string, string> = {
+    GENERAL: "NMC-300",
+    MIDWIFERY: "NMC-300-M",
+    PSYCHIATRIC: "NMC-300-P",
+    COMMUNITY: "NMC-300-C",
+    NAC: "NMC-300-NAC",
+    NAP: "NMC-300-NAP",
+  }
+
+  const focusDrillCourse =
+    readyCourses.find((c) => c.code === focusCodeByCadre[selectedCadre]) ||
+    readyCourses.find((c) => c.category === "N&MC Focus" && c.program === selectedCadre) ||
+    readyCourses.find((c) => c.category === "N&MC Focus")
+
   function findCourseForTopic(topic: HighYieldTopic): Course | undefined {
     if (readyCourses.length === 0) return undefined
     const byKeyword = readyCourses.find((c) => {
@@ -352,10 +366,10 @@ export default function NmcFocusHub({ courses }: { courses: Course[] }) {
     const byCat = readyCourses.find((c) => topic.preferredCategories.includes(c.category))
     if (byCat) return byCat
 
-    return readyCourses[0]
+    return focusDrillCourse || readyCourses[0]
   }
 
-  const rapidMcqCourse = readyCourses[0]
+  const rapidMcqCourse = focusDrillCourse || readyCourses[0]
   const isLevel300 = user?.level === 300
 
   return (

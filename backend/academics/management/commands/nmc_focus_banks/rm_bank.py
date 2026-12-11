@@ -250,3 +250,256 @@ QUESTIONS = [
         ],
     ),
 ]
+
+QUESTIONS.extend([
+    (
+        "A woman with regular 28-day menstrual cycles reports her Last Menstrual Period (LMP) started on March 15, 2026. Using Naegele's Rule, what is her Estimated Date of Delivery (EDD)?",
+        "Naegele's Rule adds 7 days to the first day of the LMP and subtracts 3 months (or adds 9 months): March 15 + 7 days = March 22; minus 3 months = December 22, 2026.",
+        [
+            ("December 8, 2026", False),
+            ("December 22, 2026", True),
+            ("November 22, 2026", False),
+            ("January 15, 2027", False),
+        ],
+    ),
+    (
+        "During routine antenatal palpation of a healthy singleton pregnancy, the uterine fundus sits cleanly at the level of the mother's UMBILICUS. Approximately what gestational age does this landmark indicate?",
+        "Standard abdominal landmarks: ~12 weeks just palpable above symphysis pubis, ~16 weeks midway between symphysis and umbilicus, ~20 weeks at the umbilicus, and ~36 weeks near the xiphisternum.",
+        [
+            ("20 weeks gestation", True),
+            ("12 weeks gestation", False),
+            ("30 weeks gestation", False),
+            ("36 weeks gestation", False),
+        ],
+    ),
+    (
+        "Which Leopold's maneuver specifically locates the smooth, firm curve of the fetal BACK so the midwife knows the exact spot to place a Pinard fetoscope?",
+        "The second Leopold's maneuver palpates along both lateral sides of the uterus—one hand stabilizes while the other identifies the smooth convex fetal back versus irregular knobs of small parts (limbs).",
+        [
+            ("First maneuver (fundal grip)", False),
+            ("Third maneuver (Pawlik's grip)", False),
+            ("Second maneuver (umbilical/lateral grip)", True),
+            ("Fourth maneuver (pelvic grip)", False),
+        ],
+    ),
+    (
+        "During active labour monitoring, the midwife detects repeated LATE decelerations on the fetal heart trace (starting after contraction onset and returning to baseline after the contraction ends). What is the FIRST response?",
+        "Late decelerations signify uteroplacental insufficiency and fetal hypoxia. Immediately turn the mother to her left lateral side, discontinue any oxytocin infusion, give IV fluid bolus and supplemental oxygen, and summon the obstetrician urgently.",
+        [
+            ("Increase oxytocin infusion rate to shorten labour", False),
+            ("Leave the mother flat supine and recheck in 1 hour", False),
+            ("Encourage forceful pushing at 5 cm dilatation", False),
+            ("Stop oxytocin, position mother left lateral, give oxygen/IV fluids, and escalate urgently", True),
+        ],
+    ),
+    (
+        "Sudden abrupt V-shaped drops in fetal heart rate occurring unpredictably during contractions (variable decelerations) typically indicate:",
+        "Variable decelerations reflect transient umbilical cord compression. Change maternal position (side-to-side or knee-chest), stop oxytocin, inspect for overt cord prolapse, and notify the medical team if persistent.",
+        [
+            ("Umbilical cord compression", True),
+            ("Normal benign fetal sleep cycle", False),
+            ("Maternal iron deficiency anaemia", False),
+            ("Healthy fetal breathing movements", False),
+        ],
+    ),
+    (
+        "A 33-week pre-eclamptic woman has sustained severe hypertension of 178/118 mmHg on two checks 15 minutes apart. Which antihypertensive class is standard FIRST-line in Ghana STG to prevent maternal stroke?",
+        "Urgent BP reduction (target ~140–150/90–100 mmHg, never plummeting precipitously) uses IV hydralazine, IV labetalol, or immediate-release oral nifedipine while monitoring fetal heart rate closely.",
+        [
+            ("Oral enalapril (ACE inhibitor)", False),
+            ("IV hydralazine (or IV labetalol / oral nifedipine)", True),
+            ("High-dose oral furosemide bolus", False),
+            ("Subcutaneous epinephrine", False),
+        ],
+    ),
+    (
+        "A severe pre-eclamptic patient develops persistent right upper quadrant/epigastric pain, dark tea-coloured urine, LDH spike, AST 240 U/L, and platelets 48 x 10^9/L. What syndrome is diagnosed?",
+        "HELLP syndrome stands for Haemolysis, Elevated Liver enzymes, and Low Platelets—a life-threatening variant of severe pre-eclampsia carrying high risks of hepatic rupture, DIC, and eclampsia requiring urgent stabilization and expedited delivery.",
+        [
+            ("Gestational cholestasis only", False),
+            ("Normal heartburn of pregnancy", False),
+            ("HELLP syndrome", True),
+            ("Benign physiologic anaemia", False),
+        ],
+    ),
+    (
+        "A 10-week pregnant woman admitted with hyperemesis gravidarum has lost 8% body weight, dry mucous membranes, and 4+ ketonuria. Before starting IV dextrose infusion, which vitamin MUST be given?",
+        "Prolonged vomiting depletes thiamine (Vitamin B1) stores rapidly. Giving IV dextrose before thiamine risks precipitating irreversible Wernicke's encephalopathy.",
+        [
+            ("Vitamin K", False),
+            ("Vitamin D", False),
+            ("Vitamin E", False),
+            ("Thiamine (Vitamin B1)", True),
+        ],
+    ),
+    (
+        "A woman at 11 weeks amenorrhoea presents with dark vaginal bleeding passing clear grape-like vesicles, uterus palpated at 18 weeks size, absent FHR, and markedly elevated beta-hCG. What condition is MOST likely?",
+        "Hydatidiform mole (molar pregnancy) shows uterus larger than dates, grape-like vesicles, 'snowstorm' ultrasound, and high beta-hCG. Requires uterine suction evacuation and serial beta-hCG surveillance (avoiding pregnancy 6–12 months) to exclude choriocarcinoma.",
+        [
+            ("Hydatidiform mole (molar pregnancy)", True),
+            ("Normal twin gestation", False),
+            ("Cervical ectropion", False),
+            ("Late placenta praevia", False),
+        ],
+    ),
+    (
+        "What is the clinical purpose of calculating a Bishop Score before scheduling induction of labour?",
+        "The Bishop score evaluates 5 cervical factors (dilatation, effacement, station, consistency, position) to predict whether the cervix is ripe/favourable for successful vaginal induction (score >=8 favours induction).",
+        [
+            ("Estimating newborn birthweight after delivery", False),
+            ("Assessing cervical readiness/favourability prior to induction of labour", True),
+            ("Diagnosing ectopic pregnancy at 6 weeks", False),
+            ("Scoring neonatal respiratory distress", False),
+        ],
+    ),
+    (
+        "Which uterotonic medication is STRICTLY CONTRAINDICATED in a postpartum mother whose blood pressure is 162/104 mmHg?",
+        "Ergometrine (methylergometrine) produces potent systemic vasoconstriction that can trigger catastrophic hypertensive crisis, intracerebral haemorrhage, or eclampsia. Use oxytocin or misoprostol instead.",
+        [
+            ("Oxytocin 10 IU IM", False),
+            ("Misoprostol 600 mcg orally", False),
+            ("Ergometrine (methylergometrine)", True),
+            ("Ringer's Lactate IV", False),
+        ],
+    ),
+    (
+        "During oxytocin augmentation of labour, a mother develops 7 strong contractions within 10 minutes (tachysystole) and fetal heart rate drops to 98 bpm. What is the midwife's IMMEDIATE action?",
+        "Uterine hyperstimulation compromises placental blood flow and risks uterine rupture and fetal asphyxia. Immediately TURN OFF the oxytocin infusion, turn mother left lateral, administer oxygen and IV fluid bolus, and notify the doctor.",
+        [
+            ("Double the oxytocin rate to finish delivery quickly", False),
+            ("Apply fundal pressure during the next contraction", False),
+            ("Turn the mother flat on her back", False),
+            ("Stop the oxytocin infusion immediately, position left lateral, and alert the doctor", True),
+        ],
+    ),
+    (
+        "Following vigorous traction on the umbilical cord before placental separation, a beefy-red mass protrudes through the introitus, the uterine fundus disappears from the abdomen, and maternal BP plummets to 66/40 mmHg. What happened?",
+        "Acute uterine inversion turns the uterus inside-out causing sudden neurogenic and haemorrhagic shock. Summon emergency theatre help, stop uterotonics, keep placenta attached during urgent manual replacement (Johnson maneuver) under anaesthesia, then restore tone.",
+        [
+            ("Acute uterine inversion requiring immediate resuscitation and manual replacement", True),
+            ("Simple vaginal haematoma", False),
+            ("Normal placental delivery with mild spasm", False),
+            ("Cervical polyp prolapse", False),
+        ],
+    ),
+    (
+        "Which clinical finding MOST reliably differentiates TRUE labour from false (Braxton Hicks) contractions?",
+        "True labour contractions occur at regular shortening intervals, increase in intensity/duration regardless of ambulation or rest, and produce progressive cervical dilatation and effacement.",
+        [
+            ("Irregular discomfort disappearing when walking or resting", False),
+            ("Progressive cervical dilatation and effacement", True),
+            ("Pain strictly confined to the upper abdomen only", False),
+            ("Complete absence of cervical change after 4 hours", False),
+        ],
+    ),
+    (
+        "A mother on postpartum day 9 reports her discharge changed back from pinkish-brown serosa to heavy bright-red bleeding with clots and mild pelvic cramps. What does this signify?",
+        "Normal lochia progresses rubra (days 1–3/4) -> serosa (days 4–10) -> alba (days 10–14+). Returning to heavy bright-red bleeding signals secondary postpartum haemorrhage (often retained placental tissue, endometritis, or subinvolution) needing prompt assessment.",
+        [
+            ("Normal lochia alba transition", False),
+            ("Normal resumption of fertile ovulation", False),
+            ("Secondary PPH suggesting retained products, subinvolution, or infection", True),
+            ("Harmless urinary residue", False),
+        ],
+    ),
+    (
+        "At 1 minute of life, a newborn has HR 128 bpm, loud strong cry, active flexed limbs, sneezes vigorously on stimulation, and pink trunk with bluish hands and feet. What is the APGAR score?",
+        "HR >100 = 2; strong cry = 2; active motion = 2; vigorous reflex sneeze = 2; acrocyanosis (pink body, blue extremities) = 1. Total = 2 + 2 + 2 + 2 + 1 = 9/10.",
+        [
+            ("7/10", False),
+            ("8/10", False),
+            ("10/10", False),
+            ("9/10", True),
+        ],
+    ),
+    (
+        "When assessing newborn adaptation after birth, which clinical rule governs APGAR scoring and neonatal resuscitation?",
+        "Never wait for the 1-minute APGAR score to begin resuscitation! If an infant is apnoeic, gasping, or limp at birth, start Golden Minute drying/stimulation and PPV immediately; APGAR tracks response at 1 and 5 minutes.",
+        [
+            ("Never delay resuscitation waiting for the 1-minute APGAR score", True),
+            ("Delay bag-mask ventilation until 5-minute APGAR drops below 3", False),
+            ("Record APGAR only for Caesarean deliveries", False),
+            ("Assign APGAR 10 whenever heart rate alone exceeds 100 bpm", False),
+        ],
+    ),
+    (
+        "Which set of benefits makes Kangaroo Mother Care (KMC) lifesaving for stable preterm or low-birth-weight infants (<2.0 kg)?",
+        "Continuous upright skin-to-skin contact directly on the caregiver's chest combined with exclusive breastmilk prevents hypothermia and apnoea, reduces infection, stabilizes heart rate, and accelerates weight gain.",
+        [
+            ("Allows cold open-air exposure to toughen immunity", False),
+            ("Prevents hypothermia/apnoea, promotes exclusive breastfeeding, bonding, and healthy weight gain", True),
+            ("Replaces newborn Vitamin K and immunizations", False),
+            ("Eliminates the need for maternal warmth", False),
+        ],
+    ),
+    (
+        "Within the first hour after birth in Ghana, which ophthalmic prophylaxis prevents blinding gonococcal or chlamydial ophthalmia neonatorum?",
+        "Applying 1% tetracycline (or erythromycin) sterile eye ointment once inside the lower conjunctival sac from inner to outer canthus within 1 hour protects newborns exposed during vaginal passage.",
+        [
+            ("Breastmilk drops instilled hourly for 1 week", False),
+            ("Dilute saline rinse once on day 3", False),
+            ("1% tetracycline (or erythromycin) eye ointment within 1 hour of birth", True),
+            ("Alcohol-based antiseptic dabbed on eyelids", False),
+        ],
+    ),
+    (
+        "Why is intramuscular Vitamin K1 (phytomenadione) given routinely into the vastus lateralis shortly after birth?",
+        "Newborns are born with sterile guts lacking Vitamin K-producing bacteria and low placental Vitamin K transfer, leaving them prone to fatal Vitamin K Deficiency Bleeding (Haemorrhagic Disease of the Newborn).",
+        [
+            ("To accelerate umbilical cord falling off within 24 hours", False),
+            ("To treat physiological jaundice directly", False),
+            ("To prevent newborn thrush infections", False),
+            ("To prevent Vitamin K Deficiency Bleeding (Haemorrhagic Disease of the Newborn)", True),
+        ],
+    ),
+    (
+        "A mother is diagnosed with a postpartum Deep Vein Thrombosis (DVT) on day 3 after Caesarean section. Which nursing statement about breastfeeding during heparin/LMWH therapy is ACCURATE?",
+        "Unfractionated heparin and low-molecular-weight heparin (LMWH) are large molecules that do NOT pass significantly into breastmilk and are safe during breastfeeding; encourage continued feeding alongside anticoagulation and zero calf massage.",
+        [
+            ("LMWH/heparin anticoagulation is safe while breastfeeding; avoid massaging the affected leg", True),
+            ("Stop breastfeeding permanently because heparin poisons breastmilk", False),
+            ("Massage the swollen calf every 2 hours while feeding", False),
+            ("Remain strictly dehydrated to shrink clot size", False),
+        ],
+    ),
+    (
+        "A woman at 10 weeks gestation presents with light vaginal spotting, mild cramps, a CLOSED cervical os on speculum exam, and live fetal heartbeat on ultrasound. How is this classified?",
+        "Vaginal bleeding before viability with a CLOSED cervical os and live fetus defines threatened miscarriage—managed conservatively with reassurance, warning-sign counseling, and follow-up rather than immediate evacuation.",
+        [
+            ("Incomplete miscarriage", False),
+            ("Threatened miscarriage", True),
+            ("Inevitable miscarriage", False),
+            ("Complete miscarriage", False),
+        ],
+    ),
+    (
+        "Secondary postpartum haemorrhage (PPH) is defined as excessive vaginal bleeding occurring during which window after delivery?",
+        "Primary PPH occurs within the first 24 hours post-delivery; secondary PPH occurs anytime between 24 hours and 6 weeks (42 days) postpartum.",
+        [
+            ("Within the first 2 hours after birth only", False),
+            ("Between 12 hours and 24 hours after birth only", False),
+            ("Between 24 hours and 6 weeks (42 days) postpartum", True),
+            ("After 12 weeks postpartum exclusively", False),
+        ],
+    ),
+    (
+        "Which fetal/neonatal complications are MOST strongly associated with uncontrolled Gestational Diabetes Mellitus (GDM)?",
+        "Maternal hyperglycaemia drives excess glucose across the placenta causing fetal hyperinsulinaemia, leading to macrosomia (>4 kg), shoulder dystocia, neonatal hypoglycaemia after birth, RDS, and hyperbilirubinaemia.",
+        [
+            ("Severe microcephaly and chronic dehydration", False),
+            ("Placental malaria and vitamin C deficiency", False),
+            ("Post-maturity weight loss under 1.5 kg", False),
+            ("Macrosomia, shoulder dystocia, neonatal hypoglycaemia, and respiratory distress", True),
+        ],
+    ),
+    (
+        "On postpartum day 3, a new mother's breasts feel bilaterally full, firm, tight, shiny, and slightly warm with NO fever and NO localized red wedge. What is the BEST advice?",
+        "Symmetrical bilateral fullness on days 3–4 without fever or focal wedge redness is normal physiological breast engorgement. Frequent feeding/emptying, warm compress briefly before feeding (for let-down), and cool compresses between feeds resolve engorgement safely.",
+        [
+            ("Frequent breastfeeding/emptying, warm compress briefly before feeds, and cool compress between feeds", True),
+            ("Stop breastfeeding immediately for 7 days", False),
+            ("Apply ice directly inside the infant's mouth", False),
+            ("Start IV triple antibiotics for breast abscess", False),
+        ],
+    ),
+])

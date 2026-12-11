@@ -250,3 +250,256 @@ QUESTIONS = [
         ],
     ),
 ]
+
+QUESTIONS.extend([
+    (
+        "A patient on oral warfarin for deep vein thrombosis arrives bleeding heavily from the gums with an INR of 8.6. Which reversal agent should the nurse prepare immediately?",
+        "Warfarin inhibits Vitamin K-dependent clotting factors (II, VII, IX, X). Stop warfarin immediately and administer Vitamin K (phytomenadione) alongside PCC or fresh frozen plasma if life-threatening bleeding is present.",
+        [
+            ("Protamine sulfate IV", False),
+            ("Vitamin K (phytomenadione) and FFP/PCC for severe bleeding", True),
+            ("Naloxone IV push", False),
+            ("Flumazenil 0.5 mg IV", False),
+        ],
+    ),
+    (
+        "A patient receiving a continuous unfractionated heparin (UFH) IV infusion develops haematuria and an aPTT of 128 seconds (control 30 s). What is the nurse's PRIORITY action?",
+        "An aPTT far above therapeutic range (1.5 to 2.5x control) with active bleeding signals heparin toxicity. Stop the heparin infusion immediately, notify the physician, and prepare the specific antidote protamine sulfate.",
+        [
+            ("Stop the heparin infusion immediately, notify the prescriber, and prepare protamine sulfate", True),
+            ("Increase the infusion rate slightly to clear microclots", False),
+            ("Give oral Vitamin K 10 mg and continue heparin", False),
+            ("Switch directly to intramuscular aspirin", False),
+        ],
+    ),
+    (
+        "While inspecting a patient's underwater-seal chest drain system, the nurse observes continuous vigorous bubbling in the WATER-SEAL chamber during both inspiration and expiration. What does this indicate?",
+        "Intermittent bubbling with coughing/expiration can be expected while lung air clears, whereas continuous vigorous bubbling in the water-seal chamber indicates an unwanted air leak in the tubing, connections, or insertion site.",
+        [
+            ("Complete lung re-expansion ready for immediate removal", False),
+            ("Normal suction pressure control", False),
+            ("An air leak in the drainage system requiring systematic check of connections and site", True),
+            ("Blockage from thick blood clots inside the distal hose", False),
+        ],
+    ),
+    (
+        "A surgical patient presents with colicky abdominal pain, bilious vomiting, marked distension, absent flatus, and high-pitched tinkling bowel sounds. Which priority nursing bundle applies?",
+        "These findings define mechanical small bowel obstruction. Maintain strict NPO, insert a nasogastric tube for decompression, initiate IV fluid and electrolyte replacement, chart strict I/O, and prepare for urgent surgical review.",
+        [
+            ("Encourage oral high-fibre meals and laxatives", False),
+            ("Place strictly NPO, start IV fluids/electrolytes, insert NG tube for decompression, and notify surgeon", True),
+            ("Apply vigorous abdominal massage", False),
+            ("Give oral loperamide to stop bowel sounds", False),
+        ],
+    ),
+    (
+        "A head-injury patient develops BP 196/68 mmHg (widening pulse pressure), pulse 46 bpm, and irregular gasping respirations. What does this triad represent?",
+        "Hypertension with widening pulse pressure, bradycardia, and irregular respirations make up Cushing's triad—a late ominous sign of severely raised intracranial pressure (ICP) and impending brainstem herniation requiring immediate emergency escalation.",
+        [
+            ("Early hypovolaemic shock", False),
+            ("Benign recovery sleep pattern", False),
+            ("Mild postoperative pain response", False),
+            ("Cushing's triad indicating critically raised ICP and impending herniation", True),
+        ],
+    ),
+    (
+        "Twelve hours after a total thyroidectomy, a patient reports tingling around the lips and fingertips and develops carpal spasm when the BP cuff inflates (Trousseau's sign). Which drug must be immediately ready at the bedside?",
+        "Parathyroid injury or inadvertent removal during thyroidectomy causes acute hypocalcaemia, progressing rapidly to laryngospasm and tetany. Keep IV 10% calcium gluconate and emergency airway/tracheostomy equipment ready.",
+        [
+            ("IV 10% calcium gluconate", True),
+            ("IV potassium chloride bolus", False),
+            ("Oral levothyroxine double dose", False),
+            ("IM insulin regular 10 units", False),
+        ],
+    ),
+    (
+        "A patient with known Myasthenia Gravis arrives with weak cough, shallow breathing, slurred speech, and inability to swallow saliva. What is the FIRST nursing priority?",
+        "Respiratory muscle failure in myasthenic crisis kills rapidly from hypoxia and aspiration. Assessing airway patency, oxygenation, and preparing for endotracheal intubation/ventilatory support take absolute priority before diagnostic testing.",
+        [
+            ("Give oral pyridostigmine tablets with a full cup of water", False),
+            ("Test visual acuity on a Snellen chart", False),
+            ("Assess airway and breathing immediately and prepare for oxygen/ventilatory support", True),
+            ("Encourage supine rest and recheck in 4 hours", False),
+        ],
+    ),
+    (
+        "Once a unit of packed red blood cells leaves blood bank refrigeration, within what MAXIMUM timeframe must infusion START and FINISH?",
+        "To minimize lethal bacterial proliferation at room temperature, blood transfusion must begin within 30 minutes of issue and finish completely within 4 hours using a dedicated blood filter set.",
+        [
+            ("Start within 2 hours and complete within 12 hours", False),
+            ("Start within 30 minutes and complete within 4 hours", True),
+            ("Start within 6 hours and complete within 8 hours", False),
+            ("Warm on a radiator for 1 hour then run overnight", False),
+        ],
+    ),
+    (
+        "When correcting severe chronic hyponatraemia (serum Na+ 114 mmol/L) with IV saline, why must clinicians strictly limit the rise to no more than 8 to 10 mmol/L per 24 hours?",
+        "Overly rapid correction of chronic hyponatraemia drags water abruptly out of brain cells, causing irreversible osmotic demyelination syndrome (central pontine myelinolysis) with quadriplegia or death.",
+        [
+            ("To prevent osmotic demyelination syndrome (central pontine myelinolysis)", True),
+            ("To prevent acute hyperkalaemia within 10 minutes", False),
+            ("Because sodium crystallizes inside veins", False),
+            ("To induce compensatory metabolic acidosis", False),
+        ],
+    ),
+    (
+        "On checking a peripheral IV site running ceftriaxone, the nurse finds a red, warm, tender streak and palpable cord along the forearm vein. What is the CORRECT action?",
+        "Erythema, warmth, tenderness, and a palpable venous cord define phlebitis. Stop the infusion immediately, remove the cannula cleanly, elevate and apply a warm compress, restart access at a new site on the opposite arm if possible, and document.",
+        [
+            ("Flush rapidly with 20 mL Normal Saline to clear the vein", False),
+            ("Leave the cannula in place and slow the drip rate", False),
+            ("Stop infusion, remove the cannula, apply warm compress, and resite IV access elsewhere", True),
+            ("Tape ice packs tightly around the entire upper arm", False),
+        ],
+    ),
+    (
+        "A patient on first-line anti-TB therapy develops burning numbness and tingling in both feet caused by isoniazid (INH). Which vitamin prevents and treats this side effect?",
+        "Isoniazid accelerates urinary excretion of pyridoxine (Vitamin B6), inducing dose-dependent peripheral neuropathy. Supplementation with oral pyridoxine prevents and resolves numbness effectively.",
+        [
+            ("Vitamin K", False),
+            ("Vitamin B12", False),
+            ("Folic acid alone", False),
+            ("Pyridoxine (Vitamin B6)", True),
+        ],
+    ),
+    (
+        "Four weeks after starting 2RHZE anti-TB therapy, a patient complains of blurred vision and difficulty telling red traffic lights apart from green. Which drug is the culprit and what is the action?",
+        "Ethambutol causes retrobulbar optic neuritis, classically presenting with loss of red-green colour discrimination and visual acuity. Hold ethambutol immediately and refer urgently to the physician to prevent permanent blindness.",
+        [
+            ("Pyrazinamide: double fluid intake only", False),
+            ("Rifampicin: reassure it is harmless", False),
+            ("Isoniazid: give oral antacids", False),
+            ("Ethambutol: withhold immediately and notify the prescriber urgently", True),
+        ],
+    ),
+    (
+        "A 55-year-old man taking daily diclofenac for knee arthritis presents dizzy, pale, HR 118 bpm, passing black, tarry, foul-smelling stools (melaena). What is the nursing priority?",
+        "Melaena indicates digested blood from an upper GI bleed (commonly NSAID-induced peptic ulcer). Immediately hold diclofenac, monitor orthostatic vitals, place large-bore IV access, draw CBC/crossmatch, and prepare PPI/endoscopic evaluation.",
+        [
+            ("Hold diclofenac, obtain large-bore IV access, monitor vitals, and send blood for CBC/crossmatch", True),
+            ("Give oral iron syrup with an extra diclofenac tablet", False),
+            ("Reassure that dark stools are caused by ripe bananas", False),
+            ("Encourage spicy meals and discharge home", False),
+        ],
+    ),
+    (
+        "A cirrhotic patient admitted with confusion, slurred speech, and flapping hand tremor (asterixis) is diagnosed with hepatic encephalopathy. How does prescribed oral lactulose treat this condition?",
+        "Lactulose acidifies the colon and traps ammonia (NH3) as non-absorbable ammonium (NH4+), clearing nitrogen toxins through stool. Titrate dosing to achieve 2 to 3 soft bowel movements daily.",
+        [
+            ("It binds bilirubin inside the liver ducts", False),
+            ("It acidifies colonic contents, trapping ammonia for excretion (target 2 to 3 soft stools daily)", True),
+            ("It directly stimulates hepatic regeneration overnight", False),
+            ("It prevents gastrointestinal fluid absorption completely", False),
+        ],
+    ),
+    (
+        "A patient with acute pancreatitis presents with severe epigastric pain radiating straight through to the back, vomiting, and elevated serum lipase. Which care priority is CORRECT?",
+        "Acute pancreatitis triggers severe third-spacing shock and premature pancreatic enzyme autodigestion. Maintain NPO to rest the pancreas, administer vigorous isotonic IV fluid resuscitation, control pain, and monitor electrolytes including calcium.",
+        [
+            ("Start a high-fat diet immediately to test digestion", False),
+            ("Restrict all IV fluids to prevent diarrhoea", False),
+            ("Maintain NPO status, give aggressive IV fluids, effective analgesia, and monitor electrolytes", True),
+            ("Place the patient flat supine with knees strictly locked straight", False),
+        ],
+    ),
+    (
+        "A patient diagnosed with acute left lower-limb Deep Vein Thrombosis (DVT) asks for a deep calf massage to relieve aching pain. What is the nurse's safe response?",
+        "Deep massage of a limb with DVT can dislodge the thrombus straight to the pulmonary arteries, triggering fatal pulmonary embolism. Maintain prescribed anticoagulation, elevate/rest safely per order, and educate firmly against massaging the calf.",
+        [
+            ("Massage both legs firmly for 10 minutes each shift", False),
+            ("Apply forceful elastic tourniquets above the knee", False),
+            ("Ask a relative to knead the painful knot vigorously", False),
+            ("Explain firmly never to massage the calf because it risks dislodging a clot causing pulmonary embolism", True),
+        ],
+    ),
+    (
+        "A cocoa farmer arrives after accidental organophosphate pesticide ingestion with pinpoint pupils, profuse salivation, tearing, wheezing/bronchorrhoea, and bradycardia. Which emergency drug dries airway secretions and saves his life?",
+        "Organophosphates inhibit acetylcholinesterase, causing lethal cholinergic crisis (SLUDGE/DUMBELS). After skin decontamination and airway suctioning, titrate high-dose IV atropine rapidly until bronchial secretions dry (atropinization); pralidoxime may also be given.",
+        [
+            ("IV atropine (alongside airway suction and decontamination)", True),
+            ("IV neostigmine", False),
+            ("IV furosemide", False),
+            ("Oral paracetamol 1 g", False),
+        ],
+    ),
+    (
+        "A stab-wound victim develops hypotension (BP 74/48 mmHg), distended neck veins, and muffled distant heart sounds. What emergency condition does Beck's triad indicate?",
+        "Hypotension, jugular venous distension, and muffled heart sounds define Beck's triad of acute cardiac tamponade—rapid fluid/blood trapping around the heart requiring immediate resuscitation and emergency pericardiocentesis.",
+        [
+            ("Simple superficial rib bruise", False),
+            ("Acute cardiac tamponade requiring urgent pericardiocentesis", True),
+            ("Tension pneumothorax exclusively", False),
+            ("Mild vasovagal fainting", False),
+        ],
+    ),
+    (
+        "A patient with a T4 spinal cord injury suddenly develops a pounding headache, BP 214/120 mmHg, profuse sweating above the chest, and HR 48 bpm (autonomic dysreflexia). What is the FIRST bedside action?",
+        "Autonomic dysreflexia causes fatal haemorrhagic stroke if untreated. Immediately elevate the head of bed to 90 degrees (sitting upright lowers BP via orthostasis), loosen tight clothing, then rapidly locate and relieve the noxious trigger—most commonly a kinked/blocked Foley catheter or faecal impaction.",
+        [
+            ("Lower the bed completely flat into Trendelenburg", False),
+            ("Administer IV fluid bolus of 2 L Normal Saline", False),
+            ("Sit the patient upright at 90 degrees immediately, loosen tight bands, then check catheter/bladder", True),
+            ("Turn off BP monitoring until morning", False),
+        ],
+    ),
+    (
+        "A patient taking metformin for type 2 diabetes is scheduled for an IV iodinated contrast CT scan today. What medication safety instruction prevents lactic acidosis?",
+        "Iodinated contrast can temporarily impair renal clearance, causing metformin accumulation and fatal lactic acidosis. Hold metformin at/before the procedure and for 48 hours after until renal function (creatinine/eGFR) is confirmed stable.",
+        [
+            ("Double the metformin dose immediately before contrast", False),
+            ("Crush metformin into the contrast dye", False),
+            ("Stop insulin permanently instead of metformin", False),
+            ("Withhold metformin for the scan and 48 hours afterward until kidney function is verified", True),
+        ],
+    ),
+    (
+        "A chemotherapy patient with an absolute neutrophil count (ANC) of 0.3 x 10^9/L develops a single temperature of 38.4 C. How should the nurse respond?",
+        "Fever >=38.3 C (or >=38.0 C sustained for 1 hour) in severe neutropenia is febrile neutropenia—an oncologic emergency because overwhelming sepsis progresses silently without pus. Draw blood cultures promptly and start empiric broad-spectrum IV antibiotics immediately; avoid rectal temperatures.",
+        [
+            ("Treat as an emergency: obtain blood cultures and start empiric broad-spectrum IV antibiotics immediately", True),
+            ("Give oral paracetamol and send home for 48 hours", False),
+            ("Confirm fever using a rectal thermometer and soap enema", False),
+            ("Place fresh potted soil flowers beside the pillow for morale", False),
+        ],
+    ),
+    (
+        "Which daily foot-care instruction is MOST essential for preventing neuropathic ulcers and amputations in a Ghanaian patient with diabetes?",
+        "Sensory neuropathy hides burns and micro-trauma. Teach daily visual inspection (using a mirror for soles), testing bathwater with elbow/wrist (never feet), drying carefully between toes, trimming nails straight across, and wearing closed protective shoes.",
+        [
+            ("Soak feet nightly in very hot water for 30 minutes", False),
+            ("Test bathwater with elbow/wrist, inspect feet daily, trim nails straight across, and wear closed shoes", True),
+            ("Walk barefoot indoors to harden foot calluses", False),
+            ("Trim deep curved corners aggressively with a razor blade", False),
+        ],
+    ),
+    (
+        "A patient receiving IV gentamicin for severe gram-negative sepsis requires close serial monitoring primarily for which two serious toxicities?",
+        "Aminoglycosides (gentamicin, amikacin, streptomycin) accumulate in renal tubules and inner-ear hair cells, causing nephrotoxicity (rising creatinine, falling urine output) and ototoxicity (tinnitus, vertigo, hearing loss).",
+        [
+            ("Severe hypoglycaemia and alopecia", False),
+            ("Orange urine and gingival hyperplasia", False),
+            ("Nephrotoxicity and ototoxicity", True),
+            ("Cough and angioedema", False),
+        ],
+    ),
+    (
+        "During morning medication teaching, which statement by a patient prescribed sublingual glyceryl trinitrate (nitroglycerin) for angina requires IMMEDIATE correction?",
+        "Sublingual GTN degrades quickly with moisture, heat, and light and must stay in its original dark glass bottle—NOT clear plastic pillboxes. Take 1 tablet under the tongue sitting down; repeat q5 min up to 3 doses, seeking emergency care if pain persists after the first dose/15 min.",
+        [
+            ("'I keep my tablets in their original dark amber bottle away from heat.'", False),
+            ("'I sit down before placing a tablet under my tongue.'", False),
+            ("'I seek urgent care if pain does not ease after three tablets 5 minutes apart.'", False),
+            ("'I transfer all my nitroglycerin tablets into a clear plastic weekly organizer on the sunny windowsill.'", True),
+        ],
+    ),
+    (
+        "A patient who underwent open cholecystectomy 18 hours ago has shallow breathing, temperature 38.0 C, diminished bibasal breath sounds, and avoids coughing due to incisional pain. What is the FIRST-line nursing intervention?",
+        "Post-op fever within the first 24 hours is classically atelectasis from splinted shallow breathing ('Wind' in the 5 Ws). Splint the incision with a pillow, administer prescribed analgesia, coach deep breathing/incentive spirometry, and promote early ambulation.",
+        [
+            ("Provide adequate analgesia, teach splinted coughing/deep breathing exercises, and encourage early ambulation", True),
+            ("Restrict all movement flat in bed for 5 days", False),
+            ("Withhold pain medication to encourage faster breathing", False),
+            ("Apply ice packs over the throat immediately", False),
+        ],
+    ),
+])
