@@ -579,9 +579,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                             <Link to="/my-submissions" className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-on-surface hover:bg-brand-50 hover:text-brand-700 transition-colors" onClick={() => setProfileOpen(false)}>
                                                 <SubmissionsIcon /> My Submissions
                                             </Link>
-                                            <Link to="/support" className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-on-surface hover:bg-brand-50 hover:text-brand-700 transition-colors" onClick={() => setProfileOpen(false)}>
-                                                <HelpIcon /> Help &amp; Support
-                                            </Link>
                                         </div>
                                         <div className="border-t border-border py-1">
                                             <button onClick={handleLogout} className="w-full text-left flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-danger-600 hover:bg-danger-50 transition-colors">

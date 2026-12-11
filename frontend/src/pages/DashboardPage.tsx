@@ -70,6 +70,28 @@ export default function DashboardPage() {
     
 
     const [quickRefOpen, setQuickRefOpen] = useState(false)
+    const [darkMode, setDarkMode] = useState<boolean>(() => {
+        try {
+            return localStorage.getItem("nursify_theme") === "dark"
+        } catch {
+            return false
+        }
+    })
+
+    const toggleDarkMode = () => {
+        setDarkMode((prev) => {
+            const next = !prev
+            try {
+                localStorage.setItem("nursify_theme", next ? "dark" : "light")
+            } catch {}
+            if (next) {
+                document.documentElement.classList.add("dark")
+            } else {
+                document.documentElement.classList.remove("dark")
+            }
+            return next
+        })
+    }
     const [assignmentSoonOpen, setAssignmentSoonOpen] = useState(false)
     const [courseSemFilter, setCourseSemFilter] = useState<"ALL" | "1" | "2">("ALL")
     const [studioSubTab, setStudioSubTab] = useState<"audio" | "exam">("audio")
@@ -245,6 +267,24 @@ export default function DashboardPage() {
                             </div>
 
                             <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={toggleDarkMode}
+                                    aria-label={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                                    title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-2.5 py-1.5 text-xs font-bold text-slate-100 whitespace-nowrap transition-colors cursor-pointer"
+                                >
+                                    {darkMode ? (
+                                        <svg className="h-3.5 w-3.5 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                                        </svg>
+                                    ) : (
+                                        <svg className="h-3.5 w-3.5 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                                        </svg>
+                                    )}
+                                    <span>{darkMode ? "Light" : "Dark"}</span>
+                                </button>
                                 <button
                                     type="button"
                                     onClick={() => setQuickRefOpen(true)}
@@ -729,32 +769,33 @@ export default function DashboardPage() {
                         {/* Featured Illustrated AI Clinical Tutor Card */}
                         <Link
                             to="/ai-tutor"
-                            className="block rounded-2xl border border-indigo-200/80 bg-gradient-to-r from-indigo-950 via-slate-900 to-teal-950 p-4 sm:p-5 text-white shadow-sm hover:shadow-md transition-all"
+                            className="group block rounded-2xl border border-indigo-300/60 bg-gradient-to-r from-indigo-950 via-slate-900 to-teal-950 p-4 sm:p-5 text-white shadow-md hover:shadow-lg transition-all"
                         >
                             <div className="flex items-center justify-between gap-3.5">
-                                <div className="flex items-center gap-3.5 min-w-0">
-                                    <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-white/10 border border-white/15 p-2 shadow-inner">
+                                <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                                    <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-2xl border-2 border-emerald-400/40 bg-slate-900 shadow-lg group-hover:scale-105 transition-transform">
                                         <img
-                                            src="/images/features/cases.svg"
-                                            alt="AI Study Tutor"
-                                            className="h-full w-full object-contain"
+                                            src="/images/features/ai-tutor-teaching.svg"
+                                            alt="AI Nurse Tutor teaching on digital board"
+                                            className="h-full w-full object-cover"
                                         />
                                     </div>
                                     <div className="space-y-1 min-w-0">
-                                        <span className="inline-flex items-center rounded-full bg-indigo-500/25 border border-indigo-400/30 px-2.5 py-0.5 text-xs font-bold text-indigo-200">
-                                            AI Study Tutor • All Topics
+                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 px-2.5 py-0.5 text-xs font-extrabold text-emerald-200">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                                            AI Study Tutor • Interactive Teaching
                                         </span>
                                         <h2 className="text-base sm:text-lg font-extrabold text-white leading-snug">
-                                            Ask Anything: Exams, Rationales, Cases &amp; More
+                                            Your 24/7 AI Nursing Teacher &amp; Photo Solver
                                         </h2>
-                                        <p className="text-sm text-slate-300">
-                                            Step-by-step explanations for N&amp;MC questions, care plans, dosage math, OSCEs, and study topics.
+                                        <p className="text-xs sm:text-sm text-slate-200">
+                                            Ask or snap any N&amp;MC question, care plan, drug calculation, or OSCE topic for step-by-step teaching.
                                         </p>
                                     </div>
                                 </div>
 
-                                <span className="shrink-0 rounded-xl bg-white text-slate-950 px-3.5 py-2.5 text-sm font-extrabold shadow-xs">
-                                    Ask AI →
+                                <span className="shrink-0 rounded-xl bg-emerald-400 group-hover:bg-emerald-300 text-slate-950 px-3.5 py-2.5 text-xs sm:text-sm font-extrabold shadow-xs transition-colors">
+                                    Ask AI Tutor →
                                 </span>
                             </div>
                         </Link>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="55%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="boardGrad" x1="14" y1="16" x2="112" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="28" fill="url(#bgGrad)"/>
+  <!-- Digital Teaching Board -->
+  <rect x="14" y="16" width="96" height="66" rx="10" fill="url(#boardGrad)" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="22" y="23" width="44" height="14" rx="4" fill="#0284c7"/>
+  <text x="44" y="33" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="8.5" font-weight="800">AI TUTOR</text>
+  <!-- ECG & Teaching Notes on Board -->
+  <polyline points="22,52 36,52 41,42 47,62 53,46 58,52 74,52" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="22" y1="68" x2="68" y2="68" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="22" y1="74" x2="54" y2="74" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- AI Sparkle Badge -->
+  <circle cx="96" cy="30" r="8" fill="#facc15" fill-opacity="0.2"/>
+  <path d="M96 23L97.8 28.2L103 30L97.8 31.8L96 37L94.2 31.8L89 30L94.2 28.2L96 23Z" fill="#fde047"/>
+  <!-- AI Nurse Educator Character -->
+  <!-- Nurse Cap -->
+  <path d="M104 60L110 49H130L136 60H104Z" fill="#ffffff"/>
+  <path d="M120 51.5V57.5M117 54.5H123" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+  <!-- Head & Visor -->
+  <circle cx="120" cy="74" r="15" fill="#fde68a"/>
+  <rect x="108" y="69" width="24" height="9" rx="4.5" fill="#0f172a"/>
+  <circle cx="115" cy="73.5" r="2" fill="#38bdf8"/>
+  <circle cx="125" cy="73.5" r="2" fill="#38bdf8"/>
+  <path d="M116 81Q120 84 124 81" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Scrubs / Coat -->
+  <path d="M94 138C94 114 104 96 120 96C136 96 146 114 146 138H94Z" fill="#10b981"/>
+  <path d="M113 96L120 112L127 96" fill="#ffffff"/>
+  <!-- Stethoscope -->
+  <path d="M111 98C111 112 129 112 129 98" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="120" cy="115" r="3.5" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+  <!-- Teaching Pointer Stick pointing to Board -->
+  <line x1="98" y1="112" x2="64" y2="62" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="64" cy="62" r="3.5" fill="#fef08a"/>
+  <!-- Bottom Label Pill -->
+  <rect x="16" y="122" width="70" height="22" rx="11" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.25"/>
+  <text x="51" y="136" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="9" font-weight="800">AI TEACHING</text>
+</svg>

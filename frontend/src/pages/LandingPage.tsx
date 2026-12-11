@@ -150,7 +150,7 @@ const faqs = [
     },
     {
         q: "Is NursifyGH an official NMC platform?",
-        a: "No. NursifyGH is an independent study platform built for Ghanaian health training students. It is not affiliated with, endorsed by, or connected to the Nursing and Midwifery Council (NMC) of Ghana.",
+        a: "No. NursifyGH is an independent study platform built for Ghanaian nursing and midwifery students. It is not affiliated with, endorsed by, or connected to the Nursing and Midwifery Council (NMC) of Ghana.",
     },
 ]
 
@@ -290,7 +290,7 @@ export default function LandingPage() {
             <div className="border-b border-border bg-gray-50 py-8">
                 <div className="container-page">
                     <p className="text-center text-xs font-semibold text-gray-400 uppercase tracking-widest mb-5">
-                        Built for Ghanaian N&amp;MC-aligned Health Training Institutions
+                        Built for Ghanaian Nursing &amp; Midwifery Training Colleges (NMTCs)
                     </p>
                     <div className="flex flex-wrap justify-center items-center gap-6 md:gap-14 text-gray-600">
                         <span className="text-base sm:text-lg font-bold">Kumasi NMTC</span>
@@ -567,7 +567,7 @@ export default function LandingPage() {
             </footer>
 
             <PwaInstallPrompt variant="floating" />
-            <ChatWidget />
+            <ChatWidget bottomOffsetClass="bottom-4 right-4" />
         </div>
     )
 }

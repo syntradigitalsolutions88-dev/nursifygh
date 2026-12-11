@@ -195,7 +195,7 @@ async function readSafeDocument(file: File, ext: string, cleanName: string): Pro
     }
 }
 
-export default function ChatWidget({ compact = false }: { compact?: boolean }) {
+export default function ChatWidget({ compact = false, bottomOffsetClass }: { compact?: boolean; bottomOffsetClass?: string }) {
     const { user } = useAuth()
     const pathname = typeof window !== "undefined" ? window.location.pathname.toLowerCase() : ""
     const isPublicPage =
@@ -555,7 +555,7 @@ useEffect(() => {
                         ? { left: 0, top: 0, right: "auto", bottom: "auto", transform: `translate3d(${bubblePos.x}px, ${bubblePos.y}px, 0)`, touchAction: "none" }
                         : { touchAction: "none" }
                 }
-                className="group fixed bottom-[78px] right-3.5 lg:bottom-6 lg:right-6 z-40 h-14 w-14 lg:h-15 lg:w-15 rounded-full bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-800 hover:from-emerald-500 hover:to-teal-700 text-white shadow-xl ring-4 ring-emerald-500/25 flex flex-col items-center justify-center will-change-transform active:scale-95"
+                className={`group fixed ${bottomOffsetClass || "bottom-[78px] right-3.5 lg:bottom-6 lg:right-6"} z-40 h-14 w-14 lg:h-15 lg:w-15 rounded-full bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-800 hover:from-emerald-500 hover:to-teal-700 text-white shadow-xl ring-4 ring-emerald-500/25 flex flex-col items-center justify-center will-change-transform active:scale-95`}
                 title="Open Nursify AI Chat"
                 aria-label="Open Nursify AI Chat"
             >

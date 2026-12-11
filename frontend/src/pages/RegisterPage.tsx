@@ -246,7 +246,6 @@ export default function RegisterPage() {
                         <option value="Central University, Miotso" />
                         <option value="Christian Service University (CSU), Kumasi" />
                         <option value="CK Tedam University of Technology and Applied Sciences (CKT-UTAS), Navrongo" />
-                        <option value="College of Health, Yamfo (CoHY)" />
                         <option value="Dadiesoaba NMTC" />
                         <option value="Damongo NMTC" />
                         <option value="Dormaa Presbyterian NMTC" />
@@ -267,7 +266,6 @@ export default function RegisterPage() {
                         <option value="Jirapa NMTC" />
                         <option value="Keta NMTC" />
                         <option value="Kibi NMTC" />
-                        <option value="Kintampo College of Health & Well-Being (CoHK)" />
                         <option value="Kokofu NMTC" />
                         <option value="Korle Bu NMTC" />
                         <option value="Krachi NMTC" />
@@ -317,7 +315,6 @@ export default function RegisterPage() {
                         <option value="University of Cape Coast (UCC), Cape Coast" />
                         <option value="University of Energy and Natural Resources (UENR), Sunyani" />
                         <option value="University of Ghana (UG), Legon" />
-                        <option value="University of Health and Allied Sciences (UHAS), Ho" />
                         <option value="Valley View University (VVU), Oyibi" />
                         <option value="Walewale NMTC" />
                         <option value="Wenchi Methodist NMTC" />

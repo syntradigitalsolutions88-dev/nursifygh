@@ -105,6 +105,13 @@
       });
     })();
   </script>
+  <script>
+    try {
+      if (localStorage.getItem('nursify_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
 </head>
 
 <body>
