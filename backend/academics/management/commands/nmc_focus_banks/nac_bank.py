@@ -503,3 +503,256 @@ QUESTIONS.extend([
         ],
     ),
 ])
+
+QUESTIONS.extend([
+    (
+        "A doctor prescribes 1,000 mL of Ringer's Lactate over 10 hours using a standard macro-drip giving set calibrated at 20 drops/mL. What is the rounded drop rate?",
+        "Drip rate = (Volume x Drop factor) / Time in minutes = (1,000 x 20) / (10 x 60) = 20,000 / 600 = 33.3, rounded to 33 drops/min.",
+        [
+            ("17 drops/min", False),
+            ("33 drops/min", True),
+            ("50 drops/min", False),
+            ("100 drops/min", False),
+        ],
+    ),
+    (
+        "Which resting vital-sign set falls within the NORMAL expected range for a healthy quiet term newborn?",
+        "Healthy newborns breathe faster (30–60/min) and have faster heart rates (110–160 bpm) with axillary temp 36.5–37.5 C; an adult RR of 16 or HR of 65 would signify catastrophic collapse in a neonate.",
+        [
+            ("RR 14/min, HR 68 bpm, T 35.0 C", False),
+            ("RR 82/min, HR 195 bpm, T 39.0 C", False),
+            ("RR 44/min, HR 132 bpm, T 36.8 C", True),
+            ("RR 20/min, HR 80 bpm, T 34.8 C", False),
+        ],
+    ),
+    (
+        "Studies of handwashing technique show healthcare workers most frequently MISS which areas during quick scrubs?",
+        "Thumbs, fingertips/nailbeds, finger webs (interdigital spaces), and backs of hands/wrists are commonly skipped unless all 6 WHO scrubbing steps are performed deliberately.",
+        [
+            ("Thumbs, fingertips, interdigital webs, and wrists", True),
+            ("Forearms up to the shoulder only", False),
+            ("Elbows exclusively", False),
+            ("The center of the palms only", False),
+        ],
+    ),
+    (
+        "A patient on the Medical Ward has a draining MRSA wound infection requiring Contact Precautions. Beyond meticulous hand hygiene, which PPE and equipment policy applies?",
+        "Contact Precautions block direct/indirect pathogen transfer: wear clean gown and gloves upon room entry, remove before exit, and use dedicated single-patient equipment (stethoscope, BP cuff, thermometer)—or disinfect thoroughly between patients.",
+        [
+            ("Surgical mask only with shared uncleaned stethoscope", False),
+            ("Gown and gloves on entry plus dedicated/disinfected patient-care equipment", True),
+            ("No precautions needed since MRSA lives only outdoors", False),
+            ("N95 respirator with no gloves", False),
+        ],
+    ),
+    (
+        "Under Ghana IPC dilution formula using 3.5% liquid household bleach, how many parts of clean water are mixed with 1 part bleach to prepare a 0.5% chlorine decontamination solution?",
+        "Formula: (% concentrate / % desired) - 1 = (3.5 / 0.5) - 1 = 7 - 1 = 6 parts water to 1 part 3.5% bleach (total 7 parts). Mix fresh daily in a plastic bucket and label clearly.",
+        [
+            ("1 part bleach + 1 part water", False),
+            ("1 part bleach + 100 parts water", False),
+            ("1 part bleach + 6 parts clean water", True),
+            ("Equal parts bleach and methylated spirit", False),
+        ],
+    ),
+    (
+        "A footballer presents 2 hours after twisting his ankle with swelling and acute pain (no fracture). Which thermal compress helps FIRST during the initial 24 to 48 hours?",
+        "Cold application (wrapped ice pack 15–20 min at a time, never bare ice on skin) causes local vasoconstriction, reducing bleeding, swelling, and acute pain during the first 24–48 hours; reserve warm compresses for subacute stiffness or chronic spasms.",
+        [
+            ("Boiling hot towel wrapped firmly for 1 hour", False),
+            ("Warm mustard paste nightly", False),
+            ("Alternating alcohol rubs", False),
+            ("Wrapped cold compress for 15–20 minutes intermittently during the first 24–48 hours", True),
+        ],
+    ),
+    (
+        "Why must the oxygen flow rate on a SIMPLE face mask NEVER be set below 5 litres per minute?",
+        "Below 5 L/min, exhaled carbon dioxide accumulates inside the dead space of the mask rather than flushing out through the side ports—causing dangerous hypercapnia (CO2 rebreathing).",
+        [
+            ("To prevent exhaled carbon dioxide (CO2) accumulation and rebreathing", True),
+            ("Because flow meters stop working chemically below 5 L/min", False),
+            ("To dry the patient's lips quickly", False),
+            ("Because oxygen liquefies at low speeds", False),
+        ],
+    ),
+    (
+        "Checking a running IV dextrose line, the nurse observes cool, pale, taut boggy swelling around the cannula tip with a sluggish drip rate and mild discomfort. What complication has occurred?",
+        "IV infiltration occurs when a non-vesicant fluid leaks into surrounding tissue (cool, pale, puffy, slowed infusion). Stop immediately, remove cannula cleanly, elevate the limb, apply cool/warm compress per fluid type, and restart at a fresh proximal/opposite-arm site.",
+        [
+            ("Acute air embolism", False),
+            ("IV infiltration requiring immediate stop, cannula removal, elevation, and resiting", True),
+            ("Normal healthy venous flushing", False),
+            ("Anaphylactic shock", False),
+        ],
+    ),
+    (
+        "A patient with suspected atrial fibrillation has an apical pulse of 108 bpm and a simultaneous radial pulse of 86 bpm. What is the Pulse Deficit?",
+        "Pulse Deficit = Apical rate - Radial rate = 108 - 86 = 22 beats/min, reflecting weak ineffective heartbeats that fail to generate a palpable peripheral wrist wave—requiring prompt prescriber reporting.",
+        [
+            ("194 beats/min", False),
+            ("12 beats/min", False),
+            ("22 beats/min", True),
+            ("0 beats/min (normal finding)", False),
+        ],
+    ),
+    (
+        "Which blood-glucose fingerstick practice gives the most accurate and LEAST painful capillary sample?",
+        "Puncture the lateral SIDE of the fingertip pad (fewer pain nerve endings than the center!), wipe away the FIRST drop gently (may contain tissue fluid/alcohol residue), and apply the second drop softly without harsh milking.",
+        [
+            ("Jab deeply into the center pad and squeeze forcefully", False),
+            ("Apply wet alcohol directly onto the blood drop", False),
+            ("Reuse one lancet across five patients to save stock", False),
+            ("Puncture the lateral side of the fingertip, wipe away the first drop, and test the second gently", True),
+        ],
+    ),
+    (
+        "After cleansing and inserting an indwelling Foley catheter into an uncircumcised adult male patient, what critical final step prevents painful ischaemic paraphimosis?",
+        "Always gently reposition/pull the retracted foreskin (prepuce) back down OVER the glans penis immediately after insertion or hygiene; leaving it bunched behind the glans traps venous blood causing emergency painful swelling (paraphimosis).",
+        [
+            ("Return the foreskin gently back down over the glans penis immediately", True),
+            ("Leave the foreskin tightly retracted behind the glans all week", False),
+            ("Clamp the catheter balloon inflation port with scissors", False),
+            ("Tape the drainage tube tightly around the thigh", False),
+        ],
+    ),
+    (
+        "Which instruction is CORRECT when administering a rectal suppository (such as paracetamol or bisacodyl) to an adult patient?",
+        "Lubricate the tapered tip with water-soluble jelly, place patient in left lateral Sims' position, guide gently past the internal anal sphincter (~7.5–10 cm adults, resting against the rectal mucosa rather than inside a stool mass), and ask patient to lie still briefly.",
+        [
+            ("Insert dry with zero lubrication only 1 cm inside", False),
+            ("Lubricate with water-soluble jelly and insert past the internal anal sphincter along the rectal wall", True),
+            ("Push directly into hard stool lumps while standing", False),
+            ("Coat with hot cooking oil and ask patient to jump immediately", False),
+        ],
+    ),
+    (
+        "When should chest physiotherapy and postural drainage be scheduled relative to patient meals?",
+        "Percussion and head-down drainage positions trigger coughing and gastro-oesophageal reflux. Schedule BEFORE meals (or at least 1 to 2 hours AFTER eating) to prevent gagging, vomiting, and aspiration pneumonia.",
+        [
+            ("Immediately after a heavy bowl of fufu and soup", False),
+            ("While the patient actively swallows oral fluids", False),
+            ("Before meals or at least 1 to 2 hours after eating", True),
+            ("Only at midnight during deep sleep", False),
+        ],
+    ),
+    (
+        "While remaking an occupied hospital bed for a weak stroke patient, which practice protects both safety and dignity?",
+        "Lock all bed wheels, raise the bed to comfortable waist height, lower only the rail on the working side (keeping the opposite rail UP), roll gently onto the opposite side while draped lightly with a top sheet for privacy, and tuck sheets smoothly wrinkle-free.",
+        [
+            ("Unlock wheels, drop both side rails, and expose the patient completely", False),
+            ("Slide rough knots firmly under the sacrum", False),
+            ("Leave the bed standing maximally elevated afterward", False),
+            ("Lock wheels, keep the opposite rail raised, drape for privacy, and finish sheets wrinkle-free", True),
+        ],
+    ),
+    (
+        "When fitting axillary crutches for a patient recovering from a fractured femur, why must there be a 2-to-3-fingerbreadth gap between the crutch top pad and the armpit?",
+        "Leaning body weight into the axilla compresses the brachial plexus/radial nerve, causing painful 'crutch palsy' (wrist drop/numbness). Weight must rest strictly on the hands/wrist grips with elbows flexed ~20–30 degrees.",
+        [
+            ("To prevent axillary nerve/brachial plexus compression ('crutch palsy')", True),
+            ("So the crutches drag 20 cm behind the heels", False),
+            ("To force all body weight straight into both armpits", False),
+            ("Purely for hospital uniform fashion", False),
+        ],
+    ),
+    (
+        "Why should two nurses use a flat draw sheet (turning sheet) rather than dragging a heavy patient upward by the shoulders along the mattress?",
+        "Dragging a patient across linen creates friction and shear forces that tear delicate sacral capillaries, driving severe deep pressure ulcers—and strains nursing staff backs. A coordinated draw-sheet lift lifts smoothly without shearing.",
+        [
+            ("Dragging saves mattress laundry wear", False),
+            ("It prevents destructive friction/shear skin injury and protects staff backs", True),
+            ("Because draw sheets replace wheelchairs completely", False),
+            ("Because shoulders have zero bone strength", False),
+        ],
+    ),
+    (
+        "A quiet elderly farmer smiles briefly at visitors yet scores his abdominal surgical pain '8 out of 10' on the numeric rating scale. How should the nurse document and act?",
+        "Pain is whatever the experiencing person says it is—vital signs and smiling/stoic demeanor are unreliable indicators (especially in culturally stoic patients). Believe the self-report, assess fully, give ordered analgesia, and re-evaluate.",
+        [
+            ("Record pain as 2/10 because he smiled politely", False),
+            ("Withhold pain meds until BP exceeds 180 mmHg", False),
+            ("Accept the patient's 8/10 self-report as reliable, assess, intervene, and reassess", True),
+            ("Ask the visitor to guess his pain level instead", False),
+        ],
+    ),
+    (
+        "Which oral medication form must NEVER be crushed into porridge or dissolved down an NG tube?",
+        "Crushing enteric-coated (EC) or sustained/extended-release (SR/ER/XR) tablets destroys their protective release coating—triggering harsh stomach erosion or a sudden dangerous overdose dump all at once.",
+        [
+            ("Dispersible paediatric zinc tablet", False),
+            ("Plain scored paracetamol tablet (when clinically cleared)", False),
+            (" Chewable antacid tablet", False),
+            ("Enteric-coated (EC) or extended/sustained-release (SR/ER/XR) tablets", True),
+        ],
+    ),
+    (
+        "When instilling prescribed antibiotic ear drops, how should the nurse gently straighten the ear canal in a 2-year-old child compared with an adult?",
+        "Children under 3 have shorter, upward-sloping canals—pull pinna DOWN and BACK. Adults and children >=3 have downward-sloping canals—pull pinna UP and BACK.",
+        [
+            ("Child <3 years: pull pinna DOWN and BACK; Adult: pull pinna UP and BACK", True),
+            ("Pull straight downward forcefully in both ages", False),
+            ("Pull UP and BACK in newborns and DOWN in adults", False),
+            ("Push the glass dropper deep inside the eardrum", False),
+        ],
+    ),
+    (
+        "During ophthalmic eye-drop instillation, where should the medication drop fall to prevent corneal injury and systemic side effects?",
+        "Retract the lower eyelid gently downward to form a conjunctival pocket, drop WITHOUT touching lashes or eyeball with the tip, then press the inner corner (nasolacrimal punctum) lightly for 30–60 seconds to curb systemic absorption.",
+        [
+            ("Directly onto the sensitive central cornea", False),
+            ("Into the lower conjunctival sac without touching the eye, followed by gentle inner-canthus pressure", True),
+            ("Poured across closed eyelashes", False),
+            ("Rubbed directly onto the upper eyebrow", False),
+        ],
+    ),
+    (
+        "A mechanic splashes battery acid into his right eye at the workshop. What is the immediate FIRST-AID action?",
+        "Immediate copious irrigation with clean running water or saline for 15 to 20 minutes from INNER to OUTER canthus (keeping the uninjured left eye higher/protected so acid does NOT run into it!) saves sight before urgent hospital review.",
+        [
+            ("Cover firmly with dry cotton and travel 2 hours without rinsing", False),
+            ("Pour baking soda powder straight onto the eyeball", False),
+            ("Irrigate continuously with clean running water (inner to outer canthus) for 15–20 minutes, protecting the good eye", True),
+            ("Apply antibiotic ointment first and skip washing", False),
+        ],
+    ),
+    (
+        "An unconscious motorcyclist thrown off his bike has a suspected cervical spine injury and needs his airway opened immediately. Which airway maneuver is safest?",
+        "A jaw-thrust maneuver lifts the mandible forward to clear the tongue while keeping the head and cervical spine in neutral in-line alignment—avoiding hyperextension caused by the head-tilt chin-lift maneuver.",
+        [
+            ("Forceful head-tilt chin-lift pulling neck far back", False),
+            ("Rolling solo roughly onto his stomach", False),
+            ("Sitting him straight upright immediately without neck support", False),
+            ("Jaw-thrust maneuver maintaining manual in-line cervical spine stabilization", True),
+        ],
+    ),
+    (
+        "A young boy falls on the school pitch and knocks out an entire intact permanent upper front tooth (avulsion). How should it be handled before urgent dental re-implantation?",
+        "Hold ONLY by the white crown (never touch/scrub the fragile periodontal ligament cells on the root!), rinse briefly if visibly dirty, gently place back into socket if cooperative OR store inside cold milk (or saliva/saline)—NOT dry tissue or prolonged plain tap water.",
+        [
+            ("Hold by the crown only, avoid scrubbing the root, store in cold milk (or gentle socket), and rush to dentist", True),
+            ("Scrub the root thoroughly with soap and bleach", False),
+            ("Wrap dry inside dusty toilet tissue overnight", False),
+            ("Leave soaking in boiling hot water", False),
+        ],
+    ),
+    (
+        "A victim pulled from a cold night-time river is shivering intensely, pale, slurring slightly, yet awake (mild hypothermia). What is the safest field first-aid measure?",
+        "Remove wet clothes gently, insulate from cold ground, rewarm gradually around the trunk using dry blankets/body warmth, handle carefully (avoid harsh jolting that triggers arrhythmias in severe cases), and offer warm sweet drinks ONLY if fully alert and swallowing safely.",
+        [
+            ("Rub frozen limbs vigorously with icy water", False),
+            ("Remove wet clothing, insulate, rewarm core gradually with dry blankets, and offer warm sweet drinks if alert", True),
+            ("Place directly beside open flames burning the skin", False),
+            ("Give alcoholic spirits to warm the blood", False),
+        ],
+    ),
+    (
+        "In the five-step Nursing Process (ADPIE), a nurse checks whether a febrile child's temperature actually dropped from 39.2 C to 37.3 C one hour after sponging and paracetamol. Which step is this?",
+        "Assessment gathers data; Diagnosis identifies nursing responses; Planning sets measurable goals; Implementation performs interventions; Evaluation compares actual patient response against expected outcome goals.",
+        [
+            ("Diagnosis", False),
+            ("Planning", False),
+            ("Evaluation", True),
+            ("Implementation", False),
+        ],
+    ),
+])

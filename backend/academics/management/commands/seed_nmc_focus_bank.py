@@ -71,6 +71,9 @@ class Command(BaseCommand):
                         question.review_status = "APPROVED"
                         question.save(update_fields=["is_published", "review_status"])
 
+                existing_choices = Choice.objects.filter(question=question)
+                if existing_choices.filter(text__startswith="Wait—").exists():
+                    existing_choices.delete()
                 if not Choice.objects.filter(question=question).exists():
                     for pos, (c_text, is_corr) in enumerate(choices, start=1):
                         Choice.objects.create(

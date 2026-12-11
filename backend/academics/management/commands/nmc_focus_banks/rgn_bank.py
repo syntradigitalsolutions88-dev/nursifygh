@@ -629,8 +629,8 @@ QUESTIONS.extend([
         "During an acute Sickle Cell vaso-occlusive pain crisis, which bedside measure is CONTRAINDICATED because it worsens sickling and severe pain?",
         "Cold compresses/ice packs induce local vasoconstriction, slowing capillary flow and triggering further red-cell sickling. Use warm compresses, aggressive hydration, scheduled adequate analgesia (avoiding pethidine/meperidine), and oxygen if hypoxic.",
         [
-            ("Applying ice packs directly over painful joints", False),
-            ("Wait—applying ice packs IS contraindicated; maintain warmth, hydration, and scheduled analgesia", True),
+            ("Applying warm compresses to affected limbs", False),
+            ("Applying ice packs directly over painful joints", True),
             ("Encouraging oral and IV hydration", False),
             ("Monitoring SpO2 and giving oxygen if hypoxic", False),
         ],

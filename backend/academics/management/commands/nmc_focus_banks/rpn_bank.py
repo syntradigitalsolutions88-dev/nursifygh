@@ -503,3 +503,256 @@ QUESTIONS.extend([
         ],
     ),
 ])
+
+QUESTIONS.extend([
+    (
+        "During a psychiatric interview, a manic patient jumps rapidly from topic to topic linked by rhyming words and loose associations ('The sun is bright, I fight at night, give me a kite!'). How should the nurse document this speech pattern?",
+        "Rapid jumping between loosely connected ideas driven by rhyming sounds (clang associations) rather than logical sequence characterizes flight of ideas—classic in acute mania. Word salad, by contrast, is completely incoherent jumbled words.",
+        [
+            ("Circumstantiality with over-inclusive detail", False),
+            ("Flight of ideas with clang associations", True),
+            ("Poverty of speech (alogia)", False),
+            ("Echoing examiner words (echolalia)", False),
+        ],
+    ),
+    (
+        "A patient with schizophrenia states urgently, 'Every person passing by the ward window can hear my exact private thoughts out loud inside their heads.' Which psychopathology is documented?",
+        "Thought broadcasting is the fixed false belief that one's private thoughts are transmitted aloud and audible to others—a classic Schneiderian first-rank symptom of schizophrenia, distinct from thought insertion or thought withdrawal.",
+        [
+            ("Somatic delusion", False),
+            ("Thought insertion", False),
+            ("Thought broadcasting", True),
+            ("Obsessive rumination", False),
+        ],
+    ),
+    (
+        "Under Ghana's Mental Health Act, 2012 (Act 846) and ethical psychiatric care, how must clinicians evaluate a patient's decision-making capacity before treatment consent?",
+        "Every adult is presumed to have capacity unless clinical assessment proves impairment on a specific decision. Capacity requires ability to understand relevant info, appreciate consequences, weigh options rationally, and communicate a choice—never assume global incapacity solely from a psychiatric diagnosis.",
+        [
+            ("Presume capacity until objectively assessed impaired for that specific decision", True),
+            ("Assume every patient on a psychiatric ward permanently lacks all consent rights", False),
+            ("Allow distant neighbours to override a calm competent patient's refusal", False),
+            ("Never explain medication side effects prior to obtaining a signature", False),
+        ],
+    ),
+    (
+        "When administering a viscous oil-based long-acting depot antipsychotic (such as fluphenazine decanoate) deep intramuscularly into the ventrogluteal site, which injection technique prevents drug leakage and skin staining?",
+        "The Z-track technique pulls overlying skin laterally before deep IM injection, holds the needle briefly after injecting, then releases the skin on withdrawal—sealing the medication track deep inside muscle to avoid painful subcutaneous irritation, leakage, and skin nodules.",
+        [
+            ("Shallow 45-degree subcutaneous pinch without tracking", False),
+            ("Vigorous circular massage over the site for 5 minutes after withdrawal", False),
+            ("Splitting the dose into two rapid IV pushes", False),
+            ("Z-track technique into a large deep muscle without massaging afterward", True),
+        ],
+    ),
+    (
+        "Three weeks after starting lamotrigine for bipolar depression maintenance, a patient develops a spreading painful erythematous skin rash with blistering around the lips. What is the nurse's IMMEDIATE priority?",
+        "Lamotrigine carries a life-threatening risk of Stevens-Johnson Syndrome (SJS) and Toxic Epidermal Necrolysis (TEN), especially during rapid titration or co-administration with valproate. Stop lamotrigine immediately and escalate urgently for emergency evaluation.",
+        [
+            ("Apply scented body lotion and wait 2 weeks for fading", False),
+            ("Stop lamotrigine immediately and refer urgently to evaluate for Stevens-Johnson Syndrome", True),
+            ("Double the daily lamotrigine dose to stabilize immunity", False),
+            ("Reassure the patient it is mild heat rash", False),
+        ],
+    ),
+    (
+        "A woman taking carbamazepine for bipolar disorder asks why the clinic checks her CBC, serum sodium, and contraceptive plan regularly. Which statement is ACCURATE?",
+        "Carbamazepine risks agranulocytosis/aplastic anaemia and SIADH-induced hyponatraemia, AND strongly induces liver enzymes (CYP450)—sharply lowering blood levels and effectiveness of combined oral contraceptives, risking unintended pregnancy.",
+        [
+            ("It boosts oral contraceptive potency safely", False),
+            ("It never affects blood counts or liver enzymes", False),
+            ("It risks bone-marrow suppression/hyponatraemia and reduces oral contraceptive effectiveness via enzyme induction", True),
+            ("It requires zero laboratory follow-up once started", False),
+        ],
+    ),
+    (
+        "Which patient history represents an absolute CONTRAINDICATION to prescribing bupropion (norepinephrine-dopamine reuptake inhibitor)?",
+        "Bupropion lowers the seizure threshold significantly. It is strictly contraindicated in patients with seizure disorders or active/prior bulimia or anorexia nervosa (where electrolyte shifts further amplify seizure risk).",
+        [
+            ("Seizure disorder or history of bulimia/anorexia nervosa", True),
+            ("Mild seasonal allergic rhinitis", False),
+            ("Controlled osteoarthritis of the knee", False),
+            ("Uncomplicated lactose intolerance", False),
+        ],
+    ),
+    (
+        "Two weeks after surviving an armed highway robbery, a driver has nightmares, startle responses, and emotional numbness. How does Acute Stress Disorder differ from Post-Traumatic Stress Disorder (PTSD)?",
+        "Duration defines the boundary: Acute Stress Disorder occurs between 3 days and 1 month after trauma, whereas PTSD is diagnosed when intrusion, avoidance, mood, and hyperarousal symptoms persist beyond 1 full month.",
+        [
+            ("PTSD occurs only after childhood events before age 5", False),
+            ("Acute Stress Disorder lasts 3 days to 1 month; PTSD persists longer than 1 month", True),
+            ("Both diagnoses require 5 full years of symptoms", False),
+            ("Acute Stress Disorder involves hallucinations exclusively", False),
+        ],
+    ),
+    (
+        "A patient who has undergone five normal cardiac workups remains convinced she has fatal heart disease despite having ZERO chest pain or physical symptoms. How does Illness Anxiety Disorder differ from Somatic Symptom Disorder?",
+        "In Illness Anxiety Disorder, excessive preoccupation with having a serious illness occurs with NO or only minimal physical symptoms; Somatic Symptom Disorder involves one or more prominent distressing physical symptoms paired with disproportionate worry.",
+        [
+            ("Severe paralysis and blindness with normal brain MRI", False),
+            ("Intentional falsification of blood in urine to get sick leave", False),
+            ("Excessive health fear with absent or minimal actual somatic symptoms defines Illness Anxiety Disorder", True),
+            ("Memory loss for personal identity after travelling abroad", False),
+        ],
+    ),
+    (
+        "An older man with fluctuating alertness, early parkinsonian rigidity, and vivid recurring visual hallucinations of small children sitting silently in his room is suspected of Lewy Body Dementia. Which drug class must be used with EXTREME caution?",
+        "Patients with Dementia with Lewy Bodies exhibit severe, potentially fatal neuroleptic sensitivity (rapid rigidity, confusion, NMS-like collapse) to conventional/typical antipsychotics such as haloperidol.",
+        [
+            ("Oral paracetamol for joint aches", False),
+            ("Thiamine vitamin tablets", False),
+            ("Cholinesterase inhibitors such as rivastigmine", False),
+            ("Typical high-potency antipsychotics (e.g., haloperidol)", True),
+        ],
+    ),
+    (
+        "A 20-year-old university student brought in after heavy high-potency cannabis use displays sudden paranoid delusions and agitation that resolve completely within 5 days of abstinence. What key nursing intervention supports recovery?",
+        "Substance-induced psychotic disorder remits once the offending drug clears (unlike primary schizophrenia lasting >=6 months). Provide calm low-stimulation safety care, educate honestly on relapse risk with continued cannabis use, and link to addiction counseling.",
+        [
+            ("Maintain safety, educate on link between cannabis and psychotic relapse, and refer for substance-use support", True),
+            ("Label immediately with permanent lifelong schizophrenia on day 2", False),
+            ("Encourage daily cannabis to reduce anxiety", False),
+            ("Discharge without discussing drug cessation", False),
+        ],
+    ),
+    (
+        "A patient arrives in casualty intensely agitated, diaphoretic, HR 148 bpm, BP 210/122 mmHg, and complaining of crushing chest pain 30 minutes after using cocaine. Which FIRST-line agent calms both sympathetic surge and coronary spasm?",
+        "IV benzodiazepines (e.g., diazepam/lorazepam) are first-line to blunt central sympathetic outflow, lowering BP, HR, agitation, and coronary vasoconstriction safely. Avoid pure unopposed beta-blockers (e.g., propranolol alone), which leave alpha-1 vasoconstriction unopposed and worsen hypertension/ischaemia.",
+        [
+            ("High-dose unopposed IV propranolol alone", False),
+            ("IV benzodiazepines (plus nitrates/aspirin as indicated per protocol)", True),
+            ("IM haloperidol 20 mg rapid repeat bolus", False),
+            ("Oral energy drinks to prevent fatigue", False),
+        ],
+    ),
+    (
+        "A chronic opioid user abruptly runs out of tramadol/heroin and presents with dilated pupils, yawning, goosebumps (piloerection), watery nose/eyes, abdominal cramps, and severe diarrhoea. How should the nurse assess mortality risk?",
+        "Unlike alcohol or benzodiazepine withdrawal (which cause lethal seizures and delirium tremens), uncomplicated opioid withdrawal is intensely painful and distressing but rarely fatal—support with hydration, symptom relief, and medically supervised opioid substitution/taper.",
+        [
+            ("It causes immediate fatal status epilepticus far more often than alcohol withdrawal", False),
+            ("It requires zero hydration or comfort medications", False),
+            ("It is severely uncomfortable (dilated pupils, piloerection, GI upset) though rarely directly fatal unless complicated", True),
+            ("It is treated by administering naloxone repeatedly", False),
+        ],
+    ),
+    (
+        "In Motivational Interviewing for a patient reluctant to stop heavy alcohol drinking, which response demonstrates 'rolling with resistance' and reflective listening?",
+        "Motivational Interviewing avoids lecturing, arguing, or threatening—reflecting the patient's own words and ambivalence respectfully evokes intrinsic motivation to change.",
+        [
+            ("'If you drink one more beer you will die in the gutter!'", False),
+            ("'You are in total denial and refusing to listen to experts.'", False),
+            ("'We will discharge you immediately unless you sign an abstinence pledge.'", False),
+            ("'It sounds like drinking helps you unwind after stressful days, even though you are worried about your liver.'", True),
+        ],
+    ),
+    (
+        "Sixteen months after losing her spouse, a widow still cannot work or socialize, feels life is completely meaningless, and avoids every room they shared. How is this distinguished from normal acute grief?",
+        "Normal grief gradually eases in intensity over months allowing re-engagement with life. Intense debilitating yearning, identity disruption, and functional impairment persisting beyond 12 months in adults signal Prolonged (Complicated) Grief Disorder requiring specialized therapy.",
+        [
+            ("Prolonged (complicated) grief disorder requiring targeted grief counseling and depression screening", True),
+            ("Healthy normal celebration of marriage", False),
+            ("Acute delirium from dehydration", False),
+            ("Histrionic personality disorder", False),
+        ],
+    ),
+    (
+        "Parents bring a 3-year-old boy who avoids eye contact, does not point to share interest, lines up plastic bottles obsessively, flaps his hands when excited, and repeats cartoons verbatim (echolalia). Which developmental condition warrants early referral?",
+        "Persistent deficits in social communication/reciprocity paired with restricted, repetitive behaviors/sensory interests beginning early in life characterize Autism Spectrum Disorder—early behavioral and speech interventions improve functional outcomes markedly.",
+        [
+            ("Simple stubbornness needing harsh physical punishment", False),
+            ("Autism Spectrum Disorder requiring early multidisciplinary referral", True),
+            ("Bipolar I rapid-cycling mania", False),
+            ("Acute childhood schizophrenia", False),
+        ],
+    ),
+    (
+        "Which pattern specifically differentiates Conduct Disorder from Oppositional Defiant Disorder (ODD) in adolescents?",
+        "ODD features chronic irritable mood, arguing, and defiance toward authority WITHOUT serious violation of others' basic rights. Conduct Disorder crosses into severe aggression, cruelty to people/animals, fire-setting, theft, and serious property/rule destruction.",
+        [
+            ("Mildly arguing about bedtime chores once a month", False),
+            ("Shyness during classroom presentations", False),
+            ("Persistent violation of others' basic rights—aggression, cruelty, theft, or serious destruction", True),
+            ("Temporary grief after losing a grandparent", False),
+        ],
+    ),
+    (
+        "During a suicide-risk assessment, which patient answer indicates the HIGHEST imminent risk requiring immediate continuous 1:1 observation?",
+        "Specificity of plan, lethality of chosen method, immediate access to means, concrete intent, and prior attempts dramatically escalate imminent suicide risk above vague passive wishes.",
+        [
+            ("'I sometimes feel tired of life, but I would never hurt myself because of my children.'", False),
+            ("'I feel sad after failing my quiz, so I called my sister to talk.'", False),
+            ("'Stress at work made me skip football practice yesterday.'", False),
+            ("'I bought rope and hid it in my hostel room; I plan to end my life tonight after lights out.'", True),
+        ],
+    ),
+    (
+        "What is the foundational principle of Milieu Therapy on an inpatient psychiatric unit?",
+        "Milieu therapy purposefully structures the ENTIRE social and physical ward environment (predictable daily routine, safe boundaries, group norms, respectful peer/staff interaction) as an active therapeutic agent supporting recovery.",
+        [
+            ("Structuring the physical and social unit environment itself as an active healing tool", True),
+            ("Keeping every patient locked alone in silence all day", False),
+            ("Allowing unstructured chaotic schedules with zero safety rules", False),
+            ("Replacing all licensed nurses with untrained family members", False),
+        ],
+    ),
+    (
+        "During a depression support group session, a new member sighs with relief saying, 'I honestly thought I was the only human alive carrying this shame—hearing others feel it too helps so much.' Which Yalom therapeutic factor is at work?",
+        "Universality breaks isolating shame when group members discover that their painful thoughts, fears, and struggles are shared by others.",
+        [
+            ("Altruism", False),
+            ("Universality", True),
+            ("Catharsis exclusively", False),
+            ("Imitative behavior", False),
+        ],
+    ),
+    (
+        "A young man who experiences intense aggressive impulses directs his energy into becoming a disciplined championship boxing coach mentoring troubled youth. Which mature ego defense mechanism is displayed?",
+        "Sublimation channels socially unacceptable drives or impulses into constructive, admired achievements—a healthy mature defense mechanism.",
+        [
+            ("Projection", False),
+            ("Denial", False),
+            ("Sublimation", True),
+            ("Regression", False),
+        ],
+    ),
+    (
+        "A patient who disappeared unexpectedly from Berekum during severe marital crisis is found 2 weeks later working calmly in Kumasi with zero memory of his real name, family, or past life. Which dissociative disorder fits?",
+        "Dissociative amnesia with dissociative fugue involves purposeful/bewildered travel away from home combined with inability to recall personal identity or autobiographical history following overwhelming psychological stress.",
+        [
+            ("Malingering for fun", False),
+            ("Acute stroke aphasia", False),
+            ("Narcolepsy", False),
+            ("Dissociative amnesia with dissociative fugue", True),
+        ],
+    ),
+    (
+        "A young woman taking oral risperidone reports missed menstrual periods for 3 months and milky discharge from both nipples despite a negative pregnancy test. Which mechanism causes this side effect?",
+        "Dopamine inhibits prolactin release in the tuberoinfundibular pathway. Antipsychotics that strongly block D2 receptors (risperidone, haloperidol, amisulpride) disinhibit prolactin, causing hyperprolactinaemia (galactorrhoea, amenorrhoea, sexual dysfunction, osteoporosis risk).",
+        [
+            ("D2 receptor blockade causing hyperprolactinaemia", True),
+            ("Acute thyroid hormone collapse", False),
+            ("Direct uterine infection from risperidone", False),
+            ("Vitamin B12 deficiency", False),
+        ],
+    ),
+    (
+        "An older adult who overdosed on diphenhydramine/benztropine arrives flushed, hot with dry skin (no sweating), wide dilated pupils, urinary retention, and agitated delirium. Which toxidrome explains these classic signs?",
+        "Anticholinergic toxicity follows the classic mnemonic: red as a beet (flushing), dry as a bone (anhidrosis/dry mouth), hot as a hare (hyperthermia), blind as a bat (mydriasis), mad as a hatter (delirium), plus urinary retention/ileus and tachycardia.",
+        [
+            ("Cholinergic organophosphate crisis", False),
+            ("Anticholinergic toxidrome", True),
+            ("Opioid overdose toxidrome", False),
+            ("Beta-blocker toxicity", False),
+        ],
+    ),
+    (
+        "What is the immediate PRIMARY objective of formal Crisis Intervention during the first days after a sudden acute stressor?",
+        "Crisis intervention is brief, focused, and action-oriented: guarantee immediate physical/emotional safety, reduce acute panic/distress, mobilize practical coping and support networks, and help restore functioning at least to pre-crisis baseline (avoid deep long-term psychoanalysis during acute crisis).",
+        [
+            ("Conducting a 5-year exploration of early childhood dreams", False),
+            ("Encouraging total social isolation until pain vanishes", False),
+            ("Ensuring immediate safety, reducing acute distress, and restoring pre-crisis baseline functioning", True),
+            ("Removing all family involvement immediately", False),
+        ],
+    ),
+])

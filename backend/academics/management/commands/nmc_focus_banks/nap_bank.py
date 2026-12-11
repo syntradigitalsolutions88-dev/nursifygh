@@ -503,3 +503,256 @@ QUESTIONS.extend([
         ],
     ),
 ])
+
+QUESTIONS.extend([
+    (
+        "Before reconstituting a freeze-dried Measles-Rubella or BCG vaccine vial at an outreach clinic, which diluent rule MUST be strictly enforced?",
+        "Always use the exact manufacturer-matched diluent supplied WITH that vaccine, cooled to +2 C to +8 C beforehand (warm diluent causes thermal shock killing live vaccine virus!). Mixing vaccines with the wrong drug/diluent (e.g., pancuronium or insulin) causes fatal immunization tragedies.",
+        [
+            ("Use plain boiled tap water if diluent runs low", False),
+            ("Use ONLY the matching manufacturer diluent chilled to +2 C to +8 C prior to mixing", True),
+            ("Use any spare sterile fluid sitting on the injection tray", False),
+            ("Heat the diluent in direct sunlight before shaking", False),
+        ],
+    ),
+    (
+        "A 10-month-old infant received Pentavalent 1 at 6 weeks and then missed clinics for 8 months. How should the NAP catch up the child's vaccination schedule?",
+        "NEVER restart an interrupted immunization series from dose 1! Immune memory persists; simply continue with the next overdue dose (Pentavalent 2 today) and space remaining doses using minimum recommended intervals.",
+        [
+            ("Continue with the next overdue dose without restarting the entire series", True),
+            ("Restart completely back at BCG and Pentavalent 1", False),
+            ("Refuse all future vaccines because the child is overdue", False),
+            ("Give Pentavalent 2 and 3 inside the same syringe simultaneously", False),
+        ],
+    ),
+    (
+        "Inside an EPI vaccine refrigerator, why is a 30-Day Temperature Recorder (30DTR / Fridge-tag) placed in the middle basket beside vaccines?",
+        "A 30DTR continuously logs temperature history including overnight, weekend, and power-cut excursions—alerting staff immediately if heat (>+8 C for 10 hrs) or freezing (<-0.5 C for 1 hr) alarms trigger, which manual spot checks twice daily can easily miss.",
+        [
+            ("To play background music during clinics", False),
+            ("To charge staff mobile phones safely", False),
+            ("To continuously log hidden overnight/weekend heat or freeze excursions and raise alarms", True),
+            ("To automatically sterilize syringes inside the fridge", False),
+        ],
+    ),
+    (
+        "Why is Ghana's integrated Maternal and Child Health Record Book (MCHRB) kept directly by the MOTHER rather than locked permanently inside a clinic cabinet?",
+        "A home-based integrated record empowers mothers to track antenatal visits, birth plans, immunizations, growth curves, nutrition advice, and danger signs—ensuring seamless continuity if she delivers or seeks urgent care at ANY facility across Ghana.",
+        [
+            ("To save clinic cupboard space only", False),
+            ("To hide poor attendance statistics from supervisors", False),
+            ("To restrict mothers from reading their own test results", False),
+            ("To empower families and maintain continuity of care across any health facility visited", True),
+        ],
+    ),
+    (
+        "Under WHO's 2016 positive-pregnancy-experience ANC model adopted in Ghana, what minimum number of antenatal contacts is recommended for a normal uncomplicated pregnancy?",
+        "Shifting up from the older 4-visit FANC model, the updated WHO guideline recommends at least 8 ANC contacts (first contact in trimester 1 before 12 weeks) to reduce stillbirths, detect pre-eclampsia/anaemia earlier, and strengthen counseling.",
+        [
+            ("At least 8 contacts starting before 12 weeks", True),
+            ("2 contacts total (booking and labour)", False),
+            ("1 contact at 38 weeks only", False),
+            ("16 mandatory inpatient admissions", False),
+        ],
+    ),
+    (
+        "Following an uncomplicated birth in Ghana, which schedule captures the four recommended routine postnatal check-up windows?",
+        "Most maternal and newborn deaths cluster in the first week! Routine PNC contacts occur within 24 hours of birth, on Day 3 (48–72 hours), between Days 7 and 14, and at Week 6 postpartum.",
+        [
+            ("Only once at 12 months postpartum", False),
+            ("Within 24 hrs, Day 3 (48–72 hrs), Days 7–14, and Week 6 postpartum", True),
+            ("Every 6 months starting after year 1", False),
+            ("Only if the mother complains of bleeding", False),
+        ],
+    ),
+    (
+        "A nursing mother returning to market trading asks how to safely store freshly hand-expressed breastmilk for her 4-month-old baby without a refrigerator at home. What advice is safe?",
+        "Freshly expressed breastmilk placed in a clean, tightly covered food-grade container kept in the coolest shaded corner of the room stays safe roughly 4 to 6 hours (up to 4 days if refrigerated at <=4 C). Feed with a clean open cup—avoid hard-to-clean feeding bottles.",
+        [
+            ("Store in an open rusty mug on a sunny window ledge for 3 days", False),
+            ("Mix immediately with cold river water", False),
+            ("Keep tightly covered in a cool shaded spot (up to ~4–6 hrs) and feed via clean open cup", True),
+            ("Boil breastmilk vigorously twice daily", False),
+        ],
+    ),
+    (
+        "To meet minimum dietary diversity standards for a 10-month-old Ghanaian infant starting complementary meals, daily nutrition should combine:",
+        "Drawing regularly from diverse food groups—grains/roots, legumes/nuts (groundnuts/beans), animal-source foods (fish/egg/meat), vitamin-A-rich fruits/vegetables (pawpaw/mango/kontomire), and healthy oils—guards against stunting, wasting, and micronutrient gaps.",
+        [
+            ("Plain white starch porridge morning, noon, and night", False),
+            ("Sweet biscuits dissolved in plain water", False),
+            ("Salty instant noodles exclusively", False),
+            ("Multiple food groups daily including protein/iron sources, staples, dark greens/fruits, and healthy fat", True),
+        ],
+    ),
+    (
+        "Which storage and cooking tip preserves iodine inside iodized salt used to prevent goitre and impaired child brain development?",
+        "Iodine volatilizes/evaporates with heat, light, moisture, and air. Keep iodized salt sealed inside a dark airtight container away from stoves, and add it near the END of cooking rather than boiling vigorously for an hour.",
+        [
+            ("Store in a tightly closed dark dry container and add near the end of cooking", True),
+            ("Spread salt uncovered on sunny outdoor trays to dry", False),
+            ("Boil salt hard for 90 minutes before dropping soup ingredients", False),
+            ("Rinse salt briefly under running tap water", False),
+        ],
+    ),
+    (
+        "Which local Ghanaian meal pairing best enhances dietary iron absorption to prevent anaemia in adolescent girls and pregnant women?",
+        "Dark leafy greens (kontomire), beans, dried fish/herring, and liver supply iron; pairing with Vitamin C-rich fresh tomato, lime, orange, or pawpaw boosts intestinal absorption markedly while avoiding tea/coffee right beside the meal.",
+        [
+            ("Plain white rice washed down with strong black tea", False),
+            ("Kontomire/beans/fish stew paired with fresh citrus or pawpaw (Vitamin C)", True),
+            ("Carbonated soft drink with plain crackers", False),
+            ("Skipping lunch daily to save appetite", False),
+        ],
+    ),
+    (
+        "Under Ghana's routine Child Welfare Clinic nutrition programme, starting at what age do young children receive semi-annual preventive deworming (albendazole/mebendazole)?",
+        "Preventive deworming starts at 12 months (1 year) and continues every 6 months up to 59 months (and through basic school-age campaigns) to reduce intestinal worm burden, stunting, and iron-deficiency anaemia.",
+        [
+            ("At birth alongside BCG", False),
+            ("At 2 months of age", False),
+            ("Starting at 12 months, every 6 months (12–59 months)", True),
+            ("Only after turning 18 years old", False),
+        ],
+    ),
+    (
+        "Which household water-storage habit keeps clean treated drinking water safe from re-contamination inside a rural compound?",
+        "Dipping dirty handheld cups straight inside open water drums reintroduces E. coli and cholera. Store water in a narrow-mouthed, tightly covered clean container fitted with a tap or dedicated long-handled ladle hung cleanly off the floor.",
+        [
+            ("Leaving the drum wide open so children scoop with unwashed tin cups", False),
+            ("Storing inside unwashed empty pesticide jerrycans", False),
+            ("Keeping dirty goats drinking from the same basin", False),
+            ("Using a narrow-mouthed covered vessel with a tap or dedicated clean long-handled ladle", True),
+        ],
+    ),
+    (
+        "In food-hygiene teaching, what is the 'Temperature Danger Zone' where food-poisoning bacteria multiply fastest inside cooked rice or stew?",
+        "Most pathogenic bacteria multiply exponentially between 5 C and 60 C (41 F to 140 F). Keep cold foods <5 C, hot foods >60 C, and avoid leaving cooked foods sitting lukewarm past 2 hours.",
+        [
+            ("5 C to 60 C", True),
+            ("-20 C to -5 C", False),
+            ("80 C to 100 C", False),
+            ("0 C strictly", False),
+        ],
+    ),
+    (
+        "Why does clearing silt and stagnant trash from choked street gutters sharply reduce urban vector-borne disease?",
+        "Choked gutters collect slow-moving nutrient-rich stagnant pools breeding Culex mosquitoes (nuisance biting/filariasis) and nearby Aedes/Anopheles pockets alongside rodents—environmental drainage cuts breeding permanently.",
+        [
+            ("Dry clean soil attracts double the mosquito swarms", False),
+            ("Flowing clean drains prevent stagnant breeding pools for mosquitoes and discourage rodents", True),
+            ("Gutters kill chlorine tablets instantly", False),
+            ("Trash dumps purify rain runoff naturally", False),
+        ],
+    ),
+    (
+        "Which practical home intervention reduces risk of rodent-borne diseases such as Lassa fever and leptospirosis?",
+        "Deny rats food, water, and shelter: seal grains in metal/tight-lidded containers, clear dense weeds around outer walls, patch floor/wall holes, sweep crumbs promptly, and dispose of waste in covered bins.",
+        [
+            ("Stacking uncovered maize sacks right beside sleeping mats", False),
+            ("Piling brushwood against kitchen windows", False),
+            ("Storing food in tight rat-proof containers, patching holes, clearing brush, and covering refuse", True),
+            ("Leaving food scraps open overnight indoors", False),
+        ],
+    ),
+    (
+        "In rural homes cooking daily over smoky indoor firewood or charcoal stoves, which health improvement follows switching to ventilated outdoor cooking or improved clean cookstoves?",
+        "Fine smoke particulates (PM2.5) irritate airways severely, doubling childhood pneumonia deaths and driving chronic lung disease (COPD) and low birthweight in mothers. Ventilation and clean stoves sharply cut acute respiratory infections.",
+        [
+            ("Higher rates of childhood pneumonia", False),
+            ("Increased carbon monoxide headaches", False),
+            ("Complete elimination of malaria", False),
+            ("Lower rates of childhood pneumonia, COPD in women, and eye irritation", True),
+        ],
+    ),
+    (
+        "A school health club wants to prevent tramadol, shisha, and alcohol misuse among junior high students. Which primary-prevention strategy works best?",
+        "Fear-only scolding rarely changes teen behavior. Peer-led interactive clubs building refusal/life skills, correcting false myths (e.g., 'shisha is safe water vapour'), and creating positive sports/mentorship alternatives yield stronger protection.",
+        [
+            ("Peer-led life-skills and refusal-training clubs paired with accurate myth-busting and youth activities", True),
+            ("Showing graphic terrifying posters silently once a year", False),
+            ("Expelling students without ever discussing peer pressure", False),
+            ("Teaching that shisha contains zero nicotine or tar", False),
+        ],
+    ),
+    (
+        "Which roadside prevention trio addresses the highest-impact causes of fatal road-traffic injuries among young adults in Ghanaian towns?",
+        "Correctly fastened crash helmets for motorbike/okada riders and pillions, seatbelts for all vehicle occupants, safe speed/no drunk driving, and reflective pedestrian crossings prevent severe traumatic brain injury and death.",
+        [
+            ("Driving faster at night without headlights", False),
+            ("Fastened motorbike helmets, seatbelts, zero drunk driving, and safe pedestrian crossings", True),
+            ("Carrying four passengers unhelmeted on one bike", False),
+            ("Crossing highways while reading mobile phones", False),
+        ],
+    ),
+    (
+        "What basic daily nutritional addition supports healthy fetal growth during pregnancy and sustains milk volume during exclusive breastfeeding?",
+        "Advise ONE extra small healthy meal daily during pregnancy (and roughly two extra healthy snacks/one extra nutritious meal daily while breastfeeding) built from locally affordable balanced staples, proteins, greens, and fluids.",
+        [
+            ("Halving daily food intake to keep delivery weight below 1.5 kg", False),
+            ("Avoiding all protein foods completely", False),
+            ("Adding one extra nutritious meal daily in pregnancy (and extra nutritious snacks/meal while lactating)", True),
+            ("Drinking only sweet energy sodas", False),
+        ],
+    ),
+    (
+        "A postpartum mother asks to rely strictly on the Lactational Amenorrhoea Method (LAM) for pregnancy prevention. All THREE criteria must hold simultaneously EXCEPT:",
+        "LAM is >98% effective ONLY when: (1) baby is under 6 months old, (2) mother has NOT had menstrual bleeding return (after day 56 postpartum), AND (3) mother is EXCLUSIVELY/fully breastfeeding day and night (no long gaps >4h day / >6h night). Once ANY criterion ends, start another method immediately.",
+        [
+            ("Infant is less than 6 months old", False),
+            ("Menses have NOT resumed postpartum", False),
+            ("Exclusive/nearly exclusive breastfeeding day and night", False),
+            ("Infant is already eating mashed solid food twice daily at 8 months", True),
+        ],
+    ),
+    (
+        "Why is male-partner involvement actively promoted during antenatal counseling and birth-preparedness planning at Ghanaian CHPS compounds?",
+        "Engaging fathers builds shared emotional support, eliminates delays in saving funds/arranging emergency transport, promotes ANC attendance and facility delivery, and reinforces shared infant nutrition and family planning choices.",
+        [
+            ("Because men share birth-preparedness decisions, emergency transport/savings, and supportive care", True),
+            ("Because husbands are legally required to forbid clinic visits", False),
+            ("To discourage women from speaking during consultations", False),
+            ("To replace skilled birth attendants completely", False),
+        ],
+    ),
+    (
+        "Which set captures the core elements of a Birth Preparedness and Complication Readiness (BPCR) plan reviewed with every expectant family?",
+        "Agreeing ahead on: chosen facility & skilled birth attendant, emergency danger signs, saved cash, reliable transport, a birth companion, clean delivery essentials, and identifying a compatible emergency blood donor prevents the deadly 'Three Delays.'",
+        [
+            ("Waiting until labour convulsions begin to borrow fare", False),
+            ("Facility choice, danger signs, savings, transport plan, birth companion, and potential blood donor", True),
+            ("Choosing an untrained neighbour without referral links", False),
+            ("Packing herbal concoctions to induce labour rapidly at home", False),
+        ],
+    ),
+    (
+        "In syndromic STI preventive counseling, what do the '4 Cs' stand for?",
+        "Effective STI control stops reinfection cycles via: Compliance (finish full course), Condoms (consistent correct use), Contact tracing (notify and treat sexual partner(s) too!), and Counseling (education/HIV testing).",
+        [
+            ("Call, Cancel, Charge, Close", False),
+            ("Clean, Boil, Freeze, Cover", False),
+            ("Compliance, Condoms, Contact/partner tracing, and Counseling", True),
+            ("Cure, Conceal, Ignore, Discharge", False),
+        ],
+    ),
+    (
+        "Which planning choice boosts attendance and active engagement during a rural community health durbar on malaria or hypertension?",
+        "Schedule outside peak farming, market, or religious hours; invite the Chief/Queen Mother to open briefly; use lively local-language visuals/role-play; keep talks concise; and reserve generous time for questions and demonstrations.",
+        [
+            ("Holding a 3-hour English lecture during peak Friday market trading", False),
+            ("Excluding local elders to surprise residents", False),
+            ("Reading dense spreadsheet printouts silently", False),
+            ("Scheduling outside peak farm/market hours with elders' support, visual local-language demos, and Q&A", True),
+        ],
+    ),
+    (
+        "During a day-4 postnatal home visit, which newborn eye or umbilical finding demands IMMEDIATE hospital referral rather than home observation?",
+        "Thick yellow pus with swollen red eyelids (ophthalmia neonatorum) or foul discharge/spreading redness around the umbilicus (omphalitis) rapidly progresses to blindness or fatal sepsis—refer urgently to hospital immediately.",
+        [
+            ("Thick yellow eye discharge with swollen lids OR foul spreading redness/pus around the cord", True),
+            ("A clean dry darkening cord stump with zero redness", False),
+            ("Occasional mild sneezing clearing nasal milk", False),
+            ("Soft yellowish seedy breastfed stool twice daily", False),
+        ],
+    ),
+])

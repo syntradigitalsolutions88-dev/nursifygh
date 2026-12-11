@@ -503,3 +503,256 @@ QUESTIONS.extend([
         ],
     ),
 ])
+
+QUESTIONS.extend([
+    (
+        "Which five childhood diseases are targeted together by Ghana's single Pentavalent vaccine (given at 6, 10, and 14 weeks)?",
+        "Pentavalent combines DPT (Diphtheria, Pertussis, Tetanus) + Hepatitis B + Haemophilus influenzae type b (Hib), streamlining immunization visits and improving coverage across all five life-threatening infections.",
+        [
+            ("Measles, Mumps, Rubella, Polio, and Yellow Fever", False),
+            ("Diphtheria, Pertussis, Tetanus, Hepatitis B, and Haemophilus influenzae type b (Hib)", True),
+            ("TB, Cholera, Typhoid, Malaria, and Meningitis A", False),
+            ("Rotavirus, PCV, Polio, BCG, and Tetanus", False),
+        ],
+    ),
+    (
+        "During caregiver education when administering childhood malaria vaccine at a Ghanaian CWC, what crucial clarification prevents rebound outbreaks?",
+        "Malaria vaccines provide substantial added protection against severe malaria and death—they do NOT provide 100% immunity and must ALWAYS be combined with nightly Insecticide-Treated Nets (ITNs), prompt testing/ACT treatment, and clearing breeding sites.",
+        [
+            ("Parents may safely discard all mosquito nets after dose 1", False),
+            ("Fever after vaccination no longer requires malaria RDT testing", False),
+            ("Malaria vaccine complements—never replaces—nightly ITNs, prompt testing/ACT care, and environmental control", True),
+            ("It cures adult severe malaria rapidly as treatment", False),
+        ],
+    ),
+    (
+        "Which cold-chain device is specifically designed for transporting small vaccine batches to a single-day rural outreach clinic (typically holding cold 1–2 days)?",
+        "Vaccine carriers are compact insulated boxes lined with 4 conditioned ice packs for daily outreach sessions; Cold Boxes are larger heavy-duty containers built for longer regional/district transport and emergency fridge holdover (up to several days).",
+        [
+            ("Vaccine carrier (lined with conditioned ice packs)", True),
+            ("Open plastic shopping bucket", False),
+            ("Walk-in National Freezer Room", False),
+            ("Glass display cabinet", False),
+        ],
+    ),
+    (
+        "A clinic receives 100 doses of Measles-Rubella vaccine in a month and administers 65 valid doses to children, discarding 35 unused reconstituted/damaged doses. What is the vaccine wastage rate?",
+        "Wastage Rate = ((Doses Issued/Used from stock - Doses Administered) / Doses Issued) x 100% = ((100 - 65) / 100) x 100% = 35%. Higher acceptable wastage applies to multi-dose lyophilized vaccines (e.g., BCG/MR) to avoid turning any child away ('no missed opportunities').",
+        [
+            ("15%", False),
+            ("35%", True),
+            ("65%", False),
+            ("10%", False),
+        ],
+    ),
+    (
+        "When the SAME screening test (fixed sensitivity and specificity) is deployed in a high-prevalence district versus a very low-prevalence district, how does its Positive Predictive Value (PPV) change?",
+        "PPV (probability that a positive test truly represents disease) rises sharply as underlying disease prevalence increases—and drops sharply in low-prevalence populations, producing more false positives requiring confirmatory testing.",
+        [
+            ("PPV drops strictly to zero in high-prevalence areas", False),
+            ("PPV never changes regardless of population prevalence", False),
+            ("PPV increases as disease prevalence increases", True),
+            ("Sensitivity itself drops automatically", False),
+        ],
+    ),
+    (
+        "An observational study notes heavy coffee drinkers have more lung cancer, until researchers adjust for smoking and the coffee link vanishes completely. What epidemiologic distortion explains the original fake link?",
+        "Confounding occurs when a third variable (smoking) is independently linked to BOTH the exposure (coffee) and the outcome (lung cancer), creating a spurious distortion of the true association.",
+        [
+            ("Recall bias", False),
+            ("Healthy worker effect", False),
+            ("Reverse causation exclusively", False),
+            ("Confounding", True),
+        ],
+    ),
+    (
+        "During a cholera investigation, an epidemic curve shows cases surging sharply upward in one tight cluster over 18 hours after a single wedding buffet, then falling rapidly with NO secondary wave. Which outbreak pattern is this?",
+        "A sharp single peak tightly clustered within roughly one incubation period points directly to a Point-Source Outbreak (common exposure at one specific event/time), unlike a propagated person-to-person curve showing progressively taller successive waves.",
+        [
+            ("Point-source common-exposure outbreak", True),
+            ("Propagated person-to-person outbreak", False),
+            ("Chronic endemic baseline trend", False),
+            ("Random seasonal noise", False),
+        ],
+    ),
+    (
+        "At a boarding school of 400 students, 80 eat contaminated waakye and 20 of those 80 develop acute gastroenteritis overnight. What is the food-specific Attack Rate among those who ate waakye?",
+        "Attack Rate = (Number of new ill cases among exposed / Total number exposed at risk) x 100% = (20 / 80) x 100% = 25%.",
+        [
+            ("5%", False),
+            ("25%", True),
+            ("20%", False),
+            ("50%", False),
+        ],
+    ),
+    (
+        "Out of 200 confirmed meningitis cases in a district outbreak, 16 patients die. What epidemiologic indicator equals 8%, and what does it reflect?",
+        "Case Fatality Rate (CFR) = (Deaths from the disease / Total diagnosed cases of the disease) x 100% = (16 / 200) x 100% = 8%, measuring disease severity/virulence and quality/timeliness of clinical management.",
+        [
+            ("Crude mortality rate", False),
+            ("Attack rate", False),
+            ("Case Fatality Rate (CFR), measuring severity and clinical response", True),
+            ("Infant mortality ratio", False),
+        ],
+    ),
+    (
+        "How is the Crude Birth Rate (CBR) calculated for a district during one calendar year?",
+        "CBR = (Total live births in a calendar year / Estimated mid-year total population) x 1,000.",
+        [
+            ("Total pregnancies divided by women aged 15–49 x 100", False),
+            ("Stillbirths divided by live births x 100,000", False),
+            ("Live births divided by total deaths x 10", False),
+            ("Total live births divided by mid-year total population x 1,000", True),
+        ],
+    ),
+    (
+        "Which four core operational pillars underpin Primary Health Care (PHC) from the Alma-Ata Declaration?",
+        "Equitable distribution, Community participation, Intersectoral collaboration (agriculture, water, education, housing), and Appropriate technology (affordable, effective, culturally acceptable solutions) sustain universal PHC.",
+        [
+            ("Equitable distribution, community participation, intersectoral collaboration, and appropriate technology", True),
+            ("Urban hospital monopoly, cash-and-carry, high-cost tech, and secrecy", False),
+            ("Private insurance exclusivity and specialist-only access", False),
+            ("Curative surgery only with zero prevention", False),
+        ],
+    ),
+    (
+        "In Ghana Health Service's decentralized three-tier delivery hierarchy, which facility level sits at the base directly inside communities delivering doorstep primary care?",
+        "CHPS (Community-based Health Planning and Services) forms the foundational community-level tier beneath sub-district Health Centres, District Hospitals, Regional Hospitals, and Teaching/Tertiary Hospitals.",
+        [
+            ("Teaching Hospital", False),
+            ("CHPS zone / compound", True),
+            ("Regional Health Directorate", False),
+            ("National Ambulance Headquarters", False),
+        ],
+    ),
+    (
+        "Under Ghana's Public Health Act, 2012 (Act 851), which public-health measure is legally authorized to stop spread of a dangerous quarantinable epidemic disease?",
+        "Act 851 consolidates public-health laws—covering communicable-disease control (mandatory notification, isolation/quarantine, vaccination orders), tobacco control, environmental sanitation, and Food and Drugs Authority regulation.",
+        [
+            ("Banning all district health workers from wearing masks", False),
+            ("Closing rural pharmacies permanently without inspection", False),
+            ("Compulsory reporting, isolation/quarantine, and public health sanitary enforcement", True),
+            ("Eliminating food safety inspections", False),
+        ],
+    ),
+    (
+        "When boiling unclear water as emergency household disinfection against cholera or typhoid, how long should clear water be kept at a rolling boil?",
+        "Once water reaches a vigorous rolling boil (100 C at sea level), maintaining 1 full minute (3 minutes at high altitude) reliably destroys enteric bacteria, viruses, and protozoan cysts.",
+        [
+            ("Lukewarm heating to 40 C for 10 seconds", False),
+            ("30 minutes boiling dry until brown residue remains", False),
+            ("No heat needed—leaving in moonlight suffices", False),
+            ("A vigorous rolling boil for at least 1 minute", True),
+        ],
+    ),
+    (
+        "Which solid waste management hierarchy ranks options from MOST environmentally preferred to LEAST preferred?",
+        "Waste prevention sits at the top: Reduce (avoid generating waste) -> Reuse -> Recycle/Compost -> Energy/Recovery -> Safe controlled Disposal/Landfill last.",
+        [
+            ("Reduce -> Reuse -> Recycle -> Treatment/Recovery -> Safe Disposal last", True),
+            ("Open burning -> River dumping -> Landfill -> Reduce", False),
+            ("Landfill first -> Recycle never -> Increase packaging", False),
+            ("Scatter plastics roadside -> Compost batteries", False),
+        ],
+    ),
+    (
+        "Small-scale illegal mining ('galamsey') exposes Ghanaian communities simultaneously to which major occupational and environmental hazard pair?",
+        "Artisanal gold mining frequently uses elemental mercury (neurotoxic renal/CNS damage, fish contamination) alongside heavy silica dust driving irreversible silicosis and severe turbidity/pollution of drinking water sources.",
+        [
+            ("Vitamin D excess and frostbite", False),
+            ("Mercury toxicity and silicosis (plus polluted drinking water)", True),
+            ("Scurvy and altitude sickness", False),
+            ("Rickets and hyperkalaemia exclusively", False),
+        ],
+    ),
+    (
+        "What strategy defines Integrated Vector Management (IVM) for sustainable malaria control?",
+        "IVM combines complementary evidence-based interventions rather than relying on one chemical—LLINs, Indoor Residual Spraying (IRS), larval source management/drainage, housing screening, and community participation—to slow insecticide resistance.",
+        [
+            ("Spraying expired crop pesticides inside cooking pots", False),
+            ("Relying solely on a single insecticide forever", False),
+            ("Combining LLINs, IRS, environmental/larval management, and community engagement to maximize impact and curb resistance", True),
+            ("Closing every clinic during rainy season", False),
+        ],
+    ),
+    (
+        "Which annual preventive Mass Drug Administration (MDA) drug combination is used in Ghana to interrupt community transmission of Lymphatic Filariasis (elephantiasis)?",
+        "Annual community-wide MDA with ivermectin plus albendazole (in onchocerciasis co-endemic areas) clears circulating microfilariae from blood, preventing mosquitoes from spreading infection while morbidity care relieves lymphoedema.",
+        [
+            ("Ivermectin plus albendazole annually", True),
+            ("Daily high-dose aspirin", False),
+            ("Single-dose oral paracetamol", False),
+            ("Topical hydrocortisone ointment", False),
+        ],
+    ),
+    (
+        "Which flying insect vector breeds in fast-flowing oxygenated rivers and transmits Onchocerciasis ('River Blindness')?",
+        "Female Simulium blackflies transmit Onchocerca volvulus larvae while biting near fast-running rivers; annual community-directed ivermectin (Mectizan) protects vision and halts transmission.",
+        [
+            ("Night-biting Culex mosquito", False),
+            ("Simulium blackfly", True),
+            ("Head louse", False),
+            ("Sandfly exclusively", False),
+        ],
+    ),
+    (
+        "To eliminate human deaths from dog-mediated rabies across a Ghanaian district, approximately what minimum percentage of the domestic dog population should be vaccinated annually?",
+        "WHO recommends reaching and maintaining at least 70% annual canine vaccination coverage to break sustained dog-to-dog rabies transmission and protect children from fatal exposure.",
+        [
+            ("10% coverage", False),
+            ("25% coverage", False),
+            ("At least 70% annual coverage", True),
+            ("100% human quarantine with zero dog vaccines", False),
+        ],
+    ),
+    (
+        "Under the Health Belief Model, a young mother who finally sleeps under an ITN right after watching her neighbour's child hospitalized with cerebral malaria is triggered by which construct?",
+        "A 'Cue to Action' is an internal or external trigger (news story, relative's illness, radio alert, health worker prompt) that nudges someone already perceiving risk/benefit into taking concrete preventive action.",
+        [
+            ("Perceived barrier", False),
+            ("Unavoidable genetic fate", False),
+            ("Learned helplessness", False),
+            ("Cue to action", True),
+        ],
+    ),
+    (
+        "In evaluating routine district EPI coverage rapidly via the classic WHO 30 x 7 cluster survey, what does '30 x 7' describe?",
+        "Researchers select 30 clusters (villages/enumeration areas, probability proportional to size) and assess vaccination status of 7 eligible children per cluster (total ~210 children)—a practical, statistically robust cluster-sampling method.",
+        [
+            ("30 clinics open 7 days per week", False),
+            ("30 randomly selected clusters with 7 eligible children surveyed in each cluster", True),
+            ("30 vaccine doses given by age 7 months", False),
+            ("30 nurses inspecting 7 fridges", False),
+        ],
+    ),
+    (
+        "During an IMCI young-infant (<2 months) assessment, a 12-day-old baby has redness and pus around the umbilicus spreading widely outward onto the abdominal skin (>1 cm). How is this classified?",
+        "Local superficial umbilical redness/pus confined solely to the stump treats as Local Bacterial Infection (oral antibiotic + home care). Redness extending far onto abdominal skin or fever/poor feeding signifies Possible Serious Bacterial Infection requiring pre-referral injectable antibiotics and URGENT hospital transfer.",
+        [
+            ("Normal healing granulation tissue", False),
+            ("Local mild infection treated with palm oil", False),
+            ("Possible Serious Bacterial Infection: give pre-referral antibiotics and refer urgently", True),
+            ("Routine diaper rash needing talcum powder", False),
+        ],
+    ),
+    (
+        "After a situational analysis identifies malaria, teen pregnancy, diarrhoeal disease, and hypertension in a district, which standard criteria guide communities to rank health priorities fairly?",
+        "Sound public-health prioritization evaluates magnitude (how many affected), severity (mortality/disability), feasibility/cost-effectiveness of available interventions, and community concern/readiness.",
+        [
+            ("Magnitude, severity, feasibility of control, and community concern", True),
+            ("Whichever topic sounds most glamorous on social media", False),
+            ("Ignoring severity and picking alphabetically", False),
+            ("Selecting solely the disease with zero known cure", False),
+        ],
+    ),
+    (
+        "How does Ghana's National Health Insurance Scheme (NHIS) advance Universal Health Coverage (UHC)?",
+        "By pooling prepaid contributions across healthy and sick members, NHIS shields households from catastrophic out-of-pocket hospital fees at the point of care and expands equitable access to essential health services.",
+        [
+            ("By charging uninsured prices double at emergencies", False),
+            ("By pooling financial risk via prepayment to curb catastrophic out-of-pocket spending and widen care access", True),
+            ("By replacing all primary clinics with private cash pharmacies", False),
+            ("By restricting coverage strictly to salaried urban executives", False),
+        ],
+    ),
+])
