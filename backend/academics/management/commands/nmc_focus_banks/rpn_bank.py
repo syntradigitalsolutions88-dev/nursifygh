@@ -250,3 +250,256 @@ QUESTIONS = [
         ],
     ),
 ]
+
+QUESTIONS.extend([
+    (
+        "An elderly inpatient on the Medical Ward suddenly becomes disoriented to time and place over 12 hours, fluctuates between agitation and drowsiness, and picks at imaginary insects after a urinary tract infection. How does this differ from dementia?",
+        "Delirium has an acute onset over hours to days with fluctuating consciousness and inattention driven by a reversible medical cause (infection, hypoxia, electrolyte imbalance). Dementia develops gradually over months to years with preserved alertness early on.",
+        [
+            ("Dementia: begin permanent custodial care without checking labs", False),
+            ("Delirium: evaluate and treat the underlying acute medical trigger while ensuring safety", True),
+            ("Chronic schizophrenia: administer long-acting depot haloperidol stat", False),
+            ("Normal aging: sedate nightly with high-dose anticholinergics", False),
+        ],
+    ),
+    (
+        "Seventy-two hours after his last heavy drinking episode, a hospitalized man develops visual hallucinations, severe agitation, coarse tremors, fever 38.8 C, HR 132 bpm, and BP 180/108 mmHg. What emergency is occurring?",
+        "Delirium tremens (DTs) is the most severe, potentially fatal alcohol withdrawal stage, peaking 48 to 96 hours after the last drink. Prompt symptom-triggered benzodiazepines, IV fluids, thiamine, and continuous vital-sign monitoring prevent seizures and cardiovascular collapse.",
+        [
+            ("Delirium tremens requiring urgent benzodiazepine titration, thiamine, and close monitoring", True),
+            ("Simple mild hangover resolved with strong coffee", False),
+            ("Clozapine agranulocytosis", False),
+            ("Uncomplicated caffeine withdrawal", False),
+        ],
+    ),
+    (
+        "A patient brought to casualty after swallowing 30 tablets of amitriptyline (tricyclic antidepressant) develops dry flushed skin, dilated pupils, seizures, and a widening QRS complex on the ECG monitor. Which life-threatening toxicity drives the priority care?",
+        "TCA overdose causes lethal sodium-channel blockade leading to wide-QRS ventricular arrhythmias, hypotension, and seizures. Secure the airway, place continuous cardiac monitoring, and prepare IV sodium bicarbonate to narrow the QRS complex and protect the myocardium.",
+        [
+            ("Give oral flumazenil to reverse the antidepressant", False),
+            ("Induce vomiting immediately with salt water", False),
+            ("Monitor ECG continuously, support airway, and prepare IV sodium bicarbonate for QRS widening", True),
+            ("Administer IM haloperidol to prevent agitation", False),
+        ],
+    ),
+    (
+        "A bipolar patient on maintenance lithium asks what blood range keeps the medication effective and safe without causing toxicity. Which target range is correct?",
+        "Lithium has a narrow therapeutic window: maintenance therapy generally targets 0.6 to 1.2 mEq/L, and toxicity typically emerges above 1.5 mEq/L (life-threatening above 2.0 mEq/L). Advise steady salt and fluid intake, especially during sweating or gastroenteritis.",
+        [
+            ("2.5 to 4.0 mEq/L", False),
+            ("0.05 to 0.2 mEq/L", False),
+            ("1.8 to 2.5 mEq/L", False),
+            ("0.6 to 1.2 mEq/L", True),
+        ],
+    ),
+    (
+        "A 20-year-old woman of childbearing age starts sodium valproate for bipolar disorder. Which crucial safety warning should the psychiatric nurse verify and reinforce with the prescriber?",
+        "Sodium valproate carries a high teratogenic risk for neural tube defects (spina bifida) and neurodevelopmental delay, plus hepatotoxicity and pancreatitis. Ensure effective contraception counseling, baseline liver/platelet checks, and discuss safer alternatives when pregnancy is possible.",
+        [
+            ("It is strongly teratogenic (neural tube defects) and requires strict reproductive counseling and LFT monitoring", True),
+            ("It prevents pregnancy completely without contraception", False),
+            ("It turns urine orange safely with zero liver risk", False),
+            ("It should be stopped abruptly overnight if dizziness occurs", False),
+        ],
+    ),
+    (
+        "During assessment of a patient with chronic schizophrenia, the nurse documents poverty of speech (alogia), loss of motivation (avolition), social withdrawal, and flat emotional expression. How are these symptoms categorized?",
+        "Negative symptoms represent the absence or loss of normal emotional, social, and motivational functioning, distinguishing them from positive symptoms (hallucinations, delusions, disorganized speech).",
+        [
+            ("Positive psychotic symptoms", False),
+            ("Negative symptoms of schizophrenia", True),
+            ("Manic grandiosity features", False),
+            ("Extrapyramidal dystonic reactions", False),
+        ],
+    ),
+    (
+        "Which clinical feature specifically distinguishes Bipolar I disorder from Bipolar II disorder?",
+        "Bipolar I requires at least one lifetime full manic episode (lasting >=7 days, or any duration if hospitalization is needed, or showing psychosis/severe impairment). Bipolar II features hypomanic episodes (>=4 days without marked impairment or hospitalization) paired with at least one major depressive episode.",
+        [
+            ("Presence of at least one full manic episode (severe impairment, psychosis, or hospitalization) in Bipolar I", True),
+            ("Total absence of depressive episodes in Bipolar II", False),
+            ("Hallucinations lasting only 10 minutes", False),
+            ("Occurrence exclusively in adults above age 65", False),
+        ],
+    ),
+    (
+        "Under Ghana's Mental Health Act, 2012 (Act 846), what is the primary mandate of Visiting Committees inspecting psychiatric facilities and prayer camps?",
+        "Act 846 establishes independent Visiting Committees to inspect living conditions, treatment standards, and human-rights safeguards—ensuring humane, non-abusive care (no chaining or starvation) and relaying patient grievances.",
+        [
+            ("Collecting unpaid hospital consultation fees", False),
+            ("Prescribing antipsychotic injections independently", False),
+            ("Inspecting facilities to protect patient dignity, living conditions, and human rights", True),
+            ("Approving permanent indefinite detention without review", False),
+        ],
+    ),
+    (
+        "A patient brought in by police under emergency provisions of Ghana's Mental Health Act, 2012 (Act 846) has the legal right to receive:",
+        "Act 846 guarantees humane treatment in the least restrictive setting, protection from torture or chaining, clear explanation of rights, access to complaints/tribunal review, and privacy consistent with safety.",
+        [
+            ("Indefinite shackling until family pays fees", False),
+            ("Public disclosure of their diagnosis to employers", False),
+            ("Automatic loss of every civil right permanently", False),
+            ("Humane, non-discriminatory care in the least restrictive environment with timely review of detention", True),
+        ],
+    ),
+    (
+        "A road-crash survivor experiences vivid daytime flashbacks 3 months after the event, screams at car horns, avoids travelling past the highway, and sleeps poorly with hypervigilance. Which nursing intervention helps most during an active flashback?",
+        "These core intrusion, avoidance, and hyperarousal symptoms indicate PTSD. During a flashback, avoid sudden touching; speak calmly, orient the patient to the present safe environment, and use sensory grounding techniques (e.g., 5-4-3-2-1 or feet firmly on the floor).",
+        [
+            ("Force the patient to ride immediately past the crash site", False),
+            ("Guide sensory grounding techniques and calmly orient the patient to present safety", True),
+            ("Grab the patient tightly from behind without warning", False),
+            ("Tell the patient to forget the accident permanently", False),
+        ],
+    ),
+    (
+        "A student terrified of riding elevators begins gradual therapy pairing deep muscle relaxation first with looking at an elevator photo, then standing in the lobby, then riding one floor. What behavioral therapy is used?",
+        "Systematic desensitization uses graduated exposure combined with relaxation training (reciprocal inhibition) to extinguish conditioned phobic anxiety step by step—unlike flooding, which exposes intensely all at once.",
+        [
+            ("Aversion therapy", False),
+            ("Flooding", False),
+            ("Systematic desensitization", True),
+            ("Electroconvulsive therapy", False),
+        ],
+    ),
+    (
+        "A normal-weight female university student presents with swollen parotid glands, dental enamel erosion, calluses over the knuckles (Russell's sign), and serum potassium of 2.7 mmol/L. Which condition do these signs suggest?",
+        "Self-induced vomiting in bulimia nervosa exposes teeth to gastric acid, enlarges parotids, scars the knuckles against incisors, and causes dangerous hypokalaemia and metabolic alkalosis risking fatal cardiac arrhythmias.",
+        [
+            ("Bulimia nervosa with purging-induced hypokalaemia", True),
+            ("Classic anorexia nervosa exclusively", False),
+            ("Iron overload haemochromatosis", False),
+            ("Tardive dyskinesia", False),
+        ],
+    ),
+    (
+        "During the termination phase of a structured therapeutic nurse-patient relationship (Peplau's model), a patient who had improved suddenly reports old anxious symptoms returning and says she feels abandoned. How should the nurse respond?",
+        "Mild regression and renewed anxiety are common separation responses during termination. Validate feelings openly, review progress achieved together, reinforce coping strategies and community follow-up links, and maintain the planned ending boundary.",
+        [
+            ("Extend daily personal meetings indefinitely with your private mobile number", False),
+            ("Leave the ward silently on the final day without saying goodbye", False),
+            ("Validate the feeling, review progress/coping tools, and confirm follow-up support while keeping the boundary", True),
+            ("Diagnose complete treatment failure and restart admission", False),
+        ],
+    ),
+    (
+        "A nurse notices herself becoming unusually protective and impatient toward a young inpatient solely because he reminds her of her stubborn younger brother. What psychological phenomenon is occurring?",
+        "Countertransference occurs when the nurse unconsciously projects personal feelings from past relationships onto the patient. Transference flows the opposite direction (patient onto nurse). Self-awareness and clinical supervision prevent boundary violations.",
+        [
+            ("Transference", False),
+            ("Countertransference", True),
+            ("Sublimation", False),
+            ("Reaction formation", False),
+        ],
+    ),
+    (
+        "An angry visitor begins shouting and clenching his fists in the psychiatric clinic hallway while standing close to the reception desk. Which verbal de-escalation stance is SAFEST?",
+        "Maintain a safe buffer distance (at least two arm's lengths), keep an unobstructed exit behind you, stay calm with a low steady voice, show open relaxed hands, avoid cornering or lecturing, and validate frustration while setting clear safety limits.",
+        [
+            ("Stand nose-to-nose pointing a finger to assert dominance", False),
+            ("Corner the visitor inside a locked supply closet", False),
+            ("Turn your back completely and lock the exit behind you", False),
+            ("Keep a safe distance with a clear exit, use a calm low voice, and set respectful boundaries", True),
+        ],
+    ),
+    (
+        "A young soldier suddenly loses vision in both eyes immediately after witnessing traumatic battlefield violence, yet ophthalmological and brain imaging exams are completely normal and he appears oddly calm (la belle indifference). Which disorder fits best?",
+        "Conversion disorder (functional neurological symptom disorder) produces real, involuntary sensory or motor deficits incompatible with anatomical pathology, commonly triggered by severe psychological stress—unlike malingering, the symptom is NOT consciously faked.",
+        [
+            ("Malingering for financial compensation", False),
+            ("Factitious disorder imposed on another", False),
+            ("Conversion disorder (functional neurological symptom disorder)", True),
+            ("Acute glaucoma", False),
+        ],
+    ),
+    (
+        "A patient with borderline personality disorder loudly praises the morning-shift nurse as 'the only caring angel' while calling the afternoon nurse 'cruel and evil,' causing tension between staff. What is this defense mechanism and the correct team action?",
+        "Splitting (viewing people as all-good or all-bad) protects against fear of abandonment. Prevent team division through consistent care plans, clear calm limits, direct unified handovers, and DBT-informed distress-tolerance coaching.",
+        [
+            ("Splitting: maintain unified team communication, consistent limits, and non-punitive validation", True),
+            ("Allow the patient to choose only her favourite nurse to change all rules", False),
+            ("Scold the afternoon nurse publicly in front of the patient", False),
+            ("Discharge the patient angrily during the shouting episode", False),
+        ],
+    ),
+    (
+        "A patient with antisocial personality disorder repeatedly flatters junior students to sneak mobile phones and cigarettes past ward security. What nursing approach prevents manipulation?",
+        "Firm, matter-of-fact limit setting applied uniformly by every staff member removes opportunities to exploit individual kindness while focusing on objective consequences rather than moral lecturing.",
+        [
+            ("Make secret friendly exceptions when the patient promises to behave", False),
+            ("Enforce clear, consistent unit rules across all staff without bargaining or punitive anger", True),
+            ("Leave the patient completely unsupervised to build self-esteem", False),
+            ("Engage in loud personal arguments about morality", False),
+        ],
+    ),
+    (
+        "A patient starting disulfiram (Antabuse) for alcohol relapse prevention asks why he must avoid alcohol-based mouthwash, cough syrups, and fermented sauces. What reaction is being prevented?",
+        "Disulfiram blocks aldehyde dehydrogenase, causing toxic acetaldehyde buildup upon even trace alcohol exposure—triggering severe flushing, throbbing headache, projectile vomiting, hypotension, tachycardia, and potentially fatal cardiovascular collapse.",
+        [
+            ("Severe hypertensive crisis from tyramine", False),
+            ("Acute agranulocytosis within 2 hours", False),
+            ("Painful disulfiram-ethanol reaction from toxic acetaldehyde accumulation", True),
+            ("Mild harmless orange urine staining", False),
+        ],
+    ),
+    (
+        "Parents of an 8-year-old boy prescribed methylphenidate for ADHD ask the best time of day to give the medication to prevent sleeplessness and appetite loss. What advice is accurate?",
+        "Methylphenidate is a central nervous system stimulant that suppresses appetite and causes insomnia if given late. Administer in the morning (or early afternoon for second dose) AFTER meals, and track serial height and weight on growth charts.",
+        [
+            ("At bedtime on an empty stomach", False),
+            ("Only during school holidays", False),
+            ("Double the dose before every evening snack", False),
+            ("In the morning after breakfast, avoiding late-evening doses, while monitoring growth", True),
+        ],
+    ),
+    (
+        "A resident with moderate Alzheimer's disease walks anxiously toward the gate at dusk saying 'I must go home to cook supper for my mother,' even though her mother died 30 years ago. What is the BEST therapeutic response?",
+        "Validation therapy acknowledges the emotional longing behind the confusion instead of harshly reorienting and re-traumatizing the patient with grief. Validate warmly, then gently redirect toward a comforting familiar activity.",
+        [
+            ("Validate her feelings calmly and gently redirect her attention to a comforting evening activity", True),
+            ("Insist firmly 'Your mother is dead—remember that!' until she cries", False),
+            ("Lock her tightly into a chair with bedsheets", False),
+            ("Open the street gate so she can walk out alone", False),
+        ],
+    ),
+    (
+        "In rural Ghanaian community psychiatric care, why do mental health nurses respectfully engage traditional and faith-based healers alongside families?",
+        "Many Ghanaian families consult traditional or faith healers first due to cultural beliefs around illness causation. Respectful partnership reduces stigma, encourages safe humane practices free of chaining, and facilitates early referral for evidence-based medication and follow-up.",
+        [
+            ("To replace all psychotropic drugs completely with unverified herbs", False),
+            ("To build trust, end harmful chaining/starvation, reduce stigma, and promote timely referral for safe treatment", True),
+            ("To disclose confidential hospital charts publicly at prayer sessions", False),
+            ("Because psychiatric medications are illegal in Ghana", False),
+        ],
+    ),
+    (
+        "Under Ghana's Persons with Disability Act, 2006 (Act 715), employers and public institutions are prohibited from:",
+        "Act 715 protects dignity, equal access, healthcare, education, and employment—prohibiting unfair discrimination, exploitation, or degrading treatment of persons living with physical, sensory, or psychosocial disabilities.",
+        [
+            ("Providing accessible ramps and reasonable workplace accommodations", False),
+            ("Offering equal educational admission opportunities", False),
+            ("Discriminating against, mocking, or denying access/employment solely on the basis of disability", True),
+            ("Supporting community-based rehabilitation programmes", False),
+        ],
+    ),
+    (
+        "A 19-year-old starting fluoxetine (SSRI) for major depression feels frustrated on day 5 saying 'I see zero improvement!' What two essential counseling points must the nurse provide?",
+        "SSRIs typically require 2 to 6 weeks for full mood improvement, and energy/motivation often improves BEFORE hopeless thoughts lift—temporarily elevating suicide execution risk in the first weeks. Encourage adherence and monitor closely for emerging suicidal ideation.",
+        [
+            ("Stop immediately because SSRIs must cure depression within 24 hours", False),
+            ("Double the dose tomorrow until mood improves immediately", False),
+            ("Switch directly onto an MAOI on day 6 with no washout", False),
+            ("Explain the 2-to-6-week onset lag and advise close safety monitoring for suicidal thoughts as energy rises", True),
+        ],
+    ),
+    (
+        "After 4 months of regular oral sertraline therapy, a patient decides she feels 'completely cured' and abruptly stops taking her tablets, developing dizziness, nausea, insomnia, and 'brain zap' shocks. What happened?",
+        "Abruptly stopping SSRIs triggers Antidepressant Discontinuation Syndrome (FINISH: Flu-like symptoms, Insomnia, Nausea, Imbalance, Sensory disturbances, Hyperarousal). Antidepressants must always be tapered gradually under prescriber supervision.",
+        [
+            ("Antidepressant discontinuation syndrome requiring prescriber-guided gradual tapering", True),
+            ("Immediate stroke from SSRI allergy", False),
+            ("Classic tardive dyskinesia", False),
+            ("Lithium nephrotoxicity", False),
+        ],
+    ),
+])

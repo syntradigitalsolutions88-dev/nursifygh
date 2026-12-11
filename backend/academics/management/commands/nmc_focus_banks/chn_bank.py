@@ -250,3 +250,256 @@ QUESTIONS = [
         ],
     ),
 ]
+
+QUESTIONS.extend([
+    (
+        "Under Ghana's routine EPI infant schedule, at which visit is Inactivated Polio Vaccine (IPV) introduced alongside Pentavalent 3, OPV 3, and PCV 3 to boost protection against poliovirus?",
+        "The standard 14-week infant visit consolidates Pentavalent 3, OPV 3, PCV 3, and injectable IPV (0.5 mL IM) to establish robust systemic humoral immunity alongside mucosal immunity from oral polio.",
+        [
+            ("At birth", False),
+            ("At 14 weeks of age", True),
+            ("At 9 months of age", False),
+            ("At 18 months of age", False),
+        ],
+    ),
+    (
+        "Shortly after administering 0.05 mL of BCG intradermally into a newborn's right upper arm, what immediate local sign confirms proper intradermal placement?",
+        "A correctly placed intradermal BCG injection raises a small pale flat dimpled bleb (wheal, ~5 mm) immediately; placing it too deeply subcutaneously risks cold abscess and BCG lymphadenitis.",
+        [
+            ("A raised pale wheal (bleb) appearing immediately at the injection site", True),
+            ("Immediate brisk dark bleeding filling a syringe", False),
+            ("Complete absence of any skin change or elevation", False),
+            ("Instant severe generalized rash within 10 seconds", False),
+        ],
+    ),
+    (
+        "During an IMCI assessment, an 8-month-old infant with cough has NO danger signs and NO chest indrawing, but her respiratory rate is 54 breaths/min (counted twice for 60 seconds). How is she classified?",
+        "IMCI fast-breathing cut-offs: <2 months >=60/min; 2 to 11 months >=50/min; 12 months to 5 years >=40/min. Fast breathing without chest indrawing or danger signs classifies as Pneumonia—treat with oral amoxicillin, soothe throat, counsel return signs, and follow up in 3 days.",
+        [
+            ("No pneumonia: cough or cold only", False),
+            ("Very severe disease requiring immediate intubation", False),
+            ("Pneumonia (fast breathing for 2–11 months): treat with oral amoxicillin and follow up", True),
+            ("Normal quiet infant respiration", False),
+        ],
+    ),
+    (
+        "A 3-year-old boy brought to a CHPS compound has cough, stridor while completely calm, and lower chest wall indrawing. Under IMCI guidelines, what is the PRIORITY action?",
+        "Stridor in a calm child or severe chest indrawing with danger signs signifies Severe Pneumonia or Very Severe Disease—give the first pre-referral dose of appropriate antibiotic (e.g., injectable ampicillin + gentamicin or per GHS protocol) and refer URGENTLY to hospital.",
+        [
+            ("Send home with warm honey tea alone", False),
+            ("Wait 5 days to observe whether fever clears", False),
+            ("Prescribe cough suppressant syrup and discharge", False),
+            ("Give first pre-referral antibiotic dose and refer urgently to hospital", True),
+        ],
+    ),
+    (
+        "A 2-year-old child diagnosed with acute measles presents with runny nose, red eyes, and generalized rash. Why does IMCI mandate Vitamin A supplementation on days 1 and 2?",
+        "Acute measles rapidly depletes liver Vitamin A stores, causing corneal ulceration/blindness and soaring mortality from pneumonia and diarrhoea. Age-appropriate high-dose Vitamin A (200,000 IU for >=12 mo) given immediately and repeated the next day cuts deaths markedly.",
+        [
+            ("To cure measles virus directly within 2 hours", False),
+            ("To replenish Vitamin A stores and prevent measles-related blindness and severe mortality", True),
+            ("To lighten skin rash pigmentation cosmetically", False),
+            ("To replace routine MMR vaccination permanently", False),
+        ],
+    ),
+    (
+        "While examining a febrile 4-year-old complaining of ear pain, the CHN observes a painful tender red swelling immediately behind the child's right ear. What condition must be referred urgently?",
+        "Tender swelling behind the pinna indicates acute mastoiditis—a deep bacterial bone infection risking meningitis or brain abscess. Give first-dose pre-referral antibiotic and paracetamol for pain, then refer urgently to hospital.",
+        [
+            ("Benign external earwax blockage", False),
+            ("Mild swimmer's ear needing olive oil drops only", False),
+            ("Acute mastoiditis requiring pre-referral antibiotic and urgent hospital referral", True),
+            ("Normal skull landmark variation", False),
+        ],
+    ),
+    (
+        "A mother brings her 16-month-old child passing frequent mucoid stools streaked with visible red blood for 2 days without dehydration. Under IMCI, how is this treated?",
+        "Diarrhoea with visible blood in stool is classified as Dysentery (commonly Shigella in Ghana). Treat empirically with a recommended oral antibiotic (such as ciprofloxacin per Ghana STG/IMCI), zinc for 10–14 days, ORS/fluids, continued feeding, and follow up in 2 days.",
+        [
+            ("Oral ciprofloxacin per protocol, zinc supplementation, fluids, and 2-day follow-up", True),
+            ("Stop breastfeeding immediately and withhold food", False),
+            ("Give oral loperamide to halt all bowel movements", False),
+            ("Send home with plain sugar water only", False),
+        ],
+    ),
+    (
+        "A 14-month-old child with MUAC 10.9 cm has NO bilateral pitting oedema, NO fever, NO medical complications, and passes the Ready-to-Use Therapeutic Food (RUTF/Plumpy'Nut) appetite test eagerly. Where is this child managed?",
+        "Uncomplicated SAM with a good appetite is safely managed in the community through the Outpatient Therapeutic Programme (OTP) using weekly RUTF rations, routine antibiotics/folic acid/deworming as scheduled, and weekly growth checks—reserving inpatient stabilization (SC) for complications or poor appetite.",
+        [
+            ("Permanent inpatient ICU admission", False),
+            ("Outpatient Therapeutic Programme (OTP) with weekly RUTF and monitoring", True),
+            ("No treatment required until MUAC drops under 8 cm", False),
+            ("Immediate blood transfusion at clinic", False),
+        ],
+    ),
+    (
+        "During weekly IDSR surveillance in Ghana's Northern meningitis belt (district population >=30,000), what distinguishes an 'alert threshold' from an 'epidemic threshold' for meningococcal meningitis?",
+        "An alert threshold (e.g., 3 suspected cases/100,000/week) triggers heightened vigilance, lab verification, and stock prepositioning; crossing the epidemic threshold (10 cases/100,000/week) mandates immediate reactive mass vaccination, active case finding, and outbreak control response.",
+        [
+            ("Alert triggers intensified surveillance and readiness; epidemic triggers mass reactive vaccination and emergency response", True),
+            ("Both thresholds instruct districts to ignore cases until 100 deaths occur", False),
+            ("Epidemic threshold applies only to non-communicable cancers", False),
+            ("Alert threshold closes all border posts permanently", False),
+        ],
+    ),
+    (
+        "If a community clinic screened 500 patients last month, how is the Penta 1–to–Penta 3 EPI dropout rate calculated, and what level signals a retention problem?",
+        "EPI Dropout Rate = ((Penta 1 - Penta 3) / Penta 1) x 100%. A dropout rate above 10% signals significant access barriers, missed appointments, vaccine stockouts, or poor caregiver communication requiring defaulter tracing.",
+        [
+            ("(Penta 3 / Total population) x 100%; >1% is critical", False),
+            ("((Penta 1 + Penta 3) / 2) x 100%; >50% is acceptable", False),
+            ("((Penta 1 - Penta 3) / Penta 1) x 100%; >10% signals an immunization retention problem", True),
+            ("(BCG - Yellow Fever) / Total deaths; no cut-off exists", False),
+        ],
+    ),
+    (
+        "An epidemiologist compares 100 adults diagnosed with kidney disease to 100 matched healthy controls to examine past exposure to banned herbal concoctions. Which study design and measure of association fit best?",
+        "A case-control study starts with outcome status (cases vs controls) and looks backward at past exposures—ideal for rare diseases and outbreaks—estimating association via the Odds Ratio (OR), whereas cohort studies follow exposed vs unexposed forward to compute Relative Risk (RR).",
+        [
+            ("Randomized controlled trial; incidence density", False),
+            ("Cross-sectional survey; mortality ratio", False),
+            ("Prospective cohort study; attributable fraction only", False),
+            ("Case-control study; Odds Ratio (OR)", True),
+        ],
+    ),
+    (
+        "In a prospective cohort study following 1,000 smokers and 1,000 non-smokers over 10 years for COPD onset, which measure directly compares risk between the two groups?",
+        "Cohort studies track disease-free populations forward in time, allowing direct calculation of incidence rates and Relative Risk (Risk Ratio = Incidence in exposed / Incidence in unexposed).",
+        [
+            ("Relative Risk (Risk Ratio)", True),
+            ("Point prevalence ratio alone", False),
+            ("Neonatal mortality rate", False),
+            ("Crude birth rate", False),
+        ],
+    ),
+    (
+        "Applying the classic Epidemiologic Triad to cholera in a flood-affected district, contaminated drinking water and poor pit-latrine drainage represent which component?",
+        "Vibrio cholerae is the Agent; malnourished or unimmunized people are the Host; and poor sanitation, flooding, and contaminated water form the Environment enabling transmission.",
+        [
+            ("Agent", False),
+            ("Environment", True),
+            ("Host", False),
+            ("Vector genome", False),
+        ],
+    ),
+    (
+        "Conducting VIA (Visual Inspection with Acetic Acid) cervical screening for asymptomatic women aged 25 to 49 at a district polyclinic represents which level of prevention?",
+        "Screening detects precancerous lesions early before invasive cancer develops, allowing prompt simple treatment (cryotherapy/thermal ablation)—hallmark secondary prevention.",
+        [
+            ("Primary prevention", False),
+            ("Tertiary rehabilitation", False),
+            ("Secondary prevention", True),
+            ("Quaternary palliation", False),
+        ],
+    ),
+    (
+        "What is the correct formula and standard multiplier for Ghana's Maternal Mortality Ratio (MMR)?",
+        "MMR = (Number of maternal deaths during a given time period / Number of live births in that same period) x 100,000 live births. (Infant Mortality Rate uses 1,000 live births.)",
+        [
+            ("Maternal deaths divided by total population x 100", False),
+            ("Stillbirths divided by live births x 1,000", False),
+            ("Neonatal deaths divided by total pregnancies x 10", False),
+            ("Maternal deaths divided by live births x 100,000", True),
+        ],
+    ),
+    (
+        "Who serves as the salaried frontline health worker posted directly to live and work inside a rural CHPS zone alongside Community Health Volunteers?",
+        "The Community Health Officer (CHO)—usually a trained CHN (sometimes enrolled/midwife)—delivers doorstep primary care, ANC/PNC, EPI, family planning, and referral supported by Community Health Volunteers (CHVs) and the Community Health Management Committee (CHMC).",
+        [
+            ("Community Health Officer (CHO)", True),
+            ("Consultant Neurosurgeon", False),
+            ("Hospital Biomedical Engineer", False),
+            ("Regional Health Accountant", False),
+        ],
+    ),
+    (
+        "A district's Under-Five Mortality Rate (U5MR) measures deaths occurring before age 5 per:",
+        "Standard demographic convention expresses IMR, NMR, and U5MR per 1,000 live births during the same calendar year.",
+        [
+            ("100 school-age children", False),
+            ("1,000 live births", True),
+            ("100,000 adults", False),
+            ("10,000 clinic visits", False),
+        ],
+    ),
+    (
+        "In Ghana's cold chain, where should freeze-sensitive vaccines (Pentavalent, PCV, Td, IPV) be stored inside a front-loading domestic-style backup refrigerator?",
+        "Store freeze-sensitive vaccines in the middle/lower central shelves safely away from the evaporator plate/freezer compartment, and never place ANY vaccine in the refrigerator door shelves where temperatures fluctuate sharply every time the door opens.",
+        [
+            ("Directly touching the freezer evaporator plate", False),
+            ("Inside the door shelves beside staff drinks", False),
+            ("In the central main compartment away from the freezer wall—never on door shelves", True),
+            ("Inside the deep-freeze compartment at -18 C", False),
+        ],
+    ),
+    (
+        "While conducting community active case finding in rural Ghana, a CHN notices a child with a painless growing rubbery nodule on the shin that broke down into an undermined-edge chronic ulcer. Which neglected tropical disease (NTD) must be suspected and referred early?",
+        "Buruli ulcer (Mycobacterium ulcerans) typically begins as a painless nodule/plaque before ulcerating with characteristic undermined edges. Early referral for 8-week rifampicin + clarithromycin antibiotic therapy prevents disfiguring contractures.",
+        [
+            ("Simple acute impetigo", False),
+            ("Acute measles rash", False),
+            ("Guinea worm disease", False),
+            ("Buruli ulcer", True),
+        ],
+    ),
+    (
+        "Which targeted seasonal strategy protects children aged 3 to 59 months in Ghana's Northern regions from peak rainy-season malaria morbidity and mortality?",
+        "Seasonal Malaria Chemoprevention (SMC) provides monthly full therapeutic courses of sulfadoxine-pyrimethamine + amodiaquine (SPAQ) during the high-transmission rainy months alongside LLIN use.",
+        [
+            ("Seasonal Malaria Chemoprevention (SMC) with monthly SPAQ courses", True),
+            ("Single-dose yearly aspirin", False),
+            ("Withholding rapid diagnostic testing during rains", False),
+            ("Prophylactic antibiotic injections weekly", False),
+        ],
+    ),
+    (
+        "During a major seasonal flood displacing 2,000 residents into school classrooms, which phase of the Disaster Management Cycle includes pre-positioning ORS, safe water tablets, emergency contact trees, and evacuation maps BEFORE rains begin?",
+        "The four phases are Mitigation (long-term structural risk reduction), Preparedness (planning, training, pre-positioning supplies before impact), Response (acute rescue/triage during impact), and Recovery (rebuilding afterward).",
+        [
+            ("Recovery", False),
+            ("Preparedness", True),
+            ("Acute Response", False),
+            ("Post-disaster auditing", False),
+        ],
+    ),
+    (
+        "Which Participatory Rural Appraisal (PRA) tool involves the CHN walking systematically across a village with local elders to map water points, latrines, crop zones, and health hazards firsthand?",
+        "A transect walk gathers rich spatial and environmental observations directly alongside community members, surfacing seasonal hazards and local strengths missed by clinic desk reports.",
+        [
+            ("Double-blind randomized trial", False),
+            ("Retrospective hospital chart review", False),
+            ("Transect walk", True),
+            ("Laboratory antibiotic sensitivity test", False),
+        ],
+    ),
+    (
+        "In Prochaska and DiClemente's Stages of Change (Transtheoretical Model), a smoker who admits 'Smoking is hurting my lungs, so I plan to quit next month after buying nicotine patches' is in which stage?",
+        "Precontemplation = not thinking of quitting; Contemplation = weighing change (>6 mo); Preparation = actively planning within 30 days/taking small steps; Action = actively changed (<6 mo); Maintenance = sustained (>=6 mo).",
+        [
+            ("Precontemplation", False),
+            ("Relapse", False),
+            ("Maintenance", False),
+            ("Preparation", True),
+        ],
+    ),
+    (
+        "A diagnostic test yields 98% specificity for HIV screening. What does high specificity tell the community health team?",
+        "High specificity means the test correctly returns negative in 98% of truly UNINFECTED people—producing very few false positives.",
+        [
+            ("Almost all truly uninfected people correctly test negative (very few false positives)", True),
+            ("It detects 98% of deaths before birth", False),
+            ("It predicts vaccine storage temperature", False),
+            ("It guarantees zero false negatives in every case", False),
+        ],
+    ),
+    (
+        "When assessing why teenage pregnancy rates rose in a district, the CHN organizes separate small-group discussions with 8 schoolgirls, 8 mothers, and 8 elders using open prompts to uncover shared norms and barriers. Which qualitative method is this?",
+        "Focus Group Discussions (FGDs) typically assemble 6 to 12 homogenous participants to explore beliefs, cultural norms, and service barriers dynamically through guided open dialogue.",
+        [
+            ("Census door-to-door enumeration", False),
+            ("Focus Group Discussion (FGD)", True),
+            ("Crossmatch serology", False),
+            ("Random sampling audit", False),
+        ],
+    ),
+])

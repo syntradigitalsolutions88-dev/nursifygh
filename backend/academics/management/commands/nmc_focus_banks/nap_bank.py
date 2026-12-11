@@ -250,3 +250,256 @@ QUESTIONS = [
         ],
     ),
 ]
+
+QUESTIONS.extend([
+    (
+        "Among routine EPI vaccines stored in a Ghanaian CHPS compound, which vaccine is MOST sensitive to heat degradation?",
+        "Oral Polio Vaccine (OPV) is the most heat-sensitive routine EPI vaccine (followed by Measles-Rubella, Yellow Fever, and BCG). Monitor VVM strictly and use Stage 2 vials before Stage 1 vials.",
+        [
+            ("Tetanus-diphtheria (Td)", False),
+            ("Oral Polio Vaccine (OPV)", True),
+            ("Hepatitis B monovalent", False),
+            ("Inactivated Polio Vaccine (IPV)", False),
+        ],
+    ),
+    (
+        "Two unopened Measles-Rubella vials sit inside the fridge: Vial A expires in December 2027 with a VVM inner square slightly darkened (Stage 2), while Vial B expires in March 2027 with a crisp white VVM (Stage 1). Which vial should be used FIRST?",
+        "Normally follow First-Expiry-First-Out (FEFO), EXCEPT when a vial shows greater cumulative heat exposure (Stage 2 VVM)—use the Stage 2 vial first before it reaches unusable Stage 3, provided it has not expired.",
+        [
+            ("Use Vial A (Stage 2, still valid) FIRST to prevent heat-exposure wastage", True),
+            ("Discard both immediately", False),
+            ("Freeze Vial A overnight to turn its VVM white again", False),
+            ("Save Vial A for next year's campaign", False),
+        ],
+    ),
+    (
+        "Electricity cuts out across a district town for 12 hours at a clinic using a mains-powered vaccine fridge. What is the FIRST smart cold-chain action?",
+        "Keep the refrigerator door strictly CLOSED—a well-maintained Ice-Lined Refrigerator keeps safe +2 C to +8 C holdover temperatures for many hours when shut. Record the time of outage and monitor the thermometer; if approaching +8 C or prolonged failure, transfer vaccines to a conditioned cold box or district backup store.",
+        [
+            ("Open the door every 10 minutes to wave cool air inside", False),
+            ("Keep the door firmly shut, log outage time/temp, and relocate to a conditioned cold box if near +8 C", True),
+            ("Move all vaccines onto a sunny outdoor veranda", False),
+            ("Pour cold tap water inside vaccine trays", False),
+        ],
+    ),
+    (
+        "After finishing an outreach immunization clinic in a rural primary school, where MUST the filled yellow sharps safety box go?",
+        "NEVER abandon, dump, bury loosely, or burn used needles behind a schoolyard where barefoot children can step on contaminated sharps. Carry sealed safety boxes safely BACK to the parent facility for approved high-temperature incineration.",
+        [
+            ("Buried shallowly beside the school football field", False),
+            ("Left unlocked inside a classroom cupboard", False),
+            ("Carried back sealed to the health facility for approved incineration/disposal", True),
+            ("Emptied into the market plastic rubbish heap", False),
+        ],
+    ),
+    (
+        "A mother calls the day after her baby received Pentavalent 2 saying the thigh is slightly red and the baby felt mildly warm overnight. How does this differ from a serious AEFI requiring immediate reporting?",
+        "Mild localized soreness, redness, or low-grade fever within 24–48 hours is an expected minor reaction managed with breastfeeds, cool damp cloth, and paracetamol per weight. Serious AEFIs (anaphylaxis, high fever >39 C, seizures, abscess, inconsolable screaming >3 hrs, floppy hypotonic episode) require immediate care and official AEFI reporting.",
+        [
+            ("Tell the mother never to return for any future vaccines", False),
+            ("Advise applying hot palm oil and pepper to the thigh", False),
+            ("Ignore high fever or seizures as harmless expected reactions", False),
+            ("Reassure about mild expected reactions while teaching red flags of serious AEFI needing urgent care", True),
+        ],
+    ),
+    (
+        "Which breastfeeding observation confirms GOOD infant attachment on the mother's breast?",
+        "Four classic WHO signs of good attachment: (1) Chin touching the breast, (2) Mouth wide open, (3) Lower lip turned outward, and (4) More areola visible ABOVE the baby's upper lip than below the lower lip—preventing cracked nipples and poor milk transfer.",
+        [
+            ("Chin touches breast, mouth wide open, lower lip turned outward, more areola visible above", True),
+            ("Only the tip of the nipple sits pinched inside closed lips", False),
+            ("Lower lip tucked inward making loud smacking clicking noises", False),
+            ("Baby's chin pulled far back from the breast", False),
+        ],
+    ),
+    (
+        "When advising a mother of a 7-month-old infant on complementary feeding, which meal characteristic best prevents stunting and anaemia?",
+        "Thick, nutrient-dense mashed foods enriched with protein/iron (groundnut paste, beans, mashed fish/egg, dark leafy greens, orange-fleshed foods) fed 2 to 3 times daily alongside breastmilk fuel rapid brain and body growth—thin watery porridge fills tiny stomachs with minimal calories.",
+        [
+            ("Watery plain starch koko diluted heavily with plain sugar water once daily", False),
+            ("Thick mashed enriched meals (protein, greens, oil/groundnut) fed 2–3x daily alongside breastmilk", True),
+            ("Carbonated soft drinks with plain white bread crusts", False),
+            ("Stopping breastmilk completely at month 7", False),
+        ],
+    ),
+    (
+        "During community nutrition screening, a toddler shows severe visible muscle wasting ('baggy pants' loose skin folds, ribs prominent, wizened 'old-man' face), alert irritable mood, and NO oedema. Which form of SAM is this?",
+        "Severe energy + protein deficit without oedema defines Marasmus. Kwashiorkor features bilateral pitting oedema, moon face, apathetic miserable mood, sparse reddish hair, and flaky paint dermatosis.",
+        [
+            ("Kwashiorkor", False),
+            ("Obesity", False),
+            ("Marasmus", True),
+            ("Rickets exclusively", False),
+        ],
+    ),
+    (
+        "A pregnant woman taking daily oral Iron and Folic Acid (IFA) tablets says she swallows them every morning with strong hot black tea. What simple nutrition tip boosts iron absorption?",
+        "Tannins in tea/coffee and calcium in milk sharply block non-haem iron absorption. Advise swallowing IFA tablets with Vitamin C-rich foods (orange, lime, mango, pawpaw) or plain water, separating tea/milk by 1 to 2 hours.",
+        [
+            ("Continue taking iron with hot tea and milk together", False),
+            ("Crush tablets inside porridge with cocoa powder", False),
+            ("Stop iron tablets if stools turn harmless dark grey-green", False),
+            ("Take IFA with Vitamin C-rich citrus fruits/plain water and space tea or coffee apart by 1–2 hours", True),
+        ],
+    ),
+    (
+        "To eliminate soil-transmitted helminth (hookworm, roundworm) anaemia in rural farming communities, which prevention package complements periodic deworming (albendazole/mebendazole)?",
+        "Hookworm larvae penetrate bare feet from faecally contaminated soil while roundworm eggs are swallowed from dirty hands/produce. Combining closed shoes, latrine use (no open defecation), handwashing with soap, and washing fruits/vegetables breaks reinfection.",
+        [
+            ("Wearing shoes outdoors, using latrines, handwashing with soap, and washing raw produce", True),
+            ("Walking barefoot daily on damp farm fields", False),
+            ("Taking antibiotics every weekend blindly", False),
+            ("Avoiding drinking clean boiled water", False),
+        ],
+    ),
+    (
+        "After adding standard chlorine water-purification tablets (e.g., Aquatabs) to a bucket of clear household water, how long must the family wait before drinking?",
+        "Chlorine disinfection requires at least 30 minutes of contact time in covered clear water to reliably inactivate bacteria and enteric viruses before safe consumption.",
+        [
+            ("Drink immediately within 10 seconds", False),
+            ("Wait at least 30 minutes before drinking", True),
+            ("Boil the chlorinated water dry for 2 hours", False),
+            ("Store uncovered outdoors for 3 days", False),
+        ],
+    ),
+    (
+        "Which mosquito vector transmits Yellow Fever and Dengue by biting aggressively during DAYTIME and breeding in discarded flowerpots, gutters, and old car tires?",
+        "Aedes aegypti bites primarily during daytime (dawn/dusk/day) and breeds in small artificial clean-water containers around homes. Anopheles (malaria) bites mostly at night inside/around homes and breeds in natural sunlit stagnant pools.",
+        [
+            ("Anopheles gambiae", False),
+            ("Housefly (Musca domestica)", False),
+            ("Aedes aegypti", True),
+            ("Tsetse fly", False),
+        ],
+    ),
+    (
+        "In the WHO SAFE strategy aimed at eliminating blinding Trachoma, what do the letters SAFE stand for?",
+        "S = Surgery (for trichiasis inturned eyelashes), A = Antibiotics (mass azithromycin), F = Facial cleanliness (washing away infectious eye/nose discharge), and E = Environmental improvement (water access & latrines controlling flies).",
+        [
+            ("Sleep, Avoid flies, Filter water, Eat fruit", False),
+            ("Salt, Alcohol, Fever, Exercise", False),
+            ("Sterilize, Amputate, Freeze, Evaluate", False),
+            ("Surgery, Antibiotics, Facial cleanliness, Environmental improvement", True),
+        ],
+    ),
+    (
+        "Children living near a slow-moving freshwater dam present with painless terminal blood in urine (haematuria). Which NTD prevention message targets the root transmission cycle?",
+        "Urinary schistosomiasis (Bilharzia, Schistosoma haematobium) spreads when skin touches snail-infested contaminated freshwater containing cercariae. Stop wading/swimming in stagnant river water, use piped/borehole water, avoid urinating/defecating near water, and participate in praziquantel MDA.",
+        [
+            ("Avoid wading/bathing in stagnant snail-infested freshwater, stop urinating near water, and take praziquantel", True),
+            ("Spray mosquito coils over bedroom pillows", False),
+            ("Eat raw river snails regularly to build immunity", False),
+            ("Avoid drinking safe borehole water", False),
+        ],
+    ),
+    (
+        "A 16-year-old girl shyly visits the CHPS compound asking about contraception. What attitude upholds Adolescent Sexual and Reproductive Health (ASRH) standards?",
+        "Youth-friendly services guarantee privacy, confidentiality, respect, accurate unbiased counseling, and zero scolding/shaming—driving safe uptake rather than pushing teens toward unsafe hidden options.",
+        [
+            ("Scolding her loudly in front of adult mothers", False),
+            ("Ensuring privacy, confidentiality, respect, and non-judgmental accurate counseling", True),
+            ("Calling her school headmaster immediately without consent", False),
+            ("Refusing to answer questions because she is under 18", False),
+        ],
+    ),
+    (
+        "A woman starting the 3-month injectable contraceptive (DMPA) asks whether experiencing lighter periods or temporary absence of bleeding (amenorrhoea) means 'dirty blood is poisoning her womb.' How should the NAP reassure her?",
+        "DMPA thins the uterine lining harmlessly—reduced bleeding or amenorrhoea is a normal expected side effect, NOT trapped harmful blood. Pre-counseling prevents fear-driven discontinuation and unintended pregnancy.",
+        [
+            ("Advise drinking strong herbal laxatives monthly to flush the womb", False),
+            ("Tell her she has become permanently infertile", False),
+            ("Explain accurately that amenorrhoea occurs harmlessly from a thinned womb lining, not trapped blood", True),
+            ("Stop contraception immediately without backup protection", False),
+        ],
+    ),
+    (
+        "During a school health talk on Menstrual Hygiene Management (MHM) for upper-primary girls, which advice promotes dignity and prevents urogenital infections?",
+        "Change clean sanitary pads (or properly washed/sun-dried reusable cloth pads) every 4 to 6 hours (more often on heavy days), wash externally with clean water/mild soap, wrap and dispose discreetly in covered bins, and stay in school confidently.",
+        [
+            ("Keep one pad worn continuously for 18 hours", False),
+            ("Wash deeply inside the vagina daily with harsh antiseptic bleach", False),
+            ("Skip school completely every month", False),
+            ("Change clean pads every 4–6 hours, practice external soap-water hygiene, and dispose safely", True),
+        ],
+    ),
+    (
+        "At a community NCD screening stand, an adult shows BP 148/94 mmHg after rushing on foot from the farm. What is the BEST next step?",
+        "A single rushing BP reading can be transiently elevated. Have the client rest quietly seated for 5 to 10 minutes with arm supported and legs uncrossed, recheck BP properly, counsel low-salt diets (cut excess bouillon cubes/salted fish), and refer for formal confirmation if persistently >=140/90 mmHg.",
+        [
+            ("Rest seated 5–10 min, recheck accurately, give low-salt lifestyle advice, and refer if persistently high", True),
+            ("Tell him immediately he will suffer a stroke tonight", False),
+            ("Prescribe oral antihypertensives yourself on the roadside", False),
+            ("Ignore readings below 200/120 mmHg completely", False),
+        ],
+    ),
+    (
+        "To confer long-term maternal and neonatal tetanus protection across future pregnancies, how many total properly spaced doses of Tetanus-Diphtheria (Td) vaccine complete a woman's standard schedule?",
+        "Five properly spaced Td doses (Td1 first contact, Td2 +4 wks, Td3 +6 mo, Td4 +1 yr, Td5 +1 yr) protect women throughout their childbearing years and pass protective transplacental antibodies to newborns.",
+        [
+            ("One single dose at age 40", False),
+            ("Five properly spaced Td doses (Td1 through Td5)", True),
+            ("Ten monthly doses", False),
+            ("Two doses spaced 1 day apart", False),
+        ],
+    ),
+    (
+        "Which task falls OUTSIDE the safe approved scope of a volunteer Community Health Volunteer (CHV) supporting a CHPS zone?",
+        "CHVs play vital roles in mobilization, home visits, nutrition/WASH education, reporting births/deaths/disease rumours, and linking clients to CHOs. Independent diagnosis and dispensing of injectable or broad-spectrum prescription antibiotics belong to licensed clinicians.",
+        [
+            ("Mobilizing mothers for monthly CWC outreach", False),
+            ("Recording community births and alerting the CHO about newborn danger signs", False),
+            ("Independently diagnosing adults and administering unprescribed IV/IM antibiotics", True),
+            ("Demonstrating proper handwashing with tippy-taps", False),
+        ],
+    ),
+    (
+        "Why does Social and Behavior Change Communication (SBCC) using role-play, local FM radio drama, and trusted peer champions outperform one-way English lectures in changing health habits?",
+        "Behavior change depends on norms, trust, perceived risk, and self-efficacy. Participatory culturally resonant formats address real local barriers and engage emotions and practical action steps in the audience's native language.",
+        [
+            ("Because lectures are illegal in public halls", False),
+            ("Because English pamphlets automatically eliminate illiteracy", False),
+            ("Because rural residents refuse to listen to nurses", False),
+            ("Because participatory local-language formats engage real beliefs, norms, and practical skills", True),
+        ],
+    ),
+    (
+        "A CHPS zone targets 400 infants under 1 year annually (monthly target ~33 infants). If only 18 received Pentavalent 3 in March and the cumulative red line on the EPI Monitoring Chart lags below target, what should the NAP do?",
+        "The monthly immunization monitoring chart immediately exposes unimmunized pockets ('high access/high dropout' vs 'low access'). Review the register, trace defaulters via CHVs, adjust outreach clinic timing/sites to market/farming schedules, and close coverage gaps.",
+        [
+            ("Trace defaulters with CHVs, verify vaccine stock, and optimize outreach sites/times to close the gap", True),
+            ("Erase March's line and rewrite 35 infants", False),
+            ("Cancel April's CWC clinic to save transport fuel", False),
+            ("Ignore the chart until next year's national audit", False),
+        ],
+    ),
+    (
+        "During an outreach waste-management check, a villager says 'I throw leftover cooking scraps and plastics together behind my kitchen wall.' What practical household waste tip prevents both flies/rodents and mosquito breeding?",
+        "Separating organic scraps (composting/buried pit covered with soil) from non-biodegradable plastics/tins (collecting cleanly in covered bins or recycling/removal) eliminates fly maggots, rodent burrows, and water-holding plastic mosquito breeding sites.",
+        [
+            ("Leave wet food uncovered next to drinking barrels", False),
+            ("Separate organic compost from dry plastics/tins inside covered bins to stop flies, rodents, and puddles", True),
+            ("Pile tin cans right beside open stagnant drainage", False),
+            ("Dump waste straight into the village borehole stream", False),
+        ],
+    ),
+    (
+        "Which clean, low-cost handwashing device is widely promoted by NAPs at rural households and schools lacking piped running water?",
+        "A Tippy-Tap uses a suspended perforated jerrycan tilted by a foot pedal over a soapy net and gravel soakaway pit—delivering running water hygienically while saving water and preventing re-contamination of shared tap handles.",
+        [
+            ("A shared bucket where ten children dip dirty hands simultaneously", False),
+            ("Wiping dusty hands on a common dry apron", False),
+            ("A Tippy-Tap foot-operated jerrycan station with soap and soakaway pit", True),
+            ("Dipping fingers briefly inside a cooking pot", False),
+        ],
+    ),
+    (
+        "When closing a community health education session on exclusive breastfeeding, which measurable indicator confirms immediate community readiness rather than just polite applause?",
+        "Evaluating specific verifiable commitments—such as mothers stating one exact breastfeeding advantage, demonstrating proper attachment on a doll, and naming the next CWC date—proves actionable knowledge transfer.",
+        [
+            ("Loud clapping at the end of the talk", False),
+            ("Attendance count exceeding 50 chairs", False),
+            ("Zero questions asked by the audience", False),
+            ("Caregivers demonstrating attachment skills and recalling key warning signs/clinic dates accurately", True),
+        ],
+    ),
+])
