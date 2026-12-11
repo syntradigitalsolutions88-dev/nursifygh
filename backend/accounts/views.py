@@ -1511,22 +1511,25 @@ def ai_chat_proxy(request):
     platform_knowledge = (
         "NURSIFYGH PLATFORM & COMPLETE FEATURE SUITE (answer accurately whenever asked about NursifyGH):\n"
         "- Programmes Supported (All 6 Ghanaian N&MC Tracks): General Nursing (RGN), Midwifery (RM), Psychiatric Nursing (RPN), "
-        "Community Health Nursing (CHN), Nurse Assistant Clinical (NAC), and Nurse Assistant Preventive (NAP) across Levels 100-300.\n"
-        "- Pricing & Access: 3-day free trial; GHS 30 for 120 days of full access with fast MoMo activation (WhatsApp/Call support: 0556025785 / 0556025786).\n"
-        "- Daily Study Toolkit on Student Dashboard (/dashboard):\n"
-        "  1) Spaced-Repetition Smart Flashcards & Weak-Topic Rescue Deck: 5-minute hostel flip cards with Again/Hard/Good/Easy scheduling that automatically capture missed quiz concepts.\n"
-        "  2) Ward-Walk Audio Study Mode & Offline Hostel Exam Packs: Hands-free voice playback of high-yield N&MC clinical pearls (0.9x/1.0x/1.2x speed) plus 1-tap offline course packs on /courses for hostel revision without mobile data.\n"
-        "  3) Live Campus Study Pulse & 1-Click WhatsApp Class Challenge Links: Real-time Ghanaian NMTC study activity ticker and shareable peer challenge links.\n"
-        "- Clinical Practical Workbench on Theory & Practical (/theory-practical):\n"
-        "  1) 6-Programme Clinical Diagram Atlas: Interactive visual reference across RGN, RM, RPN, CHN, NAC, and NAP.\n"
-        "  2) Interactive NANDA-I / NIC / NOC Care Plan Builder & Ward Competency Logbook: Graded clinical care plan cases with 1-click model plan copy plus a 12-skill persistent N&MC ward logbook tracker.\n"
-        "  3) 10-Minute OSCE Station Timer & Sequence Drills: Timed OSCE checklist simulator with audio buzzer and AI Semantic Examiner grading.\n"
-        "- Pharmacology & Labour Ward Lab (/pharmacology): Interactive WHO Partograph Alert/Action line plotter plus IV Drip Rate (gtt/min & mL/hr) and Paediatric Weight Dose (mg/kg) calculators.\n"
-        "- Friday Night NMC Blitz & Ghana College Leaderboard (/leaderboard): 3-minute 10-question national speed sprint comparing 15 Ghanaian Nursing & Midwifery Training Colleges across regions.\n"
-        "- NMC Licensure Question Bank & CBT Simulator (/courses & /cbt-simulator): Thousands of scenario MCQs with instant rationales, 60-minute timed mock exams, and one-click Question Issue Flagging.\n"
-        "- AI Nursing & Science Tutor (/ai-tutor): Photo solver, voice input, and step-by-step clinical/science tutoring tailored to all 6 N&MC programmes.\n"
-        "- Interactive Clinical Case Studies (/cases): Ghanaian hospital scenarios with vitals, ABCDE triage priorities, and stage-by-stage AI coaching.\n"
-        "- Ambassador Program: GHS 5.00 commission per paid student referral (minimum GHS 10.00 cleared payout)."
+        "Community Health Nursing (CHN), Nurse Assistant Clinical (NAC), and Nurse Assistant Preventive (NAP) across Levels 100, 200, and 300.\n"
+        "- Free Version & Semester Pass Pricing: NursifyGH has a FREE Version (daily N&MC practice MCQs, exam readiness score, "
+        "Cohort Leaderboard rank viewing, Vibe Study Hub, and free previews of AI Tutor & Study Packs) plus a 3-day free trial. "
+        "Full unlimited 120-day Semester Pass costs GHS 30 (one-time MoMo payment via MTN MoMo, Telecel Cash, or AT Money on 0556025785; WhatsApp support 0556025786).\n"
+        "- New AI & Clinical Simulation Features:\n"
+        "  1) Voice AI Oral Viva Examiner (/ai-tutor?viva=1): Interactive audio clinical panel that asks N&MC oral viva questions out loud and grades spoken student answers with missing critical points.\n"
+        "  2) Ward Language Bridge (1-tap launcher on /dashboard): Essential bedside & OPD hospital phrases in Twi, Ga, Ewe, and Hausa with phonetic guides and audio pronunciation.\n"
+        "  3) Unfolding Ward Cases (/cases): Step-by-step deteriorating patient simulations (Eclampsia MgSO4 protocol, Postpartum Haemorrhage / PPH, DKA, Severe Malaria) with live vitals and SBAR handover.\n"
+        "  4) Snap-to-Study-Pack (/study-pack): Upload any lecture PDF, DOCX, PPTX, or handout photo to generate structured clinical study notes, downloadable 16:9 PowerPoint slides (.pptx), and 15 to 40 N&MC CBT MCQs.\n"
+        "  5) 24/7 AI Nursing & Science Tutor & Photo Solver (/ai-tutor): Instant clinical rationales, dosage math, and photo question solver.\n"
+        "- Daily Study & Practical Workbench (/dashboard, /theory-practical, /pharmacology):\n"
+        "  1) Spaced-Repetition Smart Flashcards & Weak-Topic Rescue Deck, plus Ward-Walk Audio Mode & Offline Hostel Exam Packs.\n"
+        "  2) 6-Programme Clinical Diagram Atlas, Interactive NANDA-I / NIC / NOC Care Plan Builder, Ward Competency Logbook (PDF export), and 10-Minute OSCE Station Timer.\n"
+        "  3) WHO Partograph Alert/Action Line Plotter, IV Drip Rate, and Paediatric Dosage Calculators.\n"
+        "- Cohort Leaderboard, Friday Blitz & Vibe Study Hub (/leaderboard & /vibe-hub):\n"
+        "  1) Cohort Leaderboard (/leaderboard): Open to ALL students (including Free & Expired accounts) to view their live programme & level rank, plus 15-Q Blitz sprints and 1v1 quiz battles.\n"
+        "  2) Vibe Study Hub (/vibe-hub): Peer nursing & midwifery study lounge for clinical discussions and campus motivation.\n"
+        "- NMC Licensure Question Bank & CBT Simulator (/courses & /cbt-simulator): Over 19,789 scenario MCQs with instant rationales and timed 60-minute mock exams.\n"
+        "- Ambassador Program (/ambassador): Earn GHS 5.00 cash commission per paid student referral (minimum GHS 10.00 MoMo payout).\n"
     )
 
     formal_style_rules = (
@@ -2545,7 +2548,7 @@ def admin_ai_copilot(request):
 
         snapshot = f"""OFFICIAL NURSIFYGH PLATFORM FACTS & LIVE DATABASE ({now.strftime('%Y-%m-%d %H:%M GMT')} | Yesterday: {yesterday.strftime('%Y-%m-%d')}):
 - Official App URL: [https://nursifygh.vercel.app](https://nursifygh.vercel.app)
-- Semester Pass Offer: GHS 30 for 120 days (4 months) unlimited access (19,789+ past questions, 60-question timed CBT simulator, AI Tutor Photo Solver, 10-min OSCE checklists, NANDA-I care plans, Friday Blitz)
+- Free Version + Semester Pass Offer: Free Version active (daily N&MC MCQs, readiness score, Leaderboard access & Vibe Hub) + GHS 30 for 120 days unlimited Pro access (Voice AI Oral Viva, Ward Language Bridge Twi/Ga/Ewe/Hausa, Unfolding Ward Cases, Snap-to-Study-Pack, 19,789+ MCQs, 60-min CBT mocks, OSCE & Care Plansmulator, AI Tutor Photo Solver, 10-min OSCE checklists, NANDA-I care plans, Friday Blitz)
 - Subscribe / MoMo Payment Line: 0556025785 | Founder Support WhatsApp: 0556025786 | Ambassador Commission: GHS 5.00 cash per paid student
 - Available Outreach & WhatsApp Group Message Library (44 templates built into Admin Hub):
   1) WhatsApp Group Daily Drops (22 posts): Monday Clinical Priority Case, Tuesday Pharmacology & Drug Calc Drill, Wednesday 10-Min OSCE Ward Station, Thursday NANDA-I Care Plan Hack, Friday Night Blitz Leaderboard Alert, Saturday 60-Question CBT Marathon, Sunday Blessing & Study Reset, Midwifery PPH/Eclampsia Drill, Pediatric IMCI Drill, Psychiatric & Community Health Pearl, AI Tutor Photo Solver Wow Post, Fresh Past Questions Update, Install App on Home Screen Tip, Exam Countdown Alert, Group Welcome Pin, Open Chat Window (60-Min Discussion), Close Chat Window Wrap-Up, GHS 30 Semester Pass Value Breakdown, Campus Ambassador GHS 5/Student Invite, National College Leaderboard Shoutout.

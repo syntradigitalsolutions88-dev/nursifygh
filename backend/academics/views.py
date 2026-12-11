@@ -569,7 +569,7 @@ def _mask_leaderboard_name(full_name: str) -> str:
 
 class LeaderboardView(APIView):
     """Return top 20 students in cohort ranked by question-weighted Bayesian mastery."""
-    permission_classes = (permissions.IsAuthenticated, IsSubscribed)
+    permission_classes = (permissions.IsAuthenticated,)
 
     def get(self, request):
         from django.db.models import Sum

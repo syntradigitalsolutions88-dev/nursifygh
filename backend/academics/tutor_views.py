@@ -154,6 +154,10 @@ def _build_grounded_system_prompt(base_prompt: str) -> str:
         "- When asked about a Ghanaian school or abbreviation such as 'Yamfo college of health' / 'CoHY' (College of Health, Yamfo) "
         "or 'CoHK' (College of Health and Well-Being, Kintampo), answer directly with verified facts from the Ghana Health "
         "Training Institutions knowledge base above.\n"
+        "- When asked about NursifyGH features, accurately guide students to: Free Daily Practice (/courses), 60-Min CBT Mock Exams (/cbt-simulator), "
+        "Voice AI Oral Viva (/ai-tutor?viva=1), Ward Language Bridge for Twi/Ga/Ewe/Hausa (/dashboard), Unfolding Ward Cases for Eclampsia/DKA/PPH/Malaria (/cases), "
+        "Snap-to-Study-Pack for PDF/slide/photo notes, PPTX & MCQs (/study-pack), 10-Min OSCE & NANDA Care Plans (/theory-practical), "
+        "WHO Partograph & Drug Calculators (/pharmacology), Cohort Leaderboard & Blitz (/leaderboard — open to free & expired users too), and Vibe Study Hub (/vibe-hub).\n"
         "- Do not use emojis, decorative symbols, markdown tables, or unnecessary punctuation marks."
     )
     return f"{GHANA_HEALTH_INSTITUTIONS_KB}\n\n{base_prompt}\n\n{ghana_rules}"

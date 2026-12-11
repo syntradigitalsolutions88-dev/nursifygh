@@ -227,12 +227,10 @@ export default function App() {
           </ProtectedRoute>
         } />
 
-        {/* Leaderboard */}
+        {/* Leaderboard (Accessible to all logged-in students including Free & Expired accounts) */}
         <Route path="/leaderboard" element={
           <ProtectedRoute>
-            <PaywallGate feature="Leaderboard" description="See how you rank against other students in your level.">
-              <LeaderboardPage />
-            </PaywallGate>
+            <LeaderboardPage />
           </ProtectedRoute>
         } />
 

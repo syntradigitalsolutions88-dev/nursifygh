@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { useSearchParams } from "react-router-dom"
+import { Link, useSearchParams } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
 import { api } from "../api/client"
 import { useAuth } from "../contexts/AuthContext"
@@ -120,6 +120,38 @@ export default function LeaderboardPage() {
                         {programLabel} • Level {activeLevel}
                     </p>
                 </header>
+
+                                {/* Free & Expired Cohort Rank Access Banner */}
+                {!isAdmin && !user?.has_active_subscription && (
+                    <div className="rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div className="text-xs text-amber-950 space-y-0.5">
+                            <p className="font-extrabold">
+                                {myRank
+                                    ? `Your Current Cohort Position: #${myRank} (${myScore}% Mastery Score)`
+                                    : "Free Leaderboard Access Active — View Your Cohort Position Anytime"}
+                            </p>
+                            <p className="text-amber-800">
+                                {myRank
+                                    ? "You can always view your live ranking here. Take free daily quizzes or upgrade to climb higher."
+                                    : "Complete any free daily N&MC quiz to place your name on your programme & level leaderboard."}
+                            </p>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                            <Link
+                                to="/courses"
+                                className="rounded-xl bg-teal-700 hover:bg-teal-800 px-3 py-1.5 text-xs font-bold text-white"
+                            >
+                                Free Practice
+                            </Link>
+                            <Link
+                                to="/subscribe"
+                                className="rounded-xl border border-amber-300 bg-white hover:bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-900"
+                            >
+                                Unlock Full Pass
+                            </Link>
+                        </div>
+                    </div>
+                )}
 
                 {/* Clean 3-Tab Menu Bar */}
                 <nav

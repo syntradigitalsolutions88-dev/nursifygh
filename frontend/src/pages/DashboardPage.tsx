@@ -63,6 +63,7 @@ function getCountdownText(msLeft: number): string {
 
 export default function DashboardPage() {
     const { user } = useAuth()
+    const [howToUseOpen, setHowToUseOpen] = useState<boolean>(() => !user?.has_paid)
     const navigate = useNavigate()
     const [searchParams] = useSearchParams()
     const [activeTab, setActiveTab] = useState<DashboardTab>("overview")
@@ -539,6 +540,106 @@ export default function DashboardPage() {
                         <p className="text-xs sm:text-sm font-extrabold text-amber-950 mt-1 leading-tight">Unfolding Cases</p>
                         <p className="text-[10px] sm:text-xs text-amber-800 mt-0.5 line-clamp-1">Live Ward Vitals</p>
                     </Link>
+                </section>
+
+                                {/* Interactive "How to Use NursifyGH" Student Guide */}
+                <section aria-label="How to use NursifyGH" className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-2xs space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-base">
+                                🧭
+                            </span>
+                            <div className="min-w-0">
+                                <h2 className="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight">
+                                    How to Use NursifyGH (Quick Start Guide)
+                                </h2>
+                                <p className="text-[11px] text-slate-500 truncate">
+                                    6 simple steps to master exams, clinical wards &amp; AI study tools
+                                </p>
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setHowToUseOpen((v) => !v)}
+                            className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 shrink-0 cursor-pointer"
+                        >
+                            {howToUseOpen ? "Hide Guide ▴" : "Show Guide ▾"}
+                        </button>
+                    </div>
+
+                    {howToUseOpen && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
+                            {[
+                                {
+                                    step: "1",
+                                    title: "Daily N&MC Practice & Mocks",
+                                    desc: "Solve RGN, RM, RPN, CHN & NAC/NAP MCQs with instant rationales (free daily practice included) or take timed 60-min CBT mocks.",
+                                    to: "/courses",
+                                    cta: "Practice MCQs →",
+                                },
+                                {
+                                    step: "2",
+                                    title: "Snap-to-Study-Pack",
+                                    desc: "Snap any handout photo or upload lecture PDFs/slides to generate revision notes, 16:9 PowerPoint slides & practice MCQs.",
+                                    to: "/study-pack",
+                                    cta: "Create Study Pack →",
+                                },
+                                {
+                                    step: "3",
+                                    title: "Voice AI Oral Viva & Tutor",
+                                    desc: "Practice spoken oral viva panel questions out loud or snap any tough exam question for step-by-step AI explanations.",
+                                    to: "/ai-tutor?viva=1",
+                                    cta: "Start Oral Viva →",
+                                },
+                                {
+                                    step: "4",
+                                    title: "Ward Languages & Live Cases",
+                                    desc: "Learn hospital Twi, Ga, Ewe & Hausa phrases with audio and stabilize Eclampsia, PPH, DKA & Severe Malaria patients.",
+                                    to: "/cases",
+                                    cta: "Open Ward Cases →",
+                                },
+                                {
+                                    step: "5",
+                                    title: "OSCE, Care Plans & Partograph",
+                                    desc: "Run 10-minute OSCE station timers, build NANDA-I care plans, log procedures, and calculate IV drip & paediatric doses.",
+                                    to: "/theory-practical",
+                                    cta: "Clinical Workbench →",
+                                },
+                                {
+                                    step: "6",
+                                    title: "Cohort Leaderboard & Vibe Hub",
+                                    desc: "Check your live rank in your programme & level anytime, join Friday Blitz battles, and connect in the Vibe Study Hub.",
+                                    to: "/leaderboard",
+                                    cta: "View My Rank →",
+                                },
+                            ].map((item) => (
+                                <div
+                                    key={item.step}
+                                    className="rounded-xl border border-slate-200/90 bg-slate-50/60 p-3 flex flex-col justify-between gap-2"
+                                >
+                                    <div>
+                                        <div className="flex items-center gap-2">
+                                            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-teal-700 text-[10px] font-extrabold text-white">
+                                                {item.step}
+                                            </span>
+                                            <h3 className="text-xs font-extrabold text-slate-900">
+                                                {item.title}
+                                            </h3>
+                                        </div>
+                                        <p className="text-[11px] text-slate-600 mt-1.5 leading-relaxed">
+                                            {item.desc}
+                                        </p>
+                                    </div>
+                                    <Link
+                                        to={item.to}
+                                        className="text-[11px] font-extrabold text-teal-700 hover:text-teal-800 inline-flex items-center"
+                                    >
+                                        {item.cta}
+                                    </Link>
+                                </div>
+                            ))}
+                        </div>
+                    )}
                 </section>
 
                 {/* 4-Tab Dashboard Workspace Menu */}

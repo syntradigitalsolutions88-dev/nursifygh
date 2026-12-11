@@ -112,7 +112,7 @@ export default function LandingPage() {
                     <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
                         <Link to="/register">
                             <Button size="lg" className="!bg-brand-500 hover:!bg-brand-400 !text-brand-950 font-bold px-8 h-14 text-base shadow-lg shadow-brand-500/25">
-                                Start 3-Day Free Trial
+                                Start Free — Practice Today
                             </Button>
                         </Link>
                         <a
@@ -281,29 +281,49 @@ export default function LandingPage() {
                     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                         {[
                             {
-                                badge: "Daily Recall",
-                                title: "Smart Flashcards & Rescue Deck",
-                                desc: "5-minute hostel flip cards that automatically capture your missed quiz questions for spaced repetition.",
+                                badge: "Free Version Active",
+                                title: "Free Daily N&MC Practice",
+                                desc: "Log in anytime for free daily RGN, RM, RPN, CHN & NAC/NAP MCQs, instant clinical rationales, and live Exam Readiness tracking.",
                             },
                             {
-                                badge: "Data-Free Study",
-                                title: "Ward-Walk Audio & Offline Packs",
-                                desc: "Listen to spoken clinical pearls on your walk to the ward and save full course packs for offline hostel study.",
+                                badge: "New • Voice AI",
+                                title: "Voice AI Oral Viva Examiner",
+                                desc: "Hear real clinical panel questions spoken aloud, answer using your voice, and get instant grading on missing critical steps.",
                             },
                             {
-                                badge: "OSCE & Ward Prep",
-                                title: "NANDA-I Care Plans & Logbook",
-                                desc: "Build graded NANDA-I/NIC/NOC care plans, browse 6-programme clinical diagrams, and track 12 ward skills.",
+                                badge: "New • Bedside Audio",
+                                title: "Ward Language Bridge",
+                                desc: "Communicate confidently on clinical rotations with hospital Twi, Ga, Ewe & Hausa phrases, phonetics, and audio pronunciation.",
                             },
                             {
-                                badge: "Labour & Speed",
-                                title: "WHO Partograph & Friday Blitz",
-                                desc: "Plot Alert/Action lines, calculate IV drip & paediatric doses, and compete for your nursing college in the 3-min Blitz.",
+                                badge: "New • Live Vitals",
+                                title: "Unfolding Ward Cases",
+                                desc: "Stabilize deteriorating patients step-by-step in Eclampsia (MgSO4), PPH, DKA & Severe Malaria with SBAR handover.",
+                            },
+                            {
+                                badge: "New • AI Study Hack",
+                                title: "Snap-to-Study-Pack",
+                                desc: "Snap any handout photo or upload lecture PDFs/slides to generate structured notes, 16:9 PowerPoint decks & 15–40 N&MC MCQs.",
+                            },
+                            {
+                                badge: "24/7 AI Coach",
+                                title: "AI Nursing Tutor & Photo Solver",
+                                desc: "Snap any tough past question or drug calculation for step-by-step explanations grounded in Ghana MoH/GHS & N&MC standards.",
+                            },
+                            {
+                                badge: "Cohort & Blitz",
+                                title: "Leaderboard & Friday Blitz",
+                                desc: "Check your rank in your programme & level anytime, compete in 15-question Blitz sprints, and represent your college.",
+                            },
+                            {
+                                badge: "Ward & Community",
+                                title: "Vibe Hub, OSCE & Partograph",
+                                desc: "Connect in the Vibe Study Hub, run 10-min OSCE timers, build NANDA-I care plans, and plot WHO Partographs.",
                             },
                         ].map((card) => (
-                            <div key={card.title} className="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs flex flex-col justify-between">
+                            <div key={card.title} className="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs flex flex-col justify-between hover:border-brand-300 transition-colors">
                                 <div>
-                                    <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
+                                    <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
                                         {card.badge}
                                     </span>
                                     <h3 className="mt-3 text-lg font-bold text-gray-900">{card.title}</h3>
