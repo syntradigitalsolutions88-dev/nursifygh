@@ -1057,6 +1057,9 @@ class AdminCommissionsOverviewView(APIView):
             sq_total = 0
             sq_qual = 0
             squad_inviters = []
+            gp_total = 0
+            gp_redeemed = 0
+            gift_passes = []
             gift_codes = []
 
         payload = {
