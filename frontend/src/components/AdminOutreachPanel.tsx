@@ -432,15 +432,15 @@ export default function AdminOutreachPanel() {
                         {filteredRecipients.map((r) => {
                             const done = !!messagedIds[r.id]
                             return (
-                                <div key={r.id} className="p-3 flex flex-wrap items-center justify-between gap-2 hover:bg-slate-50">
+                                <div key={r.id} className="p-3 flex items-start justify-between gap-3 hover:bg-slate-50">
                                     <div className="min-w-0 flex-1">
-                                        <p className="text-xs font-bold text-slate-900 truncate">
+                                        <p className="text-xs font-bold text-slate-900 break-words">
                                             {r.full_name}{" "}
                                             <span className="text-[11px] font-semibold text-slate-500">
                                                 • {r.program} {r.level ? `L${r.level}` : ""}
                                             </span>
                                         </p>
-                                        <p className="text-[11px] text-slate-600 break-all">
+                                        <p className="text-[11px] text-slate-600 break-words mt-0.5">
                                             {r.phone_number || "No phone"} • {r.email || "No email"} •{" "}
                                             <span className="font-semibold text-amber-800">{r.status}</span>
                                         </p>

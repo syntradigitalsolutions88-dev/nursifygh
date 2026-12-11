@@ -1744,8 +1744,11 @@ export default function AdminCommissionsPage() {
 
                 {isLoading && <div className="p-10 text-center text-on-surface-muted">Loading admin data…</div>}
                 {isError && (
-                    <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-                        Admin overview is still loading or waking up on Render — tap Refresh Data to retry, or use Bulk Email & Personal WhatsApp below.
+                    <div className="rounded-xl border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-xs text-amber-900 flex items-center justify-between gap-2">
+                        <span>Overview stats are still waking up on Render. Outreach &amp; AI below are ready to use.</span>
+                        <button type="button" onClick={() => refetch()} className="font-bold underline shrink-0 cursor-pointer">
+                            Retry
+                        </button>
                     </div>
                 )}
 
