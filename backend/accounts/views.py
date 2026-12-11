@@ -1027,30 +1027,37 @@ class AdminCommissionsOverviewView(APIView):
             for u in trashed_users_qs
         ]
 
-        from .models import GiftPassCode
-        sq_total = User.objects.filter(squad_referred_by__isnull=False).count()
-        sq_qual = User.objects.filter(squad_referred_by__isnull=False, squad_qualified=True).count()
-        inv_qs = User.objects.annotate(
-            total_invited=models.Count("squad_recruits", distinct=True),
-            qualified_count=models.Count("squad_recruits", filter=models.Q(squad_recruits__squad_qualified=True), distinct=True),
-        ).filter(total_invited__gt=0).order_by("-qualified_count", "-total_invited")[:60]
-        squad_inviters = [{
-            "id": u.id, "full_name": u.full_name or "", "email": u.email, "institution": getattr(u, "institution", "") or "",
-            "program": u.program or "", "level": u.level, "squad_code": u.squad_referral_code or "",
-            "total_invited": u.total_invited, "qualified_count": u.qualified_count,
-            "unlocks_earned": u.qualified_count // 3, "slots_filled": u.qualified_count % 3,
-            "is_campus_leader": u.qualified_count >= 9,
-        } for u in inv_qs]
-        gp_total = GiftPassCode.objects.count()
-        gp_redeemed = GiftPassCode.objects.filter(is_redeemed=True).count()
-        gift_passes = [{
-            "id": g.id, "code": g.code, "duration_days": g.duration_days, "is_redeemed": bool(g.is_redeemed),
-            "created_by_name": (g.created_by.full_name or g.created_by.email) if g.created_by else "",
-            "created_by_email": g.created_by.email if g.created_by else "",
-            "redeemed_by_name": (g.redeemed_by.full_name or g.redeemed_by.email) if g.redeemed_by else "",
-            "redeemed_by_email": g.redeemed_by.email if g.redeemed_by else "",
-            "created_at": g.created_at.isoformat() if g.created_at else None,
-        } for g in GiftPassCode.objects.select_related("created_by", "redeemed_by").order_by("-created_at")[:150]]
+        try:
+            from .models import GiftPassCode
+            sq_total = User.objects.filter(squad_referred_by__isnull=False).count()
+            sq_qual = User.objects.filter(squad_referred_by__isnull=False, squad_qualified=True).count()
+            inv_qs = User.objects.annotate(
+                total_invited=models.Count("squad_recruits", distinct=True),
+                qualified_count=models.Count("squad_recruits", filter=models.Q(squad_recruits__squad_qualified=True), distinct=True),
+            ).filter(total_invited__gt=0).order_by("-qualified_count", "-total_invited")[:60]
+            squad_inviters = [{
+                "id": u.id, "full_name": u.full_name or "", "email": u.email, "institution": getattr(u, "institution", "") or "",
+                "program": u.program or "", "level": u.level, "squad_code": u.squad_referral_code or "",
+                "total_invited": u.total_invited, "qualified_count": u.qualified_count,
+                "unlocks_earned": u.qualified_count // 3, "slots_filled": u.qualified_count % 3,
+                "is_campus_leader": u.qualified_count >= 9,
+            } for u in inv_qs]
+            gp_total = GiftPassCode.objects.count()
+            gp_redeemed = GiftPassCode.objects.filter(is_redeemed=True).count()
+            gift_passes = [{
+                "id": g.id, "code": g.code, "duration_days": g.duration_days, "is_redeemed": bool(g.is_redeemed),
+                "created_by_name": (g.created_by.full_name or g.created_by.email) if g.created_by else "",
+                "created_by_email": g.created_by.email if g.created_by else "",
+                "redeemed_by_name": (g.redeemed_by.full_name or g.redeemed_by.email) if g.redeemed_by else "",
+                "redeemed_by_email": g.redeemed_by.email if g.redeemed_by else "",
+                "created_at": g.created_at.isoformat() if g.created_at else None,
+            } for g in GiftPassCode.objects.select_related("created_by", "redeemed_by").order_by("-created_at")[:150]]
+        except Exception as squad_exc:
+            logger.warning('Squad overview sub-query skipped: %s', squad_exc)
+            sq_total = 0
+            sq_qual = 0
+            squad_inviters = []
+            gift_codes = []
 
         payload = {
             "generated_at": now.isoformat(),

@@ -288,7 +288,7 @@ export default function AdminCommissionsPage() {
             .catch(() => {})
     }, [isStaff])
 
-    const { data, isLoading, isError, refetch } = useQuery<AdminOverviewResponse>({
+    const { data, isLoading, isError, error: overviewError, refetch } = useQuery<AdminOverviewResponse>({
         queryKey: ["admin-commissions-overview"],
         retry: 5,
         retryDelay: (attempt) => Math.min(1500 * 2 ** attempt, 8000),
@@ -804,7 +804,7 @@ export default function AdminCommissionsPage() {
                 {isLoading && <div className="p-10 text-center text-on-surface-muted">Loading admin data…</div>}
                 {isError && (
                     <div className="rounded-xl border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-xs text-amber-900 flex items-center justify-between gap-2">
-                        <span>Overview stats are still waking up on Render. Outreach &amp; AI below are ready to use.</span>
+                        <span>Overview stats error: {(overviewError as { response?: { data?: { error?: string; detail?: string }; status?: number }; message?: string })?.response?.data?.error || (overviewError as { response?: { data?: { detail?: string } } })?.response?.data?.detail || (overviewError as { message?: string })?.message || 'Retrying connection...'}.</span>
                         <button type="button" onClick={() => refetch()} className="font-bold underline shrink-0 cursor-pointer">
                             Retry
                         </button>
