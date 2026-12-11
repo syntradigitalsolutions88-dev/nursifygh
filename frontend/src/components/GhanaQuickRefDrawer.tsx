@@ -23,6 +23,7 @@ interface QuickRefCard {
 interface Props {
     open: boolean
     onClose: () => void
+    initialCategory?: string
 }
 
 const QUICK_REF_CARDS: QuickRefCard[] = [
@@ -201,9 +202,18 @@ const QUICK_REF_CARDS: QuickRefCard[] = [
     },
 ]
 
-export default function GhanaQuickRefDrawer({ open, onClose }: Props) {
+export default function GhanaQuickRefDrawer({ open, onClose, initialCategory }: Props) {
     const [search, setSearch] = useState("")
-    const [activeCategory, setActiveCategory] = useState<"ALL" | RefCategory>("ALL")
+    const [activeCategory, setActiveCategory] = useState<"ALL" | RefCategory>(
+        (initialCategory as RefCategory) || "ALL"
+    )
+
+    useEffect(() => {
+        if (open && initialCategory) {
+            setActiveCategory(initialCategory as RefCategory)
+            setSearch("")
+        }
+    }, [open, initialCategory])
 
     useEffect(() => {
         const onCat = (e: Event) => {

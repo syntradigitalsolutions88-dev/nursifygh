@@ -166,13 +166,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     }
     const [assignmentAlertOpen, setAssignmentAlertOpen] = useState(false)
     const [globalWardRefOpen, setGlobalWardRefOpen] = useState(false)
+    const [wardRefInitialCat, setWardRefInitialCat] = useState<string | undefined>(undefined)
 
     useEffect(() => {
         const openLangs = () => {
+            setWardRefInitialCat("Ward Languages")
             setGlobalWardRefOpen(true)
-            setTimeout(() => {
+            window.setTimeout(() => {
                 window.dispatchEvent(new CustomEvent("nursify:ward-ref-category", { detail: { category: "Ward Languages" } }))
-            }, 0)
+            }, 80)
         }
         window.addEventListener("nursify:open-ward-languages", openLangs)
         return () => window.removeEventListener("nursify:open-ward-languages", openLangs)
@@ -557,7 +559,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
                             <button
                                 type="button"
-                                onClick={() => setGlobalWardRefOpen(true)}
+                                onClick={() => { setWardRefInitialCat(undefined); setGlobalWardRefOpen(true) }}
                                 title="Open Offline GHS STGs, Normal Labs & Antidotes Pocket Reference"
                                 className="inline-flex items-center gap-1 rounded-full border border-teal-300 bg-teal-50 px-2 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-extrabold text-teal-900 hover:bg-teal-100 transition-colors whitespace-nowrap shrink-0"
                             >
@@ -680,7 +682,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </div>
 
             {/* MOBILE NAV & ORGANIZED STUDY TOOLS DRAWER - HIDDEN ON PRINT */}
-            <GhanaQuickRefDrawer open={globalWardRefOpen} onClose={() => setGlobalWardRefOpen(false)} />
+            <GhanaQuickRefDrawer open={globalWardRefOpen} initialCategory={wardRefInitialCat} onClose={() => { setGlobalWardRefOpen(false); setWardRefInitialCat(undefined) }} />
 
             {moreOpen && (
                 <div

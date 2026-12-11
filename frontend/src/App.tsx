@@ -1,4 +1,5 @@
-import { Route, Routes } from "react-router-dom"
+import { useEffect } from "react"
+import { Route, Routes, useLocation } from "react-router-dom"
 
 import ProtectedRoute from "./components/ProtectedRoute"
 import TelemetryTracker from "./components/TelemetryTracker"
@@ -80,9 +81,25 @@ function AssignmentLockedGate({ children }: { children: React.ReactNode }) {
   )
 }
 
+function ScrollManager() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1))
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" })
+        return
+      }
+    }
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior })
+  }, [pathname, hash])
+  return null
+}
+
 export default function App() {
   return (
     <>
+      <ScrollManager />
       <TelemetryTracker />
       <Routes>
         {/* Public marketing + support */}

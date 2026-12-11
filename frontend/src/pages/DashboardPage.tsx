@@ -1,6 +1,6 @@
 import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
-import { useEffect, useState } from "react"
+import { useEffect, useState, useRef } from "react"
 
 import { getDailyReviewQueue, getQuizHistory, listCourses } from "../api/courses"
 import { useAuth } from "../contexts/AuthContext"
@@ -66,6 +66,7 @@ export default function DashboardPage() {
     const navigate = useNavigate()
     const [searchParams] = useSearchParams()
     const [activeTab, setActiveTab] = useState<DashboardTab>("overview")
+    const workspaceNavRef = useRef<HTMLElement | null>(null)
     
 
     const [quickRefOpen, setQuickRefOpen] = useState(false)
@@ -631,7 +632,7 @@ export default function DashboardPage() {
 
                 {/* 4-Tab Dashboard Workspace Menu */}
                 <nav
-                    aria-label="Dashboard workspace menu"
+                    ref={workspaceNavRef} aria-label="Dashboard workspace menu"
                     className="grid grid-cols-5 gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 shadow-2xs"
                 >
                     {[
@@ -657,7 +658,12 @@ export default function DashboardPage() {
                             <button
                                 key={tab.id}
                                 type="button"
-                                onClick={() => setActiveTab(tab.id as DashboardTab)}
+                                onClick={() => {
+                                    setActiveTab(tab.id as DashboardTab)
+                                    window.setTimeout(() => {
+                                        workspaceNavRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })
+                                    }, 60)
+                                }}
                                 className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 rounded-xl py-2.5 px-1.5 text-xs sm:text-sm font-bold transition-all ${
                                     isActive
                                         ? "bg-slate-900 text-white shadow-2xs"

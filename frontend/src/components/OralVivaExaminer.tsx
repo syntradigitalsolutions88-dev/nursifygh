@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { useLocation, useSearchParams } from "react-router-dom"
 import ReactMarkdown from "react-markdown"
 import api from "../api/client"
 import { useAuth } from "../contexts/AuthContext"
@@ -53,9 +54,32 @@ export default function OralVivaExaminer() {
     }, [])
 
     const { user } = useAuth()
+    const [searchParams] = useSearchParams()
+    const location = useLocation()
+    const vivaBoxRef = useRef<HTMLDivElement | null>(null)
+    const [spotlight, setSpotlight] = useState<boolean>(false)
     const [open, setOpen] = useState<boolean>(
-        () => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("viva") === "1"
+        () =>
+            typeof window !== "undefined" &&
+            (new URLSearchParams(window.location.search).get("viva") === "1" ||
+                window.location.hash === "#oral-viva")
     )
+
+    useEffect(() => {
+        const wantsViva = searchParams.get("viva") === "1" || location.hash === "#oral-viva"
+        if (wantsViva) {
+            setOpen(true)
+            setSpotlight(true)
+            const t1 = window.setTimeout(() => {
+                vivaBoxRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+            }, 120)
+            const t2 = window.setTimeout(() => setSpotlight(false), 2200)
+            return () => {
+                window.clearTimeout(t1)
+                window.clearTimeout(t2)
+            }
+        }
+    }, [searchParams, location.hash])
     const [program, setProgram] = useState<string>(user?.program || "GENERAL")
     const [topic, setTopic] = useState<string>(VIVA_TOPICS[0])
     const [customTopic, setCustomTopic] = useState<string>("")
@@ -291,7 +315,7 @@ export default function OralVivaExaminer() {
     }
 
     return (
-        <div className="rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-950 via-slate-900 to-teal-950 text-white shadow-md overflow-hidden">
+        <div id="oral-viva" ref={vivaBoxRef} className={`scroll-mt-20 rounded-2xl border transition-all duration-500 bg-gradient-to-r from-indigo-950 via-slate-900 to-teal-950 text-white shadow-md overflow-hidden ${spotlight ? "border-amber-400 ring-4 ring-amber-400/40" : "border-indigo-200"}`}>
             <div className="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <div className="flex flex-wrap items-center gap-2">
