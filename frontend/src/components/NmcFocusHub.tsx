@@ -355,15 +355,20 @@ export default function NmcFocusHub({ courses }: { courses: Course[] }) {
     readyCourses.find((c) => c.category === "N&MC Focus" && c.program === selectedCadre) ||
     readyCourses.find((c) => c.category === "N&MC Focus")
 
+  const isOwnCadre = !user?.program || selectedCadre === user.program
+
   function findCourseForTopic(topic: HighYieldTopic): Course | undefined {
     if (readyCourses.length === 0) return undefined
-    const byKeyword = readyCourses.find((c) => {
+    if (!isOwnCadre && focusDrillCourse) return focusDrillCourse
+
+    const ownCurriculum = readyCourses.filter((c) => c.category !== "N&MC Focus")
+    const byKeyword = ownCurriculum.find((c) => {
       const hay = `${c.title} ${c.code}`.toLowerCase()
       return topic.keywords.some((kw) => hay.includes(kw))
     })
     if (byKeyword) return byKeyword
 
-    const byCat = readyCourses.find((c) => topic.preferredCategories.includes(c.category))
+    const byCat = ownCurriculum.find((c) => topic.preferredCategories.includes(c.category))
     if (byCat) return byCat
 
     return focusDrillCourse || readyCourses[0]
@@ -390,6 +395,11 @@ export default function NmcFocusHub({ courses }: { courses: Course[] }) {
             <span className="rounded-full bg-emerald-500/20 border border-emerald-400/35 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200">
               MCQ-Only Rapid Revision
             </span>
+            {!isOwnCadre && (
+              <span className="rounded-full bg-sky-400/20 border border-sky-300/35 px-2.5 py-0.5 text-[11px] font-bold text-sky-200">
+                Cross-Cadre Preview · {CADRE_LABELS[selectedCadre]}
+              </span>
+            )}
           </div>
           <h2 className="text-lg sm:text-xl font-black tracking-tight text-white">
             Recommended High-Yield N&amp;MC Conditions &amp; Rapid MCQ Drill
@@ -405,7 +415,9 @@ export default function NmcFocusHub({ courses }: { courses: Course[] }) {
               to={`/quizzes/${rapidMcqCourse.id}`}
               className="rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 px-4 py-2.5 text-xs sm:text-sm font-extrabold shadow-xs transition-colors"
             >
-              ⚡ Rapid MCQ-Only Drill →
+              {rapidMcqCourse.category === "N&MC Focus"
+                ? `⚡ Drill ${rapidMcqCourse.code} (${rapidMcqCourse.question_count} MCQs) →`
+                : "⚡ Rapid MCQ-Only Drill →"}
             </Link>
           ) : (
             <Link

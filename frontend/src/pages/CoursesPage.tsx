@@ -81,7 +81,7 @@ export default function CoursesPage() {
             <StatCard
               label="Total Questions"
               value={totalQuestions.toLocaleString()}
-              hint={focusQuestionCount > 0 ? `Includes ${focusQuestionCount} N&MC Focus MCQs` : "More added every week"}
+              hint={focusQuestionCount > 0 ? `Includes ${focusQuestionCount} N&MC Focus MCQs (all 6 cadres)` : "More added every week"}
               accent
             />
             <StatCard

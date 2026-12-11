@@ -45,7 +45,7 @@ class CourseListView(generics.ListAPIView):
         else:
             qs = Course.objects.filter(
                 Q(level=user.level, program=user.program)
-                | Q(category="N&MC Focus", program=user.program),
+                | Q(category="N&MC Focus"),
                 is_published=True,
             )
             
@@ -81,7 +81,7 @@ class CourseDetailView(generics.RetrieveAPIView):
         else:
             qs = Course.objects.filter(
                 Q(level=user.level, program=user.program)
-                | Q(category="N&MC Focus", program=user.program),
+                | Q(category="N&MC Focus"),
                 is_published=True,
             )
             
@@ -301,7 +301,7 @@ class MockExamSubmitView(APIView):
         else:
             questions = Question.objects.filter(
                 Q(course__level=request.user.level, course__program=request.user.program)
-                | Q(course__category="N&MC Focus", course__program=request.user.program),
+                | Q(course__category="N&MC Focus"),
                 id__in=question_ids,
                 course__is_published=True,
                 is_published=True,
