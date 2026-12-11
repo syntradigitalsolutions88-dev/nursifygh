@@ -756,3 +756,256 @@ QUESTIONS.extend([
         ],
     ),
 ])
+
+QUESTIONS.extend([
+    (
+        'Under Ghana IPC healthcare waste-segregation guidelines, which bin color receives blood-soaked gauze and soiled dressings, versus non-infectious paper wrappers?',
+        'Infectious clinical waste (bloody swabs, dressings, contaminated gloves) belongs in YELLOW-lined waste bins; general domestic non-infectious waste (clean paper, food wrappers) goes in BLACK bins; sharps always enter puncture-proof yellow safety boxes.',
+        [
+            ('Infectious waste -> Yellow bin; General non-infectious waste -> Black bin', True),
+            ('All hospital rubbish mixed inside one uncovered Black sack', False),
+            ('Bloody swabs into Black bins; paper wrappers into Yellow safety boxes', False),
+            ('Used needles loose inside thin transparent grocery bags', False),
+        ],
+    ),
+    (
+        'At what fill level MUST a puncture-proof yellow sharps safety box be closed, sealed, and replaced?',
+        'Close and lock safety boxes once they reach the 3/4 (75%) fill line. Overfilling exposes needles protruding from the slot, driving lethal needle-stick injuries (HIV, Hep B, Hep C); never recap used needles using two hands.',
+        [
+            ('When overflowing 2 inches out the top opening', False),
+            ('When 3/4 (75%) full — seal securely without forcing extra sharps inside', True),
+            ('Only after 5 needles sit inside', False),
+            ('Empty it out into a larger bucket and reuse weekly', False),
+        ],
+    ),
+    (
+        'A patient admitted with seasonal influenza or mumps requires DROPLET precautions. Which PPE protects the nurse working within 1 to 2 metres of the patient?',
+        'Large respiratory droplets travel roughly 1–2 metres before falling rapidly onto surfaces (unlike airborne nuclei suspended long-term). Wear a standard surgical mask (plus eye protection during close coughing/care) within 1–2 m and perform diligent hand hygiene.',
+        [
+            ('Zero facial protection needed since only touch spreads droplets', False),
+            ('Full waterproof scuba respirator outside the building', False),
+            ('A surgical mask (plus eye protection if splashing/close care) within 1–2 metres of the patient', True),
+            ('Double shoe covers alone without any mask', False),
+        ],
+    ),
+    (
+        'While setting up a sterile dressing tray on the surgical ward, which event instantly contaminates the entire sterile field?',
+        'Standard sterile-field principles hold that the outer 2.5 cm (1 inch) border is non-sterile, hands stay above waist level, sterile surfaces stay dry (wet strike-through pulls bacteria upward!), and turning your back leaves contamination unmonitored.',
+        [
+            ('Holding sterile forceps comfortably above waist level', False),
+            ('Keeping unused sterile drapes strictly inside dry packaging', False),
+            ('Keeping the sterile trolley clearly in direct sight', False),
+            ('Sterile saline soaking straight through the cloth drape onto the unsterile metal tabletop below (strike-through)', True),
+        ],
+    ),
+    (
+        'Which autoclave monitoring indicator actually PROVES that steam sterilization killed resilient bacterial endospores inside wrapped surgical packs?',
+        'Autoclave indicator tape (chemical indicator) only shows that heat/steam hit the outside wrapper—it cannot confirm internal spore destruction. A biological indicator containing live Geobacillus stearothermophilus spores verifies true sterilization.',
+        [
+            ('Biological spore indicator (testing destruction of hardy bacterial spores)', True),
+            ('Black stripes appearing alone on sticky indicator tape', False),
+            ('The metal tray feeling warm to a bare palm', False),
+            ('Counting 10 minutes on a wall clock only', False),
+        ],
+    ),
+    (
+        'During morning bath care of a bedridden stroke patient, the nurse notices an intact pinkish-red patch over the sacrum that does NOT turn pale white when pressed gently with a fingertip. Which pressure injury stage is this?',
+        'Non-blanchable erythema of intact skin defines a Stage 1 pressure injury—an urgent warning before open ulceration occurs! Offload pressure immediately, reposition q2h, keep dry/nourished, and NEVER massage reddened skin (shears fragile capillaries).',
+        [
+            ('Stage 4 exposed bone ulcer', False),
+            ('Stage 1 pressure injury (non-blanchable erythema) — offload immediately and do NOT massage', True),
+            ('Harmless transient sheet crease needing rough rubbing', False),
+            ('Acute fungal ringworm', False),
+        ],
+    ),
+    (
+        'To prevent pressure ulcers on the sacrum, trochanters, and heels of an immobile adult inpatient, what minimum turning interval and heel-care practice apply?',
+        "Reposition immobile bedbound patients at least every 2 hours (using a 30-degree lateral tilt rather than 90 degrees straight onto the hip bone!) and 'float' heels cleanly off the mattress using pillows beneath the calves.",
+        [
+            ('Turn once every 12 hours onto a firm plastic sheet', False),
+            ('Sit flat upright resting heels heavily onto the wooden frame', False),
+            ('Reposition at least every 2 hours using 30-degree tilts and float heels off the mattress with pillows', True),
+            ('Rub red bony spots briskly with dry towel twice daily', False),
+        ],
+    ),
+    (
+        'A patient with acute left-sided heart failure and pulmonary oedema arrives severely breathless, unable to lie flat without gasping. Which bed position maximizes lung expansion?',
+        "High-Fowler's position (60–90 degrees upright, often leaning forward over a pillow on a cardiac table) lets gravity pull abdominal organs downward so the diaphragm descends smoothly while pooling excess blood transiently in legs away from congested lungs.",
+        [
+            ('Flat supine with zero pillows', False),
+            ('Head-down Trendelenburg position', False),
+            ('Prone face-down', False),
+            ("High-Fowler's (or orthopneic leaning forward) position", True),
+        ],
+    ),
+    (
+        'Before pouring liquid feed down a newly checked adult Nasogastric (NG) tube, which bedside test reliably confirms gastric tip placement (after initial X-ray verification)?',
+        "Testing aspirated fluid with pH indicator paper showing acidic pH <=5.5 supports gastric placement (X-ray remains the gold standard for initial placement check). The old 'whoosh' air-injection listening test is dangerously unreliable because air blown into a lung sounds similar.",
+        [
+            ("Testing aspirated fluid pH (<=5.5 confirms acidic gastric contents); never rely on air 'whoosh' alone", True),
+            ('Blowing air briskly and listening only with a stethoscope', False),
+            ('Dipping the outer tube end into a glass of tap water looking for bubbles', False),
+            ('Asking the unconscious patient to swallow hard', False),
+        ],
+    ),
+    (
+        'Which feeding routine helps prevent aspiration pneumonia AND tube blockage in a patient receiving intermittent bolus NG feeds?',
+        'Elevate head of bed 30–45 degrees during feeding AND for 30–60 minutes afterward (gravity stops reflux!), confirm gastric placement before each feed, and flush cleanly with ~30 mL safe water before and after feeds and medications.',
+        [
+            ('Lay completely flat during feeding and skip flushing', False),
+            ('Keep head elevated 30–45 deg during/after feeding and flush with clean water before and after feeds', True),
+            ('Pour thick lumpy food quickly in 10 seconds', False),
+            ('Mix whole uncrushed tablets straight down narrow tubes', False),
+        ],
+    ),
+    (
+        'When performing oral/oropharyngeal suctioning on a weak patient congested with secretions, which rule prevents severe hypoxia and mucosal bleeding?',
+        'Apply intermittent suction ONLY while gently WITHDRAWING the catheter (never on insertion!), limit each pass strictly to 10–15 seconds maximum, and let the patient rest/re-oxygenate between passes.',
+        [
+            ('Suction forcefully continuously for 60 seconds while pushing deep', False),
+            ('Turn suction power to maximum permanently on insertion', False),
+            ('Apply suction strictly while withdrawing, keeping each pass <=10–15 seconds', True),
+            ('Reuse the suction catheter on the next patient after wiping dry', False),
+        ],
+    ),
+    (
+        'A patient receiving 3 L/min oxygen via nasal cannula complains of dry cracked nostrils and requests thick Vaseline (petroleum jelly) rubbed inside both nostrils. Why must you offer water-based lubricant instead?',
+        'Petroleum jelly and oil-based creams are combustible and pose a severe ignition/fire hazard in oxygen-enriched air (plus risk lipoid aspiration). Always use water-based lubricating jelly and pad cannula loops behind ears to prevent skin breakdown.',
+        [
+            ('Vaseline freezes solid inside plastic tubing', False),
+            ('Petroleum jelly stops nose breathing immediately', False),
+            ('Water-based jelly tastes sweeter', False),
+            ('Petroleum/oil products create a dangerous fire hazard around oxygen; use water-based lubricant', True),
+        ],
+    ),
+    (
+        'Why must portable compressed oxygen cylinders ALWAYS be stored upright, chained or secured inside trolleys, and kept away from oil/open flames?',
+        'A falling cylinder whose valve snaps off becomes a lethal pressurized rocket capable of piercing brick walls; oxygen intensely fuels fire and can ignite oil/grease violently inside valves.',
+        [
+            ('Secured upright to prevent lethal valve-break missile hazards and fire ignition with oil/flames', True),
+            ('Lying flat underneath staff chairs saves electricity', False),
+            ('Oil lubricates oxygen regulators safely for faster pressure', False),
+            ('Oxygen gas puts out smoking fires rapidly', False),
+        ],
+    ),
+    (
+        'How should a nurse safely provide routine oral hygiene for an unconscious patient lacking a gag reflex?',
+        'Turn the patient onto their side (head facing down slightly with a towel/emesis basin and working suction right beside you!), clean teeth/mucosa gently with damp squeezed foam swabs—NEVER pour loose water into the mouth to prevent fatal aspiration.',
+        [
+            ('Tilt head straight back flat supine and pour a cup of mouthwash inside', False),
+            ('Position side-lying with suction ready and gently wipe using moistened squeezed oral swabs', True),
+            ('Skip oral care completely until consciousness returns in weeks', False),
+            ('Insert dry metal tongs deeply to scrape the throat', False),
+        ],
+    ),
+    (
+        'A postoperative haemorrhoidectomy patient asks how hot and how long a therapeutic warm Sitz bath should last for best soothing relief.',
+        'Fill a clean sitz basin with comfortably warm water (~38–40 C, test safely with elbow/wrist to prevent scalding burns!) and soak for 15 to 20 minutes—boosting local circulation, relaxing painful sphincter spasm, and gently cleansing the perineum.',
+        [
+            ('Boiling 80 C water for 5 seconds', False),
+            ('Icy water with cubes for 2 hours', False),
+            ('Comfortably warm water (~38–40 C) for 15–20 minutes after testing temperature', True),
+            ('Strong undiluted bleach soak for 30 minutes', False),
+        ],
+    ),
+    (
+        'Which instruction gives the cleanest, least contaminated midstream urine (MSU) specimen for microscopy, culture, and sensitivity?',
+        'Clean around the urethral meatus first, pass the INITIAL short stream straight into the toilet (flushing away external skin/urethral bacteria), then catch the middle stream into the sterile container without touching inside the rim or lid.',
+        [
+            ('Collect the very first 2 drops directly off unwashed skin', False),
+            ('Scoop urine straight out of a shared ward bedpan', False),
+            ('Touch inside the sterile cup rim firmly with bare fingers', False),
+            ('Clean meatus, discard the initial stream into the toilet, and catch midstream without touching inside the sterile cup', True),
+        ],
+    ),
+    (
+        "During ward rounds, a nurse notices a patient's indwelling Foley catheter drainage bag resting directly on the wet floor and hanging with a sagging kinked loop of tubing above the bedrail. What is the correct fix?",
+        'Always hang the drainage bag BELOW the level of the bladder (preventing backflow of contaminated urine!) and OFF the floor (preventing external bacterial splash contamination), keeping tubing straight without dependent loops for continuous gravity flow.',
+        [
+            ('Hang the bag below bladder level off the floor with kink-free straight tubing', True),
+            ("Set the bag neatly on top of the patient's chest pillow", False),
+            ('Leave resting flat inside a puddle beneath the bed', False),
+            ('Disconnect tubing daily for 2 hours to air dry', False),
+        ],
+    ),
+    (
+        'A conscious pregnant woman in her third trimester suddenly clutches her throat unable to speak, cough, or breathe after swallowing a piece of meat. Which choking relief maneuver is safe?',
+        'Standard abdominal thrusts risk injuring the gravid uterus and fetus. Perform firm chest thrusts (center of the sternum, straight inward) alternated with 5 back blows in late pregnancy (or markedly obese victims) until expelled or unconscious (then start CPR).',
+        [
+            ('Forceful downward abdominal thrusts directly above her belly button', False),
+            ('5 back blows and firm chest thrusts over the sternum (avoid abdominal thrusts in late pregnancy)', True),
+            ('Give her a tall cup of cold water to swallow meat down', False),
+            ('Shake her upside down by both ankles', False),
+        ],
+    ),
+    (
+        'Under current standard adult Basic Life Support (BLS/CPR) guidelines, what compression rate, depth, and compression-to-ventilation ratio apply for a single rescuer?',
+        'High-quality CPR pushes hard and fast: 100 to 120 compressions/min, depth 5 to 6 cm (allowing full elastic chest recoil between pushes!), minimal pauses (<10 s), and 30 compressions : 2 rescue breaths.',
+        [
+            ('60 compressions/min, 2 cm shallow depth, ratio 15:5', False),
+            ('160 compressions/min, partial lean on chest, ratio 10:1', False),
+            ('100–120 compressions/min, 5–6 cm depth with full recoil, ratio 30:2', True),
+            ('80 compressions/min with 30-second pauses after each breath', False),
+        ],
+    ),
+    (
+        'A young woman accidentally spills boiling soup across her bare forearm causing painful reddened blistered skin (no electrical/chemical burn). What is the BEST immediate first aid?',
+        'Cool the burn immediately under COOL (not icy!) gentle running tap water for 20 full minutes, remove tight rings/watches before swelling traps fingers, cover loosely with clean non-adherent dressing or cling film—NEVER apply toothpaste, raw egg, butter, or pop intact blisters!',
+        [
+            ('Smear thick toothpaste and butter firmly over the blisters', False),
+            ('Pop all blisters sharply with a safety pin', False),
+            ('Pack tightly with frozen ice blocks for 1 hour', False),
+            ('Cool under gentle cool running water for 20 minutes, remove rings/watches, and cover loosely cleanly', True),
+        ],
+    ),
+    (
+        'A doctor orders 0.25 mg of oral digoxin. The ward bottle supplies 125 microgram (mcg) tablets. How many tablets should the nurse administer?',
+        'Convert mg to mcg first: 0.25 mg x 1,000 = 250 mcg. Tablets = 250 mcg / 125 mcg = 2 tablets.',
+        [
+            ('2 tablets', True),
+            ('1/2 tablet', False),
+            ('1 tablet', False),
+            ('4 tablets', False),
+        ],
+    ),
+    (
+        'A paediatric ward doctor orders 120 mL of 0.45% Saline + Dextrose over 4 hours using a micro-drip (burette) giving set calibrated at 60 drops/mL. What is the drop rate?',
+        'With a 60 drops/mL micro-drip set, drops/min equals mL/hr directly! (120 x 60) / (4 x 60) = 120 / 4 = 30 drops/min.',
+        [
+            ('10 drops/min', False),
+            ('30 drops/min', True),
+            ('60 drops/min', False),
+            ('15 drops/min', False),
+        ],
+    ),
+    (
+        "While documenting morning vital signs inside a paper inpatient chart, the nurse accidentally writes a temperature in the wrong patient's row. What is the legally acceptable correction method?",
+        "Medical records are legal documents. NEVER erase, scribble out black blocks, tear out pages, or apply correction fluid (Tipp-Ex). Draw ONE clean straight line through the mistake so it stays readable, label 'error', initial, date/time, and enter the correct note.",
+        [
+            ('Paint over thickly with white correction fluid (Tipp-Ex)', False),
+            ('Rip the entire page out neatly and rewrite from memory', False),
+            ("Draw a single line through the error (keeping it legible), write 'error', initial, date/time, and record the true entry", True),
+            ('Scribble darkly over it until unreadable', False),
+        ],
+    ),
+    (
+        "A frightened patient awaiting major breast biopsy says, 'I am terrified it might be cancer!' Which response blocks therapeutic communication through FALSE reassurance?",
+        "Brushing aside genuine fear with clichés ('Don't worry, everything will definitely be fine!') dismisses feelings and shuts down honest dialogue. Validate emotions warmly and invite open sharing instead.",
+        [
+            ("'It sounds really scary waiting for these results—tell me what worries you most right now.'", False),
+            ("'Would you like me to sit with you for a few minutes while you share your concerns?'", False),
+            ("'Biopsy waiting feels overwhelming; let us walk through what to expect step by step.'", False),
+            ("'Oh, stop worrying! You are young so everything will definitely be completely fine.'", True),
+        ],
+    ),
+    (
+        'An accident victim bleeding heavily from a thigh laceration is pale, cold, clammy, and anxious (early hypovolaemic shock) with NO head, spine, chest, or pelvic trauma. After applying firm pressure to stop bleeding, how should the bystander position him awaiting ambulance?',
+        'Lay flat comfortably on his back, elevate legs slightly (~20–30 cm if uninjured) to boost venous return to vital organs, insulate cleanly against heat loss with a light blanket, give NOTHING by mouth (risk of vomiting/anaesthesia), and reassure calmly.',
+        [
+            ('Lay flat with legs gently elevated (no spine/head injury), keep warm, keep NPO, and monitor breathing', True),
+            ('Stand him upright pacing briskly to wake up circulation', False),
+            ('Give two full bowls of hot soup immediately', False),
+            ('Strip all clothes naked onto wet cold concrete', False),
+        ],
+    ),
+])

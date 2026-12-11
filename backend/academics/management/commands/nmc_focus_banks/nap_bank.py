@@ -756,3 +756,256 @@ QUESTIONS.extend([
         ],
     ),
 ])
+
+QUESTIONS.extend([
+    (
+        'Opened multi-dose LIQUID vaccines containing preservatives (such as Td, Pentavalent, OPV, and PCV) may be reused in subsequent immunization sessions for up to how long—provided ALL safety conditions hold?',
+        'Under the WHO Multi-Dose Vial Policy (MDVP), valid opened liquid multi-dose vials may be used up to 28 days ONLY if: not expired, stored continuously at +2 C to +8 C, VVM remains valid (Stage 1/2), septum never submerged in water, and aseptic technique used every time. Reconstituted BCG/MR/YF ALWAYS discard after 6 hours!',
+        [
+            ('Up to 28 days under proper cold chain, valid VVM, unsubmerged septum, and aseptic technique', True),
+            ('12 full months after opening', False),
+            ('Until the rubber cap splits apart', False),
+            ('28 days ALSO applies to reconstituted BCG and Measles-Rubella', False),
+        ],
+    ),
+    (
+        "During outreach packing, the NAP removes frozen ice packs straight out of the deep freezer (-18 C) and sets them out briefly before placing Pentavalent and PCV inside the vaccine carrier. Why is this 'conditioning' essential?",
+        "Freshly frozen ice packs sit far below zero and can freeze-destroy aluminum-adjuvanted freeze-sensitive vaccines (Penta, PCV, Td, IPV) touching them directly. Let ice packs stand ('sweat') at room temperature until ice moves/sloshes gently inside (~0 C) before packing.",
+        [
+            ('To melt them into hot water so vaccines stay warm at +25 C', False),
+            ('To warm packs to ~0 C (ice sloshing gently) so freeze-sensitive vaccines do not freeze during outreach', True),
+            ('To disinfect carrier walls using melted frost', False),
+            ('Because frozen packs weigh twice as much', False),
+        ],
+    ),
+    (
+        'Before drawing up an Oral Polio Vaccine dose, the NAP spots a Vaccine Vial Monitor (VVM) whose inner square is now DARKER than the surrounding outer circle (Stage 4). What MUST be done even if expiry date reads 2028?',
+        'A Stage 3 (same color) or Stage 4 (darker inner square) VVM proves cumulative heat exposure has degraded potency completely. Quarantine and DISCARD immediately—never administer, regardless of future printed expiry date.',
+        [
+            ('Use quickly on the first baby in line', False),
+            ('Freeze overnight to restore the white color', False),
+            ('Discard/quarantine immediately—NEVER use Stage 3 or Stage 4 vials', True),
+            ('Double the oral drop count to compensate', False),
+        ],
+    ),
+    (
+        "When reviewing a 9-month-old infant's Weight-for-Age growth curve inside the Maternal and Child Health Record Book (MCHRB), which pattern signals early 'growth faltering' requiring immediate counseling?",
+        'Even BEFORE dropping into the red severe-underweight band, a line staying completely FLAT (no weight gain over 2 consecutive weighings) or sloping DOWNWARD flags inadequate feeding or hidden illness—act promptly rather than waiting!',
+        [
+            ('Steadily climbing smoothly parallel to the green median curve', False),
+            ('Weight rising by 300 g every single month', False),
+            ('Crossing upward above the lower dotted line', False),
+            ('A flat horizontal line or downward dip across consecutive monthly weighings', True),
+        ],
+    ),
+    (
+        'During outreach nutrition screening of children aged 6 to 59 months with a colour-coded Mid-Upper Arm Circumference (MUAC) tape, what does a RED reading (<11.5 cm) indicate?',
+        'Standard MUAC cut-offs: Red (<11.5 cm) = Severe Acute Malnutrition (SAM, urgent OTP/SC referral); Yellow (11.5 to <12.5 cm) = Moderate Acute Malnutrition (MAM, nutrition support/counseling); Green (>=12.5 cm) = Normal.',
+        [
+            ('Severe Acute Malnutrition (SAM) requiring urgent therapeutic referral/care', True),
+            ('Overweight obesity risk', False),
+            ('Healthy normal growth', False),
+            ('Moderate stunting exclusively', False),
+        ],
+    ),
+    (
+        'How does a health worker accurately screen a toddler for bilateral pitting oedema (a hallmark sign of Kwashiorkor) during a Child Welfare Clinic?',
+        'Press firmly yet gently with BOTH thumbs directly on the TOP (dorsum) of BOTH feet simultaneously for 3 full seconds, then lift thumbs—visible symmetrical indentations confirm bilateral pitting oedema (SAM regardless of MUAC score!).',
+        [
+            ("Pinch the child's earlobe firmly for 30 seconds", False),
+            ('Press gently with thumbs on the tops of BOTH feet for 3 seconds and observe for lingering dents', True),
+            ('Tap the abdomen lightly with one finger', False),
+            ('Measure calf skin heat only', False),
+        ],
+    ),
+    (
+        'During scorching dry Harmattan weather in northern Ghana, a grandmother insists a healthy 3-month-old baby must drink extra sips of boiled plain water daily between breastfeeds. What is the accurate evidence-based counseling?',
+        'Breastmilk consists of roughly 88% clean water and supplies ALL hydration an infant needs during the first 6 months—even in hot dry climates! Adding water fills tiny stomachs, cuts breastmilk intake/production, and introduces deadly diarrhoea pathogens.',
+        [
+            ('Give half a cup of sweetened tea twice daily', False),
+            ('Add river water strictly during afternoon heat', False),
+            ('Exclusive breastfeeding alone satisfies 100% of hydration needs for 0–6 months even in hot weather', True),
+            ('Replace afternoon breastfeeds with diluted cow milk', False),
+        ],
+    ),
+    (
+        'For a healthy 15-month-old toddler still breastfeeding, what daily feeding frequency supports optimal physical growth and brain development?',
+        'Children aged 12–23 months should continue frequent breastfeeding (up to 2 years and beyond!) alongside 3 to 4 nutrient-dense mashed/chopped family meals PLUS 1 to 2 healthy nutritious snacks every day using patient responsive feeding.',
+        [
+            ('One bowl of plain thin porridge once daily', False),
+            ('Six sugary bottled soft drinks daily', False),
+            ('Stop all meals once walking starts', False),
+            ('3–4 nutrient-dense family meals plus 1–2 healthy snacks daily alongside continued breastfeeding', True),
+        ],
+    ),
+    (
+        'How much Oral Rehydration Salts (ORS) solution and Zinc sulfate should a mother give a 14-month-old child with acute watery diarrhoea (no severe dehydration) under home Plan A?',
+        'Replace fluid losses with ~100–200 mL ORS after every loose stool (discard leftover ORS after 24 hrs!), continue breastfeeding/feeding, and give oral ZINC 20 mg once daily for 10 to 14 FULL days (10 mg/day if <6 mo)—even after diarrhoea stops!',
+        [
+            ('Give Zinc 20 mg daily for 10–14 full days plus ORS after each loose stool (fresh batch every 24 hrs)', True),
+            ('Stop zinc the instant stool firms up on day 2', False),
+            ('Keep mixed ORS sitting on the table for 1 week', False),
+            ('Withhold all breastmilk and meals for 48 hours', False),
+        ],
+    ),
+    (
+        'In a remote farming hamlet where ORS sachets are temporarily out of stock, what exact safe ratio makes emergency homemade Sugar-Salt Solution (SSS)?',
+        'Wash hands first, then dissolve EXACTLY 6 level teaspoons of sugar and 1/2 level teaspoon of table salt into 1 full litre of clean safe drinking water—it should taste no saltier than human tears (excess salt causes fatal hypernatraemia!).',
+        [
+            ('1 L water + 6 level tablespoons salt + 1 teaspoon sugar', False),
+            ('1 L clean safe water + 6 level teaspoons sugar + 1/2 level teaspoon salt', True),
+            ('2 cups water + 1 full cup table salt', False),
+            ('1 L rainwater + crushed chili pepper + sugar', False),
+        ],
+    ),
+    (
+        'What care rule stops a child from losing weight rapidly during and right after an episode of acute diarrhoea?',
+        'Starving a sick child worsens mucosal injury and drives stunting/marasmus. Continue breastfeeding MORE often, keep offering soft energy-rich meals throughout illness, and give ONE extra catch-up meal daily for 2 weeks after recovery.',
+        [
+            ('Fast completely until stool stops for 3 days', False),
+            ('Feed plain clear tea strictly for 1 week', False),
+            ('Continue feeding soft nutritious meals and more frequent breastfeeds, plus an extra catch-up meal for 2 weeks after', True),
+            ('Give adult laxatives to clean the intestines', False),
+        ],
+    ),
+    (
+        'When advising families on washing and drying Long-Lasting Insecticidal Nets (LLINs) to protect malaria efficacy over years, which drying instruction is vital?',
+        'Harsh UV sunlight rapidly breaks down pyrethroid insecticide bonded into the net fibres, and bleach ruins the coating. Wash gently with mild soap (no bleach/hot boiling) and ALWAYS dry hung neatly inside the SHADE.',
+        [
+            ('Bleach heavily and dry flat under blistering midday sun', False),
+            ('Boil in salty water weekly', False),
+            ('Use only once and burn after 30 days', False),
+            ('Wash gently with mild soap (no bleach) and dry strictly in the shade', True),
+        ],
+    ),
+    (
+        'Which simple tool created alongside Community Health Volunteers maps out households with pregnant women, unimmunized babies, boreholes, refuse dumps, and distant hamlets inside a CHPS zone?',
+        'A participatory Community Spot/Resource Map makes hidden pockets of unreached children, high-risk mothers, and sanitation hazards visible at a glance—guiding fair monthly outreach planning.',
+        [
+            ('Community resource/spot map', True),
+            ('Individual hospital ICU flowsheet', False),
+            ('Blood-bank compatibility matrix', False),
+            ('Personal bank statement', False),
+        ],
+    ),
+    (
+        'When conducting home-visit outreach to trace a mother whose baby missed Pentavalent 3 two months ago, which communication attitude restores clinic return best?',
+        'Shaming or scolding pushes families further away! Greet warmly, listen empathetically to real barriers (transport fare, long queues, fear of minor fever, partner permission), correct myths kindly, and schedule a convenient catch-up clinic or outreach visit.',
+        [
+            ('Scold loudly in front of neighbours for neglecting her child', False),
+            ('Listen empathetically to barriers, reassure politely, and agree on a convenient catch-up plan', True),
+            ('Threaten to arrest her immediately at the village gate', False),
+            ('Leave zero contact details and walk off', False),
+        ],
+    ),
+    (
+        "Which integrated package underpins Ghana's Prevention of Mother-to-Child Transmission (PMTCT) of HIV programme?",
+        'Early ANC HIV testing, prompt lifelong maternal Antiretroviral Therapy (ART) maintaining viral suppression, safe skilled delivery, infant ARV prophylaxis, exclusive breastfeeding while adherent to maternal ART, and Early Infant Diagnosis (EID) slash vertical transmission dramatically.',
+        [
+            ('Waiting until labour pains start before offering HIV testing', False),
+            ('Telling HIV-positive mothers to stop ART during pregnancy', False),
+            ('Early ANC testing, maternal lifelong ART, skilled delivery, infant prophylaxis, safe feeding, and EID', True),
+            ('Feeding unboiled cow milk alongside raw water at birth', False),
+        ],
+    ),
+    (
+        "During a women's fellowship talk on early breast-cancer detection, when is the BEST monthly window for a menstruating woman to perform Breast Self-Awareness / Examination?",
+        'About 7 to 10 days after menstruation starts (just after period ends), hormonal breast swelling and tenderness are lowest—making unusual firm lumps, skin dimpling, nipple retraction, or bloody discharge much easier to notice early.',
+        [
+            ('During heavy painful PMS swelling 1 day before menses', False),
+            ('Once every 5 years after menopause only', False),
+            ('Never check until pain prevents sleeping', False),
+            ('About 7 to 10 days after the menstrual period begins (when breasts are least tender/swollen)', True),
+        ],
+    ),
+    (
+        'What fluoride toothbrushing recommendation helps parents protect primary-school children from dental caries without fluorosis?',
+        'Brush twice daily (morning and especially bedtime!) using a small pea-sized smear of fluoride toothpaste, coach children to SPIT out foam rather than swallow, and limit sticky sugary snacks/sodas between meals.',
+        [
+            ('Brush twice daily with a pea-sized smear of fluoride toothpaste, spit out, and limit sugary snacks', True),
+            ('Swallow a full ribbon of adult paste after every meal', False),
+            ('Rinse teeth strictly with sweetened cola', False),
+            ('Wait until permanent adult teeth fall out before brushing', False),
+        ],
+    ),
+    (
+        'Which household poison-prevention rule directly stops fatal kerosene, bleach, and pesticide ingestions among curious toddlers?',
+        "Store ALL hazardous liquids, medicines, and farm chemicals high/locked out of children's reach inside ORIGINAL clearly labeled containers—NEVER decant poisonous kerosene or weedicide into familiar soda or mineral-water bottles!",
+        [
+            ('Keep weedicide in clear mineral-water bottles beside the kitchen bench', False),
+            ('Store chemicals locked/high out of reach in original labeled containers—never inside drink bottles', True),
+            ('Pour bleach straight inside soup bowls for easy mopping', False),
+            ('Leave loose brightly coloured tablets on low stools', False),
+        ],
+    ),
+    (
+        'During a primary-school screening visit, a pupil constantly squints, rubs his eyes, leans closely over notebooks, and misreads blackboard letters. What is the BEST action?',
+        "Uncorrected refractive error or eye infection often masquerades as poor academic effort or 'laziness.' Flag politely to the teacher and parents and refer promptly for formal visual-acuity testing and eye care.",
+        [
+            ('Advise canning him firmly until handwriting improves', False),
+            ('Move him to the very back row immediately', False),
+            ('Refer promptly via teacher and parents for eye/visual-acuity assessment instead of blaming effort', True),
+            ('Pour salt water directly into both eyes', False),
+        ],
+    ),
+    (
+        'According to the WHO NCD prevention framework, which four shared modifiable behaviors drive most heart disease, stroke, diabetes, chronic lung disease, and major cancers?',
+        "Curbing the 'Big Four'—tobacco use, harmful alcohol consumption, unhealthy diets (excess salt/sugar/trans fats), and physical inactivity—dramatically slashes preventable adult NCD deaths nationwide.",
+        [
+            ('Cold wind, wet hair, spicy ginger, and early sleep', False),
+            ('Mosquitoes, roundworms, blackflies, and snails', False),
+            ('Vaccination, handwashing, breastfeeding, and clean water', False),
+            ('Tobacco use, harmful alcohol, unhealthy diet, and physical inactivity', True),
+        ],
+    ),
+    (
+        'Why must immunization tally sheets and clinic registers be marked IMMEDIATELY as each client receives service—never reconstructed from memory at month-end?',
+        'Real-time point-of-service tallying prevents recall drift, duplicated counts, missing defaulters, and distorted DHIMS-2 district indicators—safeguarding accurate vaccine ordering and national resource allocation.',
+        [
+            ('To guarantee accurate, timely DHIMS-2 data, reliable stock forecasting, and clean defaulter tracking', True),
+            ('So clinics can guess bigger numbers at year-end', False),
+            ('To hide low turnout days from supervisors', False),
+            ('Because ink fades completely after 24 hours', False),
+        ],
+    ),
+    (
+        'When referring a critically ill newborn from a rural CHPS compound to the district hospital, which detail is MOST vital on the written referral slip?',
+        'A crisp, complete referral form prevents lethal duplication or blind guessing at hospital: include patient ID/age, brief key findings & vitals, exact pre-referral drug/dose/time given, clear reason for referral, and escort/contact phone.',
+        [
+            ('Only the name of the village Chief', False),
+            ('Patient ID/age, key findings/vitals, exact pre-referral treatments with dose and time, reason for referral, and contact details', True),
+            ("A blank slip with 'Please see patient' only", False),
+            ("Only the mother's favourite food preference", False),
+        ],
+    ),
+    (
+        'Which home-safety habit sharply reduces severe scalding burns among crawling infants inside busy Ghanaian compound kitchens?',
+        'Place cooking pots securely on elevated stable stoves with handles turned INWARD away from edges, create a safe kid-free zone around hot charcoal coalpots/frying oil, and test bathwater temperature with elbow/wrist before placing a child inside.',
+        [
+            ('Setting bubbling soup pots directly onto low doorway mats', False),
+            ('Testing toddler bathwater using your toe after sitting baby inside', False),
+            ('Elevating hot stoves, turning pot handles inward, blocking cooking zones, and testing bathwater first', True),
+            ('Letting toddlers pour boiling tea independently to practice', False),
+        ],
+    ),
+    (
+        'When planning monthly rural CWC outreach sites with CHVs, which scheduling habit minimizes missed mothers during farming and market seasons?',
+        'Aligning outreach clinic dates/hours outside peak market trading days and heavy morning farm rush—and rotating convenient community landmarks (church yards, schools, shades)—cuts travel barriers and slashes EPI dropouts.',
+        [
+            ('Booking solely during peak weekly market trading hours 10 km away', False),
+            ('Cancelling sites abruptly without notifying village elders', False),
+            ('Refusing to tell mothers the next outreach date ahead', False),
+            ('Scheduling convenient times outside peak farm/market rushes at accessible landmarks communicated via CHVs', True),
+        ],
+    ),
+    (
+        'Which measurable outcome best proves a community WASH and nutrition programme achieved lasting behavior change rather than just short-term activity?',
+        'Process outputs count flyers handed out or durbars held; true sustained impact shows rising real behaviors and health outcomes—e.g., homes actively maintaining stocked tippy-taps, functional ODF latrines, improved exclusive breastfeeding rates, and declining under-5 diarrhoea/stunting.',
+        [
+            ('Number of printed posters stacked inside the clinic cupboard', False),
+            ('Total bottles of mineral water served to guests at launch', False),
+            ('Length of speeches delivered during opening day', False),
+            ('Sustained active latrine/tippy-tap use, higher exclusive breastfeeding rates, and falling under-5 diarrhoea/stunting', True),
+        ],
+    ),
+])

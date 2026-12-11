@@ -756,3 +756,256 @@ QUESTIONS.extend([
         ],
     ),
 ])
+
+QUESTIONS.extend([
+    (
+        'Which standardized bedside assessment tool is routinely scored every 6 months to detect early involuntary lip-smacking, tongue-protruding, and grimacing movements (tardive dyskinesia) in patients on long-term antipsychotics?',
+        'The Abnormal Involuntary Movement Scale (AIMS) systematically scores facial, oral, extremity, and trunk movements to catch tardive dyskinesia early—before abnormal movements become irreversible.',
+        [
+            ('Abnormal Involuntary Movement Scale (AIMS)', True),
+            ('Braden Pressure Ulcer Scale', False),
+            ('Edinburgh Postnatal Depression Scale (EPDS)', False),
+            ('Glasgow Coma Scale (GCS)', False),
+        ],
+    ),
+    (
+        'A patient stabilized on maintenance lithium (level 0.9 mEq/L) develops painful knee arthritis and asks which common over-the-counter painkiller could dangerously spike his lithium level into toxicity.',
+        'NSAIDs (such as ibuprofen or diclofenac), ACE inhibitors, ARBs, and thiazide diuretics reduce renal lithium clearance, precipitating acute toxicity—prefer paracetamol for routine mild pain and consult the prescriber before any new drug.',
+        [
+            ('Plain oral paracetamol', False),
+            ('NSAIDs such as ibuprofen or diclofenac (plus thiazides/ACE inhibitors)', True),
+            ('Vitamin C tablets', False),
+            ('Antacid chalk lozenges', False),
+        ],
+    ),
+    (
+        "A chronic alcohol-dependent man brought to casualty exhibits confusion, unsteady wide-based walking (ataxia), and horizontal nystagmus/ophthalmoplegia. Which emergency vitamin prevents irreversible Korsakoff's psychosis?",
+        "Confusion, ataxia, and ophthalmoplegia form the classic Wernicke's encephalopathy triad caused by acute thiamine (Vitamin B1) depletion. Administer high-dose IV/IM thiamine BEFORE any IV glucose to prevent permanent amnesia and confabulation (Korsakoff's syndrome).",
+        [
+            ('Vitamin K intramuscularly', False),
+            ('Oral folic acid alone', False),
+            ('High-dose parenteral thiamine (Vitamin B1) given before IV dextrose', True),
+            ('Vitamin D drops', False),
+        ],
+    ),
+    (
+        "A patient admitted with severe depression lies completely mute and immobile for hours; when the nurse gently lifts her arm overhead, it remains frozen in that awkward posture ('waxy flexibility'). What condition is present and what is FIRST-line treatment?",
+        'Waxy flexibility, mutism, stupor, and negativism define catatonia—a potentially fatal medical-psychiatric emergency (risking DVT, dehydration, rhabdomyolysis). Treat FIRST-line with a benzodiazepine challenge (lorazepam) and/or ECT while supporting hydration and prophylaxis.',
+        [
+            ('Attention-seeking stubbornness treated by leaving untouched', False),
+            ('Acute migraine treated with triptans', False),
+            ('Normal deep stage-4 sleep', False),
+            ('Catatonia — treat urgently with lorazepam (or ECT) alongside hydration and DVT care', True),
+        ],
+    ),
+    (
+        "A young woman repeatedly injects dirty water under her own skin to create abscesses and eagerly undergoes hospital admissions solely to occupy the 'sick role,' with NO financial, legal, or work-avoidance gain. How is this classified?",
+        'Factitious disorder (formerly Munchausen syndrome) involves intentional falsification or induction of illness purely to assume the sick role for internal emotional care/attention—unlike malingering, which targets obvious external rewards such as money or escaping court.',
+        [
+            ('Factitious disorder (internal desire to assume the sick role)', True),
+            ('Malingering (external financial/legal reward)', False),
+            ('Conversion disorder (involuntary symptom)', False),
+            ('Illness anxiety disorder', False),
+        ],
+    ),
+    (
+        'A patient on the unit insists that whenever the evening TV newsreader adjusts his spectacles, it is a secret coded message warning the patient to flee. Which psychiatric symptom is documented?',
+        'Ideas of reference (or delusions of reference when held rigidly) are beliefs that neutral everyday events, gestures, or broadcasts carry special personal meaning aimed directly at oneself.',
+        [
+            ('Grandiose hallucination', False),
+            ('Ideas/delusions of reference', True),
+            ('Thought blocking', False),
+            ('Clang association', False),
+        ],
+    ),
+    (
+        'Which diagnostic criterion specifically separates Schizoaffective Disorder from Major Depressive Disorder with psychotic features?',
+        'In schizoaffective disorder, the patient MUST experience at least 2 continuous weeks of delusions or hallucinations in the ABSENCE of a major mood episode at some point during the illness; in psychotic depression, psychosis appears strictly during mood episodes.',
+        [
+            ('Presence of psychotic symptoms exclusively during severe mania', False),
+            ('Onset strictly after age 70', False),
+            ('At least 2 weeks of delusions/hallucinations WITHOUT major mood symptoms', True),
+            ('Total absence of hallucinations in the lifetime history', False),
+        ],
+    ),
+    (
+        'A mother brought for her 6-week postnatal visit tearfully reports persistent hopelessness, severe insomnia even when the baby sleeps, loss of appetite, and feeling worthless since week 2. Which validated screening tool checks for postpartum depression?',
+        "Unlike transient 'baby blues' (peaking days 3–5 and clearing by day 14), postpartum depression persists past 2 weeks and impairs bonding/safety. The 10-item Edinburgh Postnatal Depression Scale (EPDS) efficiently flags probable depression and suicidal thoughts.",
+        [
+            ('CAGE questionnaire', False),
+            ('AIMS movement scale', False),
+            ('APGAR newborn score', False),
+            ('Edinburgh Postnatal Depression Scale (EPDS)', True),
+        ],
+    ),
+    (
+        'During early rapid nutritional rehabilitation of a severely starved anorexia nervosa patient, which hallmark electrolyte shift defines lethal refeeding syndrome?',
+        'Abrupt carbohydrate feeding spikes insulin, driving phosphate, potassium, and magnesium rapidly inside cells—precipitating severe hypophosphataemia (hallmark), arrhythmias, heart failure, seizures, and respiratory arrest. Refeed slowly while correcting electrolytes and giving thiamine.',
+        [
+            ('Severe hypophosphataemia (plus hypokalaemia and hypomagnesaemia)', True),
+            ('Acute severe hypercalcaemia', False),
+            ('Marked hyperphosphataemia', False),
+            ('Excess serum sodium above 170 mmol/L', False),
+        ],
+    ),
+    (
+        "Which feature distinguishes Tourette's disorder from transient childhood motor habits?",
+        "Tourette's disorder requires BOTH multiple motor tics AND at least one vocal/phonic tic occurring daily or intermittently for more than 1 year, with onset before age 18—suppressing tics feels intensely uncomfortable like resisting a sneeze.",
+        [
+            ('One single eye-blink tic lasting 3 weeks', False),
+            ('Both multiple motor tics and at least one vocal tic persisting longer than 1 year', True),
+            ('Onset exclusively after age 40', False),
+            ('Purely voluntary imitation for classroom attention', False),
+        ],
+    ),
+    (
+        'A patient prescribed long-term olanzapine requires regular metabolic monitoring because second-generation (atypical) antipsychotics sharply raise risk for which cluster?',
+        'Olanzapine and clozapine carry the highest metabolic risk: substantial weight gain, central obesity, dyslipidaemia, insulin resistance/Type 2 diabetes, and cardiovascular disease. Track baseline and periodic weight/BMI, waist circumference, BP, fasting glucose/HbA1c, and lipids.',
+        [
+            ('Aplastic thyroid atrophy only', False),
+            ('Acute scurvy and alopecia', False),
+            ('Weight gain, dyslipidaemia, and new-onset Type 2 diabetes (metabolic syndrome)', True),
+            ('Severe hypokalaemic periodic paralysis', False),
+        ],
+    ),
+    (
+        'A man taking chronic high-dose diazepam abruptly stops all tablets for 4 days. Which severe withdrawal danger AND specific medication hazard must the nurse anticipate?',
+        'Abrupt sedative-hypnotic/benzodiazepine withdrawal triggers rebound anxiety, autonomic surge, delirium, and fatal generalized seizures—requiring gradual taper. Giving flumazenil to a chronic user can precipitate refractory seizures.',
+        [
+            ('Mild harmless headache requiring zero monitoring', False),
+            ("Sudden irreversible Parkinson's rigidity", False),
+            ('Hypothyroidism within 24 hours', False),
+            ('Life-threatening withdrawal seizures and delirium (require slow supervised taper; avoid flumazenil)', True),
+        ],
+    ),
+    (
+        "A male patient started on low-dose oral trazodone for insomnia wakes up with a persistent painful rigid erection lasting 5 hours. What is the nurse's urgent advice?",
+        'Trazodone carries a classic risk of priapism (erection >=4 hours unrelated to sexual stimulation)—a urological emergency risking permanent ischaemic tissue damage and erectile dysfunction. Advise immediate emergency department treatment.',
+        [
+            ('Seek immediate emergency care — priapism >=4 hours risks permanent ischaemic damage', True),
+            ('Take two extra trazodone tablets and sleep until morning', False),
+            ('Wait peacefully 3 days for spontaneous resolution', False),
+            ('Apply boiling hot compresses directly', False),
+        ],
+    ),
+    (
+        'Which key distinction differentiates Avoidant Personality Disorder from Schizoid Personality Disorder?',
+        'Individuals with Avoidant PD genuinely CRAVE close relationships and warmth but stay isolated due to intense fear of criticism or rejection; individuals with Schizoid PD are genuinely indifferent to social intimacy and prefer solitude without yearning.',
+        [
+            ('Schizoid PD causes constant crying for friends', False),
+            ('Avoidant PD craves closeness yet avoids it fearing rejection; Schizoid PD prefers solitude with indifference', True),
+            ('Both disorders present with active auditory hallucinations', False),
+            ('Avoidant PD involves violent aggression toward animals', False),
+        ],
+    ),
+    (
+        'Which communication strategy works BEST when caring for an adult inpatient with Paranoid Personality Disorder who is deeply suspicious of ward staff?',
+        'Honesty, consistency, clear straightforward language, and avoiding hushed whispering, jokes behind curtains, or unexpected rule changes build trust gradually without validating false suspicious accusations.',
+        [
+            ('Whispering secrets loudly right outside his bed curtain', False),
+            ('Playing playful April-Fools pranks to loosen mood', False),
+            ('Using clear, transparent, matter-of-fact honesty and avoiding secretive behavior or sudden surprises', True),
+            ('Arguing fiercely for an hour that nobody trusts him either', False),
+        ],
+    ),
+    (
+        "During a Mental Status Examination (MSE), a patient takes 8 minutes rambling through irrelevant weather and breakfast detours before FINALLY answering the nurse's exact question. How is this recorded?",
+        'Circumstantiality includes excessive unnecessary detail but eventually RETURNS to answer the question. Tangentiality veers off onto related topics and NEVER returns to answer the original question.',
+        [
+            ('Tangentiality', False),
+            ('Thought blocking', False),
+            ('Neologisms', False),
+            ('Circumstantiality (excessive detail that eventually reaches the main point)', True),
+        ],
+    ),
+    (
+        "Which Mental Status Examination prompt specifically tests a patient's JUDGMENT rather than short-term memory or abstract proverb interpretation?",
+        "Judgment evaluates practical decision-making in real-life situations (e.g., 'What would you do if you smelled smoke in a crowded market?'). Memory checks recall of 3 objects; abstraction interprets proverbs.",
+        [
+            ("'What would you do if you found a stamped, sealed letter on the roadside or smelled smoke in a cinema?'", True),
+            ("'Please repeat the words mango, bicycle, and blue right now.'", False),
+            ('\'What does "a stitch in time saves nine" mean?\'', False),
+            ("'Count backward from 100 by sevens.'", False),
+        ],
+    ),
+    (
+        'After getting sharply criticized by his supervisor at work, a clerk arrives home and shouts angrily at his innocent younger sister over spilled soup. Which defense mechanism occurred?',
+        'Displacement redirects unacceptable or dangerous anger away from the true threatening target (supervisor) onto a safer, less powerful substitute target (sister).',
+        [
+            ('Intellectualization', False),
+            ('Displacement', True),
+            ('Altruism', False),
+            ('Sublimation', False),
+        ],
+    ),
+    (
+        'A nurse secretly resents an annoying coworker intensely, yet goes out of her way to shower her with exaggerated hugs, excessive compliments, and gifts every morning. Which ego defense mechanism is displayed?',
+        'Reaction formation converts unacceptable unconscious feelings (hostility/resentment) into exaggerated opposite conscious behaviors (excessive affection/flattery).',
+        [
+            ('Denial', False),
+            ('Regression', False),
+            ('Reaction formation', True),
+            ('Rationalization', False),
+        ],
+    ),
+    (
+        'Which core question group makes up the rapid CAGE alcohol-screening tool?',
+        "CAGE checks four items: Cut down (felt need to cut back), Annoyed (bothered by criticism of drinking), Guilty (felt bad/guilty about drinking), and Eye-opener (morning drink to steady nerves/hangover). Two or more 'Yes' answers warrant full diagnostic assessment.",
+        [
+            ('Cough, Appetite, Gait, Edema', False),
+            ('Confusion, Anxiety, Grief, Euphoria', False),
+            ('Control, Anger, Genetics, Education', False),
+            ('Cut down, Annoyed, Guilty, Eye-opener', True),
+        ],
+    ),
+    (
+        "Under Ghana's Mental Health Act, 2012 (Act 846), which independent body reviews appeals from involuntarily detained patients contesting forced admission or treatment?",
+        "Act 846 establishes the Mental Health Review Tribunal to hear complaints, periodically review involuntary admissions, investigate rights violations, and protect patients' legal safeguards independently of hospital management.",
+        [
+            ('Mental Health Review Tribunal', True),
+            ('Local District Market Association', False),
+            ('Hospital Records Filing Committee', False),
+            ('Municipal Road Safety Unit', False),
+        ],
+    ),
+    (
+        "While visiting a psychiatric outpatient clinic, a nurse notices clear physical whip marks and malnourishment on an accompanying 9-year-old child whose caregiver refuses to explain the bruises. Under Ghana's Children's Act, 1998 (Act 560), what duty applies?",
+        "Act 560 places the child's best interests paramount and protects children against physical/emotional abuse, neglect, and exploitation. Ensure the child's safety, document objective injuries accurately, and escalate immediately to Social Welfare / DOVVSU per safeguarding protocol.",
+        [
+            ('Ignore silently because family discipline is strictly private', False),
+            ('Document objectively, safeguard the child, and report to Social Welfare / DOVVSU under child-protection law', True),
+            ('Confront the caregiver aggressively in the open waiting queue', False),
+            ('Discharge both home with pain ointment and no notes', False),
+        ],
+    ),
+    (
+        'What distinguishes Assertive Community Treatment (ACT) from routine clinic-only psychiatric follow-up for patients with severe persistent mental illness and repeated relapses?',
+        'ACT deploys a mobile multidisciplinary team (nurses, psychiatrist, social worker, peer specialist) delivering high-contact home/community medication, housing, and rehabilitation support directly where the patient lives—cutting hospitalizations markedly.',
+        [
+            ('Waiting silently until police bring patients back in handcuffs', False),
+            ('Using only automated SMS reminders once per year', False),
+            ('Deploying a mobile multidisciplinary team to deliver proactive wrap-around care directly inside the community', True),
+            ('Keeping every patient permanently admitted inside urban wards', False),
+        ],
+    ),
+    (
+        'Which subtle change should a psychiatric nurse teach families to watch for as one of the EARLIEST warning signs (prodrome) of an impending manic or psychotic relapse?',
+        'Markedly decreased need for sleep (feeling full of energy after only 2–3 hours), subtle irritability, racing thoughts, and abandoning daily routines frequently emerge DAYS before overt crisis—allowing early prescriber review to avert hospitalization.',
+        [
+            ('Complete peaceful sleep of 8 hours nightly', False),
+            ('Improved regular appetite and steady work routine', False),
+            ('Consistent adherence to evening medication', False),
+            ('Decreased need for sleep paired with rising irritability or racing thoughts', True),
+        ],
+    ),
+    (
+        'Which foundational principle defines Trauma-Informed Care on psychiatric wards compared with traditional rigid compliance models?',
+        "Trauma-informed care shifts from asking 'What is wrong with you?' to 'What happened to you?'—embedding safety, trustworthiness, peer support, collaboration, empowerment, and cultural sensitivity to avoid re-traumatizing survivors.",
+        [
+            ('Prioritizing safety, trustworthiness, collaboration, empowerment, and avoiding re-traumatization', True),
+            ('Using surprise shouting and locked restraints as default discipline', False),
+            ('Forcing patients to recount graphic trauma details publicly on admission day', False),
+            ('Dismissing cultural context to speed discharge', False),
+        ],
+    ),
+])

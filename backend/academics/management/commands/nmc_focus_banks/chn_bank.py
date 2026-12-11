@@ -756,3 +756,256 @@ QUESTIONS.extend([
         ],
     ),
 ])
+
+QUESTIONS.extend([
+    (
+        'Under the WHO Multi-Dose Vial Policy (MDVP), how long may a RECONSTITUTED multi-dose vial of BCG, Measles-Rubella, or Yellow Fever vaccine be kept before mandatory discard?',
+        'Live attenuated lyophilized vaccines lack strong preservatives once reconstituted and risk lethal bacterial contamination (toxic shock syndrome). Discard reconstituted BCG, MR, and Yellow Fever vials strictly after 6 hours—or at the end of the immunization session, whichever comes FIRST.',
+        [
+            ('Strictly 6 hours after reconstitution (or end of session, whichever comes first)', True),
+            ('28 full days inside the clinic fridge', False),
+            ('Until the manufacturer printed expiry year arrives', False),
+            ('7 days if covered with cotton wool', False),
+        ],
+    ),
+    (
+        'When a vaccine refrigerator accidentally drops to -3 C overnight, which field test determines whether freeze-sensitive vaccines (Pentavalent, PCV, Td) were damaged by freezing?',
+        'The WHO Shake Test compares suspected vials side-by-side against a purposely frozen-and-thawed control vial of the same lot: if the suspect vial settles almost as FAST as the control (granular sediment leaving clear liquid above), it was frozen and MUST be discarded.',
+        [
+            ('Dipping a litmus paper into the rubber stopper', False),
+            ('The Shake Test comparing sedimentation rate against a purposely frozen control vial', True),
+            ('Holding the vial in direct sunlight for 1 hour', False),
+            ('Warming inside a microwave oven', False),
+        ],
+    ),
+    (
+        'During routine Ghanaian Child Welfare Clinic Vitamin A campaigns, which exact capsule strength corresponds to an infant aged 6 to 11 months versus a child aged 12 to 59 months?',
+        'Give 100,000 IU (blue capsule) once to infants aged 6–11 months, and 200,000 IU (red capsule) every 6 months to children aged 12–59 months to cut childhood mortality and prevent xerophthalmia/blindness.',
+        [
+            ('6–11 mo: 500,000 IU; 12–59 mo: 10,000 IU', False),
+            ('Both age groups receive 50,000 IU weekly', False),
+            ('6–11 mo: 100,000 IU (blue); 12–59 mo: 200,000 IU (red every 6 months)', True),
+            ('Vitamin A starts only after age 6 years', False),
+        ],
+    ),
+    (
+        'Why does achieving high measles vaccination coverage (>=95%) across a town also protect a 3-month-old infant who is still too young to receive Measles-Rubella vaccine?',
+        'Herd (community) immunity interrupts chains of person-to-person transmission once enough residents are immune—indirectly shielding unvaccinated vulnerable groups including young infants, pregnant women, and immunocompromised adults.',
+        [
+            ('Vaccines spread automatically through breastmilk to the entire town', False),
+            ('Mosquitoes stop biting young infants permanently', False),
+            ('Antibiotics inside drinking water shield newborns', False),
+            ('Herd immunity breaks transmission chains when sufficient population coverage is immune', True),
+        ],
+    ),
+    (
+        'A new lifesaving HIV antiretroviral dramatically extends patient survival without curing the disease, while new annual infections stay completely constant. How do incidence and prevalence change over the next 5 years?',
+        'Prevalence = existing cases (driven by BOTH new cases AND duration of illness!). Because patients live much longer with the chronic infection while new cases continue unchanged, prevalence RISES while incidence remains stable.',
+        [
+            ('Prevalence rises while incidence remains unchanged', True),
+            ('Both incidence and prevalence plummet rapidly to zero', False),
+            ('Incidence triples automatically while prevalence halves', False),
+            ('Both remain frozen identically forever', False),
+        ],
+    ),
+    (
+        'In a case-control study investigating birth defects, mothers of affected newborns remember taking minor herbal teas 9 months earlier far more vividly than mothers of healthy newborns. Which bias distorts the results?',
+        'Recall bias occurs when cases ruminate deeply over past exposures compared with healthy controls, artificially inflating the apparent Odds Ratio between harmless memories and the outcome.',
+        [
+            ('Lead-time bias', False),
+            ('Recall bias', True),
+            ('Hawthorne observer effect', False),
+            ('Zero systematic bias', False),
+        ],
+    ),
+    (
+        'An epidemic curve plotted during a district measles outbreak shows multiple successive waves rising taller and taller, spaced roughly 10 to 14 days apart. What transmission mode does this shape reveal?',
+        'Successive peaks separated by approximately one incubation period identify a Propagated Outbreak spread person-to-person (unlike a single tight spike seen in a point-source food-poisoning event).',
+        [
+            ('Single point-source buffet exposure', False),
+            ('Laboratory calibration drift', False),
+            ('Propagated person-to-person outbreak', True),
+            ('Chronic non-communicable trend', False),
+        ],
+    ),
+    (
+        'Why are rapid initial screening tests (such as first-stage Ebola triage or initial HIV rapid screening) engineered to prioritize very high SENSITIVITY?',
+        "High sensitivity minimizes false negatives ('SnNout': highly Sensitive test, Negative result rules OUT disease), ensuring virtually no truly infected person slips quietly back into the community undetected; positives then undergo high-specificity confirmation.",
+        [
+            ('High sensitivity ensures almost zero false positives', False),
+            ('It removes the need for confirmatory testing permanently', False),
+            ('It lowers clinic vaccine costs automatically', False),
+            ('High sensitivity catches nearly all true cases (minimal false negatives), ideal to rule out disease', True),
+        ],
+    ),
+    (
+        "What core ethical principle enables honest learning during Ghana's Maternal and Perinatal Death Surveillance and Response (MPDSR) audit meetings?",
+        "MPDSR strictly upholds 'No name, no blame, no shame' confidentiality—examining systemic root causes (equipment gaps, transport failures, delayed referrals) rather than punishing individual staff, so deaths translate into safer care.",
+        [
+            ("'No name, no blame, no shame' — confidential systems improvement rather than punitive blame", True),
+            ("Broadcasting guilty nurses' full names on local radio", False),
+            ('Fining families for delivering after midnight', False),
+            ('Destroying clinical charts immediately after maternal death', False),
+        ],
+    ),
+    (
+        'A rural mother in obstructed labour decides to go to hospital promptly, but waits 5 hours on a washed-out feeder road with no ambulance or taxi before reaching the district hospital. Under the Three Delays Model, which delay occurred?',
+        "Thaddeus & Maine's Three Delays: Delay 1 = deciding to seek care; Delay 2 = reaching an appropriate health facility (distance, roads, transport cost); Delay 3 = receiving prompt adequate care after arrival.",
+        [
+            ('Delay 1 (delay in recognizing danger and deciding to go)', False),
+            ('Delay 2 (delay in physically reaching the health facility)', True),
+            ('Delay 3 (delay in receiving treatment at the facility)', False),
+            ('Delay 4 (delay in billing insurance after discharge)', False),
+        ],
+    ),
+    (
+        'During an IMCI assessment, an 18-month-old with watery diarrhoea is restless/irritable, has sunken eyes, drinks ORS eagerly, and skin pinch goes back slowly (<2 seconds). What classification and fluid plan apply?',
+        'Two or more of those signs define SOME DEHYDRATION—treat at clinic under Plan B with 75 mL/kg ORS given slowly over 4 hours, reassess hydration, give 10–14 days zinc, and continue breastfeeding/feeding.',
+        [
+            ('No dehydration — Plan A discharge immediately with no ORS', False),
+            ('Severe dehydration — Plan C immediate rapid IV fluids', False),
+            ('Some dehydration — Plan B (75 mL/kg ORS over 4 hours plus zinc and feeding)', True),
+            ('Normal well-hydrated child', False),
+        ],
+    ),
+    (
+        'A mother brings her 2-year-old child experiencing loose watery stools every day for 16 consecutive days with NO dehydration. How does IMCI classify this duration?',
+        'Diarrhoea lasting 14 days or longer is classified as Persistent Diarrhoea (Severe Persistent if dehydrated or age <6 mo!). Check HIV/nutrition status, give Vitamin A and daily zinc/multivitamins, advise low-lactose/energy-dense feeding, and follow up in 5 days.',
+        [
+            ('Routine acute viral diarrhoea', False),
+            ('Dysentery requiring IV surgery', False),
+            ('Normal toddler stool transition', False),
+            ('Persistent diarrhoea (>=14 days) needing Vitamin A, zinc, feeding care, and 5-day follow-up', True),
+        ],
+    ),
+    (
+        'At a Ghanaian CHPS compound, a febrile 4-year-old child has a NEGATIVE malaria Rapid Diagnostic Test (RDT) and NO danger signs. What is the CORRECT evidence-based action?',
+        "Under GHS/WHO 'Test, Treat, Track' (T3) guidelines, NEVER prescribe ACTs blindly for a negative RDT! Re-examine thoroughly for non-malarial causes of fever (pneumonia, ear infection, UTI, tonsillitis, viral illness), counsel return danger signs, and manage appropriately.",
+        [
+            ('Investigate other fever causes, withhold unnecessary ACTs, and counsel danger signs', True),
+            ('Give double-dose ACTs anyway just in case', False),
+            ('Refer every RDT-negative fever for immediate blood transfusion', False),
+            ('Prescribe broad-spectrum IV vancomycin routinely', False),
+        ],
+    ),
+    (
+        'Which symptom group represents IMCI General Danger Signs requiring immediate pre-referral treatment and URGENT hospital transfer in any sick child aged 2 months to 5 years?',
+        'IMCI General Danger Signs include: unable to drink or breastfeed, vomits everything, history of convulsions during this illness, lethargic or unconscious, or convulsing right now—any ONE triggers urgent emergency escalation.',
+        [
+            ('Runny clear nose with playful appetite', False),
+            ('Unable to drink/breastfeed, vomits everything, convulsions, or lethargic/unconscious', True),
+            ('Mild teething drool with normal activity', False),
+            ('Single healed mosquito bite on the calf', False),
+        ],
+    ),
+    (
+        'How does Community-Led Total Sanitation (CLTS) differ from older top-down subsidized latrine-building projects?',
+        "CLTS uses participatory 'triggering' walks/mapping so communities confront open-defecation contamination firsthand and build affordable household latrines themselves to earn Open Defecation Free (ODF) pride—without relying on external free-toilet handouts.",
+        [
+            ('It pays cash bonuses daily to skip toilet maintenance', False),
+            ('It closes community markets until NGOs ship concrete toilets', False),
+            ('It triggers collective local motivation to achieve Open Defecation Free (ODF) communities without free toilet subsidies', True),
+            ('It bans health workers from visiting rural sanitation sites', False),
+        ],
+    ),
+    (
+        "What is the foundational objective of Ghana's School Health Education Programme (SHEP) jointly run by GHS and Ghana Education Service?",
+        'SHEP promotes healthy learning environments through WASH/sanitation, vision/hearing/dental screening, deworming, nutrition/adolescent health education, and early referral of sick pupils.',
+        [
+            ('Replacing classroom mathematics teachers with nurses', False),
+            ('Restricting school clinics strictly to university students', False),
+            ('Training primary pupils to dispense IV antibiotics', False),
+            ('Integrating hygiene/WASH, screening, deworming, nutrition, and SRH promotion inside basic schools', True),
+        ],
+    ),
+    (
+        'Under the occupational health Hierarchy of Controls protecting hospital staff from sharp injuries and toxic gases, which layer sits FIRST (most effective) and which sits LAST (least protective alone)?',
+        'Always prioritize higher-level system fixes before relying purely on human gear: Elimination (top/most effective) -> Substitution -> Engineering controls (safety boxes/ventilation) -> Administrative controls -> PPE (last resort).',
+        [
+            ('Elimination is most effective; Personal Protective Equipment (PPE) is the last line', True),
+            ('PPE alone is most effective; Elimination is least effective', False),
+            ('Administrative memos eliminate hazards completely', False),
+            ('All five layers protect equally without preference', False),
+        ],
+    ),
+    (
+        'A CHN schedules five daily home visits: a healthy 5-day-old newborn, an antenatal mother, a hypertensive elder, a child with acute measles, and a child with cholera-like diarrhoea. Which order prevents cross-infection?',
+        'ALWAYS visit the most vulnerable, healthy/uninfected households FIRST (starting with the newborn and antenatal mother) and leave actively contagious infectious cases (measles, acute diarrhoea) for the very END of the route!',
+        [
+            ('Acute measles and diarrhoea FIRST, healthy newborn LAST', False),
+            ('Healthy newborn and antenatal mother FIRST; acute contagious cases (measles/diarrhoea) LAST', True),
+            ('Strictly alphabetically by street name', False),
+            ('No order matters as long as shoes stay clean', False),
+        ],
+    ),
+    (
+        'Before a district health team enters a Ghanaian community to administer a survey or launch an outreach programme, what constitutes proper Community Entry protocol?',
+        'Paying respectful courtesy calls to traditional authorities (Chief, Queen Mother, Elders), Assembly Member, and opinion leaders first explains objectives transparently, honors local customs, and secures authentic community ownership.',
+        [
+            ('Starting door-to-door interviews quietly at dawn without informing elders', False),
+            ('Putting up posters only in English along the highway', False),
+            ('Visiting Chiefs, Queen Mothers, Assembly Members, and opinion leaders first to explain goals and seek permission', True),
+            ('Ordering residents strictly via police megaphones', False),
+        ],
+    ),
+    (
+        "Why does Ghana's surveillance against anthrax, avian influenza, rabies, and antimicrobial resistance adopt the 'One Health' framework?",
+        'Human health, animal health, and shared ecosystems are tightly linked—most emerging pandemics originate in animals (zoonoses). Joint collaboration between GHS, Veterinary Services, and Environmental agencies catches outbreaks early at the source.',
+        [
+            ('It coordinates human, animal, and environmental health sectors jointly against zoonoses and AMR', True),
+            ('It merges all pharmacies into one single national building', False),
+            ('It limits surveillance exclusively to human cancer wards', False),
+            ('It replaces veterinary medicine with human antibiotics', False),
+        ],
+    ),
+    (
+        'When a Ghanaian adult is newly diagnosed with bacteriologically confirmed Pulmonary TB, which critical household prevention step protects an asymptomatic 3-year-old living in the same room?',
+        'Trace all close household contacts promptly! Screen for active TB; once active disease is excluded in an under-5 child contact, start TB Preventive Therapy (TPT, e.g., isoniazid/rifapentine regimen per NTP) to slash progression to fatal miliary TB or meningitis.',
+        [
+            ('Stop feeding the toddler dairy products permanently', False),
+            ('Trace contacts, rule out active TB, and start TB Preventive Therapy (TPT) for eligible children under 5', True),
+            ('Wait until the toddler coughs blood before evaluating', False),
+            ('Give the adult only half-doses of anti-TB drugs', False),
+        ],
+    ),
+    (
+        'How does routine Monitoring differ from periodic Evaluation in a district health programme?',
+        'Monitoring is continuous, routine tracking of ongoing inputs, activities, and outputs (e.g., monthly Penta-3 counts); Evaluation is periodic assessment checking whether overall objectives, outcomes, and health impacts were actually achieved.',
+        [
+            ('Monitoring happens once every 10 years; Evaluation happens every Monday morning', False),
+            ('Both terms mean counting empty vaccine cartons only', False),
+            ('Monitoring continuously tracks ongoing activities/outputs; Evaluation periodically judges outcome and impact achievement', True),
+            ('Evaluation forbids reviewing baseline targets', False),
+        ],
+    ),
+    (
+        "During strategic planning at a district health directorate, a manager uses a SWOT matrix. Which item belongs under EXTERNAL 'Opportunities' rather than INTERNAL 'Strengths'?",
+        'Strengths and Weaknesses lie INSIDE the organization (staff skill, cold-chain uptime); Opportunities and Threats lie OUTSIDE in the broader environment (new partner NGO grant, upcoming national policy, flooding season).',
+        [
+            ('Skilled resident midwives already employed at the clinic', False),
+            ('Reliable solar fridge owned inside the facility', False),
+            ('Frequent stockouts caused by poor internal ordering', False),
+            ('A newly announced national NGO grant funding rural ambulance fuel', True),
+        ],
+    ),
+    (
+        "A household income survey in a town records ten families earning GHS 1,500–2,500/month and one wealthy businessman earning GHS 120,000/month. Which measure of central tendency BEST describes a typical family's income?",
+        'Extreme outliers sharply skew the arithmetic mean upward, misrepresenting typical households. The MEDIAN (middle value) resists outliers cleanly, making it preferred for skewed data like income or hospital length of stay.',
+        [
+            ('Median (resistant to extreme skewed outliers)', True),
+            ('Arithmetic mean', False),
+            ('Range exclusively', False),
+            ('Variance squared', False),
+        ],
+    ),
+    (
+        'Which five core pillars make up the WHO Community-Based Rehabilitation (CBR) Matrix supporting persons living with disabilities in Ghanaian communities?',
+        "CBR empowers inclusion across the entire lifespan—beyond clinic care alone—through Health, Education, Livelihood, Social, and Empowerment pillars aligned with Ghana's Persons with Disability Act, 2006 (Act 715).",
+        [
+            ('Surgery, Isolation, Charity, Segregation, Custody', False),
+            ('Health, Education, Livelihood, Social, and Empowerment', True),
+            ('Housing, Banking, Military, Farming, Policing', False),
+            ('Immunization, Screening, Quarantine, Referral, Burial', False),
+        ],
+    ),
+])
