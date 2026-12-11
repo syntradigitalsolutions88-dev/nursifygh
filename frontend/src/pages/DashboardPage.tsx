@@ -695,9 +695,9 @@ export default function DashboardPage() {
                                 <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 min-w-0 flex-1">
                                     <div className="relative w-full sm:w-36 h-40 sm:h-24 rounded-xl border border-indigo-300/30 overflow-hidden shrink-0 bg-slate-900">
                                         <img
-                                            src="/images/features/assignment-studio.jpg"
-                                            alt="Nursing student studying with AI Tutor"
-                                            className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                                            src="/images/features/osce-clinical.jpg"
+                                            alt="Nursing student practicing clinical reasoning with AI Tutor"
+                                            className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                                         />
                                         <span className="sm:hidden absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-slate-950/85 border border-emerald-400/40 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-200">
                                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />

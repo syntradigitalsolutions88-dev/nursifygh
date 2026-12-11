@@ -475,7 +475,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             </div>
                         </div>
                     )}
-                    <div className="flex items-center justify-between gap-1.5 px-2.5 py-2.5 sm:px-4 sm:py-3 lg:px-8 lg:py-4">
+                    <div className="flex items-center justify-between gap-1 px-2 py-2 sm:px-4 sm:py-3 lg:px-8 lg:py-4">
                         <div className="lg:hidden shrink-0">
                             <Link to="/dashboard" aria-label="Dashboard">
                                 <Logo size="sm" />
@@ -559,17 +559,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                 type="button"
                                 onClick={() => setGlobalWardRefOpen(true)}
                                 title="Open Offline GHS STGs, Normal Labs & Antidotes Pocket Reference"
-                                className="inline-flex items-center gap-1 rounded-full border border-teal-300 bg-teal-50 px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-extrabold text-teal-900 hover:bg-teal-100 transition-colors"
+                                className="inline-flex items-center gap-1 rounded-full border border-teal-300 bg-teal-50 px-2 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-extrabold text-teal-900 hover:bg-teal-100 transition-colors whitespace-nowrap shrink-0"
                             >
                                 <span>Ward Ref</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                onClick={() => setMoreOpen((prev) => !prev)}
-                                className="lg:hidden inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-colors"
-                            >
-                                <span>Tools</span>
                             </button>
 
                             <Link to="/support" className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface" aria-label="Help & Support" title="Help & Support">
@@ -578,7 +570,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
                             <button
                                 onClick={() => setProfileOpen(!profileOpen)}
-                                className="flex items-center gap-1 sm:gap-2 rounded-full border border-border bg-white pl-1 pr-2 py-1 sm:pl-1.5 sm:pr-3 sm:py-1.5 hover:bg-surface-subtle hover:border-brand-300 transition-all shadow-sm"
+                                className="flex items-center gap-1 sm:gap-2 rounded-full border border-border bg-white pl-1 pr-1.5 py-0.5 sm:pl-1.5 sm:pr-3 sm:py-1.5 hover:bg-surface-subtle hover:border-brand-300 transition-all shadow-sm shrink-0"
                                 aria-label="User menu"
                             >
                                 <Avatar name={user.full_name} size="sm" />
@@ -593,7 +585,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             {profileOpen && (
                                 <>
                                     <div className="fixed inset-0 z-40" onClick={() => setProfileOpen(false)} />
-                                    <div className="absolute right-0 top-14 z-50 w-64 rounded-xl border border-border bg-white shadow-xl py-1 overflow-hidden">
+                                    <div className="absolute right-0 top-12 sm:top-14 z-50 w-64 max-w-[calc(100vw-1rem)] rounded-xl border border-border bg-white shadow-xl py-1 overflow-hidden">
                                         <div className="px-4 py-3 border-b border-border bg-surface-subtle/50">
                                             <p className="text-sm font-bold text-on-surface truncate">{user.full_name}</p>
                                             <p className="text-xs text-on-surface-muted truncate">{user.email}</p>
