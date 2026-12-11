@@ -25,7 +25,13 @@ export default function CoursesPage() {
   if (!user) return null
   const isPro = Boolean(user.has_active_subscription || user.is_staff || user.is_superuser)
 
-  const grouped = groupBySemester(courses ?? [])
+  const allCourses = courses ?? []
+  const curriculumCourses = allCourses.filter((c) => c.category !== "N&MC Focus")
+  const focusQuestionCount = allCourses
+    .filter((c) => c.category === "N&MC Focus")
+    .reduce((sum, c) => sum + c.question_count, 0)
+
+  const grouped = groupBySemester(curriculumCourses)
   const q = search.trim().toLowerCase()
   const visibleGroups = q
     ? grouped
@@ -42,9 +48,9 @@ export default function CoursesPage() {
       ? grouped
       : grouped.filter((g) => g.semester === selectedSemester)
 
-  const totalQuestions = courses?.reduce((sum, c) => sum + c.question_count, 0) ?? 0
-  const courseCount = courses?.length ?? 0
-  const readyCourses = courses?.filter((c) => c.question_count > 0).length ?? 0
+  const totalQuestions = allCourses.reduce((sum, c) => sum + c.question_count, 0)
+  const courseCount = curriculumCourses.length
+  const readyCourses = curriculumCourses.filter((c) => c.question_count > 0).length
 
   return (
     <AppShell>
@@ -75,7 +81,7 @@ export default function CoursesPage() {
             <StatCard
               label="Total Questions"
               value={totalQuestions.toLocaleString()}
-              hint="More added every week"
+              hint={focusQuestionCount > 0 ? `Includes ${focusQuestionCount} N&MC Focus MCQs` : "More added every week"}
               accent
             />
             <StatCard
