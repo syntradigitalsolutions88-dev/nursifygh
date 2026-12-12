@@ -1,0 +1,1836 @@
+{
+  "HIM-424": [
+    {
+      "text": "In a Health Information Management (HIM) research dissertation, why should you inspect `missingness, duplicate IDs, and coding inconsistencies` before running final analyses?",
+      "rationale": "Keep raw data untouched, log every cleaning decision clearly, and report completeness/missingness openly.",
+      "choices": [
+        {
+          "text": "Silent deletion without documentation is best practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Missing fields never affect health-information findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Duplicate records or uneven missing fields across wards/periods can bias error rates, completeness scores, or statistical tests — transparent cleaning rules and raw-data backups protect integrity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Duplicates make every percentage more accurate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should `Results` and `Discussion` be separated in an HIM dissertation?",
+      "rationale": "Clear separation between objective evidence (`Results`) and interpretation (`Discussion`) makes your work crisp and readable.",
+      "choices": [
+        {
+          "text": "Repeating identical text in both chapters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Putting personal opinions in `Results` and hiding key metrics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Results` reports empirical findings objectively (record counts, completeness/accuracy metrics, tables/figures, exact statistics or themes) without speculation; `Discussion` interprets what findings mean, compares with prior literature, examines workflow/system causes, notes limitations, and states grounded recommendations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping tables or exact numbers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should an HIM dissertation state `Limitations` candidly rather than claiming perfection?",
+      "rationale": "Thoughtful limitations show balanced judgment and prevent overclaiming.",
+      "choices": [
+        {
+          "text": "Pretending a retrospective audit has zero limitations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Examiners never ask about study limitations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single-facility scope, retrospective chart/register completeness, EHR/reporting transitions, or unmeasured workflow factors can constrain generalizability — acknowledging limits candidly shows scientific maturity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Limitations mean the research had zero value",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should `Recommendations` in an HIM dissertation be written so they are genuinely useful?",
+      "rationale": "Practical recommendations linked to actual bottlenecks give managers clear next steps.",
+      "choices": [
+        {
+          "text": "Writing one sentence with zero action",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing vague clichés disconnected from your data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specific, realistic, and tied directly to your study findings — identifying clear responsible actors (e.g., HIM/records unit, clinicians/coders, facility/district IT or management), practical steps, and feasibility",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Demanding impossible budgets from a small facility study",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must every `in-text citation` match a complete, accurate `reference list entry` in one consistent style (such as APA or Vancouver)?",
+      "rationale": "Careful reference verification protects academic integrity and polish.",
+      "choices": [
+        {
+          "text": "Accurate attribution prevents plagiarism, lets examiners verify sources easily, and demonstrates scholarly discipline — verify every reference against the actual source read",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unverified citations never need checking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reference formatting is purely optional",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inventing fake citations or page numbers is harmless",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an `oral dissertation defence`, how should you handle a question about an unexpected finding or workflow limitation?",
+      "rationale": "Calm clarity, honesty, and command of your data shine at defence.",
+      "choices": [
+        {
+          "text": "Argue defensively or take questions personally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give a vague speech ignoring the question",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Invent fake statistics on the spot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Listen calmly to the full question, explain what your data show and plausible practical/data reasons objectively, acknowledge any limitation or alternative explanation openly without bluffing, and stay polite and concise",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What protects `patient privacy and data governance` throughout HIM dissertation completion and post-defence storage?",
+      "rationale": "Ethical stewardship protects patients, facilities, and your academic standing.",
+      "choices": [
+        {
+          "text": "Keeping identifiers separate from analytic datasets, restricting file access, following ethics approval rules, and never exposing personal/clinical details or unapproved raw extracts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring ethics conditions after data collection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving identifiable spreadsheets on public/shared computers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing raw facility data casually on chat apps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is checking `consistency across abstract, tables, text, and conclusions` before final submission so helpful?",
+      "rationale": "A tight, internally consistent dissertation signals care and thoroughness.",
+      "choices": [
+        {
+          "text": "Consistency is optional",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abstracts don't need to match the findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Matching sample sizes (`n`), counts, percentages, and key conclusions across every section prevents distracting contradictions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Contradictory numbers between text and tables look artistic",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a `defence slide deck` effective?",
+      "rationale": "Clear visuals and concise speaking points keep examiners engaged and focused on your evidence.",
+      "choices": [
+        {
+          "text": "Memorizing every word blindly without understanding your tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Packing 40 lines of microscopic text onto every slide and reading silently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping practice completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clean, readable slides highlighting problem/rationale, objectives, concise methods, key findings with clear tables/charts (not walls of tiny text), limitations, and recommendations — delivered at a calm, clear pace",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What mindset helps most when defending an HIM dissertation?",
+      "rationale": "Calm preparation and clear reasoning from your findings support a strong defence.",
+      "choices": [
+        {
+          "text": "Arriving exhausted without reviewing your summary",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "You know your study, dataset, and workflow observations closely — stay composed, listen carefully, reason clearly from your evidence, and treat questions as scholarly discussion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming examiners are trying to humiliate you",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Panicking when asked why a variable behaved unexpectedly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-422": [
+    {
+      "text": "In `Health Economics in Nutrition`, why are many nutrition interventions — such as exclusive breastfeeding support, micronutrient/iron-folate or vitamin A programmes, and community SAM/MAM management — often evaluated as high-value / cost-effective investments?",
+      "rationale": "Investing early in nutrition protects both child survival/development and long-term productivity.",
+      "choices": [
+        {
+          "text": "Malnutrition never affects child survival or learning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preventing or treating malnutrition early averts illness, mortality, cognitive/schooling losses, and costly downstream hospitalization — generating substantial long-term health and human-capital returns relative to cost",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nutrition interventions always cost zero money",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital care is always cheaper than prevention",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `opportunity cost` mean when a district nutrition budget allocates GHS 60,000 to one nutrition activity?",
+      "rationale": "Recognizing opportunity cost helps planners weigh trade-offs honestly under tight budgets.",
+      "choices": [
+        {
+          "text": "Total weight of food sacks in a warehouse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The value of the next-best alternative health or nutrition benefit forgone because those same GHS 60,000 resources are now used there instead",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The literal cost of printing a receipt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero cost because budgets are unlimited",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must nutrition economists examine `budget impact` alongside `cost-effectiveness`?",
+      "rationale": "Pair cost-effectiveness (value for money) with budget impact (cash feasibility over time).",
+      "choices": [
+        {
+          "text": "Cost-effective programs never strain cash budgets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Budget impact and cost-effectiveness are identical terms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An intervention can be cost-effective per DALY/QALY gained yet still exceed near-term cash/budget availability across an entire district or national programme — budget impact shows real financial affordability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Affordability never matters in public health",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do `household food prices, income shocks, and transport costs` strongly affect real-world nutrition economic outcomes for low-income families?",
+      "rationale": "Accounting for household costs and real access makes nutrition economics realistic and equity-aware.",
+      "choices": [
+        {
+          "text": "Food prices never fluctuate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transport fare never affects clinic attendance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low-income households have unlimited spare cash for every food item",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Even 'free' clinic counselling or screening can face hidden household costs (transport fare, lost daily wages, cooking fuel, complementary food prices) — if families cannot afford or access nutritious foods/care, real health impact drops",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should economic evaluations in nutrition look beyond `short-term food cost alone` to include `delivery, supply-chain, training, and health-system costs`?",
+      "rationale": "Counting full programme costs prevents underestimating what sustainable scale-up truly requires.",
+      "choices": [
+        {
+          "text": "Commodity price is only part of total cost — logistics, cold/dry storage, frontline worker time, supervision, and treating complications all shape true programme cost",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delivery and storage happen magically for free",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supply chains never affect cost per child reached",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Training staff costs nothing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `equity` an essential consideration in nutrition economics?",
+      "rationale": "Targeting high-burden, underserved groups often improves both equity and health impact.",
+      "choices": [
+        {
+          "text": "Averages always show every sub-district's experience",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Average cost-effectiveness across a region can mask severe gaps if remote, poor, or food-insecure households are left unreached or face heavier financial burden",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Equity conflicts with good planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Poor families always have identical food access to rich ones",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common pitfall when interpreting `cost-benefit` or `cost-effectiveness` claims in nutrition?",
+      "rationale": "Transparent assumptions and sensitivity analysis keep economic claims honest and credible.",
+      "choices": [
+        {
+          "text": "Ignoring key cost components, using unrealistic assumptions/time horizons, or over-claiming savings without showing transparent inputs and sensitivity checks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Checking assumptions and sensitivity across reasonable ranges",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reporting clear time horizons and units",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distinguishing direct health costs from broader societal/productivity effects",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does `preventing acute malnutrition and micronutrient deficiencies` relate to healthcare system workload?",
+      "rationale": "Prevention and early community care ease downstream clinical burden.",
+      "choices": [
+        {
+          "text": "Severe malnutrition reduces hospital admissions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fewer severe acute malnutrition cases, infections, and anaemia complications mean fewer urgent hospital admissions, shorter stays, and lower pressure on stretched clinical/pharmacy resources",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Preventable illness has zero link to clinic workload",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ward beds are infinite",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does `time horizon` matter in evaluating nutrition interventions (such as maternal, infant, or school nutrition)?",
+      "rationale": "Choose a time horizon matched to the biological and economic effects being evaluated.",
+      "choices": [
+        {
+          "text": "Some costs occur upfront while key health, schooling, and productivity benefits unfold over months, childhood, or decades — a short window can miss major downstream gains, while very long horizons face greater uncertainty",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every nutrition benefit appears in 4 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Long-term health has zero economic relevance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Time horizon never changes measured cost or benefit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the practical takeaway for a nutrition manager weighing two interventions under a tight budget?",
+      "rationale": "Sound economic reasoning pairs evidence on effectiveness and cost with real-world feasibility.",
+      "choices": [
+        {
+          "text": "Always pick whichever option has the flashiest slogan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore cost and feasibility completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compare incremental health impact, full implementation cost, cash budget feasibility, equity/reach, and local operational readiness — not hype or price tag alone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Spend all funds on day one without monitoring results",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-424": [
+    {
+      "text": "In a nutrition research dissertation, what should happen FIRST before running statistical analyses on anthropometric, dietary, or survey data?",
+      "rationale": "Careful cleaning and transparent missing-data reporting keep findings honest and reproducible.",
+      "choices": [
+        {
+          "text": "Deleting missing records silently without reporting how many were excluded",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clean and verify data systematically — checking for duplicates, impossible/out-of-range values, wrong units/codes, and missingness patterns while preserving a clean raw backup and logging every cleaning step",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Running statistical tests blindly on messy raw entries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing raw values to get a preferred p-value",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should `Results` and `Discussion` be structured in a nutrition dissertation?",
+      "rationale": "Clear structure separating objective `Results` from analytical `Discussion` makes your dissertation strong.",
+      "choices": [
+        {
+          "text": "Putting personal guesses in `Results` and hiding key numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Results` reports empirical findings objectively (participant characteristics, anthropometric/dietary/survey tables or figures, exact statistics with confidence intervals/p-values or themes) without over-interpretation; `Discussion` interprets findings, compares with prior literature, examines biological/social/behavioural context, states limitations candidly, and offers grounded recommendations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Repeating identical paragraphs in both chapters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Omission of units and sample sizes (`n`) from tables",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a nutrition dissertation avoid overclaiming `definitive causation` from a single cross-sectional survey?",
+      "rationale": "Describe associations accurately and note plausible directions and confounders thoughtfully.",
+      "choices": [
+        {
+          "text": "Associations always prove cause and effect",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "In a cross-sectional study, diet/exposure and nutritional status are measured at one snapshot in time — making temporality uncertain and leaving room for confounding or reverse causation (e.g., illness reducing appetite/intake)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Temporality never matters in nutrition research",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-sectional surveys never use numbers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What belongs in a candid `Limitations` section of a nutrition dissertation?",
+      "rationale": "Candid limitations show scientific maturity and strengthen reader trust.",
+      "choices": [
+        {
+          "text": "Claiming your study had zero limitations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dismissing your entire project as worthless",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Honest recognition of constraints such as cross-sectional design, single-facility/district sample, recall/social-desirability bias in dietary reporting, seasonal food variation, or sample size — paired with how they affect interpretation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring obvious fieldwork challenges",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should `Recommendations` in a nutrition dissertation be framed?",
+      "rationale": "Actionable recommendations grounded in your evidence connect research to real improvement.",
+      "choices": [
+        {
+          "text": "Writing vague slogans disconnected from your findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recommending sweeping national laws from a small local sample",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specific, feasible, and tied directly to study findings — naming clear target actors (e.g., nutrition/health teams, clinic/community managers, caregivers/schools, policymakers), concrete actions, and realistic feasibility",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring local food availability or budget realities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `reference and citation accuracy` essential before submitting a dissertation?",
+      "rationale": "Accurate citations uphold academic integrity and scholarly care.",
+      "choices": [
+        {
+          "text": "Citation formatting never matters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inventing fake journal details or DOIs is harmless",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reference lists don't need to match in-text citations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every in-text citation must match an accurate, complete reference entry in one consistent style (e.g., APA or Vancouver), and you should cite only sources you have genuinely checked",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an `oral dissertation defence`, how should you respond when an examiner asks about a methodological choice or limitation?",
+      "rationale": "Calm clarity, honesty about limits, and command of your work earn strong marks at defence.",
+      "choices": [
+        {
+          "text": "Give a vague speech ignoring the question",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Argue defensively or take questions personally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Listen calmly to the full question, explain your reasoning clearly based on your objectives, literature, and data, acknowledge limitations or alternative approaches openly without bluffing, and stay polite and concise",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Invent numbers or claims you don't support",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What protects `participant confidentiality and research ethics` through dissertation submission and archiving?",
+      "rationale": "Ethical care continues through writing, presentation, and data storage.",
+      "choices": [
+        {
+          "text": "Leaving identifiable files on public/shared devices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping identifiers separate from analytic data, storing files with restricted access, honouring ethics approval terms, and never sharing identifiable personal/health details",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring ethics safeguards after data collection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publishing names next to malnutrition/health status",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is checking `consistency across abstract, tables, text, and conclusions` before final submission so valuable?",
+      "rationale": "Tight internal consistency shows care and precision.",
+      "choices": [
+        {
+          "text": "Contradictory numbers between text and tables look creative",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abstracts don't need to match the findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ensuring sample sizes (`n`), z-score/prevalence figures, percentages, and conclusions match everywhere prevents distracting contradictions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Consistency is optional",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the best way to prepare for your nutrition dissertation defence?",
+      "rationale": "Calm preparation and clear understanding of your own study support confidence and poise.",
+      "choices": [
+        {
+          "text": "Reading dense slides word-for-word at high speed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Review objectives, sampling/measurement methods, key findings, limitations, and recommendations; practice a concise clear summary; anticipate methodology and interpretation questions; and rest well before defence day",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring supervisor feedback during drafting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pulling an all-nighter with zero review of your tables or methods",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-414": [
+    {
+      "text": "When formulating a `Clinical Laboratory Science` research proposal, why is framing a focused, clear research question and specific objectives essential first?",
+      "rationale": "A sharp, feasible question keeps your lab project well-scoped and achievable.",
+      "choices": [
+        {
+          "text": "Vague broad topics are always easier to finish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Feasibility doesn't matter in student proposals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Objectives only matter in poetry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lab topics can easily become sprawling or impractical — a clear, focused question anchors appropriate specimen/method selection, sample size, quality controls, and realistic completion within student time and lab resources",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a laboratory research proposal specify `specimen handling, analytical methods, reference/cutoff standards, and internal/external quality control` clearly?",
+      "rationale": "Clear analytical and QC specifications show examiners your measurements will be trustworthy.",
+      "choices": [
+        {
+          "text": "Analytical variation never affects lab study results",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Any uncalibrated reagent gives identical numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inconsistent sample handling, uncalibrated assays, unclear cutoffs, or unchecked QC can introduce analytical error and bias results — explicit protocols and QC rules keep findings reliable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "QC is unnecessary in research",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a laboratory research proposal define `inclusion and exclusion criteria` (e.g., specimen quality/volume/haemolysis/lipaemia/clotting rules, clinical eligibility, time windows) and `sample size` carefully?",
+      "rationale": "Transparent specimen/participant criteria and sample-size justification make methods rigorous.",
+      "choices": [
+        {
+          "text": "Accepting ruined/haemolysed/mislabelled samples without criteria improves accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sample size never affects statistical power or precision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear eligibility and sample-size rationale prevent biased cherry-picking or underpowered comparisons and let readers judge how findings apply",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exclusion criteria are invented after testing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What `biosafety and research ethics` safeguards must a laboratory research proposal address?",
+      "rationale": "Ethical approval, confidentiality, and biosafety protect participants, staff, and the public.",
+      "choices": [
+        {
+          "text": "Ignoring biosafety because 'it's just a student project'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Appropriate ethics clearance and informed consent/waiver rules where human subjects/specimens are used, strict patient confidentiality/de-identification, and proper biosafety/PPE/sharps/biohazard waste precautions for infectious or hazardous materials",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving patient names on lab test spreadsheets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping ethics approval whenever convenient",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does `pilot-testing / preliminary method verification` strengthen a laboratory research proposal?",
+      "rationale": "Testing workflow and reagents early catches practical snags before full run execution.",
+      "choices": [
+        {
+          "text": "It checks workflow feasibility, reagent/kit availability, turnaround time, calibration/QC behaviour, and scoring clarity on a small set before full data collection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pilot testing replaces statistical analysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pilots only test whether pens have ink",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reagent stockouts never happen without checking",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a laboratory proposal address `pre-analytical, analytical, and post-analytical bias/error`?",
+      "rationale": "Thinking across the entire total testing process strengthens study design.",
+      "choices": [
+        {
+          "text": "Lab errors only happen on alternate leap years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Errors can enter before testing (collection/transport/storage), during testing (calibration/interference/carryover), or after testing (transcription/cutoff/reporting) — anticipating them builds cleaner methods",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Transcription mistakes never happen when copying numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Interference never affects assays",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should the `Data Analysis Plan` in a laboratory research proposal specify?",
+      "rationale": "Matching analysis steps to objectives and data types upfront keeps execution clean.",
+      "choices": [
+        {
+          "text": "Skipping data verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing 'results will be analyzed later'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "How variables/results are coded and checked for outliers/missingness, which descriptive and inferential statistical tests (e.g., proportions, means/medians, sensitivity/specificity/agreement where appropriate) match each objective, and what software will be used",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Picking tests that ignore variable distributions or pairing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a realistic `Workplan and Budget` vital in a laboratory research proposal?",
+      "rationale": "Grounded budgets and timelines show practical readiness.",
+      "choices": [
+        {
+          "text": "Lab reagents are always free and infinite",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ethics and lab approvals always finish in 5 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Workplans never help manage time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lab reagents, consumables, controls, transport, printing, and ethics clearance cost real money and take real time — a realistic plan prevents stalled work or surprise expenses",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you uphold `academic integrity` while writing a laboratory research proposal?",
+      "rationale": "Honest scholarship and accurate referencing protect your credibility.",
+      "choices": [
+        {
+          "text": "Fabricating pilot readings or fake citations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing in your own clear scholarly voice, citing all sources accurately in one consistent style, never fabricating data or references, and following institutional rules on writing tools",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Omitting references you drew from",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copying text without attribution",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a laboratory proposal include `anticipated limitations` thoughtfully?",
+      "rationale": "Candid foresight strengthens both your proposal and your defence.",
+      "choices": [
+        {
+          "text": "Claiming zero potential limitations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Examiners never ask about study limitations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognizing likely constraints (such as single-centre sample, specific assay/kit panel, retrospective record gaps, or sample size) upfront shows realistic scientific judgment and shapes careful interpretation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Limitations mean you shouldn't do the research",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-421": [
+    {
+      "text": "In clinical laboratory informatics and diagnostics, how does `Point-of-Care Testing` (`POCT`, such as bedside glucometry, rapid malaria/HIV/COVID/urine dipstick or blood-gas/electrolyte POCT) differ from `Central Laboratory Testing`?",
+      "rationale": "Fast results only help patients when `POCT` is accurate, documented, and properly governed.",
+      "choices": [
+        {
+          "text": "`POCT` brings testing close to the patient for rapid results/decisions, but is often performed by non-lab clinical staff across many locations — requiring strong operator training, competency checks, QC, connectivity/documentation, and comparison with central lab methods when needed",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "`POCT` needs zero quality control or operator training because it is fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Central labs never use quality control",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both settings have identical operator and workflow risks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `connectivity / result documentation` from `POCT` devices into the patient record or `LIS` critical?",
+      "rationale": "Connecting test results reliably to the right patient record protects safety and continuity.",
+      "choices": [
+        {
+          "text": "Documentation only matters for billing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Manual copying never causes typos",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unrecorded or manually mis-transcribed bedside test results can vanish from clinical charts or enter the wrong record — reliable capture/integration supports safe clinical decisions and auditability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unrecorded test results never affect patient care",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What core role does a `Laboratory Information System` (`LIS`) play across the laboratory workflow?",
+      "rationale": "A well-run `LIS` reduces manual transcription, tracks specimens clearly, and supports quality and speed.",
+      "choices": [
+        {
+          "text": "Replacing microscope optics with magic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Managing specimen accessioning/barcoding, test ordering and routing, instrument interfaces/worklists, QC/result verification, critical-value alerts, turnaround-time tracking, and secure reporting/archiving",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating the need for specimen labels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cooking lunch for hospital staff",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must `specimen barcoding and patient/sample ID matching` be enforced carefully in an `LIS` workflow?",
+      "rationale": "Accurate sample identity is foundational to safe laboratory medicine.",
+      "choices": [
+        {
+          "text": "Wrong-specimen or mislabelled-tube errors can assign one patient's result to another patient — clear barcoding/labelling and ID verification at collection and accessioning prevent dangerous mix-ups",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "ID errors never happen in busy labs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Barcodes never need checking against the request",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mislabelling samples only causes harmless confusion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should a laboratory have in place when the `LIS` or hospital network experiences `downtime`?",
+      "rationale": "Practiced downtime workflows keep patient testing safe and orderly during IT or power outages.",
+      "choices": [
+        {
+          "text": "Stopping all patient care and leaving specimens unlabelled on a shelf",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guessing which patient owns which sample after power returns",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear manual/paper downtime procedures (downtime accessioning logs, clear specimen labelling, safe result communication, and orderly reconciliation/back-entry once the system returns) so testing and care continue safely",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping downtime drills completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are `audit trails and user access controls` important in an `LIS` and `POCT` informatics environment?",
+      "rationale": "Clear accountability and access controls protect both privacy and data integrity.",
+      "choices": [
+        {
+          "text": "Audit trails never help trace discrepancies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Access controls slow down security unnecessarily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every random visitor should be able to edit patient lab results anonymously",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Role-based access and audit logs restrict sensitive actions to authorized staff, protect patient confidentiality, and record who entered, modified, or verified results — supporting accountability and error investigation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common risk when `interfacing` laboratory analyzers with an `LIS` without thorough validation?",
+      "rationale": "Validate analyzer-to-`LIS` mappings, units, flags, and cutoffs carefully before live patient reporting.",
+      "choices": [
+        {
+          "text": "Interfaces never have mapping or unit mismatches",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unit mismatches (e.g., mmol/L vs. mg/dL), wrong test-code mapping, decimal/flag errors, or unverified auto-verification rules can pass bad numbers into patient charts — requiring thorough interface testing before go-live",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Testing an interface before go-live is a waste of time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Auto-verification never needs validation rules",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should `critical / panic values` have clear `LIS` / clinical communication protocols?",
+      "rationale": "Timely, documented critical-value notification is a core patient-safety duty.",
+      "choices": [
+        {
+          "text": "Clinicians never need prompt notice of life-threatening values",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Life-threatening results (e.g., critically low glucose or potassium, severe anaemia/thrombocytopenia, positive critical microbiology) require timely, verified communication to the responsible clinician so urgent care is not delayed",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Critical results can sit unread in a queue until next Thursday",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Critical thresholds are identical for every test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does `LIS` data help laboratory managers monitor `Quality` and `Turnaround Time` (`TAT`)?",
+      "rationale": "Turning `LIS` operational metrics into targeted improvements strengthens both quality and efficiency.",
+      "choices": [
+        {
+          "text": "Rejection logs are useless",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Managers never need to check turnaround bottlenecks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracking rejection rates, repeat/rerun rates, instrument/bench delays, critical-value response times, and stage-by-stage `TAT` reveals concrete bottlenecks to fix",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Informatics data have zero link to lab quality",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must `patient privacy and cybersecurity` be protected in laboratory informatics?",
+      "rationale": "Good digital hygiene protects patients and keeps laboratory systems dependable.",
+      "choices": [
+        {
+          "text": "Lab data are public domain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lab records contain sensitive medical and personal data — strong passwords/authentication, screen locks, safe device handling, and data-privacy compliance prevent breaches and protect patient trust",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving unlocked terminals unattended in corridors is harmless",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cyber hygiene only matters to banks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-422": [
+    {
+      "text": "In Ghana's healthcare regulatory framework (`Health Professions Regulatory Bodies Act, 2013 — Act 857` and the `Allied Health Professions Council` / `AHPC`), what is a core purpose of statutory regulation for medical laboratory scientists/technicians?",
+      "rationale": "Statutory regulation under `Act 857` / `AHPC` safeguards patients and upholds standards across allied health professions.",
+      "choices": [
+        {
+          "text": "Exempting practitioners from ethical accountability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing hospital management",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protecting public safety and health by setting training/qualification standards, registering and licensing practitioners, upholding professional ethics and scope of practice, and addressing misconduct or unsafe practice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Selling laboratory reagents on the street",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must medical laboratory professionals practice strictly within their `authorized scope of practice and competence`?",
+      "rationale": "Practicing safely within scope and seeking help when needed are hallmarks of professionalism.",
+      "choices": [
+        {
+          "text": "Scope of practice rules never protect patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pretending competence in unfamiliar procedures shows bravery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acting outside training, authorization, or established protocols risks diagnostic error, unsafe handling, or harm to patients — knowing when to consult or refer protects patient safety and professional standing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Supervision never matters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the ethical duty of a laboratory professional who discovers `falsified results, altered QC logs, or unverified test reports`?",
+      "rationale": "Truthful reporting and refusing to falsify results protect patients and uphold public trust.",
+      "choices": [
+        {
+          "text": "Delete audit records to hide the problem",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refuse to sign or release false/unverified results, report the issue truthfully through proper supervisory/governance/regulatory channels with factual evidence, and never cover up falsification",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sign off on fake results to avoid conflict",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Broadcast unverified accusations recklessly online",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `patient confidentiality` a fundamental ethical and legal obligation for medical laboratory personnel?",
+      "rationale": "Respecting confidentiality applies to every specimen, logbook, screen, and report.",
+      "choices": [
+        {
+          "text": "Lab workers can share interesting test results with friends",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Privacy rules stop working at 5:00 PM",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory data reveal sensitive health, infectious, or clinical facts about identifiable people — sharing results casually, gossiping, or leaving records/screens exposed harms patients and breaches trust",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality only applies to bedside nurses",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What constitutes a `conflict of interest` in laboratory practice, procurement, or governance?",
+      "rationale": "Avoiding or transparently managing conflicts of interest keeps patient welfare and public trust first.",
+      "choices": [
+        {
+          "text": "Reading `AHPC` guidelines carefully",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking reagent expiry dates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Attending a continuing professional development seminar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "When personal financial gain, side business ties, gifts, or undisclosed incentives could bias — or appear to bias — impartial test ordering/reporting, equipment/reagent purchasing, or regulatory/audit decisions",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `Continuing Professional Development` (`CPD`) and licensing renewal important for regulated health professionals?",
+      "rationale": "Lifelong learning and valid licensure help practitioners stay safe and competent.",
+      "choices": [
+        {
+          "text": "Diagnostic science, instrumentation, quality standards, and guidelines evolve continually — ongoing learning and active registration/licensing keep practice current, safe, and lawful",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "CPD has zero link to safe practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Licensing renewal is purely ceremonial",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Knowledge learned in school never changes over 25 years",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a laboratory professional handle `specimen mix-ups, near-misses, or laboratory errors` ethically?",
+      "rationale": "Honesty and timely action put patient safety ahead of ego.",
+      "choices": [
+        {
+          "text": "Blaming a junior trainee unfairly when a system or check failed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Concealing a mix-up to protect pride",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring near-misses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acknowledge and report promptly and honestly following lab incident/error procedures so patient care can be protected quickly and root causes fixed — never hiding errors or blaming innocent people",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must laboratory professionals treat `colleagues, students, and patients` with respect and fairness?",
+      "rationale": "A respectful culture supports both staff well-being and high quality.",
+      "choices": [
+        {
+          "text": "Respectful teamwork, fair supervision of students, and non-discriminatory care foster a safe, supportive workplace and reliable diagnostic service",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fairness is optional",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Students never need respectful mentorship",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Harassment or bullying improves lab accuracy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `impartiality and objectivity` vital when performing forensic, occupational, public-health, or clinical laboratory testing?",
+      "rationale": "Scientific objectivity is essential to trustworthy laboratory results.",
+      "choices": [
+        {
+          "text": "Objectivity conflicts with accurate measurement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "External pressure never happens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing results to please an influential caller is harmless",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scientific findings must rest on objective evidence, validated methods, and sound quality control — never external pressure, bias, or pre-determined outcomes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `professional accountability` mean for an individual medical laboratory practitioner?",
+      "rationale": "Personal accountability is the bedrock of trusted health professions.",
+      "choices": [
+        {
+          "text": "Blaming everyone else whenever something goes wrong",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring safety rules when busy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Taking ownership of your own actions, decisions, documentation, safety habits, and ongoing competence — and acting ethically even when nobody is watching",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating ethics as a theoretical exam topic only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-424": [
+    {
+      "text": "In a clinical laboratory research dissertation, why should you verify `data integrity, outliers, and missing values` before running final statistical analyses?",
+      "rationale": "Careful verification and honest reporting of data quality protect scientific integrity.",
+      "choices": [
+        {
+          "text": "Transcription errors never happen when moving numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transcription mistakes, unit errors, duplicate IDs, or missing values can distort means, medians, proportions, or accuracy metrics — systematic cleaning and transparent reporting keep results trustworthy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Missing data never affect statistical estimates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Silently changing numbers to suit a hypothesis is acceptable",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should `Results` and `Discussion` be structured in a laboratory research dissertation?",
+      "rationale": "Clear separation between objective `Results` and analytical `Discussion` makes your dissertation easy to follow.",
+      "choices": [
+        {
+          "text": "`Results` presents empirical findings objectively (sample/specimen counts, clear tables/figures with units and `n`, exact statistics or themes) without speculation; `Discussion` interprets what findings mean, compares with prior literature, examines biological/analytical/pre-analytical context, notes limitations candidly, and offers grounded recommendations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Repeating identical text in both chapters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Putting personal opinions in `Results` and hiding key numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Omission of units and sample sizes (`n`) from tables",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a laboratory dissertation state `Limitations` candidly?",
+      "rationale": "Thoughtful limitations show balanced scientific judgment.",
+      "choices": [
+        {
+          "text": "Single-centre sample, specific assay/kit constraints, retrospective record gaps, sample size, or pre-analytical/analytical limits can shape how broadly findings apply — stating them honestly shows scientific maturity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Limitations mean your project was worthless",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Examiners never ask about study limitations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pretending your study had zero limitations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should `Recommendations` in a laboratory dissertation be crafted?",
+      "rationale": "Actionable recommendations linked to real findings add practical value.",
+      "choices": [
+        {
+          "text": "Writing vague wishes disconnected from your findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specific, feasible, and tied directly to your study findings — naming clear target actors (e.g., laboratory management, clinical/specimen-collection teams, quality/IPC leads, policymakers), concrete actions, and practical feasibility",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring resource and workflow realities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Demanding impossible budgets from a small single-lab study",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `citation and reference consistency` essential before submitting a dissertation?",
+      "rationale": "Accurate references uphold academic integrity and scholarly care.",
+      "choices": [
+        {
+          "text": "Inventing fake journal details or DOIs is harmless",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every in-text citation must match an accurate, complete reference entry in one consistent style (e.g., Vancouver or APA), citing only sources genuinely checked",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reference lists don't need to match in-text citations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Citation formatting never matters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an `oral dissertation defence`, how should you respond when an examiner asks about a methodological choice, QC/analytical detail, or limitation?",
+      "rationale": "Calm clarity, honesty about limits, and command of your work shine at defence.",
+      "choices": [
+        {
+          "text": "Listen calmly to the full question, explain your reasoning clearly based on your objectives, protocols, and findings, acknowledge limitations or alternative approaches openly without bluffing, and stay polite and concise",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Give a vague speech ignoring the question",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bluff or invent claims you cannot support",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Argue defensively or take questions personally",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What protects `confidentiality and research ethics` through dissertation submission and archiving?",
+      "rationale": "Ethical care continues through writing, presentation, and data storage.",
+      "choices": [
+        {
+          "text": "Keeping patient/participant identifiers separate from analytic datasets, storing files with restricted access, honouring ethics approval terms, and never sharing identifiable personal/health details",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving identifiable spreadsheets on public/shared devices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring ethics safeguards after data collection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publishing names next to diagnostic/health results",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is checking `consistency across abstract, tables, text, and conclusions` before final submission so valuable?",
+      "rationale": "Tight internal consistency shows care and precision.",
+      "choices": [
+        {
+          "text": "Matching sample sizes (`n`), counts, percentages, units, and conclusions across every section prevents distracting contradictions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Abstracts don't need to match the findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Consistency is optional",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contradictory numbers between text and tables look creative",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a `defence slide deck` effective?",
+      "rationale": "Clear visuals and concise speaking points keep examiners focused on your evidence.",
+      "choices": [
+        {
+          "text": "Clean, readable slides highlighting problem/rationale, objectives, concise methods, key findings with clear tables/charts (not walls of tiny text), limitations, and recommendations — delivered at a calm, clear pace",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping practice completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Memorizing every word blindly without understanding your tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Packing 40 lines of microscopic text onto every slide and reading silently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What mindset best supports a candidate walking into a laboratory dissertation defence?",
+      "rationale": "Calm preparation and clear reasoning from your findings support confidence and poise.",
+      "choices": [
+        {
+          "text": "Assuming examiners are out to humiliate you",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Panicking when asked about a limitation or unexpected result",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "You know your study, protocols, and findings closely — stay composed, listen carefully, reason clearly from your evidence, and treat questions as scholarly discussion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Arriving exhausted without reviewing your summary",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
