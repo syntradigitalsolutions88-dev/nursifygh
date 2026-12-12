@@ -839,9 +839,20 @@ export default function AiTutorPage() {
     const videoRef = useRef<HTMLVideoElement | null>(null)
     const streamRef = useRef<MediaStream | null>(null)
 
-    const initialAdmin = detectStoredAdminFlag()
+    const initialAdmin = Boolean(user?.is_staff || user?.is_superuser) || (!user && detectStoredAdminFlag())
     const [isAdminAccount, setIsAdminAccount] = useState<boolean>(initialAdmin)
     const [executiveMode, setExecutiveMode] = useState<boolean>(initialAdmin)
+
+    useEffect(() => {
+        if (!user) {
+            setIsAdminAccount(false)
+            setExecutiveMode(false)
+            return
+        }
+        const liveAdmin = Boolean(user.is_staff || user.is_superuser)
+        setIsAdminAccount(liveAdmin)
+        setExecutiveMode(liveAdmin)
+    }, [user])
     const [activeExecToolId, setActiveExecToolId] = useState<string>("exec-all")
 
     const isAlliedHealth = Boolean(user?.program && isAlliedHealthProgram(user.program)) && !(user?.is_staff || user?.is_superuser)
@@ -921,28 +932,38 @@ export default function AiTutorPage() {
     useEffect(() => {
         let cancelled = false
         async function checkAdminProfile() {
+            if (!user) {
+                if (!cancelled) {
+                    setIsAdminAccount(false)
+                    setExecutiveMode(false)
+                }
+                return
+            }
             const profilePaths = ["/accounts/me/", "/accounts/profile/", "/auth/me/", "/users/me/"]
             for (const p of profilePaths) {
                 try {
                     const res = await api.get(p)
                     const data = res.data || {}
-                    if (data.is_staff || data.is_superuser) {
+                    if (typeof data.is_staff === "boolean" || typeof data.is_superuser === "boolean" || data.id !== undefined) {
+                        const isStaffNow = Boolean(data.is_staff || data.is_superuser)
                         if (!cancelled) {
-                            setIsAdminAccount(true)
-                            setExecutiveMode(true)
-                            setMessages((prev) =>
-                                prev.length === 1 && prev[0].id === "welcome-1"
-                                    ? [
-                                          {
-                                              id: "welcome-1",
-                                              role: "tutor",
-                                              framework: "Personal Executive AI • Unrestricted Super-Assistant",
-                                              content:
-                                                  "Welcome back, Divine! Your Personal Executive AI Super-Assistant is active with full multi-domain power-use me for coding & debugging, Syntra Digital Solutions & NursifyGH business/marketing, HIM & biostatistics, N&MC exam authoring, live camera/photo & document analysis, or anything else you need.",
-                                          },
-                                      ]
-                                    : prev
-                            )
+                            setIsAdminAccount(isStaffNow)
+                            setExecutiveMode(isStaffNow)
+                            if (isStaffNow) {
+                                setMessages((prev) =>
+                                    prev.length === 1 && prev[0].id === "welcome-1"
+                                        ? [
+                                              {
+                                                  id: "welcome-1",
+                                                  role: "tutor",
+                                                  framework: "Personal Executive AI • Unrestricted Super-Assistant",
+                                                  content:
+                                                      "Welcome back, Divine! Your Personal Executive AI Super-Assistant is active with full multi-domain power-use me for coding & debugging, Syntra Digital Solutions & NursifyGH business/marketing, HIM & biostatistics, N&MC exam authoring, live camera/photo & document analysis, or anything else you need.",
+                                              },
+                                          ]
+                                        : prev
+                                )
+                            }
                         }
                         return
                     }
@@ -955,7 +976,7 @@ export default function AiTutorPage() {
         return () => {
             cancelled = true
         }
-    }, [])
+    }, [user?.id, user?.is_staff, user?.is_superuser])
 
     const visibleDeptOrder: DepartmentId[] = isAlliedHealth ? ALLIED_DEPT_ORDER : NURSING_DEPT_ORDER
     const effectiveDeptId: DepartmentId = visibleDeptOrder.includes(activeDeptId)

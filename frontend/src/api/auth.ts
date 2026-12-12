@@ -25,6 +25,14 @@ export async function getCurrentUser(): Promise<User> {
 
 export function logout(): void {
     tokenStore.clear()
+    try {
+        for (const k of ["nursify_user", "nursify_auth_user", "user", "current_user"]) {
+            localStorage.removeItem(k)
+            sessionStorage.removeItem(k)
+        }
+    } catch {
+        // ignore storage cleanup errors
+    }
 }
 
 export async function requestPasswordReset(email: string): Promise<void> {
