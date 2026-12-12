@@ -1,0 +1,1836 @@
+{
+  "HIM-312": [
+    {
+      "text": "In the WHO Family of International Classifications (WHO-FIC), what characterizes the International Classification of Health Interventions (ICHI, Beta 3 release)?",
+      "rationale": "ICHI covers acute, primary, allied health, rehabilitation, and public health interventions; its clinical documentation core is stable in Beta 3 to harmonize global procedure reporting alongside ICD-11 and ICF.",
+      "choices": [
+        {
+          "text": "It tracks solely hospital electricity invoices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces vital-registration birth certificates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It uses alphanumeric three-axis stems (Target, Action, Means) with optional postcoordination for devices/substances, built on a common foundation with ICD-11",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It records outpatient drug prices only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In standardized procedure coding (e.g., ICD-10-PCS), what distinguishes the root operation 'Excision' from 'Resection'?",
+      "rationale": "Precise root-operation selection prevents coding errors (e.g., partial lobectomy = Excision, complete lobectomy = Resection) that directly alter surgical DRG grouping and reimbursement.",
+      "choices": [
+        {
+          "text": "Excision removes a PORTION of a body part; Resection removes ALL of a body part",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excision stitches skin closed; Resection measures blood pressure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excision removes only fluid; Resection cuts exclusively bone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both terms mean taking a diagnostic X-ray",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A surgeon removes a small wedge of cervical lymph node tissue solely to establish a lymphoma diagnosis rather than treating the mass. Which procedure qualifier applies to that root operation?",
+      "rationale": "Coding a diagnostic tissue sample accurately attaches the 'Diagnostic' qualifier (ICD-10-PCS) rather than treating the excision as definitive therapeutic removal.",
+      "choices": [
+        {
+          "text": "Palliative",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Open-loop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Therapeutic replacement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnostic (Biopsy)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an NHIS claims audit, an external reviewer notices a hospital routinely codes uncomplicated mild dehydration as 'severe acute kidney failure' to raise its G-DRG reimbursement tariff. What compliance violation is this?",
+      "rationale": "Upcoding misrepresents severity or assigns unsupported higher-paying codes — risking NHIS claim clawbacks, legal sanctions, and distorted national morbidity statistics.",
+      "choices": [
+        {
+          "text": "Appropriate proactive documentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Upcoding (DRG creep)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normal patient triage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Standard record anonymization",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A surgical facility splits a single comprehensive surgical package into multiple separate procedure codes billed individually to collect higher combined reimbursement. What coding error is this?",
+      "rationale": "Unbundling violates standard NCCI/G-DRG bundling rules by charging piecemeal for component steps already included inside the primary surgical code.",
+      "choices": [
+        {
+          "text": "Sequencing optimization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Postcoordination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unbundling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inter-rater calibration",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A coder finds conflicting entries in a discharge note ('probable pneumonia' vs. 'acute bronchitis') and must clarify before finalizing the code. Which physician query is compliant and ethical?",
+      "rationale": "Leading queries threaten clinical documentation integrity (CDI) and audit defensibility; queries must stay objective, concise, and open-ended without suggesting higher-paying answers.",
+      "choices": [
+        {
+          "text": "A neutral, non-leading query presenting the exact documented facts and offering reasonable clinical options including 'unable to determine'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A message instructing the doctor to pick 'sepsis' because it pays GHS 800 more",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Altering the doctor's typed progress note silently without asking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting the respiratory diagnosis altogether",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When two independent clinical coders audit the same 100 discharge charts, which statistic measures agreement on assigned primary codes BEYOND what would occur by pure chance?",
+      "rationale": "Unlike simple percentage agreement, Cohen's Kappa adjusts for chance agreement — helping HIM managers monitor coding reliability and target focused coder training (aim >=0.80).",
+      "choices": [
+        {
+          "text": "Bed Occupancy Rate (BOR)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Crude Birth Rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coefficient of Skewness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cohen's Kappa statistic",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How is the 'Principal Diagnosis' defined in inpatient morbidity coding (UHDDS / ICD rules)?",
+      "rationale": "Do not blindly copy an admission 'rule-out' symptom — once diagnostic workup concludes, sequence the confirmed underlying cause of admission first.",
+      "choices": [
+        {
+          "text": "Whichever condition carries the highest NHIS tariff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The condition established AFTER study to be chiefly responsible for occasioning the admission of the patient to the hospital for care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The very first symptom a patient mentioned at the gate security post",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A past surgical history item from 15 years ago",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do modern inpatient coding audits attach a 'Present on Admission' (POA) indicator to secondary diagnoses?",
+      "rationale": "POA flags protect fair quality benchmarking — separating unavoidable incoming morbidity from preventable hospital-acquired infections, pressure injuries, or falls.",
+      "choices": [
+        {
+          "text": "To calculate laundry weight per bed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To prove the patient owns a national ID card",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To distinguish pre-existing comorbidities arriving with the patient from Hospital-Acquired Conditions (HACs) developing after admission",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To schedule outpatient clinic reminders",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "With limited auditor hours at a busy Ghanaian regional hospital, which sampling strategy yields the HIGHEST quality and financial-risk return for a coding audit?",
+      "rationale": "Pairing periodic random audits (baseline accuracy rate) with focused risk-based audits catches systemic documentation gaps, tariff leakage, and coder retraining needs fast.",
+      "choices": [
+        {
+          "text": "Focused risk-based sampling of high-volume/high-cost DRGs, denied NHIS claims, outlier ALOS stays, and newly onboarded coders",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Auditing only blank cancelled registration slips",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking exclusively patient home phone numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Selecting 100% healthy normal deliveries from 6 years ago",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-311": [
+    {
+      "text": "Which six technical modules form the WHO HEARTS technical package supporting primary-care NCD control (aligned with Ghana's 2nd Edition National CVD Guidelines, 2025)?",
+      "rationale": "HEARTS turns fragmented hypertension clinics into reliable primary-care systems — combining simple drug protocols, validated cuffs, team-based follow-up, and cohort control dashboards.",
+      "choices": [
+        {
+          "text": "Surgery, MRI, Dialysis, ICU, Ambulance, and Pharmacy sales",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Healthy-lifestyle counselling, Evidence-based treatment protocols, Access to essential medicines/technology, Risk-based CVD management, Team-based care, and Systems for monitoring",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vector spraying, Latrines, Deworming, Bednets, Chlorine, and Water trucking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict fasting, Herbal infusions, Rest, Vitamins, Yoga, and Cold showers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What quantitative global goal is set by UN Sustainable Development Goal (SDG) Target 3.4 for 2030?",
+      "rationale": "Premature NCD mortality tracks deaths aged 30-69 years from cardiovascular disease, cancer, diabetes, or chronic respiratory disease.",
+      "choices": [
+        {
+          "text": "Eliminate all diabetes globally within 24 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double tobacco excise taxes annually until 2040",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduce neonatal jaundice by 5%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduce premature mortality from NCDs by one-third through prevention and treatment, and promote mental health and well-being",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At the Fourth UN High-Level Meeting on NCDs and Mental Health (HLM4, September 2025), global leaders set accelerated fast-track focus areas toward 2030 primarily around which priorities?",
+      "rationale": "HLM4 emphasized integrating NCDs and mental health directly into Universal Health Coverage (UHC), strengthening domestic financing, and tackling commercial/environmental drivers.",
+      "choices": [
+        {
+          "text": "Scaling hypertension control, tobacco reduction, mental health care, sustainable domestic financing, and primary-care access to essential NCD medicines",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing primary-care clinics with tertiary transplant towers only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ending routine blood pressure screening in adults",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removing NCD reporting from national health systems",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Ghana's district hypertension register monitoring, which three sequential 'hypertension cascade' indicators reveal where patients are dropping out?",
+      "rationale": "Tracking 'controlled' rather than just 'registered' prevents false reassurance when clinics diagnose patients who later default on refills due to stockouts or costs.",
+      "choices": [
+        {
+          "text": "Hospital parking spaces, ECG paper rolls, and electricity wattage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total OPD visits, ambulance mileage, and ward bed counts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Estimated adults living with hypertension -> Proportion diagnosed/registered -> Proportion on treatment -> Proportion with BP CONTROLLED (<140/90 mmHg or protocol target)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pharmacy sales margin, fridge temperature, and staff uniform size",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the three progressive data-collection tiers in the WHO STEPwise approach to NCD risk-factor surveillance (STEPS)?",
+      "rationale": "Standardized core modules let Ghana compare NCD risk-factor trends consistently across regions and survey waves.",
+      "choices": [
+        {
+          "text": "Step 1: Aerial drone photos; Step 2: Hospital bills; Step 3: Court records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Step 1: Standardized behavioural questionnaires; Step 2: Physical measurements (BP, height, weight, waist); Step 3: Biochemical markers (fasting glucose, lipids, urine sodium)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Step 1: Malaria RDT; Step 2: Chest X-ray; Step 3: MRI scan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Step 1: School exams; Step 2: Birth certificates; Step 3: Census maps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do WHO hypertension guidelines and Ghana's updated CVD protocols strongly endorse Single-Pill Combination (SPC) antihypertensives over taking two separate tablets?",
+      "rationale": "Lower pill counts markedly boost long-term persistence — especially vital for asymptomatic chronic conditions where forgetting a second tablet fuels uncontrolled stroke risk.",
+      "choices": [
+        {
+          "text": "SPCs cost zero cedis to manufacture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SPCs replace lifestyle diet changes completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SPCs permanently cure genetic hypertension in 7 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SPCs simplify pill burden, improve daily adherence, reach faster BP control with complementary lower doses, and minimize side effects",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which standardized clinical technique prevents falsely elevated clinic blood pressure readings (over-diagnosing hypertension)?",
+      "rationale": "Using an undersized cuff or failing to rest 5 minutes can falsely inflate systolic BP by 10-40 mmHg — triggering unnecessary lifelong medications.",
+      "choices": [
+        {
+          "text": "Seated quietly for 5 minutes with back supported, feet flat uncrossed, empty bladder, proper-sized cuff on bare upper arm supported at heart level",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Taking BP immediately after climbing three flights of stairs while talking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wrapping a pediatric cuff tightly over a thick jacket sleeve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Letting the arm dangle unsupported beside the stool",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a Population-Based Cancer Registry (PBCR) differ epidemiologically from a Hospital-Based Cancer Registry (HBCR)?",
+      "rationale": "Without a defined denominator population (PBCR), national planners cannot calculate true age-standardized cancer incidence or evaluate screening impact.",
+      "choices": [
+        {
+          "text": "Both record exclusively benign moles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HBCR captures every death certificate in rural districts accurately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PBCR records ALL incident cancer cases inside a defined geographic population (allowing true incidence rate calculation); HBCR tracks solely cases diagnosed/treated at one facility (for clinical quality/management)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "PBCR counts only patients who travel abroad",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does organized population-based screening (e.g., HPV/cervical screening with call-recall) outperform purely opportunistic clinic screening?",
+      "rationale": "Screening without reliable referral and treatment follow-up fails to cut cancer mortality.",
+      "choices": [
+        {
+          "text": "Organized programmes skip diagnostic confirmation entirely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Organized screening ensures systematic invitations, quality assurance, tracking of abnormal results to treatment, and equitable reach to lower-income high-risk groups",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Opportunistic screening eliminates all false positives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Organized screening bans follow-up visits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'team-based care' / task-sharing safely expand NCD capacity inside rural Ghanaian CHPS compounds and district hospitals?",
+      "rationale": "Protocol-guided task-sharing frees scarce doctors to focus on resistant hypertension, heart failure, strokes, and complex comorbidities.",
+      "choices": [
+        {
+          "text": "Cancelling physician supervision entirely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Asking hospital security officers to prescribe insulin independently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Limiting all BP checks to cardiologists in Accra/Kumasi only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Authorizing trained nurses, physician assistants, pharmacists, and community health nurses to screen, titrate standardized simple protocols, counsel, and recall stable patients with clear referral triggers",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-322": [
+    {
+      "text": "Under Ghana's Excise Duty (Amendment) Act, 2023 (Act 1093), what excise tax rate was imposed on sugar-sweetened beverages (SSBs), fruit juices, energy drinks, and aerated non-alcoholic drinks?",
+      "rationale": "Act 1093 aligned Ghana closer to WHO fiscal 'Best Buy' guidance (>=20% price signal) to curb rising obesity, diabetes, and dental caries — keeping safe sachet water tax-exempt for equity.",
+      "choices": [
+        {
+          "text": "20% of the ex-factory price (while sachet water remained 0%)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "2% retail VAT only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero tax on energy drinks, 50% on sachet water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1% flat GHp 1 per crate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under that same Excise Duty (Amendment) Act, 2023 (Act 1093), what combined excise tax applies to cigarettes and cigars in Ghana?",
+      "rationale": "Combining ad valorem AND specific taxes raises the floor price of cheap cigarettes so youth cannot easily substitute down to budget brands.",
+      "choices": [
+        {
+          "text": "0% duty on locally rolled sticks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5% flat retail stamp only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "50% of the ex-factory price PLUS a specific duty of 28 pesewas per stick",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "GHp 2 per carton only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which public-health intervention qualifies as a WHO NCD 'Best Buy' (highest cost-effectiveness and population health impact per dollar spent)?",
+      "rationale": "Structural fiscal and regulatory policies reshape the everyday environment across millions simultaneously — far outperforming isolated individual health-talk campaigns.",
+      "choices": [
+        {
+          "text": "Handing out printed diet brochures inside luxury malls only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increasing tobacco/alcohol/SSB excise taxes, smoke-free laws, salt reformulation targets, and plain/graphic warning packaging",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hosting a single annual celebrity jog once a year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Installing private gym saunas in capital ministries",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the 'commercial determinants of health' shaping urban NCD epidemics in Ghana?",
+      "rationale": "Recognizing corporate marketing pressures helps health promoters avoid victim-blaming individuals living inside obesogenic food environments.",
+      "choices": [
+        {
+          "text": "Mosquito breeding puddles beside riverbanks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Soil mineral deficiencies in mountain zones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Genetic haemoglobin mutations alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Private-sector strategies and practices (aggressive junk-food/soda marketing, lobbying against taxes, ultra-processed product placement, sponsorship) that influence health outcomes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does PRIMORDIAL prevention differ from classic PRIMARY prevention in NCD health promotion?",
+      "rationale": "Shaping healthy social, urban, and food environments early keeps entire cohorts low-risk rather than patching risk factors after they appear.",
+      "choices": [
+        {
+          "text": "Primordial prevention stops the emergence of NCD risk factors themselves (e.g., safe sidewalks, regulating school junk-food sales so children never develop obesity/hypertension norms); Primary prevention lowers existing risk factors in asymptomatic people",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Primordial prevention happens exclusively inside ICUs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary prevention starts only after a first stroke",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both describe dialysis care",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What weekly minimum aerobic physical activity level does WHO recommend for healthy adults (ages 18-64) to cut NCD risk?",
+      "rationale": "Active commuting, brisk walking, dancing, and farming count — and reducing prolonged unbroken sitting adds further cardiometabolic protection.",
+      "choices": [
+        {
+          "text": "10 minutes of slow walking once every month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exactly 60 minutes daily sprint training only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "150-300 minutes of moderate-intensity aerobic activity (or 75-150 minutes vigorous), plus muscle-strengthening activities >=2 days/week",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Complete bed rest on weekends",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cluster contains strictly MODIFIABLE behavioural and metabolic NCD risk factors?",
+      "rationale": "Focusing campaigns on modifiable drivers prevents up to ~80% of premature heart disease, stroke, and Type 2 diabetes.",
+      "choices": [
+        {
+          "text": "Age, sex, and family history of early heart attack",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ethnicity, birth height, and inherited BRCA1 mutation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Parental longevity and ABO blood group",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tobacco use, harmful alcohol use, physical inactivity, unhealthy high-salt/trans-fat diet, elevated BP, and excess adiposity",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does WHO's REPLACE package prioritize eliminating industrially produced trans fatty acids (iTFAs) from frying oils and bakery shortenings?",
+      "rationale": "Reforming cooking fats at the manufacturing level removes silent cardiovascular risk without requiring consumers to memorize complex nutrition labels.",
+      "choices": [
+        {
+          "text": "iTFAs raise protective HDL cholesterol dangerously high",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "iTFAs simultaneously raise atherogenic LDL cholesterol AND lower protective HDL, driving sharp coronary heart disease mortality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "iTFAs prevent wheat dough from spoiling permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "iTFAs occur only in fresh mangoes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does current evidence-based NCD health promotion advise regarding 'safe' alcohol consumption for cancer and chronic-disease prevention?",
+      "rationale": "Avoid recommending alcohol 'for heart health'; clearly communicate rising risk gradients across liver, breast, oesophageal, and colorectal cancers plus injury/addiction.",
+      "choices": [
+        {
+          "text": "No level of alcohol consumption is completely safe for health (risk of multiple cancers rises starting from low intake)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Two shots of spirits daily prevent stroke universally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Beer protects developing adolescent livers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Locally distilled akpeteshie contains zero ethanol",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Transtheoretical Model (Stages of Change), a 45-year-old banker admits smoking harms his health and says 'I might quit next month, maybe — I'm weighing the pros and cons.' Which stage is he in, and what matches it BEST?",
+      "rationale": "Matching counselling to readiness prevents defensiveness: Contemplators need pros/cons exploration and confidence-building before concrete quit-date planning.",
+      "choices": [
+        {
+          "text": "Maintenance — schedule annual reward check only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Precontemplation — ignore the topic entirely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contemplation — use empathetic motivational interviewing to explore ambivalence and strengthen readiness (not rigid action lecturing)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Termination — discharge from follow-up forever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-312": [
+    {
+      "text": "What are the maximum allowable total AFLATOXIN limits set by the Ghana Standards Authority (GSA) for maize and groundnut kernels (note EU export limit for direct human consumption is even stricter at 4 ppb)?",
+      "rationale": "Aflatoxins (from Aspergillus flavus/parasiticus) are potent liver carcinogens, immune suppressors, and linked to child stunting — impossible to see, smell, or destroy by ordinary boiling!",
+      "choices": [
+        {
+          "text": "500 ppb maize; 1,000 ppb groundnuts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0 ppb strictly; no numerical test exists",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100 ppb maize; 250 ppb groundnuts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "15 ppb (ug/kg) maize; 20 ppb (ug/kg) groundnuts",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which post-harvest chain best prevents Aspergillus mould and aflatoxin buildup in Ghanaian maize and groundnuts?",
+      "rationale": "Moisture plus insect damage and warm humidity trigger rapid fungal toxin synthesis; sorting visibly damaged kernels removes a disproportionate share of total aflatoxin load.",
+      "choices": [
+        {
+          "text": "Leave harvested cobs piled damp on bare soil for 4 weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Harvest promptly, dry rapidly off bare ground to safe moisture (~13% for maize), sort out mouldy/shrivelled/insect-damaged kernels, and store in clean dry hermetic bags (e.g., PICS bags)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sprinkle water lightly inside plastic sacks before sealing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wash mouldy kernels with warm soap water then grind for baby weaning pap",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Sixteen wedding guests develop abrupt severe nausea, projectile vomiting, and abdominal cramps just 2.5 hours after eating cream pastries left unrefrigerated in warm weather (NO high fever). Which agent fits BEST?",
+      "rationale": "Short incubation (1-6 hours) with abrupt vomiting points straight to PRE-FORMED enterotoxin (S. aureus or B. cereus emetic toxin) — reheating food later kills the bacteria but NOT the toxin!",
+      "choices": [
+        {
+          "text": "Salmonella Typhi infection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Amoebic dysentery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pre-formed heat-stable Staphylococcus aureus enterotoxin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic aflatoxin poisoning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which classic foodborne toxin blocks acetylcholine release at the neuromuscular junction, causing afebrile descending flaccid paralysis (diplopia, dysarthria, dysphagia, respiratory failure) after eating improperly sealed low-acid canned food or home-preserved goods?",
+      "rationale": "C. botulinum spores resist normal boiling (requiring pressure canning >121 C to kill spores), though the pre-formed protein neurotoxin itself is heat-labile and inactivated by boiling 10 minutes.",
+      "choices": [
+        {
+          "text": "Clostridium botulinum neurotoxin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vibrio cholerae toxin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shiga toxin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Histamine (scombroid)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Fried rice cooked on Saturday evening and left overnight at room temperature before brief pan-reheating causes sudden vomiting 3 hours later. Which organism is classically responsible?",
+      "rationale": "B. cereus spores survive boiling rice, germinate rapidly during slow room-temperature cooling, and produce heat-stable cereulide — chill leftovers promptly below 5 C!",
+      "choices": [
+        {
+          "text": "Listeria monocytogenes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bacillus cereus (emetic heat-stable cereulide toxin)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Trichinella spiralis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giardia duodenalis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Twenty minutes after eating grilled mackerel that had been stored un-iced on a warm market table, a diner develops facial flushing, throbbing headache, palpitations, and itchy hives mimicking a fish allergy. What toxin caused this?",
+      "rationale": "Cooking does NOT destroy accumulated histamine! Prevent scombroid poisoning strictly by rapid cold-chain icing immediately from catch to kitchen.",
+      "choices": [
+        {
+          "text": "Solanine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tetrodotoxin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aflatoxin M1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scombroid (histamine fish poisoning from bacterial decarboxylation of histidine)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do rural processors safely detoxify cyanogenic glycosides (linamarin) in bitter cassava before human consumption (preventing acute cyanide toxicity and chronic konzo)?",
+      "rationale": "Poorly processed bitter cassava during famine/drought triggers acute poisoning and irreversible spastic paraparesis (konzo) — traditional wet-processing and fermentation are essential life-savers.",
+      "choices": [
+        {
+          "text": "Peeling, grating, soaking/fermenting thoroughly, pressing out liquid, and drying/roasting/cooking completely so volatile HCN escapes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eating raw unpeeled bitter cassava straight from the soil",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wrapping peeled roots in airtight plastic for 1 hour only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Freezing briefly without peeling",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a Hazard Analysis and Critical Control Points (HACCP) food-safety system, what defines a 'Critical Control Point' (CCP)?",
+      "rationale": "Each CCP requires measurable Critical Limits, routine monitoring, pre-set Corrective Actions when limits fail, Verification, and clear Record-Keeping.",
+      "choices": [
+        {
+          "text": "Any kitchen wall containing a poster",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The accounting invoice for buying onions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A specific step where control can be applied and is essential to prevent, eliminate, or reduce a food-safety hazard to an acceptable level (e.g., cooking poultry core to >=74 C)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Writing employee birthday schedules",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What temperature range represents the classic bacterial 'Temperature Danger Zone' where pathogens multiply most rapidly in perishable cooked foods?",
+      "rationale": "Never hold cooked stews, meats, rice, or milk inside 5-60 C for over 2 hours (1 hour above 32 C ambient in tropical Ghana) — keep hot food >60 C and cold food <5 C.",
+      "choices": [
+        {
+          "text": "-18 C to 0 C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5 C to 60 C (41 F to 140 F)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "75 C to 100 C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "121 C to 150 C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A caterer chops raw chicken breast on a wooden board, rinses it lightly with plain cold water, then immediately slices fresh tomatoes for salad on that same board. What hazard just occurred?",
+      "rationale": "Color-coded dedicated boards/knives (raw vs. ready-to-eat) plus hot soapy scrubbing and sanitizing break cross-contamination chains in institutional kitchens and street-food vending.",
+      "choices": [
+        {
+          "text": "Adequate thermal sterilization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pasteurization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hermetic sealing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-contamination (transferring Campylobacter/Salmonella directly onto ready-to-eat raw food)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-311": [
+    {
+      "text": "Which estimated GFR equation is currently endorsed by KDIGO 2024 guidelines for routine adult laboratories worldwide — replacing the older 2009 equation?",
+      "rationale": "The 2021 CKD-EPI formula removed the race coefficient because race is a social construct, not a biological creatinine constant. Always pair eGFR with urine ACR and use Schwartz for patients <18 years.",
+      "choices": [
+        {
+          "text": "Cockcroft-Gault multiplied by 1.21 for race",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Old 4-variable MDRD with Black race multiplier",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CKD-EPI 2021 race-free creatinine equation (or combined creatinine-cystatin C where higher precision is needed)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adult equation applied directly to 5-year-old children",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the 2023 ESC Acute Coronary Syndromes guideline, how does the preferred rapid `0h/1h` high-sensitivity cardiac troponin (hs-cTn) algorithm triage suspected NSTEMI?",
+      "rationale": "Assay-specific validated cutoffs (Roche, Abbott, Siemens, etc.) plus absolute 1-h delta safely speed chest-pain rule-out/rule-in — always alongside ECG and clinical judgment.",
+      "choices": [
+        {
+          "text": "Combines assay-specific baseline hs-cTn level with the ABSOLUTE concentration change (delta) at 1 hour to triage Rule-Out, Observe, or Rule-In",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Uses a single 24-hour relative percentage rise only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces ECG and clinical symptoms entirely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures urine amylase instead of troponin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient presents with AST 820 U/L, ALT 1,150 U/L, ALP 135 U/L, and total bilirubin 45 umol/L. Which biochemical liver injury pattern dominates?",
+      "rationale": "By contrast, a cholestatic pattern shows disproportionate ALP and GGT elevation — checking GGT confirms elevated ALP comes from liver/biliary tree rather than growing bone or placenta.",
+      "choices": [
+        {
+          "text": "Pure cholestatic biliary obstruction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatocellular injury pattern (marked transaminase elevation; ALT more liver-specific than AST)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normal healthy adult panel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated bone Paget disease",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which biochemical pattern in a patient with macrocytosis (high MCV) and hepatomegaly classically points toward alcoholic liver disease?",
+      "rationale": "Alcohol depletes hepatic pyridoxal-5'-phosphate (vitamin B6), blunting ALT synthesis while causing mitochondrial AST release — producing the classic AST >2x ALT pattern.",
+      "choices": [
+        {
+          "text": "ALT 900, AST 200 (ratio 0.22), low GGT",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal AST/ALT with sky-high isolated amylase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Markedly elevated ALP alone with normal GGT",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "De Ritis ratio (AST/ALT) >2 accompanied by elevated GGT (often AST <300-400 U/L)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient presents with scleral icterus, pale clay-coloured stools, dark tea-coloured urine, and intense itching. Which serum bilirubin fraction predominates?",
+      "rationale": "Unconjugated bilirubin is albumin-bound/water-insoluble and CANNOT enter urine ('acholuric jaundice'); conjugated bilirubin passes readily into urine, turning it dark amber.",
+      "choices": [
+        {
+          "text": "Purely unconjugated (indirect) bilirubin from haemolysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero bilirubin — carotenaemia only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Predominantly CONJUGATED (direct) water-soluble bilirubin backing up past biliary obstruction and spilling into urine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated elevated albumin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A district lab receives a severely visibly pink/red haemolysed serum sample from a clinic draw. Which analytes are FALSELY ELEVATED (pre-analytical artifact) and MUST be rejected for redraw?",
+      "rationale": "Intracellular potassium is ~25-30x higher inside RBCs than plasma — reporting a haemolysed K+ of 6.8 mmol/L can trigger dangerous unnecessary insulin/calcium treatment!",
+      "choices": [
+        {
+          "text": "Serum potassium (pseudohyperkalaemia), LDH, AST, magnesium, and phosphate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Serum sodium and chloride skyrocket 50 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only serum fasting glucose rises above 25 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "TSH becomes falsely undetectable",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can standard laboratories NOT reliably apply the classic Friedewald equation (`LDL = TC - HDL - TG/2.2` in mmol/L or `TG/5` in mg/dL) when serum triglycerides exceed 4.5 mmol/L (400 mg/dL)?",
+      "rationale": "Always verify fasting/triglyceride status before trusting calculated LDL results — non-HDL-C (TC minus HDL) remains valid regardless of fasting state.",
+      "choices": [
+        {
+          "text": "HDL evaporates completely from tubes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chylomicrons and TG-rich VLDL ratios break down, causing Friedewald to badly underestimate/distort LDL-C (use direct LDL assay or Martin-Hopkins/Sampson or non-HDL-C)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total cholesterol drops to zero automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triglycerides only affect urine pH",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can routine HbA1c testing produce dangerously MISLEADING falsely LOW results in a Ghanaian patient with sickle cell disease (HbSS/HbSC) or active haemolytic anaemia?",
+      "rationale": "Crucial Ghana clinical-lab pearl: always ask about sickle cell disease, G6PD crisis, iron deficiency (falsely raises A1c), or recent transfusion before trusting unexpected HbA1c values!",
+      "choices": [
+        {
+          "text": "Glucose never binds to red cell proteins in West Africa",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sickle haemoglobin instantly converts glucose into ketone bodies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HbA1c only measures liver albumin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shortened RBC lifespan cuts time available for haemoglobin glycation (and structural Hb variants can interfere with certain assays) — use fasting/OGTT plasma glucose or fructosamine instead",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient with palpitations, tremor, heat intolerance, and weight loss has suppressed TSH (<0.01 mIU/L) and elevated Free T4. What is the diagnosis?",
+      "rationale": "Intact pituitary negative feedback suppresses TSH strongly whenever excess autonomous thyroid hormone floods the circulation.",
+      "choices": [
+        {
+          "text": "Primary hyperthyroidism (e.g., Graves disease or toxic nodule)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Primary hypothyroidism",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secondary (central/pituitary) hypothyroidism",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated euthyroid sick syndrome",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which CSF chemistry profile classically points toward acute BACTERIAL meningitis rather than viral meningitis?",
+      "rationale": "Bacteria and leukocytes consume glucose rapidly and disrupt the blood-brain barrier, driving protein high — contrasting with viral meningitis (typically normal glucose, mild protein rise, lymphocytes).",
+      "choices": [
+        {
+          "text": "Crystal clear, normal glucose, normal protein, pure lymphocytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sky-high glucose (>15 mmol/L), zero protein, red cells only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cloudy/turbid, markedly LOW glucose (CSF:serum ratio <0.4), HIGH protein, and neutrophil predominance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normal everything with positive India ink",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-322": [
+    {
+      "text": "Under Section 48(3) of Ghana's Mental Health Act, 2012 (Act 846), if immediate admission to a mental health facility is impracticable during an emergency, what is the MAXIMUM period a person may be held in another place of safe custody pending transfer?",
+      "rationale": "Act 846 strictly prohibits indefinite police-cell detention of people experiencing psychiatric crises — safe custody is a brief 48-hour bridge strictly pending psychiatric transfer.",
+      "choices": [
+        {
+          "text": "Up to 14 days without review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Not exceeding 48 hours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Up to 6 months in police remand",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Indefinitely until family requests release",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Mental Health Act, 2012 (Act 846), what is the MAXIMUM initial detention duration authorized under a medical practitioner's 'Certificate of Urgency' before a court order is required?",
+      "rationale": "A Certificate of Urgency balances imminent safety with liberty — strictly capping emergency involuntary holds at 72 hours unless formally reviewed and ordered by a court.",
+      "choices": [
+        {
+          "text": "30 days renewable silently by family",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "90 days without appeal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6 hours only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "72 hours (beyond which a court order is required, with right of appeal to the Mental Health Review Tribunal)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What landmark legal reform did Ghana enact through the Criminal Offences (Amendment) Act, 2023 (Act 1092) regarding attempted suicide?",
+      "rationale": "Before 2023, colonial-era law treated suicide attempts as a misdemeanour — driving stigma, secrecy, and lethal self-harm. Act 1092 (plus GHS/MHA helpline 0800 678 678) centres care, not handcuffs.",
+      "choices": [
+        {
+          "text": "Decriminalized attempted suicide (amending Act 29 s.57(2)), treating survivors as needing mental health care and support rather than criminal prosecution",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Increased mandatory prison sentences to 15 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricted emergency hospitals from treating overdose victims",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Banned suicide-prevention hotlines",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Ghana criminal-forensic law, how does Section 133 of Act 30 (fitness to stand trial) differ from Section 27 of Act 29 (special verdict / insanity defence)?",
+      "rationale": "Never conflate fitness (present trial capacity) with criminal responsibility (mental state during the past offence) — a person may be unfit now yet sane then, or vice versa!",
+      "choices": [
+        {
+          "text": "Both refer exclusively to traffic fines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Section 133 decides prison meals; Section 27 checks bail cash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Section 133 asks whether the accused is CURRENTLY of unsound mind and incapable of making their defence at trial; Section 27 evaluates mental state AT THE TIME of the alleged offence (special verdict)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Neither involves psychiatric assessment",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which two statutory oversight mechanisms under Ghana's Mental Health Act, 2012 (Act 846) protect hospitalized patients against abuse, wrongful detention, and poor conditions?",
+      "rationale": "Independent external review ensures human-rights safeguards operate inside psychiatric hospitals, prayer camps, and community units.",
+      "choices": [
+        {
+          "text": "Town market elders and private debt collectors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital accountants only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Local radio callers and neighbours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mental Health Review Tribunals (hearing involuntary appeals) and Visiting Committees (inspecting facilities and conditions)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Section 88 of Act 846 and Ghana's NHIS policy, what financial safeguard protects persons with mental disorders accessing care in public health facilities?",
+      "rationale": "Removing direct fee barriers prevents impoverishment and treatment interruption — though medication stockouts and clinic capacity remain practical equity challenges.",
+      "choices": [
+        {
+          "text": "Double surcharge fees at every OPD desk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mental health care in public facilities is free by law, and NHIS exempts persons with mental disorders from paying premiums",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cash deposit of GHS 5,000 before emergency triage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero coverage for comorbid physical illness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four abilities form the gold-standard clinical model for assessing decision-making CAPACITY to give informed consent (or refuse treatment)?",
+      "rationale": "Capacity is DECISION-specific and TIME-specific: a patient with mild psychosis may lack capacity for risky surgery today yet retain capacity to choose meals or appoint a trusted family contact.",
+      "choices": [
+        {
+          "text": "Wealth, literacy, marital status, and age under 60",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Agreeing blindly with the doctor's favourite option",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Understanding relevant information, Appreciating how it applies to one's own situation, Reasoning through options/consequences, and Communicating a consistent choice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Passing an IQ score above 120",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A forensic clinic patient explicitly reveals a credible, specific plan to stab his estranged neighbour tonight after leaving the clinic. Which ethical-legal duty permits breaking confidentiality?",
+      "rationale": "Absolute secrecy yields narrowly when disclosure is strictly necessary to prevent imminent severe harm or death to self or others — always document clinical reasoning clearly.",
+      "choices": [
+        {
+          "text": "Limited breach strictly to protect/warn an identifiable third party or police about imminent serious harm ('duty to protect'), sharing only the MINIMUM necessary information",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Posting the entire psychiatric file on WhatsApp status",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mailing copies to every employer in Berekum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Doing nothing solely because notes say 'confidential'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the 'least-restrictive environment' principle governing involuntary care and ward agitation, when may physical restraints or seclusion be used?",
+      "rationale": "Restraints carry real risks of asphyxia, injury, thrombosis, and severe psychological trauma — never use them for convenience or discipline.",
+      "choices": [
+        {
+          "text": "Routinely overnight to reduce nurse walking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whenever a patient politely declines cabbage soup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "For 7 straight days as punishment for yelling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strictly as a LAST RESORT to prevent imminent serious harm after de-escalation fails, for the shortest possible time, with continuous observation and clear medical documentation/review",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In forensic violence-risk assessment, how do 'STATIC' risk factors differ from 'DYNAMIC' risk factors?",
+      "rationale": "Static markers anchor baseline risk level, while dynamic targets guide real-time risk-management plans, therapy, relapse prevention, and safe discharge planning.",
+      "choices": [
+        {
+          "text": "Static factors change every Tuesday",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Static factors are fixed historical markers (e.g., age at first offence, prior violent history); Dynamic factors can fluctuate and be modified by treatment (e.g., active substance misuse, acute command hallucinations, medication non-adherence)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dynamic factors never affect risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Static factors are always cured by vitamins",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-411": [
+    {
+      "text": "A 24-year-old man presents with worsening severe unilateral throat pain, fever, drooling, muffled 'hot potato' voice, trismus, and asymmetric bulging of the left soft palate pushing the uvula to the RIGHT. What is the diagnosis and urgent action?",
+      "rationale": "Airway compromise and deep-neck space extension are life-threatening risks; needle aspiration or incision-and-drainage combined with antibiotics relieves trismus and prevents spread.",
+      "choices": [
+        {
+          "text": "Peritonsillar abscess (quinsy) — airway assessment, urgent ENT drainage/aspiration, IV antibiotics, analgesia, and hydration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simple viral cold — gargle salt water and discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Benign tonsil stone — ignore for 3 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allergic rhinitis — nasal saline only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An adult arrives at the OPD with active bright-red bleeding from an anterior nasal septum bleed (Kiesselbach's plexus / Little's area). What is the CORRECT immediate first-aid position and manoeuvre?",
+      "rationale": "Leaning forward stops blood pooling into the posterior pharynx/airway (preventing choking and vomiting), while continuous pressure compresses Little's area vessels directly.",
+      "choices": [
+        {
+          "text": "Tilt head far backward and swallow the blood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lie completely flat on a pillow while jumping",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sit upright leaning SLIGHTLY FORWARD and pinch the soft lower cartilaginous part of the nose continuously for 10-15 minutes while breathing through the mouth",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stuff dry cotton swabs deeply into the hard nasal bridge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 40-year-old teacher wakes up completely deaf in her left ear over 12 hours with mild tinnitus and NO earwax or ear pain. Weber tuning-fork test lateralizes strongly to the RIGHT (unaffected) ear. What is this emergency?",
+      "rationale": "Missing acute SSNHL as 'blocked ear' wastes the narrow salvage window for hearing recovery — tuning-fork testing (Weber + Rinne) separates conductive from urgent sensorineural loss!",
+      "choices": [
+        {
+          "text": "Simple earwax impaction — flush aggressively for 2 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic swimmer's ear — dry cotton only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Presbycusis from normal aging — recheck in 5 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sudden sensorineural hearing loss (SSNHL) — urgent systemic corticosteroids (ideally within 72 h / 14 days) and immediate ENT referral",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bedside physical finding BEST differentiates acute OTITIS EXTERNA ('swimmer's ear') from acute OTITIS MEDIA?",
+      "rationale": "Always verify the tympanic membrane is intact before instilling potentially ototoxic aminoglycoside ear drops!",
+      "choices": [
+        {
+          "text": "Fever above 38 C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Marked pain on gentle traction of the pinna or pressure on the tragus with oedematous ear canal debris (OE), versus bulging immobile erythematous tympanic membrane without pinna tenderness (AOM)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Coughing after drinking cold water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enlarged occipital lymph nodes alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 62-year-old woman presents late evening with sudden excruciating unilateral right eye pain, blurred vision, rainbow halos around lamps, nausea/vomiting, ciliary flush, hazy cornea, mid-dilated NON-reactive pupil, and rock-hard globe on palpation. What is the diagnosis?",
+      "rationale": "Beware anticholinergics/mydriatics (e.g., diphenhydramine, atropine) — pupil dilation worsens angle blockage and precipitates permanent blindness within hours!",
+      "choices": [
+        {
+          "text": "Acute angle-closure glaucoma — IMMEDIATE ophthalmology emergency to rapidly lower intraocular pressure (acetazolamide, topical beta-blocker/alpha-agonist, pilocarpine once IOP drops, definitive laser iridotomy)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simple allergic conjunctivitis — cold towel and sleep",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Benign dry eye — send home with artificial tears",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tension headache — give diphenhydramine (anticholinergic)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which red-eye triad strongly favours ACUTE ANTERIOR UVEITIS (iritis) over routine bacterial conjunctivitis?",
+      "rationale": "Always check visual acuity, pupil symmetry/reactivity, and photophobia on every red eye — pain + photophobia + visual drop ('PPP') demands urgent specialist evaluation (never hand out blind topical steroids!).",
+      "choices": [
+        {
+          "text": "Profuse yellow sticky discharge matting lashes together, painless vision, normal round reactive pupils",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intense bilateral seasonal itching with watery stringy tears",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deep aching eye pain, marked photophobia, pericorneal ciliary flush, and a CONSTRICTED/irregular pupil (with decreased visual acuity)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Painless bright red patch under the white sclera after coughing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under CDC/WHO neonatal eye-care guidance, what prevents ophthalmia neonatorum at delivery, and why is topical ointment ALONE inadequate for confirmed GONOCOCCAL ophthalmia neonatorum?",
+      "rationale": "Neisseria gonorrhoeae rapidly penetrates intact corneal epithelium within 24-48 hours, causing permanent blindness — systemic therapy + saline irrigation saves sight.",
+      "choices": [
+        {
+          "text": "Silver nitrate drops monthly; plain breastmilk cures gonorrhoea",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prophylactic erythromycin ophthalmic ointment in BOTH eyes soon after birth; confirmed gonococcal ophthalmia requires SYSTEMIC single-dose ceftriaxone (caution in hyperbilirubinaemia) to prevent corneal perforation and disseminated sepsis — plus treating mother and sex partners",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral amoxicillin syrup for 1 day only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait 3 weeks to see if thick pus clears spontaneously",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four interventions make up the WHO SAFE strategy that enabled Ghana to become WHO-validated in June 2018 as having eliminated trachoma as a public health problem?",
+      "rationale": "Trachoma elimination demonstrates how surgical outreach, MDA chemotherapy, and WASH hygiene together break Chlamydia trachomatis blinding transmission sustainably.",
+      "choices": [
+        {
+          "text": "Screening, Aspirin, Fasting, Exercise",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Soap, Alcohol, Filters, Education",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Steroids, Amputation, Fluids, Evacuation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Surgery (for trichiasis), Antibiotics (mass azithromycin), Facial cleanliness, and Environmental improvement (sanitation/water)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Five days after starting co-trimoxazole (or carbamazepine), a patient develops painful dusky targetoid skin lesions, severe haemorrhagic erosions of lips/mouth/eyes, and gentle lateral rubbing shears off the top epidermis (positive Nikolsky sign) across 22% body surface area. What is this?",
+      "rationale": "SJS (<10% BSA), SJS/TEN overlap (10-30%), and TEN (>30%) carry high sepsis and blinding ocular mortality — early culprit cessation and specialized supportive care save lives.",
+      "choices": [
+        {
+          "text": "Mild mosquito urticaria — continue co-trimoxazole",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pityriasis rosea — reassuring sunlight only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SJS/TEN overlap syndrome (10%-30% BSA) — STOP culprit drug immediately, admit for burn-unit fluid/wound/ophthalmic supportive care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simple ringworm — apply topical clotrimazole",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 55-year-old man develops painful grouped vesicles along his forehead and upper eyelid, PLUS fresh blisters directly on the TIP OF HIS NOSE (Hutchinson's sign). Why is this an urgent ophthalmology warning?",
+      "rationale": "Early oral acyclovir/valacyclovir within 72 hours plus urgent slit-lamp exam protects against keratitis, uveitis, and permanent visual loss.",
+      "choices": [
+        {
+          "text": "Blisters on the nasal tip indicate nasociliary (V1) nerve branch involvement — signalling high risk of severe corneal/ocular Herpes Zoster Ophthalmicus requiring immediate antiviral therapy and eye evaluation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It confirms harmless chickenpox allergy to soap",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It proves bacterial impetigo of the ear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It rules out any eye involvement completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
