@@ -1,0 +1,1836 @@
+{
+  "HIM-121": [
+    {
+      "text": "Which statement accurately distinguishes an EMR, an EHR, and a PHR in digital health?",
+      "rationale": "Electronic Medical Records digitize charts inside one facility, Electronic Health Records share longitudinal care records interoperably across providers, and Personal Health Records let patients view/track their own health info.",
+      "choices": [
+        {
+          "text": "All three are paper registers stored in basements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PHR is run strictly by the Ministry of Health; EMR is owned by patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "EMR is a digital chart within one single clinic/hospital, EHR integrates longitudinal records across multiple care settings, and PHR is managed directly by the patient",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "EHR only records ambulance fuel receipts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In health information security, what do the three letters of the CIA Triad stand for?",
+      "rationale": "Confidentiality protects data from unauthorized disclosure, Integrity ensures records stay accurate and unaltered without authorization, and Availability keeps systems accessible when clinicians need them for care.",
+      "choices": [
+        {
+          "text": "Confidentiality, Integrity, Availability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Control, Internet, Archives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coding, Indexing, Auditing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinical, Informatics, Access",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A hospital clerk accidentally overwrites a patient's blood group from O-negative to A-positive with no edit history recorded. Which CIA Triad property is directly violated?",
+      "rationale": "Data integrity guarantees clinical records remain trustworthy, accurate, and complete with full audit trails tracking every modification.",
+      "choices": [
+        {
+          "text": "Availability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scalability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Portability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Integrity",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a relational health database (such as PostgreSQL or SQL Server), how do a Primary Key and a Foreign Key work together?",
+      "rationale": "Linking tables via Primary/Foreign Keys (e.g., PatientID linking Patients to Encounters) eliminates redundant typing and preserves referential integrity across the database.",
+      "choices": [
+        {
+          "text": "Both keys must contain patient passwords",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A Primary Key uniquely identifies each record in its own table, while a Foreign Key links rows in a child table back to that unique record in the parent table",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Foreign Keys delete duplicate patient names automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relational tables cannot store dates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which clue BEST identifies a phishing email targeting hospital staff login credentials?",
+      "rationale": "Phishing leverages urgency, fear, and spoofed domains to steal usernames and passwords; always verify through official IT channels rather than clicking suspicious links.",
+      "choices": [
+        {
+          "text": "An expected monthly schedule sent from the official hospital domain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A printed memo pinned on the Records Unit board",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An urgent message threatening immediate account lockout with a misspelled sender domain asking you to enter your EHR password via a strange link",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A routine password-expiry notice told in person by the IT Officer",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What differentiates a Local Area Network (LAN) from a Wide Area Network (WAN) in Ghana's health system?",
+      "rationale": "Hospital wards link to the local EHR server over a campus LAN, while district reporting to national DHIMS2 servers travels over broader WAN/internet links.",
+      "choices": [
+        {
+          "text": "A LAN connects devices within one limited site (such as a hospital campus), whereas a WAN connects networks across distant districts, regions, or towns",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A LAN runs strictly over satellite dishes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A WAN works only inside one single desktop PC",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both terms mean USB flash drives",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which routine backup plan follows the standard 3-2-1 data protection rule for a facility's health records database?",
+      "rationale": "Separate media and off-site storage protect vital clinical records simultaneously against hardware failure, theft, fire, flooding, and ransomware.",
+      "choices": [
+        {
+          "text": "Saving 1 unencrypted copy onto the desktop recycle bin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copying data 3 times onto the same laptop hard drive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing 2 paper summaries once every 5 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping 3 total copies across 2 different storage media types, with at least 1 encrypted copy stored off-site (or immutable cloud)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does Multi-Factor Authentication (MFA/2FA) protect EHR accounts far better than a password alone?",
+      "rationale": "Stolen or phished passwords fail silently when an attacker lacks the second hardware or time-based token factor.",
+      "choices": [
+        {
+          "text": "It lets every nurse share one simple password",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It requires two independent verification factors (e.g., something you know like a password PLUS something you have like an authenticator OTP), blocking logins even if a password leaks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It turns off encryption so pages load faster",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces audit logs permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a primary operational trade-off of moving a district clinic from an on-premise local EHR server to a cloud-hosted EHR?",
+      "rationale": "Selecting cloud vs on-premise requires weighing local IT capacity, power/connectivity reliability, long-term cost, and national data-governance compliance.",
+      "choices": [
+        {
+          "text": "Cloud hosting reduces local server hardware/maintenance overhead and eases scaling, while increasing reliance on stable internet connectivity, ongoing subscription budgeting, and strict data-protection agreements",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cloud servers never require electricity anywhere in the world",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "On-premise servers cannot connect to keyboards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cloud hosting removes all confidentiality laws",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A data-entry form blocks typing '250' into the 'Patient Age (years)' field and presents standardized drop-down menus for sex and diagnosis. What informatics principle is this?",
+      "rationale": "Controlled drop-downs and range/type validation stop typos before they enter the database, cutting downstream cleaning hours dramatically.",
+      "choices": [
+        {
+          "text": "Hardware virtualization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Network sniffing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Point-of-entry data validation preventing impossible values and free-text inconsistencies",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Disk defragmentation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-111": [
+    {
+      "text": "In the classic Epidemiological Triad explaining infectious disease occurrence, which three core components interact continuously?",
+      "rationale": "Disease emerges when a susceptible host meets a capable causative agent under permissive environmental conditions — guiding prevention at whichever corner breaks transmission fastest.",
+      "choices": [
+        {
+          "text": "Budget, Transport, Politics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Agent, Host, and Environment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital, Pharmacy, and Laboratory",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Age, Salary, and Religion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During London's 1854 cholera outbreak, how did Dr John Snow demonstrate that water — not 'miasma' (bad air) — drove transmission?",
+      "rationale": "Snow's spatial mapping and natural-experiment comparison between water suppliers established modern field epidemiology long before Vibrio cholerae was visualized microscopically.",
+      "choices": [
+        {
+          "text": "He sprayed perfume inside every doorway",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "He burned all nearby bed sheets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "He issued antibiotics to healthy residents only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "He plotted cholera deaths on a street spot map clustering sharply around the Broad Street pump and compared water-company households",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does PRIMORDIAL prevention differ from PRIMARY prevention?",
+      "rationale": "Primordial targets upstream determinants before unhealthy habits even form; primary interrupts causal pathways before pathology begins.",
+      "choices": [
+        {
+          "text": "Primordial prevents the emergence of underlying social/environmental risk factors in the first place (e.g., urban bike lanes, school nutrition policy), while primary prevents disease onset in people already facing potential exposure (e.g., vaccination, condoms, ITNs)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Primordial applies only after severe stroke disability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary means hospital rehabilitation only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both mean intensive-care surgery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A district runs routine Pap/VIA cervical screening and malaria RDT testing for early case detection. Which level of prevention is screening?",
+      "rationale": "Screening detects asymptomatic or early-stage disease so timely intervention prevents severe complications, death, and onward spread.",
+      "choices": [
+        {
+          "text": "Primordial prevention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quaternary harm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secondary prevention (early detection and prompt treatment to halt progression)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tertiary rehabilitation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's 3rd Edition National Technical Guidelines for Integrated Disease Surveillance and Response (IDSR), within what timeframe must a health facility submit case-based information to the next level for an immediately reportable priority disease?",
+      "rationale": "Immediate 24-hour case-based reporting enables rapid verification, lab specimen transport, contact tracing, and outbreak containment before transmission spirals.",
+      "choices": [
+        {
+          "text": "Within 30 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Within 24 hours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only at year-end audit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Within 14 days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must clinics submit 'zero reporting' (explicitly writing 0) when zero cases of immediately reportable diseases occur during a reporting period?",
+      "rationale": "Blank cells hide whether a clinic actually monitored for cholera, AFP, or yellow fever; explicit zero reporting protects surveillance completeness and reliability.",
+      "choices": [
+        {
+          "text": "It confirms active surveillance occurred and no cases were detected, distinguishing verified absence from a missing/late facility report",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It deletes old outpatient folders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It doubles district malaria budgets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It stops laboratories from ordering reagents",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes Indicator-Based Surveillance (IBS) from Event-Based Surveillance (EBS) in Ghana's IDSR framework?",
+      "rationale": "Pairing routine structured IBS with agile signal-scanning EBS catches novel or unexpected health threats faster than facility registers alone.",
+      "choices": [
+        {
+          "text": "IBS uses WhatsApp rumours; EBS reads only annual censuses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both monitor only road-traffic accidents",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "EBS ignores community voices completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IBS collects structured routine data from health facilities using standard case definitions, whereas EBS captures unstructured ad-hoc signals (community alerts, media reports, unusual clusters) for rapid verification",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which epidemiological terms describe (1) a disease's habitual steady presence in a geographic area, (2) cases clearly exceeding expected baseline, and (3) multi-continent/worldwide spread?",
+      "rationale": "Endemic reflects predictable ongoing baseline burden (e.g., malaria in much of Ghana); epidemic flags excess above normal expectancy; pandemic denotes broad international/global spread.",
+      "choices": [
+        {
+          "text": "Pandemic, Endemic, Epidemic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sporadic, Pandemic, Latent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Endemic, Epidemic, Pandemic",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Epidemic, Eradication, Outbreak",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the precise public-health difference between Disease Elimination and Disease Eradication?",
+      "rationale": "Only smallpox has been permanently eradicated globally in humans; guinea worm (dracunculiasis) and polio are targeted for eradication, while malaria elimination targets specific low-burden regions/districts first.",
+      "choices": [
+        {
+          "text": "Both mean 10% fewer clinic visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elimination reduces local incidence/transmission to zero in a defined geographic area (requiring continued control), whereas eradication achieves permanent global reduction to zero (eliminating ongoing routine interventions)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eradication applies only inside one single town",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elimination stops all surveillance forever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'herd immunity' protect unvaccinated infants or severely immunocompromised patients in a community?",
+      "rationale": "High population immunity (threshold depends on R0 — higher for ultra-contagious measles than less-transmissible infections) shields vulnerable people who cannot safely receive live vaccines.",
+      "choices": [
+        {
+          "text": "Vaccines leak from skin to skin during handshakes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces clean drinking water completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "When a sufficiently high proportion of the population is immune, transmission chains stall, dramatically reducing the chance a susceptible person encounters an infected source",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates all genetic disorders",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-111": [
+    {
+      "text": "Which five action areas form the backbone of the 1986 Ottawa Charter for Health Promotion?",
+      "rationale": "The Ottawa Charter moved public health beyond hospital-only sick care toward comprehensive structural, environmental, community, and personal-empowerment action.",
+      "choices": [
+        {
+          "text": "Build healthy public policy, create supportive environments, strengthen community action, develop personal skills, and reorient health services",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Buy ambulances, build wards, train surgeons, print bills, and stock painkillers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screen, prescribe, admit, operate, and discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tax tobacco, close markets, lock schools, ban media, and limit clinics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the three foundational Health Promotion STRATEGIES named in the Ottawa Charter?",
+      "rationale": "Practitioners advocate for favourable political/economic conditions, enable people to reach their full health potential equitably, and mediate between conflicting interests across society.",
+      "choices": [
+        {
+          "text": "Inspect, Arrest, Fine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnose, Treat, Cure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Count, Report, Archive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Advocate, Enable, Mediate",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What major global milestone adopted in October 2018 renewed the 1978 Alma-Ata Declaration's commitment to Primary Health Care and cross-sector action for health?",
+      "rationale": "Adopted in Astana, Kazakhstan, the 2018 Declaration reaffirmed PHC as the cornerstone of Universal Health Coverage and committed leaders to bold political choices for health across all sectors.",
+      "choices": [
+        {
+          "text": "Geneva Lab Standards Treaty",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Declaration of Astana",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Kyoto Climate Accord",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bretton Woods Agreement",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the 'Health in All Policies' (HiAP) approach emphasized by the 2013 Helsinki Statement call on governments to do?",
+      "rationale": "Major health determinants sit outside clinics; HiAP embeds policy coherence and equity checks across every government sector.",
+      "choices": [
+        {
+          "text": "Transfer all roads and schools directly to hospital accountants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ban non-health ministries from publishing reports",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Systematically account for health and health-equity impacts when making decisions across transport, agriculture, housing, education, and finance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Limit public health exclusively to clinic nurses",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Health Belief Model (HBM), a woman understands cervical cancer is serious and fears she could get it, yet delays screening because of transport cost and embarrassment. Which construct explains her delay?",
+      "rationale": "Even high threat perception fails to trigger behaviour change if practical or psychological barriers outweigh perceived benefits — making removing barriers a top programme lever.",
+      "choices": [
+        {
+          "text": "Perceived barriers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Perceived susceptibility",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perceived severity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cues to action",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A smoker in the Transtheoretical Model (Stages of Change) says, 'I know smoking harms my lungs and I am thinking about trying to quit within the next 4 to 6 months, though I haven't picked a date yet.' Which stage is he in?",
+      "rationale": "Contemplation marks growing awareness and ambivalence with intent to act within roughly 6 months; empathetic pros/cons reflection works far better than rigid ultimatums.",
+      "choices": [
+        {
+          "text": "Precontemplation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preparation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maintenance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contemplation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which stage of the Transtheoretical Model describes a client who plans to start exercising within the next 30 days and just bought walking shoes?",
+      "rationale": "Preparation bridges thought and action (intent within ~1 month plus initial concrete steps), making practical goal-setting and barrier-planning ideal.",
+      "choices": [
+        {
+          "text": "Precontemplation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preparation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Termination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relapse",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the WHO define 'Social Determinants of Health'?",
+      "rationale": "Education, clean water, safe housing, income security, gender equity, and social support drive far more population health inequity than acute clinical services alone.",
+      "choices": [
+        {
+          "text": "Purely inherited blood-group chromosomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital bed counts inside capital cities only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The non-medical conditions in which people are born, grow, live, work, and age — shaped by broader forces of money, power, policy, and resources",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Average temperature inside a clinic fridge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Dahlgren-Whitehead 'rainbow' model of health determinants, which layer sits at the innermost core surrounded outward by lifestyle, social networks, living/working conditions, and broader society?",
+      "rationale": "The concentric arches illustrate how fixed biological traits interact outward with individual behaviours, community support, structural conditions, and macro-level socioeconomic policies.",
+      "choices": [
+        {
+          "text": "Age, sex, and constitutional/genetic factors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "International trade agreements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Municipal waste policies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neighbourhood grocery pricing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statement distinguishes 'Health Education' from the broader umbrella of 'Health Promotion'?",
+      "rationale": "Education alone struggles when healthy water, safe roads, or affordable nutritious foods are unavailable; promotion aligns individual capacity with enabling environments.",
+      "choices": [
+        {
+          "text": "Health education passes laws; health promotion only prints flyers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both words mean distributing free malaria tablets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Health education applies strictly to doctors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Health education builds knowledge, attitudes, and skills for voluntary behaviour change, while health promotion combines education WITH supportive policies, environments, equity, and organizational shifts",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-112": [
+    {
+      "text": "A balanced Ghanaian snack supplies 50 g of carbohydrate, 20 g of protein, and 10 g of fat (0 g alcohol). Using Atwater conversion factors, how much total energy does it provide?",
+      "rationale": "Atwater factors: Carbohydrate = 4 kcal/g (50×4 = 200), Protein = 4 kcal/g (20×4 = 80), Fat = 9 kcal/g (10×9 = 90). Total = 200 + 80 + 90 = 370 kcal. (Alcohol = 7 kcal/g.)",
+      "choices": [
+        {
+          "text": "290 kcal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "370 kcal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "410 kcal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "520 kcal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Per the WHO Healthy Diet fact sheet (updated January 2026), what daily target for fruits and vegetables (excluding starchy roots like cassava/yam/potatoes) and naturally occurring dietary fibre applies to everyone older than 10 years?",
+      "rationale": "Meeting 400 g/day of diverse fruits/vegetables and 25 g/day of naturally occurring fibre lowers risks of NCDs including cardiovascular disease, diabetes, and colorectal cancer.",
+      "choices": [
+        {
+          "text": "At least 100 g fruits/veg and 5 g fibre",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At least 200 g fruits/veg and 10 g fibre",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At least 400 g (five portions) fruits/veg and at least 25 g naturally occurring dietary fibre",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "At least 1,500 g fruits/veg and 80 g fibre",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is WHO's recommended limit on 'free sugars' (added sugars plus sugars naturally present in honey, syrups, and fruit juices) for optimal health?",
+      "rationale": "On a 2,000 kcal adult diet, 10% is ~50 g (12 level teaspoons) and 5% is ~25 g (6 level teaspoons). WHO specifically advises against using non-sugar sweeteners merely to cut sugar.",
+      "choices": [
+        {
+          "text": "Less than 10% of total daily energy intake (with less than 5% for additional benefits), achieved without replacing them with non-sugar sweeteners",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Less than 35% of total daily energy intake",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero grams of whole fruit allowed ever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replace all free sugars with aspartame or sucralose daily",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which set correctly matches current WHO adult guidelines for fats and salt/sodium?",
+      "rationale": "Keeping iodized salt below 5 g/day (~1 teaspoon) and replacing saturated/trans fats with unsaturated plant/fish fats prevents hypertension, stroke, and coronary heart disease.",
+      "choices": [
+        {
+          "text": "Total fat <60%, saturated <25%, salt <15 g/day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total fat <10%, trans fat <10%, salt <10 g/day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total fat unlimited, saturated <20%, sodium <5 g/day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total fat 30% or less of energy, saturated <10%, trans fat <1%, and salt <5 g/day (<2 g/day sodium)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which group of vitamins are FAT-soluble (requiring dietary fat for absorption and stored substantially in liver/adipose tissue)?",
+      "rationale": "Because fat-soluble vitamins (A, D, E, K) store inside the body rather than excreting rapidly in urine like B-complex and C, chronic excessive supplementation can accumulate to toxic levels.",
+      "choices": [
+        {
+          "text": "Vitamins B1, B2, B6, and C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamins A, D, E, and K",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Folate, B12, niacin, and biotin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin C and potassium only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines an 'essential amino acid' in human protein nutrition?",
+      "rationale": "Nine amino acids are indispensable/essential in the human diet; animal-source proteins and well-combined plant sources (e.g., maize/rice paired with beans/groundnuts) supply complete profiles.",
+      "choices": [
+        {
+          "text": "An amino acid found exclusively inside leafy vegetables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An amino acid that provides 9 kcal per gram",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An amino acid the human body cannot synthesize in adequate amounts on its own and must obtain directly from food",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Any synthetic food flavouring",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Dietary Reference Intakes (DRIs), how does the Estimated Average Requirement (EAR) compare with the Recommended Dietary Allowance (RDA) and Tolerable Upper Intake Level (UL)?",
+      "rationale": "EAR assesses group inadequacy in population surveys; RDA guides individual healthy intake targets; UL warns against excessive dosing from supplements/fortificants.",
+      "choices": [
+        {
+          "text": "EAR meets ~50% of healthy individuals' needs; RDA meets ~97-98%; UL is the highest daily level unlikely to pose adverse health risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "EAR is the toxic poison threshold; UL is the starvation line",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RDA meets only 10% of adults",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All three numbers are identical",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An adult weighs 72 kg and stands 1.80 m tall. What is their Body Mass Index (BMI) and WHO adult classification?",
+      "rationale": "BMI = weight (kg) / height (m)² = 72 / (1.80 × 1.80) = 72 / 3.24 = 22.2 kg/m², falling cleanly within the standard 18.5–24.9 kg/m² healthy adult range.",
+      "choices": [
+        {
+          "text": "18.0 kg/m² (Underweight)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "26.5 kg/m² (Overweight)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "31.0 kg/m² (Obese)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "22.2 kg/m² (Normal/Healthy weight range)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does soluble dietary fibre (found in oats, beans, fruits) complement insoluble fibre (whole wheat bran, vegetable skins)?",
+      "rationale": "Whole minimally processed plant diets supply both fibre types naturally, supporting glycaemic stability, lipid health, microbiome balance, and gut regularity.",
+      "choices": [
+        {
+          "text": "Soluble fibre raises blood sugar steeply",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Soluble fibre forms a viscous gel that slows glucose absorption and lowers LDL cholesterol, whereas insoluble fibre adds stool bulk and speeds bowel transit preventing constipation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Insoluble fibre dissolves completely in boiling water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both provide 9 kcal/g",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does WHO recommend INCREASING dietary potassium (e.g., from fresh fruits, beans, vegetables) alongside lowering sodium?",
+      "rationale": "Pairing lower salt intake with potassium-rich whole foods creates stronger population reductions in hypertension and stroke risk.",
+      "choices": [
+        {
+          "text": "Potassium blocks calcium in bones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Potassium instantly cures malaria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Potassium helps mitigate the blood-pressure-raising effects of elevated sodium intake",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Potassium replaces drinking water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-112": [
+    {
+      "text": "What fundamental shift defines the WHO Laboratory Biosafety Manual, 4th Edition (LBM4, 2020) compared with older rigid checklist editions?",
+      "rationale": "LBM4 evaluates the specific agent, procedure, aerosol likelihood, staff competence, and local context to pick proportionate, sustainable controls — improving safety without unaffordable over-engineering.",
+      "choices": [
+        {
+          "text": "Eliminating biosafety training completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing food and drinks beside centrifuges",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Moving to an evidence- and risk-based approach centred on formal risk assessment rather than prescriptive one-size-fits-all BSL checklists alone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Banning all diagnostic laboratories in Africa",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's National Guidelines for Health Care Waste Management (2021), which waste types go into RED containers/bags?",
+      "rationale": "Proper colour-coded segregation at the point of generation keeps highly infectious and pathological materials isolated safely from general municipal waste, protecting waste handlers and communities.",
+      "choices": [
+        {
+          "text": "Pathological waste and highly infectious waste",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clean dry office printing paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Broken plastic office chairs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unopened mineral water bottles",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the FIRST universal safety rule immediately after drawing blood with a disposable needle and syringe?",
+      "rationale": "Two-handed needle recapping is the classic cause of avoidable occupational needle-stick injuries exposing staff to HIV, HBV, and HCV.",
+      "choices": [
+        {
+          "text": "Bend the needle cleanly against the table edge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recap the needle slowly using both hands",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drop it loosely into the general hallway bin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Do NOT recap used needles; discard immediately into a puncture-resistant, leak-proof sharps safety box (sealed/replaced around 3/4 full)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the classic Hierarchy of Controls for laboratory biosafety, which order goes from MOST effective to LEAST effective protection?",
+      "rationale": "Removing or substituting the hazard beats relying solely on human memory or PPE; PPE serves as the essential final layer protecting against residual risk.",
+      "choices": [
+        {
+          "text": "PPE -> Administrative rules -> Engineering -> Elimination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elimination/Substitution -> Engineering controls (e.g., BSCs) -> Administrative controls (SOPs/training) -> Personal Protective Equipment (PPE)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Warning posters only -> Open windows -> Lab coats",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All four protect equally",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a Class II Biological Safety Cabinet (BSC) differ from a simple clean-bench horizontal laminar flow hood?",
+      "rationale": "Never manipulate infectious clinical samples inside a horizontal laminar flow hood; only properly certified Class II (or Class III) BSCs contain hazardous aerosols safely.",
+      "choices": [
+        {
+          "text": "Horizontal clean benches protect the worker better against TB",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both vent aerosols straight into the worker's face",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A Class II BSC protects PERSONNEL, PRODUCT/SPECIMEN, AND the ENVIRONMENT using inward airflow plus HEPA filtration — whereas horizontal laminar hoods blow air toward the user and offer zero worker protection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Class II BSCs do not require periodic certification",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which standard steam autoclave cycle validates routine moist-heat sterilization of small laboratory media/waste loads (checked periodically with Geobacillus stearothermophilus biological spore indicators)?",
+      "rationale": "Pressurized saturated steam at 121 °C penetrates microbes efficiently and kills even heat-resistant bacterial endospores when loaded properly without over-packing.",
+      "choices": [
+        {
+          "text": "121 °C at 15 psi for at least 15 minutes (holding time once core reaches temperature)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "60 °C dry oven for 5 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100 °C open boiling pot for 3 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "−20 °C freezer overnight",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A reagent bottle splashes dilute sodium hydroxide (alkali) directly into a lab student's eyes. What is the FIRST immediate action?",
+      "rationale": "Immediate continuous irrigation dilutes and clears corrosive alkali fast — delaying even 1–2 minutes markedly increases risk of permanent corneal scarring.",
+      "choices": [
+        {
+          "text": "Apply eye ointment and drive home",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rub both eyes vigorously with a dry cotton swab",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait for the lab supervisor to read a textbook first",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flush the eyes immediately at the eyewash station with copious clean running water for at least 15 minutes while holding eyelids open, then seek urgent medical review",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which everyday habit represents a mandatory Good Microbiological Practice and Procedure (GMPP) rule inside every clinical laboratory?",
+      "rationale": "Consistent GMPP breaks accidental hand-to-mouth/fomite transmission routes responsible for most common laboratory-acquired infections.",
+      "choices": [
+        {
+          "text": "Storing packed lunches inside the blood-bank fridge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Never eating, drinking, applying cosmetics, chewing gum, handling personal phones carelessly, or mouth-pipetting inside laboratory work areas",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tasting unknown white powders to check saltiness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wearing blood-stained lab coats into the cafeteria",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A glass blood tube shatters inside a spinning benchtop centrifuge, making a loud crash. What is the safest immediate response?",
+      "rationale": "Opening a broken centrifuge immediately launches invisible infectious aerosols directly into your breathing zone. Waiting lets droplets settle before controlled disinfection.",
+      "choices": [
+        {
+          "text": "Pop the lid open immediately and scoop glass out with bare hands",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Turn up the speed to dry the puddle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Switch off the power, keep the lid CLOSED for ~30 minutes so hazardous aerosols settle inside, then don PPE (gloves, gown, eye/respiratory protection) and clean carefully using forceps (never bare fingers) and validated disinfectant",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blow inside with a fan",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When doffing (removing) contaminated laboratory PPE after processing specimens, what principle prevents self-contamination?",
+      "rationale": "The highest exposure risk during PPE use occurs during careless removal; disciplined slow doffing plus immediate hand hygiene closes the loop.",
+      "choices": [
+        {
+          "text": "Remove the most-contaminated items carefully without touching their outer surfaces, peel gloves inside-out safely into biohazard waste, and finish immediately with thorough handwashing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pull gloves off with your teeth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Remove your gown first and touch your eyes before washing hands",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Store soiled disposable gloves in your pocket for tomorrow",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-111": [
+    {
+      "text": "Which approach defines the Biopsychosocial Model of mental health and illness (George Engel)?",
+      "rationale": "Holistic assessment protects clinicians from narrow tunnel vision — combining biomedical care with psychotherapy and social/family support.",
+      "choices": [
+        {
+          "text": "Mental disorders stem solely from evil spirits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Health and illness arise from continuous interaction among biological factors (genetics, brain chemistry), psychological factors (thoughts, coping, trauma), and social factors (family, poverty, stigma, culture)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Psychology completely ignores biology",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only medication matters in recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Erik Erikson's psychosocial development stages, what is the core developmental task of infancy (birth to ~1 year)?",
+      "rationale": "Consistent, responsive caregiving teaches an infant the world is fundamentally safe and predictable, laying emotional foundations for future relationships.",
+      "choices": [
+        {
+          "text": "Industry vs Inferiority",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ego Integrity vs Despair",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Generativity vs Stagnation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trust vs Mistrust",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Erikson psychosocial crisis characterizes adolescence (~12–18 years)?",
+      "rationale": "Adolescents explore personal values, career goals, belonging, and self-definition — supportive guidance without harsh shaming builds resilient identity.",
+      "choices": [
+        {
+          "text": "Identity vs Role Confusion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Autonomy vs Shame and Doubt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Initiative vs Guilt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intimacy vs Isolation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to Jean Piaget's stages of cognitive development, which hallmark defines the Preoperational stage (~2–7 years)?",
+      "rationale": "Understanding egocentrism helps health workers communicate calmly with young children — explaining procedures simply and concretely without expecting adult reasoning.",
+      "choices": [
+        {
+          "text": "Hypothetical-deductive scientific algebra",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pure newborn sucking reflexes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid symbolic play and language growth paired with egocentrism and difficulty grasping conservation (e.g., pouring juice into a taller thin glass seems like 'more')",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Full mastery of abstract ethics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During which Piaget stage (~7–11 years) do school-age children master conservation, classification, and logical reasoning about tangible real-world objects?",
+      "rationale": "Concrete operational thinkers understand reversibility and physical logic clearly (ideal for visual medical teaching aids), while abstract 'what-if' reasoning matures later in Formal Operational stage.",
+      "choices": [
+        {
+          "text": "Sensorimotor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Concrete Operational",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Preoperational",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Infantile Reflex",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Classical Conditioning (Pavlov) differ from Operant Conditioning (Skinner)?",
+      "rationale": "Recognizing classical pairing explains phobias and anticipatory nausea; operant principles guide therapeutic habit-building, token economies, and classroom behaviour.",
+      "choices": [
+        {
+          "text": "Classical conditioning links two stimuli to trigger an automatic/involuntary response (e.g., needle sight triggering nausea/anxiety), whereas operant conditioning shapes voluntary behaviours through consequences (reinforcement/punishment)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Operant conditioning involves only dogs and bells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Classical conditioning uses cash rewards after exams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both are identical terms",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which example accurately illustrates NEGATIVE REINFORCEMENT (NOT punishment)?",
+      "rationale": "Key rule: 'Reinforcement' ALWAYS INCREASES behaviour; 'Negative' simply means REMOVING an unpleasant stimulus (not something 'bad'). Punishment decreases behaviour.",
+      "choices": [
+        {
+          "text": "Taking away a child's phone for 1 week after shouting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving a student GHS 20 for passing an exam",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adding extra chores for arriving late",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Putting on a seatbelt to make the annoying car alarm beep stop — thereby INCREASING seatbelt-wearing behaviour",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "After receiving an unfair public scolding from a senior manager at work, a clerk comes home and yells angrily at his innocent younger sibling. Which ego defence mechanism is this?",
+      "rationale": "Displacement redirects intense emotion away from a risky original target (the boss) toward a safer substitute target (the sibling/family).",
+      "choices": [
+        {
+          "text": "Sublimation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rationalization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Displacement",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Projection",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A grieving young woman channels deep emotional pain into composing music and volunteering to mentor orphaned youth. Which mature defence mechanism is this?",
+      "rationale": "Mature defences (like sublimation, humour, altruism, suppression) transform distressing impulses into constructive, adaptive, socially valued actions.",
+      "choices": [
+        {
+          "text": "Denial",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sublimation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Regression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reaction formation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Bowlby and Ainsworth's attachment research, how does a SECURELY attached toddler respond in the Strange Situation?",
+      "rationale": "Secure early attachment nurtures emotional regulation, self-worth, and trust — though later supportive relationships can always help build resilience too.",
+      "choices": [
+        {
+          "text": "Uses the caregiver as a safe base to explore playfully, shows distress when separated, and settles quickly with comfort upon reunion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shows zero emotion whether caregiver leaves or returns",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Freezes in terror beside the caregiver",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Attacks the caregiver violently every morning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-121": [
+    {
+      "text": "Following the Calgary-Cambridge clinical interviewing guide, how should a clinician sequence questions when opening the History of Presenting Complaint (HPC)?",
+      "rationale": "Open-to-closed funneling uncovers the patient's real priorities and crucial diagnostic clues early without prematurely locking onto the wrong hypothesis.",
+      "choices": [
+        {
+          "text": "Read 25 rapid-fire yes/no checklists silently from a clipboard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Interrupt the patient within 10 seconds to save time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Start with broad open-ended questions inviting the patient's own uninterrupted story ('Tell me what brought you in today'), then funnel into focused closed questions to clarify specifics",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skip asking the patient's main complaint and go straight to X-ray",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the BEST bedside technique for measuring a patient's resting respiratory rate accurately?",
+      "rationale": "People involuntarily speed up or slow down breathing when watched; counting silently right after radial pulse yields a true physiological rate (count a full 60 seconds if irregular).",
+      "choices": [
+        {
+          "text": "Count discreetly for 30–60 seconds while continuing to hold the wrist after finishing the radial pulse so the patient does not consciously alter their breathing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Announce loudly 'Hold still, I am counting your breaths!'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guess '16' without looking at the chest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Count while the patient answers complex medical questions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which blood-pressure drop defines ORTHOSTATIC (postural) hypotension when shifting a patient from supine/lying to standing within 3 minutes?",
+      "rationale": "Orthostatic hypotension flags volume depletion, acute blood loss, autonomic neuropathy, or antihypertensive/sedative effects — raising fainting and fall risk.",
+      "choices": [
+        {
+          "text": "Systolic drop >= 5 mmHg only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diastolic rise >= 20 mmHg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Any pulse rate of 78 bpm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Systolic BP drop >= 20 mmHg OR Diastolic BP drop >= 10 mmHg within 3 minutes of standing",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which major pulse-oximetry (SpO2) pitfall can produce a DANGEROUSLY reassuring falsely NORMAL oxygen saturation reading?",
+      "rationale": "Standard SpO2 probes cannot distinguish COHb (or methaemoglobin) accurately; also watch for poor peripheral perfusion, motion artefact, dark nail polish, and skin-pigment bias when evaluating hypoxia.",
+      "choices": [
+        {
+          "text": "Applying the probe to a warm dry index finger",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carbon monoxide poisoning (carboxyhaemoglobin absorbs light similarly to oxyhaemoglobin, fooling standard two-wavelength pulse oximeters)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measuring room air at sea level",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Resting quietly in bed",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the structured clinical handover mnemonic ISBAR, what does each letter represent?",
+      "rationale": "ISBAR standardizes crisp high-reliability communication between clinicians during shift changes, ward rounds, and emergency referrals so critical red flags aren't buried.",
+      "choices": [
+        {
+          "text": "Inspect, Score, Bandage, Admit, Rest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Infection, Sepsis, Blood, Airway, Recovery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identify, Situation, Background, Assessment, Recommendation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Interview, Summarize, Bill, Archive, Refer",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ranges represent classic normal resting vital signs for a healthy awake adult?",
+      "rationale": "Spotting early shifts outside normal adult baselines (like subtle tachypnoea RR >20–22/min — often the earliest vital sign warning of sepsis!) saves lives.",
+      "choices": [
+        {
+          "text": "HR 60–100/min, RR 12–20/min, SpO2 95–100%, Core/Oral temp ~36.5–37.5 °C",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "HR 30–45/min, RR 30–40/min, SpO2 80–85%, Temp 39.0 °C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HR 110–140/min, RR 6–8/min, Temp 34.5 °C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HR 50–60/min, RR 24–32/min, SpO2 88–90%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do standard oral, axillary, and rectal temperatures typically compare in the same patient?",
+      "rationale": "Always document the measurement route beside the figure (e.g., 37.8 °C oral vs axillary) so trending over shifts remains clinically valid.",
+      "choices": [
+        {
+          "text": "Axillary is highest (+1.0 °C above rectal)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All three always match to 0.0 °C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral reads 2.0 °C higher than rectal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rectal/core typically reads ~0.3–0.6 °C higher than oral, while axillary reads ~0.3–0.6 °C lower than oral",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In patient-centred history-taking, what do the letters of the 'ICE' mnemonic prompt you to ask?",
+      "rationale": "Eliciting ICE quickly reveals hidden fears (e.g., fearing cancer behind a mild cough) or unrealistic demands (e.g., requesting antibiotics for a cold), improving adherence and trust.",
+      "choices": [
+        {
+          "text": "Insulin, Creatinine, Electrolytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ideas (what the patient thinks is causing it), Concerns (what worries them most), and Expectations (what they hope from the visit)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Injury, Circulation, Exposure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inspection, Compression, Elevation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On radial pulse palpation, what does a rapid, weak, 'thready' pulse (low volume/amplitude) classically suggest?",
+      "rationale": "Always document rate, rhythm (regular vs irregularly irregular), AND volume/character — a thready fast pulse signals impending haemodynamic collapse even before BP drops sharply.",
+      "choices": [
+        {
+          "text": "Athletes relaxing after sleep",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple uncomplicated ear wax",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduced stroke volume — such as hypovolaemia, acute haemorrhage, dehydration, or early shock requiring urgent reassessment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normal high-fibre breakfast",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is brief, calm, non-judgmental silence often an effective interviewing skill during clinical history-taking?",
+      "rationale": "Patients frequently mention their real primary worry only when they feel unhurried and genuinely heard.",
+      "choices": [
+        {
+          "text": "It gives anxious or tearful patients space to collect their thoughts and volunteer sensitive concerns (such as low mood, HIV fears, or intimate partner violence) that rushed questions bury",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It lets the clinician memorize phone messages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It forces patients to leave the room quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces documenting allergies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
