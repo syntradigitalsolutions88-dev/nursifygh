@@ -1,0 +1,1836 @@
+{
+  "HIM-222": [
+    {
+      "text": "In Ghana's digital health architecture, how does the functional role of DHIMS2 differ from a facility Electronic Health Record (EHR) system such as LHIMS?",
+      "rationale": "Point-of-care EHRs record individual demographics, notes, labs, and prescriptions per visit, while DHIMS2 (built on DHIS2) aggregates monthly/periodic indicator data for surveillance, planning, and policy reporting.",
+      "choices": [
+        {
+          "text": "DHIMS2 replaces every hospital lab machine directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "EHR systems manage individual patient-level clinical care and encounters at the point of service, whereas DHIMS2 aggregates summary routine health indicators across facilities for district, regional, and national monitoring",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both store only staff payroll files",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "LHIMS is restricted solely to private pharmacies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a temporary nationwide or facility EHR/DHIMS outage, what is the FIRST operational continuity rule for a Records Unit?",
+      "rationale": "Health service delivery cannot halt during IT disruptions. Structured downtime SOPs preserve continuity of care, legal medicolegal logging, and accurate back-entry reconciliation after restoration.",
+      "choices": [
+        {
+          "text": "Stop registering sick patients until servers return",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Switch seamlessly to standardized downtime paper registers/tally sheets, protect confidentiality, and enter/reconcile queued records accurately with zero duplicates once systems recover",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delete prior month backups to free memory",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask patients to write their own diagnoses on scraps of paper",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a DHIMS2 hierarchy, what is the function of an 'Organisation Unit' (Org Unit)?",
+      "rationale": "Org Units anchor every data element to a specific facility and administrative tier, enabling instant aggregation from CHPS compounds up to regional and national dashboards.",
+      "choices": [
+        {
+          "text": "Setting password expiration lengths",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Representing the geographic or administrative reporting structure (National → Region → District → Sub-district → Facility/CHPS) so indicators roll up cleanly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypting X-ray images automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting duplicate patient folders",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'interoperability' (using shared standards like HL7 FHIR, ICD-10/ICD-11, and unique patient identifiers) matter when connecting facility EHRs to national reporting platforms or NHIS claims?",
+      "rationale": "Interoperable standards ensure systems agree on both structure and meaning of clinical records so patients can transfer seamlessly and monthly reports compile reliably.",
+      "choices": [
+        {
+          "text": "It lets every hospital invent private disease codes nobody else reads",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It allows accurate, automated, standardized data exchange without manual re-keying, sharply reducing transcription errors and claims delays",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It slows down internet speeds deliberately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It removes the need for data-protection laws",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Data Protection Act, 2012 (Act 843), which practice is essential when exporting an Excel/CSV patient line list from an EHR for academic or quality-audit analysis?",
+      "rationale": "Health records constitute sensitive personal data requiring lawful processing, data minimization, encryption, and strict access controls to safeguard patient dignity and prevent legal breaches.",
+      "choices": [
+        {
+          "text": "Emailing full unencrypted names, phone numbers, and HIV status to a public WhatsApp group",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "De-identifying/anonymizing personal identifiers, restricting access on a need-to-know basis, password-protecting/encrypting files, and storing data securely",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Uploading the raw CSV publicly on social media for feedback",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing spare copies as scrap notepaper",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reconciling clinical patient records after migrating data from one EHR platform to a replacement system, which check catches silent missing encounters or corrupted totals?",
+      "rationale": "Post-migration reconciliation verifies both completeness (every folder/visit moved) and fidelity (diagnoses, labs, and claims figures match accurately) before legacy systems are retired.",
+      "choices": [
+        {
+          "text": "Checking solely that the login screen logo looks sharp",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Comparing record counts, date-range totals, demographic completeness, and sampled individual charts side-by-side between legacy and target databases before declaring migration complete",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming zero errors if the server boots once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting the legacy archive immediately before verification",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In DHIMS2 data-entry terminology, what distinguishes a 'Data Element' from an 'Indicator'?",
+      "rationale": "Separating raw entered data elements from formula-driven indicators prevents users from overwriting calculated rates and ensures uniform denominator definitions nationwide.",
+      "choices": [
+        {
+          "text": "Data elements are always percentages; indicators are raw tally numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A Data Element captures raw entered counts (e.g., 'Number of OPD malaria cases'); an Indicator applies a calculated formula combining numerator and denominator (e.g., positivity rate or incidence per 1,000)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Indicators cannot be charted on dashboards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Data elements never belong to datasets",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of a Master Patient Index (MPI) inside a hospital EHR?",
+      "rationale": "A clean MPI stops the same patient from accumulating three separate folders under slightly different spellings — avoiding missed drug allergies, double billing, and distorted visit counts.",
+      "choices": [
+        {
+          "text": "Tracking hospital ambulance fuel usage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maintaining one single unique authoritative identifier per patient across all clinics and visits so duplicate folders do not fragment clinical history",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sorting staff overtime lists",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Generating random exam numbers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must role-based access control (RBAC) be enforced in hospital EHR software rather than sharing one unit-wide password?",
+      "rationale": "Shared logins destroy accountability and hide unauthorized snooping or fraudulent record alterations; RBAC preserves confidentiality and medico-legal traceability.",
+      "choices": [
+        {
+          "text": "Shared passwords consume too much RAM",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individual accounts + RBAC restrict staff to the minimum data needed for their role AND create legally defensible audit logs proving who viewed, entered, or edited each chart",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Auditors ignore logs completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RBAC allows patients to prescribe their own drugs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the safest routine rule for backing up a facility's local EHR/reporting database against ransomware, hardware failure, or fire?",
+      "rationale": "An untested backup is not a backup. Off-site encrypted/immutable copies ensure rapid recovery even if local computers are stolen, flooded, or hit by ransomware.",
+      "choices": [
+        {
+          "text": "Save one copy on the same laptop desktop folder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Follow the 3-2-1 backup principle: 3 copies of data, on 2 different storage media, with at least 1 encrypted off-site/immutable copy — and test restoration regularly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Copy files onto an unlocked USB left on the reception desk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait until the hard drive clicks loudly before backing up",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-222": [
+    {
+      "text": "Under the current official Ghana Health Service Childhood Immunisation Schedule, which vaccines are scheduled at 14 weeks of age?",
+      "rationale": "GHS schedules the third doses of Pentavalent, OPV, PCV, and Rotavirus alongside IPV 1 at 14 weeks to build primary infant protection across diphtheria, pertussis, tetanus, HepB, Hib, polio, pneumococcus, and rotavirus.",
+      "choices": [
+        {
+          "text": "BCG, OPV0, and Yellow Fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DPT-HepB-Hib 3, OPV 3, PCV 3, Rota 3, and IPV 1",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measles-Rubella 2 and Men A only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HPV and Vitamin A 200,000 IU",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At which ages does the current Ghana Health Service EPI schedule administer the 4-dose malaria vaccine series (left thigh IM)?",
+      "rationale": "Ghana's schedule lists Malaria Vaccine doses 1–4 at 6, 7, 9, and 18 months (with IPV 2 given at 7 months and MR1/Yellow Fever at 9 months, MR2/Men A at 18 months).",
+      "choices": [
+        {
+          "text": "Birth, 6 weeks, 10 weeks, and 14 weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6 months, 7 months, 9 months, and 18 months",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "9 months, 12 months, 24 months, and 5 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "18 months, 3 years, 5 years, and 9 years",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Per WHO guidance (updated December 2026) on the RTS,S/AS01E and R21/Matrix-M malaria vaccines, what is the standard schedule structure?",
+      "rationale": "WHO recommends both RTS,S and R21 as complementary tools alongside ITNs, chemoprevention, and case management in moderate-to-high transmission areas.",
+      "choices": [
+        {
+          "text": "A single lifetime dose at birth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4-dose schedule starting from around 5 months of age (minimum 4 weeks between doses; 4th dose given 6–18 months after dose 3; optional 5th dose considered in highly seasonal areas)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Daily oral drops for 30 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2 doses given only to adults over 50",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's routine EPI and nationwide school-based HPV vaccination programme, which group is targeted for FREE HPV vaccination, and what is the vaccine's action?",
+      "rationale": "HPV vaccination before sexual debut gives robust protection against high-risk oncogenic HPV types. In Ghana, it is free for eligible girls via schools, clinics, and community points.",
+      "choices": [
+        {
+          "text": "Boys aged 20–30 years; cures existing cervical cancer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Girls aged 9–14 years (0.5 mL IM, right upper arm at age 9 in routine schedule); purely preventive against future persistent HPV infection and cervical cancer — does not treat existing infection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Infants at 6 weeks; prevents measles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pregnant women only; treats malaria",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which temperature range is standard for storing MOST routine EPI vaccines (including Pentavalent, PCV, HPV, IPV, and Hepatitis B) inside a facility ILR refrigerator?",
+      "rationale": "Routine vaccines must remain strictly between +2°C and +8°C at health-facility level. Never allow freeze-sensitive vaccines (e.g., Penta, PCV, HepB, IPV, Td, HPV) to freeze, as freezing permanently destroys potency.",
+      "choices": [
+        {
+          "text": "−20°C to −15°C frozen solid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "+2°C to +8°C",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "+15°C to +25°C room temperature",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "+37°C incubator",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "You inspect a routine vaccine vial whose Vaccine Vial Monitor (VVM) inner square has become the SAME colour as (or DARKER than) the outer circle, even though the expiry date is 6 months away. What MUST you do?",
+      "rationale": "VVMs track cumulative heat damage over time; once the inner square matches or exceeds the outer ring, the vial is compromised regardless of the printed expiry date.",
+      "choices": [
+        {
+          "text": "Use it immediately during today's clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DO NOT use it — discard immediately following SOP because cumulative heat exposure has degraded potency (reach/passed discard point)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Place it in the freezer overnight to reset the square",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give double the volume to compensate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the WHO 'Shake Test' verify suspected freeze damage in aluminium-adjuvanted vaccines (e.g., Td, Pentavalent, HepB) compared with a deliberately frozen control vial?",
+      "rationale": "Freezing breaks the aluminium-salt emulsion, causing irreversible clumping and fast sedimentation; suspicious lots must be discarded if they settle at or faster than the frozen control.",
+      "choices": [
+        {
+          "text": "Freeze-damaged vials stay cloudy forever while healthy vials clear instantly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "After vigorous shaking and resting on a flat surface, a healthy (never-frozen) vial settles slowly leaving a cloudy/uniform suspension, while a freeze-damaged vial sediments rapidly leaving a clear liquid layer above granular clumps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shake test works accurately on oral polio drops",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boil both vials to check colour",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under WHO's Multi-Dose Vial Policy (MDVP), what is the key difference between opened multi-dose vials of RECONSTITUTED lyophilized live vaccines (BCG, Measles-Rubella, Yellow Fever) versus liquid preserved vials (e.g., OPV, Td)?",
+      "rationale": "Without preservatives, reconstituted live-attenuated vaccines risk rapid bacterial contamination (e.g., fatal toxic shock syndrome with measles vaccine) after 6 hours.",
+      "choices": [
+        {
+          "text": "Both may be kept open for 6 months without cold chain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reconstituted BCG, MR, and Yellow Fever vials contain NO preservative and must be discarded at the end of the session OR within 6 hours of reconstitution (whichever comes first); eligible preserved liquid vials may be kept up to 28 days under strict +2–8°C, aseptic, intact VVM, and unexpired conditions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "BCG can be reused for 30 days once opened",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "OPV must be discarded 5 minutes after opening",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Inside a domestic-style top-loading vaccine carrier or ILR, where do 'freeze-sensitive' vaccines sit relative to conditioned ice packs or evaporator walls?",
+      "rationale": "Direct contact with solid −20°C ice packs is a leading cause of inadvertent freezing of PCV, Penta, IPV, and Td during outreach clinics. Conditioning packs protects potency.",
+      "choices": [
+        {
+          "text": "Directly pressed against bare hard-frozen −20°C ice packs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Never touching bare frozen ice packs directly; condition ice packs until they rattle/melt slightly (0°C) with a barrier/basket preventing contact freezing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sitting outdoors on top of the lid in the sun",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wrapped in electric heating pads",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which adverse event following immunization (AEFI) in Ghana can be reported immediately by health workers or parents through FDA Ghana's Med Safety App or ADR hotline/online portal?",
+      "rationale": "Prompt AEFI reporting (via Med Safety App, adr.fdaghana.gov.gh, or FDA ADR forms/hotlines) protects public safety, detects programme/cold-chain errors early, and sustains vaccine confidence.",
+      "choices": [
+        {
+          "text": "Only broken fridge handles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Any untoward medical occurrence following vaccination (serious or unexpected reactions such as anaphylaxis, high fever, persistent crying, abscess, or hospitalization) — even before causality is proven",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only deaths occurring 10 years later",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal clinic queue delays",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-122": [
+    {
+      "text": "In Ghana's CHPS and public-health fieldwork, what is the FIRST respectful step of 'community entry' before launching a health project or survey in a town or village?",
+      "rationale": "Respecting traditional governance structures builds immediate legitimacy, prevents resistance or mistrust, and unlocks local mobilization networks.",
+      "choices": [
+        {
+          "text": "Start interviewing residents door-to-door silently without announcing yourself",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identify and pay a courtesy visit to the traditional leadership (Chief, Queen Mother, Elders, Tindana), assembly member, and local opinion leaders using culturally appropriate protocols to state purpose and seek blessing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Post a formal press release strictly in Accra",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hand out free drugs at the junction before greeting leaders",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of 'gatekeepers' during community mobilization?",
+      "rationale": "Engaging diverse gatekeepers — including women's and youth leaders alongside formal chiefs — ensures marginalized voices are included rather than bypassed.",
+      "choices": [
+        {
+          "text": "Physical guards checking exam IDs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Respected formal or informal leaders (chiefs, imams, pastors, market queens, youth leaders, teachers) whose approval, voice, and influence determine whether community members accept and engage with an intervention",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital night watchmen only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Foreign funding accountants",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the classic Participatory Rural Appraisal (PRA) toolset, what is 'community mapping' (social/resource mapping)?",
+      "rationale": "Participatory mapping flips the power dynamic: locals know hidden risk spots (e.g., broken standpipes, distant hamlets) far better than outside visitors, fostering co-ownership.",
+      "choices": [
+        {
+          "text": "Downloading satellite billing receipts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Facilitating residents themselves to draw their own village map showing boreholes, toilets, clinics, schools, flood zones, and vulnerable households — surfacing local priorities and assets together",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding GIS data from community members",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiring one consultant to drive past without stopping",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a 'transect walk' valuable right after community mapping during community diagnosis?",
+      "rationale": "Direct structured observation verifies what came up on the map and reveals quiet barriers (e.g., steep terrain blocking wheelchair/pregnant women's clinic access) missed in meetings.",
+      "choices": [
+        {
+          "text": "To train marathon runners",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Walking systematically across different sections of the community alongside local guides to directly observe housing, sanitation, water points, markets, and environmental hazards first-hand",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To collect parking tickets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To avoid speaking to residents",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a Health Promotion Officer plan a traditional 'community durbar' on a non-market/non-farming-peak day rather than mid-morning during cocoa harvest?",
+      "rationale": "Respecting local rhythms demonstrates cultural humility and stops attendance from being limited only to retirees or idle bystanders.",
+      "choices": [
+        {
+          "text": "To avoid noise from birds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scheduling around local livelihood, market, and religious calendars maximizes inclusive turnout — especially from women, farmers, and working youth",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Because chiefs never attend weekend events",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Market days prohibit health education by law",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What characterizes the difference between 'bottom-up' participatory community mobilization and 'top-down' directive campaigns?",
+      "rationale": "Co-created solutions fit real household realities and survive far better once grant funding ends, though clear technical guidance from health workers remains complementary.",
+      "choices": [
+        {
+          "text": "Top-down gives locals full control over budgets; bottom-up dictates orders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bottom-up engages residents early to define their own problems, prioritize solutions, and sustain action long after external officers leave; top-down prescribes ready-made solutions from headquarters with weaker local ownership",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both fail identically every time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bottom-up bans technical evidence from doctors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core principle underpins 'Asset-Based Community Development' (ABCD) compared with purely deficit-focused needs assessments?",
+      "rationale": "Starting from dignity and existing capacity energizes communities as capable partners rather than passive recipients of charity.",
+      "choices": [
+        {
+          "text": "Focusing exclusively on what the village lacks and calling it helpless",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mapping and building FIRST upon existing local strengths (active youth groups, cooperative societies, local artisans, clean spaces, motivated volunteers) before seeking outside resources",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Refusing to ever ask government for vaccines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring clinic mortality data",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When facilitating a Focus Group Discussion (FGD) with adolescent girls in a town to explore hygiene barriers, why should the group be relatively homogeneous (similar age/gender) and led in a private neutral setting?",
+      "rationale": "Psychological safety drives honest qualitative data; pairing girls separately from parents/elders surfaces real menstrual-hygiene or SRH barriers openly.",
+      "choices": [
+        {
+          "text": "To sell more brochures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Homogeneity and privacy lower power imbalances and embarrassment, encouraging candid discussion of sensitive issues without fear of scolding from elders or boys",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Because mixed groups are illegal in Ghana",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To shorten the discussion to 3 minutes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'community exit strategy' (sustainability planning) designed at the START of a project rather than the final afternoon?",
+      "rationale": "Responsible exit transfers capability and accountability cleanly into permanent community and health-system structures.",
+      "choices": [
+        {
+          "text": "To leave town secretly without saying goodbye",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Training local Community Health Volunteers, handing over clear registers/assets, linking committees to district assemblies/CHPS, and celebrating achievements avoids sudden collapse and broken trust when staff depart",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "So residents forget the project happened",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To cancel all final evaluation reports",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During community entry, an outspoken elder demands cash sitting allowances for himself alone before agreeing to let health workers talk about sanitation. What is the MOST professional response?",
+      "rationale": "Integrity and transparent communication about shared project policies uphold ethics and protect staff from escalating unofficial demands while preserving community relations.",
+      "choices": [
+        {
+          "text": "Pay him secretly from petty cash to stay quiet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stay calm and respectful, clarify transparently the community-wide public benefit and institutional rules prohibiting personal cash inducements, and consult the broader traditional council/assembly committee collaboratively",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shout back and threaten arrest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cancel all future health care for the village",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-212": [
+    {
+      "text": "Under WHO/UNICEF/GHS Infant and Young Child Feeding (IYCF) guidelines, how long is EXCLUSIVE breastfeeding recommended — meaning breastmilk ONLY with NO water, glucose water, tea, or porridge (except prescribed medicines/vitamins/ORS)?",
+      "rationale": "Breastmilk supplies 100% of an infant's water and nutrient needs (even in hot tropical Ghanaian weather) for the first 6 months, while protecting the gut mucosa from contaminated water and pathogens.",
+      "choices": [
+        {
+          "text": "First 2 months of life",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "First 4 months of life",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "First 6 completed months of life",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "First 2 years without any solid foods",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When should a healthy newborn ideally initiate breastfeeding after an uncomplicated vaginal delivery?",
+      "rationale": "Early initiation within 1 hour provides antibody-rich colostrum ('first vaccine'), stimulates maternal oxytocin to contract the uterus and prevent PPH, regulates newborn temperature/glucose, and promotes bonding.",
+      "choices": [
+        {
+          "text": "After 48 hours once colostrum clears out",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Within the FIRST 1 hour after birth (with uninterrupted skin-to-skin contact)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "After giving sweetened warm water first",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only after hospital discharge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should Ghanaian mothers NEVER discard yellowish thick colostrum during the first 2–4 days postpartum?",
+      "rationale": "Discarding colostrum leaves newborns dangerously exposed to early neonatal sepsis and diarrhoea; praising its protective richness counters harmful traditional myths sensitively.",
+      "choices": [
+        {
+          "text": "Colostrum contains poison from pregnancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Colostrum is densely packed with secretory IgA antibodies, growth factors, leukocytes, and Vitamin A that line and protect the newborn gut and clear meconium safely",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It prevents breastmilk from flowing later",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Babies cannot digest yellow fluids",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the four classic visual signs of GOOD infant attachment at the breast during breastfeeding counselling?",
+      "rationale": "Good attachment ensures efficient milk transfer, prevents cracked sore nipples and mastitis, keeps supply strong, and helps the baby reach hindmilk rich in fat and calories.",
+      "choices": [
+        {
+          "text": "Chin far from breast, mouth barely open, lower lip turned inward, more areola visible below than above",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chin touching the breast, mouth wide open, lower lip turned outward, more areola visible above than below",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cheeks deeply dimpled inward with loud clicking sounds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nipple pinched flat after feeding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At 6 completed months of age, why must nutrient-dense complementary foods begin alongside CONTINUED breastfeeding up to 2 years and beyond?",
+      "rationale": "Adding diverse soft mashed family foods (e.g., fortified grains, beans, eggs/fish, dark leafy greens, fruits, healthy oil) closes the energy/iron gap smoothly while breastmilk stays the foundational protective fluid.",
+      "choices": [
+        {
+          "text": "Breastmilk suddenly becomes toxic at 6 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Breastmilk alone no longer meets the infant's rising requirements for energy, iron, zinc, and certain micronutrients after 6 months — while continuing to provide vital antibodies and calories",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Infants can stop all liquids at 6 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complementary food replaces emotional bonding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which minimum meal frequency applies to a healthy BREASTFED infant aged 6–8 months versus 9–23 months?",
+      "rationale": "Small stomach capacity requires gradual step-ups in meal frequency, thickness (never watery thin koko alone), and dietary diversity to sustain rapid linear growth and brain development.",
+      "choices": [
+        {
+          "text": "1 meal/day at both ages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2–3 meals/day at 6–8 months; 3–4 meals/day at 9–23 months (plus 1–2 nutritious snacks as desired)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "6 full plates/day from day 1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Solid food only once a week",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is maternal anaemia (iron-deficiency) during pregnancy directly linked to both maternal mortality AND low birth weight/preterm delivery?",
+      "rationale": "Preventive daily iron-folic acid (IFA) or multiple micronutrient supplementation (MMS), malaria IPTp, deworming, and iron-rich diet during ANC dramatically reduce both maternal and neonatal risks.",
+      "choices": [
+        {
+          "text": "Anaemia boosts placental blood flow excessively",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduced haemoglobin impairs maternal oxygen-carrying capacity (reducing tolerance even to small postpartum bleeding) and limits oxygen/nutrient delivery supporting foetal growth",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Iron causes neural tube defects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anaemia only affects toenails",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Ghana, which nutrient taken BEFORE conception and during early first trimester specifically prevents neural tube defects (such as spina bifida and anencephaly)?",
+      "rationale": "Neural tube closure finishes by ~28 days post-conception — often before a woman even confirms pregnancy. Routine peri-conceptional folic acid cuts NTD incidence substantially.",
+      "choices": [
+        {
+          "text": "High-dose Vitamin C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Folic acid (400 mcg/day peri-conceptionally; higher medically guided dose for high-risk history)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sodium chloride",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excess retinol (Vitamin A mega-dose)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which foods/supplements should pregnant women generally AVOID or use cautiously due to teratogenicity or foodborne infection risk?",
+      "rationale": "Alcohol crosses the placenta causing FASD; excess retinol is teratogenic in early pregnancy; unpasteurized/undercooked foods raise Listeria, Toxoplasma, and Salmonella risks threatening miscarriage or stillbirth.",
+      "choices": [
+        {
+          "text": "Well-cooked kontomire stew and pasteurized yoghurt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose preformed Vitamin A (retinol) supplements, alcohol, unpasteurized milk/soft cheeses, raw/undercooked meat/eggs, and high-mercury fish",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clean drinking water and boiled beans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral iron tablets prescribed at ANC",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which clinical finding represents a key nutritional 'first 1,000 days' window priority?",
+      "rationale": "Addressing maternal nutrition, EBF, IYCF diversity, WASH, and infection prevention within the first 1,000 days prevents irreversible stunting and protects cognitive/economic potential for life.",
+      "choices": [
+        {
+          "text": "Ages 18–21 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "From conception through a child's 2nd birthday (270 + 365 + 365 days) — the decisive phase for lifelong brain growth, linear height, and immunity where stunting becomes largely irreversible if missed",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ages 45–48 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only the final month before primary school",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-211": [
+    {
+      "text": "An adult male CBC reports Haemoglobin 8.2 g/dL, MCV 66 fL (low), and MCH 21 pg (low). How is this anaemia classified morphologically?",
+      "rationale": "Low MCV (<80 fL) classifies RBCs as microcytic; low MCH/MCHC indicates hypochromia. Top causes include iron deficiency anaemia (most common), thalassaemia trait, anaemia of chronic disease (sometimes), and lead toxicity/sideroblastic anaemia.",
+      "choices": [
+        {
+          "text": "Macrocytic hyperchromic anaemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Microcytic hypochromic anaemia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normocytic normochromic anaemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal physiological variation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which laboratory finding reliably distinguishes IRON DEFICIENCY ANAEMIA (IDA) from BETA-THALASSAEMIA TRAIT when both present with low MCV (<80 fL)?",
+      "rationale": "RDW widens in iron deficiency (anisocytosis) while thalassaemia trait produces uniformly small cells in high numbers (Mentzer index MCV/RBC < 13 hints toward thalassaemia, confirmed by HbA2 quantification).",
+      "choices": [
+        {
+          "text": "Elevated RBC count with normal serum ferritin points to IDA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low serum ferritin + elevated TIBC + high RDW strongly favour IDA; whereas normal/high ferritin, elevated/normal RBC count, near-normal RDW, and raised HbA2 (>3.5% on electrophoresis/HPLC) favour beta-thalassaemia trait",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mentzer index >13 confirms thalassaemia trait",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both are identical on every test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A strict vegan with numbness in both feet shows Hb 9.0 g/dL, MCV 114 fL, low reticulocytes, and hypersegmented neutrophils (≥6 lobes) on the blood film. Which deficiency fits BEST?",
+      "rationale": "Both B12 and folate deficiency produce megaloblastic macrocytic anaemia with hypersegmented neutrophils, but B12 deficiency uniquely causes subacute combined degeneration (dorsal column/neuropathy symptoms) due to disrupted myelin synthesis.",
+      "choices": [
+        {
+          "text": "Iron deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin B12 (cobalamin) deficiency megaloblastic anaemia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Folate deficiency with pure neurological damage alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute blood loss yesterday",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does correcting Vitamin B12-deficient megaloblastic anaemia mistakenly with FOLIC ACID alone carry serious neurological danger?",
+      "rationale": "Always confirm or treat B12 status before giving high-dose isolated folic acid in macrocytic anaemia.",
+      "choices": [
+        {
+          "text": "Folic acid destroys kidneys overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Folate can partially mask the blood/Hb abnormality while leaving B12-dependent spinal cord/nerve demyelination progressing silently toward irreversible paralysis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Folic acid raises platelets to 2,000,000",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It blocks iron absorption instantly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which blood-film finding alongside elevated reticulocytes, raised indirect bilirubin, raised LDH, and low haptoglobin signals active haemolysis?",
+      "rationale": "Haptoglobin binds free haemoglobin released during intravascular/extravascular RBC destruction, dropping sharply. High reticulocytes confirm intact bone-marrow response.",
+      "choices": [
+        {
+          "text": "Tiny uniform microcytes only with low retics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elevated reticulocyte count indicating brisk bone-marrow compensation (plus cause-specific clues like spherocytes, bite cells/Heinz bodies, sickled cells, or schistocytes)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pancytopenia with empty fatty marrow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal zero-change blood film",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient with sickle cell disease (HbSS) presents with Hb 7.8 g/dL and reticulocytes suddenly dropping near 0.2% (aplastic crisis). Which pathogen classically triggers transient red-cell aplasia in sickle cell patients?",
+      "rationale": "Parvovirus B19 infects erythroid precursor cells directly; healthy hosts tolerate the brief pause easily, yet short-lifespan HbSS red cells plunge rapidly into severe symptomatic anaemia requiring transfusion support.",
+      "choices": [
+        {
+          "text": "Parvovirus B19",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rabies virus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clostridium tetani",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treponema pallidum",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On a peripheral blood film from a septic DIC patient, fragmented helmet-shaped red cells ('schistocytes') are abundant. What mechanism creates them?",
+      "rationale": "Seeing schistocytes alongside thrombocytopenia and coagulopathy flags urgent life-threatening microangiopathies (DIC, TTP, HUS, or severe HELLP syndrome).",
+      "choices": [
+        {
+          "text": "Vitamin C deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Microangiopathic haemolytic anaemia (MAHA): red cells physically sheared apart as they rush across fibrin mesh strands lining small damaged blood vessels",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excess iron storage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Splenectomy alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the function of the Reticulocyte Production Index (RPI) in evaluating anaemia?",
+      "rationale": "A raw reticulocyte count of 3% looks 'high' until corrected for an Hct of 15% and early marrow shift — revealing poor marrow compensation (hypoproliferative anaemia).",
+      "choices": [
+        {
+          "text": "Measuring total WBC differential",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Correcting the raw reticulocyte percentage for BOTH severity of anaemia (haematocrit ratio) AND premature marrow release ('shift') so clinicians know if bone-marrow output is truly adequate (>2–3) or hypoproliferative (<2)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Calculating urine protein excretion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Predicting exact ABO blood type",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which anticoagulant fills the standard lavender-top (purple-top) vacutainer tube used for routine CBC/FBC and peripheral blood film preparation?",
+      "rationale": "EDTA prevents clotting while preserving RBC/WBC/platelet shape best. Over-filling risks microclots; delayed processing (>6–24 hrs) causes swelling, crenated RBCs, and vacuolated neutrophils.",
+      "choices": [
+        {
+          "text": "Sodium fluoride/oxalate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "EDTA (K2- or K3-EDTA), which chelates calcium and preserves cellular morphology cleanly for automated counts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "3.2% Sodium citrate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain red-top clot activator",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does a 1:9 ratio of blood to 3.2% sodium citrate (light-blue top tube) matter critically for PT/INR and aPTT coagulation tests?",
+      "rationale": "Always fill citrate tubes right to the etched indicator line and invert gently 3–4 times without shaking to prevent haemolysis and spurious clotting-time errors.",
+      "choices": [
+        {
+          "text": "Colour preference only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Citrate reversibly binds calcium in exact proportion to plasma volume; under-filling leaves excess free citrate (falsely PROLONGING PT/aPTT), especially if haematocrit is >55%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blue tops dissolve fibrinogen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It turns plasma into serum",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-212": [
+    {
+      "text": "Under Ghana's Executive Instrument E.I. 168 (2018) regulating tramadol, which registered strengths and dispensing status apply lawfully?",
+      "rationale": "E.I. 168 restricted strength caps and classified every registered tramadol product strictly as Prescription Only to curb high-dose misuse and seizure/overdose harm while retaining legitimate analgesic supply.",
+      "choices": [
+        {
+          "text": "Any 250 mg strength sold freely over-the-counter in kiosks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only registered 50 mg and 100 mg tablets/capsules (injectables 50 mg/1–2 mL) and approved fixed-dose combinations with paracetamol (37.5 mg or 50 mg + 325 mg or 500 mg), ALL strictly Prescription Only Medicines (POM)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Totally banned from all Ghana hospitals even for severe surgery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Approved solely as herbal bitters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which clinical triad classically indicates acute life-threatening OPIOID OVERDOSE (e.g., high-dose tramadol/heroin/morphine) requiring urgent airway support and naloxone?",
+      "rationale": "Respiratory arrest causes death in opioid overdose. Immediate bag-valve-mask oxygenation/ventilation paired with titrated naloxone reverses opioid receptor suppression rapidly — monitor closely for re-sedation.",
+      "choices": [
+        {
+          "text": "Dilated pupils, racing pulse, profuse sweating, severe agitation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Respiratory depression (slow/shallow breathing), pinpoint pupils (miosis), and decreased level of consciousness/coma",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rigid stiff neck, fever, petechial rash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Watery diarrhoea, salivation, muscle fasciculations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is abrupt unsupervised cessation of heavy, prolonged ALCOHOL dependence clinically dangerous compared with acute opioid withdrawal?",
+      "rationale": "Long-term alcohol suppresses excitatory glutamate/enhances inhibitory GABA; sudden removal leaves unopposed hyperexcitation risking seizures and fatal DTs. Always give thiamine BEFORE IV dextrose to prevent Wernicke's encephalopathy!",
+      "choices": [
+        {
+          "text": "Alcohol withdrawal is purely mild sneezing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe alcohol withdrawal can trigger autonomic storm, withdrawal seizures, and fatal delirium tremens (DTs) — requiring supervised inpatient benzodiazepine tapering and high-dose parenteral thiamine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Opioid withdrawal always causes fatal DTs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both are completely safe to quit cold-turkey alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the management of chronic alcohol use disorder, why MUST intravenous thiamine (Vitamin B1) be administered BEFORE or alongside IV glucose infusions in a confused malnourished patient?",
+      "rationale": "Prompt high-dose thiamine prevents both acute Wernicke's encephalopathy and progression to permanent amnestic Korsakoff syndrome.",
+      "choices": [
+        {
+          "text": "Glucose turns thiamine purple",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glucose metabolism consumes remaining body thiamine reserves, potentially precipitating acute irreversible Wernicke's encephalopathy (ophthalmoplegia, ataxia, confusion)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Thiamine instantly cures liver cirrhosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glucose blocks liver enzymes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core feature differentiates 'harm reduction' from strict abstinence-only policies in substance-use public health?",
+      "rationale": "Evidence-based harm reduction (naloxone access, sterile equipment/test strips, opioid agonist therapy, wound care, linkage to voluntary treatment) saves lives and creates trust bridging people into recovery.",
+      "choices": [
+        {
+          "text": "Encouraging young people to start injecting drugs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pragmatically reducing immediate preventable harms (death, HIV/HepB/HepC transmission, overdose, septic abscesses) among people currently using substances — without requiring immediate abstinence as a precondition for compassionate care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring addiction completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Punishing clinics that hand out naloxone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines a substance 'Use Disorder' (DSM-5) beyond mere occasional use or expected physiological tolerance to a prescribed painkiller?",
+      "rationale": "Severity is graded across 11 criteria: mild (2–3), moderate (4–5), severe (≥6) within 12 months — shifting care from moral judgment to chronic biopsychosocial health management.",
+      "choices": [
+        {
+          "text": "Having tried alcohol once at age 22",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A maladaptive pattern causing clinically significant impairment/distress across loss of control, craving, social/work disruption, risky use, or tolerance/withdrawal (note: prescribed medical tolerance/withdrawal alone is excluded)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Drinking one cup of coffee each morning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Liking sweet soft drinks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which valid brief screening tool uses 10 standardized items (scored 0–40) recommended by WHO to detect hazardous, harmful, or dependent alcohol use in primary care?",
+      "rationale": "AUDIT flags rising risk early (e.g., ≥8 hazardous/harmful drinking, ≥15–20 possible dependence) so clinicians deliver structured brief intervention (ASSIST/SBIRT) before organ failure develops.",
+      "choices": [
+        {
+          "text": "GCS",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "AUDIT (Alcohol Use Disorders Identification Test)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "APGAR",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MUAC",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A young man admitted after heavy high-dose synthetic stimulant/amphetamine misuse arrives hyperthermic (40.1°C), tachycardic, hypertensive, severely agitated, and paranoid. Which drug class is FIRST-line for acute agitation/sympathetic storm?",
+      "rationale": "Benzodiazepines safely calm CNS hyperexcitation, blunt adrenergic storm, reduce seizure risk, and help lower temperature without worsening dopamine-driven rigidity or lowering seizure threshold.",
+      "choices": [
+        {
+          "text": "IV benzodiazepines (plus active cooling, hydration, and close monitoring)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose caffeine injection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Haloperidol alone with zero cooling in hyperthermia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Additional tramadol",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In 'dual diagnosis' (co-occurring mental disorder and substance use disorder), which service-delivery model produces the BEST long-term recovery outcomes?",
+      "rationale": "Untreated depression/psychosis drives relapse ('self-medication'), while ongoing substance use worsens psychiatric crises; integrated care breaks the cycle decisively.",
+      "choices": [
+        {
+          "text": "Discharge the patient from psychiatry until 5 years sober, and refuse rehab until mood stabilizes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Integrated simultaneous care addressing BOTH the mental health condition and the substance use disorder together in one coordinated team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treat only the liver with painkillers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rely solely on solitary confinement",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'recovery capital' (safe housing, supportive sober peers, job/school pathways, dignity, and reduced stigma) predict sustained remission far better than short detox alone?",
+      "rationale": "Viewing recovery as long-term wellness reconstruction rather than a 7-day hospital stay dramatically reduces repeat relapses and overdoses.",
+      "choices": [
+        {
+          "text": "Detox permanently wipes memory of cravings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medically supervised detox clears acute physiological toxins only; without ongoing psychosocial support, relapse triggers rapidly overwhelm newly abstinent individuals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Housing replaces the need for all medical assessment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stigma motivates people to heal faster",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-212": [
+    {
+      "text": "In what EXACT order must the four core physical examination techniques be performed on the ABDOMEN (unlike the chest/heart) to avoid creating false bowel sounds?",
+      "rationale": "Prodding or tapping the abdominal wall first stimulates peristalsis and can mask real hypoactive bowel sounds or trigger guarding before you listen peacefully.",
+      "choices": [
+        {
+          "text": "Palpation → Percussion → Auscultation → Inspection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inspection → Auscultation → Percussion → Palpation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Percussion → Palpation → Inspection → Auscultation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Auscultation → Palpation → Inspection → Percussion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When performing cardiac auscultation, at which anatomical landmark is the Mitral (apical) valve area BEST heard (and where the Apex Beat / PMI is normally felt)?",
+      "rationale": "Classic valve listening posts: Aortic = R 2nd ICS; Pulmonic = L 2nd ICS; Tricuspid = L lower sternal border (4th–5th ICS); Mitral = L 5th ICS midclavicular line.",
+      "choices": [
+        {
+          "text": "Right 2nd intercostal space at sternal border",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Left 2nd intercostal space at sternal border",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Left 5th intercostal space at the midclavicular line",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Right 4th intercostal space lateral to axilla",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you differentiate a NORMAL vesicular breath sound from abnormal bronchial breath sounds heard unexpectedly over the peripheral lung base?",
+      "rationale": "Hearing loud tubular bronchial sounds far away from the trachea indicates airless consolidated lung tissue (e.g., lobar pneumonia) transmitting central airway sounds unusually well.",
+      "choices": [
+        {
+          "text": "Vesicular sounds are soft, low-pitched, rustling, with inspiration LONGER than expiration; Bronchial sounds heard peripherally are loud, harsh, hollow/tubular with a gap and expiration ≥ inspiration (classic for consolidation/pneumonia)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both sound identical everywhere on the chest",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bronchial sounds disappear completely during fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vesicular sounds mean immediate pneumothorax",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bedside finding strongly suggests PERITONITIS (acute surgical abdomen) during abdominal palpation?",
+      "rationale": "Peritoneal inflammation irritates somatic pain fibres causing reflex abdominal wall rigidity and sharp pain on sudden decompression (Blumberg sign) — urgent surgical evaluation required.",
+      "choices": [
+        {
+          "text": "Soft non-tender flat abdomen with normal active sounds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Involuntary board-like guarding/rigidity and marked rebound tenderness (pain sharply worse when the examining hand releases suddenly)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mild tickling laugh on light touch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Soft liver edge palpable 1 cm below costal margin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On neurological cranial-nerve testing, a patient's right eyelid droops (ptosis), the right eye drifts 'down and out', and the right pupil is dilated and non-reactive. Which cranial nerve is affected?",
+      "rationale": "CN III drives most extraocular muscles (sparing SO4 and LR6), levator palpebrae superioris (ptosis), and parasympathetic pupil constriction (mydriasis). Painful pupil-involving CN III palsy is a neurovascular emergency!",
+      "choices": [
+        {
+          "text": "CN IV (Trochlear)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CN III (Oculomotor) — urgent rule-out of compressive lesion such as posterior communicating artery aneurysm!",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "CN VI (Abducens)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CN VII (Facial)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a cortical/UPPER motor neuron facial palsy (e.g., hemispheric stroke) differ visually from a peripheral LOWER motor neuron facial palsy (e.g., Bell's palsy)?",
+      "rationale": "Asking the patient to raise both eyebrows is the fastest bedside separator between central stroke and peripheral CN VII Bell's palsy — though always screen limbs/speech too.",
+      "choices": [
+        {
+          "text": "Bell's palsy spares the forehead completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Upper motor neuron (stroke) SPARES the forehead wrinkles (bilateral cortical innervation) while affecting the lower face; Lower motor neuron (Bell's palsy) paralyses BOTH the forehead AND lower face on the same side",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stroke causes zero facial asymmetry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bell's palsy only weakens legs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient lying supine shows dullness shifting down toward the dependent flank when rolled onto his side during abdominal percussion ('shifting dullness'). What does this bedside sign indicate?",
+      "rationale": "Free ascitic fluid pools dependently below air-filled bowel loops; rolling the patient onto one side shifts the fluid-air interface toward the lower side, confirming clinically significant ascites.",
+      "choices": [
+        {
+          "text": "Acute appendicitis alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free intra-abdominal fluid (ascites) shifting with gravity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated constipation in the sigmoid colon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple gastric ulcer",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On Weber and Rinne tuning-fork testing (512 Hz), a patient with RIGHT-sided CONDUCTIVE hearing loss (e.g., impacted cerumen or middle-ear effusion) shows which classic pattern?",
+      "rationale": "Conductive block suppresses competing room noise, so bone-conducted vibration sounds LOUDER in the blocked ear (Weber lateralizes to bad ear) and bone conduction beats air conduction (BC > AC).",
+      "choices": [
+        {
+          "text": "Weber lateralizes to the LEFT ear; Rinne shows AC > BC on the right",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weber lateralizes to the RIGHT (affected) ear; Rinne on the right shows BC ≥ AC (abnormal/negative Rinne)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Weber stays midline; Rinne AC > BC bilaterally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neither test works above 200 Hz",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the mnemonic SOCRATES used for structured pain history-taking during clerking, what do 'O', 'R', and 'E' stand for?",
+      "rationale": "Site, Onset, Character, Radiation, Associated symptoms, Timing, Exacerbating/relieving factors, and Severity builds a disciplined, diagnostic history quickly without missing red flags.",
+      "choices": [
+        {
+          "text": "Oxygen, Reflexes, Eyes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Onset (sudden vs gradual), Radiation (spread elsewhere), Exacerbating/relieving factors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Order, Results, ECG",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Origin, Ratio, Energy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When recording 'clubbing' of the fingernails on general inspection (Schamroth window test), which underlying chronic conditions commonly appear on the differential list?",
+      "rationale": "Loss of the normal diamond-shaped nail-fold window marks digital clubbing from chronic hypoxia/growth-factor mechanisms — distinct from koilonychia (spoon nails) seen in chronic iron deficiency.",
+      "choices": [
+        {
+          "text": "Simple common cold and tension headache",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic lung disease (bronchiectasis, lung cancer, interstitial fibrosis, empyema), cyanotic congenital heart disease, infective endocarditis, and IBD/cirrhosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acute viral gastroenteritis of 2 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated iron-deficiency alone (which causes spoon-shaped koilonychia, not clubbing)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

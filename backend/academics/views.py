@@ -474,9 +474,10 @@ class MockExamSubmitView(APIView):
                 id__in=question_ids, is_published=True, review_status="APPROVED"
             )
         elif getattr(request.user, "is_allied_health", False):
+            mapped_ids = _allied_mapped_course_ids(request.user)
             questions = Question.objects.filter(
-                course__level=request.user.level,
-                course__program=request.user.program,
+                Q(course__level=request.user.level, course__program=request.user.program)
+                | Q(course__id__in=mapped_ids),
                 id__in=question_ids,
                 course__is_published=True,
                 is_published=True,
@@ -641,7 +642,17 @@ class PastPaperSaveView(APIView):
             return Response({"error": "course_id and questions are required."}, status=400)
 
         try:
-            course = Course.objects.get(id=course_id, level=request.user.level, program=request.user.program)
+            if request.user.is_superuser:
+                course = Course.objects.get(id=course_id)
+            elif getattr(request.user, "is_allied_health", False):
+                mapped_ids = _allied_mapped_course_ids(request.user)
+                course = Course.objects.filter(
+                    Q(level=request.user.level, program=request.user.program)
+                    | Q(id__in=mapped_ids),
+                    id=course_id,
+                ).exclude(category="N&MC Focus").get()
+            else:
+                course = Course.objects.get(id=course_id, level=request.user.level, program=request.user.program)
         except Course.DoesNotExist:
             return Response({"error": "Course not found."}, status=404)
 
