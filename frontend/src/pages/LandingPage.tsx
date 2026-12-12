@@ -125,16 +125,16 @@ const fullFeatureCatalog = [
         desc: "Every missed quiz question automatically enters your spaced-repetition rescue deck, plus save course packs for offline hostel study.",
     },
     {
-        tag: "Student Lounge",
-        title: "Vibe Study Hub & Campus Ambassador Program",
-        desc: "Discuss clinical cases with nursing students nationwide in Vibe Hub, or share your referral code to earn GHS 5.00 per paid classmate.",
+        tag: "Student Lounge & Articles",
+        title: "Vibe Study Hub, Study Guides & Support",
+        desc: "Read revision guides & study notes, vibe with Nursing, Midwifery & Allied Health peers in Vibe Hub, and get help anytime via in-app Support.",
     },
 ]
 
 const faqs = [
     {
         q: "Who is NursifyGH for?",
-        a: "All nursing and midwifery students in Ghana — General Nursing (RGN), Midwifery (RM), Psychiatric Nursing (RPN), Community Health Nursing (CHN), Nurse Assistant Clinical (NAC), and Nurse Assistant Preventive (NAP) across Levels 100, 200, and 300.",
+        a: "Nursing, Midwifery, and Allied Health students in Ghana — RGN, RM, RPN, CHN, NAC, and NAP alongside Allied Health tracks (HIM, DCE, HP, NUT, MLS, CMH, and PA) across Levels 100–400.",
     },
     {
         q: "Is there a free version of NursifyGH?",
@@ -214,9 +214,11 @@ export default function LandingPage() {
                     </h1>
 
                     <p className="mt-6 max-w-2xl mx-auto text-base sm:text-lg text-brand-100/85 leading-relaxed">
-                        Practice <strong className="text-white">19,789+ N&amp;MC questions</strong>, train with{" "}
-                        <strong className="text-white">Voice AI Oral Viva</strong>, speak{" "}
-                        <strong className="text-white">Ward Twi, Ga, Ewe &amp; Hausa</strong>, and turn lecture handouts into instant study packs.
+                        Built for <strong className="text-white">Nursing &amp; Midwifery</strong> and{" "}
+                        <strong className="text-white">Allied Health</strong> students in Ghana—practice{" "}
+                        <strong className="text-white">19,789+ MCQs</strong>, train with{" "}
+                        <strong className="text-white">Voice AI Oral Viva</strong>, turn notes &amp; articles into study packs, and vibe in{" "}
+                        <strong className="text-white">Vibe Study Hub</strong>.
                     </p>
 
                     <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
@@ -286,18 +288,18 @@ export default function LandingPage() {
                 </div>
             </section>
 
-            {/* NMTC Strip */}
+            {/* Schools, NMTCs & Allied Health Colleges Strip */}
             <div className="border-b border-border bg-gray-50 py-8">
                 <div className="container-page">
                     <p className="text-center text-xs font-semibold text-gray-400 uppercase tracking-widest mb-5">
-                        Built for Ghanaian Nursing &amp; Midwifery Training Colleges (NMTCs)
+                        Built for Ghanaian Nursing, Midwifery &amp; Allied Health Schools
                     </p>
-                    <div className="flex flex-wrap justify-center items-center gap-6 md:gap-14 text-gray-600">
-                        <span className="text-base sm:text-lg font-bold">Kumasi NMTC</span>
+                    <div className="flex flex-wrap justify-center items-center gap-6 md:gap-12 text-gray-600">
+                        <span className="text-base sm:text-lg font-bold">College of Health, Yamfo</span>
                         <span className="text-base sm:text-lg font-bold">Holy Family NMTC, Berekum</span>
-                        <span className="text-base sm:text-lg font-bold">Sunyani NMTC</span>
-                        <span className="text-base sm:text-lg font-bold">Korle-Bu &amp; 37 NMTC</span>
-                        <span className="text-base sm:text-lg font-bold text-brand-700">+ Every NMTC in Ghana</span>
+                        <span className="text-base sm:text-lg font-bold">Kumasi &amp; Sunyani NMTCs</span>
+                        <span className="text-base sm:text-lg font-bold">Korle-Bu &amp; 37 Military</span>
+                        <span className="text-base sm:text-lg font-bold text-brand-700">+ Health &amp; Allied Health Campuses</span>
                     </div>
                 </div>
             </div>
@@ -557,7 +559,7 @@ export default function LandingPage() {
                     </div>
                     <div className="pt-8 text-center md:text-left">
                         <p className="text-xs text-brand-400 max-w-4xl leading-relaxed">
-                            NursifyGH is an independent educational study platform created for Ghanaian nursing and midwifery students. It is not affiliated with, endorsed by, or officially connected to the Nursing and Midwifery Council (NMC) of Ghana.
+                            NursifyGH is an independent educational study platform for Ghanaian nursing, midwifery, and allied health students—offering practice questions, study guides, Vibe Study Hub, and student support. It is not affiliated with or endorsed by the Nursing and Midwifery Council (NMC) or allied health regulatory bodies.
                         </p>
                         <p className="mt-4 text-xs text-brand-500">
                             © {new Date().getFullYear()} NursifyGH. All rights reserved.
