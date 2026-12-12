@@ -1,5 +1,5 @@
 import OralVivaExaminer from "../components/OralVivaExaminer"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, useMemo } from "react"
 import { useSearchParams } from "react-router-dom"
 import ReactMarkdown from "react-markdown"
 import AppShell from "../components/shell/AppShell"
@@ -594,7 +594,7 @@ const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {
 
 const NURSING_DEPT_ORDER: DepartmentId[] = ["RGN", "RM", "RPN", "CHN", "NAC", "NAP"]
 const ALLIED_DEPT_ORDER: DepartmentId[] = ["HIM", "DCE", "HP", "NUT", "MLS", "CMH", "PA"]
-const LEVELS = ["All Levels", "Level 100", "Level 200", "Level 300"]
+const LEVELS = ["All Levels", "Level 100", "Level 200", "Level 300", "Level 400"]
 const PEARLS_STORAGE_KEY = "nursify_ai_tutor_saved_pearls_v3"
 
 const BLOCKED_EXTENSIONS = new Set([
@@ -868,6 +868,16 @@ export default function AiTutorPage() {
         }
     }, [user?.program, isAlliedHealth])
     const [selectedLevel, setSelectedLevel] = useState<string>("All Levels")
+    const visibleLevels = useMemo(() => {
+        const allowL400 = isAlliedHealth || executiveMode
+        return LEVELS.filter((lvl) => lvl !== "Level 400" || allowL400)
+    }, [isAlliedHealth, executiveMode])
+
+    useEffect(() => {
+        if (!visibleLevels.includes(selectedLevel)) {
+            setSelectedLevel("All Levels")
+        }
+    }, [visibleLevels, selectedLevel])
     const [activeToolId, setActiveToolId] = useState<string | null>(null)
     const [workspaceTab, setWorkspaceTab] = useState<"tools" | "questions" | "notes">("tools")
 
@@ -1455,7 +1465,7 @@ export default function AiTutorPage() {
                         </span>
                         {!executiveMode && (
                             <div className="flex items-center gap-1">
-                                {LEVELS.map((lvl) => (
+                                {visibleLevels.map((lvl) => (
                                     <button
                                         key={lvl}
                                         type="button"
