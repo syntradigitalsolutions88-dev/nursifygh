@@ -12,6 +12,13 @@ const PROGRAM_LABELS: Record<string, string> = {
   CHN: "Community Health Nursing (CHN)",
   NAC: "Nurse Assistant Clinical (NAC)",
   NAP: "Nurse Assistant Preventive (NAP)",
+  HIM: "Health Information Management (HIM)",
+  DCE: "Disease Control & Epidemiology (DCE)",
+  HP: "Health Promotion (HP)",
+  NUT: "Nutrition & Dietetics (NUT)",
+  MLS: "Medical Laboratory Science (MLS)",
+  CMH: "Community Mental Health (CMH)",
+  PA: "Physician Assistantship (PA)",
 }
 
 function getProgramCode(prog: string): string {
@@ -19,7 +26,7 @@ function getProgramCode(prog: string): string {
   for (const code of Object.keys(PROGRAM_LABELS)) {
     if (up.includes(code)) return code
   }
-  return up || "RGN"
+  return up || "HEALTH"
 }
 
 function formatProgramLabel(prog: string): string {

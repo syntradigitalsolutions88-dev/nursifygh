@@ -81,9 +81,9 @@ const CAMPUS_WYR_LIST = [
     pctA: 37,
   },
   {
-    prompt: "Post-Ward Reset:",
-    a: "2-hour power nap immediately after afternoon handover",
-    b: "Light walk + Ward Audio recap before dinner",
+    prompt: "Post-Class / Clinical Reset:",
+    a: "2-hour power nap immediately after afternoon sessions",
+    b: "Light walk + Study Audio recap before dinner",
     pctA: 62,
   },
 ]
@@ -109,7 +109,7 @@ const MOOD_OPTIONS = [
   },
   {
     id: "osce_mode",
-    label: "Ward & OSCE Prep",
+    label: "Clinical & Exam Prep",
     badge: "Clinical Focus",
     quote: "Prepared steps, clean technique, and steady composure.",
   },
@@ -134,7 +134,7 @@ const MOOD_OPTIONS = [
 ]
 
 const QUICK_STARTERS = [
-  { label: "Handover Gist", text: "Early morning ward handover goes much smoother when notes are ready." },
+  { label: "Campus Gist", text: "Early morning campus & practicum days go much smoother when notes are ready." },
   { label: "Clinical Why", text: "Remembering why we chose this profession helps on long clinical weeks." },
   { label: "Hostel & Meals", text: "Balancing hostel meals, transport, and study hours takes real planning." },
   { label: "Class Shoutout", text: "Appreciation to classmates sharing notes and encouraging one another." },
@@ -143,7 +143,7 @@ const QUICK_STARTERS = [
 
 
 const CATEGORIES = [
-  { key: "WARD_GIST", label: "Ward Gist" },
+  { key: "CAMPUS_GIST", label: "Campus & Clinical Gist" },
   { key: "CONFESSION", label: "Confession" },
   { key: "MOTIVATION", label: "Motivation" },
   { key: "HOSTEL_LIFE", label: "Hostel & Campus" },
@@ -173,7 +173,7 @@ export default function VibeHubTab({
   const [sortMode, setSortMode] = useState<"recent" | "trending">("recent")
   const [categoryFilter, setCategoryFilter] = useState<string>("ALL")
   const [levelFilter, setLevelFilter] = useState<number>(0)
-  const [newCategory, setNewCategory] = useState<string>("WARD_GIST")
+  const [newCategory, setNewCategory] = useState<string>("CAMPUS_GIST")
   const [newBody, setNewBody] = useState<string>("")
   const [isAnonymous, setIsAnonymous] = useState<boolean>(true)
   const [submittingPost, setSubmittingPost] = useState<boolean>(false)
@@ -385,10 +385,10 @@ export default function VibeHubTab({
 
   const filteredPosts = useMemo(() => {
     if (levelFilter !== -1) return posts
-    const myProg = (programCode || "RGN").toUpperCase()
+    const myProg = (programCode || "HEALTH").toUpperCase()
     const myLvl = Number(user.level || 100)
     return posts.filter(
-      (p) => (p.program || "RGN").toUpperCase() === myProg && Number(p.level || 100) === myLvl
+      (p) => (p.program || "HEALTH").toUpperCase() === myProg && Number(p.level || 100) === myLvl
     )
   }, [posts, levelFilter, programCode, user.level])
 
@@ -1171,7 +1171,7 @@ export default function VibeHubTab({
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
-                Share a Ward Gist or Confession
+                Share a Campus Gist or Confession
               </h3>
               <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
                 <input
@@ -1473,7 +1473,7 @@ export default function VibeHubTab({
       {section === "roster" && (
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm sm:text-base font-extrabold text-slate-900">Ward Roster &amp; Allowance</h3>
+            <h3 className="text-sm sm:text-base font-extrabold text-slate-900">Weekly Schedule &amp; Allowance</h3>
             <span className="text-[11px] font-semibold text-slate-500">Tap day to cycle</span>
           </div>
           <div className="grid grid-cols-7 gap-1 text-center">
