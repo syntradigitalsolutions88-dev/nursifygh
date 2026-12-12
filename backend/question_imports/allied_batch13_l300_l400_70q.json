@@ -1,0 +1,1836 @@
+{
+  "HIM-322": [
+    {
+      "text": "In a health programme's Results Chain, how does an OUTPUT indicator differ from an OUTCOME indicator?",
+      "rationale": "Separating outputs from outcomes ensures programmes don't celebrate holding workshops while patient behaviour stays unchanged.",
+      "choices": [
+        {
+          "text": "Both are identical counts of office chairs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Output counts direct deliverables produced by activities (e.g., number of nurses trained); Outcome measures the resulting change in coverage or behaviour (e.g., % of clinics accurately applying the protocol)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Output tracks deaths 10 years later",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Outcome measures electricity bills only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core Data Quality Assurance (DQA) dimension checks whether reported monthly DHIMS2 figures match the source paper tally sheets and registers without arithmetic error?",
+      "rationale": "Routine DQA audits cross-check tally sheets → monthly summary forms → DHIMS2 entries to spot transcription or addition mistakes early.",
+      "choices": [
+        {
+          "text": "Aesthetics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accuracy / Verification",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Portability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Timeliness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A district submits 100% of its monthly EPI reports — but they arrive 3 weeks past the national deadline every month. Which data quality dimension is failing?",
+      "rationale": "Late complete data still blinds district managers during fast-moving measles or cholera threats.",
+      "choices": [
+        {
+          "text": "Normality",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Timeliness (which disrupts rapid outbreak detection and supply planning)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Completeness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do public health teams use Lot Quality Assurance Sampling (LQAS) during district health supervision?",
+      "rationale": "LQAS is fast, affordable, and gives supervisors immediate pass/fail actionability inside specific catchment zones.",
+      "choices": [
+        {
+          "text": "To calculate exact decimal GDP",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To avoid interviewing any households",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A small random sample (e.g., 19 households/records per supervision area) rapidly flags which sub-districts meet or fail a target threshold while aggregating accurately at district level",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To replace national censuses completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In an indicator's denominator, why must a coverage rate like 'Skilled Birth Attendance %' use *estimated expected live births/deliveries* rather than *total facility OPD visits*?",
+      "rationale": "Always verify numerator and denominator definitions match national DHIMS2 metadata before comparing districts.",
+      "choices": [
+        {
+          "text": "Denominators never affect percentages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "OPD visits always equal live births",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using the true target population at risk measures real population coverage accurately; wrong denominators distort performance wildly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Expected deliveries cannot be estimated",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'triangulation' in health programme evaluation?",
+      "rationale": "When routine stats and community voices agree, decision-makers gain strong confidence in the conclusion.",
+      "choices": [
+        {
+          "text": "Measuring blood pressure three times only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combining multiple independent data sources or methods (e.g., DHIMS2 routine data + household survey + qualitative focus groups) to cross-validate findings and reduce single-source bias",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting outliers silently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drawing a triangle on the office wall",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a PROCESS evaluation differ from an IMPACT evaluation?",
+      "rationale": "If a programme shows zero impact, process evaluation tells you whether the idea failed or implementation broke down.",
+      "choices": [
+        {
+          "text": "Impact happens on Day 1 before activities start",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both mean counting payroll cheques",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Process evaluation examines whether the programme was delivered as intended (fidelity, reach, dose); Impact evaluation measures net causal change in long-term health status attributable to the programme",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Process evaluation skips all staff interviews",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines 'attribution' versus 'contribution' in M&E of complex public health programmes?",
+      "rationale": "Real-world district programmes often run beside NGOs and national campaigns — honest contribution claims beat overstated attribution.",
+      "choices": [
+        {
+          "text": "Attribution isolates the exact causal share caused strictly by the programme (often via RCT/quasi-experimental designs); Contribution plausibly shows the programme played an important role alongside other partners",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both are prohibited in evaluation reports",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Attribution applies only to accounting taxes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contribution means doing nothing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In routine DHIMS2 monitoring, what does a sudden inexplicable jump of 400% in malaria cases in one facility from April to May require FIRST?",
+      "rationale": "Verify data artifacts first while staying alert — never dismiss a real outbreak before checking source registers!",
+      "choices": [
+        {
+          "text": "Immediate data verification (checking for a decimal/typing error, duplicate entry, or changed case definition) alongside checking for a real local outbreak",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring it until next year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Closing the clinic immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting the May figure silently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a health dashboard truly 'actionable' for a District Director of Health Services?",
+      "rationale": "Data collected solely for upward reporting without local feedback loops drives poor data quality at the frontline.",
+      "choices": [
+        {
+          "text": "Clean visual trends, clear benchmarks/thresholds, red/amber/green alerts, disaggregated sub-district views, and linkage to specific corrective actions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding poorly performing clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing only last decade's totals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A 90-page raw Excel spreadsheet with zero charts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-322": [
+    {
+      "text": "Which four sequential phases make up the classic comprehensive Disaster Management Cycle?",
+      "rationale": "Investing in mitigation and preparedness (hazard mapping, contingency stocks, drills) slashes disaster deaths and response costs dramatically.",
+      "choices": [
+        {
+          "text": "Mitigation/Prevention → Preparedness → Response → Recovery/Rehabilitation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Recovery → Response → Guessing → Denial",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Panic → Blame → Forgetting → Delay",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Response → Mitigation → Closure → Arrest",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In mass-casualty START (Simple Triage and Rapid Treatment) triage, which colour tag marks a breathing casualty with severe altered mental status or capillary refill >2 seconds who needs IMMEDIATE life-saving care?",
+      "rationale": "START triage spends <30–60 seconds per victim assessing Respirations, Perfusion, and Mental status (RPM) to do the greatest good for the greatest number.",
+      "choices": [
+        {
+          "text": "BLACK (Expectant / Deceased)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "YELLOW (Delayed / Priority 2)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GREEN (Minor / Walking wounded)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RED (Immediate / Priority 1)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Incident Command System (ICS) for a public health emergency, what does 'unity of command' mean?",
+      "rationale": "Clear span of control (typically 1 supervisor to 3–7 subordinates) keeps complex multi-agency responses coordinated.",
+      "choices": [
+        {
+          "text": "Everyone gives orders to everyone simultaneously",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every individual responder reports clearly to ONE designated supervisor to prevent conflicting orders and confusion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only politicians manage ambulance triage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Field teams hide information from headquarters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary operational function of a Public Health Emergency Operations Centre (PHEOC)?",
+      "rationale": "Ghana's PHEOC coordinates NADMO, GHS, veterinary, and port health partners under a single operational picture.",
+      "choices": [
+        {
+          "text": "Serving as the central command hub coordinating real-time surveillance data, logistics, risk communication, partner deployment, and strategic decisions during outbreaks/disasters",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Storing expired vaccines permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing district primary-care clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Issuing private driving licences",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must emergency responders conduct a Rapid Needs Assessment within the first 24–72 hours after a major flood or collapse?",
+      "rationale": "Targeted evidence-based relief avoids wasted unrequested donations while accelerating water, trauma, and epidemic prevention.",
+      "choices": [
+        {
+          "text": "To stop all ambulances from driving",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To quantify immediate life-safety gaps (water, shelter, sanitation, medical injuries, vulnerable groups) so relief matches actual priorities rather than guesswork",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To count luxury cars in town",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To write a historical novel 5 years later",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the core principle of 'Build Back Better' during the disaster RECOVERY phase?",
+      "rationale": "Recovery is the prime window to elevate generators, reinforce roofs, and move clinics off active floodplains.",
+      "choices": [
+        {
+          "text": "Reconstructing damaged health facilities, drainage, and water systems stronger and more resilient than before so future hazards cause less harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring community risk mapping",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Closing the hospital permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rebuilding identical weak structures inside the same flood channel",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do infectious diseases like cholera, measles, and malaria often surge *after* severe flooding and displacement?",
+      "rationale": "Rapid WASH restoration, oral cholera vaccines/chlorination, ITN distribution, and mobile clinics prevent secondary epidemic disasters.",
+      "choices": [
+        {
+          "text": "Overcrowded shelters, disrupted safe water/sanitation, stagnant mosquito breeding pools, interrupted immunization, and limited healthcare access create ideal transmission conditions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Floods turn viruses into harmless salt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Floodwater sterilizes all bacteria automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Displaced children instantly lose all skin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Crisis and Emergency Risk Communication (CERC), what are the three cardinal rules when releasing official information during an unfolding disaster?",
+      "rationale": "Transparent early communication fills the information vacuum before misinformation takes hold.",
+      "choices": [
+        {
+          "text": "Be First, Be Right, Be Credible (honestly sharing what is known, what is unknown, and what actions the public should take right now)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hide bad news until rumours explode",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Promise 100% certainty when facts are still changing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blame citizens angrily on TV",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines 'epidemiological surge capacity' inside a district hospital disaster plan?",
+      "rationale": "Written plans only work when backed by stocked emergency caches and regular tabletop/simulation drills.",
+      "choices": [
+        {
+          "text": "Sending all nurses home during emergencies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Running out of gloves after 5 patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pre-planned ability to rapidly expand staffed beds, triage zones, oxygen, PPE, essential drugs, and lab testing far beyond normal daily demand",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cancelling emergency generators",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should dead bodies from natural disasters (e.g., floods, earthquakes) NOT be rushed into panicked mass graves out of fear of 'epidemics'?",
+      "rationale": "Standard hygiene precautions suffice for non-epidemic fatalities while preserving human dignity and legal identity.",
+      "choices": [
+        {
+          "text": "Mass graves cure cholera immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Victims of natural disasters generally do NOT pose major epidemic risks (exceptions: specific outbreaks like Ebola/cholera); respectful identification, dignity, and safe handling protect grieving families",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forensic identification is illegal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All dead bodies explode within 2 hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-411": [
+    {
+      "text": "Which qualitative research design seeks to understand the deep *lived experience* of a phenomenon directly from participants' perspectives (e.g., living with sickle cell stigma in Ghana)?",
+      "rationale": "Phenomenology focuses on essence and meaning; Grounded Theory builds new explanatory theory; Ethnography immerses inside a cultural group over time.",
+      "choices": [
+        {
+          "text": "Phenomenology",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-sectional lab assay",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ecological correlation study",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Randomized controlled trial",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do qualitative researchers use PURPOSIVE sampling rather than simple random sampling?",
+      "rationale": "Qualitative rigor values depth and transferability of insight, not statistical generalizability to a whole census.",
+      "choices": [
+        {
+          "text": "To make sample sizes exceed 10,000 people",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To avoid talking to women or elders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To intentionally select information-rich participants who have direct lived experience of the research topic and can provide deep insights",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To produce statistically representative national percentages",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What signals that a qualitative study has reached 'data saturation'?",
+      "rationale": "Tracking emerging codes continuously across data collection tells researchers empirically when saturation is reached.",
+      "choices": [
+        {
+          "text": "The interviewer runs out of printer ink",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "New interviews or focus groups stop yielding novel themes, codes, or insights — additional data only repeats patterns already captured",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exactly 100 questionnaires are printed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The first participant finishes speaking",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In qualitative analysis, what is 'member checking' (respondent validation) used to strengthen?",
+      "rationale": "Member checking catches researcher misinterpretation early and honours participant voices.",
+      "choices": [
+        {
+          "text": "Inter-rater lab calibration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chi-square p-value significance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Credibility — returning preliminary themes or summaries to participants to confirm whether interpretations authentically reflect their intended meaning",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Double-blinding drug bottles",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'reflexivity' require from a qualitative health researcher?",
+      "rationale": "Keeping a reflexive journal makes subjective lenses transparent rather than silently biasing findings.",
+      "choices": [
+        {
+          "text": "Critically acknowledging and documenting how one's own background, profession, beliefs, and power position may influence interviews, coding, and interpretation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding interview transcripts forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing participants to agree with the researcher",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pretending to be a completely neutral robot",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four trustworthiness criteria (Lincoln & Guba) serve as the qualitative equivalents of quantitative internal validity, generalizability, reliability, and objectivity?",
+      "rationale": "Providing 'thick description' supports transferability, while an audit trail of coding decisions supports dependability and confirmability.",
+      "choices": [
+        {
+          "text": "Alpha, Beta, Odds Ratio, and Hazard Ratio",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sensitivity, Specificity, PPV, and NPV",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Credibility, Transferability, Dependability, and Confirmability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mean, Median, Mode, and Variance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When facilitating a Focus Group Discussion (FGD) with 6–10 participants, what is the core role of the NOTETAKER (distinct from the moderator)?",
+      "rationale": "Strong notes preserve vital group dynamics that plain audio transcripts miss.",
+      "choices": [
+        {
+          "text": "Answering every question on behalf of the group",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capturing non-verbal cues (laughter, hesitation, tension), speaker sequence, seating map, and key quotes alongside audio recording",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Interrupting participants constantly to argue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Choosing the next topic randomly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes inductive thematic coding from deductive coding?",
+      "rationale": "Many applied health studies use a hybrid approach: starting with framework domains while staying open to unexpected emergent themes.",
+      "choices": [
+        {
+          "text": "Inductive coding counts only numeric ages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inductive coding lets themes emerge organically bottom-up from raw transcripts; Deductive coding applies pre-existing theoretical categories/frameworks top-down",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both mean deleting awkward quotes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deductive coding forbids reading transcripts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should researchers avoid leading questions like 'Don't you agree that nurses here treat patients rudely?' during in-depth interviews?",
+      "rationale": "Try: 'Can you walk me through your most recent experience visiting this clinic?'",
+      "choices": [
+        {
+          "text": "Leading phrasing biases responses toward researcher assumptions and shuts down honest nuanced experiences — ask open neutral questions instead",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Neutral questions violate ethics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Participants prefer yes/no trick questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Open questions take too long to type",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which safeguard protects participant privacy in published qualitative reports?",
+      "rationale": "Small rural communities can easily re-identify someone from combined clues — anonymize holistically.",
+      "choices": [
+        {
+          "text": "Ignoring confidentiality whenever quotes sound interesting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using pseudonyms/codes and stripping identifying details (exact village, rare job title, clinic unit) while retaining authentic context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing raw audio clips on public radio",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing full real names and phone numbers beside HIV quotes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-314": [
+    {
+      "text": "What is the 'double burden of malnutrition' confronting Ghana and other transitioning low- and middle-income countries?",
+      "rationale": "Effective modern policy must tackle stunting and anaemia *without* pushing ultra-processed calorie-dense foods that fuel obesity and diabetes.",
+      "choices": [
+        {
+          "text": "Deficiency of vitamin C paired with high height",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Having both a hospital and a market in one town",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eating two meals per day instead of one",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The simultaneous coexistence of undernutrition/micronutrient deficiencies alongside rising overweight, obesity, and diet-related NCDs within the same country, household, or even individual life course",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does STUNTING differ from WASTING in child public health nutrition surveillance?",
+      "rationale": "Preventing stunting focuses heavily on the critical first 1,000 days (conception through age 2 years).",
+      "choices": [
+        {
+          "text": "Stunting reverses completely in 48 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stunting (low height-for-age) reflects CHRONIC long-term undernutrition and repeated infections; Wasting (low weight-for-height or low MUAC) reflects ACUTE rapid weight loss requiring urgent therapeutic feeding",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both measure blood sugar levels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wasting only affects adult men",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why has mandatory food fortification (e.g., iodizing salt, fortifying vegetable oil with Vitamin A, wheat flour with iron/folic acid) been a flagship Ghana nutrition policy?",
+      "rationale": "Pair fortification with regular regulatory enforcement and quality testing at mills and border entry points.",
+      "choices": [
+        {
+          "text": "It only works inside tertiary hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It reaches millions broadly and cheaply through staple foods people already buy without requiring complex daily behaviour change",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates the need for clean water completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It turns salt into refined sugar",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core feeding standard anchors the WHO/UNICEF Baby-Friendly Hospital Initiative (BFHI) for newborns?",
+      "rationale": "Exclusive breastfeeding slashes neonatal diarrhoea, pneumonia, and mortality while supporting optimal brain growth.",
+      "choices": [
+        {
+          "text": "Banning skin-to-skin contact at delivery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Starting solid porridge at age 6 weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Early initiation of breastfeeding within 1 hour of birth, EXCLUSIVE breastfeeding for the first 6 months (zero water, formula, or herbal drops), and continued breastfeeding with safe complementary foods up to 2 years+",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving glucose water during the first 3 days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the first 1,000 days window, which maternal nutrition intervention substantially cuts neural tube defects (spina bifida/anencephaly)?",
+      "rationale": "Neural tube closure occurs by ~Day 28 post-conception — often before a woman knows she is pregnant.",
+      "choices": [
+        {
+          "text": "High-dose Vitamin A megadose capsules in early pregnancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pre-conception and early-pregnancy folic acid supplementation (plus folate-fortified foods)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Complete sodium restriction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating all protein during pregnancy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is multisectoral collaboration (Health + Agriculture + Education + WASH + Social Protection) essential inside national nutrition policies?",
+      "rationale": "Scaling Up Nutrition (SUN) frameworks align ministries around shared stunting and anaemia reduction targets.",
+      "choices": [
+        {
+          "text": "To delay policy approvals permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because nutrition has deep underlying drivers across food systems, clean water, girls' education, household income, and care practices — health clinics alone cannot solve malnutrition",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Because clinics lack measuring scales",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because agriculture has no effect on diet",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the clinical trigger for urgent referral of a child aged 6–59 months to CMAM (Community-based Management of Acute Malnutrition) using MUAC tape?",
+      "rationale": "Yellow zone (11.5–12.4 cm) signals Moderate Acute Malnutrition (MAM) requiring supplementary feeding and close follow-up.",
+      "choices": [
+        {
+          "text": "MUAC 18.0 cm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MUAC 15.0 cm (Green zone)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single mild cough without weight loss",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MUAC <11.5 cm (Severe Acute Malnutrition — Red zone) or bilateral pitting oedema (check appetite test to decide inpatient SC vs. outpatient OTP)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do public health nutrition policies regulate aggressive marketing of breast-milk substitutes (BMS) to mothers of young infants?",
+      "rationale": "The International Code of Marketing of Breast-milk Substitutes protects informed infant feeding while keeping safe medical formula available when genuinely indicated.",
+      "choices": [
+        {
+          "text": "All infant formula is illegal for orphans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Breastmilk lacks essential water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Formula companies pay hospitals zero rent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Commercial marketing undermines breastfeeding confidence and pushes expensive, often unsafe/diluted formula feeding — raising infant infection and mortality risks in low-WASH settings",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which micronutrient deficiency causes xerophthalmia, night blindness, and severe immune vulnerability in young children — targeted by routine biannual supplementation?",
+      "rationale": "High-dose Vitamin A capsules every 6 months (6–59 months) markedly cut under-5 measles and diarrhoea mortality.",
+      "choices": [
+        {
+          "text": "Vitamin K excess",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin A deficiency",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sodium deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fluoride excess",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What policy measure protects consumers against misleading claims on ultra-processed packaged foods high in salt, sugar, and saturated fats?",
+      "rationale": "Simple warning labels or traffic-light icons let busy shoppers make healthier choices at a glance.",
+      "choices": [
+        {
+          "text": "Clear interpretive front-of-pack nutrition labelling (FOPNL), marketing restrictions targeting children, and school food-environment standards",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Removing ingredient lists completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using microscopic 4-pt font on hidden rear seams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Advertising energy drinks as 'exam vitamins'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-223": [
+    {
+      "text": "Which fixative is the standard routine gold choice in diagnostic histopathology laboratories, and what minimum volume ratio of fixative to tissue specimen is required?",
+      "rationale": "Adequate formalin volume and timely immersion prevent autolysis and putrefaction — trim large specimens to ~3–5 mm thickness for even penetration.",
+      "choices": [
+        {
+          "text": "Boiling ethanol at 2:1 ratio",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain tap water at 1:1 ratio",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isotonic saline for 30 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10% Neutral Buffered Formalin (NBF) at roughly 10:1 to 20:1 volume-to-tissue ratio",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ordered sequence accurately describes routine paraffin tissue processing after fixation?",
+      "rationale": "Water and paraffin do not mix; alcohol removes water, xylene removes alcohol and renders tissue translucent/wax-miscible, enabling clean thin microtome sections.",
+      "choices": [
+        {
+          "text": "Infiltration → Boiling → Drying → Slicing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Embedding → Dehydration → Washing → Fixation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dehydration (graded alcohols) → Clearing (xylene) → Infiltration/Impregnation (molten paraffin wax) → Embedding",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clearing → Freezing → Staining → Fixation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In standard Haematoxylin & Eosin (H&E) histological staining, what colours do cell NUCLEI and CYTOPLASM/COLLAGEN stain respectively?",
+      "rationale": "H&E remains the universal foundation for evaluating tissue architecture, inflammation, dysplasia, and malignancy.",
+      "choices": [
+        {
+          "text": "Nuclei = bright yellow; Cytoplasm = jet black",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both stain completely colourless",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nuclei = deep blue/purple (haematoxylin binds acidic DNA); Cytoplasm/collagen = pink/red (eosin binds basic proteins)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nuclei = bright pink; Cytoplasm = deep blue",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A histotechnologist notices straight parallel 'chatter' or Venetian-blind lines ripping across paraffin tissue ribbons during microtomy. What is the most common cause?",
+      "rationale": "Tighten clamps firmly, switch to a fresh blade section, and briefly surface-soften/cool the paraffin block on ice before re-cutting.",
+      "choices": [
+        {
+          "text": "Storing slides in dark boxes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using too much eosin dye",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dull/nicked microtome blade, loose blade holder/block clamp, or overly hard/brittle tissue from over-dehydration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forgetting to turn on the microscope light",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do surgeons request an intraoperative 'frozen section' during cancer surgery?",
+      "rationale": "Frozen sections trade slightly lower morphologic crispness for urgent surgical decision-making; always pair with permanent paraffin sections.",
+      "choices": [
+        {
+          "text": "To save formalin costs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid diagnosis (typically 10–20 minutes) to confirm surgical margins are tumour-free or identify unexpected lesion type while the patient remains under anaesthesia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To test ABO blood group",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To archive tissue permanently for 50 years",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which immediate step prevents drying artifact on a freshly smeared conventional Pap smear (cervical cytology)?",
+      "rationale": "Air-drying artifact enlarges and distorts squamous nuclei — mimicking low-grade dysplasia and ruining accurate cytology screening.",
+      "choices": [
+        {
+          "text": "Freezing the glass slide overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate wet fixation within seconds (95% ethanol or spray fixative) BEFORE cellular edges air-dry",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Letting the slide bake in direct sunlight for 2 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dipping the slide into bleach first",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the Bethesda System for reporting cervical cytology, what does `HSIL` stand for?",
+      "rationale": "Standardized Bethesda terminology aligns cytology reporting clearly with clinical colposcopy and treatment guidelines.",
+      "choices": [
+        {
+          "text": "Hypertensive Systemic Injury Level",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-grade Squamous Intraepithelial Lesion (requiring prompt colposcopic evaluation)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Healthy Simple Inflammatory Leukocytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Haemorrhagic Specimen Inadequate Laboratory",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which special histochemical stain specifically highlights ACID-FAST bacilli (*Mycobacterium tuberculosis* / *leprae*) inside granulomatous tissue biopsies?",
+      "rationale": "Pairing H&E granuloma morphology with ZN/AFB special stains (and PCR where available) strengthens extrapulmonary TB diagnosis.",
+      "choices": [
+        {
+          "text": "Simple saline wet mount",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PAS alone for iron",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ziehl-Neelsen (ZN) / AFB stain",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "India ink",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must laboratories carefully label tissue cassettes and slides with durable solvent-resistant ink/pencils *at every single transfer step*?",
+      "rationale": "Two-identifier verification and zero-batch mixing protect diagnostic integrity throughout accessioning, grossing, embedding, and staining.",
+      "choices": [
+        {
+          "text": "Because formalin erases printed barcodes randomly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To make cassettes look colourful",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A single switched biopsy specimen causes catastrophic misdiagnosis — wrong cancer surgery or missed malignancy for two patients simultaneously",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Solely to pass fire safety checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What occupational hazard requires strong local exhaust ventilation / fume-hood handling inside histopathology laboratories?",
+      "rationale": "Never open large formalin buckets on open benches — monitor exposure, use chemical-resistant gloves, and maintain spill kits.",
+      "choices": [
+        {
+          "text": "Clean paper towels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cold distilled water droplets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Formaldehyde (carcinogen/respiratory sensitizer) and xylene vapours (neurotoxic/flammable solvent)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Glass coverslips",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-411": [
+    {
+      "text": "Which shift in mindset defines Trauma-Informed Care (TIC) when interviewing a distressed clinic patient?",
+      "rationale": "TIC integrates safety, trustworthiness, peer support, collaboration, empowerment, and cultural humility across every interaction — even at the registration desk.",
+      "choices": [
+        {
+          "text": "Ignoring emotional distress completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shifting from 'What is wrong with you?' to 'What happened to you?' — recognizing trauma's widespread impact and prioritizing safety, trust, choice, and empowerment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing patients to recount every graphic trauma detail on Day 1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating all distrust as permanent disrespect",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the three core action principles of WHO Psychological First Aid (PFA) immediately following a traumatic disaster or crisis?",
+      "rationale": "PFA checks safety/urgent needs (Look), offers calm non-pressuring presence (Listen), and connects survivors to practical help, loved ones, and services (Link).",
+      "choices": [
+        {
+          "text": "Diagnose, Medicate, and Isolate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Interrogate, Record, and Publish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Punish, Restrain, and Forget",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Look, Listen, and Link",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do WHO and global mental health guidelines advise AGAINST routine mandatory single-session 'psychological debriefing' (forcing survivors to narrate trauma immediately after disaster)?",
+      "rationale": "Allow natural coping, practical support, and voluntary sharing — reserve structured trauma-focused CBT/EMDR for persistent impairing symptoms.",
+      "choices": [
+        {
+          "text": "To save ambulance fuel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because survivors forget languages permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Studies show forced early debriefing fails to prevent PTSD and can actually worsen distress and re-traumatize vulnerable survivors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Because talking to doctors is illegal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Acute Stress Disorder (ASD) differ temporally from Post-Traumatic Stress Disorder (PTSD)?",
+      "rationale": "Core PTSD clusters include intrusive memories/flashbacks, avoidance, negative mood/cognition shifts, and hyperarousal/hypervigilance.",
+      "choices": [
+        {
+          "text": "ASD occurs within 3 days to 1 month post-trauma; PTSD is diagnosed when characteristic symptoms persist MORE than 1 month with significant distress or impairment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "PTSD resolves strictly within 24 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ASD starts 5 years after the event",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both require zero exposure to trauma",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A disaster survivor begins sweating, shaking, and staring blankly as if reliving a flood during a clinic visit. Which brief grounding technique helps return them safely to the present moment?",
+      "rationale": "Grounding anchors overwhelming flashbacks back into safe present-moment sensory reality.",
+      "choices": [
+        {
+          "text": "Asking for every graphic detail of the flood right then",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shaking the survivor vigorously and shouting loudly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The 5-4-3-2-1 sensory exercise (naming 5 things seen, 4 touched, 3 heard, 2 smelled, 1 tasted) paired with slow calm breathing and reassurance of current physical safety",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving them alone in a dark locked room",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes 'secondary traumatic stress' (vicarious trauma) in frontline nurses and emergency responders?",
+      "rationale": "Routine peer supervision, safe shift rotations, debriefing spaces, and self-care protect helpers from chronic burnout.",
+      "choices": [
+        {
+          "text": "A physical sprained ankle from lifting stretchers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal weekend happiness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Emotional distress, intrusive imagery, cynicism, and exhaustion resulting from repeated empathetic exposure to *others'* severe trauma stories and crises",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Catching influenza from patients",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During trauma-informed physical examination or triage, which simple habit prevents accidental re-traumatization?",
+      "rationale": "Restoring small choices and predictability returns a vital sense of physical safety and control.",
+      "choices": [
+        {
+          "text": "Allowing crowds of onlookers around the curtain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Examining abruptly without speaking or warning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient requests to pause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Explaining every step before touching the patient, asking permission, offering privacy/draping, and checking comfort continuously",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which group is especially vulnerable to compounded trauma and exploitation after acute disasters or displacement — requiring proactive safeguarding?",
+      "rationale": "Embed child-protection and gender-based violence (GBV) referral pathways immediately inside emergency shelters.",
+      "choices": [
+        {
+          "text": "International TV camera crews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Well-insured tourists returning home",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unaccompanied children, women/girls, persons with disabilities, frail elderly adults, and persons with pre-existing severe mental illness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Armed security convoys",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'trauma-informed organizational culture' vs. just training one single counsellor?",
+      "rationale": "One harsh encounter at the gate can undo an hour of compassionate clinical therapy.",
+      "choices": [
+        {
+          "text": "Embedding physical/emotional safety, clear policies, non-punitive staff support, and patient choice across security, reception, nursing, and leadership — not isolating care in one office",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hanging one poster while yelling at patients in OPD",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping consent forms during busy mornings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Firing staff who express stress",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When is first-line trauma-focused psychotherapy (e.g., TF-CBT or EMDR) preferred over routine benzodiazepines for persistent PTSD?",
+      "rationale": "Pair evidence-based therapy with sleep hygiene, social connection, and treatment of comorbid depression or substance use.",
+      "choices": [
+        {
+          "text": "SSRIs cause instant fractures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Benzodiazepines cure PTSD permanently in 3 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Benzodiazepines do NOT treat core PTSD effectively, carry high dependence/sedation risks, and may worsen avoidance — structured trauma-focused therapy (and SSRIs when indicated) are evidence-based first-line",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Therapy is strictly forbidden in PTSD",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-421": [
+    {
+      "text": "On an upright chest X-ray (CXR), which finding immediately confirms pneumoperitoneum (free air under the diaphragm — surgical emergency such as perforated peptic ulcer)?",
+      "rationale": "Always confirm upright posture before interpreting free air — a supine film misses small volumes easily.",
+      "choices": [
+        {
+          "text": "Enlarged cardiac silhouette occupying >50% thoracic width",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bilateral apical bullae",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A crisp crescentic dark rim of free air beneath the right (or left) hemidiaphragm separating liver/spleen from the diaphragm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blunted costophrenic angle alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines a classic 'silhouette sign' on a plain chest radiograph?",
+      "rationale": "Recognizing which border vanishes localizes consolidation accurately (right heart border = RML; left heart border = lingula; diaphragm = lower lobe).",
+      "choices": [
+        {
+          "text": "Loss of the crisp visible border between two adjacent structures of similar radiographic density (e.g., right middle lobe pneumonia obliterating the right heart border)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "White air filling the stomach bubble",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Two broken ribs on opposite sides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal bright lung apices",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which imaging modality is FIRST-LINE for suspected acute gallstones/biliary colic, hydronephrosis in pregnancy, or rapid bedside trauma FAST exam?",
+      "rationale": "Point-of-care ultrasound (POCUS) cuts radiation exposure and speeds acute triage directly at the bedside.",
+      "choices": [
+        {
+          "text": "Barium swallow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain skull X-ray",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose abdominal CT with contrast for every pregnant patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ultrasound (zero ionizing radiation, fast, portable, high sensitivity for gallstones and free fluid)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On an Arterial Blood Gas (ABG), a patient has `pH 7.26`, `PaCO2 26 mmHg`, and `HCO3- 11 mmol/L`. What is the primary acid-base disorder?",
+      "rationale": "Low pH = acidosis; low HCO3- matches metabolic cause; low PaCO2 shows lungs compensating via Kussmaul breathing.",
+      "choices": [
+        {
+          "text": "Primary metabolic alkalosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Completely normal ABG",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Metabolic acidosis with appropriate respiratory compensation (hyperventilation blowing off CO2)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Primary respiratory acidosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does a LOW `D-dimer` reliably RULE OUT Pulmonary Embolism (PE) in a LOW-probability patient (low Wells score), whereas a HIGH D-dimer does NOT confirm PE?",
+      "rationale": "Do NOT rely on D-dimer alone in HIGH pre-test probability patients — proceed straight to CT Pulmonary Angiography (CTPA) when safe!",
+      "choices": [
+        {
+          "text": "PE never elevates D-dimer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "D-dimer has very HIGH sensitivity (high negative predictive value) but LOW specificity — elevated in infection, pregnancy, surgery, trauma, cancer, and malignancy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High D-dimer proves stroke automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "D-dimer is only produced inside bones",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which complete blood count (CBC) + iron-panel pattern classically confirms IRON DEFICIENCY ANAEMIA (IDA) over Anaemia of Chronic Disease (ACD)?",
+      "rationale": "Remember ferritin is an acute-phase reactant — inflammation/infection can falsely normalize ferritin even when true iron stores are depleted.",
+      "choices": [
+        {
+          "text": "High MCV (>100 fL) with hypersegmented neutrophils",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HIGH ferritin (>300 ng/mL) with low TIBC",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal haemoglobin with elevated platelets alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low MCV (microcytic), LOW ferritin (<30 ng/mL), high TIBC, low serum iron, low transferrin saturation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On a standard PA chest X-ray (NOT AP portable!), what cardiothoracic ratio (CTR) generally defines cardiomegaly in an adult?",
+      "rationale": "Do NOT over-call cardiomegaly on supine/AP portable films — geometric magnification exaggerates heart shadow width substantially.",
+      "choices": [
+        {
+          "text": "Exactly 0.35",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Greater than 0.90 only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Less than 0.20",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Greater than 0.50 (heart width >50% of internal thoracic width)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which serum electrolyte abnormality produces classic 'peaked T waves' progressing to widened QRS complexes and sine-wave ventricular fibrillation on ECG?",
+      "rationale": "Always protect the cardiac membrane first with IV calcium whenever ECG changes accompany hyperkalaemia.",
+      "choices": [
+        {
+          "text": "Hypermagnesaemia alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild hyponatraemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe hypokalaemia (produces U waves/flattened T)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe hyperkalaemia (high K+) — immediately stabilize myocardium with IV calcium gluconate before shifting K+ intracellularly!",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In acute dyspnoea where heart failure vs. COPD exacerbation is clinically uncertain, how does a markedly LOW BNP / NT-proBNP help?",
+      "rationale": "Interpret elevated BNP carefully in renal failure and older age, which raise baseline levels independently.",
+      "choices": [
+        {
+          "text": "Replaces chest auscultation permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proves acute myocardial infarction alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strongly rules OUT acute decompensated heart failure (high negative predictive value), steering workup toward pulmonary causes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Confirms pneumonia definitively",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When ordering a CT scan with IV iodinated contrast, which two baseline patient checks protect against preventable contrast-associated complications?",
+      "rationale": "Document allergies clearly and ensure safe peri-procedural hydration in high-risk CKD patients.",
+      "choices": [
+        {
+          "text": "Verify renal function (eGFR/creatinine) and history of prior severe contrast anaphylaxis (plus pregnancy status where relevant)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Withhold drinking water for 48 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measure height in millimetres only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Check exact hair colour and shoe size",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
