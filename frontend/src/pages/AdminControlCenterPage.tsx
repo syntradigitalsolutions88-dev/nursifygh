@@ -1,7 +1,9 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import AppShell from "../components/shell/AppShell"
 import api from "../api/client"
+import { listCoursePermissionRequests, reviewCoursePermissionRequest, type AdminCoursePermissionRequest } from "../api/admin"
 import { getAdminFeedback } from "../api/admin"
 import { loadQuestionFlags, updateQuestionFlagStatus, type QuestionFlagItem } from "../utils/questionFlags"
 
@@ -105,7 +107,7 @@ interface StudentRow {
     date_joined: string
 }
 
-type AdminTab = "switches" | "flags" | "blitz" | "audio" | "students"
+type AdminTab = "switches" | "courses" | "flags" | "blitz" | "audio" | "students"
 
 const ALL_PROGS = ["RGN", "RM", "RPN", "CHN", "NAC", "NAP"]
 
@@ -538,6 +540,20 @@ export default function AdminControlCenterPage() {
         { key: "sequence_drill_enabled", label: "Interactive Step Ordering", desc: "OSCE sequence ordering drills." },
     ]
 
+  const queryClient = useQueryClient()
+  const { data: pendingCourseRequests = [], isLoading: isLoadingCourseRequests } = useQuery<AdminCoursePermissionRequest[]>({
+    queryKey: ["admin-course-requests", "PENDING"],
+    queryFn: () => listCoursePermissionRequests("PENDING"),
+  })
+  const reviewCourseReqMutation = useMutation({
+    mutationFn: ({ requestId, action }: { requestId: string; action: "approve" | "reject" }) =>
+      reviewCoursePermissionRequest(requestId, action),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["admin-course-requests"] })
+    },
+  })
+
+
     return (
         <AppShell>
             <div className="mx-auto max-w-6xl space-y-6 pb-16">
@@ -890,7 +906,8 @@ export default function AdminControlCenterPage() {
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
                     {[
                         { id: "switches" as AdminTab, label: "🎛️ Feature Switches" },
-                        { id: "flags" as AdminTab, label: `🚩 Flags (${summary.open_flags})` },
+                        { id: "courses", label: `Course Requests (${pendingCourseRequests.length})` },
+        { id: "flags" as AdminTab, label: `🚩 Flags (${summary.open_flags})` },
                         { id: "blitz" as AdminTab, label: `🏆 Blitz (${summary.blitz_attempts})` },
                         { id: "audio" as AdminTab, label: `🎧 Ward Audio (${audioPearls.length})` },
                         { id: "students" as AdminTab, label: `👥 Students (${summary.total_users})` },
@@ -898,7 +915,7 @@ export default function AdminControlCenterPage() {
                         <button
                             key={t.id}
                             type="button"
-                            onClick={() => setActiveTab(t.id)}
+                            onClick={() => setActiveTab(t.id as AdminTab)}
                             className={`rounded-xl px-3.5 py-2.5 text-sm font-bold transition ${
                                 activeTab === t.id ? "bg-slate-900 text-white" : "text-slate-700 hover:bg-slate-100"
                             }`}
@@ -1547,6 +1564,69 @@ export default function AdminControlCenterPage() {
                     </div>
                 )}
             </div>
+        
+            {activeTab === "courses" && (
+              <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 className="text-base font-bold text-slate-900">Course Permission Requests</h2>
+                    <p className="text-xs text-slate-500">
+                      Approve or reject student requests to add courses outside their default curriculum.
+                    </p>
+                  </div>
+                  <span className="rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-bold text-amber-800">
+                    {pendingCourseRequests.length} Pending
+                  </span>
+                </div>
+
+                {isLoadingCourseRequests ? (
+                  <p className="text-xs text-slate-500">Loading course permission requests...</p>
+                ) : pendingCourseRequests.length === 0 ? (
+                  <p className="text-xs text-slate-500">No pending course permission requests.</p>
+                ) : (
+                  <div className="space-y-2.5">
+                    {pendingCourseRequests.map((req) => (
+                      <div
+                        key={req.id}
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-slate-200 p-3.5"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-brand-700">
+                            {req.course_code} · {req.course_title}
+                          </p>
+                          <p className="text-sm font-semibold text-slate-900 truncate">
+                            {req.student_name} ({req.student_email})
+                          </p>
+                          <p className="text-[11px] text-slate-500">
+                            {req.program_display} · {req.level_display}
+                            {req.reason ? ` · Reason: ${req.reason}` : ""}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            disabled={reviewCourseReqMutation.isPending}
+                            onClick={() => reviewCourseReqMutation.mutate({ requestId: req.id, action: "approve" })}
+                            className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
+                          >
+                            Approve
+                          </button>
+                          <button
+                            type="button"
+                            disabled={reviewCourseReqMutation.isPending}
+                            onClick={() => reviewCourseReqMutation.mutate({ requestId: req.id, action: "reject" })}
+                            className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-50"
+                          >
+                            Reject
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+            )}
+
         </AppShell>
     )
 }

@@ -52,3 +52,39 @@ export async function adminFeedbackAction(payload: Record<string, any>) {
     const { data } = await api.post("/accounts/admin/feedback-action/", payload)
     return data
 }
+
+export interface AdminCoursePermissionRequest {
+    id: string
+    user_id: string
+    student_email: string
+    student_name: string
+    course_id: string
+    course_code: string
+    course_title: string
+    program_display: string
+    level_display: string
+    reason: string
+    status: "PENDING" | "APPROVED" | "REJECTED"
+    reviewed_at: string | null
+    created_at: string
+}
+
+export async function listCoursePermissionRequests(
+    statusFilter: "PENDING" | "APPROVED" | "REJECTED" | "ALL" = "PENDING",
+): Promise<AdminCoursePermissionRequest[]> {
+    const { data } = await api.get<{ results: AdminCoursePermissionRequest[] }>(
+        `/academics/course-requests/?status=${encodeURIComponent(statusFilter)}`,
+    )
+    return data.results ?? []
+}
+
+export async function reviewCoursePermissionRequest(
+    requestId: string,
+    action: "approve" | "reject",
+): Promise<{ request_id: string; course_id: string; status: string; is_added: boolean }> {
+    const { data } = await api.post(
+        `/academics/course-requests/${requestId}/review/`,
+        { action },
+    )
+    return data
+}

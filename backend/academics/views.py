@@ -1044,3 +1044,92 @@ class CourseEnrollmentView(APIView):
             status=CourseEnrollmentRequest.Status.PENDING,
         ).delete()
         return Response({"course_id": str(course_id), "is_added": False}, status=status.HTTP_200_OK)
+
+
+class CourseEnrollmentRequestListView(APIView):
+    """Staff/admin endpoint to list student course permission requests."""
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        if not (request.user.is_staff or request.user.is_superuser):
+            return Response({"detail": "Administrator access required."}, status=status.HTTP_403_FORBIDDEN)
+
+        status_filter = (request.query_params.get("status") or "PENDING").strip().upper()
+        qs = CourseEnrollmentRequest.objects.select_related("user", "course", "reviewed_by")
+        if status_filter and status_filter != "ALL":
+            qs = qs.filter(status=status_filter)
+
+        items = [
+            {
+                "id": str(req.id),
+                "user_id": str(req.user_id),
+                "student_email": getattr(req.user, "email", "") or str(req.user),
+                "student_name": getattr(req.user, "full_name", "") or getattr(req.user, "username", "") or str(req.user),
+                "course_id": str(req.course_id),
+                "course_code": req.course.code,
+                "course_title": req.course.title,
+                "program_display": req.course.get_program_display() if hasattr(req.course, "get_program_display") else req.course.program,
+                "level_display": f"Level {req.course.level}",
+                "reason": req.reason,
+                "status": req.status,
+                "reviewed_at": req.reviewed_at.isoformat() if req.reviewed_at else None,
+                "created_at": req.created_at.isoformat(),
+            }
+            for req in qs[:100]
+        ]
+        return Response({"results": items})
+
+
+class CourseEnrollmentRequestReviewView(APIView):
+    """Staff/admin endpoint to approve or reject a student course permission request."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, request_id):
+        if not (request.user.is_staff or request.user.is_superuser):
+            return Response({"detail": "Administrator access required."}, status=status.HTTP_403_FORBIDDEN)
+
+        action = (request.data.get("action") or "").strip().lower()
+        if action not in {"approve", "reject"}:
+            return Response(
+                {"error": "Invalid action. Expected 'approve' or 'reject'."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        try:
+            req_obj = CourseEnrollmentRequest.objects.select_related("user", "course").get(id=request_id)
+        except CourseEnrollmentRequest.DoesNotExist:
+            return Response({"error": "Enrollment request not found."}, status=status.HTTP_404_NOT_FOUND)
+
+        now = timezone.now()
+        if action == "approve":
+            req_obj.status = CourseEnrollmentRequest.Status.APPROVED
+            req_obj.reviewed_by = request.user
+            req_obj.reviewed_at = now
+            req_obj.save(update_fields=["status", "reviewed_by", "reviewed_at"])
+            StudentCourseEnrollment.objects.get_or_create(user=req_obj.user, course=req_obj.course)
+            return Response(
+                {
+                    "request_id": str(req_obj.id),
+                    "course_id": str(req_obj.course_id),
+                    "status": req_obj.status,
+                    "is_added": True,
+                },
+                status=status.HTTP_200_OK,
+            )
+
+        req_obj.status = CourseEnrollmentRequest.Status.REJECTED
+        req_obj.reviewed_by = request.user
+        req_obj.reviewed_at = now
+        req_obj.save(update_fields=["status", "reviewed_by", "reviewed_at"])
+        StudentCourseEnrollment.objects.filter(user=req_obj.user, course=req_obj.course).delete()
+        return Response(
+            {
+                "request_id": str(req_obj.id),
+                "course_id": str(req_obj.course_id),
+                "status": req_obj.status,
+                "is_added": False,
+            },
+            status=status.HTTP_200_OK,
+        )

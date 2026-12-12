@@ -36,7 +36,11 @@ from .revision_views import (
 
 from .views import (
     CourseCatalogSearchView,
+    CourseCatalogSearchView,
     CourseDetailView,
+    CourseEnrollmentRequestListView,
+    CourseEnrollmentRequestReviewView,
+    CourseEnrollmentView,
     CourseEnrollmentView,
     CourseListView,
     CourseQuestionsSmartView,
@@ -99,4 +103,6 @@ urlpatterns = [
     path("blitz/submit/", BlitzSprintSubmitView.as_view(), name="blitz-submit"),
     path("blitz/duel/", BlitzDuelActionView.as_view(), name="blitz-duel"),
     path("admin-command-center/", SuperAdminCommandCenterView.as_view(), name="admin-command-center"),
+    path("course-requests/", CourseEnrollmentRequestListView.as_view(), name="course-request-list"),
+    path("course-requests/<uuid:request_id>/review/", CourseEnrollmentRequestReviewView.as_view(), name="course-request-review"),
 ]
