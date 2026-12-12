@@ -33,6 +33,131 @@ logger = logging.getLogger(__name__)
 
 # ─── Course listing / detail ──────────────────────────────────────────────────
 
+def _allied_course_maps_for_user(user):
+    """Return published InstitutionCourseMap rows for an Allied Health user's program + level,
+    preferring institution-specific rows ahead of national fallback (institution=None)."""
+    from .models import InstitutionCourseMap
+    inst_id = getattr(user, "institution_ref_id", None)
+    q = Q(institution__isnull=True)
+    if inst_id:
+        q = q | Q(institution_id=inst_id)
+    maps = list(
+        InstitutionCourseMap.objects.filter(
+            q,
+            program=user.program,
+            level=user.level,
+            is_published=True,
+        )
+        .prefetch_related("topics__backing_course")
+        .order_by("semester", "local_code")
+    )
+    maps.sort(key=lambda m: (0 if (inst_id and m.institution_id == inst_id) else 1, m.semester, m.local_code))
+    return maps
+
+
+def _allied_mapped_course_ids(user):
+    """Return set of backing Course UUIDs mapped into an Allied Health user's program + level."""
+    ids = set()
+    for icm in _allied_course_maps_for_user(user):
+        for topic in icm.topics.all():
+            bc = topic.backing_course
+            if bc and bc.is_published and bc.category != "N&MC Focus":
+                ids.add(bc.id)
+    return ids
+
+
+def _allied_course_payloads(user, category=None, semester=None):
+    """Build CourseListSerializer-compatible payloads combining direct track courses and
+    shared N&M / Wave 1 courses mapped via InstitutionCourseMap without duplicating MCQs."""
+    direct_qs = (
+        Course.objects.filter(
+            level=user.level,
+            program=user.program,
+            is_published=True,
+        )
+        .exclude(category="N&MC Focus")
+        .annotate(
+            _question_count=Count(
+                "questions",
+                filter=Q(questions__review_status="APPROVED", questions__is_published=True),
+                distinct=True,
+            )
+        )
+        .order_by("semester", "code")
+    )
+    seen_course_ids = set()
+    seen_codes = set()
+    for c in direct_qs:
+        seen_course_ids.add(c.id)
+        seen_codes.add((c.semester, c.code.upper()))
+
+    filtered_direct = direct_qs
+    if category:
+        filtered_direct = filtered_direct.filter(category=category)
+    if semester:
+        filtered_direct = filtered_direct.filter(semester=semester)
+
+    items = list(CourseListSerializer(filtered_direct, many=True).data)
+
+    maps = _allied_course_maps_for_user(user)
+    candidate_maps = []
+    bc_ids = set()
+    for icm in maps:
+        if semester and icm.semester != semester:
+            continue
+        code_key = (icm.semester, icm.local_code.upper())
+        if code_key in seen_codes:
+            continue
+        bc = None
+        for topic in icm.topics.all():
+            tbc = topic.backing_course
+            if tbc and tbc.is_published and tbc.category != "N&MC Focus":
+                bc = tbc
+                break
+        if bc is None or bc.id in seen_course_ids:
+            continue
+        if category and bc.category != category:
+            continue
+        seen_course_ids.add(bc.id)
+        seen_codes.add(code_key)
+        bc_ids.add(bc.id)
+        candidate_maps.append((icm, bc))
+
+    q_counts = {}
+    if bc_ids:
+        q_counts = dict(
+            Course.objects.filter(id__in=bc_ids)
+            .annotate(
+                _q=Count(
+                    "questions",
+                    filter=Q(questions__review_status="APPROVED", questions__is_published=True),
+                    distinct=True,
+                )
+            )
+            .values_list("id", "_q")
+        )
+
+    prog_display = user.get_program_display()
+    for icm, bc in candidate_maps:
+        items.append({
+            "id": str(bc.id),
+            "code": icm.local_code,
+            "title": icm.local_title,
+            "category": bc.category,
+            "category_display": bc.get_category_display(),
+            "level": icm.level,
+            "level_display": f"Level {icm.level}",
+            "program": user.program,
+            "program_display": prog_display,
+            "semester": icm.semester,
+            "semester_display": "First Semester" if icm.semester == "S1" else "Second Semester",
+            "question_count": q_counts.get(bc.id, 0),
+        })
+
+    items.sort(key=lambda x: (x["semester"], x["code"]))
+    return items
+
+
 class CourseListView(generics.ListAPIView):
     serializer_class = CourseListSerializer
     permission_classes = (permissions.IsAuthenticated,)
@@ -73,6 +198,14 @@ class CourseListView(generics.ListAPIView):
         if semester:
             qs = qs.filter(semester=semester)
         return qs
+
+    def list(self, request, *args, **kwargs):
+        user = request.user
+        if not user.is_superuser and getattr(user, "is_allied_health", False):
+            category = request.query_params.get("category")
+            semester = request.query_params.get("semester")
+            return Response(_allied_course_payloads(user, category=category, semester=semester))
+        return super().list(request, *args, **kwargs)
 
 
 class CourseDetailView(generics.RetrieveAPIView):
@@ -300,6 +433,12 @@ class MockExamView(APIView):
         user = request.user
         if user.is_superuser:
             courses = Course.objects.filter(is_published=True)
+        elif getattr(user, "is_allied_health", False):
+            mapped_ids = _allied_mapped_course_ids(user)
+            courses = Course.objects.filter(
+                (Q(level=user.level, program=user.program) | Q(id__in=mapped_ids)),
+                is_published=True,
+            ).exclude(category="N&MC Focus")
         else:
             courses = Course.objects.filter(is_published=True, level=user.level, program=user.program)
             

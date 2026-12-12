@@ -1,0 +1,1836 @@
+{
+  "HIM-111": [
+    {
+      "text": "A district hospital in Bono Region files patient folders using a 6-digit Medical Record Number under terminal digit filing. Where should folder number 48-27-93 be filed?",
+      "rationale": "Terminal digit filing splits numbers from right to left into pairs: the last two digits (93) form the primary section, the middle two (27) the secondary section, and the first two (48) the tertiary order. This distributes records evenly across all 100 shelves.",
+      "choices": [
+        {
+          "text": "Primary section 48, secondary section 27",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary section 93, secondary section 27",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Primary section 27, secondary section 93",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary section 93, secondary section 48",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A returning OPD patient cannot remember her folder number, so a clerk wants to open a brand-new folder. What should the clerk check FIRST to prevent duplicate MRNs?",
+      "rationale": "The Master Patient Index (MPI) is the permanent alphabetical/searchable index linking every patient's identifiers to their unique MRN. Always searching the MPI prevents duplicate records and fragmented clinical history.",
+      "choices": [
+        {
+          "text": "The ward discharge register",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The Master Patient Index (MPI)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The daily cash receipt book",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The pharmacy dispensing log",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Data Protection Act, 2012 (Act 843) and the Patient's Charter, when may a Health Information Officer release a living adult's medical record copy to an insurance agent?",
+      "rationale": "Confidential medical records are legally protected personal health data. Third-party release requires documented informed written consent from the patient or an explicit court order/statutory mandate.",
+      "choices": [
+        {
+          "text": "Whenever the agent shows an agency ID badge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only with valid written patient authorization or a lawful court order",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Upon verbal confirmation from a neighbour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only after the hospital director signs a fee waiver",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hospital numbering system assigns ONE permanent Medical Record Number to a patient across every OPD visit, emergency, and inpatient admission for life?",
+      "rationale": "The unit numbering system keeps all clinical encounters consolidated under a single lifetime MRN. Serial numbering assigns a new number at each visit, scattering patient care history.",
+      "choices": [
+        {
+          "text": "Serial numbering",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unit numbering",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Alphabetical grouping",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronological batching",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An Records Officer reviews an inpatient chart and checks whether the admission sheet, consent form, progress notes, and physician discharge signature are physically present. Which review is this?",
+      "rationale": "Quantitative analysis checks the structural completeness of forms, dates, and required signatures. Qualitative analysis evaluates clinical accuracy, diagnostic logic, and consistency of documentation.",
+      "choices": [
+        {
+          "text": "Qualitative analysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quantitative analysis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Peer morbidity review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Biostatistical audit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statement accurately distinguishes LHIMS from DHIMS2 in Ghanaian health facilities?",
+      "rationale": "LHIMS (Lightwave Health Information Management System) captures individual patient encounters electronically at point of care. DHIMS2 aggregates anonymized facility-level summaries for district, regional, and national health planning.",
+      "choices": [
+        {
+          "text": "LHIMS stores aggregate monthly totals; DHIMS2 stores individual patient lab results",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "LHIMS is a patient-level electronic medical record; DHIMS2 aggregates routine facility data",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both systems are offline paper registers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DHIMS2 replaces bedside vital signs charting",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a colour-coded folder stripe aligned with terminal digits used in a busy hospital records room?",
+      "rationale": "Colour bands correspond to primary/secondary digits so any misplaced folder breaks the colour block pattern immediately. That drastically speeds up filing and auditing in high-volume rooms.",
+      "choices": [
+        {
+          "text": "To advertise the patient's NHIS membership tier",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To allow rapid visual detection of misfiled records",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To indicate the patient's religion or ethnicity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To sort folders by discharge diagnosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A police officer enters the Records Unit requesting immediate access to a road-traffic accident patient's full folder without a court order or patient consent. What is the BEST action?",
+      "rationale": "Records staff must protect patient confidentiality even from routine verbal authority requests. Law enforcement requests outside immediate legal exceptions must be escalated through hospital administration and backed by proper legal orders or written consent.",
+      "choices": [
+        {
+          "text": "Hand over the original folder immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Photocopy the folder for free and give it over",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Politely decline immediate release and follow statutory legal/written-authorization policy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Read the diagnosis aloud at the counter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the PRIMARY reason records of a deceased or inactive patient are moved from active shelves to secondary/archival storage?",
+      "rationale": "Archiving separates low-access records from active folders so daily retrieval stays fast while meeting statutory retention schedules and medico-legal obligations.",
+      "choices": [
+        {
+          "text": "To destroy proof of prior treatment permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To free prime shelf space while preserving legal and clinical continuity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To sell anonymized charts to external researchers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To reduce the number of MRNs assigned yearly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which coding system is standard across Ghana's health facilities for classifying morbidity diagnoses and causes of death for statistical reporting?",
+      "rationale": "ICD-10 standardizes disease and mortality coding internationally, enabling comparable hospital KPIs, DHIMS2 reporting, and epidemiological surveillance. STG and EML guide prescribing rather than diagnostic classification.",
+      "choices": [
+        {
+          "text": "ICD-10 (International Classification of Diseases)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "WHO Essential Medicines List",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ghana Standard Treatment Guidelines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CLSI Phlebotomy Manual",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-211": [
+    {
+      "text": "During weekly surveillance at a Ghanaian health centre, a nurse reports one suspected case of acute watery diarrhoea with severe dehydration in a 24-year-old trader. Under Ghana's IDSR guidelines, what is the required reporting timing for suspected cholera?",
+      "rationale": "Cholera is an epidemic-prone, immediately notifiable IDSR disease. Even a single suspected case requires urgent notification to trigger rapid investigation, stool culture confirmation, and containment.",
+      "choices": [
+        {
+          "text": "Report in the annual hospital report",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate notification to the District Health Directorate (within 24 hours)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hold until 10 cases accumulate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Include only in the next quarterly review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a boarding school of 400 students, 80 students develop measles over 2 weeks during an outbreak. What is the attack rate?",
+      "rationale": "Attack rate = (New cases / Population at risk) × 100 = (80 / 400) × 100 = 20%. It measures the proportion of the at-risk group affected during an outbreak.",
+      "choices": [
+        {
+          "text": "5%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "40%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Out of 50 confirmed meningitis cases admitted during a dry-season outbreak in Upper East Region, 5 patients died. What is the Case Fatality Rate (CFR)?",
+      "rationale": "Case Fatality Rate = (Deaths from the disease / Total confirmed or diagnosed cases) × 100 = (5 / 50) × 100 = 10%. CFR reflects disease severity and quality of case management.",
+      "choices": [
+        {
+          "text": "2.5%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "25%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the recommended storage temperature range for routine EPI vaccines (e.g., Pentavalent, BCG, MR, IPV, PCV) inside a facility Ice-Lined Refrigerator (ILR)?",
+      "rationale": "Routine EPI vaccines at health-facility level must stay strictly within +2°C to +8°C. Temperature logs are checked twice daily (morning and afternoon) to detect cold-chain excursions.",
+      "choices": [
+        {
+          "text": "-20°C to -10°C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "+2°C to +8°C",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "+10°C to +15°C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "+18°C to +25°C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A Disease Control Officer suspects a vial of Pentavalent vaccine froze during a fridge malfunction overnight. Which field test confirms whether the vial is safe or damaged by freezing?",
+      "rationale": "Freeze-sensitive vaccines (HepB/Penta, Td, PCV, IPV) clump after freezing and sediment rapidly compared with an unfrozen sample in the Shake Test. Damaged vials must be discarded immediately.",
+      "choices": [
+        {
+          "text": "VVM stage check only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The Shake Test comparing against a known frozen control vial",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Heating the vial to 37°C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mixing with sterile water and observing colour",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which feature BEST identifies a point-source outbreak on an epidemic curve?",
+      "rationale": "A point-source exposure (e.g., contaminated wedding meal) causes cases to cluster rapidly around one common time window within a single incubation period. Propagated outbreaks show successive waves.",
+      "choices": [
+        {
+          "text": "Multiple widely spaced peaks over 6 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharp steep rise, single clear peak, and gradual fall within roughly one incubation period",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Flat continuous line year-round",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gradual rise every 3 weeks matching serial person-to-person spread",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A surveillance team visits every house in a sub-district actively asking about sudden floppy paralysis in children under 15 years. Which type of surveillance is this?",
+      "rationale": "Active surveillance involves health personnel proactively seeking out unreported cases in communities or wards (vital for AFP/polio eradication). Passive surveillance relies on facilities sending routine reports.",
+      "choices": [
+        {
+          "text": "Passive surveillance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Active surveillance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sentinel lab-only surveillance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Syndromic pharmacy audit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the MAIN purpose of keeping an outbreak 'line list' during an investigation?",
+      "rationale": "A line list stores one row per case, enabling quick generation of epidemic curves, spot maps, attack rates, and lab follow-up during active response.",
+      "choices": [
+        {
+          "text": "To calculate staff overtime allowances",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To systematically track each case's demographics, onset date, location, specimen, and outcome",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To replace national census records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To list medications missing from pharmacy shelves",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does eliminating stagnant water in discarded tyres, buckets, and clogged roof gutters target yellow fever and dengue risk?",
+      "rationale": "Aedes aegypti (vector for yellow fever and dengue) breeds in domestic artificial containers holding rainwater. Source reduction breaks the aquatic larval cycle near households.",
+      "choices": [
+        {
+          "text": "Anopheles mosquitoes lay eggs only in dry soil",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aedes mosquitoes breed in clean small water-holding containers near homes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cholera vibrio multiplies in rainwater gutters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Schistosoma snails live inside tyre rims",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When planning immunization coverage targets, what happens to the herd immunity threshold (1 - 1/R0) as a pathogen becomes more contagious (higher R0)?",
+      "rationale": "Because H = 1 − 1/R₀, a higher basic reproduction number (like measles, R₀ ≈ 12–18) demands much higher population immunity (~92–95%) to halt sustained transmission.",
+      "choices": [
+        {
+          "text": "The required coverage drops sharply",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The required coverage remains unchanged at 50%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The required immune population percentage rises",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Herd immunity stops applying to viral infections",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-211": [
+    {
+      "text": "A Health Promotion Officer plans a campaign on cervical cancer screening using the Health Belief Model. Telling women their exact personal risk of developing cervical cancer addresses which construct?",
+      "rationale": "Perceived susceptibility refers to an individual's belief about their personal chance of acquiring a condition. Addressing barriers means reducing cost, fear, or travel obstacles.",
+      "choices": [
+        {
+          "text": "Perceived barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perceived susceptibility",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Self-efficacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cues to action",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A smoker says, 'I know smoking harms my lungs, and I am thinking about quitting sometime in the next 6 months, though I haven't picked a date.' Which Transtheoretical Model stage is this?",
+      "rationale": "Contemplation is marked by awareness of a problem and intention to change within ~6 months without yet planning concrete steps in the next 30 days (Preparation).",
+      "choices": [
+        {
+          "text": "Precontemplation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contemplation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Preparation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maintenance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which campaign objective is properly written as a SMART objective?",
+      "rationale": "SMART objectives are Specific, Measurable, Achievable, Relevant, and Time-bound. Only the third option defines target group, baseline-to-target metric, location, and deadline.",
+      "choices": [
+        {
+          "text": "Increase malaria awareness among mothers in the district",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Educate everyone to use mosquito nets regularly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increase nightly LLIN use among pregnant women in Sub-District B from 48% to 70% by December 2027",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Distribute more posters about malaria next quarter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before launching a maternal-health radio and durbar programme in a rural Ghanaian community, what is the FIRST appropriate community-entry step?",
+      "rationale": "Respectful entry through traditional and civic gatekeepers secures trust, cultural insight, and community ownership before mobilizing the wider public.",
+      "choices": [
+        {
+          "text": "Start distributing flyers directly at the market without notice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pay a courtesy call on the Chief, elders, Assembly Member, and local opinion leaders",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Conduct household interviews immediately at dawn",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Announce penalties for residents who skip meetings",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should draft flipcharts and IEC posters be pre-tested with a small sample of the target audience BEFORE mass printing?",
+      "rationale": "Pre-testing catches confusing visuals, offensive metaphors, or low-literacy text issues early — saving printing costs and ensuring messages trigger the intended behaviour.",
+      "choices": [
+        {
+          "text": "To satisfy printing shop tax rules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To verify comprehension, cultural acceptability, visual clarity, and unintended interpretations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To shorten the campaign budget by removing images",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To let clinic staff practice public speaking",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A graphic poster showing only terrifying images of severe illness without explaining how or where to get free screening causes residents to look away and ignore the message. Why?",
+      "rationale": "According to behaviour change theory, strong threat messages work only when paired with clear, realistic self-efficacy and response efficacy (what simple step prevents harm and where to go).",
+      "choices": [
+        {
+          "text": "Fear appeals never attract attention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High threat without perceived efficacy triggers defensive avoidance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Screening posters must avoid all human faces",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Radio always outperforms printed materials",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a KAP survey measure before and after an SBCC intervention?",
+      "rationale": "KAP surveys capture baseline awareness (Knowledge), beliefs/feelings (Attitudes), and actual behaviours (Practices), allowing evaluators to measure campaign shifts objectively.",
+      "choices": [
+        {
+          "text": "Kitchen, Ambulance, and Pharmacy stock",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Knowledge, Attitudes, and Practices",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Kidney, Anaemia, and Pregnancy indices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Key Administrative Personnel salaries",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Working with a Municipal Assembly to pass bylaws banning indoor tobacco smoking targets which level of the Social Ecological Model?",
+      "rationale": "Bylaws and legislation shape the broad policy environment, altering norms and access across the entire population rather than relying solely on individual willpower.",
+      "choices": [
+        {
+          "text": "Individual level",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Interpersonal level",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Organizational level",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Policy / Enabling environment level",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is audience segmentation essential when designing HIV prevention messages for a district?",
+      "rationale": "Tailoring content, language, tone, and channels to homogeneous subgroups improves relevance and message uptake compared with generic one-size-fits-all campaigns.",
+      "choices": [
+        {
+          "text": "To hide information from older adults",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because distinct subgroups (e.g., adolescents, pregnant women, truck drivers) face different barriers and media channels",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To reduce messages to a single technical PDF",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because one identical slogan always persuades everyone equally",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A clinic distributes posters with dense medical jargon to a farming community with low formal literacy. Which redesign BEST improves health literacy?",
+      "rationale": "Plain language plus culturally familiar visual sequences makes key protective actions immediately understandable across diverse literacy levels.",
+      "choices": [
+        {
+          "text": "Reduce the font size so more paragraphs fit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replace jargon with plain local language and clear action-oriented illustrations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Add Latin anatomical terms beside every heading",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Print entirely in small uppercase letters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-211": [
+    {
+      "text": "A 20-month-old child screened at a Child Welfare Clinic has a Mid-Upper Arm Circumference (MUAC) of 11.2 cm and no oedema. How is this child classified under Ghana/WHO CMAM guidelines?",
+      "rationale": "For children aged 6–59 months, MUAC < 11.5 cm (Red band) defines SAM; 11.5 to < 12.5 cm (Yellow) is MAM; ≥ 12.5 cm (Green) is normal.",
+      "choices": [
+        {
+          "text": "Normal nutritional status",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Moderate Acute Malnutrition (MAM)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe Acute Malnutrition (SAM)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic stunting only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 2-year-old boy has a MUAC of 12.9 cm (Green), yet physical examination reveals bilateral pitting oedema on both feet. What is the CORRECT classification?",
+      "rationale": "Bilateral pitting oedema in children 6–59 months ALWAYS classifies the child as Severe Acute Malnutrition (SAM), regardless of MUAC or weight-for-height score.",
+      "choices": [
+        {
+          "text": "Normal nutrition — reassure and send home",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Moderate Acute Malnutrition (MAM)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe Acute Malnutrition (SAM — oedematous/kwashiorkor)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simple dehydration requiring ORS only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which anthropometric indicator reflects CHRONIC malnutrition (long-term linear growth failure)?",
+      "rationale": "Low Height-for-Age (stunting) reflects prolonged or repeated undernutrition and infection over months or years. Weight-for-Height reflects acute wasting.",
+      "choices": [
+        {
+          "text": "Weight-for-Height Z-score (WHZ) < -2 SD",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Height-for-Age Z-score (HAZ) < -2 SD",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "MUAC < 11.5 cm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bilateral ankle oedema",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An adult clinic client weighs 81 kg and is 1.80 m tall. What is her Body Mass Index (BMI) and category?",
+      "rationale": "BMI = weight (kg) / height (m)² = 81 / (1.80 × 1.80) = 81 / 3.24 = 25.0 kg/m². WHO classifies 25.0–29.9 kg/m² as overweight.",
+      "choices": [
+        {
+          "text": "22.5 kg/m² (Normal)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "25.0 kg/m² (Overweight)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "28.5 kg/m² (Overweight)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "31.2 kg/m² (Obese)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the ABCD nutritional assessment framework, which component includes serum haemoglobin, ferritin, and fasting blood glucose?",
+      "rationale": "Biochemical assessment uses laboratory assays (Hb, albumin, ferritin, lipids, micronutrients) to detect subclinical deficiencies before overt physical signs appear.",
+      "choices": [
+        {
+          "text": "Anthropometric",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Biochemical",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clinical",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dietary",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a MAJOR limitation of relying on a single 24-hour dietary recall during an individual nutrition interview?",
+      "rationale": "Single-day 24-hour recalls are prone to recall bias and day-to-day intake variability; multiple non-consecutive days or FFQs better capture habitual diets.",
+      "choices": [
+        {
+          "text": "It costs too much lab equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One day may not reflect usual long-term intake and relies on participant memory",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It cannot record cooked local soups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It permanently damages food samples",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the WHO/GHS recommendation for feeding a healthy term newborn during the first 6 months of life?",
+      "rationale": "Exclusive breastfeeding for 6 months supplies complete hydration and nutrients even in warm Ghanaian climates while reducing diarrhoeal and respiratory infections.",
+      "choices": [
+        {
+          "text": "Breastmilk plus small sips of plain water in hot weather",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exclusive breastfeeding — only breastmilk (and prescribed drops/medicines/ORS if needed)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Diluted porridge starting at 3 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Infant formula at night and breastmilk in daytime",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A rural mother reports her 4-year-old cannot see well at dusk, and examination reveals foamy white patches on the temporal conjunctiva (Bitot's spots). Which deficiency is MOST likely?",
+      "rationale": "Night blindness followed by conjunctival xerosis and Bitot's spots are classic signs of Vitamin A deficiency, addressed via therapeutic vitamin A dosing and dietary rich foods.",
+      "choices": [
+        {
+          "text": "Vitamin C deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin A deficiency",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Thiamine (Vitamin B1) deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iodine deficiency",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dietary pairing BEST enhances absorption of plant-based (non-haem) iron from beans and leafy green stews?",
+      "rationale": "Ascorbic acid (Vitamin C) reduces ferric iron to the absorbable ferrous form and counters phytate inhibition. Tannins in tea/coffee inhibit non-haem iron absorption.",
+      "choices": [
+        {
+          "text": "Drinking strong black tea during the meal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adding Vitamin C-rich citrus, tomato, or pawpaw with the meal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Taking high-dose calcium tablets simultaneously",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drinking coffee immediately after eating",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A child has a Weight-for-Height Z-score (WHZ) of -2.4 SD with no oedema. How is this child classified?",
+      "rationale": "WHZ between -3 SD and < -2 SD represents moderate acute malnutrition/wasting (MAM). Below -3 SD defines severe wasting (SAM).",
+      "choices": [
+        {
+          "text": "Normal weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Moderate wasting (MAM)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Severe wasting (SAM)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overweight",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-121": [
+    {
+      "text": "According to CLSI venepuncture standards, what is the CORRECT order of draw when collecting blood cultures, PT/INR (light blue), serum chemistry (gold SST), CBC (lavender), and glucose (grey)?",
+      "rationale": "Blood cultures go first to maintain sterility; Light Blue (citrate) precedes additive tubes like EDTA (Lavender) so potassium/calcium/coagulants are not contaminated; Grey (fluoride) goes last.",
+      "choices": [
+        {
+          "text": "Lavender → Light Blue → Gold SST → Blood culture → Grey",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blood culture → Light Blue → Gold SST → Lavender → Grey",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Gold SST → Lavender → Light Blue → Blood culture → Grey",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grey → Lavender → Gold SST → Light Blue → Blood culture",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a Light Blue (sodium citrate) tube NEVER be drawn immediately after a Lavender (EDTA) tube using the same needle?",
+      "rationale": "Even tiny EDTA contamination binds calcium ions and adds potassium, invalidating coagulation testing (PT/INR, aPTT) and potentially skewing serum K+ and Ca2+ if chemistry follows.",
+      "choices": [
+        {
+          "text": "EDTA dissolves glass tubes instantly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "EDTA carryover chelates calcium and falsely prolongs coagulation times (PT/aPTT)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Citrate turns red blood cells blue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lavender tubes prevent serum clotting forever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A coagulation specimen in a Light Blue (sodium citrate) tube is only half-filled to the required indicator mark. What should the lab scientist do?",
+      "rationale": "Coagulation tubes require a strict 9:1 blood-to-citrate ratio. Underfilling creates excess citrate, binding extra calcium during testing and falsely prolonging PT and aPTT.",
+      "choices": [
+        {
+          "text": "Run PT/INR normally and multiply by 2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reject the specimen and request a properly filled redraw",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Top it up using blood from the Lavender EDTA tube",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spin at double speed and report a note",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Keeping a tourniquet tightly applied for more than 3 minutes before drawing blood causes which pre-analytical error?",
+      "rationale": "Prolonged venous stasis drives water out of vessels into tissues (haemoconcentration), artificially elevating large proteins, protein-bound ions (calcium), packed cells, and electrolytes.",
+      "choices": [
+        {
+          "text": "Dilutional drop in haemoglobin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Haemoconcentration falsely raising total protein, albumin, calcium, and potassium",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Complete destruction of platelets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "False negative malaria smear",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which additive is found inside a Grey-top tube used for accurate fasting blood glucose testing?",
+      "rationale": "Sodium fluoride inhibits the glycolytic enzyme enolase, stopping RBCs from consuming glucose after collection; potassium oxalate acts as the anticoagulant.",
+      "choices": [
+        {
+          "text": "Sodium heparin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "K2EDTA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sodium fluoride with potassium oxalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Thrombin clot activator",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the safest way to verify a conscious inpatient's identity immediately before phlebotomy?",
+      "rationale": "Open-ended questioning using at least two unique identifiers (full name + DOB or MRN) matches WHO patient safety standards. Bed numbers change and patients may nod when confused.",
+      "choices": [
+        {
+          "text": "Check the bed number written on the requisition form only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask the patient to state their full name and verify against a second identifier (DOB or MRN/wristband)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ask 'Are you Kwame?' and wait for a nod",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirm with the visitor sitting beside the bed",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When should specimen tubes be labelled?",
+      "rationale": "Bedside labelling immediately post-draw eliminates misidentification/wrong-blood-in-tube errors, which carry fatal risks such as ABO-incompatible transfusions.",
+      "choices": [
+        {
+          "text": "At the reception desk before walking to the ward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At the patient's bedside immediately after collection while verifying identity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "At the end of the shift when sorting batches",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inside the central lab after centrifugation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which collection error MOST commonly causes in-vitro haemolysis (falsely elevated potassium and LDH)?",
+      "rationale": "Mechanical shear stress from forceful syringe plunging, small-gauge needles, wet alcohol skin, or vigorous shaking ruptures RBC membranes, releasing intracellular potassium and enzymes.",
+      "choices": [
+        {
+          "text": "Gently inverting tubes 5–8 times",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing blood through a narrow needle into vacuum tubes or vigorous shaking",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing alcohol prep to dry completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removing the tourniquet as blood begins flowing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Where is the safest anatomical site for a capillary heel-stick blood draw on a neonate?",
+      "rationale": "Puncturing the medial or lateral plantar borders avoids the shallow calcaneus bone underneath the centre and back of the heel, preventing osteomyelitis and nerve injury.",
+      "choices": [
+        {
+          "text": "Central arch of the foot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medial or lateral plantar surface of the heel",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tip of the big toe",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Posterior curvature of the calcaneus",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which incoming CBC specimen in a Lavender EDTA tube MUST be rejected at laboratory reception?",
+      "rationale": "Clots consume platelets and trap cells, invalidating CBC counts, while unlabelled tubes pose an unacceptable patient-safety identification risk. Both require mandatory rejection and recollection.",
+      "choices": [
+        {
+          "text": "Inverted gently 8 times and filled to line",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arrived 20 minutes after collection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Visibly clotted specimen or unlabelled tube",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Collected using a 21G needle",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-211": [
+    {
+      "text": "During an MSE, a patient states he hears clear voices insulting him while alone in a quiet room with no one speaking. How is this documented?",
+      "rationale": "A hallucination is a false sensory perception occurring in the absence of an external stimulus. An illusion misinterprets a real stimulus (e.g., mistaking a shadow for a person).",
+      "choices": [
+        {
+          "text": "Illusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Auditory hallucination",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delusion of reference",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flight of ideas",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A manic patient speaks rapidly, jumping from hospitals to politics to rhyming songs ('bed, red, said, lead'). Which thought-process sign is this?",
+      "rationale": "Flight of ideas features rapid, pressured speech jumping quickly across topics linked by loose or rhyming (clang) associations — a hallmark feature of acute mania.",
+      "choices": [
+        {
+          "text": "Thought blocking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Poverty of speech",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flight of ideas",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Concrete thinking",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do 'mood' and 'affect' differ when documenting a Mental Status Examination?",
+      "rationale": "Record mood verbatim from the patient (e.g., 'empty and sad'), while describing affect by range, stability, and congruence (e.g., 'constricted, tearful, congruent with mood').",
+      "choices": [
+        {
+          "text": "Mood is objective observation; affect is always written as a number",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mood is the patient's sustained subjective emotional state in their own words; affect is the clinician's objective observed expression",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both terms mean the patient's level of memory",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Affect refers strictly to sleep hygiene",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Asking a depressed patient directly whether they have thoughts of ending their life, a plan, or access to means is BEST described as:",
+      "rationale": "Evidence shows calm, direct, empathetic questioning reduces distress and identifies imminent danger without implanting suicidal thoughts.",
+      "choices": [
+        {
+          "text": "Dangerous because it plants suicidal ideas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Essential clinical safety assessment that does not increase suicide risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Illegal without a court order",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only permitted after discharge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 32-year-old man screens positive on AUDIT-C with a score of 6. What does this result indicate?",
+      "rationale": "AUDIT-C scores range 0–12; scores ≥4 in men (≥3 in women) signal hazardous alcohol use, triggering brief motivational counselling and deeper screening for dependence.",
+      "choices": [
+        {
+          "text": "Zero alcohol risk — discharge without counselling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hazardous/risky drinking warranting brief intervention and fuller alcohol assessment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Confirmed liver cirrhosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Need for immediate electroconvulsive therapy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A client completes the PHQ-9 depression screen with a total score of 16 and selects '1 (several days)' on Item 9 (thoughts of being better off dead/hurting self). What is the priority?",
+      "rationale": "PHQ-9 scores of 15–19 indicate moderately severe depression. Any positive response (>0) on Item 9 always mandates direct suicide risk screening and safety planning.",
+      "choices": [
+        {
+          "text": "Ignore Item 9 because the total is under 20",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Classify as moderately severe depression and conduct an immediate suicide-risk safety assessment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Re-test in 12 months with no follow-up",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Advise only extra coffee and exercise",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Mental Health Act, 2012 (Act 846), what core principle governs admission and treatment of people living with mental illness?",
+      "rationale": "Act 846 protects dignity, equality, informed consent, least-restrictive community-oriented care, and independent Mental Health Review Tribunal oversight for involuntary care.",
+      "choices": [
+        {
+          "text": "Permanent institutionalization without review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protection of human rights, dignity, informed consent, and least-restrictive care with tribunal safeguards",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Families may forcibly confine patients indefinitely at home",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Denying consent rights to all psychiatric outpatients",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient given haloperidol develops sudden upward rolling of the eyes (oculogyric crisis) and painful neck stiffness (torticollis). What is the FIRST-line management?",
+      "rationale": "Acute dystonia is a distressing but rapidly reversible extrapyramidal reaction to dopamine blockade. Immediate anticholinergic or antihistamine treatment relieves spasm quickly.",
+      "choices": [
+        {
+          "text": "Double the haloperidol dose immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Administer an anticholinergic (e.g., biperiden/trihexyphenidyl/benztropine) or IM diphenhydramine and notify the prescriber",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Place the patient in dark solitary isolation without medication",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give high-dose oral caffeine",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which MSE finding reflects preserved 'insight'?",
+      "rationale": "Insight evaluates whether the patient recognizes their condition as a health issue and understands treatment needs. Naming the President/recalling words tests orientation and memory.",
+      "choices": [
+        {
+          "text": "The patient blames witchcraft and refuses follow-up despite repeated relapses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The patient acknowledges experiencing illness symptoms and understands the benefit of treatment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The patient names the current President accurately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The patient recalls three words after 5 minutes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes a delusion from a cultural or religious belief shared by a patient's community?",
+      "rationale": "Clinicians must evaluate beliefs within the person's cultural and religious context. A belief normatively held by a community is not classified as a delusion.",
+      "choices": [
+        {
+          "text": "Delusions are fixed false beliefs idiosyncratic to the individual and unshared by their cultural/religious group",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delusions only occur after age 65",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cultural beliefs always respond to antipsychotics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delusions disappear immediately when logically debated",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-211": [
+    {
+      "text": "Which set correctly lists the five classic cardinal signs of acute inflammation?",
+      "rationale": "Acute vascular vasodilation and increased capillary permeability produce redness, warmth, swelling, mediator-driven pain, and functional impairment.",
+      "choices": [
+        {
+          "text": "Cyanosis, clubbing, oedema, jaundice, pallor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rubor (redness), calor (heat), tumor (swelling), dolor (pain), functio laesa (loss of function)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fever, chills, night sweats, weight loss, haemoptysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tachycardia, bradypnoea, hypothermia, rash, vertigo",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which leukocyte predominates in the tissue infiltrate during the FIRST 6–24 hours of acute bacterial pneumonia?",
+      "rationale": "Neutrophils are first-line acute responders in bacterial infection and suppuration; chronic inflammation and viral states shift toward lymphocytes and macrophages.",
+      "choices": [
+        {
+          "text": "Lymphocytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neutrophils (polymorphonuclear leukocytes)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eosinophils",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plasma cells",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which type of necrosis classically characterizes a tuberculous granuloma in the lungs?",
+      "rationale": "Mycobacterium tuberculosis triggers granulomatous inflammation with cheese-like (caseous) necrosis centrally. Brain infarcts undergo liquefactive necrosis; myocardial infarcts undergo coagulative necrosis.",
+      "choices": [
+        {
+          "text": "Coagulative necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Liquefactive necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Caseous necrosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fibrinoid necrosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which three factors make up Virchow's triad predisposing a surgical patient to Deep Vein Thrombosis (DVT)?",
+      "rationale": "Immobilization (stasis), vessel trauma/inflammation (endothelial damage), and prothrombotic states (cancer, pregnancy, OCPs) drive venous clot formation.",
+      "choices": [
+        {
+          "text": "Hypoxia, fever, and jaundice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Venous stasis, endothelial injury, and hypercoagulability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Anaemia, thrombocytopenia, and alkalosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypertension, bradycardia, and hypoglycaemia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A chronic smoker's bronchial lining shifts from pseudostratified ciliated columnar epithelium to stratified squamous epithelium. What is this reversible adaptive change called?",
+      "rationale": "Metaplasia is the reversible replacement of one mature differentiated cell type by another better suited to chronic stress, though persistent irritation risks later dysplasia.",
+      "choices": [
+        {
+          "text": "Metaplasia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Apoptosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypertrophy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Metastasis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 68-year-old man presents with community-acquired pneumonia: confused, urea 9.2 mmol/L, RR 32/min, BP 84/56 mmHg. What is his CURB-65 score and disposition?",
+      "rationale": "He meets all 5 criteria: Confusion (1), Urea >7 (1), RR ≥30 (1), BP <90/60 (1), Age ≥65 (1) = CURB-65 score 5, predicting very high mortality requiring immediate aggressive inpatient care.",
+      "choices": [
+        {
+          "text": "Score 1 — treat safely at home",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Score 2 — routine clinic follow-up in 1 week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Score 5 — severe pneumonia requiring urgent inpatient/ICU-level care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Score 0 — oral hydration only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hypersensitivity type mediates a positive Mantoux (tuberculin) skin test read 48–72 hours after intradermal PPD injection?",
+      "rationale": "PPD induration relies on sensitized CD4+ T-lymphocytes and macrophages rather than antibodies, taking 48–72 hours to peak (Type IV delayed hypersensitivity).",
+      "choices": [
+        {
+          "text": "Type I (IgE immediate)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type II (cytotoxic antibody)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type III (immune complex)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type IV (delayed T-cell mediated)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient's CBC shows Hb 8.2 g/dL, MCV 68 fL (low), and low ferritin. What is the MOST likely morphologic category and cause?",
+      "rationale": "MCV < 80 fL defines microcytosis; combined with low ferritin it confirms iron deficiency anaemia (evaluate underlying GI/menstrual/hookworm blood loss).",
+      "choices": [
+        {
+          "text": "Macrocytic megaloblastic anaemia (B12 deficiency)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Microcytic hypochromic anaemia (iron deficiency)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normocytic haemolytic anaemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Polycythaemia vera",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hallmark feature reliably distinguishes a MALIGNANT tumour from a benign tumour?",
+      "rationale": "Local invasion and distant metastasis are definitive hallmarks of malignancy; benign tumours remain localized and encapsulated.",
+      "choices": [
+        {
+          "text": "Presence of a smooth fibrous capsule",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Invasion of surrounding tissue and distant metastasis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Slow uniform growth rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cell nuclei identical to surrounding normal tissue",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient with severe urosepsis arrives hypotensive (BP 76/44 mmHg), febrile, and confused. What is the immediate priority bundle action?",
+      "rationale": "Every hour of delayed antibiotics in septic shock sharply raises mortality. Obtain cultures rapidly without delaying first-dose broad-spectrum IV antibiotics alongside IV fluid resuscitation and hemodynamic monitoring.",
+      "choices": [
+        {
+          "text": "Wait 48 hours for culture sensitivity before starting antibiotics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Obtain blood cultures promptly, begin rapid IV crystalloid resuscitation, and administer empirical broad-spectrum IV antibiotics without delay",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribe oral paracetamol and send home",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give high-dose oral diuretics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
