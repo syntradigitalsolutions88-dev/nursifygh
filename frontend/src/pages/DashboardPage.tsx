@@ -585,7 +585,7 @@ export default function DashboardPage() {
                 })()}
 
                 {/* 1-Tap Clinical & Ward Readiness Launchers (Mobile + Desktop) */}
-                <section aria-label="Clinical and ward readiness tools" className="grid grid-cols-3 gap-2.5 sm:gap-3.5">
+                <section aria-label={isAlliedHealth ? "Practicum and study readiness tools" : "Clinical and ward readiness tools"} className="grid grid-cols-3 gap-2.5 sm:gap-3.5">
                     {isAlliedHealth ? (
                         <Link
                             to="/clinicals"
@@ -1509,7 +1509,7 @@ export default function DashboardPage() {
                             ))}
                         </div>
 
-                        {studioSubTab === "audio" && <WardWalkAudioPlayer />}
+                        {studioSubTab === "audio" && !isAlliedHealth && <WardWalkAudioPlayer />}
                         {studioSubTab === "exam" && <ExamCountdown />}
                     </div>
                 )}
@@ -1551,7 +1551,7 @@ export default function DashboardPage() {
                         <div className="rounded-xl bg-teal-50 border border-teal-200 p-3 text-xs text-teal-950 space-y-1">
                             <p className="font-extrabold">What you will be able to generate:</p>
                             <p>• Academic essays, term papers, seminar reports, and presentations across all courses</p>
-                            <p>• Comprehensive coursework assignments, case analyses, and care plans across disciplines</p>
+                            <p>{isAlliedHealth ? "• Comprehensive coursework assignments, case analyses, and structured reports across disciplines" : "• Comprehensive coursework assignments, case analyses, and care plans across disciplines"}</p>
                             <p>• Print-ready formatting with your school&apos;s exact cover page</p>
                         </div>
                         <button
