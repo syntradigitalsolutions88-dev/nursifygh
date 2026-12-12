@@ -33,7 +33,7 @@ logger = logging.getLogger(__name__)
 
 MANUAL_MOMO_NUMBER = "0556025785"
 MANUAL_MOMO_NAME = "ABRAHAM DIVINE DIAME"
-MANUAL_PRICE_GHS = 30
+MANUAL_PRICE_GHS = 80  # Matches PLAN_CATALOG["SEMESTER_120"] (120 days)
 ADMIN_NOTIFICATION_EMAIL = "syntradigitalsolutions88@gmail.com"
 
 

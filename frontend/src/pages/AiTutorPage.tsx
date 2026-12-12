@@ -8,6 +8,8 @@ import Button from "../components/ui/Button"
 import api from "../api/client"
 import { exportAsDocx, exportAsPdf, exportAsPptx } from "../utils/documentExport"
 
+import { useAuth } from "../contexts/AuthContext"
+import { getRegulatoryCouncilCode, isAlliedHealthProgram } from "../types/api"
 type DepartmentId = "RGN" | "RM" | "RPN" | "CHN" | "NAC" | "NAP"
 
 interface DepartmentTool {
@@ -604,6 +606,7 @@ function detectStoredAdminFlag(): boolean {
 }
 
 export default function AiTutorPage() {
+    const { user } = useAuth()
     const [searchParams] = useSearchParams()
     const handledParamRef = useRef<string | null>(null)
     const threadEndRef = useRef<HTMLDivElement | null>(null)
@@ -1668,7 +1671,7 @@ export default function AiTutorPage() {
                                                 type="button"
                                                 onClick={() => {
                                                     const focus = m.topicHint || m.framework || "this topic"
-                                                    askTutor(`Generate 10 similar NMC-style multiple-choice exam questions (4 options A-D, clearly stated correct answer, and brief clinical rationale) based on: ${focus}`)
+                                                    askTutor(`Generate 10 similar ${getRegulatoryCouncilCode(user?.program)}-style multiple-choice exam questions (4 options A-D, clearly stated correct answer, and brief ${isAlliedHealthProgram(user?.program) ? "exam" : "clinical"} rationale) based on: ${focus}`)
                                                 }}
                                                 disabled={sending}
                                                 className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors"

@@ -130,7 +130,7 @@ class CourseQuestionsSmartView(APIView):
         if course.category == "N&MC Focus" and not is_pro:
             return Response(
                 {
-                    "detail": "N&MC Focus Licensure Drills require an active Semester Pass (GHS 30 for 120 days).",
+                    "detail": "N&MC Focus Licensure Drills require an active pass (GHS 80 Semester Pass for 120 days, or from GHS 12).",
                     "code": "nmc_focus_pro_required",
                     "course_code": course.code,
                     "course_title": course.title,
@@ -240,7 +240,7 @@ class QuizSubmitView(APIView):
         if course.category == "N&MC Focus" and not is_pro:
             return Response(
                 {
-                    "detail": "N&MC Focus Licensure Drills require an active Semester Pass (GHS 30 for 120 days).",
+                    "detail": "N&MC Focus Licensure Drills require an active pass (GHS 80 Semester Pass for 120 days, or from GHS 12).",
                     "code": "nmc_focus_pro_required",
                 },
                 status=status.HTTP_403_FORBIDDEN,
@@ -334,6 +334,15 @@ class MockExamSubmitView(APIView):
             questions = Question.objects.filter(
                 id__in=question_ids, is_published=True, review_status="APPROVED"
             )
+        elif getattr(request.user, "is_allied_health", False):
+            questions = Question.objects.filter(
+                course__level=request.user.level,
+                course__program=request.user.program,
+                id__in=question_ids,
+                course__is_published=True,
+                is_published=True,
+                review_status="APPROVED",
+            ).exclude(course__category="N&MC Focus")
         else:
             questions = Question.objects.filter(
                 Q(course__level=request.user.level, course__program=request.user.program)

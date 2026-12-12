@@ -113,8 +113,12 @@ class QuizSubmissionSerializer(serializers.Serializer):
         except Course.DoesNotExist:
             raise serializers.ValidationError("Course not found or unpublished.")
             
-        # Admin & N&MC Focus bypass: allow all students to submit any NMC-300* Focus bank
-        if not request.user.is_superuser and course.category != "N&MC Focus":
+        # Admin & N&MC Focus bypass: allow only non-Allied Health students to submit NMC-300* Focus banks
+        is_nmc_focus_allowed = (
+            course.category == "N&MC Focus"
+            and not getattr(request.user, "is_allied_health", False)
+        )
+        if not request.user.is_superuser and not is_nmc_focus_allowed:
             if course.level != request.user.level or course.program != request.user.program:
                 raise serializers.ValidationError(
                     "This course is not available for your level and program."

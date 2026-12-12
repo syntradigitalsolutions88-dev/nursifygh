@@ -119,10 +119,10 @@ def _pick_blitz_questions(program: str, level: int, count: int = 15, focus: str 
             continue
         random.shuffle(choices)
         correct_idx = next((idx for idx, c in enumerate(choices) if c.is_correct), 0)
-        rationale = (q.rationale or choices[correct_idx].rationale or "Review N&MC standard clinical protocol.").strip()
+        rationale = (q.rationale or choices[correct_idx].rationale or "Review standard clinical and examination protocol.").strip()
         out.append({
             "id": str(q.id),
-            "course_code": getattr(q.course, "code", "NMC"),
+            "course_code": getattr(q.course, "code", "GEN"),
             "stem": q.text.strip(),
             "options": [c.text.strip() for c in choices],
             "correctIndex": correct_idx,

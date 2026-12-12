@@ -14,6 +14,7 @@ import {
     type PptxTemplateId,
 } from "../utils/assignmentExport"
 
+import { getProgramLabel, isAlliedHealthProgram, hasClinicalPractice } from "../types/api"
 interface SchoolPreset {
     id: string
     label: string
@@ -256,12 +257,17 @@ export default function AssignmentStudioPage() {
         return false
     }
 
+    const isAllied = isAlliedHealthProgram(user?.program)
+    const userProgLabel = getProgramLabel(user?.program)
+    const defaultDeptName = isAllied
+        ? `Department of ${userProgLabel.replace(/\s*\([^)]*\)$/, "")}`
+        : "Department of Nursing and Midwifery"
     const [presetId, setPresetId] = useState<string>("nmtc_moh")
     const [institution, setInstitution] = useState<string>(
-        user?.institution || "Nursing and Midwifery Training College"
+        user?.institution || (isAllied ? "College of Health / Tertiary Health Institution" : "Nursing and Midwifery Training College")
     )
-    const [department, setDepartment] = useState<string>("Department of Nursing and Midwifery")
-    const [programme, setProgramme] = useState<string>(user?.program || "General Nursing (RGN)")
+    const [department, setDepartment] = useState<string>(defaultDeptName)
+    const [programme, setProgramme] = useState<string>(user?.program ? userProgLabel : "General Nursing (RGN)")
     const [level, setLevel] = useState<string>(user?.level ? `Level ${user.level}` : "Level 200")
     const [courseCode, setCourseCode] = useState<string>("")
     const [courseTitle, setCourseTitle] = useState<string>("")
@@ -283,7 +289,9 @@ export default function AssignmentStudioPage() {
     const [assignmentType, setAssignmentType] = useState<"ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR" | "PRACTICUM">("ESSAY")
     const [includeDeclaration, setIncludeDeclaration] = useState<boolean>(true)
     const [declarationText, setDeclarationText] = useState<string>(
-        "I/We declare that this assignment is my/our original academic work and that all clinical guidelines, textbooks, and literature sources used have been properly cited."
+        isAllied
+            ? "I/We declare that this assignment is my/our original academic work and that all academic guidelines, textbooks, and literature sources used have been properly cited."
+            : "I/We declare that this assignment is my/our original academic work and that all clinical guidelines, textbooks, and literature sources used have been properly cited."
     )
     const [showProgrammeLevel, setShowProgrammeLevel] = useState<boolean>(true)
     const [showIndexNumber, setShowIndexNumber] = useState<boolean>(true)
@@ -638,7 +646,7 @@ ${formattedCitations.trim()}`
     const buildCoverMeta = (): AssignmentCoverMeta => ({
         institution: institution.trim() || "Tertiary Health Institution",
         department: department.trim() || "Department of Health Sciences",
-        programme: programme.trim() || "General Nursing (RGN)",
+        programme: programme.trim() || userProgLabel,
         level: level.trim() || "Level 200",
         courseCode: courseCode.trim(),
         courseTitle: courseTitle.trim(),
@@ -690,10 +698,10 @@ ${formattedCitations.trim()}`
                                 Print-Ready Academic Studio
                             </span>
                             <h1 className="mt-2 text-xl sm:text-2xl font-extrabold tracking-tight">
-                                School-Compliant Assignment &amp; Care Plan Studio
+                                {isAllied ? "School-Compliant Assignment & Academic Studio" : "School-Compliant Assignment & Care Plan Studio"}
                             </h1>
                             <p className="mt-1 text-xs sm:text-sm text-teal-100/90 max-w-2xl">
-                                Build submission-ready nursing and midwifery essays, NANDA-I care plans, clinical case studies, and seminar briefs with your school cover page, crest, margins, and APA 7th, Vancouver, or Harvard citations.
+                                {isAllied ? "Build submission-ready essays, research briefs, case analyses, and seminar reports with your school cover page, crest, margins, and APA 7th, Vancouver, or Harvard citations." : "Build submission-ready nursing and midwifery essays, NANDA-I care plans, clinical case studies, and seminar briefs with your school cover page, crest, margins, and APA 7th, Vancouver, or Harvard citations."}
                             </p>
                         </div>
                         <div className="flex flex-wrap gap-2 text-xs font-semibold">
@@ -1162,11 +1170,11 @@ ${formattedCitations.trim()}`
                                 </h2>
                             </div>
 
-                            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                            <div className={`grid grid-cols-2 ${isAllied ? "sm:grid-cols-4" : "sm:grid-cols-5"} gap-2`}>
                                 {[
                                     { id: "ESSAY", label: "Term Paper / Essay" },
-                                    { id: "CARE_PLAN", label: "NANDA Care Plan" },
-                                    { id: "CASE_STUDY", label: "Clinical Case Study" },
+                                    ...(isAllied ? [] : [{ id: "CARE_PLAN", label: "NANDA Care Plan" }]),
+                                    { id: "CASE_STUDY", label: isAllied && !hasClinicalPractice(user?.program) ? "Case Study" : "Clinical Case Study" },
                                     { id: "SEMINAR", label: "Seminar Brief" },
                                     { id: "PRACTICUM", label: "Practicum Report" },
                                 ].map((t) => (

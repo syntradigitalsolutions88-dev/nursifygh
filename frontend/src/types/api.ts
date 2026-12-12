@@ -18,7 +18,16 @@ export type NursingProgram =
     | "CMH"
     | "PA"
 
-export const ALLIED_HEALTH_PROGRAMS: ReadonlySet<string> = new Set([
+export const NURSING_PROGRAM_LIST = [
+    "GENERAL",
+    "MIDWIFERY",
+    "PSYCHIATRIC",
+    "COMMUNITY",
+    "NAC",
+    "NAP",
+] as const
+
+export const ALLIED_HEALTH_PROGRAM_LIST = [
     "HIM",
     "DCE",
     "HP",
@@ -26,14 +35,58 @@ export const ALLIED_HEALTH_PROGRAMS: ReadonlySet<string> = new Set([
     "MLS",
     "CMH",
     "PA",
+] as const
+
+export const NURSING_PROGRAMS: ReadonlySet<string> = new Set<string>(NURSING_PROGRAM_LIST)
+export const ALLIED_HEALTH_PROGRAMS: ReadonlySet<string> = new Set<string>(ALLIED_HEALTH_PROGRAM_LIST)
+const CLINICAL_ALLIED_LIST = ["PA", "CMH"] as const
+const CLINICAL_PRACTICE_SET: ReadonlySet<string> = new Set<string>([
+    ...NURSING_PROGRAM_LIST,
+    ...CLINICAL_ALLIED_LIST,
+])
+const DIAGNOSTICS_ATLAS_SET: ReadonlySet<string> = new Set<string>([
+    ...NURSING_PROGRAM_LIST,
+    ...CLINICAL_ALLIED_LIST,
+    "MLS",
+])
+const PARTOGRAPH_SET: ReadonlySet<string> = new Set<string>([
+    "GENERAL",
+    "MIDWIFERY",
+    "COMMUNITY",
+    "NAC",
+    "NAP",
 ])
 
 export function isAlliedHealthProgram(program?: string | null): boolean {
     return ALLIED_HEALTH_PROGRAMS.has(String(program || "").toUpperCase())
 }
 
+export function isNursingProgram(program?: string | null): boolean {
+    return NURSING_PROGRAMS.has(String(program || "").toUpperCase())
+}
+
+export function hasClinicalPractice(program?: string | null): boolean {
+    return CLINICAL_PRACTICE_SET.has(String(program || "").toUpperCase())
+}
+
+export function hasDiagnosticsAtlas(program?: string | null): boolean {
+    return DIAGNOSTICS_ATLAS_SET.has(String(program || "").toUpperCase())
+}
+
+export function hasPartographLab(program?: string | null): boolean {
+    return PARTOGRAPH_SET.has(String(program || "").toUpperCase())
+}
+
+export function getRegulatoryCouncilCode(program?: string | null): "N&MC" | "AHPC" | "MDC" {
+    const p = String(program || "").toUpperCase()
+    if (p === "PA") return "MDC"
+    if (ALLIED_HEALTH_PROGRAMS.has(p)) return "AHPC"
+    return "N&MC"
+}
+
 export function getProgramShortCode(program?: string | null): string {
     const p = String(program || "").toUpperCase()
+    if (p === "GENERAL") return "RGN"
     if (p === "PSYCHIATRIC") return "RPN"
     if (p === "MIDWIFERY") return "RM"
     if (p === "COMMUNITY") return "CHN"
@@ -46,11 +99,12 @@ export function getProgramShortCode(program?: string | null): string {
     if (p === "MLS") return "MLS"
     if (p === "CMH") return "CMH"
     if (p === "PA") return "PA"
-    return "RGN"
+    return p || "—"
 }
 
 export function getProgramLabel(program?: string | null): string {
     const p = String(program || "").toUpperCase()
+    if (p === "GENERAL") return "General Nursing (RGN)"
     if (p === "PSYCHIATRIC") return "Psychiatric Nursing (RPN)"
     if (p === "MIDWIFERY") return "Midwifery (RM)"
     if (p === "COMMUNITY") return "Community Health (CHN)"
@@ -63,7 +117,7 @@ export function getProgramLabel(program?: string | null): string {
     if (p === "MLS") return "Medical Laboratory Sciences (MLS)"
     if (p === "CMH") return "Community Mental Health (CMH)"
     if (p === "PA") return "Physician Assistantship (PA)"
-    return "General Nursing (RGN)"
+    return p || "Health Sciences"
 }
 export type PlanTier = "FREE" | "SPRINT_7" | "MONTHLY_30" | "SEMESTER_120" | "SQUAD_REWARD"
 

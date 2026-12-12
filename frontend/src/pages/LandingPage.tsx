@@ -142,7 +142,7 @@ const faqs = [
     },
     {
         q: "How much does the full Semester Pass cost?",
-        a: "GHS 30 for a full 120-day semester pass. One payment unlocks unlimited access to all 19,789+ questions, 60-minute CBT mock exams, Voice AI Oral Viva, Snap-to-Study-Pack, Unfolding Ward Cases, OSCE checklists, and Care Plans. No monthly charges.",
+        a: "GHS 80 for a full 120-day Semester Pass (or GHS 12 for a 7-Day Sprint / GHS 30 for a 30-Day Pass). One payment unlocks unlimited access to past questions, 60-minute CBT mock exams, Snap-to-Study-Pack, AI Tutor, Assignment Studio, and programme clinical tools. No auto-renewals.",
     },
     {
         q: "Can I pay with Mobile Money?",

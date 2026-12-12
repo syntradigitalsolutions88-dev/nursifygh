@@ -15,7 +15,7 @@ import { loadFlashcardDeck } from "../utils/flashcardDeck"
 import { listOfflinePacks } from "../utils/offlineExamPack"
 import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
 import StudentNotificationInbox from "../components/StudentNotificationInbox"
-import { getProgramLabel, getProgramShortCode, isAlliedHealthProgram } from "../types/api"
+import { getProgramLabel, getProgramShortCode, isAlliedHealthProgram, hasClinicalPractice, isNursingProgram, getRegulatoryCouncilCode } from "../types/api"
 import { getSubscriptionStatus } from "../api/payments"
 import { openUpgradeModal } from "../components/UpgradeModal"
 
@@ -188,20 +188,36 @@ export default function DashboardPage() {
 
     const isStaff = Boolean(user.is_staff || user.is_superuser)
     const isAlliedHealth = isAlliedHealthProgram(user.program)
+    const showNursingTools = isStaff || isNursingProgram(user.program)
+    const showClinicalTools = isStaff || hasClinicalPractice(user.program)
 
     const quickTools = [
-        {
-            label: "Care Plans",
-            to: "/careplans",
-            img: "/images/features/careplans.svg",
-            bg: "bg-emerald-50/80 border-emerald-200/80",
-        },
-        {
-            label: "Pharmacology",
-            to: "/pharmacology",
-            img: "/images/features/pharmacology.svg",
-            bg: "bg-rose-50/80 border-rose-200/80",
-        },
+        showNursingTools
+            ? {
+                  label: "Care Plans",
+                  to: "/careplans",
+                  img: "/images/features/careplans.svg",
+                  bg: "bg-emerald-50/80 border-emerald-200/80",
+              }
+            : {
+                  label: "Assignments",
+                  to: "/assignments",
+                  img: "/images/features/submissions.svg",
+                  bg: "bg-emerald-50/80 border-emerald-200/80",
+              },
+        showClinicalTools
+            ? {
+                  label: "Pharmacology",
+                  to: "/pharmacology",
+                  img: "/images/features/pharmacology.svg",
+                  bg: "bg-rose-50/80 border-rose-200/80",
+              }
+            : {
+                  label: "Smart Revision",
+                  to: "/revision",
+                  img: "/images/features/revision.svg",
+                  bg: "bg-rose-50/80 border-rose-200/80",
+              },
         {
             label: "Analytics",
             to: "/analytics",
@@ -494,7 +510,7 @@ export default function DashboardPage() {
                                         </p>
                                         <p className="text-xs sm:text-sm opacity-85">
                                             {isTrial
-                                                ? "Upgrade anytime for GHS 30 — 120 full days stack on top of your remaining trial."
+                                                ? "Upgrade anytime for GHS 80 (120 days) — or from GHS 12 — and days stack on top of your remaining trial."
                                                 : "Renew now for GHS 30 to extend your Semester Pass by 120 days."}
                                         </p>
                                     </div>
@@ -530,7 +546,7 @@ export default function DashboardPage() {
                             <div className="flex flex-wrap items-center justify-between gap-3">
                                 <div>
                                     <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">Free Plan • Daily &amp; Lifetime Allowances</p>
-                                    <h2 className="text-base font-extrabold text-slate-900 mt-0.5">Your Free N&amp;MC Study Quotas</h2>
+                                    <h2 className="text-base font-extrabold text-slate-900 mt-0.5">{isAlliedHealth ? `Your Free ${getRegulatoryCouncilCode(user.program)} Study Quotas` : "Your Free N&MC Study Quotas"}</h2>
                                 </div>
                                 <button type="button" onClick={() => openUpgradeModal({ defaultTier: "SEMESTER_120" })} className="shrink-0 rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2 text-xs sm:text-sm font-extrabold text-white shadow-xs cursor-pointer">
                                     Unlock Unlimited Pro →
@@ -542,7 +558,7 @@ export default function DashboardPage() {
                                     <div className="mt-2 h-1.5 w-full rounded-full bg-slate-100 overflow-hidden"><div className="h-full rounded-full bg-teal-600" style={{ width: `${Math.min(100, Math.round((mcqLeft / 15) * 100))}%` }} /></div>
                                 </Link>
                                 <Link to="/ai-tutor" className="rounded-xl border border-slate-200 bg-white p-3 hover:border-teal-300 transition-colors">
-                                    <div className="flex items-center justify-between text-xs font-bold text-slate-700"><span>AI Nursing Tutor</span><span className="text-indigo-700">{aiLeft}/3 today</span></div>
+                                    <div className="flex items-center justify-between text-xs font-bold text-slate-700"><span>{isAlliedHealth ? "AI Study Tutor" : "AI Nursing Tutor"}</span><span className="text-indigo-700">{aiLeft}/3 today</span></div>
                                     <div className="mt-2 h-1.5 w-full rounded-full bg-slate-100 overflow-hidden"><div className="h-full rounded-full bg-indigo-600" style={{ width: `${Math.min(100, Math.round((aiLeft / 3) * 100))}%` }} /></div>
                                 </Link>
                                 <Link to="/study-pack" className="rounded-xl border border-slate-200 bg-white p-3 hover:border-teal-300 transition-colors">
@@ -696,7 +712,7 @@ export default function DashboardPage() {
                                     <div className="relative w-full sm:w-36 h-40 sm:h-24 rounded-xl border border-indigo-300/30 overflow-hidden shrink-0 bg-slate-900">
                                         <img
                                             src="/images/features/osce-clinical.jpg"
-                                            alt="Nursing student practicing clinical reasoning with AI Tutor"
+                                            alt={isAlliedHealth ? "Student practicing with AI Study Tutor" : "Nursing student practicing clinical reasoning with AI Tutor"}
                                             className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                                         />
                                         <span className="sm:hidden absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-slate-950/85 border border-emerald-400/40 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-200">
@@ -710,7 +726,7 @@ export default function DashboardPage() {
                                             AI Study Tutor • 24/7 Teaching
                                         </span>
                                         <h2 className="text-base sm:text-lg font-extrabold text-white leading-snug">
-                                            24/7 AI Nursing Tutor &amp; Photo Question Solver
+                                            {isAlliedHealth ? "24/7 AI Study Tutor & Photo Question Solver" : "24/7 AI Nursing Tutor & Photo Question Solver"}
                                         </h2>
                                         <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
                                             Ask or snap any N&amp;MC question, NANDA care plan, dosage math, or OSCE topic for step-by-step clinical explanations.
@@ -798,7 +814,7 @@ export default function DashboardPage() {
                                             img.src = "/images/features/osce-clinical.jpg"
                                         }
                                     }}
-                                    alt="Nursing student preparing academic assignment on laptop"
+                                    alt={isAlliedHealth ? "Student preparing academic assignment on laptop" : "Nursing student preparing academic assignment on laptop"}
                                     className="h-full w-full object-cover object-center group-hover:scale-103 transition-transform duration-300"
                                 />
                                 <span className="absolute top-3 left-3 rounded-full bg-slate-950/85 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider">
@@ -809,7 +825,7 @@ export default function DashboardPage() {
                                 <div className="space-y-1.5">
                                     <div className="flex flex-wrap items-center gap-2">
                                         <span className="text-base sm:text-lg font-extrabold tracking-tight text-white">
-                                            Assignment &amp; Care Plan Studio
+                                            {isAlliedHealth ? "Assignment & Academic Studio" : "Assignment & Care Plan Studio"}
                                         </span>
                                         <span className="rounded-full bg-teal-400/20 border border-teal-300/35 px-2.5 py-0.5 text-[10px] font-extrabold text-teal-200">
                                             DOCX • PPTX • PDF
@@ -1246,7 +1262,7 @@ export default function DashboardPage() {
                                 <div className="flex flex-wrap items-center gap-2">
                                     <a
                                         href={`https://wa.me/?text=${encodeURIComponent(
-                                            `Join me on NursifyGH to revise 19,700+ N&MC past questions and generate formatted assignments! Register with my squad code ${subStatus.squad_referral.code} at ${window.location.origin}/register`
+                                            `Join me on NursifyGH to revise ${isAlliedHealth ? `${getRegulatoryCouncilCode(user.program)} & course past questions` : "19,700+ N&MC past questions"} and generate formatted assignments! Register with my squad code ${subStatus.squad_referral.code} at ${window.location.origin}/register`
                                         )}`}
                                         target="_blank"
                                         rel="noopener noreferrer"

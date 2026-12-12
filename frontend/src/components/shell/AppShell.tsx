@@ -17,11 +17,16 @@ import FeedbackButton from "../feedback/FeedbackButton"
 import UpgradeModal, { openUpgradeModal } from "../UpgradeModal"
 import { getSubscriptionStatus } from "../../api/payments"
 
+import { hasClinicalPractice, hasPartographLab, isAlliedHealthProgram, isNursingProgram } from "../../types/api"
+type ProgramGate = (program?: string | null) => boolean
+
 interface NavItem {
     label: string
     to: string
     icon: React.ReactNode
     end?: boolean
+    visibleFor?: ProgramGate
+    alliedLabel?: string
 }
 
 function DashboardIcon() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg> }
@@ -52,7 +57,7 @@ const sidebarGroups: Array<{ title: string; items: NavItem[] }> = [
             { label: "Dashboard", to: "/dashboard", icon: <DashboardIcon />, end: true },
             { label: "Courses", to: "/courses", icon: <CoursesIcon /> },
             { label: "CBT Simulator", to: "/cbt-simulator", icon: <SimulatorIcon /> },
-            { label: "Theory & Practical", to: "/theory-practical", icon: <TheoryOsceIcon /> },
+            { label: "Theory & Practical", to: "/theory-practical", icon: <TheoryOsceIcon />, visibleFor: isNursingProgram },
             { label: "AI Tutor", to: "/ai-tutor", icon: <TutorIcon /> },
             { label: "Assignment Studio", to: "/assignments", icon: <CarePlansIcon /> },
             { label: "Smart Revision", to: "/revision", icon: <RevisionIcon /> },
@@ -62,23 +67,23 @@ const sidebarGroups: Array<{ title: string; items: NavItem[] }> = [
         title: "Study & Ward Tools",
         items: [
             { label: "Smart Flashcards", to: "/dashboard?toolkit=flashcards", icon: <RevisionIcon /> },
-            { label: "Ward Audio & Offline", to: "/dashboard?toolkit=audio_offline", icon: <CoursesIcon /> },
+            { label: "Ward Audio & Offline", to: "/dashboard?toolkit=audio_offline", icon: <CoursesIcon />, alliedLabel: "Audio & Offline" },
             { label: "Campus Pulse & Share", to: "/dashboard?toolkit=campus_pulse", icon: <TrophyIcon /> },
-            { label: "Clinical Diagrams Atlas", to: "/theory-practical?tool=diagrams", icon: <CasesIcon /> },
-            { label: "Care Plan & Logbook", to: "/theory-practical?tool=careplan", icon: <CarePlansIcon /> },
-            { label: "10-Min OSCE Timer", to: "/theory-practical?tool=osce", icon: <TheoryOsceIcon /> },
-            { label: "Partograph & IV Drip Lab", to: "/pharmacology?lab=partograph", icon: <PharmaIcon /> },
-            { label: "Friday NMC Blitz", to: "/leaderboard?blitz=1", icon: <SimulatorIcon /> },
+            { label: "Clinical Diagrams Atlas", to: "/theory-practical?tool=diagrams", icon: <CasesIcon />, visibleFor: isNursingProgram },
+            { label: "Care Plan & Logbook", to: "/theory-practical?tool=careplan", icon: <CarePlansIcon />, visibleFor: isNursingProgram },
+            { label: "10-Min OSCE Timer", to: "/theory-practical?tool=osce", icon: <TheoryOsceIcon />, visibleFor: isNursingProgram },
+            { label: "Partograph & IV Drip Lab", to: "/pharmacology?lab=partograph", icon: <PharmaIcon />, visibleFor: hasPartographLab },
+            { label: "Friday NMC Blitz", to: "/leaderboard?blitz=1", icon: <SimulatorIcon />, alliedLabel: "Friday Blitz" },
         ],
     },
     {
         title: "Clinical Practice",
         items: [
-            { label: "Clinical Cases", to: "/cases", icon: <CasesIcon /> },
-            { label: "Clinicals Logbook", to: "/clinicals", icon: <ClinicalsIcon /> },
-            { label: "Care Plans", to: "/careplans", icon: <CarePlansIcon /> },
-            { label: "Master Care Plans", to: "/library", icon: <LibraryIcon /> },
-            { label: "Pharmacology", to: "/pharmacology", icon: <PharmaIcon /> },
+            { label: "Clinical Cases", to: "/cases", icon: <CasesIcon />, visibleFor: hasClinicalPractice },
+            { label: "Clinicals Logbook", to: "/clinicals", icon: <ClinicalsIcon />, visibleFor: hasClinicalPractice },
+            { label: "Care Plans", to: "/careplans", icon: <CarePlansIcon />, visibleFor: isNursingProgram },
+            { label: "Master Care Plans", to: "/library", icon: <LibraryIcon />, visibleFor: isNursingProgram },
+            { label: "Pharmacology", to: "/pharmacology", icon: <PharmaIcon />, visibleFor: hasClinicalPractice },
         ],
     },
     {
@@ -97,13 +102,35 @@ const sidebarGroups: Array<{ title: string; items: NavItem[] }> = [
 
 const allNavItems: NavItem[] = sidebarGroups.flatMap((g) => g.items)
 
-const studentMobileNavItems: NavItem[] = [
-    { label: "Home", to: "/dashboard", icon: <DashboardIcon />, end: true },
-    { label: "Courses", to: "/courses", icon: <CoursesIcon /> },
-    { label: "CBT Exam", to: "/cbt-simulator", icon: <SimulatorIcon /> },
-    { label: "OSCE", to: "/theory-practical", icon: <TheoryOsceIcon /> },
-    { label: "AI Tutor", to: "/ai-tutor", icon: <TutorIcon /> },
-]
+function getVisibleSidebarGroups(program?: string | null, isAdmin = false) {
+    const isAllied = isAlliedHealthProgram(program)
+    return sidebarGroups
+        .map((group) => ({
+            ...group,
+            items: group.items
+                .filter((item) => isAdmin || !item.visibleFor || item.visibleFor(program))
+                .map((item) => ({
+                    ...item,
+                    label: isAllied && item.alliedLabel ? item.alliedLabel : item.label,
+                })),
+        }))
+        .filter((group) => group.items.length > 0)
+}
+
+function getStudentMobileNavItems(program?: string | null, isAdmin = false): NavItem[] {
+    const fourthItem: NavItem =
+        isAdmin || isNursingProgram(program)
+            ? { label: "OSCE", to: "/theory-practical", icon: <TheoryOsceIcon /> }
+            : { label: "Revision", to: "/revision", icon: <RevisionIcon /> }
+
+    return [
+        { label: "Home", to: "/dashboard", icon: <DashboardIcon />, end: true },
+        { label: "Courses", to: "/courses", icon: <CoursesIcon /> },
+        { label: "CBT Exam", to: "/cbt-simulator", icon: <SimulatorIcon /> },
+        fourthItem,
+        { label: "AI Tutor", to: "/ai-tutor", icon: <TutorIcon /> },
+    ]
+}
 
 const adminMobileNavItems: NavItem[] = [
     { label: "Hub", to: "/admin-control", icon: <SimulatorIcon /> },
@@ -187,7 +214,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     const mobileNavItems =
         isStaff && location.pathname.startsWith("/admin-")
             ? adminMobileNavItems
-            : studentMobileNavItems
+            : getStudentMobileNavItems(user?.program, Boolean(user?.is_staff || user?.is_superuser))
 
     const { data: adminNavBadges } = useQuery({
         queryKey: ["admin-command-bar-badges"],
@@ -294,7 +321,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             </a>
                         </div>
                     )}
-                    {sidebarGroups.map((group) => (
+                    {getVisibleSidebarGroups(user?.program, Boolean(user?.is_staff || user?.is_superuser)).map((group) => (
                         <div key={group.title} className="space-y-1">
                             <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-on-surface-muted/80">
                                 {group.title}
@@ -657,7 +684,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             <div className="bg-emerald-950 text-emerald-50 border-b border-emerald-700/60 px-3 py-2 sm:px-6 lg:px-8 print:hidden">
                                 <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
                                     <span>
-                                        ⏳ <strong>Heads up:</strong> Your NursifyGH access expires in <strong>{Math.max(1, Math.round(hoursLeft))} hour{Math.round(hoursLeft) === 1 ? "" : "s"}</strong>. Activate or extend your 120-day Semester Pass (GHS 30) so your revision never pauses.
+                                        ⏳ <strong>Heads up:</strong> Your NursifyGH access expires in <strong>{Math.max(1, Math.round(hoursLeft))} hour{Math.round(hoursLeft) === 1 ? "" : "s"}</strong>. Activate or extend your 120-day Semester Pass (GHS 80, or from GHS 12) so your revision never pauses.
                                     </span>
                                     <Link
                                         to="/subscribe"

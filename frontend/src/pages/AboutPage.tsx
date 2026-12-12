@@ -72,7 +72,7 @@ export default function AboutPage() {
                 <section className="mt-10">
                     <h2 className="text-h2">Transparent Student Pricing</h2>
                     <p className="mt-3 text-body-sm text-on-surface-muted leading-relaxed">
-                        Start on the <strong>Free Version (GHS 0)</strong> with daily practice questions, readiness tracking, and Cohort Leaderboard access. Unlock unlimited mock exams, Voice AI Oral Viva, Snap-to-Study-Pack, and full clinical tools anytime with a <strong>120-day Semester Pass for GHS 30</strong> via MTN MoMo, Telecel Cash, or AT Money.
+                        Start on the <strong>Free Version (GHS 0)</strong> with daily practice questions, readiness tracking, and Cohort Leaderboard access. Unlock unlimited mock exams, Voice AI Oral Viva, Snap-to-Study-Pack, and full clinical tools anytime with a <strong>120-day Semester Pass for GHS 80</strong> (or 7-Day Sprint for GHS 12 / 30-Day Pass for GHS 30) via MTN MoMo, Telecel Cash, or AT Money.
                     </p>
                 </section>
 

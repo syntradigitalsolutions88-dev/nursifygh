@@ -218,7 +218,7 @@ def _run_autonomous_supervisor_engine(force: bool = False):
                 st,
                 "EXPIRY_24H_AUTO",
                 "Heads Up: Your Free Access Ends in Under 24 Hours",
-                f"Hi {first}, your NursifyGH free trial ends within 24 hours. Activate your 120-day Semester Pass (GHS 30) now so your N&MC past questions, CBT mocks, and AI Tutor never lock.",
+                f"Hi {first}, your NursifyGH free trial ends within 24 hours. Activate your 120-day Semester Pass (GHS 80, or from GHS 12) now so your past questions, CBT mocks, and AI Tutor never lock.",
                 action_url="/subscribe",
                 action_label="Keep Access (GHS 30)",
                 ntype="WARNING",
@@ -236,7 +236,7 @@ def _run_autonomous_supervisor_engine(force: bool = False):
                 st,
                 "EXPIRED_WINBACK_AUTO",
                 "Your Study Progress is Saved — Unlock Full Access",
-                f"Hi {first}, your 3-day free trial has ended, but your quiz scores are safely saved. Unlock all 19,789+ N&MC questions, OSCE checklists & AI Tutor for 120 days (GHS 30).",
+                f"Hi {first}, your 3-day free trial has ended, but your quiz scores are safely saved. Unlock all past questions, study guides & AI Tutor with a 120-day Semester Pass (GHS 80, or from GHS 12).",
                 action_url="/subscribe",
                 action_label="Activate Pass",
             ):
@@ -935,7 +935,7 @@ class AdminStudentActivityOverviewView(APIView):
                         u,
                         "ABANDONED_MOMO",
                         "MoMo Checkout Follow-Up",
-                        f"Hi {first}! I saw you checked out the NursifyGH 120-Day Semester Pass (GHS 30). Did MoMo network delay or do you need quick help activating your account? You can complete it anytime here or reply here for instant help:\n\nhttps://nursifygh.vercel.app/subscribe",
+                        f"Hi {first}! I saw you checked out the NursifyGH 120-Day Semester Pass (GHS 80, or from GHS 12). Did MoMo network delay or do you need quick help activating your account? You can complete it anytime here or reply here for instant help:\n\nhttps://nursifygh.vercel.app/subscribe",
                     )
 
             # Priority 2: Expiring within 24 hours
@@ -950,7 +950,7 @@ class AdminStudentActivityOverviewView(APIView):
                         u,
                         "EXPIRING_24H",
                         f"Expires in {hrs_left}h",
-                        f"Hi {first}! Quick heads-up that your NursifyGH free access expires in about {hrs_left}h. Activate your 120-day Semester Pass (GHS 30) now so your N&MC past questions, CBT mocks, OSCE checklists & AI Tutor stay unlocked:\n\nhttps://nursifygh.vercel.app/subscribe",
+                        f"Hi {first}! Quick heads-up that your NursifyGH free access expires in about {hrs_left}h. Activate your 120-day Semester Pass (GHS 80, or from GHS 12) now so your past questions, CBT mocks & AI Tutor stay unlocked:\n\nhttps://nursifygh.vercel.app/subscribe",
                     )
 
                 # Priority 3: Just Expired (0 - 5 days ago)
@@ -965,7 +965,7 @@ class AdminStudentActivityOverviewView(APIView):
                         u,
                         "JUST_EXPIRED",
                         "Trial Ended · Win-Back",
-                        f"Hi {first}, your 3-day NursifyGH free trial has ended, but all your quiz progress is safely saved. Whenever you're ready to unlock all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for 120 days (GHS 30), activate anytime here:\n\nhttps://nursifygh.vercel.app/subscribe",
+                        f"Hi {first}, your 3-day NursifyGH free trial has ended, but all your quiz progress is safely saved. Whenever you're ready to unlock all past questions, CBT mocks & AI Tutor with a 120-day Semester Pass (GHS 80, or from GHS 12), activate anytime here:\n\nhttps://nursifygh.vercel.app/subscribe",
                     )
 
             # Priority 4: 0-Visit Newbies (12h - 96h old)

@@ -67,7 +67,7 @@ export const PLAN_OPTIONS: PlanOption[] = [
         durationDays: 7,
         badge: "Quick Exam / Paper",
         perks: [
-            "Unlimited N&MC MCQs, 60-Q CBT mocks & AI Tutor for 7 days",
+            "Unlimited past-question MCQs, 60-Q CBT mocks & AI Tutor for 7 days",
             "Full Word (.docx), PowerPoint (.pptx) & Print PDF exports in Assignment Studio",
             "Unlimited Snap-to-Study-Pack conversions + Examiner-Trap X-Ray",
         ],
@@ -80,9 +80,9 @@ export const PLAN_OPTIONS: PlanOption[] = [
         durationDays: 30,
         badge: "Most Flexible",
         perks: [
-            "30 full days of unlimited Pro exam prep, OSCE guides & Assignment Studio",
+            "30 full days of unlimited Pro exam prep, practice guides & Assignment Studio",
             "Includes 2 automatic Streak Shields to protect your study streak",
-            "Offline exam packs & Ward-Walk audio revision",
+            "Offline exam packs & audio revision",
         ],
     },
     {
@@ -94,7 +94,7 @@ export const PLAN_OPTIONS: PlanOption[] = [
         badge: "Best Value • Save 33%",
         highlight: true,
         perks: [
-            "4 full months (120 days) covering mid-sem, clinicals & final N&MC exams",
+            "4 full months (120 days) covering mid-sem, practicals & final licensure exams",
             "Includes 4 Streak Shields + 1 FREE 7-Day 'Bless-a-Friend' Gift Pass",
             "Unlimited Word (.docx), Slides (.pptx), PDF exports & AI Study Packs",
         ],

@@ -102,7 +102,7 @@ You do not need an active paid pass to start studying on NursifyGH.
 - **Live Exam Readiness & Streak Tracking:** Monitor your readiness percentage on your dashboard.
 - **Cohort Leaderboard:** View your live rank and mastery score among classmates in your level and programme anytime — even if your pass has expired.
 - **Vibe Study Hub:** Connect with fellow nursing and midwifery students across Ghana, share study updates, and participate in daily campus challenges.
-- **Free Previews:** Preview AI Tutor explanations, Snap-to-Study-Pack outlines, and Assignment Studio drafts before upgrading to the **GHS 30 120-Day Semester Pass**.`,
+- **Free Previews:** Preview AI Tutor explanations, Snap-to-Study-Pack outlines, and Assignment Studio drafts before upgrading to the **GHS 80 120-Day Semester Pass** (or from **GHS 12**).`,
     },
 
     // ---- Getting Started ----

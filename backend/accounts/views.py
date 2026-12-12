@@ -1514,7 +1514,7 @@ def ai_chat_proxy(request):
         "Community Health Nursing (CHN), Nurse Assistant Clinical (NAC), and Nurse Assistant Preventive (NAP) across Levels 100, 200, and 300.\n"
         "- Free Version & Semester Pass Pricing: NursifyGH has a FREE Version (daily N&MC practice MCQs, exam readiness score, "
         "Cohort Leaderboard rank viewing, Vibe Study Hub, and free previews of AI Tutor & Study Packs) plus a 3-day free trial. "
-        "Full unlimited 120-day Semester Pass costs GHS 30 (one-time MoMo payment via MTN MoMo, Telecel Cash, or AT Money on 0556025785; WhatsApp support 0556025786).\n"
+        "Full unlimited 120-day Semester Pass costs GHS 80 (also GHS 12 for 7 days and GHS 30 for 30 days; one-time MoMo payment via MTN MoMo, Telecel Cash, or AT Money on 0556025785; WhatsApp support 0556025786).\n"
         "- New AI & Clinical Simulation Features:\n"
         "  1) Voice AI Oral Viva Examiner (/ai-tutor?viva=1): Interactive audio clinical panel that asks N&MC oral viva questions out loud and grades spoken student answers with missing critical points.\n"
         "  2) Ward Language Bridge (1-tap launcher on /dashboard): Essential bedside & OPD hospital phrases in Twi, Ga, Ewe, and Hausa with phonetic guides and audio pronunciation.\n"
@@ -2080,7 +2080,7 @@ BROADCAST_TEMPLATES = [
         "id": "trial_ended_upgrade",
         "category": "⏳ Trial Ended · GHS 30 Pass",
         "title": "Your 3-day free trial ended - unlock full semester access",
-        "message": "Your progress is safely saved. Activate your 120-day Semester Pass (GHS 30) to unlock all 19,789+ N&MC questions, full CBT mock exams, OSCE checklists, NANDA care plans & AI Tutor.",
+        "message": "Your progress is safely saved. Activate your 120-day Semester Pass (GHS 80, or from GHS 12) to unlock all past questions, full CBT mock exams, study guides & AI Tutor.",
         "action_url": "/subscribe",
         "action_label": "Activate GHS 30 Pass",
         "notification_type": "WARNING",
@@ -2089,7 +2089,7 @@ BROADCAST_TEMPLATES = [
         "id": "trial_ending_soon",
         "category": "⏰ Trial Ending Soon",
         "title": "Your free trial ends soon - keep your momentum",
-        "message": "You have been making solid progress on NursifyGH. Upgrade to the 120-day Semester Pass (GHS 30) before your trial ends so you never lose access to CBT mocks and past questions.",
+        "message": "You have been making solid progress on NursifyGH. Upgrade to the 120-day Semester Pass (GHS 80, or from GHS 12) before your trial ends so you never lose access to CBT mocks and past questions.",
         "action_url": "/subscribe",
         "action_label": "Upgrade for GHS 30",
         "notification_type": "WARNING",
@@ -2548,7 +2548,7 @@ def admin_ai_copilot(request):
 
         snapshot = f"""OFFICIAL NURSIFYGH PLATFORM FACTS & LIVE DATABASE ({now.strftime('%Y-%m-%d %H:%M GMT')} | Yesterday: {yesterday.strftime('%Y-%m-%d')}):
 - Official App URL: [https://nursifygh.vercel.app](https://nursifygh.vercel.app)
-- Free Version + Semester Pass Offer: Free Version active (daily N&MC MCQs, readiness score, Leaderboard access & Vibe Hub) + GHS 30 for 120 days unlimited Pro access (Voice AI Oral Viva, Ward Language Bridge Twi/Ga/Ewe/Hausa, Unfolding Ward Cases, Snap-to-Study-Pack, 19,789+ MCQs, 60-min CBT mocks, OSCE & Care Plansmulator, AI Tutor Photo Solver, 10-min OSCE checklists, NANDA-I care plans, Friday Blitz)
+- Free Version + Semester Pass Offer: Free Version active (daily N&MC MCQs, readiness score, Leaderboard access & Vibe Hub) + GHS 80 for 120 days unlimited Pro access (also GHS 12 7-Day Sprint & GHS 30 30-Day Pass) (Voice AI Oral Viva, Ward Language Bridge Twi/Ga/Ewe/Hausa, Unfolding Ward Cases, Snap-to-Study-Pack, 19,789+ MCQs, 60-min CBT mocks, OSCE & Care Plan Simulator, AI Tutor Photo Solver, 10-min OSCE checklists, NANDA-I care plans, Friday Blitz)
 - Subscribe / MoMo Payment Line: 0556025785 | Founder Support WhatsApp: 0556025786 | Ambassador Commission: GHS 5.00 cash per paid student
 - Available Outreach & WhatsApp Group Message Library (44 templates built into Admin Hub):
   1) WhatsApp Group Daily Drops (22 posts): Monday Clinical Priority Case, Tuesday Pharmacology & Drug Calc Drill, Wednesday 10-Min OSCE Ward Station, Thursday NANDA-I Care Plan Hack, Friday Night Blitz Leaderboard Alert, Saturday 60-Question CBT Marathon, Sunday Blessing & Study Reset, Midwifery PPH/Eclampsia Drill, Pediatric IMCI Drill, Psychiatric & Community Health Pearl, AI Tutor Photo Solver Wow Post, Fresh Past Questions Update, Install App on Home Screen Tip, Exam Countdown Alert, Group Welcome Pin, Open Chat Window (60-Min Discussion), Close Chat Window Wrap-Up, GHS 30 Semester Pass Value Breakdown, Campus Ambassador GHS 5/Student Invite, National College Leaderboard Shoutout.
@@ -2584,7 +2584,7 @@ STRICT OUTPUT & ACCURACY RULES:
    - Students with status=ACTIVE_TRIAL are on their free 3-day trial (not paid yet).
    - Students with status=EXPIRED have ended their free trial without paying.
    - When asked "who subscribed yesterday" or "who joined yesterday", distinguish clearly between new signups/free trials vs confirmed GHS 30 paid transactions.
-4. REAL PLATFORM FACTS ONLY: Always use https://nursifygh.vercel.app (never nursifygh.com or pay.nursifygh.com), GHS 30 for 120 days (4 months), MoMo line 0556025785, and WhatsApp support line 0556025786.
+4. REAL PLATFORM FACTS ONLY: Always use https://nursifygh.vercel.app (never nursifygh.com or pay.nursifygh.com), GHS 80 for 120 days (4 months; also GHS 12 for 7 days & GHS 30 for 30 days), MoMo line 0556025785, and WhatsApp support line 0556025786.
 5. READY-TO-SEND MESSAGES: Whenever Divine asks for messages (for expired users, specific students, course reps, or the WhatsApp group), give ready-to-copy, persuasive messages immediately using real student names/details from the snapshot."""
 
         candidate_models = [

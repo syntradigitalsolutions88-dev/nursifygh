@@ -148,7 +148,7 @@ class UserAdmin(BaseUserAdmin):
         wa_btn = ""
         if wa_num:
             name = (obj.full_name or "Student").split()[0]
-            msg = quote(f"Hi {name}, your NursifyGH 3-day free trial is ending soon. Upgrade to the 120-day Semester Pass (GHS 30) via MoMo to keep full access.")
+            msg = quote(f"Hi {name}, your NursifyGH 3-day free trial is ending soon. Upgrade to the 120-day Semester Pass (GHS 80, or from GHS 12) via MoMo to keep full access.")
             wa_btn = f'<a href="https://wa.me/{wa_num}?text={msg}" target="_blank" style="background:#0d9488;color:#fff;padding:3px 6px;border-radius:4px;font-size:11px;font-weight:700;text-decoration:none;margin-right:3px;">WA</a>'
         return format_html(
             '<a href="{}" style="background:#059669;color:#fff;padding:3px 6px;border-radius:4px;font-size:11px;font-weight:700;text-decoration:none;margin-right:3px;">+120d</a>'

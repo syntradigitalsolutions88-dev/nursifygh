@@ -10,6 +10,8 @@ import Badge from "../components/ui/Badge"
 import Button from "../components/ui/Button"
 import Input from "../components/ui/Input"
 
+import { useAuth } from "../contexts/AuthContext"
+import { hasPartographLab } from "../types/api"
 interface DrugMonograph {
     id: string
     name: string
@@ -472,6 +474,7 @@ function buildRandomDrill(): DrillProblem {
 }
 
 export default function PharmacologyPage() {
+    const { user } = useAuth()
     const [searchParams] = useSearchParams()
     useEffect(() => {
         if (searchParams.get("lab") === "partograph") {
@@ -1329,9 +1332,11 @@ export default function PharmacologyPage() {
                     </div>
                 )}
             </div>
-            <div className="mt-8 pt-6 border-t border-border">
-                <div id="partograph-dosage-lab" className="scroll-mt-20"><PartographDosageSim /></div>
-            </div>
+            {(Boolean(user?.is_staff || user?.is_superuser) || hasPartographLab(user?.program)) && (
+                <div className="mt-8 pt-6 border-t border-border">
+                    <div id="partograph-dosage-lab" className="scroll-mt-20"><PartographDosageSim /></div>
+                </div>
+            )}
         </AppShell>
     )
 }

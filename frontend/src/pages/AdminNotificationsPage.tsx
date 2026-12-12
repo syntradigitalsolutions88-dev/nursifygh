@@ -27,7 +27,7 @@ const DEFAULT_BROADCAST_TEMPLATES: BroadcastTemplate[] = [
     category: "⏳ Trial Ended · GHS 30 Pass",
     title: "Your 3-day free trial ended - unlock full semester access",
     message:
-      "Your progress is safely saved. Activate your 120-day Semester Pass (GHS 30) to unlock all 19,789+ N&MC questions, full CBT mock exams, OSCE checklists, NANDA care plans & AI Tutor.",
+      "Your progress is safely saved. Activate your 120-day Semester Pass (GHS 80, or from GHS 12) to unlock all past questions, full CBT mock exams, practice guides & AI Tutor.",
     action_url: "/subscribe",
     action_label: "Activate GHS 30 Pass",
     notification_type: "WARNING",
@@ -37,7 +37,7 @@ const DEFAULT_BROADCAST_TEMPLATES: BroadcastTemplate[] = [
     category: "⏰ Trial Ending Soon",
     title: "Your free trial ends soon - keep your momentum",
     message:
-      "You have been making solid progress on NursifyGH. Upgrade to the 120-day Semester Pass (GHS 30) before your trial ends so you never lose access to CBT mocks and past questions.",
+      "You have been making solid progress on NursifyGH. Upgrade to the 120-day Semester Pass (GHS 80, or from GHS 12) before your trial ends so you never lose access to CBT mocks and past questions.",
     action_url: "/subscribe",
     action_label: "Upgrade for GHS 30",
     notification_type: "WARNING",

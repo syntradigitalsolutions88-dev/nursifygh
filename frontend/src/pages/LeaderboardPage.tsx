@@ -7,6 +7,7 @@ import AppShell from "../components/shell/AppShell"
 import FridayNmcBlitz from "../components/FridayNmcBlitz"
 import LiveAiQuizArena from "../components/LiveAiQuizArena"
 
+import { getProgramLabel, getRegulatoryCouncilCode } from "../types/api"
 interface LeaderboardEntry {
     rank: number
     name: string
@@ -32,13 +33,7 @@ function getInitials(maskedName: string): string {
 }
 
 function formatProgramLabel(program?: string): string {
-    if (program === "PSYCHIATRIC") return "Psychiatric Nursing (RPN)"
-    if (program === "MIDWIFERY") return "Midwifery (RM)"
-    if (program === "COMMUNITY") return "Community Health (CHN)"
-    if (program === "NAC") return "Nurse Assistant Clinical (NAC)"
-    if (program === "NAP") return "Nurse Assistant Preventive (NAP)"
-    if (program === "GENERAL") return "General Nursing (RGN)"
-    return "General Nursing (RGN)"
+    return getProgramLabel(program)
 }
 
 export default function LeaderboardPage() {
@@ -133,7 +128,7 @@ export default function LeaderboardPage() {
                             <p className="text-amber-800">
                                 {myRank
                                     ? "You can always view your live ranking here. Take free daily quizzes or upgrade to climb higher."
-                                    : "Complete any free daily N&MC quiz to place your name on your programme & level leaderboard."}
+                                    : `Complete any free daily ${getRegulatoryCouncilCode(activeProgram)} practice quiz to place your name on your programme & level leaderboard.`}
                             </p>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">

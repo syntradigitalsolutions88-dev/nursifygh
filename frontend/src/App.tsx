@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { Route, Routes, useLocation } from "react-router-dom"
+import { Route, Routes, useLocation, Link } from "react-router-dom"
 
 import ProtectedRoute from "./components/ProtectedRoute"
 import TelemetryTracker from "./components/TelemetryTracker"
@@ -53,6 +53,8 @@ import SharedPlanPage from "./pages/SharedPlanPage"
 import SubscribePage from "./pages/SubscribePage"
 import TermsPage from "./pages/TermsPage"
 
+import { useAuth } from "./contexts/AuthContext"
+import { getProgramLabel, hasClinicalPractice, isNursingProgram } from "./types/api"
 function AssignmentLockedGate({ children }: { children: React.ReactNode }) {
   void children
   return (
@@ -94,6 +96,52 @@ function ScrollManager() {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior })
   }, [pathname, hash])
   return null
+}
+
+function ProgramGate({
+  allow,
+  feature,
+  children,
+}: {
+  allow: (program?: string | null) => boolean
+  feature: string
+  children: React.ReactNode
+}) {
+  const { user } = useAuth()
+  const isStaff = Boolean(user?.is_staff || user?.is_superuser)
+
+  if (isStaff || allow(user?.program)) {
+    return <>{children}</>
+  }
+
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center p-6">
+      <div className="max-w-md w-full rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm space-y-4">
+        <h2 className="text-lg font-extrabold text-slate-900">
+          {feature} is not part of your programme track
+        </h2>
+        <p className="text-sm text-slate-600">
+          Your account is registered under{" "}
+          <strong>{getProgramLabel(user?.program)}</strong>. This module is
+          curated for Nursing &amp; Midwifery (or clinical) tracks.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+          <Link
+            to="/courses"
+            className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800"
+          >
+            Go to My Courses
+          </Link>
+          <Link
+            to="/assignments"
+            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50"
+          >
+            Assignment Studio
+          </Link>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export default function App() {
@@ -194,17 +242,21 @@ export default function App() {
 
         <Route path="/cases" element={
           <ProtectedRoute>
-            <PaywallGate feature="Clinical Case Studies" description="Progressive Ghanaian patient scenarios with vitals, clinical priorities, and rationales.">
+            <ProgramGate allow={hasClinicalPractice} feature="Clinical Case Studies">
+              <PaywallGate feature="Clinical Case Studies" description="Progressive Ghanaian patient scenarios with vitals, clinical priorities, and rationales.">
               <CasesPage />
             </PaywallGate>
+            </ProgramGate>
           </ProtectedRoute>
         } />
 
         <Route path="/pharmacology" element={
           <ProtectedRoute>
-            <PaywallGate feature="Pharmacology & Drug Calculations" description="Nursing drug monographs and deterministic dosage/IV drip calculations.">
+            <ProgramGate allow={hasClinicalPractice} feature="Pharmacology & Drug Calculations">
+              <PaywallGate feature="Pharmacology & Drug Calculations" description="Nursing drug monographs and deterministic dosage/IV drip calculations.">
               <PharmacologyPage />
             </PaywallGate>
+            </ProgramGate>
           </ProtectedRoute>
         } />
 
@@ -254,66 +306,82 @@ export default function App() {
         {/* Clinicals */}
         <Route path="/clinicals" element={
           <ProtectedRoute>
-            <PaywallGate feature="Clinical Tracker" description="Log procedures with hospital, ward, and supervisor - ready for your N&MC booklet.">
+            <ProgramGate allow={hasClinicalPractice} feature="Clinical Tracker">
+              <PaywallGate feature="Clinical Tracker" description="Log procedures with hospital, ward, and supervisor - ready for your N&MC booklet.">
               <ClinicalsPage />
             </PaywallGate>
+            </ProgramGate>
           </ProtectedRoute>
         } />
 
         {/* Care Plans */}
         <Route path="/careplans" element={
           <ProtectedRoute>
-            <PaywallGate feature="Care Plans" description="Build NANDA-based care plans with AI assistance and SMART goals.">
+            <ProgramGate allow={isNursingProgram} feature="Care Plans">
+              <PaywallGate feature="Care Plans" description="Build NANDA-based care plans with AI assistance and SMART goals.">
               <CarePlansPage />
             </PaywallGate>
+            </ProgramGate>
           </ProtectedRoute>
         } />
 
         <Route path="/careplans/new" element={
           <ProtectedRoute>
-            <PaywallGate feature="Create Care Plan" description="Use AI Autofill to draft a complete NCP in seconds.">
+            <ProgramGate allow={isNursingProgram} feature="Create Care Plan">
+              <PaywallGate feature="Create Care Plan" description="Use AI Autofill to draft a complete NCP in seconds.">
               <NcpBuilderPage />
             </PaywallGate>
+            </ProgramGate>
           </ProtectedRoute>
         } />
 
         <Route path="/careplans/:planId" element={
           <ProtectedRoute>
-            <PaywallGate feature="Care Plan Detail" description="View, edit, and share your NANDA care plans.">
+            <ProgramGate allow={isNursingProgram} feature="Care Plan Detail">
+              <PaywallGate feature="Care Plan Detail" description="View, edit, and share your NANDA care plans.">
               <CarePlanDetailPage />
             </PaywallGate>
+            </ProgramGate>
           </ProtectedRoute>
         } />
 
         <Route path="/careplans/:planId/transcription" element={
           <ProtectedRoute>
-            <PaywallGate feature="N&MC Transcription View" description="Print-ready N&MC licensure format for your clinical booklet.">
+            <ProgramGate allow={isNursingProgram} feature="N&MC Transcription View">
+              <PaywallGate feature="N&MC Transcription View" description="Print-ready N&MC licensure format for your clinical booklet.">
               <CarePlanTranscriptionPage />
             </PaywallGate>
+            </ProgramGate>
           </ProtectedRoute>
         } />
 
         {/* Library */}
         <Route path="/library" element={
           <ProtectedRoute>
-            <PaywallGate feature="Community Library" description="Browse and copy care plans shared by other nursing students.">
+            <ProgramGate allow={isNursingProgram} feature="Community Library">
+              <PaywallGate feature="Community Library" description="Browse and copy care plans shared by other nursing students.">
               <PublicLibraryPage />
             </PaywallGate>
+            </ProgramGate>
           </ProtectedRoute>
         } />
 
         <Route path="/library/:planId" element={
           <ProtectedRoute>
-            <PaywallGate feature="Shared Care Plan" description="View detailed NCPs from the community library.">
+            <ProgramGate allow={isNursingProgram} feature="Shared Care Plan">
+              <PaywallGate feature="Shared Care Plan" description="View detailed NCPs from the community library.">
               <PublicPlanDetailPage />
             </PaywallGate>
+            </ProgramGate>
           </ProtectedRoute>
         } />
                       <Route path="/theory-practical" element={
           <ProtectedRoute>
-            <PaywallGate feature="Theory & Practical OSCE Simulator" description="Practice N&MC theory and practical stations with AI examiner grading.">
+            <ProgramGate allow={isNursingProgram} feature="Theory & Practical OSCE Simulator">
+              <PaywallGate feature="Theory & Practical OSCE Simulator" description="Practice N&MC theory and practical stations with AI examiner grading.">
               <TheoryPracticalPage />
             </PaywallGate>
+            </ProgramGate>
           </ProtectedRoute>
         } />
             </Routes>

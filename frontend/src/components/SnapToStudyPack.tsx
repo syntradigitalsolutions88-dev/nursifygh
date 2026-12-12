@@ -6,6 +6,7 @@ import { useAuth } from "../contexts/AuthContext"
 import { consumeQuota } from "../api/payments"
 import { openUpgradeModal } from "./UpgradeModal"
 
+import { getProgramLabel, getRegulatoryCouncilCode, isAlliedHealthProgram } from "../types/api"
 interface GeneratedMcq {
     stem: string
     options: string[]
@@ -84,7 +85,7 @@ function parseMcqBlocks(mcqSection: string): GeneratedMcq[] {
         const stem = lines[0].replace(/^(?:Question\s+|Q\s*)?\d+[:.)]\s*/i, "").trim()
         const opts: string[] = []
         let correctIdx = 0
-        let rationale = "Verified against Ghanaian MoH/N&MC clinical standards."
+        let rationale = "Verified against official Ghanaian health training standards."
         for (const line of lines.slice(1)) {
             const mOpt = line.match(/^\(?([A-D])[).:\-]\s*(.+)$/i)
             if (mOpt && opts.length < 4) { opts.push(mOpt[2].trim()); continue }
@@ -117,7 +118,7 @@ function parseStudyPackFromReply(rawReply: string, fallbackTopic: string): Study
         }
 
         const title = extractTag("===TITLE===", ["===TAG===", "===NOTES===", "===AUDIO===", "===MCQS==="]) || fallbackTopic
-        const courseTag = extractTag("===TAG===", ["===NOTES===", "===AUDIO===", "===MCQS==="]) || "N&MC Examination Preparation | Ghana MoH"
+        const courseTag = extractTag("===TAG===", ["===NOTES===", "===AUDIO===", "===MCQS==="]) || "Health Sciences Examination Preparation | Ghana MoH"
         const notes = extractTag("===NOTES===", ["===AUDIO===", "===MCQS==="])
         const audio = extractTag("===AUDIO===", ["===MCQS==="])
         const mcqRaw = extractTag("===MCQS===", [])
@@ -158,7 +159,7 @@ function parseStudyPackFromReply(rawReply: string, fallbackTopic: string): Study
             if (notes) {
                 return {
                     title: String(obj.title || fallbackTopic).trim(),
-                    course_tag: String(obj.course_tag || "N&MC Examination Preparation | Ghana MoH").trim(),
+                    course_tag: String(obj.course_tag || "Health Sciences Examination Preparation | Ghana MoH").trim(),
                     summary_notes: notes,
                     audio_script: audio,
                     mcqs,
@@ -191,6 +192,9 @@ function parseStudyPackFromReply(rawReply: string, fallbackTopic: string): Study
 
 export default function SnapToStudyPack({ compact = false, onExpandStudio }: SnapToStudyPackProps) {
     const { user } = useAuth()
+    const isAllied = isAlliedHealthProgram(user?.program)
+    const councilCode = getRegulatoryCouncilCode(user?.program)
+    const programLabel = getProgramLabel(user?.program)
     const isPro = Boolean(user?.has_active_subscription || user?.is_staff || user?.is_superuser)
     const cameraInputRef = useRef<HTMLInputElement>(null)
     const galleryInputRef = useRef<HTMLInputElement>(null)
@@ -307,19 +311,19 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
             : docBase64 ? `Extract and structure all key academic and clinical concepts from the attached file (${fileName}).`
             : "Analyze and structure the student's lecture notes below."
         const instruction = [
-            "You are the NursifyGH Academic Study Pack Generator for Ghanaian nursing and midwifery students (N&MC Ghana).",
+            isAllied ? `You are the NursifyGH Academic Study Pack Generator for Ghanaian ${programLabel} students (${councilCode} / Ghana MoH).` : "You are the NursifyGH Academic Study Pack Generator for Ghanaian nursing and midwifery students (N&MC Ghana).",
             courseHint ? `Course / Topic Focus: ${courseHint}.` : "", srcDesc,
             "Do NOT output JSON. Output ONLY these exact delimiter sections in order:",
             "===TITLE===", "<Concise study pack title>",
             "===TAG===", "<Relevant course tag>",
             "===NOTES===", xrayMode
-                ? "<Structured study guide (~350 words) with 4 clear ## section headings, crisp - bullet points, PLUS a mandatory final section ## N&MC Examiner Traps & Distractor Analysis listing 4 commonly confused clinical values, Ghanaian MoH STG first-line vs. second-line regimens, and classic exam distractors from this material>"
+                ? (isAllied ? `<Structured study guide (~350 words) with 4 clear ## section headings, crisp - bullet points, PLUS a mandatory final section ## ${councilCode} Examiner Traps & Distractor Analysis listing 4 commonly confused concepts, key formulas or standards, and classic exam distractors from this material>` : "<Structured study guide (~350 words) with 4 clear ## section headings, crisp - bullet points, PLUS a mandatory final section ## N&MC Examiner Traps & Distractor Analysis listing 4 commonly confused clinical values, Ghanaian MoH STG first-line vs. second-line regimens, and classic exam distractors from this material>")
                 : "<Structured study guide (~300 words) with 4-5 clear ## section headings and crisp - bullet points>",
             "===AUDIO===", "<A natural 80-word spoken revision summary suitable for listening aloud>",
             "===MCQS===",
-            `Generate ${batch1Count} distinct N&MC scenario & knowledge MCQs. Use this exact format for all ${batch1Count} questions:`,
+            `Generate ${batch1Count} distinct ${isAllied ? `${councilCode} ` : "N&MC "}scenario & knowledge MCQs. Use this exact format for all ${batch1Count} questions:`,
             "Q1: <Question stem>", "A) <Option A>", "B) <Option B>", "C) <Option C>", "D) <Option D>",
-            "ANS: <A, B, C, or D>", "RAT: <One-sentence clinical rationale>",
+            "ANS: <A, B, C, or D>", isAllied ? "RAT: <One-sentence exam rationale>" : "RAT: <One-sentence clinical rationale>",
             pastedNotes.trim() ? `\n--- STUDENT NOTES ---\n${pastedNotes.trim()}` : "",
         ].filter(Boolean).join("\n")
         try {
@@ -338,11 +342,11 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                 const needed = questionCount - parsed.mcqs.length
                 const existing = parsed.mcqs.map((q, i) => `${i + 1}. ${q.stem}`).join("\n")
                 const batch2 = [
-                    `Generate ${needed} MORE unique N&MC exam MCQs (Q${parsed.mcqs.length + 1} to Q${questionCount}) on "${parsed.title}" (${parsed.course_tag}).`,
+                    `Generate ${needed} MORE unique ${councilCode} exam MCQs (Q${parsed.mcqs.length + 1} to Q${questionCount}) on "${parsed.title}" (${parsed.course_tag}).`,
                     "Do NOT repeat any of these questions:", existing,
                     "Output ONLY the questions in this exact format:",
                     `Q${parsed.mcqs.length + 1}: <Question stem>`, "A) <Option A>", "B) <Option B>", "C) <Option C>", "D) <Option D>",
-                    "ANS: <A, B, C, or D>", "RAT: <One-sentence clinical rationale>",
+                    "ANS: <A, B, C, or D>", isAllied ? "RAT: <One-sentence exam rationale>" : "RAT: <One-sentence clinical rationale>",
                     `\n--- STUDY MATERIAL ---\n${parsed.summary_notes}`,
                     pastedNotes.trim() ? `\n${pastedNotes.trim().slice(0, 4000)}` : "",
                 ].join("\n")
@@ -379,7 +383,7 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
         const now = Date.now()
         const newCards: SmartFlashcard[] = pack.mcqs.map((q, idx) => ({
             id: `snap-${now}-${idx}`,
-            program: pack.course_tag || "N&MC Prep",
+            program: pack.course_tag || `${councilCode} Prep`,
             topic: pack.title,
             front: q.stem,
             back: q.options[q.correct_index] || q.options[0] || "",
@@ -546,7 +550,7 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                     type="text"
                     value={courseHint}
                     onChange={(e) => setCourseHint(e.target.value)}
-                    placeholder="Course / Topic (e.g. Obstetric Nursing, Pharmacology)"
+                    placeholder={isAllied ? "Course / Topic (e.g. Biostatistics, Epidemiology, Public Health)" : "Course / Topic (e.g. Obstetric Nursing, Pharmacology)"}
                     className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-900 focus:border-teal-600 focus:outline-none"
                 />
                 <textarea
