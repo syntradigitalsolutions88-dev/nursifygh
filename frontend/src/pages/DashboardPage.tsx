@@ -748,7 +748,14 @@ export default function DashboardPage() {
                                 <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 min-w-0 flex-1">
                                     <div className="relative w-full sm:w-36 h-40 sm:h-24 rounded-xl border border-indigo-300/30 overflow-hidden shrink-0 bg-slate-900">
                                         <img
-                                            src="/images/features/osce-clinical.jpg"
+                                            src={isAlliedHealth ? "/images/features/assignment-studio.jpg" : "/images/features/osce-clinical.jpg"}
+                                            onError={(e) => {
+                                                const img = e.currentTarget
+                                                if (!img.dataset.fallback) {
+                                                    img.dataset.fallback = "1"
+                                                    img.src = "/images/features/osce-clinical.jpg"
+                                                }
+                                            }}
                                             alt={isAlliedHealth ? "Student practicing with AI Study Tutor" : "Nursing student practicing clinical reasoning with AI Tutor"}
                                             className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                                         />
@@ -869,7 +876,7 @@ export default function DashboardPage() {
                                         const img = e.currentTarget
                                         if (!img.dataset.fallback) {
                                             img.dataset.fallback = "1"
-                                            img.src = "/images/features/osce-clinical.jpg"
+                                            img.src = isAlliedHealth ? "/images/features/courses.svg" : "/images/features/osce-clinical.jpg"
                                         }
                                     }}
                                     alt={isAlliedHealth ? "Student preparing academic assignment on laptop" : "Nursing student preparing academic assignment on laptop"}
@@ -1510,6 +1517,41 @@ export default function DashboardPage() {
                         </div>
 
                         {studioSubTab === "audio" && !isAlliedHealth && <WardWalkAudioPlayer />}
+                        {studioSubTab === "audio" && isAlliedHealth && (
+                            <div className="rounded-2xl border border-teal-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3">
+                                <div className="space-y-1">
+                                    <span className="inline-flex items-center rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[11px] font-extrabold text-teal-800">
+                                        {getRegulatoryCouncilCode(user.program)} • {getProgramShortCode(user.program)} Study Kit
+                                    </span>
+                                    <h3 className="text-base font-extrabold text-slate-900">
+                                        Allied Health Revision &amp; Offline Tools
+                                    </h3>
+                                    <p className="text-xs sm:text-sm text-slate-600">
+                                        Ward walk audio is tailored to nursing/clinical ward rounds. Jump straight into your {getProgramShortCode(user.program)} calculators, reference atlas, or practicum logbook.
+                                    </p>
+                                </div>
+                                <div className="flex flex-wrap gap-2">
+                                    <Link
+                                        to="/allied-lab"
+                                        className="rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold px-3.5 py-2 transition-colors"
+                                    >
+                                        Open Calculator Lab →
+                                    </Link>
+                                    <Link
+                                        to="/reference-atlas"
+                                        className="rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-900 text-xs font-bold px-3.5 py-2 transition-colors"
+                                    >
+                                        Reference Atlas
+                                    </Link>
+                                    <Link
+                                        to="/clinicals"
+                                        className="rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-900 text-xs font-bold px-3.5 py-2 transition-colors"
+                                    >
+                                        Practicum Logbook
+                                    </Link>
+                                </div>
+                            </div>
+                        )}
                         {studioSubTab === "exam" && <ExamCountdown />}
                     </div>
                 )}
@@ -1546,7 +1588,7 @@ export default function DashboardPage() {
                             Assignment &amp; Academic Studio
                         </h3>
                         <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                            This module is currently undergoing final preparation prior to release. Upon launch, it will support <strong>all tertiary courses and all academic assignment formats—not limited to care plans</strong>.
+                            {isAlliedHealth ? <>This module is currently undergoing final preparation prior to release. Upon launch, it will support <strong>all tertiary courses and structured academic assignment formats</strong>.</> : <>This module is currently undergoing final preparation prior to release. Upon launch, it will support <strong>all tertiary courses and all academic assignment formats—not limited to care plans</strong>.</>}
                         </p>
                         <div className="rounded-xl bg-teal-50 border border-teal-200 p-3 text-xs text-teal-950 space-y-1">
                             <p className="font-extrabold">What you will be able to generate:</p>
