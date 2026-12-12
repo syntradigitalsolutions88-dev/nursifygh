@@ -1,0 +1,1574 @@
+{
+  "HIM-414": [
+    {
+      "text": "When drafting a Health Information Management (HIM) research proposal on EHR data quality or NHIS claims accuracy, why should you define exact operational definitions for every variable upfront?",
+      "rationale": "Explicit codebooks and scoring rules keep data extraction consistent whether one researcher or three abstractors review charts.",
+      "choices": [
+        {
+          "text": "Operational definitions only matter in chemistry labs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Variables never need clear definitions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear operational rules (e.g., how 'complete record' or 'rejected claim' is scored) prevent subjective drift across coders/extractors and make findings reproducible",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vague definitions let analysts invent numbers at the end",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which privacy safeguard is essential in an HIM research proposal analyzing routine hospital charts, registers, or EHR extracts?",
+      "rationale": "De-identification, access control, and ethical approval protect patient dignity when reusing routine health data.",
+      "choices": [
+        {
+          "text": "Posting raw patient spreadsheets in an open public folder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing names next to sensitive diagnoses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Securing institutional/ethics permission, stripping direct patient identifiers (names, folder/NHIS numbers, phone numbers, exact house addresses) into study IDs for analysis, and restricting storage to password-protected/encrypted devices",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping confidentiality because data already sit inside a filing cabinet",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must an HIM researcher check `missingness` and `data completeness` before interpreting routine facility or `DHIMS2` study variables?",
+      "rationale": "Reporting exact completeness rates per variable lets readers judge how dependable your findings are.",
+      "choices": [
+        {
+          "text": "If 45% of charts omit occupation or diagnosis codes — and missingness differs by ward or shift — ignoring missing data can bias prevalence or error estimates severely",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Missing cells always equal zero automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Completeness never affects statistical validity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine registers never have blank entries",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a `Pilot Test` of a chart-abstraction form or survey instrument improve an HIM research proposal?",
+      "rationale": "Refining abstraction forms early saves hours of painful re-checking during data entry and analysis.",
+      "choices": [
+        {
+          "text": "It tests whether fields capture intended data cleanly, spots confusing categories or extra unnecessary items, estimates abstraction time per record, and catches coding ambiguities before full data collection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It means collecting final thesis data from one friend",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It guarantees zero typos forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces ethical review completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should the `Literature Review` in an HIM proposal do rather than merely listing summaries of papers one by one?",
+      "rationale": "Thematic synthesis connects past evidence straight to your research question and objectives.",
+      "choices": [
+        {
+          "text": "List articles alphabetically without connecting themes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Synthesize what prior studies found on record quality, coding errors, or digital workflows, highlight unresolved gaps or local Ghanaian context needs, and show how your study builds logically on that foundation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Paste long unreferenced blocks from random websites",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore local hospital context completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a research proposal include a clear `Sampling / Selection Strategy` and justification for sample size?",
+      "rationale": "Transparent inclusion/exclusion criteria and sampling steps make methods auditable and credible.",
+      "choices": [
+        {
+          "text": "Picking only convenient records that support your guess is scientific",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Explaining how facilities, records, or participants are chosen — and how sample size supports precision or comparisons — shows rigor and guards against cherry-picking biased cases",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sampling rules don't apply to chart reviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sample size never affects margin of error or power",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In an HIM proposal, what makes a `Budget` and `Workplan` credible to supervisors and review panels?",
+      "rationale": "Realistic timelines and budgets show you have thought through actual execution constraints.",
+      "choices": [
+        {
+          "text": "Guessing arbitrary numbers with zero link to fieldwork steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic cost items (printing, transport, software/data tools, ethics fees, contingency) matched to realistic time windows for ethics clearance, data collection, cleaning, analysis, and write-up",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring transport and data-cleaning time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming ethics review takes 1 day every time",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a researcher state `Limitations` clearly in the proposal/dissertation rather than hiding potential weaknesses?",
+      "rationale": "Thoughtful limitations show mature critical judgment.",
+      "choices": [
+        {
+          "text": "Examiners never ask about study limitations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Limitations ruin an entire thesis automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Candidly identifying constraints (e.g., single-facility scope, retrospective chart completeness, unmeasured confounders) demonstrates scientific honesty and frames findings appropriately",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pretending a small retrospective study proves universal causation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of a `Conceptual Framework` in a health-information or health-systems proposal?",
+      "rationale": "A crisp framework keeps your variables and objectives tightly aligned.",
+      "choices": [
+        {
+          "text": "Visualizing and linking key inputs/factors (e.g., staffing, training, workflow design, EHR usability) to intermediate processes (timeliness, accuracy, completeness) and health/administrative outcomes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating statistical tests",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing the methodology chapter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Decorating page 4 with random clip-art",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you prevent `plagiarism` while writing a research proposal and literature review?",
+      "rationale": "Honest attribution and clear academic writing in your own voice protect your integrity.",
+      "choices": [
+        {
+          "text": "Read carefully, take organized notes in your own words, cite every source accurately in your required referencing style (e.g., APA/Vancouver), and never copy text or fabricate citations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving reference lists empty",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inventing fake author years or DOIs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Swapping two synonyms in copied sentences without citing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-421": [
+    {
+      "text": "Under Ghana's `Health Professions Regulatory Bodies Act, 2013 (Act 857)`, what core function protects patients across regulated health professions?",
+      "rationale": "Statutory regulation upholds public safety, professional accountability, and trust across health services.",
+      "choices": [
+        {
+          "text": "Setting training/qualification benchmarks, registering and licensing eligible practitioners, enforcing codes of ethics and practice standards, and disciplining misconduct or impaired practice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exempting all practitioners from ethical rules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing national currency notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Running commercial supermarket chains",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an infectious disease outbreak investigation in a community, why is balancing `public health protection` with `individual rights, dignity, and confidentiality` essential?",
+      "rationale": "Ethical public-health action pairs timely population protection with fairness, transparency, and respect for persons.",
+      "choices": [
+        {
+          "text": "Coercion always stops transmission faster",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Public health allows public humiliation of patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coercive or stigmatizing measures can drive sick people into hiding and spark resistance, whereas respectful communication, voluntary cooperation, privacy protection, and clear legal justification build trust and effective containment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Individual privacy has zero value during outbreaks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under public-health law and medical ethics, when is breaching patient confidentiality generally permissible?",
+      "rationale": "Keep disclosures strictly limited in scope, accurate, and channelled through appropriate authorized pathways.",
+      "choices": [
+        {
+          "text": "For entertainment on social media",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whenever a neighbour or friend asks out of curiosity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only when authorized by law (such as mandatory reporting of specific epidemic/notifiable conditions), with valid patient consent, or when strictly necessary to prevent serious imminent harm to the patient or others following proper channels",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Whenever a chart is left open on a public counter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `Informed Consent` require before collecting specimens, interviewing households, or enrolling participants in a public-health study or survey?",
+      "rationale": "Genuine voluntariness and comprehension define valid informed consent.",
+      "choices": [
+        {
+          "text": "Clear explanation in an understandable language of purpose, procedures, potential risks/benefits, voluntary participation, right to decline or stop anytime without penalty, and privacy safeguards — followed by free agreement",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pressuring residents by threatening to withhold clinic care if they refuse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping consent whenever you are in a hurry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using technical jargon so people sign blindly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must disease-control officers maintain `strict impartiality and integrity` during inspections, outbreak investigations, or regulatory enforcement?",
+      "rationale": "Fair, consistent application of standards protects both community health and institutional credibility.",
+      "choices": [
+        {
+          "text": "Favoritism, bribery, or selective reporting compromises public safety, distorts surveillance, and erodes public confidence in health authorities",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Taking bribes improves water sanitation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Integrity only applies to accountants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Impartiality slows down honest work",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a `Conflict of Interest` in public-health policy or programme governance?",
+      "rationale": "Declaring and managing conflicts of interest keeps policy and procurement decisions focused on public health.",
+      "choices": [
+        {
+          "text": "Asking questions during a workshop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reading national guidelines carefully",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Having two meetings in one week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "When a decision-maker's private financial, family, or external interest could improperly influence — or appear to influence — impartial policy advice, procurement, or resource allocation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should disease-control teams avoid `stigmatizing language or blaming victims` in public health advisories and community meetings?",
+      "rationale": "Focusing on transmission pathways and practical prevention helps communities act together without shame.",
+      "choices": [
+        {
+          "text": "Blaming victims speeds up contact tracing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming affected households or specific groups fuels fear, secrecy, delayed care-seeking, and community division — whereas clear non-judgmental guidance encourages early testing and care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Respectful language hides disease facts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stigma cures cholera within 2 hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the ethical duty of a health officer who discovers `falsified disease tallies, fake vaccine/inspection records, or misappropriated emergency supplies`?",
+      "rationale": "Truthful reporting and proper governance escalation protect public health resources and accountability.",
+      "choices": [
+        {
+          "text": "Destroy evidence to protect misconduct",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post unverified accusations recklessly online",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Escalate truthfully through appropriate confidential supervisory, governance, or statutory channels with factual documentation — never falsifying records or covering up fraud",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sign off on fake numbers to please someone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does `community engagement and transparency` strengthen public-health law and policy implementation in Ghana?",
+      "rationale": "Legitimacy and practical fit turn policies from paper documents into real community health gains.",
+      "choices": [
+        {
+          "text": "Explaining *why* rules or measures exist, engaging local leaders and citizens respectfully, and listening to practical local barriers improves voluntary compliance far better than top-down orders alone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring local realities completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speaking only in legal Latin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding policy changes until police enforce them",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `accurate, contemporaneous, and truthful documentation` vital in public-health surveillance and regulatory work?",
+      "rationale": "Reliable records are the foundation of sound epidemiological action and public accountability.",
+      "choices": [
+        {
+          "text": "Inventing approximate numbers saves 10 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dates and facts are optional",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documentation is never audited",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Surveillance data, outbreak reports, inspection logs, and case records guide life-saving resource allocation and legal/administrative accountability — inaccurate entries distort response and undermine trust",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-424": [
+    {
+      "text": "In a health-promotion research dissertation, what distinguishes `Results` from `Discussion`?",
+      "rationale": "A clear boundary between objective evidence (`Results`) and interpretation (`Discussion`) makes your dissertation easier to evaluate.",
+      "choices": [
+        {
+          "text": "`Results` reports empirical findings objectively (participant characteristics, quantitative tables/figures or qualitative themes/quotes) without over-interpretation; `Discussion` interprets findings, compares with prior literature, examines mechanisms/context, notes limitations, and states practical implications",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Putting identical paragraphs in both chapters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping tables or themes completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adding personal guesses inside `Results` and hiding key numbers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reporting `qualitative themes` in a health-promotion dissertation, what strengthens credibility and richness?",
+      "rationale": "Balanced theme synthesis plus well-chosen anonymized quotes grounds qualitative claims in real data.",
+      "choices": [
+        {
+          "text": "Listing 500 raw quotes with zero thematic analysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inventing quotes that never came from transcripts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Presenting clear theme descriptions supported by illustrative participant quotes (anonymized with codes/pseudonyms), showing nuance/contrasting views rather than picking only one convenient quote",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Including real names and phone numbers of vulnerable participants",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a dissertation's `Limitations` section be honest and specific rather than defensive?",
+      "rationale": "Explaining how limitations might affect interpretation and how future work can build further shows rigor.",
+      "choices": [
+        {
+          "text": "Limitations mean your study had no value",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every study faces practical limits (e.g., cross-sectional design, single-district sample, social-desirability/recall bias, modest sample size) — naming them candidly shows scholarly maturity and prevents overstating claims",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Examiners never ask about limitations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Claiming zero limitations proves you didn't examine your methods critically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should `Recommendations` at the end of a health-promotion dissertation be crafted?",
+      "rationale": "Actionable recommendations grounded in evidence are among the most practical contributions of applied health research.",
+      "choices": [
+        {
+          "text": "Copying 20 generic clichés unrelated to your results",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Demanding impossible budgets from a small local survey",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specific, realistic, and tied directly to your actual study findings — naming clear target actors (e.g., district health promotion unit, schools, clinic managers), concrete actions, and practical feasibility",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Writing one vague sentence with no clear action",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `consistent referencing` (e.g., APA 7th or Vancouver) across in-text citations and the reference list essential before submission?",
+      "rationale": "Double-check every reference entry against the actual source consulted before final submission.",
+      "choices": [
+        {
+          "text": "Formatting never matters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Making up author names or publication years looks clever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reference lists don't need to match in-text citations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every in-text citation must match an accurate, complete reference entry (and vice versa) using one consistent style — sloppy or missing citations signal carelessness and hurt academic credibility",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an `oral dissertation defence`, what is the strongest approach when an examiner asks a probing question about your study design or analysis choice?",
+      "rationale": "Calm clarity, ownership of your work, and honesty about limits impress examiners far more than defensiveness.",
+      "choices": [
+        {
+          "text": "Listen carefully to the full question, state clearly *why* you chose that approach and what your data show, acknowledge any limitation candidly if relevant, and keep your answer structured and respectful",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Deliver a memorized speech that ignores the question",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bluff or invent numbers when unsure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Interrupt or argue combatively with the panel",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `academic integrity` require throughout dissertation writing, data analysis, and defence?",
+      "rationale": "Academic integrity protects the credibility of your degree, your institution, and future health research.",
+      "choices": [
+        {
+          "text": "Faking missing survey rows so sample size looks bigger",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pasting paragraphs from sources without citation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Altering results to match a preferred hypothesis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete honesty in data collection/cleaning/analysis, accurate attribution of all ideas and sources, adherence to institution/ethics rules, and zero fabrication, falsification, or unacknowledged copying",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before finalizing your dissertation document, what final quality check catches avoidable errors?",
+      "rationale": "Clean numbers, clear tables, and polished prose make examiners' job easier and strengthen your grade.",
+      "choices": [
+        {
+          "text": "Proofreading spelling/grammar, checking that every table/figure title, unit, sample size (`n`), and percentage matches the text and totals accurately, and verifying page/section cross-references",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring axis labels on charts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Submitting unproofread drafts with broken table totals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping final review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a strong `Abstract` help readers and examiners?",
+      "rationale": "Write or refine the abstract last so it mirrors the completed dissertation accurately.",
+      "choices": [
+        {
+          "text": "It gives a concise, accurate mini-summary of background/objective, methods (design, setting, sample, analysis), key results, and main conclusion/implication — matching the full dissertation faithfully",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It is 15 pages long with no methods or findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It skips key numbers completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It makes bold claims that contradict the Results chapter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What mindset best supports a candidate walking into a dissertation defence?",
+      "rationale": "Calm preparation and clear understanding of your own project carry you through.",
+      "choices": [
+        {
+          "text": "You know your study better than anyone else in the room — stay calm, listen closely, reason clearly from your evidence, and treat questions as scholarly discussion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Memorizing every word blindly without understanding your logic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arriving exhausted without reviewing your slides/summary",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming examiners are out to destroy you personally",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-412": [
+    {
+      "text": "Which four pillars define `Food Security` in public health and nutrition policy?",
+      "rationale": "A market can have food (`availability`) while poor families cannot afford it (`access`) or dirty water/illness blocks nutrient absorption (`utilization`).",
+      "choices": [
+        {
+          "text": "Eating fast food twice daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food `Packaging`, `Advertising`, `Colour`, and `Profit`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food `Availability` (adequate supply/production/imports), Economic & Physical `Access` (affordability & reach to households), `Utilization` (safe nutritious food + clean water/health/care so the body absorbs and uses nutrients), and `Stability` (reliable supply over time across seasons, shocks, and crises)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only farming tractor count",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a severe flood, drought, or displacement emergency, why must nutrition response pair `food/nutrition support` with `WASH and infectious disease control`?",
+      "rationale": "Water, sanitation, immunization, health care, and nutrition must move together in emergencies.",
+      "choices": [
+        {
+          "text": "Contaminated water, poor sanitation, measles, and acute diarrhoeal outbreaks rapidly trigger or worsen acute malnutrition — feeding alone fails if waterborne/infectious illness keeps draining nutrients",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "WASH has zero effect on child weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Emergency food never spoils in heat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diarrhoea improves nutrition absorption",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In emergency and public-health nutrition screening of children aged 6–59 months, which two simple indicators rapidly identify Severe Acute Malnutrition (`SAM`) in the field?",
+      "rationale": "Always check for bilateral pitting oedema gently on the dorsum of both feet — children with nutritional oedema require specialized care.",
+      "choices": [
+        {
+          "text": "Ear lobe colour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mid-Upper Arm Circumference (`MUAC`) `< 11.5 cm` (Red) OR presence of `bilateral pitting oedema` (kwashiorkor/oedematous malnutrition — always SAM regardless of weight/MUAC)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hair length in centimetres",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Foot length > 20 cm",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does `Targeted Supplementary Feeding` (for Moderate Acute Malnutrition / vulnerable groups) differ from `Blanket Supplementary Feeding` in emergencies?",
+      "rationale": "Match programme modality to assessment findings, prevalence thresholds, and logistical capacity.",
+      "choices": [
+        {
+          "text": "Blanket feeding feeds only hospital doctors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Targeted feeding feeds nobody",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Targeted feeding focuses specifically on identified malnourished or high-risk individuals (e.g., MAM children, pregnant/lactating women); Blanket feeding provides supplementary food broadly to all children/households in a defined vulnerable age/area group when acute malnutrition prevalence is high or food access is severely threatened",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both mean feeding zero people",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is protecting `Infant and Young Child Feeding` (`IYCF` — exclusive breastfeeding for 0–6 months, safe complementary feeding from 6 months) critical during emergencies and displacement?",
+      "rationale": "Support mothers actively with safe space, privacy, rest, food/hydration, and practical lactation help — and strictly prevent unrequested/uncontrolled formula donations.",
+      "choices": [
+        {
+          "text": "Babies don't need milk during emergencies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Infant formula is always safer in dirty flood camps with zero clean water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Breastmilk provides safe, sterile, tailored nutrition and immune protection right when clean water, cooking fuel, and safe formula preparation are hardest to guarantee — preventing life-threatening diarrhoea and pneumonia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Breastmilk expires in 3 minutes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `seasonal hunger / lean-season food insecurity` mean in agricultural communities?",
+      "rationale": "Anticipating lean seasons allows timely pre-positioning of nutrition support, livelihood/social protection, and community screening.",
+      "choices": [
+        {
+          "text": "Having too much food every single day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Feeling hungry for 10 minutes before lunch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A permanent geological event",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A recurring period before harvest when household food stocks from the prior harvest run low and food prices often rise — driving higher risk of child weight loss, illness, and household food stress",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `dietary diversity` (consuming foods across multiple diverse food groups such as staples, legumes/nuts, dairy/eggs/fish/meat, vitamin A-rich fruits/vegetables, and other fruits/vegetables) a useful indicator of diet quality?",
+      "rationale": "Household and women/child dietary diversity scores give practical insight into micronutrient adequacy.",
+      "choices": [
+        {
+          "text": "No single food provides every essential macro- and micronutrient — broader food-group diversity increases the likelihood of meeting vitamin, mineral, and protein needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eating plain white rice every single meal gives every vitamin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diversity means eating 10 types of candy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food groups have zero nutritional differences",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In food-security and nutrition planning, why is `Stability` considered the fourth pillar alongside Availability, Access, and Utilization?",
+      "rationale": "Building climate resilience, diversified livelihoods, and social safety nets strengthens long-term stability.",
+      "choices": [
+        {
+          "text": "Food security can be disrupted suddenly by seasonal shocks, floods/droughts, price spikes, conflict, or job/income loss — stability captures resilience and consistency over time",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stability means keeping plates glued to tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prices never fluctuate across seasons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stability only applies to buildings",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a major risk of `unregulated food aid or inappropriate commodity distribution` during an emergency?",
+      "rationale": "Assess local staple preferences, fuel availability, storage, and safety standards before distributing commodities.",
+      "choices": [
+        {
+          "text": "Food aid never needs quality or cultural checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every foreign food item fits every local kitchen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distributing culturally unfamiliar, hard-to-cook, or nutritionally mismatched items (or unlabelled/near-expiry goods) can create waste, cooking-fuel strain, or unsafe infant feeding if not planned around local needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Expiry dates don't matter in emergencies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do `social protection programmes` (such as cash transfers, school meals, or safety nets) connect with nutrition security?",
+      "rationale": "Nutrition-sensitive social protection reinforces direct nutrition interventions.",
+      "choices": [
+        {
+          "text": "School meals harm child learning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Household income never affects food access",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reliable household income or school meals improve food access, dietary diversity, health care-seeking, and school attendance — helping families weather shocks without selling productive assets or cutting child meals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cash transfers only buy televisions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-323": [
+    {
+      "text": "In diagnostic clinical microbiology, why must a `Gram stain` or `AFB/ZN smear` be interpreted alongside culture and clinical context rather than treated as the final word on every specimen?",
+      "rationale": "Rapid microscopy guides early empirical thinking while culture/ID/AST confirms organism and resistance profile.",
+      "choices": [
+        {
+          "text": "Culture is completely useless in microbiology",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Microscopy gives rapid preliminary clues on morphology and staining reaction, but cannot always distinguish closely related species, identify antimicrobial susceptibility, or detect low organism loads — and poor smears/decolourization can mislead",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Gram stain automatically prints antibiotic sensitivity for every bacterium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Smears never suffer from staining or sampling artifacts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a `Selective` bacteriological medium differ from a `Differential` medium?",
+      "rationale": "Many media (like MacConkey or XLD agar) are BOTH selective and differential — inhibiting Gram-positives while differentiating lactose/H2S/motility traits.",
+      "choices": [
+        {
+          "text": "Both mean leaving plates on a sunny windowsill",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neither is used in bacteriology",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Selective media only grow fungi; Differential media only grow viruses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Selective` media contain agents (e.g., bile salts, dyes, antibiotics) that inhibit unwanted organisms while letting target organisms grow; `Differential` media include indicators/substrates that visually distinguish organisms by biochemical traits (e.g., lactose fermentation colour change on MacConkey agar)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `proper specimen collection and timely transport` (before overgrowth of commensals or drying/death of fastidious pathogens) vital in diagnostic microbiology?",
+      "rationale": "Follow exact specimen collection, labelling, and transport-time rules — and apply clear rejection criteria for badly compromised specimens.",
+      "choices": [
+        {
+          "text": "Transport time never affects bacteria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Swabs never pick up normal skin flora",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contamination with normal skin/oropharyngeal flora, delayed transport, or wrong container/swab can obscure true pathogens or let fastidious organisms die — yielding false negatives or misleading mixed growth",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Any dirty cup collected 3 days ago gives pure pathogen growth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `Antimicrobial Susceptibility Testing` (`AST`, such as Kirby-Bauer disc diffusion or Minimum Inhibitory Concentration / `MIC` testing) help clinicians choose?",
+      "rationale": "Interpret zone diameters or MICs using standard breakpoints (e.g., CLSI/EUCAST) and report clinically relevant agents appropriately.",
+      "choices": [
+        {
+          "text": "Which colour scrub cap the surgeon should wear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whether a patient needs a cataract lens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exact room temperature of the pharmacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An effective, targeted antimicrobial agent to which the isolated pathogen is susceptible — supporting rational therapy, better patient recovery, and antimicrobial stewardship",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `Antimicrobial Resistance` (`AMR`) surveillance critical in clinical and public health laboratories?",
+      "rationale": "Local antibiograms and AMR surveillance show clinicians which empirical drugs still work locally.",
+      "choices": [
+        {
+          "text": "Antibiotic resistance only happens in sci-fi movies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracking resistance patterns (such as MRSA, ESBL-producing Enterobacterales, carbapenem resistance, or drug-resistant TB/typhoid) guides empirical treatment guidelines, infection prevention, and early containment of resistant clusters",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Surveillance increases resistance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bacteria never mutate or share resistance genes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In evaluating a `urine culture` for suspected urinary tract infection (`UTI`), why must clean-catch midstream collection and quantitative colony counts be considered alongside clinical symptoms?",
+      "rationale": "Good collection technique and clinical correlation keep UTI diagnosis accurate.",
+      "choices": [
+        {
+          "text": "Colony counts never matter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All bacteria in any urine cup automatically prove UTI with zero context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skin/perineal flora easily contaminate poorly collected urine samples — combining proper midstream collection, urinalysis/pyuria clues, significant colony counts, and clinical symptoms prevents over-treating mere contamination",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Urine is always sterile even on dirty skin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must `blood culture` bottles be collected cleanly using proper skin antisepsis (allowing antiseptic to dry completely!) and adequate blood volume before starting antibiotics whenever clinically safe?",
+      "rationale": "Proper skin antisepsis + sufficient blood volume + prompt incubation maximize true pathogen recovery and minimize false-positive contaminants.",
+      "choices": [
+        {
+          "text": "Blood cultures never grow contaminants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wet skin antiseptic improves bacterial recovery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skin flora like coagulase-negative staphylococci easily contaminate blood cultures if skin prep is rushed/wet, while low blood volume lowers sensitivity for bacteraemia/sepsis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blood volume has zero impact on detecting bloodstream infection",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What safety hazard requires strict `aerosol control and biosafety precautions` when handling suspected *Mycobacterium tuberculosis*, *Brucella*, or *Neisseria meningitidis* cultures?",
+      "rationale": "Work inside certified biosafety cabinets when aerosol-generating procedures are performed on high-risk agents.",
+      "choices": [
+        {
+          "text": "Catching high blood pressure from a Petri dish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory-acquired infection via inhalation of infectious aerosols generated during vortexing, centrifugation, flaming/looping, or opening plates/tubes — prevented via biosafety cabinets, proper PPE, and safe technique",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Biosafety only matters for water taps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Agar plates exploding from boredom",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do microbiology laboratories include `quality-control reference strains` (such as *E. coli* ATCC 25922 or *S. aureus* ATCC 25923) when testing new media batches or AST discs?",
+      "rationale": "Document QC results routinely and investigate any out-of-range control reading before reporting patient AST.",
+      "choices": [
+        {
+          "text": "To verify that media support expected growth/reactions and that antibiotic discs/strips have proper potency before testing patient isolates — catching faulty batches or storage degradation early",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To feed pet lizards in the hallway",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because reference strains replace every patient sample",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "QC strains never show out-of-range zones",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a `hospital Infection Prevention and Control` (`IPC`) team use microbiology surveillance data?",
+      "rationale": "Lab surveillance + bedside IPC action stops healthcare-associated transmission.",
+      "choices": [
+        {
+          "text": "Ignoring ward infection clusters until dozens of patients are affected",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Detecting unusual clusters of healthcare-associated infections (`HAIs`) or multidrug-resistant organisms early, tracing transmission links, and strengthening hand hygiene, isolation, sterilization, and environmental cleaning",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming patients for unsterilized instruments",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Locking hand-washing sinks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-424": [
+    {
+      "text": "In a mental health research dissertation, which ethical duty is especially critical when interviewing or collecting data from people experiencing psychological distress or stigma?",
+      "rationale": "Compassionate, non-coercive ethics and clear distress referral pathways are essential in mental health research.",
+      "choices": [
+        {
+          "text": "Skipping ethical review for mental health topics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protecting emotional safety, voluntary participation, privacy/confidentiality, and clear referral options if distress arises — ensuring research never exploits or harms vulnerable participants",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pressuring distressed patients to keep talking when visibly overwhelmed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publishing real names next to sensitive mental health stories",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When writing the `Results` chapter of a mental health dissertation, what makes tables, figures, and qualitative themes clear and trustworthy?",
+      "rationale": "Precision and honesty in `Results` build trust across the entire dissertation.",
+      "choices": [
+        {
+          "text": "Accurate numbers/totals, clear labels with units/sample sizes (`n`), objective reporting without premature spin, and well-contextualized anonymized quotes/themes that match your stated objectives",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mixing unverified opinions into raw results",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contradictory percentages across text and tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding missing data or non-significant findings silently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a mental health dissertation's `Discussion` interpret findings thoughtfully in light of local cultural and health-system context?",
+      "rationale": "Connecting your findings to both prior evidence and local realities strengthens your argument.",
+      "choices": [
+        {
+          "text": "Copying discussion text from a totally unrelated country without context explains everything",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Culture and local care access never shape mental health findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discussion chapters shouldn't cite prior studies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mental health experiences, help-seeking, family dynamics, and care barriers are shaped strongly by culture, stigma, service availability, and social support — contextualizing findings makes interpretation insightful and grounded",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What belongs in a well-balanced `Limitations` section of a mental health dissertation?",
+      "rationale": "Transparent limitations show scientific rigor and clear-eyed realism.",
+      "choices": [
+        {
+          "text": "Apologizing for doing the research",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Honest recognition of constraints such as cross-sectional design, single-clinic/community sample, potential stigma/social-desirability bias, language/translation nuances, or sample size — paired with how they shape interpretation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring obvious sampling or measurement constraints",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Claiming your study has zero limitations of any kind",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should `Recommendations` in a mental health dissertation connect to actual findings?",
+      "rationale": "Grounded, realistic recommendations show how research translates into better care and support.",
+      "choices": [
+        {
+          "text": "Recommending vague slogans disconnected from your findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring resource and stigma realities completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Offering concrete, feasible steps tied directly to what your data/themes revealed — specifying who can act (e.g., mental health units, primary care, families, community leaders, policymakers) and what practical gap each addresses",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Listing 30 unrelated topics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must every `in-text citation` and `reference list entry` be checked carefully before submitting a dissertation?",
+      "rationale": "Careful reference verification protects academic integrity and polish.",
+      "choices": [
+        {
+          "text": "Accurate attribution prevents plagiarism, lets examiners verify sources easily, and demonstrates scholarly care in one consistent referencing format (e.g., APA or Vancouver)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inventing fake citations or misquoting authors is harmless",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unverified secondary citations never need checking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reference formatting is purely optional",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an `oral dissertation defence`, how should you handle a question touching on a limitation or an area beyond your dataset?",
+      "rationale": "Honesty, poise, and clear reasoning from your actual work earn strong respect at defence.",
+      "choices": [
+        {
+          "text": "Bluff confidently with made-up claims",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Answer clearly on what your study actually examined and found, acknowledge what your data cannot answer or where limitations apply honestly without guessing or getting defensive, and stay calm and polite",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Argue angrily with examiners",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Freeze and refuse to speak",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What protects `data security and confidentiality` across dissertation data collection, storage, and analysis?",
+      "rationale": "Protecting participant data from start to finish honours the trust people placed in your study.",
+      "choices": [
+        {
+          "text": "Deleting backups before finishing analysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using coded participant IDs separate from personal identifiers, storing files on password-protected/access-controlled devices with safe backups, never leaving raw sensitive notes/recordings unattended, and following ethics approval rules",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing sensitive transcripts via unencrypted casual chats without care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving raw interview files on an unlocked shared public computer",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `revisiting your research questions and objectives` right before finalizing the dissertation and slides valuable?",
+      "rationale": "Tight alignment across objectives, methods, results, discussion, and conclusions gives a cohesive dissertation.",
+      "choices": [
+        {
+          "text": "Chapters don't need to align with each other",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking that every objective is answered clearly in `Results`, interpreted in `Discussion`, and reflected in `Conclusions` ensures tight coherence from start to finish",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Objectives are only written to be ignored later",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coherence is optional",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the best preparation routine leading up to a dissertation defence?",
+      "rationale": "Calm familiarity with your own work and clear, concise communication set you up for a strong defence.",
+      "choices": [
+        {
+          "text": "Ignoring feedback from your supervisor during drafting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pulling an all-nighter with zero review of your own tables or methods",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reading off dense slides word-for-word at 200 words per minute",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Review your proposal, instruments, key numbers/themes, limitations, and recommendations; rehearse a clear concise overview of your study; anticipate key methodology and interpretation questions; and get solid rest before defence day",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
