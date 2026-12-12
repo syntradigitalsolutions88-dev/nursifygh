@@ -769,18 +769,29 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
                         <div>
                             <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                                Clinical &amp; Ward Practice
+                                {isAlliedHealthProgram(user?.program) && !(user?.is_staff || user?.is_superuser) ? "Practicum & Study Tools" : "Clinical & Ward Practice"}
                             </p>
                             <div className="grid grid-cols-2 gap-2.5">
                                 {[
-                                    { label: "Clinical Cases", to: "/cases", img: "/images/features/cases.svg", cardBg: "bg-sky-50/70 border-sky-200/80" },
-                                    { label: "Logbook", to: "/clinicals", img: "/images/features/clinicals.svg", cardBg: "bg-teal-50/70 border-teal-200/80" },
-                                    { label: "Care Plans", to: "/careplans", img: "/images/features/careplans.svg", cardBg: "bg-emerald-50/70 border-emerald-200/80" },
-                                    { label: "Care Library", to: "/library", img: "/images/features/library.svg", cardBg: "bg-violet-50/70 border-violet-200/80" },
-                                    { label: "Pharmacology", to: "/pharmacology", img: "/images/features/pharmacology.svg", cardBg: "bg-rose-50/70 border-rose-200/80" },
-                                    { label: "Smart Revision", to: "/revision", img: "/images/features/revision.svg", cardBg: "bg-amber-50/70 border-amber-200/80" },
-                                    { label: "10-Min OSCE", to: "/theory-practical?tool=osce", img: "/images/features/clinicals.svg", cardBg: "bg-rose-50/70 border-rose-200/80" },
-                                    { label: "Ward Audio", to: "/dashboard?toolkit=audio_offline", img: "/images/features/courses.svg", cardBg: "bg-cyan-50/70 border-cyan-200/80" },
+                                    ...(isAlliedHealthProgram(user?.program) && !(user?.is_staff || user?.is_superuser)
+                                        ? [
+                                              { label: "Calculator Lab", to: "/allied-lab", img: "/images/features/analytics.svg", cardBg: "bg-teal-50/70 border-teal-200/80" },
+                                              { label: "Reference Atlas", to: "/reference-atlas", img: "/images/features/library.svg", cardBg: "bg-sky-50/70 border-sky-200/80" },
+                                              { label: "Practicum Logbook", to: "/clinicals", img: "/images/features/clinicals.svg", cardBg: "bg-emerald-50/70 border-emerald-200/80" },
+                                              { label: "Track Templates", to: "/reference-atlas?tool=templates", img: "/images/features/submissions.svg", cardBg: "bg-violet-50/70 border-violet-200/80" },
+                                              { label: "Viva Timer", to: "/reference-atlas?tool=viva", img: "/images/features/clinicals.svg", cardBg: "bg-amber-50/70 border-amber-200/80" },
+                                              { label: "Smart Revision", to: "/revision", img: "/images/features/revision.svg", cardBg: "bg-cyan-50/70 border-cyan-200/80" },
+                                          ]
+                                        : [
+                                              { label: "Clinical Cases", to: "/cases", img: "/images/features/cases.svg", cardBg: "bg-sky-50/70 border-sky-200/80" },
+                                              { label: "Logbook", to: "/clinicals", img: "/images/features/clinicals.svg", cardBg: "bg-teal-50/70 border-teal-200/80" },
+                                              { label: "Care Plans", to: "/careplans", img: "/images/features/careplans.svg", cardBg: "bg-emerald-50/70 border-emerald-200/80" },
+                                              { label: "Care Library", to: "/library", img: "/images/features/library.svg", cardBg: "bg-violet-50/70 border-violet-200/80" },
+                                              { label: "Pharmacology", to: "/pharmacology", img: "/images/features/pharmacology.svg", cardBg: "bg-rose-50/70 border-rose-200/80" },
+                                              { label: "Smart Revision", to: "/revision", img: "/images/features/revision.svg", cardBg: "bg-amber-50/70 border-amber-200/80" },
+                                              { label: "10-Min OSCE", to: "/theory-practical?tool=osce", img: "/images/features/clinicals.svg", cardBg: "bg-rose-50/70 border-rose-200/80" },
+                                              { label: "Ward Audio", to: "/dashboard?toolkit=audio_offline", img: "/images/features/courses.svg", cardBg: "bg-cyan-50/70 border-cyan-200/80" },
+                                          ]),
                                 ].map((tool) => (
                                     <Link
                                         key={tool.to}

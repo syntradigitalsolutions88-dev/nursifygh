@@ -10,7 +10,7 @@ import { exportAsDocx, exportAsPdf, exportAsPptx } from "../utils/documentExport
 
 import { useAuth } from "../contexts/AuthContext"
 import { getRegulatoryCouncilCode, isAlliedHealthProgram } from "../types/api"
-type DepartmentId = "RGN" | "RM" | "RPN" | "CHN" | "NAC" | "NAP"
+type DepartmentId = "RGN" | "RM" | "RPN" | "CHN" | "NAC" | "NAP" | "HIM" | "DCE" | "HP" | "NUT" | "MLS" | "CMH" | "PA"
 
 interface DepartmentTool {
     id: string
@@ -321,6 +321,250 @@ const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {
             "Adult vital signs normal ranges & red-flag values requiring immediate report",
             "Prevention of pressure ulcers (bedsores) in an immobile ward patient",
             "Ghana GHS colour-coded hospital waste segregation & sharps safety",
+        ],
+    },
+    HIM: {
+        id: "HIM",
+        shortName: "HIM",
+        fullName: "Health Information Management",
+        badgeText: "HIM • Health Records, Coding & Biostats",
+        bannerGradient: "from-[#0f766e] via-[#0d9488] to-[#0284c7]",
+        accentBorder: "border-teal-700",
+        accentBg: "bg-teal-700",
+        accentText: "text-teal-800",
+        accentSoftBg: "bg-teal-50",
+        greetingTitle: "Health Information Management (HIM) Study & Practicum Coach",
+        greetingBody:
+            "Ask about LHIMS/DHIMS2 workflows, ICD-10 coding, hospital KPIs, biostatistics, epidemiology, or research methodology.",
+        placeholder: "Ask a HIM, ICD-10, DHIMS2, biostatistics, or research question...",
+        tools: [
+            {
+                id: "him-kpi",
+                label: "Hospital KPI & Coding Helper",
+                hint: "BOR, ALOS, ICD-10 rules & health records standards",
+                promptPrefix: "As a Ghanaian Health Information Management (HIM) tutor, explain the formula, standard, or health records/ICD-10 principle for:",
+            },
+            {
+                id: "him-biostat",
+                label: "Biostats & Epi Breakdown",
+                hint: "Sampling, Cochran/Yamane, rates & study designs",
+                promptPrefix: "Walk step-by-step through the biostatistics or epidemiology concept, formula, and interpretation for:",
+            },
+            {
+                id: "him-drill",
+                label: "HIM Exam Drill (3 MCQs)",
+                hint: "Multiple-choice questions with rationales",
+                promptPrefix: "Create 3 tertiary Health Information Management (HIM) exam-style MCQs (A-D) with clear rationales on:",
+            },
+        ],
+        sampleQuestions: [
+            "Calculate Bed Occupancy Rate, Average Length of Stay, and Bed Turnover Interval",
+            "ICD-10 coding rules for primary diagnosis, comorbidities, and external causes",
+            "Cochran vs Yamane sample size formulas and systematic sampling interval k = N/n",
+        ],
+    },
+    DCE: {
+        id: "DCE",
+        shortName: "DCE",
+        fullName: "Disease Control & Epidemiology",
+        badgeText: "DCE • Surveillance, IDSR & Outbreak Control",
+        bannerGradient: "from-[#065f46] via-[#047857] to-[#0f766e]",
+        accentBorder: "border-emerald-700",
+        accentBg: "bg-emerald-700",
+        accentText: "text-emerald-800",
+        accentSoftBg: "bg-emerald-50",
+        greetingTitle: "Disease Control & Epidemiology (DCE) Coach",
+        greetingBody:
+            "Practice IDSR surveillance, outbreak investigation, vector/sanitation control, EPI cold chain, and field epidemiology.",
+        placeholder: "Ask about IDSR, outbreak investigation, cold chain, or field epidemiology...",
+        tools: [
+            {
+                id: "dce-idsr",
+                label: "IDSR & Outbreak Steps",
+                hint: "Case definitions, line-listing & epidemic curve",
+                promptPrefix: "As a Ghanaian Disease Control & Epidemiology (DCE) tutor, explain the field surveillance and control response for:",
+            },
+            {
+                id: "dce-drill",
+                label: "DCE Exam Drill (3 MCQs)",
+                hint: "Epidemiology & disease control MCQs",
+                promptPrefix: "Create 3 Disease Control & Epidemiology (DCE) exam-style MCQs (A-D) with clear rationales on:",
+            },
+        ],
+        sampleQuestions: [
+            "10 steps of an outbreak investigation in a Ghanaian district",
+            "Vaccine cold-chain monitoring (+2°C to +8°C) and shake test",
+            "Attack rate, case fatality rate, and incidence vs prevalence",
+        ],
+    },
+    HP: {
+        id: "HP",
+        shortName: "HP",
+        fullName: "Health Promotion",
+        badgeText: "HP • SBCC, Outreach & Behavioural Change",
+        bannerGradient: "from-[#115e59] via-[#0d9488] to-[#059669]",
+        accentBorder: "border-teal-700",
+        accentBg: "bg-teal-700",
+        accentText: "text-teal-800",
+        accentSoftBg: "bg-teal-50",
+        greetingTitle: "Health Promotion (HP) Coach",
+        greetingBody:
+            "Develop SBCC/BCC messages, community outreach plans, health education talks, and KAP survey items.",
+        placeholder: "Ask about health promotion models, SBCC campaigns, or community outreach...",
+        tools: [
+            {
+                id: "hp-sbcc",
+                label: "SBCC Message Builder",
+                hint: "Audience segmentation, channels & key takeaways",
+                promptPrefix: "As a Health Promotion tutor in Ghana, structure a practical community outreach and SBCC plan for:",
+            },
+            {
+                id: "hp-drill",
+                label: "HP Exam Drill (3 MCQs)",
+                hint: "Health promotion & behavioural theory MCQs",
+                promptPrefix: "Create 3 Health Promotion exam-style MCQs (A-D) with clear rationales on:",
+            },
+        ],
+        sampleQuestions: [
+            "Health Belief Model and stages of behaviour change in community outreach",
+            "Designing culturally appropriate malaria/hygiene messages for rural communities",
+            "Planning and evaluating a school health promotion campaign",
+        ],
+    },
+    NUT: {
+        id: "NUT",
+        shortName: "NUT",
+        fullName: "Nutrition & Dietetics",
+        badgeText: "NUT • Anthropometry, CMAM & Clinical Nutrition",
+        bannerGradient: "from-[#14532d] via-[#15803d] to-[#0f766e]",
+        accentBorder: "border-green-700",
+        accentBg: "bg-green-700",
+        accentText: "text-green-800",
+        accentSoftBg: "bg-green-50",
+        greetingTitle: "Nutrition & Dietetics Coach",
+        greetingBody:
+            "Review MUAC/BMI/BMR calculations, CMAM/SAM protocols, IYCF counselling, and therapeutic nutrition.",
+        placeholder: "Ask about MUAC, CMAM, IYCF, macronutrients, or therapeutic dietetics...",
+        tools: [
+            {
+                id: "nut-cmam",
+                label: "CMAM & IYCF Guide",
+                hint: "SAM screening, RUTF/F-75/F-100 & feeding counsel",
+                promptPrefix: "As a Nutrition & Dietetics tutor in Ghana, explain the nutritional assessment and management protocol for:",
+            },
+            {
+                id: "nut-drill",
+                label: "Nutrition Exam Drill (3 MCQs)",
+                hint: "Clinical & community nutrition MCQs",
+                promptPrefix: "Create 3 Nutrition & Dietetics exam-style MCQs (A-D) with clear rationales on:",
+            },
+        ],
+        sampleQuestions: [
+            "MUAC cut-offs, bilateral pitting oedema, and OTP vs inpatient SAM criteria",
+            "Mifflin-St Jeor BMR and protein/energy targets in clinical nutrition",
+            "Infant and Young Child Feeding (IYCF) complementary feeding principles",
+        ],
+    },
+    MLS: {
+        id: "MLS",
+        shortName: "MLS",
+        fullName: "Medical Laboratory Science",
+        badgeText: "MLS • Haematology, Parasitology, QC & Chemistry",
+        bannerGradient: "from-[#0f766e] via-[#0369a1] to-[#1d4ed8]",
+        accentBorder: "border-sky-700",
+        accentBg: "bg-sky-700",
+        accentText: "text-sky-800",
+        accentSoftBg: "bg-sky-50",
+        greetingTitle: "Medical Laboratory Science (MLS) Coach",
+        greetingBody:
+            "Work through phlebotomy order of draw, malaria microscopy/RDT, haematology indices, IQC/Westgard rules, and dilutions.",
+        placeholder: "Ask a haematology, parasitology, clinical chemistry, or lab QC question...",
+        tools: [
+            {
+                id: "mls-qc",
+                label: "Lab QC & Indices Helper",
+                hint: "MCV/MCH/MCHC, dilutions & Westgard rules",
+                promptPrefix: "As a Medical Laboratory Science (MLS) tutor in Ghana, explain the laboratory principle, calculation, and quality check for:",
+            },
+            {
+                id: "mls-drill",
+                label: "MLS Exam Drill (3 MCQs)",
+                hint: "Diagnostic & laboratory science MCQs",
+                promptPrefix: "Create 3 Medical Laboratory Science exam-style MCQs (A-D) with clear rationales on:",
+            },
+        ],
+        sampleQuestions: [
+            "Calculating MCV, MCH, and MCHC and interpreting anaemia patterns",
+            "Serial dilutions, C1V1 = C2V2, and internal quality control rules",
+            "Order of draw in phlebotomy and specimen rejection criteria",
+        ],
+    },
+    CMH: {
+        id: "CMH",
+        shortName: "CMH",
+        fullName: "Community Mental Health",
+        badgeText: "CMH • MSE, Screening & Community Psychiatry",
+        bannerGradient: "from-[#134e4a] via-[#0f766e] to-[#047857]",
+        accentBorder: "border-teal-700",
+        accentBg: "bg-teal-700",
+        accentText: "text-teal-800",
+        accentSoftBg: "bg-teal-50",
+        greetingTitle: "Community Mental Health (CMH) Coach",
+        greetingBody:
+            "Practice Mental Status Examination (MSE), PHQ-9/GAD-7/AUDIT-C screening, safety planning, and community care.",
+        placeholder: "Ask about MSE domains, screening tools, crisis safety, or community mental health...",
+        tools: [
+            {
+                id: "cmh-mse",
+                label: "MSE & Risk Formulation",
+                hint: "Structured MSE domains, screening & safety plan",
+                promptPrefix: "As a Community Mental Health tutor in Ghana, structure a clear assessment and community management guide for:",
+            },
+            {
+                id: "cmh-drill",
+                label: "CMH Exam Drill (3 MCQs)",
+                hint: "Community mental health MCQs",
+                promptPrefix: "Create 3 Community Mental Health exam-style MCQs (A-D) with clear rationales on:",
+            },
+        ],
+        sampleQuestions: [
+            "10 components of the Mental Status Examination (MSE) with clinical examples",
+            "Assessing suicide risk and building a collaborative safety plan",
+            "Community reintegration and family psychoeducation in psychosis/depression",
+        ],
+    },
+    PA: {
+        id: "PA",
+        shortName: "PA",
+        fullName: "Physician Assistantship",
+        badgeText: "PA • Differential Diagnosis, Acute Care & STGs",
+        bannerGradient: "from-[#064e3b] via-[#0f766e] to-[#0369a1]",
+        accentBorder: "border-emerald-800",
+        accentBg: "bg-emerald-800",
+        accentText: "text-emerald-900",
+        accentSoftBg: "bg-emerald-50",
+        greetingTitle: "Physician Assistantship (PA) Clinical Coach",
+        greetingBody:
+            "Work through clerkship history/SOAP notes, ABCDE/GCS/CURB-65 scoring, weight-based dosing, and GHS STG management.",
+        placeholder: "Ask a PA clinical reasoning, differential, dosing, or GHS STG question...",
+        tools: [
+            {
+                id: "pa-soap",
+                label: "SOAP & Differential Coach",
+                hint: "Red flags, differentials & GHS STG workup",
+                promptPrefix: "As a Physician Assistantship clinical tutor in Ghana, outline the focused assessment, differentials, and GHS STG management for:",
+            },
+            {
+                id: "pa-drill",
+                label: "PA Clinical Drill (3 MCQs)",
+                hint: "Clinical vignette MCQs with rationales",
+                promptPrefix: "Create 3 Physician Assistantship clinical vignette MCQs (A-D) with clear rationales on:",
+            },
+        ],
+        sampleQuestions: [
+            "ABCDE emergency assessment, GCS calculation, and CURB-65 pneumonia scoring",
+            "Structuring a SOAP note and narrowing differentials for acute abdominal pain",
+            "Weight-based paediatric and emergency drug dose verification",
         ],
     },
     NAP: {
