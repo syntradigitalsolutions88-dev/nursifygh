@@ -1,0 +1,1836 @@
+{
+  "HIM-223": [
+    {
+      "text": "A 100-bed district hospital ward records 2,400 occupied bed days during a 30-day month. What is the ward's Bed Occupancy Rate (BOR)?",
+      "rationale": "Available bed days = 100 beds x 30 days = 3,000. BOR = (Occupied bed days / Available bed days) x 100 = (2,400 / 3,000) x 100 = 80%.",
+      "choices": [
+        {
+          "text": "60%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "75%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "80%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "96%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Using that same ward data (100 beds, 30 days, 2,400 occupied bed days, 400 total discharges including deaths), what is the Average Length of Stay (ALOS)?",
+      "rationale": "ALOS = Total inpatient service/discharge days / Total discharges (including deaths) = 2,400 / 400 = 6.0 days (note: in hospital records, total discharge days of discharged patients is preferred when available).",
+      "choices": [
+        {
+          "text": "4.0 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6.0 days",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "7.5 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "12.0 days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Using 3,000 available bed days, 2,400 occupied bed days, and 400 discharges, what is the Bed Turnover Interval (BTI) — the average time a bed sits vacant between patients?",
+      "rationale": "BTI = (Available bed days - Occupied bed days) / Total discharges = (3,000 - 2,400) / 400 = 600 / 400 = 1.5 empty days between consecutive patients.",
+      "choices": [
+        {
+          "text": "1.5 days",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "0.5 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3.0 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4.0 days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A ward has 100 average available beds and logs 400 discharges (including deaths) in a month. What is its Bed Turnover Rate (BTR)?",
+      "rationale": "BTR = Total discharges / Average available beds = 400 / 100 = 4.0 patients served per bed during the reporting period.",
+      "choices": [
+        {
+          "text": "0.25 patients/bed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.5 patients/bed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10.0 patients/bed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4.0 patients/bed",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a 30-day month, a hospital records 2,700 total inpatient service days. What is its Average Daily Census (ADC)?",
+      "rationale": "ADC = Total inpatient service days / Number of days in the period = 2,700 / 30 = 90 inpatients per day.",
+      "choices": [
+        {
+          "text": "45 patients/day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "90 patients/day",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "100 patients/day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "135 patients/day",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a quarter, a hospital logs 504 total discharges (including deaths) and 24 total inpatient deaths, of which 4 occurred within 48 hours of admission. What is the NET Death Rate?",
+      "rationale": "Net Death Rate subtracts deaths under 48 hours from BOTH numerator and denominator: (24 - 4) / (504 - 4) x 100 = 20 / 500 x 100 = 4.00%. (Gross Death Rate = 24 / 504 = 4.76%.)",
+      "choices": [
+        {
+          "text": "4.76%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3.97%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4.00%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "0.79%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does hospital management review Net Death Rate (excluding deaths <48 hours) alongside Gross Death Rate?",
+      "rationale": "Gross Death Rate reflects overall inpatient mortality including desperate late referrals, while Net Death Rate better gauges ongoing inpatient quality of care (still review <48 h deaths for emergency triage gaps).",
+      "choices": [
+        {
+          "text": "To hide emergency mortality numbers from DHIMS2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To separate critically ill moribund arrivals dying before full hospital care can act from deaths occurring later during inpatient management",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Because patients never die after 48 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To lower pharmacy electricity bills",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a severe cholera outbreak, a 40-bed ward reports a monthly BOR of 112%. What does a BOR exceeding 100% physically indicate?",
+      "rationale": "BOR >100% warns hospital leadership of severe overcrowding, infection-control hazards, staff overload, and urgent surge-capacity needs.",
+      "choices": [
+        {
+          "text": "A mathematical impossibility proving Excel is broken",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every official bed was occupied AND extra temporary/floor/stretcher beds had to be used above rated bed capacity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Zero patients were admitted that month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All patients stayed for exactly 10 days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which denominator and multiplier define the Maternal Mortality Ratio (MMR) in national health statistics?",
+      "rationale": "MMR = (Maternal deaths during pregnancy or within 42 days of termination from pregnancy-related causes / Total live births) x 100,000 live births.",
+      "choices": [
+        {
+          "text": "Total hospital beds x 1,000",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total population x 10,000",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deaths of women aged 15-49 x 100",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Live births in the same period x 100,000",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How is the Infant Mortality Rate (IMR) defined in routine demographic and DHIMS2 summaries?",
+      "rationale": "IMR tracks deaths before the 1st birthday per 1,000 live births, whereas Neonatal Mortality Rate covers deaths under 28 completed days per 1,000 live births.",
+      "choices": [
+        {
+          "text": "Deaths of infants aged under 1 year per 1,000 live births in the same year",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Deaths of children aged under 5 years per 100 pregnancies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stillbirths per 100,000 adult deaths",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deaths within 28 days per 10,000 clinic visits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-212": [
+    {
+      "text": "Per WHO malaria guidelines (September 2026) and sub-national tailoring guidance, which Insecticide-Treated Net (ITN) class should be prioritized first in areas where principal malaria vectors exhibit pyrethroid resistance?",
+      "rationale": "Dual-AI pyrethroid-chlorfenapyr nets combine a pyrethroid with a pyrrole insecticide to overcome resistance and improve malaria control (20-50% in New Nets Project trials) over pyrethroid-only nets, followed by pyrethroid-PBO or pyrethroid-pyriproxyfen nets.",
+      "choices": [
+        {
+          "text": "Untreated cotton nets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pyrethroid-only standard LLINs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pyrethroid-chlorfenapyr dual active-ingredient ITNs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nets dipped solely in plain soap water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the second active ingredient in a pyrethroid-pyriproxyfen dual-AI ITN help control pyrethroid-resistant Anopheles mosquitoes?",
+      "rationale": "Even if a resistant mosquito survives brief pyrethroid contact, pyriproxyfen impairs egg maturation and fertility, cutting the next vector generation.",
+      "choices": [
+        {
+          "text": "It works purely as a sweet attractant trap",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pyriproxyfen acts as an insect growth regulator (IGR) that disrupts mosquito growth, development, and reproduction (sterilizing surviving females)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It dissolves mosquito wings immediately on touch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates the need to hang the net over beds",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does WHO advise regarding co-deploying Indoor Residual Spraying (IRS) AND ITNs simultaneously across the same resource-constrained area?",
+      "rationale": "WHO recommends against routine co-deployment of IRS and ITNs; programmes should first achieve high optimal coverage with the chosen primary intervention, reserving IRS especially for epidemic response or targeted settings.",
+      "choices": [
+        {
+          "text": "Prioritize optimal high coverage with EITHER ITNs OR IRS rather than routine blanket co-deployment of both",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Always spray rooms with IRS every week alongside giving two nets per bed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stop both IRS and ITNs permanently in endemic districts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Co-deploy solely in zero-malaria dry deserts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the biochemical role of Piperonyl Butoxide (PBO) in pyrethroid-PBO nets?",
+      "rationale": "By blocking metabolic detoxification enzymes in resistant mosquitoes, PBO restores the killing potency of the pyrethroid partner.",
+      "choices": [
+        {
+          "text": "It adds bright blue fluorescence to the netting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It kills Plasmodium parasites inside human livers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It smells like citronella to repel flies only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It is a synergist that inhibits mosquito cytochrome P450 monooxygenase enzymes responsible for breaking down pyrethroids",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which breeding-site profile and biting habit characterize Ghana's main malaria vector, Anopheles gambiae s.l.?",
+      "rationale": "Nighttime biting underpins high ITN effectiveness; meanwhile, source reduction/larviciding suits 'few, fixed, and findable' larval sites rather than scattered temporary rain puddles.",
+      "choices": [
+        {
+          "text": "Clean, sunlit, temporary freshwater pools (footprints, puddles, rice fields); primarily night-biting (indoor/outdoor dusk-to-dawn)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sewage septic tanks; bites strictly at midday indoors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fast-flowing rocky waterfalls; bites ankles only in winter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dry grain sacks; bites during rainfall only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which vector species breeds primarily in artificial domestic water containers (old tyres, uncovered drums, flower vases) and bites mainly during DAYTIME, transmitting dengue and yellow fever?",
+      "rationale": "Because Aedes aegypti bites heavily during daylight hours around homes, bed nets alone provide limited protection — weekly emptying, scrubbing, covering containers, and larval control are essential.",
+      "choices": [
+        {
+          "text": "Anopheles funestus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aedes aegypti",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Culex quinquefasciatus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glossina palpalis (tsetse fly)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Culex quinquefasciatus mosquitoes — thriving in polluted drains, pit latrines, and stagnant wastewater — are important vectors of which neglected tropical disease in urban/peri-urban zones?",
+      "rationale": "In rural Ghana Anopheles also transmits Wuchereria bancrofti, while Culex thrives in organically polluted wastewater — linking urban drainage and sanitation directly to vector nuisance and control.",
+      "choices": [
+        {
+          "text": "Onchocerciasis (river blindness)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "African trypanosomiasis (sleeping sickness)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lymphatic filariasis (Bancroftian filariasis)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Yellow fever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which blackfly vector breeds specifically in fast-flowing, well-oxygenated river rapids in Ghana and transmits Onchocerca volvulus (river blindness)?",
+      "rationale": "Eliminating onchocerciasis pairs ivermectin mass drug administration (MDA) with targeted environmental/larval monitoring around riverine breeding rapids.",
+      "choices": [
+        {
+          "text": "Simulium damnosum",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Musca domestica",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aedes albopictus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phlebotomus spp.",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must field entomology teams conduct periodic WHO tube or CDC bottle bioassays on local wild mosquitoes?",
+      "rationale": "Evidence-based resistance rotation (switching between pyrethroids, organophosphates, neonicotinoids, or dual-AI nets) prevents wasted campaigns and resurgence.",
+      "choices": [
+        {
+          "text": "To weigh mosquito antennae for market pricing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To detect emerging phenotypic insecticide resistance early and measure susceptibility so national programmes switch insecticide classes before IRS/ITNs fail",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To diagnose human malaria without blood tests",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To replace malaria RDTs inside CHPS compounds",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines Integrated Vector Management (IVM)?",
+      "rationale": "IVM balances efficacy, cost-effectiveness, ecological safety, and sustainability — pairing environmental sanitation with targeted chemical and behavioural measures.",
+      "choices": [
+        {
+          "text": "Relying permanently on one single chemical spray across every district",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A rational, evidence-based decision-making process combining multiple compatible tools (ITNs/IRS, environmental management, larviciding, community action, advocacy) with cross-sector collaboration to optimize vector control",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Banning all insecticides globally overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only distributing window glass in hospitals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-222": [
+    {
+      "text": "In Ghana's School Health Education Programme (SHEP), which ministry serves as the lead agency, and which agency provides core technical health support?",
+      "rationale": "Cross-ministerial collaboration under the FRESH (Focusing Resources on Effective School Health) framework blends education delivery with clinical/preventive GHS technical guidance.",
+      "choices": [
+        {
+          "text": "Ministry of Trade leads; Customs provides health support",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ministry of Education / GES leads; Ministry of Health / Ghana Health Service provides technical support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ministry of Health runs school exams; Police teach hygiene",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "WHO directly employs every Ghanaian primary teacher",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which sequence lists the four decentralized operational tiers of Ghana's SHEP management structure from top to school level?",
+      "rationale": "Embedding a dedicated School-based Health Coordinator inside each school connects national policy and district health teams directly to daily student habits and referrals.",
+      "choices": [
+        {
+          "text": "National Coordinator -> Regional Coordinator -> District Coordinator -> School-based Health Coordinator",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "School Prefect -> Clinic Cleaner -> WHO Geneva -> Regional Minister",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "District Assembly -> Private Pharmacy -> Parents only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Parliament -> Hospital Matron -> Student Council",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which six key features define the WHO/UNESCO Global Standards for Health Promoting Schools (which Ghana advanced through national orientation in November 2025)?",
+      "rationale": "A Health Promoting School treats the entire school ecosystem — policies, safe WASH/play spaces, anti-bullying culture, life-skills teaching, parent links, and health referrals — as an interconnected system.",
+      "choices": [
+        {
+          "text": "Free snacks, laptops, parking lots, uniforms, trophies, and exams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Healthy school policies, physical environment, social environment, health skills and education, links with parents/community, and access to school health services",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only building a sickbay and hiring a bus driver",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weekly punishments, strict silence, fasting, cold baths, uniforms, and tests",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is providing safe handwashing stations with soap and gender-friendly private toilets essential for adolescent girls' school attendance in Ghana?",
+      "rationale": "Lack of water, locks, or sanitary disposal bins pushes many girls to miss multiple school days every month — making gender-sensitive WASH both a health and equity priority.",
+      "choices": [
+        {
+          "text": "It solely reduces electricity consumption",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Safe private WASH facilities enable dignified Menstrual Hygiene Management (MHM), slashing shame, urinary/reproductive discomfort, and monthly absenteeism",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It stops teachers from giving homework",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates the need for books",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the Workplace Health Promotion Hierarchy of Controls, what is the MOST effective way to protect factory workers from toxic solvent fumes?",
+      "rationale": "Engineering and elimination/substitution remove hazards at source rather than forcing tired workers to rely solely on PPE or memory every minute.",
+      "choices": [
+        {
+          "text": "Handing out cloth scarves while keeping open vats uncovered",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Posting a tiny English warning sticker behind the door",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating the toxic solvent or substituting a safer water-based alternative (followed by local exhaust engineering controls)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Running a 1-hour Friday stress talk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the ILO/WHO Healthy Workplace Model, which four interconnected avenues drive comprehensive worker well-being?",
+      "rationale": "Truly healthy workplaces protect both physical safety (ergonomics, dust, noise) AND psychosocial health (fair workloads, anti-harassment, psychological safety) alongside healthy choices and community stewardship.",
+      "choices": [
+        {
+          "text": "Overtime pay, free soda, longer shifts, and quiet corridors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Physical work environment, psychosocial work environment, personal health resources, and enterprise community involvement",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fire alarms, payroll slips, security gates, and uniforms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gym mirrors, vending machines, bonuses, and parking",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A municipal office clerk develops persistent neck pain, eye strain, and wrist tingling after typing 8 hours daily on a low laptop placed on her lap. Which workplace intervention applies ergonomic principles BEST?",
+      "rationale": "Ergonomics fits the workstation to the human body — preventing chronic musculoskeletal disorders (MSDs) and carpal-tunnel strain early.",
+      "choices": [
+        {
+          "text": "Raise the screen toward eye level (external keyboard/stand), support lower back and forearms neutrally with feet flat, apply the 20-20-20 eye-rest rule, and insert brief micro-breaks/stretches",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tell her to stop blinking while typing faster",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double her daily painkiller dose indefinitely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Remove the chair backrest completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which psychosocial workplace hazard MOST reliably drives chronic healthcare-worker burnout and avoidable patient-safety errors?",
+      "rationale": "Preventing burnout requires organizational job-design fixes (safe staffing, debriefing, fair leave), not solely telling exhausted staff to 'do breathing exercises'.",
+      "choices": [
+        {
+          "text": "Clear role expectations and supportive supervision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic excessive workload, zero autonomy/control, unfair shift scheduling, poor team support, and unaddressed workplace violence/bullying",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Structured tea breaks during 12-hour shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Annual appreciation certificates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should school deworming campaigns (albendazole/mebendazole) and canteen food-safety inspections run alongside student hygiene education?",
+      "rationale": "Integrated school health unites policy (vendor hygiene screening), preventive services (deworming, HPV, vision/dental checks), and daily skills (handwashing with soap).",
+      "choices": [
+        {
+          "text": "Hygiene talks alone cannot cure existing heavy worm burdens or contaminated vendor meals; combining environmental safety, services, and education breaks reinfection cycles",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Deworming pills replace drinking water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food vendors are exempt from health laws",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Children only learn during illness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a workplace wellness programme succeed long-term with strong employee participation rather than fading after Week 2?",
+      "rationale": "Confidentiality, co-design, and supportive culture build trust; shaming health metrics destroys participation immediately.",
+      "choices": [
+        {
+          "text": "Imposing mandatory morning push-ups led strictly by security guards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Engaging frontline workers directly in anonymous needs assessments, ensuring leadership visibly models healthy norms, protecting privacy, and linking wellness to real work schedules",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Publishing workers' personal BMI scores on the canteen noticeboard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fine employees who miss optional webinars",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-321": [
+    {
+      "text": "Under the KDIGO 2024 Clinical Practice Guideline for Chronic Kidney Disease (CKD), what is the recommended daily dietary PROTEIN intake for most metabolically stable adults with CKD stages G3-G5 (not on dialysis)?",
+      "rationale": "KDIGO 2024 maintains ~0.8 g/kg/day protein (aligned with the general adult RDA), discourages high intakes >1.3 g/kg/day, prefers diverse plant-forward proteins, and explicitly warns NOT to restrict protein in children with CKD (protecting growth).",
+      "choices": [
+        {
+          "text": "2.2 g/kg/day (high-protein bodybuilding target)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.8 g/kg/day (avoiding >1.3 g/kg/day in adults at risk of progression)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "0.2 g/kg/day for every adult with eGFR 55",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Completely zero protein forever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What daily dietary SODIUM target does KDIGO 2024 recommend for adults with Chronic Kidney Disease to control blood pressure and proteinuria?",
+      "rationale": "Keeping sodium below 2 g/day (~1 level teaspoon salt) lowers glomerular pressure, reduces fluid retention/oedema, and potentiates ACEi/ARB effectiveness (skip salt restriction only in rare salt-losing nephropathies).",
+      "choices": [
+        {
+          "text": "Less than 2 g sodium per day (<5 g salt/day)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Less than 6 g sodium per day (<15 g salt/day)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unlimited salt if drinking plain water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero sodium (0 mg/day) permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must clinicians and dietitians WARN advanced CKD patients against switching casually to commercial 'low-sodium salt substitutes'?",
+      "rationale": "Read labels carefully: seasoning with fresh herbs, garlic, ginger, onion, pepper, and lemon adds vibrant Ghanaian flavour safely without hidden potassium salts.",
+      "choices": [
+        {
+          "text": "Low-sodium salts contain pure refined sugar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Most commercial salt substitutes replace sodium chloride with POTASSIUM chloride (KCl) — risking dangerous life-threatening hyperkalaemia and cardiac arrhythmias in impaired kidneys",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They block iron absorption completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They dissolve renal dialysis tubing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cooking preparation technique lowers the water-soluble POTASSIUM content of starchy root staples (like yam, cocoyam, cassava, or potato) for hyperkalaemic CKD patients?",
+      "rationale": "Leaching and discarding the potassium-rich boiling water measurably lowers potassium load while preserving safe energy options (always individualize with lab serum K+ values!).",
+      "choices": [
+        {
+          "text": "Deep-frying whole unpeeled tubers in palm oil",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peeling, cutting into small cubes, soaking in warm water, then boiling in abundant fresh water and discarding the cooking water before serving",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eating raw unwashed tubers directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reheating inside the same concentrated broth three times",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When counseling a CKD patient with elevated serum PHOSPHATE, which source poses the HIGHEST bioavailability risk (nearly 90%-100% absorbed)?",
+      "rationale": "Inorganic additive phosphates lack phytate binding and absorb rapidly (~90-100%), compared with plant-bound phytate phosphorus (~40-50%), accelerating vascular calcification and CKD-MBD bone disease.",
+      "choices": [
+        {
+          "text": "Whole beans and peanuts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whole brown rice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fresh garden eggs and tomatoes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inorganic phosphate additives in processed meats, packaged snacks, instant noodles, and dark cola sodas",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Per the ADA Standards of Care 2026 for most nonpregnant adults living with diabetes, which general clinical targets apply?",
+      "rationale": "Individualize targets carefully for frailty/hypoglycaemia risk (and aim A1C <8% prior to elective surgery), alongside >=5%-7% weight loss where indicated for overweight/obesity.",
+      "choices": [
+        {
+          "text": "A1C <7% and Blood Pressure <130/80 mmHg (with SBP <120 encouraged at high cardiovascular/kidney risk)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A1C <10% and BP <160/100 mmHg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A1C <4.5% for everyone using aggressive sulfonylureas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "BP <180/110 mmHg",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient with Type 1 diabetes feels shaky, sweaty, and dizzy with a capillary blood glucose of 3.2 mmol/L (58 mg/dL). How does the 'Rule of 15' treat conscious hypoglycaemia safely?",
+      "rationale": "High-fat foods delay gastric absorption too slowly during acute hypoglycaemia. Never force oral liquids into an unconscious/drowsy patient (use glucagon or IV dextrose!).",
+      "choices": [
+        {
+          "text": "Eat a large fatty piece of fried meat and sleep immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Consume 15 g of fast-acting simple carbohydrate (e.g., 120 mL fruit juice/regular soda or glucose tabs), wait 15 minutes, recheck glucose, repeat if still <3.9 mmol/L (70 mg/dL), then follow with a small snack/meal if next meal is >1 hr away",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inject 10 units of rapid insulin to stabilize swings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drink plain unsweetened water only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'carbohydrate counting' combined with portion control and dietary fibre help diabetes patients stabilize post-meal blood sugars more than banning ALL Ghanaian staples completely?",
+      "rationale": "Flexible culturally respectful meal plans prevent secret bingeing and drop-out while flattening glycaemic curves safely.",
+      "choices": [
+        {
+          "text": "Total digestible carbohydrate amount drives post-meal glucose spikes most directly; matching balanced moderate portions of high-fibre staples (beans, unpolished grains, brown rice, moderate banku/yam) with protein/veg blunts excursions sustainably",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proteins never contain any calories",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refined sugar turns straight into fibre inside the stomach",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diabetes forbids eating vegetables",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Cardiovascular Disease (CVD) medical nutrition therapy, why does replacing saturated and trans fats (e.g., palm stearin/fatty meat/bakery shortening) with unsaturated fats (olive/canola/groundnut oils, avocado, fish, nuts) lower risk?",
+      "rationale": "Dietary trans fats raise LDL AND lower protective HDL simultaneously — eliminating industrial trans fats yields one of the largest diet-driven CVD reductions.",
+      "choices": [
+        {
+          "text": "Unsaturated fats increase LDL cholesterol sharply",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Swapping saturated/trans fats for polyunsaturated and monounsaturated fats lowers atherogenic LDL cholesterol and systemic inflammation, especially paired with soluble viscous fibre (oats, beans, okra)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Trans fats clear clogged coronary arteries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cholesterol inside egg whites causes instant clot formation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "For a patient with symptomatic Heart Failure (HFrEF) presenting with ankle oedema and orthopnoea, why is moderate sodium restriction paired with daily morning weight monitoring vital?",
+      "rationale": "Daily morning dry weights (same scale, after voiding, before eating) catch subclinical decompensation early so clinicians can adjust diuretics promptly.",
+      "choices": [
+        {
+          "text": "Sodium adds calories to lung tissue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excess sodium triggers fluid retention worsening congestion; a sudden weight gain (e.g., >=2 kg in 2-3 days) flags early fluid overload BEFORE severe pulmonary oedema forces emergency admission",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Daily weights measure muscle gain overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Heart failure requires drinking 6 litres of salted broth daily",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-213": [
+    {
+      "text": "In gold-standard malaria microscopy, what are the distinct complementary roles of a THICK blood film versus a THIN blood film?",
+      "rationale": "Examine both on every suspected case: thick film catches scanty parasites quickly, while thin film shows red-cell size, Schuffner's dots, and ring/schizont/gametocyte shapes clearly.",
+      "choices": [
+        {
+          "text": "Thick film checks ABO blood type; thin film checks platelets only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thick film (lysed RBCs, concentrated layers) maximizes SENSITIVITY for parasite detection and quantification; Thin film (fixed intact RBCs) gives clear morphology for exact Plasmodium SPECIES identification",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Thin film detects parasites 20x faster when parasitaemia is ultra-low",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thick film kills gametocytes permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which blood-film morphologic trio strongly identifies Plasmodium falciparum infection?",
+      "rationale": "P. falciparum uniquely infects RBCs of all ages, driving high parasitaemia and severe cerebral/organ complications — making prompt species recognition life-saving.",
+      "choices": [
+        {
+          "text": "Enlarged pale RBCs, Schuffner's dots, single thick ameboid ring",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Band-form trophozoites stretching across small RBCs + daisy-head schizonts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Multiple delicate ring forms per RBC (double-chromatin 'headphones'/applique forms), high parasitaemia, and banana/crescent-shaped gametocytes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Flagellated motile extracellular trypomastigotes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient successfully completed ACT malaria treatment 10 days ago and now feels completely well, yet an HRP2-based Malaria RDT still shows a faint positive line. What explains this?",
+      "rationale": "Never monitor acute malaria treatment clearance with HRP2 RDTs! Also remember pfhrp2/3 gene deletions can cause false-NEGATIVE HRP2 RDTs — making microscopy quality assurance vital.",
+      "choices": [
+        {
+          "text": "HRP2 antigen persists circulating in blood for 2-4+ weeks after parasite clearance, causing false-positive post-treatment RDTs (use microscopy to assess cure or re-infection!)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The ACT tablets contained live malaria parasites",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RDTs measure blood glucose instead of antigen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient instantly developed yellow fever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you differentiate Schistosoma haematobium eggs from Schistosoma mansoni eggs microscopically?",
+      "rationale": "Classic Ghana exam favourite! Terminal haematuria in school-age children points to S. haematobium in mid-day/post-exercise urine sedimentation; S. mansoni causes hepatosplenic/intestinal morbidity.",
+      "choices": [
+        {
+          "text": "S. haematobium has a LATERAL spine in stool; S. mansoni has a TERMINAL spine in urine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "S. haematobium shows a TERMINAL spine (found primarily in urine); S. mansoni shows a prominent LATERAL spine (found in stool)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both are tiny round cysts with 4 nuclei",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "S. haematobium eggs have bipolar mucous plugs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which stool microscopy match correctly identifies Trichuris trichiura (whipworm) eggs?",
+      "rationale": "Compare all three soil-transmitted helminths: Trichuris = barrel + bipolar plugs; Hookworm = smooth thin shell + morula cleavage ball; Ascaris = thick bumpy mammillated shell (fertile/unfertile).",
+      "choices": [
+        {
+          "text": "Barrel/lemon-shaped egg with clear translucent bipolar plugs at BOTH ends",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oval thin-shelled egg enclosing segmented embryo with clear surrounding space",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Large knobby brown mammillated thick-coated egg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flat operculated egg with tiny knob",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which microscopic feature inside a warm, freshly passed dysenteric stool confirms pathogenic Entamoeba histolytica trophozoites over harmless Entamoeba coli?",
+      "rationale": "Finding ingested RBCs inside trophozoites proves invasive tissue destruction by E. histolytica (whereas E. histolytica/E. dispar cysts share up to 4 nuclei and E. coli cysts carry up to 8 nuclei).",
+      "choices": [
+        {
+          "text": "A mature cyst containing 8 eccentric nuclei",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trophozoites containing ingested red blood cells (erythrophagocytosis) with directional pseudopodia and small central karyosome",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Moving flagella with a suction disc",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Budding yeast cells with germ tubes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which intestinal nematode normally appears in fresh stool as MOTILE RHABDITIFORM LARVAE (NOT eggs!) — and carries lethal hyperinfection risk if a patient receives corticosteroids?",
+      "rationale": "Because Strongyloides undergoes internal autoinfection, immunosuppression (e.g., high-dose steroids) triggers massive fatal hyperinfection with Gram-negative sepsis — always screen/treat high-risk patients first!",
+      "choices": [
+        {
+          "text": "Enterobius vermicularis (pinworm)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strongyloides stercoralis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Taenia saginata",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ascaris lumbricoides",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On cerebrospinal fluid (CSF) examination of an immunocompromised HIV patient with severe headache and neck stiffness, which classic rapid test highlights the thick polysaccharide capsule of Cryptococcus neoformans?",
+      "rationale": "CrAg lateral flow testing on CSF/serum outperforms India ink in sensitivity (>98% vs ~70-85%) and should be run urgently in suspected cryptococcal meningitis (CD4 <100-200).",
+      "choices": [
+        {
+          "text": "Gram stain looking for kidney-bean diplococci",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "India ink (nigrosin) wet mount revealing bright clear encapsulated halos around budding yeast (and/or highly sensitive Cryptococcal Antigen CrAg lateral flow assay)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ziehl-Neelsen acid-fast stain only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Optochin disk zone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which rapid laboratory identification test strongly differentiates Candida albicans from most non-albicans Candida species?",
+      "rationale": "Rapid germ-tube screening aids empiric stewardship while noting fluconazole-resistant species like C. krusei or C. glabrata require full ID/AST in invasive bloodstream infections.",
+      "choices": [
+        {
+          "text": "Catalase bubble test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Germ tube test: short parallel-sided hyphal outgrowths lacking constriction at origin after incubating yeast in human/animal serum at 37 C for 2-3 hours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bile solubility test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coagulase slide test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 10%-20% Potassium Hydroxide (KOH) added to skin scrapings or nail clippings before examining directly under the microscope for dermatophytes (tinea/ringworm)?",
+      "rationale": "Gentle warming speeds keratin clearing (never boil), keeping slide preparation simple, fast, and cost-effective for rural Ghanaian district labs.",
+      "choices": [
+        {
+          "text": "KOH stains bacteria bright purple",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "KOH dissolves host keratin, squamous cells, and debris slowly without destroying chitin-rich fungal walls — clearing background to reveal branching septate hyphae and arthroconidia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "KOH freezes motile parasites instantly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "KOH turns yeast spores green",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-312": [
+    {
+      "text": "Which core clinical distinction BEST separates DELIRIUM from DEMENTIA in a hospitalized 74-year-old patient?",
+      "rationale": "Missing acute delirium as 'just old-age dementia' can be fatal — delirium signals urgent underlying medical triggers (UTI/sepsis, hypoxia, dehydration, hypoglycaemia, stroke, medication toxicity, constipation/urinary retention).",
+      "choices": [
+        {
+          "text": "Dementia begins over 2 hours; delirium progresses slowly over 8 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delirium has ACUTE onset (hours to days), fluctuating course, and markedly impaired attention/alertness; Dementia is insidious and progressive (months to years) with generally clear consciousness early on",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only dementia causes visual hallucinations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delirium is permanently irreversible and needs no medical workup",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four features make up the validated Confusion Assessment Method (CAM) bedside algorithm for diagnosing delirium?",
+      "rationale": "Features 1 AND 2 are mandatory, paired with EITHER Feature 3 or Feature 4 — letting nurses and doctors spot both hyperactive and quieter hypoactive delirium reliably.",
+      "choices": [
+        {
+          "text": "Low mood, guilt, early waking, and weight loss",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute onset/fluctuating course AND Inattention — PLUS either Disorganized thinking OR Altered level of consciousness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hallucinations, rigidity, shuffling gait, and resting tremor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Seizure, headache, fever, and stiff neck",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 70-year-old widower scores poorly on memory recall after losing his spouse 4 months ago, repeatedly answers 'I don't know' quickly without trying, shows distressed awareness of his memory lapses, and has poor sleep/appetite. What potentially reversible mimic must be ruled out?",
+      "rationale": "Depressed older adults frequently highlight failures and respond 'I don't know' (unlike Alzheimer's patients who often minimize deficits or confabulate). Screening for B12, TSH, anaemia, and depression uncovers reversible causes.",
+      "choices": [
+        {
+          "text": "Frontotemporal dementia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Creutzfeldt-Jakob disease",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Depression-related cognitive impairment ('pseudodementia')",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Huntington's disease",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which neurocognitive profile is MOST characteristic of Alzheimer's disease dementia?",
+      "rationale": "Pathologically characterized by extracellular beta-amyloid plaques and intracellular hyperphosphorylated tau neurofibrillary tangles, causing progressive medial temporal/hippocampal atrophy.",
+      "choices": [
+        {
+          "text": "Abrupt onset within 24 hours after surgery with fluctuating drowsiness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Early vivid visual hallucinations, falling, and extreme sensitivity to antipsychotics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Insidious, gradually progressive decline beginning typically with episodic short-term memory loss (followed later by aphasia, apraxia, agnosia, and executive deficits)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stepwise drops tied cleanly to sequential small strokes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which clinical course points classically toward VASCULAR dementia?",
+      "rationale": "Controlling vascular risk factors (BP, diabetes, lipids, antiplatelets, smoking cessation) helps prevent further stepwise cognitive hits.",
+      "choices": [
+        {
+          "text": "Pure memory loss with normal brain MRI and zero CV risk factors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stepwise deterioration accompanied by focal neurological deficits (e.g., gait change, unilateral weakness, dysarthria) in a patient with hypertension, diabetes, smoking, or prior strokes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Early disinhibition and loss of empathy with intact memory at age 52",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid tremor disappearing with coffee",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can prescribing a conventional antipsychotic like haloperidol to an older patient with DEMENTIA WITH LEWY BODIES (DLB) trigger life-threatening collapse?",
+      "rationale": "Spot DLB's classic clues early: fluctuating cognition/attention, recurrent well-formed visual hallucinations, spontaneous parkinsonism, and REM sleep behaviour disorder (acting out dreams).",
+      "choices": [
+        {
+          "text": "DLB patients exhibit severe neuroleptic sensitivity (acute worsening parkinsonism, rigidity, confusion, autonomic instability, and NMS-like reactions)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Haloperidol rapidly cures DLB memory loss",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antipsychotics cause severe hypoglycaemia in DLB",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DLB only affects infants",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 56-year-old teacher suddenly develops socially inappropriate disinhibited remarks, apathy, loss of empathy, and compulsive sweet-eating — yet remembers yesterday's family phone call accurately. Which subtype fits BEST?",
+      "rationale": "Early personality, social-conduct, or language changes preceding memory loss in relatively younger patients (ages ~45-65) strongly point toward FTD.",
+      "choices": [
+        {
+          "text": "Alzheimer's disease",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Behavioural-variant Frontotemporal Dementia (bvFTD)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pure vascular stroke of occipital lobe",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal ageing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the AGS Beers Criteria for safer geriatric prescribing, why should strong anticholinergic drugs (e.g., diphenhydramine, chlorpheniramine, amitriptyline) be avoided whenever possible in older adults?",
+      "rationale": "Cumulative 'anticholinergic burden' across multiple prescriptions often explains sudden confusion in frail elders — always run a full medication review before adding new pills!",
+      "choices": [
+        {
+          "text": "They cause instant permanent hair growth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They markedly raise risks of acute delirium/confusion, falls, constipation, urinary retention, blurred vision, and long-term cognitive decline",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They lower heart rate to 10 bpm immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They cannot be swallowed with water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the FIRST-LINE intervention for preventing and managing mild-to-moderate delirium on hospital wards before considering low-dose short-term medication?",
+      "rationale": "Restraints and benzodiazepines markedly worsen agitation, falls, and delirium duration (benzodiazepines are reserved mainly for alcohol/sedative withdrawal delirium!).",
+      "choices": [
+        {
+          "text": "Immediate leather wrist restraints and dark locked rooms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Multi-component non-pharmacological care: treat underlying medical causes, ensure eyeglasses/hearing aids, calm frequent reorientation, protect night sleep, optimize hydration/bowels, and encourage early mobilization",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose oral benzodiazepines every 4 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolate completely from visiting relatives",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the Montreal Cognitive Assessment (MoCA) compare with the classic Mini-Mental State Examination (MMSE) when screening educated older adults for early Mild Cognitive Impairment (MCI)?",
+      "rationale": "Pair any brief cognitive screen (MoCA/MMSE) with cultural/education adjustment, informant history of daily function (IADLs/ADLs), and reversible metabolic labs (CBC, BMP, TSH, B12, RPR/HIV where indicated).",
+      "choices": [
+        {
+          "text": "MoCA tests stronger executive, visuospatial, and delayed-recall items — giving HIGHER sensitivity for mild/early cognitive impairment than MMSE alone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "MMSE takes 4 hours to administer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MoCA only measures visual acuity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both replace comprehensive clinical history completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-311": [
+    {
+      "text": "Per the 2024 ADA/EASD Consensus Report on Hyperglycemic Crises in Adults, what updated diagnostic criteria establish Diabetic Ketoacidosis (DKA)?",
+      "rationale": "The 2024 consensus lowered the glucose cutoff to >=200 mg/dL (or known diabetes, accommodating SGLT2-inhibitor euglycemic DKA), prioritized blood beta-hydroxybutyrate over urine acetoacetate, and removed anion gap from core diagnostic/resolution rules.",
+      "choices": [
+        {
+          "text": "Glucose strictly >500 mg/dL plus positive urine dipstick only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glucose >=200 mg/dL (11.1 mmol/L) OR prior history of diabetes (capturing euglycemic DKA), plus beta-hydroxybutyrate >=3.0 mmol/L (preferred over urine ketones), plus pH <7.30 or bicarbonate <18 mmol/L",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Anion gap >25 alone with normal pH 7.45",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sodium >155 mmol/L with zero ketones",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A newly admitted adult in DKA has serum potassium (K+) of 2.9 mmol/L, pH 7.12, and blood glucose 28 mmol/L. What is the IMMEDIATE life-saving insulin safety rule?",
+      "rationale": "Insulin drives extracellular K+ rapidly into cells — starting insulin with severe hypokalaemia (<3.5 mmol/L) precipitates fatal ventricular arrhythmias and cardiac arrest!",
+      "choices": [
+        {
+          "text": "Give a large IV bolus of 20 units regular insulin immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HOLD insulin initially, begin isotonic fluid resuscitation, and replace potassium (~10 mmol/hr IV with cardiac monitoring) UNTIL K+ reaches >=3.5 mmol/L before starting insulin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Give IV furosemide to dump extra fluid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Administer bicarbonate to push K+ even lower",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which laboratory profile distinguishes Hyperosmolar Hyperglycaemic State (HHS) from classic DKA?",
+      "rationale": "Residual endogenous insulin in Type 2 diabetes suppresses severe lipolysis/ketoacidosis while allowing extreme dehydration and hyperosmolality — note up to one-third of hyperglycemic crises show DKA/HHS overlap.",
+      "choices": [
+        {
+          "text": "Glucose >=600 mg/dL, pH >=7.30, bicarbonate >=15 mmol/L, beta-hydroxybutyrate <3.0 mmol/L, and effective osmolality >300 mOsm/kg (or total >320 mOsm/kg)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Glucose 9.5 mmol/L, pH 6.95, massive ketonuria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal glucose with lactic acidosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum potassium 8.5 mmol/L alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under ADA Standards of Care 2026 diagnostic criteria in nonpregnant adults, which set of values meets the threshold for DIABETES (requiring confirmation if asymptomatic)?",
+      "rationale": "Prediabetes ranges sit just below: A1C 5.7-6.4%, FPG 100-125 mg/dL (5.6-6.9 mmol/L), or 2-h OGTT 140-199 mg/dL (7.8-11.0 mmol/L).",
+      "choices": [
+        {
+          "text": "A1C >=6.0%, FPG >=100 mg/dL, random >=140 mg/dL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A1C >=6.5% (48 mmol/mol), FPG >=126 mg/dL (7.0 mmol/L), 2-h PG >=200 mg/dL (11.1 mmol/L) on 75-g OGTT, or random >=200 mg/dL with classic hyperglycaemic symptoms",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A1C >=5.7% alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "FPG >=90 mg/dL after 2 hours fasting",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under KDIGO 2024 CKD staging, how is a patient with persistent eGFR 36 mL/min/1.73 m2 and urine ACR 340 mg/g (for >3 months) staged?",
+      "rationale": "eGFR categories: G1 >=90, G2 60-89, G3a 45-59, G3b 30-44, G4 15-29, G5 <15. Albuminuria categories: A1 <30 mg/g, A2 30-300 mg/g, A3 >300 mg/g.",
+      "choices": [
+        {
+          "text": "G1 A1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "G2 A2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "G3b A3",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "G5 A1",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bedside change satisfies KDIGO criteria for Stage 1 Acute Kidney Injury (AKI)?",
+      "rationale": "Early recognition lets clinicians halt nephrotoxins (NSAIDs, aminoglycosides, excess contrast), optimize volume status, relieve urinary obstruction, and monitor potassium/acidosis before irreversible damage occurs.",
+      "choices": [
+        {
+          "text": "Serum creatinine rise >=0.3 mg/dL (26.5 umol/L) within 48 hours, OR >=1.5-1.9x baseline within 7 days, OR urine output <0.5 mL/kg/h for 6-12 hours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Single urine dipstick trace leukocyte",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum creatinine steady at 0.8 mg/dL for 6 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Haemoglobin dropping from 14 to 13 g/dL",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 58-year-old man arrives 90 minutes after sudden right-sided hemiparesis and expressive aphasia. What is the MANDATORY FIRST diagnostic imaging step before giving aspirin, heparin, or thrombolytics?",
+      "rationale": "Ischemic and haemorrhagic strokes look clinically indistinguishable at the bedside — giving aspirin or thrombolytics into a cerebral bleed is catastrophic.",
+      "choices": [
+        {
+          "text": "Abdominal ultrasound",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate non-contrast CT scan of the head (to rapidly exclude acute intracranial haemorrhage!)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wait 48 hours for elective outpatient MRI",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perform immediate lumbar puncture",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Per the 2026 AHA/ASA Acute Ischemic Stroke Guidelines, which statements accurately reflect modern intravenous thrombolysis (IVT) and post-reperfusion care within 4.5 hours?",
+      "rationale": "Both alteplase and single-bolus tenecteplase perform robustly within 4.5 hours for disabling strokes; overly aggressive glucose (80-130 mg/dL) or SBP (<140 mmHg post-TICI 3) harms outcomes.",
+      "choices": [
+        {
+          "text": "Only streptokinase is allowed; drop SBP aggressively below 110 mmHg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Either alteplase OR tenecteplase is endorsed for eligible disabling deficits within 4.5 hours; intensive glucose targeting 80-130 mg/dL and intensive SBP lowering <140 mmHg after complete reperfusion are NOT recommended",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Give IV thrombolysis to non-disabling isolated sensory syndromes instead of dual antiplatelet therapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait 12 hours before starting imaging",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 42-year-old woman complains of fatigue, weight gain, cold intolerance, constipation, and dry skin. Which serum thyroid panel confirms PRIMARY HYPOTHYROIDISM?",
+      "rationale": "When the thyroid gland itself fails, falling T4 removes negative feedback on the pituitary — driving TSH sharply upward. (Low TSH + low Free T4 instead points to central/pituitary hypothyroidism!)",
+      "choices": [
+        {
+          "text": "Low TSH, high Free T4",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High TSH, low Free T4",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low TSH, low Free T4",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal TSH, massively elevated potassium",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In suspected acute bacterial meningitis, which patient features mandate a head CT BEFORE performing a lumbar puncture (while starting blood cultures and empiric IV antibiotics IMMEDIATELY without waiting for CT)?",
+      "rationale": "Never delay life-saving empiric IV antibiotics while waiting for CT scanning — draw blood cultures, give dexamethasone/antibiotics promptly per local protocol, image high-risk patients first, then proceed with LP when safe.",
+      "choices": [
+        {
+          "text": "Mild neck stiffness with GCS 15 and zero focal findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "History of mild tension headache 3 years ago",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immunocompromise, history of CNS disease, new-onset seizure, papilloedema, altered consciousness, or focal neurological deficit (risk of fatal cerebral herniation!)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allergic rhinitis alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
