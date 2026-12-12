@@ -64,7 +64,7 @@ export default function WhatsAppCommunityBanner({
                             </div>
                             <div>
                                 <span className="inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">
-                                    All 43 NMTCs • Levels 100–400
+                                    All Health & Allied Health Campuses • Levels 100–400
                                 </span>
                                 <h3 className="text-lg font-black text-slate-900 mt-0.5">
                                     Join the NursifyGH Student WhatsApp Community
@@ -117,7 +117,7 @@ export default function WhatsAppCommunityBanner({
                                     Official Student Lounge
                                 </span>
                                 <span className="text-xs font-semibold text-emerald-700">
-                                    All 43 NMTCs • Levels 100–400
+                                    All Health & Allied Health Campuses • Levels 100–400
                                 </span>
                             </div>
                             <h3 className="text-base font-bold text-slate-900">

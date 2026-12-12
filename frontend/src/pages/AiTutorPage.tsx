@@ -1451,8 +1451,8 @@ export default function AiTutorPage() {
                                     onClick={() => handleSelectDepartment(id)}
                                     className={`rounded-xl border px-2.5 py-2 text-center transition-all ${
                                         isActive
-                                            ? `${item.accentBorder} ${item.accentBg} ${item.accentText} shadow-2xs`
-                                            : "border-slate-200 bg-slate-50/70 text-slate-700 hover:bg-white"
+                                            ? "border-emerald-700 bg-emerald-700 text-white shadow-xs"
+                                            : "border-slate-200 bg-white text-slate-800 hover:border-emerald-300 hover:bg-emerald-50/40"
                                     }`}
                                 >
                                     <p className="text-sm font-bold leading-tight">{item.shortName}</p>
@@ -1600,16 +1600,16 @@ export default function AiTutorPage() {
                                 onClick={() => setActiveToolId(null)}
                                 className={`rounded-xl border p-3 text-left transition-all sm:col-span-2 ${
                                     activeToolId === null
-                                        ? `${dept.accentBorder} ${dept.accentBg}`
+                                        ? "border-emerald-600 bg-emerald-50/80 shadow-2xs"
                                         : "border-slate-200 bg-white hover:bg-slate-50"
                                 }`}
                             >
                                 <div className="flex items-center justify-between gap-2">
-                                    <p className={`text-sm font-bold ${activeToolId === null ? dept.accentText : "text-slate-900"}`}>
+                                    <p className={`text-sm font-bold ${activeToolId === null ? "text-emerald-950" : "text-slate-900"}`}>
                                         Open Mentor Conversation (Listen &amp; Guide)
                                     </p>
                                     {activeToolId === null && (
-                                        <span className={`text-[11px] font-bold uppercase ${dept.accentText}`}>
+                                        <span className="rounded-full bg-emerald-700 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white">
                                             Active
                                         </span>
                                     )}

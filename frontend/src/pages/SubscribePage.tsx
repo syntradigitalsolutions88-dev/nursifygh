@@ -6,6 +6,7 @@ import AppShell from "../components/shell/AppShell"
 import Alert from "../components/ui/Alert"
 import Button from "../components/ui/Button"
 import { useAuth } from "../contexts/AuthContext"
+import { getProgramShortCode, isAlliedHealthProgram } from "../types/api"
 import {
     PLAN_OPTIONS,
     getManualPaymentInfo,
@@ -69,6 +70,54 @@ const NETWORKS: Record<
         ],
     },
 }
+
+const ALLIED_INCLUDED_FEATURES = [
+    {
+        title: "Allied Health Past & Scenario Questions",
+        detail: "Question banks and study drills across HIM, DCE, HP, NUT, MLS, CMH, and PA with clear rationales.",
+        icon: (
+            <svg className="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+        ),
+    },
+    {
+        title: "Timed CBT Mock Exams & Weak-Topic Rescue",
+        detail: "Practice timed exam blocks and sharpen weak course topics with targeted revision.",
+        icon: (
+            <svg className="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+        ),
+    },
+    {
+        title: "Assignment Studio (.DOCX / .PPTX / PDF)",
+        detail: "Generate school-compliant cover pages, structured reports, essays, and slide decks.",
+        icon: (
+            <svg className="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2m-6 9l2 2 4-4" />
+            </svg>
+        ),
+    },
+    {
+        title: "Snap-to-Study-Pack + AI Study Tutor",
+        detail: "Turn lecture slides, photos, or notes into MCQs, flashcards, and step-by-step explanations.",
+        icon: (
+            <svg className="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+        ),
+    },
+    {
+        title: "Calculator Lab, Reference Atlas & Practicum Logbook",
+        detail: "Use offline calculators, reference tools, study audio, and attachment logs across levels.",
+        icon: (
+            <svg className="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+        ),
+    },
+]
 
 const INCLUDED_FEATURES = [
     {
@@ -415,13 +464,13 @@ export default function SubscribePage() {
                     <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
                         <div>
                             <span className="inline-flex items-center rounded-full bg-teal-50 border border-teal-200 px-3 py-0.5 text-xs font-extrabold text-teal-800">
-                                Instant MoMo &amp; Card Activation • RGN · RM · RPN · CHN · NAC · NAP
+                                {user?.program && isAlliedHealthProgram(user.program) && !(user?.is_staff || user?.is_superuser) ? `Instant MoMo & Card Activation • ${getProgramShortCode(user.program)} & Allied Health` : "Instant MoMo & Card Activation • RGN · RM · RPN · CHN · NAC · NAP"}
                             </span>
                             <h1 className="mt-2 text-xl sm:text-2xl font-black text-slate-900">
                                 Choose Your Study &amp; Assignment Pass
                             </h1>
                             <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                                Unlock unlimited N&amp;MC MCQs, timed CBT mocks, Assignment Studio (.docx/.pptx/PDF) &amp; Examiner-Trap Study Packs.
+                                {user?.program && isAlliedHealthProgram(user.program) && !(user?.is_staff || user?.is_superuser) ? "Unlock unlimited practice questions, timed CBT mocks, Assignment Studio (.docx/.pptx/PDF) & Study Packs." : "Unlock unlimited N&MC MCQs, timed CBT mocks, Assignment Studio (.docx/.pptx/PDF) & Examiner-Trap Study Packs."}
                             </p>
                         </div>
                         {user.subscription_expires_at && new Date(user.subscription_expires_at).getTime() > Date.now() && (
@@ -806,7 +855,7 @@ export default function SubscribePage() {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {INCLUDED_FEATURES.map((item) => (
+                        {(user?.program && isAlliedHealthProgram(user.program) && !(user?.is_staff || user?.is_superuser) ? ALLIED_INCLUDED_FEATURES : INCLUDED_FEATURES).map((item) => (
                             <div
                                 key={item.title}
                                 className="rounded-xl border border-gray-200/80 bg-gray-50/50 p-3.5 flex items-start gap-3"
