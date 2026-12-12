@@ -192,32 +192,46 @@ export default function DashboardPage() {
     const showClinicalTools = isStaff || hasClinicalPractice(user.program)
 
     const quickTools = [
-        showNursingTools
+        isAlliedHealth
             ? {
-                  label: "Care Plans",
-                  to: "/careplans",
-                  img: "/images/features/careplans.svg",
+                  label: "Calculator Lab",
+                  to: "/allied-lab",
+                  img: "/images/features/analytics.svg",
                   bg: "bg-emerald-50/80 border-emerald-200/80",
               }
-            : {
-                  label: "Assignments",
-                  to: "/assignments",
-                  img: "/images/features/submissions.svg",
-                  bg: "bg-emerald-50/80 border-emerald-200/80",
-              },
-        showClinicalTools
+            : showNursingTools
+                ? {
+                      label: "Care Plans",
+                      to: "/careplans",
+                      img: "/images/features/careplans.svg",
+                      bg: "bg-emerald-50/80 border-emerald-200/80",
+                  }
+                : {
+                      label: "Assignments",
+                      to: "/assignments",
+                      img: "/images/features/submissions.svg",
+                      bg: "bg-emerald-50/80 border-emerald-200/80",
+                  },
+        isAlliedHealth
             ? {
-                  label: "Pharmacology",
-                  to: "/pharmacology",
-                  img: "/images/features/pharmacology.svg",
-                  bg: "bg-rose-50/80 border-rose-200/80",
+                  label: "Reference Atlas",
+                  to: "/reference-atlas",
+                  img: "/images/features/library.svg",
+                  bg: "bg-teal-50/80 border-teal-200/80",
               }
-            : {
-                  label: "Smart Revision",
-                  to: "/revision",
-                  img: "/images/features/revision.svg",
-                  bg: "bg-rose-50/80 border-rose-200/80",
-              },
+            : showClinicalTools
+                ? {
+                      label: "Pharmacology",
+                      to: "/pharmacology",
+                      img: "/images/features/pharmacology.svg",
+                      bg: "bg-rose-50/80 border-rose-200/80",
+                  }
+                : {
+                      label: "Smart Revision",
+                      to: "/revision",
+                      img: "/images/features/revision.svg",
+                      bg: "bg-rose-50/80 border-rose-200/80",
+                  },
         {
             label: "Analytics",
             to: "/analytics",
@@ -733,6 +747,27 @@ export default function DashboardPage() {
                                         </p>
                                     </div>
                                 </div>
+                        {isAlliedHealth && (
+                        <Link
+                            to="/allied-lab"
+                            className="flex items-center justify-between gap-3 rounded-2xl border border-teal-300/80 bg-gradient-to-r from-teal-50 via-white to-emerald-50 px-4 py-3.5 shadow-2xs hover:border-teal-400 hover:shadow-sm transition-all"
+                        >
+                            <div className="min-w-0">
+                                <span className="inline-flex items-center rounded-full bg-teal-700 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                                    {getRegulatoryCouncilCode(user.program)} Lab • Works Offline
+                                </span>
+                                <p className="text-sm sm:text-base font-extrabold text-slate-900 mt-1">
+                                    {getProgramShortCode(user.program)} Calculators, Reference Atlas &amp; Viva Timer
+                                </p>
+                                <p className="text-xs text-slate-600 mt-0.5">
+                                    Instant track-specific calculators, templates, and timed practical prompts — zero data cost.
+                                </p>
+                            </div>
+                            <span className="shrink-0 rounded-xl bg-teal-700 px-3 py-2 text-xs font-extrabold text-white">
+                                Open Lab →
+                            </span>
+                        </Link>
+                        )}
                         {/* Prosper's N&MC High-Yield Conditions & Rapid MCQ-Only Drill Launcher */}
                         {!isAlliedHealth && (
                         <Link

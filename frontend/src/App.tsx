@@ -40,6 +40,8 @@ import MySubmissionsPage from "./pages/MySubmissionsPage"
 import NcpBuilderPage from "./pages/NcpBuilderPage"
 import PastPaperUploadPage from "./pages/PastPaperUploadPage"
 import PharmacologyPage from "./pages/PharmacologyPage"
+import AlliedLabPage from "./pages/AlliedLabPage"
+import ReferenceAtlasPage from "./pages/ReferenceAtlasPage"
 import PrivacyPage from "./pages/PrivacyPage"
 import ProfilePage from "./pages/ProfilePage"
 import PublicLibraryPage from "./pages/PublicLibraryPage"
@@ -247,6 +249,18 @@ export default function App() {
               <CasesPage />
             </PaywallGate>
             </ProgramGate>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/allied-lab" element={
+          <ProtectedRoute>
+            <AlliedLabPage />
+          </ProtectedRoute>
+        } />
+
+        <Route path="/reference-atlas" element={
+          <ProtectedRoute>
+            <ReferenceAtlasPage />
           </ProtectedRoute>
         } />
 

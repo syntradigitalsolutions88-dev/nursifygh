@@ -77,6 +77,15 @@ const sidebarGroups: Array<{ title: string; items: NavItem[] }> = [
         ],
     },
     {
+        title: "Programme Lab & Tools",
+        items: [
+            { label: "Calculator Lab", to: "/allied-lab", icon: <AnalyticsIcon />, visibleFor: isAlliedHealthProgram },
+            { label: "Reference Atlas", to: "/reference-atlas", icon: <LibraryIcon />, visibleFor: isAlliedHealthProgram },
+            { label: "Track Templates", to: "/reference-atlas?tool=templates", icon: <CasesIcon />, visibleFor: isAlliedHealthProgram },
+            { label: "Viva & Practical Timer", to: "/reference-atlas?tool=viva", icon: <TheoryOsceIcon />, visibleFor: isAlliedHealthProgram },
+        ],
+    },
+    {
         title: "Clinical Practice",
         items: [
             { label: "Clinical Cases", to: "/cases", icon: <CasesIcon />, visibleFor: hasClinicalPractice },
@@ -121,7 +130,7 @@ function getStudentMobileNavItems(program?: string | null, isAdmin = false): Nav
     const fourthItem: NavItem =
         isAdmin || isNursingProgram(program)
             ? { label: "OSCE", to: "/theory-practical", icon: <TheoryOsceIcon /> }
-            : { label: "Revision", to: "/revision", icon: <RevisionIcon /> }
+            : { label: "Lab", to: "/allied-lab", icon: <AnalyticsIcon /> }
 
     return [
         { label: "Home", to: "/dashboard", icon: <DashboardIcon />, end: true },
