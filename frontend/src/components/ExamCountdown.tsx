@@ -1,9 +1,11 @@
 import { useState } from "react"
 import { useAuth } from "../contexts/AuthContext"
+import { getRegulatoryCouncilCode, isAlliedHealthProgram } from "../types/api"
 import { api } from "../api/client"
 
 export default function ExamCountdown() {
     const { user, setUser } = useAuth()
+    const isAlliedHealth = Boolean(user?.program && isAlliedHealthProgram(user.program)) && !(user?.is_staff || user?.is_superuser)
     const [examDate, setExamDate] = useState(user?.exam_date || "")
     const [isEditing, setIsEditing] = useState(!user?.exam_date)
     const [saving, setSaving] = useState(false)
@@ -86,7 +88,7 @@ export default function ExamCountdown() {
                                 : "bg-teal-50 border-teal-200/80 text-teal-800"
                         }`}
                     >
-                        {isPastDate ? "Target Date Reached" : "N&MC Exam Countdown"}
+                        {isPastDate ? "Target Date Reached" : isAlliedHealth && user?.program ? `${getRegulatoryCouncilCode(user.program)} Exam Countdown` : "N&MC Exam Countdown"}
                     </span>
                     <button
                         type="button"

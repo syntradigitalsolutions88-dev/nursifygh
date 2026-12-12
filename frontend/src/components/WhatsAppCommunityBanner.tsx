@@ -128,7 +128,7 @@ export default function WhatsAppCommunityBanner({
                                     {isAlliedHealth ? (
                                         <>Connect with nursing, midwifery &amp; allied health students across Ghana—get instant support, share semester &amp; practicum tips, receive exam alerts, and vibe with peers.</>
                                     ) : (
-                                        <>Connect with nursing &amp; midwifery students across Ghana—get instant support, share semester &amp; ward tips, receive exam alerts, and vibe with peers.</>
+                                        <>Connect with health &amp; allied health students across Ghana—get instant support, share semester &amp; practicum tips, receive exam alerts, and vibe with peers.</>
                                     )}
                                 </p>
                             )}
