@@ -9,7 +9,7 @@ import api from "../api/client"
 import { exportAsDocx, exportAsPdf, exportAsPptx } from "../utils/documentExport"
 
 import { useAuth } from "../contexts/AuthContext"
-import { getRegulatoryCouncilCode, isAlliedHealthProgram } from "../types/api"
+import { getRegulatoryCouncilCode, isAlliedHealthProgram, getProgramShortCode } from "../types/api"
 type DepartmentId = "RGN" | "RM" | "RPN" | "CHN" | "NAC" | "NAP" | "HIM" | "DCE" | "HP" | "NUT" | "MLS" | "CMH" | "PA"
 
 interface DepartmentTool {
@@ -1776,12 +1776,20 @@ export default function AiTutorPage() {
                                     </div>
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                    {[
-                                        "Quiz me on 5 high-yield N&MC exam questions with rationales",
-                                        "Build a NANDA-I / NIC / NOC care plan for my patient case",
-                                        "Step-by-step IV drip rate & paediatric dosage calculations",
-                                        "Explain priority nursing interventions for severe pre-eclampsia",
-                                    ].map((chip) => (
+                                    {(Boolean(user?.program && isAlliedHealthProgram(user.program))
+                                        ? [
+                                            `Quiz me on 5 high-yield ${getProgramShortCode(user?.program || "")} exam questions with rationales`,
+                                            `Break down a structured ${getProgramShortCode(user?.program || "")} case study step by step`,
+                                            "Walk through key calculations, formulas, and data/lab interpretation",
+                                            `Summarize core ${getProgramShortCode(user?.program || "")} concepts for exam revision`,
+                                        ]
+                                        : [
+                                            "Quiz me on 5 high-yield N&MC exam questions with rationales",
+                                            "Build a NANDA-I / NIC / NOC care plan for my patient case",
+                                            "Step-by-step IV drip rate & paediatric dosage calculations",
+                                            "Explain priority nursing interventions for severe pre-eclampsia",
+                                        ]
+                                    ).map((chip) => (
                                         <button
                                             key={chip}
                                             type="button"

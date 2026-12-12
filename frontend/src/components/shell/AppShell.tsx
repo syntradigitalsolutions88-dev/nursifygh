@@ -761,7 +761,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                     </span>
                                 </div>
                                 <p className="text-[11px] font-semibold text-slate-700 mt-0.5">
-                                    Generate cover pages, essays, NANDA care plans &amp; Word/PPTX files
+                                    {isAlliedHealthProgram(user?.program) && !(user?.is_staff || user?.is_superuser) ? "Generate cover pages, structured reports, essays & Word/PPTX files" : "Generate cover pages, essays, NANDA care plans & Word/PPTX files"}
                                 </p>
                             </div>
                             <span className="shrink-0 text-xs font-black text-teal-900">Open →</span>

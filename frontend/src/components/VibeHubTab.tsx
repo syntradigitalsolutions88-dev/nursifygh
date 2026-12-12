@@ -734,7 +734,7 @@ export default function VibeHubTab({
         </div>
       </div>
 
-      {/* Headline Arena: Friday N&MC Blitz & 2-4 Player Duels */}
+      {/* Headline Arena: Friday Blitz & 2-4 Player Duels */}
       {section === "blitz" && (
         <div className="space-y-3">
           <FridayNmcBlitz />

@@ -671,8 +671,8 @@ export default function DashboardPage() {
                         </div>
                         <div>
                             <p className="text-xs sm:text-sm font-black text-slate-900 leading-tight">Unfolding Cases</p>
-                            <p className="text-[10px] sm:text-xs text-amber-800 font-bold mt-0.5 line-clamp-1">Eclampsia • PPH • DKA</p>
-                            <p className="text-[10px] font-extrabold text-amber-700 mt-1">Treat Patient →</p>
+                            <p className="text-[10px] sm:text-xs text-amber-800 font-bold mt-0.5 line-clamp-1">{isAlliedHealth ? `${getProgramShortCode(user.program)} case scenarios` : "Eclampsia • PPH • DKA"}</p>
+                            <p className="text-[10px] font-extrabold text-amber-700 mt-1">{isAlliedHealth ? "Explore Cases →" : "Treat Patient →"}</p>
                         </div>
                     </Link>
                 </section>
