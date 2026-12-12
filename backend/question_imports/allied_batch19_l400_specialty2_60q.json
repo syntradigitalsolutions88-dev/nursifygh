@@ -1,0 +1,1574 @@
+{
+  "HIM-421": [
+    {
+      "text": "In health `GIS` mapping, why is mapping disease `rates` or `incidence/prevalence per 10,000 population` (or smoothed rates) often much more informative than mapping raw case counts on a choropleth map?",
+      "rationale": "Combine rate context with raw counts and small-area stability checks so tiny populations with one or two cases don't look falsely extreme.",
+      "choices": [
+        {
+          "text": "Raw counts never vary across maps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Population size never affects disease counts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Choropleth maps forbid numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Large or populous districts/sub-districts naturally accumulate more raw cases even when per-capita risk is low — rate mapping compares true relative burden across areas of different population sizes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a `choropleth map` represent in health data visualization?",
+      "rationale": "Choose intuitive colour ramps (such as sequential single-hue gradients for ordered rates) and include clear legends, units, and time periods.",
+      "choices": [
+        {
+          "text": "Pre-defined administrative or geographic areas (such as districts, sub-districts, or health catchment zones) shaded or coloured according to a measured data value or rate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A patient's electrocardiograph rhythm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A financial balance sheet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A 3D protein folding structure",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When mapping patient residences, clinics, or disease cases in a health `GIS`, why must privacy and confidentiality be safeguarded before publishing or sharing maps?",
+      "rationale": "Careful spatial aggregation and access governance let planners see patterns without exposing individual privacy.",
+      "choices": [
+        {
+          "text": "Address points can never reveal who lives in a house",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plotting exact house points or small-cluster locations alongside rare diagnoses/demographics can identify individuals or stigmatize households — aggregate to appropriate administrative/catchment levels and protect sensitive point data",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Privacy rules stop working once a map is exported",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stigma never happens around mapped health events",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can health planners use `GIS` accessibility and travel-time/distance analysis?",
+      "rationale": "Spatial access analysis pairs geographic distance/travel time with population need and facility capacity.",
+      "choices": [
+        {
+          "text": "Predicting lottery numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measuring how fast a map printer runs out of ink",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identifying communities located far from clinics, maternity/emergency care, or cold-chain/outreach points — helping target mobile outreach, CHPS siting, or referral transport where access barriers are highest",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing clinical diagnosis with compass bearings",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common pitfall when interpreting spatial clusters on a health map without epidemiologic context?",
+      "rationale": "Always check data quality, reporting coverage, and local population/care-seeking context behind any map pattern.",
+      "choices": [
+        {
+          "text": "Treating every visual cluster as an active environmental or infectious hotspot when it may reflect better clinic reporting/diagnostic testing in an urban hub, care-seeking patterns, or population distribution",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Comparing rates across time periods",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking reporting completeness before jumping to conclusions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verifying geocoding accuracy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `geocoding` do in health information and spatial epidemiology?",
+      "rationale": "Clean, standardized location names and accurate coordinate entry prevent misplacing cases into the wrong sub-district.",
+      "choices": [
+        {
+          "text": "Calibrates blood-pressure cuffs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Translates English into French",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypts patient passwords with a cipher wheel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts descriptive address, community, landmark, or GPS coordinate records into structured spatial coordinates (`latitude` and `longitude`) linked to administrative boundaries so records can be mapped and analyzed spatially",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a health `GIS` map ALWAYS include a clear `legend`, `title`, `data source/date`, and `metric definition`?",
+      "rationale": "Self-contained map elements keep visual communication accurate and unambiguous.",
+      "choices": [
+        {
+          "text": "Titles and legends waste map space",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Map dates never matter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Readers always guess scale intervals telepathically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Without units, time frame, classification cutoffs, and source context, a map can easily be misread (e.g., confusing total cases with rate per 10,000 or reading an outdated year as current)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `sequential` colour shading preferred over a chaotic rainbow/unstructured palette for ordered health rates (like malaria incidence or ANC coverage)?",
+      "rationale": "Clear, accessible colour scales that remain readable for colour-vision deficiency improve map clarity.",
+      "choices": [
+        {
+          "text": "Rainbow colours double data accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Colour choice never affects visual perception",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dark shades always mean zero",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sequential shades (light-to-dark of a clear hue) naturally communicate low-to-high magnitude intuitively, whereas jarring rainbow jumps can create artificial visual boundaries where none exist in the data",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does combining `GIS` maps with `DHIMS2` or facility data help district health directors during routine reviews?",
+      "rationale": "Spatial + tabular views together help teams spot both 'where' gaps sit and 'how big' they are.",
+      "choices": [
+        {
+          "text": "District directors never look at sub-district variation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Visualizing sub-district performance gaps, immunization/ANC coverage pockets, or outbreak reports side-by-side makes spatial priorities immediately visible for targeted supervisory and outreach action",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Maps make spreadsheets vanish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spatial views replace all numerical tables",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What data-quality issue commonly distorts sub-district maps when patients travel across borders to a neighbouring clinic or hospital?",
+      "rationale": "Distinguishing where care occurred from where the patient resides sharpens both surveillance and service planning.",
+      "choices": [
+        {
+          "text": "Residence location never affects community risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Facility location and patient residence are always identical",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patients never cross district boundaries for care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording only the *reporting facility's* sub-district rather than the *patient's actual residence/origin* can inflate counts around major referral centres while masking true origin communities",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-422": [
+    {
+      "text": "In infectious disease outbreak analysis and modelling, what does the basic reproduction number (`R0`) represent in broad conceptual terms?",
+      "rationale": "`R0` is a context-dependent transmission metric shaped by pathogen biology, contact patterns, and environment — NOT a fixed biological constant of a microbe alone.",
+      "choices": [
+        {
+          "text": "The case-fatality rate expressed in percent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The exact number of hospital beds in a country",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The incubation period in hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The average number of secondary infections caused by a single infectious case in a completely susceptible population (where everyone is susceptible and no control measures or prior immunity alter spread)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the `effective reproduction number` (`Rt`) differ from `R0` during an ongoing outbreak or vaccination campaign?",
+      "rationale": "Monitoring `Rt` alongside incidence and testing helps teams see whether control measures are bending the curve downward.",
+      "choices": [
+        {
+          "text": "`Rt` tracks average secondary cases per infectious individual *at a given point in time* as population immunity builds and public-health measures (isolation, contact tracing, hygiene, distancing) take effect — `Rt < 1` signals shrinking transmission",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "`Rt` ignores immunity and control measures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Rt` always equals zero",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "There is no difference between `R0` and `Rt`",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In an outbreak investigation, how does `incubation period` differ from `serial interval`?",
+      "rationale": "Knowing incubation period helps define exposure windows; serial interval informs contact-tracing timelines and generation intervals.",
+      "choices": [
+        {
+          "text": "`Incubation period` is time from exposure/infection to symptom onset in an individual; `serial interval` is time between symptom onset in a primary (infector) case and symptom onset in a secondary (infected) case",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Incubation period applies only after recovery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serial interval is always negative 10 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both measure blood oxygen saturation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must public-health decision-makers treat infectious disease mathematical models as `decision-support tools` rather than crystal-ball prophecies?",
+      "rationale": "Transparent assumptions, uncertainty ranges, and regular model updating against real data keep modelling grounded.",
+      "choices": [
+        {
+          "text": "Live surveillance data are useless once a model exists",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Models rely on assumptions, uncertain early parameters, and contact/behaviour patterns — if conditions or interventions change, real trajectories shift, so models inform scenarios alongside live surveillance rather than replacing field reality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every model predicts exact daily case counts to the single person 5 years ahead",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Models never depend on any assumptions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `spatial clustering` (e.g., cases concentrated along a specific water line, market corridor, school, or flood-affected zone) suggest during an outbreak?",
+      "rationale": "Spatial clues help focus scarce field teams where transmission risk is concentrated first.",
+      "choices": [
+        {
+          "text": "Zero shared risk factors exist locally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A localized exposure source, shared vector/environmental hazard, or intense local social/household contact network — guiding targeted environmental sampling, vector control, or focal ring response",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Field investigation is unnecessary",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Random uniform distribution everywhere",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does `population mobility and travel/transport corridors` matter in outbreak spread and spatial modelling?",
+      "rationale": "Accounting for real travel and social links helps anticipate spillover into connected communities.",
+      "choices": [
+        {
+          "text": "Travel has zero effect on geographic spread",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Commuter corridors isolate towns",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Movement along highways, markets, schools, and commuter routes can carry infection from an initial focus to new towns or districts faster than straight-line distance alone suggests",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Infectious diseases only move in neat straight lines at 1 metre/day",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the conceptual relationship between `R0` and the theoretical `herd immunity threshold` (`1 - 1/R0`, assuming homogeneous mixing and sterilizing immunity)?",
+      "rationale": "Real populations have age/household clustering and imperfect/waning immunity, so thresholds are practical guides rather than rigid guarantees.",
+      "choices": [
+        {
+          "text": "Transmission speed never affects immunity needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Higher `R0` requires 0% immunity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Herd immunity threshold is always 5% regardless of transmissibility",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Higher `R0` (more transmissible pathogen) requires a higher fraction of the population to be immune to halt sustained transmission under homogeneous mixing, though real-world heterogeneity and waning immunity complicate exact thresholds",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `focal / targeted containment` (rapid case isolation, contact tracing, targeted prophylaxis/vaccination, water/sanitation fixes) often more practical and less disruptive than sweeping blanket measures when transmission is localized?",
+      "rationale": "Speed and precision around active transmission links give high impact with lower collateral harm.",
+      "choices": [
+        {
+          "text": "Containment never needs speed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Targeted action means ignoring active cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blanket closures never have social or economic costs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pinpointing where transmission is actually occurring concentrates resources on high-risk chains while protecting livelihoods, schooling, and routine health services elsewhere",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reviewing an epidemic curve alongside spatial maps, why should analysts check `reporting delays` (`reporting lag`) on recent days?",
+      "rationale": "Flagging 'right-censored / incomplete reporting window' prevents premature celebration or misreading of recent days.",
+      "choices": [
+        {
+          "text": "Lag never affects recent trend interpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recent days always have zero missing reports",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reporting lag makes old data from 2019 appear today",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cases with symptom onset in the past few days may not yet be tested, diagnosed, or entered into `DHIMS2` — a sudden apparent dip at the very right edge of the curve can be a reporting lag rather than true decline",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does `outbreak modelling` help plan health-facility surge capacity (beds, isolation space, oxygen/supplies, staff rosters)?",
+      "rationale": "Early scenario planning gives hospitals lead time to organize triage, supplies, and staff shifts.",
+      "choices": [
+        {
+          "text": "Exploring plausible low/moderate/high demand scenarios over upcoming weeks helps managers anticipate peak bed/resource pressure early rather than scrambling after wards overflow",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Surge planning only starts after wards are full",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Models manufacture extra hospital beds automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capacity needs never fluctuate during outbreaks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-414": [
+    {
+      "text": "When writing a `Health Promotion` research proposal, why should your `Problem Statement` ground the issue in local evidence (epidemiological/programme data or documented community gaps) before proposing solutions?",
+      "rationale": "A strong problem statement moves logically from broad context -> local gap/burden -> why action/research is needed now.",
+      "choices": [
+        {
+          "text": "Problem statements should be 3 vague sentences",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Data and evidence weaken a proposal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Showing clear magnitude, affected groups, trends, and practical/knowledge gaps proves the problem is real and urgent — justifying why your study is needed",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Starting with a pre-packaged solution before showing any problem proves objectivity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does applying a `behavioural or ecological model` (such as the Socio-Ecological Model: individual, interpersonal, organizational, community, policy) strengthen a health-promotion proposal?",
+      "rationale": "Looking beyond 'just tell people to change' recognizes real environmental and social enablers or barriers.",
+      "choices": [
+        {
+          "text": "Individual beliefs are the only factor that ever matters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It turns health promotion into pure chemistry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ecological models forbid asking participants questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It helps examine how personal knowledge/attitudes interact with family/peer norms, clinic/school settings, community culture, and policies — producing richer questions and practical promotion insights",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When choosing between `quantitative`, `qualitative`, or `mixed-methods` design for a health-promotion research proposal, what should guide your choice?",
+      "rationale": "Methods must serve the research question — never twist the question to fit a favourite tool.",
+      "choices": [
+        {
+          "text": "Flipping a coin before writing objectives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Your specific research questions and objectives — use quantitative methods to measure prevalence/associations/scores, qualitative methods to explore 'how' and 'why' behind beliefs/practices/experiences, and mixed methods when both breadth and depth are needed",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Picking whichever method sounds fanciest regardless of objectives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Qualitative studies never follow systematic procedures",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a health-promotion proposal detail `participant recruitment and informed consent` carefully when working with youth, women, or community groups?",
+      "rationale": "Ethical recruitment builds genuine trust and credible, voluntary participation.",
+      "choices": [
+        {
+          "text": "Coercion makes survey answers more honest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Community members should never know why they are being asked questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Respecting autonomy, preventing social or authority pressure (e.g., from teachers, leaders, or spouses), ensuring clear language/understanding, and protecting privacy uphold ethical standards and trust",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Consent only matters for surgical trials",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes `Specific Objectives` in a research proposal effective?",
+      "rationale": "Each specific objective should map cleanly to concrete variables, methods, and planned results.",
+      "choices": [
+        {
+          "text": "Action-oriented, clear, measurable, and aligned directly with your aim/research questions — using active verbs (e.g., 'To assess...', 'To determine...', 'To explore...') rather than vague wishes like 'To understand everything about health'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving objectives out completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using vague untestable phrases like 'To know all truths'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Having 25 contradictory objectives for a 4-week study",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a research proposal explain how `data quality and bias` will be addressed during data collection and entry?",
+      "rationale": "Explicit quality-assurance steps show examiners your data will be dependable.",
+      "choices": [
+        {
+          "text": "Bias disappears if you ignore it",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trained interviewers, pre-tested tools, clear coding rules, double-checking entries, and neutral non-leading questioning reduce measurement error, interviewer bias, and entry mistakes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leading questions guarantee unbiased answers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Data entry never produces typos",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a proposal's `Literature Review`, how should you handle studies whose findings conflict with each other?",
+      "rationale": "Nuanced synthesis shows critical reading rather than superficial summary.",
+      "choices": [
+        {
+          "text": "Compare and contrast them thoughtfully — noting differences in study design, population, setting, timing, or measurement that may explain differing results rather than cherry-picking only one side",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pretend conflicting studies don't exist",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delete every study that disagrees with your hunch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copy abstracts without reading methods",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is planning `data management, storage, and confidentiality` inside the proposal mandatory?",
+      "rationale": "Good data stewardship protects both participants and your own hard-earned research data.",
+      "choices": [
+        {
+          "text": "Data files never get lost or corrupted on laptops",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Outlining study ID coding, restricted access, safe backup routines, and ethical retention/disposal protects participant confidentiality and prevents data loss during fieldwork",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Storage security is optional",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality starts only after thesis defence",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a realistic `Workplan (Gantt chart) and Budget` help both the student and supervisor?",
+      "rationale": "A realistic plan turns an ambitious proposal into a doable project.",
+      "choices": [
+        {
+          "text": "Budgets don't need realistic itemization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Workplans never help track progress",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Timelines never need buffer time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It sets clear milestones across ethics approval, instrument pre-testing, fieldwork, data analysis, and drafting — while grounding expenses in realistic transport, printing, and material costs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What common mistake weakens a research proposal's `Methodology` section?",
+      "rationale": "Your methods section should be clear enough that another trained researcher could follow what you plan to do.",
+      "choices": [
+        {
+          "text": "Pre-testing questionnaires before fieldwork",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Explaining sampling, instruments, ethical safeguards, and analysis clearly step-by-step",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving out how variables are measured/scored, how sample size/participants are selected, or how data will be analyzed — leaving examiners unsure how objectives will actually be answered",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stating inclusion and exclusion criteria clearly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-413": [
+    {
+      "text": "In `Nutrition Programme M&E`, how do `process / output` indicators differ from `outcome / impact` indicators?",
+      "rationale": "Tracking both delivery (`process/output`) and results (`outcome/impact`) shows whether a programme is running well AND actually improving nutrition.",
+      "choices": [
+        {
+          "text": "Process indicators measure child height-for-age z-scores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Impact indicators are measured every 5 minutes in every clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both mean identical things in every evaluation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Process/Output` indicators track implementation delivery and reach (e.g., number of children screened/treated, iron-folate tablets distributed, counselling sessions held); `Outcome/Impact` indicators track changes in feeding practices or nutritional status over time (e.g., exclusive breastfeeding rate, stunting/wasting/anaemia prevalence)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core anthropometric indicators assess undernutrition in children aged 6–59 months in nutrition surveillance?",
+      "rationale": "Wasting reflects acute/recent nutritional or illness stress; stunting reflects cumulative chronic deprivation over time.",
+      "choices": [
+        {
+          "text": "Systolic blood pressure alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shoe size, hair colour, and fingernail length",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum cholesterol only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Wasting` (low weight-for-height/length — acute thinness/recent weight loss or nutritional oedema), `Stunting` (low height/length-for-age — chronic linear growth restriction), and `Underweight` (low weight-for-age — composite indicator)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must nutrition surveillance teams check `anthropometric measurement quality and calibration` (accurate scales tared to zero, flat/level height/length boards, proper child positioning, avoiding age heaping) regularly?",
+      "rationale": "Standardized equipment, regular calibration, and trained measurers keep surveillance numbers trustworthy.",
+      "choices": [
+        {
+          "text": "Bent boards and uncalibrated scales improve accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calibration happens only once at factory birth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measurement error, uncalibrated scales, or sloppy height/MUAC technique can misclassify children, distort prevalence estimates, and misguide programme decisions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measurement technique never affects z-scores",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a key strength of `MUAC` (`Mid-Upper Arm Circumference`) screening in community and emergency nutrition surveillance?",
+      "rationale": "Pair MUAC/oedema screening with clinical danger-sign checks and referral pathways so sick malnourished children get timely care.",
+      "choices": [
+        {
+          "text": "MUAC measures blood haemoglobin directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MUAC requires a 2-ton hospital machine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It is fast, portable, inexpensive, easy to teach to community health workers/caregivers, and strongly predicts mortality risk in children aged 6–59 months — making it ideal for rapid community outreach and screening",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "MUAC replaces every clinical exam and medical complication check",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should `routine facility nutrition data` (e.g., growth monitoring, inpatient/outpatient SAM/MAM admissions, ANC iron/folate) be interpreted alongside `population/household surveys` and `data-quality audits`?",
+      "rationale": "Combining routine monitoring with periodic surveys and data-quality checks gives balanced programme insight.",
+      "choices": [
+        {
+          "text": "Data quality never varies across clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Facility registers capture clinic attendees and reporting completeness (which can fluctuate with outreach or stockouts), whereas periodic surveys estimate population-wide prevalence and coverage across all households",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Facility registers count every unscreened child in every village automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Population surveys never need sampling care",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is tracking `commodity stockouts` (such as Ready-to-Use Therapeutic Food `RUTF`, micronutrients, or growth charts) essential in nutrition M&E?",
+      "rationale": "Supply-chain readiness is a core operational pillar of effective nutrition programmes.",
+      "choices": [
+        {
+          "text": "Even well-trained staff and motivated families cannot sustain care if essential nutrition supplies run out — stockout tracking spots supply-chain bottlenecks before treatment breaks down",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stockouts are irrelevant to outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supplies appear magically without tracking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stockouts never disrupt patient recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In `Infant and Young Child Feeding` (`IYCF`) monitoring, why is `exclusive breastfeeding under 6 months` tracked distinctly from `continued breastfeeding` or `minimum dietary diversity`?",
+      "rationale": "Specific IYCF indicators pinpoint exactly where families need practical counselling and support.",
+      "choices": [
+        {
+          "text": "Complementary food starts safely at 2 weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Breastfeeding has no age-specific benefits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All infant feeding practices are identical from birth to age 5",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Each indicator captures a distinct, time-sensitive feeding practice with different age windows and barriers — lumping them together hides specific gaps like early water/porridge introduction or poor complementary food variety",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a `nutrition surveillance bulletin or review meeting` actionable for programme managers?",
+      "rationale": "Good M&E turns surveillance findings into timely, practical course corrections.",
+      "choices": [
+        {
+          "text": "Blaming communities without checking service barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring rising wasting or anaemia trends",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publishing dense tables with zero interpretation or action steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Highlighting clear trends, equity/geographic hotspots, data-quality caveats, and concrete corrective actions (e.g., targeted outreach in lagging sub-districts, equipment recalibration, stock rebalancing) with follow-up dates",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `disaggregating nutrition indicators` by age group, sex, sub-district/urban-rural, or socioeconomic status valuable?",
+      "rationale": "Targeted action where risk concentrates stretches limited nutrition resources further.",
+      "choices": [
+        {
+          "text": "Sub-district differences never exist",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every age group has identical risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disaggregation hides local hotspots",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Certain age windows (such as 6–23 months — peak complementary feeding transition) or specific communities may carry much higher malnutrition or anaemia risk than the overall average suggests",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `data triangulation` mean when evaluating a nutrition intervention?",
+      "rationale": "Triangulation strengthens confidence in evaluation findings and explains real-world implementation dynamics.",
+      "choices": [
+        {
+          "text": "Using only one unverified anecdote",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drawing a triangle on a blank sheet of paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-checking multiple data sources/perspectives (e.g., routine clinic records, community/household survey data, supply logs, and qualitative caregiver/worker feedback) to verify consistency and understand why changes occur",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring qualitative context completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-411": [
+    {
+      "text": "How does `Innate Immunity` differ fundamentally from `Adaptive Immunity` in defence against pathogens?",
+      "rationale": "Innate and adaptive immunity work together closely — antigen-presenting cells bridge innate recognition to adaptive activation.",
+      "choices": [
+        {
+          "text": "Innate immunity makes high-affinity antibodies in 3 seconds; Adaptive immunity has zero memory",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adaptive immunity only reacts to allergens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Innate immunity` provides rapid, non-specific/pattern-based first-line barriers and cells/complement responses (minutes to hours) without antigen-specific clonal memory; `Adaptive immunity` takes longer to activate initially but mounts highly specific `T-cell` and `B-cell / antibody` responses with `immunological memory` upon re-exposure",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both systems are identical in speed and specificity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the classic `Gell and Coombs` hypersensitivity classification, which mechanism drives `Type I` (`IgE-mediated`) hypersensitivity (such as anaphylaxis, acute urticaria, or allergic asthma)?",
+      "rationale": "Type I reactions can act within minutes — requiring rapid recognition and emergency management in severe systemic reactions.",
+      "choices": [
+        {
+          "text": "T-cell-mediated delayed granuloma formation at 48–72 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-linking of allergen-specific `IgE` bound to `FcεRI` receptors on tissue mast cells and blood basophils upon re-exposure, triggering rapid degranulation (histamine, leukotrienes, prostaglandins, cytokines)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cytotoxic `IgG`/`IgM` complement lysis of red blood cells alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Circulating immune complexes depositing in small vessels over days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hypersensitivity mechanism (`Type II`, `Type III`, or `Type IV`) corresponds to `Delayed-Type Hypersensitivity` (`DTH`, such as a tuberculin skin test reaction or allergic contact dermatitis peaking around 48–72 hours)?",
+      "rationale": "Type IV reactions unfold over hours to days because T-cell recruitment and cytokine/macrophage activation take time.",
+      "choices": [
+        {
+          "text": "`Type II` (`IgE` mediated)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Type I` (`IgE`/mast-cell mediated)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complement deficiency alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Type IV` (cell-mediated, primarily `T-lymphocyte` and macrophage-driven rather than antibody-mediated)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In evaluating suspected `Systemic Lupus Erythematosus` (`SLE`) or autoimmune connective-tissue disease, what is the typical role of an `Antinuclear Antibody` (`ANA`) test?",
+      "rationale": "Always interpret `ANA` alongside clinical signs, complement levels, and specific autoantibodies (e.g., anti-dsDNA, anti-Sm, ENA panel).",
+      "choices": [
+        {
+          "text": "A positive `ANA` alone proves 100% incurable cancer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serves as a sensitive screening test (often by indirect immunofluorescence on `HEp-2` cells with staining pattern and titre), though positive `ANA` can also appear in other autoimmune conditions, infections, or healthy older adults — requiring clinical correlation and specific autoantibody follow-up",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Negative `ANA` is impossible in any autoimmune disease",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`ANA` measures blood platelet count directly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which autoantibody pairing is classically associated with `Rheumatoid Arthritis` (`RA`)?",
+      "rationale": "Serology supports clinical joint evaluation and prognosis alongside inflammatory markers and imaging.",
+      "choices": [
+        {
+          "text": "`Rheumatoid Factor` (`RF`) and `Anti-Citrullinated Protein Antibodies` (`anti-CCP` / `ACPA`), with `anti-CCP` offering higher specificity for RA",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Anti-mitochondrial antibodies alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acetylcholine receptor antibodies alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anti-gliadin IgA alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `Autoimmunity` represent immunologically?",
+      "rationale": "Genetic susceptibility, environmental triggers, infections, and immune-regulation shifts can all contribute to autoimmune disease.",
+      "choices": [
+        {
+          "text": "Failure or breakdown of `immunological self-tolerance` (central or peripheral tolerance mechanisms), leading adaptive immune responses (`autoantibodies` or autoreactive `T cells`) to react against the host's own tissues/antigens",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Immunity against auto-rickshaws",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal vaccine response to tetanus toxoid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete absence of all white blood cells",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `HLA` (`Human Leukocyte Antigen` / MHC) compatibility and crossmatching important in solid-organ and haematopoietic stem-cell transplantation?",
+      "rationale": "Careful ABO matching, `HLA` typing, and crossmatch testing help protect graft survival and patient safety.",
+      "choices": [
+        {
+          "text": "Transplants never face immune rejection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`HLA` molecules are major transplantation antigens — mismatches and pre-existing donor-specific antibodies (`DSA`) can trigger acute or chronic graft rejection or graft-versus-host disease (`GVHD`)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "`HLA` typing determines ABO blood group compatibility only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every unrelated person has identical `HLA` alleles",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is an `Immune Complex` (`Type III` hypersensitivity) mechanism, and what can persistent circulating immune complexes cause?",
+      "rationale": "Complement consumption (`low C3/C4`) can accompany active immune-complex disease.",
+      "choices": [
+        {
+          "text": "Normal healthy vaccination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destruction of DNA inside a test tube",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antigen-antibody complexes that escape efficient clearance can deposit in blood vessel walls, glomeruli, or synovium, activating complement and recruiting neutrophils/inflammation (e.g., immune-complex glomerulonephritis, vasculitis, or serum sickness)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Direct `IgE` release from basophils in 5 seconds",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are `internal quality controls` and `lot/method verification` vital in clinical immunology/autoimmunity assays?",
+      "rationale": "Verifying controls and reporting clear reference ranges/cutoffs protects diagnostic reliability.",
+      "choices": [
+        {
+          "text": "Controls are optional in autoimmune testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every kit has zero batch-to-batch variation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reagent drift, wash failure, conjugate degradation, or calibration shifts can produce false-positive or false-negative autoantibody/serology results — controls catch analytical errors before patient reporting",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Analytical errors never happen in automated readers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a patient with suspected `Type II` autoimmune haemolytic anaemia (`AIHA`), what laboratory test detects autoantibodies or complement bound directly to the patient's own red blood cells?",
+      "rationale": "`DAT` tests red cells directly from the patient for bound antibody/complement, whereas `Indirect Coombs` tests serum for free antibodies.",
+      "choices": [
+        {
+          "text": "`Direct Antiglobulin Test` (`DAT` / `Direct Coombs test`) — detecting `IgG` and/or `C3d` already attached in vivo to the patient's red cell membrane",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "`Indirect Coombs test` on a urine sample",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum creatinine alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fasting blood glucose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-414": [
+    {
+      "text": "When designing a `Mental Health` research proposal, why is formulating a focused, ethical, and feasible research question (`FINER` / `PEO` or `PICOT`) essential at the outset?",
+      "rationale": "A clear, focused scope keeps your study manageable, respectful, and aligned with supervision support.",
+      "choices": [
+        {
+          "text": "Mental health topics can easily become overly broad or emotionally/ethically sensitive — a sharp, well-scoped question anchors realistic methods, ethical safeguards, and meaningful answers within student time and resources",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Broad vague questions are always easier to finish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Feasibility doesn't matter in student proposals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ethics review is optional for mental health",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What key ethical protection must be built into a mental-health research proposal when participants may experience distress, stigma, or vulnerability?",
+      "rationale": "Planning how to support a distressed participant or handle safety disclosures shows genuine ethical care.",
+      "choices": [
+        {
+          "text": "Ignoring emotional safety completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Voluntary informed consent without coercion, strict privacy/confidentiality safeguards, sensitive non-judgmental questioning, and a clear `distress / referral protocol` if a participant becomes upset or discloses risk of harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing distressed respondents to answer intrusive questions anyway",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publishing participants' names and diagnoses",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a mental-health research proposal pay special attention to `cultural adaptation and language/terminology` in questionnaires or interview guides?",
+      "rationale": "Pilot-testing tools in the actual local language/setting catches confusing terms early.",
+      "choices": [
+        {
+          "text": "Language barriers never affect interviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Words translated literally or Western idioms unfamiliar in local communities can be misunderstood or trigger stigma — pilot-testing and using respectful, culturally appropriate phrasing improves validity and rapport",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Literal word-for-word translation always captures local meaning accurately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stigma never shapes how people answer questions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `confidentiality and safe data handling` especially sensitive in mental health research?",
+      "rationale": "Use study IDs, separate consent forms/identifier keys from data files, and store materials securely.",
+      "choices": [
+        {
+          "text": "Leaving raw notes on a public table is harmless",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mental health, substance use, and psychosocial struggles carry heavy stigma in many communities — a privacy breach can harm relationships, employment, or trust in care services",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mental health information is never stigmatized",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality only matters in surgical theatres",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a strong `Literature Review` in a mental-health proposal guide your study design?",
+      "rationale": "Connecting prior literature directly to your gap and methods gives your proposal clear purpose.",
+      "choices": [
+        {
+          "text": "It replaces collecting your own data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It copies long paragraphs without connecting to your objectives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It summarizes existing evidence on prevalence, care barriers, interventions, or outcomes, identifies what remains unstudied or unclear locally, and informs sensible sampling, instruments, and analysis choices",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It lists papers that have nothing to do with mental health",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a mental-health proposal, why must `inclusion/exclusion criteria` and `sampling` be stated transparently?",
+      "rationale": "Honest sampling descriptions help readers judge how findings apply beyond your sample.",
+      "choices": [
+        {
+          "text": "Clear eligibility rules and transparent sampling (probability or purposive/convenience with explicit justification and limitations) show who your findings represent and prevent arbitrary selection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sampling never affects generalizability or transferability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vague selection rules make results more objective",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eligibility criteria are invented after data collection",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should be included in a mental-health proposal's `Data Analysis Plan`?",
+      "rationale": "Matching analysis methods to your data types and objectives upfront avoids painful rework later.",
+      "choices": [
+        {
+          "text": "Skipping analysis planning until after fieldwork",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing 'data will be analyzed somehow later'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "How variables/scales will be scored and checked for missingness/outliers, which descriptive and inferential statistical tests or qualitative thematic coding steps match each objective, and what software/tools will be used",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Picking statistical tests that don't match variable types",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a realistic `Workplan and Budget` important in a research proposal?",
+      "rationale": "Realistic planning keeps your dissertation achievable without last-minute panic.",
+      "choices": [
+        {
+          "text": "Timelines never encounter delays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It shows that ethics review, tool pre-testing, participant recruitment, data collection, cleaning, analysis, and write-up fit realistically within your available schedule and funds",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Budgets are purely decorative numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Workplans never need realistic time for ethics or travel",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `academic integrity` require when drafting your mental-health proposal and citing literature?",
+      "rationale": "Sound scholarship and honest citations protect your credibility from day one.",
+      "choices": [
+        {
+          "text": "Copying passages verbatim without quotation/citation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing in your own clear scholarly voice, citing every source accurately in the required style, never fabricating data or references, and following institutional rules on any writing/editing tools",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding sources you drew from",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fabricating statistics or fake citations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does stating `anticipated limitations` thoughtfully in a proposal strengthen your work?",
+      "rationale": "Thoughtful foresight helps you design cleaner methods and interpret findings fairly.",
+      "choices": [
+        {
+          "text": "Limitations mean the study isn't worth doing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Examiners never ask why you chose one design over another",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognizing likely constraints (such as cross-sectional design, stigma/reporting bias, clinic-based sample, or modest sample size) upfront shows realistic scientific thinking and guides careful study design",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pretending your study has zero potential limitations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
