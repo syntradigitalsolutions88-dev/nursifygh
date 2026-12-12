@@ -1,0 +1,1836 @@
+{
+  "HIM-221": [
+    {
+      "text": "When assigning an ICD-10 diagnosis code from a hospital discharge summary, what is the CORRECT sequence using the three WHO ICD-10 volumes?",
+      "rationale": "Safe, accurate coding always begins in Volume 3 (Alphabetical Index) to locate the lead term and subterms, then confirms rules, Excludes notes, and exact specificity in Volume 1 (Tabular List). Volume 2 provides instruction rules.",
+      "choices": [
+        {
+          "text": "Pick a code straight from Volume 1 memory without checking the index",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Look up the lead term in Volume 3 (Alphabetical Index), then verify inclusions, exclusions, and 4th characters in Volume 1 (Tabular List)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Start in Volume 2 only and ignore Volumes 1 and 3",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Read only the chapter title in Volume 1",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under WHO ICD-10 dagger (†) and asterisk (*) dual-classification coding (e.g., tuberculous meningitis), which code MUST be recorded as the primary/mandatory underlying condition?",
+      "rationale": "The dagger (†) marks the underlying generalized disease (e.g., tuberculosis) and is mandatory as the primary code; the asterisk (*) records the organ manifestation (e.g., meningitis) as an optional/additional code.",
+      "choices": [
+        {
+          "text": "The asterisk (*) manifestation code alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The dagger (†) aetiology/underlying disease code",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Either code randomly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only a symptom code from Chapter R",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In inpatient morbidity coding, how is the 'main condition' (principal diagnosis) defined at the end of an episode of care?",
+      "rationale": "If multiple conditions are treated, the main condition is the one consuming the most resources/responsible primarily for the admission after study. Suspected conditions confirmed later replace initial admission symptoms.",
+      "choices": [
+        {
+          "text": "The very first symptom written at triage even if ruled out later",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The condition diagnosed at the end of the episode primarily responsible for the patient's need for treatment or investigation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Always the most expensive surgical procedure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Any resolved illness from five years ago",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A healthy newborn attends a Child Welfare Clinic purely for routine pentavalent immunization with no illness. Which ICD-10 chapter letter covers this encounter?",
+      "rationale": "Z-codes (Z00–Z99) capture non-illness health encounters such as routine vaccinations, antenatal visits, screening exams, and follow-up after completed therapy.",
+      "choices": [
+        {
+          "text": "Chapter A (Infectious diseases)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chapter R (Symptoms and abnormal findings)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chapter Z (Factors influencing health status and contact with health services)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chapter V (External causes)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A farmer is admitted with an open femur fracture after falling from a mango tree. What two code types must be paired in ICD-10?",
+      "rationale": "Nature-of-injury codes (S00–T98) state what anatomical damage occurred, while external cause codes (V01–Y98) explain mechanism, intent, and activity — critical for injury-prevention statistics.",
+      "choices": [
+        {
+          "text": "Two identical Z-codes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An S/T injury nature code (chapter XIX) plus a V01–Y98 external cause code (chapter XX) describing how the injury happened",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A single Chapter R fever code",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only a hospital ward number",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In ICD-10 terminology, what is the difference between 'NOS' (not otherwise specified) and 'NEC' (not elsewhere classified)?",
+      "rationale": "NOS points to incomplete clinician documentation, whereas NEC indicates a known specified condition that ICD-10 groups under 'other specified' because no unique code exists.",
+      "choices": [
+        {
+          "text": "Both mean the patient refused treatment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "NOS means the medical record lacks detail for a more specific code (unspecified); NEC means the record gave a specific detail that has no dedicated code elsewhere in the classification",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "NEC means missing chart signatures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "NOS applies strictly to surgical procedures",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ICD-10 code block is reserved strictly for provisional assignment of new diseases of uncertain aetiology or emergency use (such as newly emerging outbreaks)?",
+      "rationale": "WHO reserves Chapter U codes for special/emergency designations (e.g., COVID-19 U07.1 and antimicrobial-resistance tracking) so global surveillance can respond quickly without rewriting existing chapters.",
+      "choices": [
+        {
+          "text": "Chapter A (A00–A09)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chapter U (U00–U49 / U82–U85)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chapter Z (Z00–Z09)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chapter D (D50–D59)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A discharge summary lists 'Anaemia' in the diagnosis box, while the lab report and drug chart clearly show confirmed severe iron deficiency anaemia treated with oral iron. What should the coder do?",
+      "rationale": "Coders must never assume undocumented diagnoses from labs alone; querying the clinician preserves legal integrity of the chart and improves morbidity coding specificity.",
+      "choices": [
+        {
+          "text": "Code unspecified anaemia quietly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Query the attending clinician to confirm and update the documentation so the specific iron deficiency anaemia code can be assigned accurately",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Invent a haemolytic anaemia code without asking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delete the folder from the monthly register",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does WHO ICD-11 improve on ICD-10 for electronic health record systems like future digital upgrades?",
+      "rationale": "ICD-11 uses an interconnected Foundation Component and stem + extension code postcoordination (e.g., severity, laterality, timing), built natively for EHR integration and multilingual web APIs.",
+      "choices": [
+        {
+          "text": "It removes all digital API support and prints only on index cards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It is fully digital-first with URI-based Foundation concepts, structured postcoordination (combining stem and extension codes), and cleaner clinical granularity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It cuts the classification down to 50 total codes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It bans tracking causes of death",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When preparing a morbidity summary report for DHIMS2, why is entering a symptom code like R50.9 (fever, unspecified) less useful when a confirmed malaria test was recorded and treated?",
+      "rationale": "Specific confirmed diagnostic coding directly guides national commodity forecasting, epidemiologic burden tracking, and fair NHIS reimbursement.",
+      "choices": [
+        {
+          "text": "R50.9 uses too much hard-drive storage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It masks true confirmed disease burden, skewing ACT antimalarial forecasting, surveillance indicators, and NHIS vetting",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fever cannot legally be entered in Excel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Malaria tests expire inside DHIMS2",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-221": [
+    {
+      "text": "During the dry, dusty Harmattan season across Ghana's northern meningitis belt, which warning signs in an adolescent warrant immediate suspected-meningitis escalation and urgent medical care?",
+      "rationale": "Acute bacterial meningitis presents rapidly with fever, intense headache, neck stiffness, photophobia, vomiting, and altered mental status (in infants: bulging fontanelle, poor feeding, persistent crying). Overcrowding and low humidity accelerate spread.",
+      "choices": [
+        {
+          "text": "Mild itchy rash without fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sudden high fever, severe headache, stiff neck, nausea/vomiting, or confusion/seizures",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic joint stiffness after waking only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated toenail discolouration",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which non-pharmacological environmental measures are emphasized by Ghana Health Service during dry-season meningitis alerts in boarding schools and dormitories?",
+      "rationale": "Adequate cross-ventilation, reduced crowding, covering coughs/sneezes, hand hygiene, and early care-seeking lower droplet transmission risk during high-risk dry months.",
+      "choices": [
+        {
+          "text": "Closing every window tightly to block Harmattan dust",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding overcrowding, improving room ventilation, practicing respiratory hygiene, and staying well hydrated",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing drinking cups to save water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stopping all routine childhood vaccines",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A district reports confirmed cholera cases linked to a contaminated shallow well. Which TWO interventions should run simultaneously to stop transmission quickly?",
+      "rationale": "Rapid rehydration slashes cholera case-fatality rate below 1%, while safe water chlorination, sanitation, and hygiene break the faecal-oral transmission cycle driving new cases.",
+      "choices": [
+        {
+          "text": "Close the local market for 1 day and cancel ORS",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate oral/IV rehydration for cases plus emergency WASH measures (safe chlorinated water, latrine/excreta hygiene, handwashing, safe food handling)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Give everyone prophylactic cough syrup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spray sleeping nets indoors only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 3-year-old boy develops confirmed measles at a rural health post. Besides isolation and supportive hydration, which high-dose micronutrient supplement is mandatory under WHO/GHS protocol to prevent blindness and death?",
+      "rationale": "Measles rapidly depletes hepatic Vitamin A stores, triggering severe xerophthalmia/corneal ulceration and fatal secondary pneumonia or diarrhoea. Two consecutive daily therapeutic doses markedly reduce mortality.",
+      "choices": [
+        {
+          "text": "Oral Vitamin C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Two age-appropriate daily doses of oral Vitamin A",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Weekly Vitamin D mega-dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iron injection immediately",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A farmer is bitten on the calf by an unprovoked stray dog in a town where canine rabies is endemic. What is the FIRST immediate local wound-care step before administering PEP?",
+      "rationale": "Immediate vigorous flushing with soap and water for 15 minutes physically and chemically destroys a large fraction of rabies virus at the bite site before initiating rabies vaccine/RIG per exposure category.",
+      "choices": [
+        {
+          "text": "Apply herbal ash and stitch the wound tightly closed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thoroughly wash and flush the wound with soap and running water for at least 15 minutes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wrap tightly in a dry cloth without rinsing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait 7 days to watch the wound heal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a suspected viral haemorrhagic fever (VHF) alert in a district hospital, which infection-control steps protect staff and communities?",
+      "rationale": "VHFs spread via direct contact with infected blood, body fluids, and corpses. Rigorous barrier PPE, isolation, contact tracing for 21 days, and safe dignified burials halt amplification.",
+      "choices": [
+        {
+          "text": "Allow open public touching and washing of the body during burial",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict contact/droplet isolation, appropriate PPE, safe sharps disposal, dedicated equipment, rapid referral/lab coordination, and safe dignified burial teams",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Share thermometers between febrile patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discharge febrile contacts on aspirin without follow-up",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does directly observed therapy (DOT) and complete 6-month multidrug adherence matter critically in pulmonary tuberculosis control?",
+      "rationale": "Stopping TB drugs prematurely selects surviving drug-resistant Mycobacterium tuberculosis mutants and causes infectious relapse, fueling costly MDR-TB transmission.",
+      "choices": [
+        {
+          "text": "It lets patients stop tablets after 2 weeks when coughing eases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It ensures bacteriological cure, halts community transmission, and prevents emergence of multidrug-resistant TB (MDR-TB)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces sputum microscopy completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It only lowers hospital electricity bills",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which environmental vector control targets urogenital schistosomiasis (*Schistosoma haematobium*) in Ghanaian riverine communities?",
+      "rationale": "Infective cercariae released by freshwater Bulinus snails penetrate human skin during water contact. Combining MDA (praziquantel), sanitation (preventing urine/stool contamination of water), and safe water breaks the cycle.",
+      "choices": [
+        {
+          "text": "Hanging LLINs inside bedrooms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding wading/swimming in contaminated freshwater, improving safe water/latrines, and mass praziquantel MDA alongside snail control",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Spraying indoor walls against houseflies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Storing food in airtight glass jars",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Following confirmation of a yellow fever case in a district, which emergency public-health actions occur together under GHS/WHO response protocol?",
+      "rationale": "Single-dose 17D vaccination gives durable lifelong immunity against yellow fever; paired with vector source reduction and active febrile-jaundice surveillance, it rapidly terminates urban and sylvatic outbreaks.",
+      "choices": [
+        {
+          "text": "Administer antibiotics to every mosquito pond",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Heightened AFP/febrile-jaundice surveillance, vector larval reduction targeting Aedes containers, and reactive mass/targeted 17D yellow fever vaccination",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Quarantine only healthy infants forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stop routine birth registrations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an investigation of acute bloody diarrhoea affecting 35 wedding guests, what epidemiological tool helps pinpoint the exact contaminated food item?",
+      "rationale": "Comparing attack rates (and Risk Ratio / Odds Ratio) across exposed vs unexposed guests for every food item rapidly flags the implicated source for laboratory sampling and disposal.",
+      "choices": [
+        {
+          "text": "Calculating each guest's shoe size",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food-specific attack-rate tables comparing illness rates among those who ate vs did not eat each dish",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reviewing last year's national census",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sending an anonymous WhatsApp poll two years later",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-221": [
+    {
+      "text": "When designing a health education poster on handwashing for a busy Ghanaian clinic waiting area, which layout principle ensures visitors absorb the message within 5 seconds?",
+      "rationale": "Visual hierarchy, strong contrast, whitespace, and a single crisp call-to-action let readers grasp the core protective behaviour instantly even from across a hallway.",
+      "choices": [
+        {
+          "text": "Filling every margin with 600 words of small text",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One clear headline, a single dominant action visual, generous whitespace, and strong figure-ground contrast",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using six clashing neon fonts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing grey text over dark busy photos",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can placing a bright red 'X' directly over a photograph of a child drinking dirty water accidentally confuse low-literacy viewers?",
+      "rationale": "Crossed-out images can unintentionally reinforce the wrong behaviour. Positive 'DO' demonstrations showing the safe desired action clearly are far more reliable.",
+      "choices": [
+        {
+          "text": "Red paint fades overnight in tropical sunlight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Viewers unfamiliar with symbolic negation may remember the pictured unsafe action rather than the cancellation symbol",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dirty water looks identical to clean soup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "X symbols violate copyright laws",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A Health Promotion Officer scripts a 45-second local FM radio spot encouraging early antenatal care (ANC). What structural element makes the spot MOST actionable?",
+      "rationale": "Short radio spots succeed when tailored to local language, relatable everyday characters, one single behaviour focus, and an explicit actionable next step.",
+      "choices": [
+        {
+          "text": "Reading out 14 statistical tables from the annual report",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ending with one clear, memorable Call to Action stating the exact behaviour and where/when to go",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Repeating 'please visit the clinic someday' with no local name",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording exclusively in formal academic English",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When countering a viral WhatsApp rumour claiming routine childhood vaccines cause infertility, which evidence-based communication structure ('truth sandwich') works BEST?",
+      "rationale": "Leading and ending with accurate plain-language facts prevents the 'illusory truth effect' where repeating a rumour simply makes it stick more vividly in memory.",
+      "choices": [
+        {
+          "text": "Repeat the scary false claim 10 times in bold red letters at the top",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lead with the verified fact, briefly explain why the myth is false/manipulative without amplifying it, then finish by reinforcing the verified fact clearly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mock worried parents publicly in the comments",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copy-paste a 50-page biochemistry textbook PDF",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which digital outreach format BEST reaches low-literacy cocoa-farming households via WhatsApp without demanding expensive video downloads?",
+      "rationale": "Lightweight local-language audio notes and simple clear graphics consume minimal mobile data while overcoming written-literacy barriers effortlessly.",
+      "choices": [
+        {
+          "text": "A 200 MB HD documentary video",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Short 30–60 second voice notes or illustrated infographics recorded in the local language",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A dense 12-page English Word document",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An academic HTML spreadsheet link",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before spending GHS 8,000 printing 2,000 immunization posters, what low-cost check catches misleading art or awkward phrasing?",
+      "rationale": "Small-group comprehension pre-testing lets audiences read back the message in their own words, exposing confusion before print money is locked in.",
+      "choices": [
+        {
+          "text": "Show rough mockups to 10–15 members of the actual target community and ask them to explain what the poster tells them to do",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ask only the graphic designer if they like the colour palette",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Count the number of syllables on page 1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait until posters hang in clinics for two years",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should posters and social media graphics maintain strong text-to-background colour contrast and avoid tiny fonts?",
+      "rationale": "Accessible contrast ratios and legible typography ensure equitable comprehension across varying lighting, screen brightness, and visual acuity.",
+      "choices": [
+        {
+          "text": "To use more printer toner quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To keep materials readable for older adults, people with low vision, and viewers glancing on dim smartphone screens outdoors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Because dark backgrounds are illegal in clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To hide contact phone numbers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which channel mix BEST reinforces exclusive breastfeeding practices across both urban employed mothers and rural market women?",
+      "rationale": "Multi-channel reinforcement matches distinct media habits, building trust and repetition through interpersonal, community, and digital touchpoints simultaneously.",
+      "choices": [
+        {
+          "text": "Only a LinkedIn PDF post",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combining facility-based counselling, community radio in local languages, WhatsApp mother-support audio tips, and market durbars",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Posting a flyer solely inside a university library",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sending a single annual newspaper classified ad",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which indicator BEST evaluates whether an IEC radio campaign actually moved beyond 'reach' toward real behaviour change?",
+      "rationale": "Broadcast counts track outputs/reach; behaviour outcomes (like increased early ANC bookings or verified net usage) measure true programme effectiveness.",
+      "choices": [
+        {
+          "text": "Total number of radio broadcasts paid for",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measured change in clinic ANC first-trimester attendance or self-reported behaviour vs baseline",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Number of office printer cartridges purchased",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Length of the campaign proposal folder",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When designing clinic flipcharts for CHPS nurses counselling caregivers one-on-one, what belongs on the BACK side of each visual card (facing the nurse)?",
+      "rationale": "Job-aid flipcharts pair clean client-facing illustrations on the front with concise prompts and teach-back questions on the nurse-facing back to ensure standardized counselling.",
+      "choices": [
+        {
+          "text": "Blank glossy foil only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple talking points, check-understanding questions, and key referral danger signs so the nurse communicates accurately while the caregiver views the picture",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Complex billing spreadsheets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nothing — nurses should memorize every figure word-for-word",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-221": [
+    {
+      "text": "According to SPHERE Minimum Standards used to monitor CMAM/SAM programme quality, which combination defines acceptable performance?",
+      "rationale": "SPHERE Minimum Standards evaluate CMAM quality using ≥75% recovery rate, <10% mortality rate, <15% default rate, and ≥8 g/kg/day average weight gain — helping districts spot supply gaps or poor follow-up early.",
+      "choices": [
+        {
+          "text": "Recovery ≥ 50%, mortality < 25%, default < 30%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recovery ≥ 75%, mortality < 10%, default < 15%, average weight gain ≥ 8 g/kg/day",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Recovery ≥ 99%, mortality 0%, default 0% mandatory",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weight gain ≥ 50 g/kg/day only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines anthropometric recovery for discharging a child (6–59 months) admitted to SAM care based on MUAC or WHZ?",
+      "rationale": "Recovery requires meeting the discharge threshold matching the admission indicator (MUAC ≥ 12.5 cm or WHZ ≥ −2 SD) with complete resolution of oedema so relapse risk stays low.",
+      "choices": [
+        {
+          "text": "A single normal temperature reading on Day 2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Achieving WHZ ≥ −2 SD or MUAC ≥ 12.5 cm with no bilateral pitting oedema (using the same admission criterion)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reaching 20 kg body weight regardless of age",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Finishing one box of RUTF sachets regardless of measurements",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an Outpatient Therapeutic Programme (OTP) clinic visit, how should a nurse perform the RUTF appetite test on a 14-month-old child?",
+      "rationale": "A passed appetite test confirms the child is metabolically stable enough for home-based OTP therapy; failing the appetite test signals underlying infection or metabolic collapse requiring inpatient Stabilisation Centre admission.",
+      "choices": [
+        {
+          "text": "Ask the mother from across the room if the child likes peanut butter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Offer a clean sachet of RUTF directly with clean water in a quiet corner and observe whether the child eats eagerly and consumes the minimum age/weight amount",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Force-feed a full carton within 1 minute",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skip the test whenever the child has fever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Ghana/WHO CMAM guidelines, which child aged 10 months with bilateral pitting oedema over BOTH feet and shins (grade ++), plus drowsiness, belongs in inpatient Stabilisation Centre (SC) care?",
+      "rationale": "Drowsiness/lethargy is an immediate medical danger sign. Stabilisation Centres treat life-threatening infections, hypoglycaemia, hypothermia, and electrolyte shifts before transferring to OTP.",
+      "choices": [
+        {
+          "text": "Managed purely at home on porridge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Yes — any medical complication, lethargy, failed appetite test, or severe +++/complicated oedema demands immediate inpatient SC care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Discharged to MAM supplementary feeding only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Given routine measles vaccine and sent home",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When dispensing weekly Ready-to-Use Therapeutic Food (RUTF) sachets in OTP, which counselling point is MOST important to tell caregivers?",
+      "rationale": "Sharing RUTF stalls catch-up weight gain; boiling damages heat-sensitive vitamins, while drinking clean water prevents hypernatraemic dehydration from the dense peanut-lipid paste.",
+      "choices": [
+        {
+          "text": "Divide the sachets equally among all healthy older siblings at home",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treat RUTF as dedicated medical therapy ONLY for the malnourished child, offer clean safe water alongside it, wash hands before feeding, and never mix into hot porridge or dilute",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replace breastmilk immediately with RUTF",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Store opened sachets uncovered beside cooking smoke for 2 weeks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In CMAM reporting, a child enrolled in outpatient OTP misses how many consecutive scheduled clinic visits before being classified as a 'defaulter' (triggering active community volunteer tracing)?",
+      "rationale": "Early defaulter tracking by Community Health Volunteers identifies barriers such as transport costs, caregiver illness, or misconception before the child deteriorates or dies at home.",
+      "choices": [
+        {
+          "text": "1 hour late on Day 1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Typically 3 consecutive missed weekly visits (inpatient SC: 2 consecutive days absent / DAMA)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "12 months without contact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Never classified as a defaulter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A child in OTP gains zero weight for 3 consecutive weeks despite documented weekly RUTF rations. Which 'non-responder' causes MUST be systematically investigated?",
+      "rationale": "Persistent non-response signals hidden biological barriers (chronic infection/malabsorption) or social barriers (ration sharing, caregiver distress) that require targeted medical and home-visit review.",
+      "choices": [
+        {
+          "text": "Assume the scale battery is lucky and discharge as cured",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screen for occult infections (TB, HIV, UTI, malaria, intestinal parasites), household RUTF sharing, poor feeding hygiene, or missed maternal caregiving issues",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Double daily iron syrup immediately without labs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discharge permanently with zero follow-up",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which routine medication is prescribed systematically on admission to ALL uncomplicated SAM children entering OTP (even without obvious cough or fever)?",
+      "rationale": "Severely malnourished children often fail to mount visible fever or leukocytosis despite dangerous hidden infections. Empirical oral amoxicillin in OTP reduces early mortality.",
+      "choices": [
+        {
+          "text": "Oral furosemide daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Short-course broad-spectrum oral antibiotic (e.g., amoxicillin) to cover blunted/subclinical bacterial infections",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose intravenous gentamicin for 30 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine antidiarrhoeal loperamide",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must routine high-dose iron supplementation be AVOIDED during Phase 1 inpatient stabilisation of SAM?",
+      "rationale": "Wait until the child enters rehabilitation/catch-up growth (already receiving F-100/RUTF containing balanced iron, usually after Week 1–2 once infection resolves) before adding extra therapeutic iron.",
+      "choices": [
+        {
+          "text": "Iron turns F-75 milk solid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free circulating iron promotes bacterial proliferation and oxidative stress before infections and antioxidant defences stabilise",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Iron eliminates appetite permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iron causes instant oedema",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you grade '++' (moderate) bilateral pitting oedema during clinical nutrition screening?",
+      "rationale": "Grade + involves both feet; Grade ++ extends to lower legs/hands/forearms; Grade +++ is generalised oedema including the face/periorbital region. Unilateral ankle swelling usually reflects trauma/local cause rather than kwashiorkor.",
+      "choices": [
+        {
+          "text": "Pitting solely over the dorsum of both feet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bilateral pitting over both feet PLUS lower legs, hands, or lower arms",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Generalised swelling including the face/eyelids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Swelling on the right ankle only after a sprain",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-221": [
+    {
+      "text": "Under Landsteiner's Rule, what naturally occurring ABO antibodies are expected in the plasma/serum of a healthy adult with Blood Group A?",
+      "rationale": "Healthy adults form IgM antibodies against the ABO antigens absent from their own red cells: Group A carries anti-B; Group B carries anti-A; Group O carries both anti-A and anti-B; Group AB carries neither.",
+      "choices": [
+        {
+          "text": "Anti-A antibodies only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anti-B antibodies",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both Anti-A and Anti-B",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neither Anti-A nor Anti-B",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A lab technician runs forward typing (patient RBCs + reagent antisera) and gets Group O, yet reverse typing (patient serum + reagent A1/B cells) agglutinates ONLY B cells (suggesting Group A). What is the REQUIRED action?",
+      "rationale": "Forward and reverse grouping must ALWAYS agree before issuing type-specific blood. Any discrepancy carries risk of fatal ABO-incompatible haemolysis and must be resolved first.",
+      "choices": [
+        {
+          "text": "Ignore reverse typing and issue Group O blood immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hold transfusion reporting, investigate the ABO discrepancy (e.g., weak A subgroup, clerical error, cold autoantibody, age/immunodeficiency), and repeat testing on a freshly verified sample",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Issue Group AB whole blood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Average the two results to Group B",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Five minutes into a packed RBC transfusion, a patient develops chills, sudden loin/back pain, fever, dark red urine, and hypotension. What is the FIRST immediate bedside action?",
+      "rationale": "Suspected Acute Haemolytic Transfusion Reaction (AHTR) is a life-threatening emergency. Stopping blood immediately, preserving the unit/tubing for lab investigation, and maintaining saline perfusion prevents shock and renal shutdown.",
+      "choices": [
+        {
+          "text": "Slow the drip slightly and give oral paracetamol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "STOP the transfusion immediately, keep the IV line open with normal saline using fresh tubing, notify the prescribing clinician and blood bank, and recheck patient/unit ID labels",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Flush the remaining blood unit rapidly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discard the blood bag into the bin immediately",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key diagnostic difference between the Direct Antiglobulin Test (DAT / Direct Coombs) and the Indirect Antiglobulin Test (IAT / Indirect Coombs)?",
+      "rationale": "DAT examines washed patient red cells directly for in-vivo sensitization; IAT incubates patient serum with reagent red cells first to reveal circulating unexpected alloantibodies.",
+      "choices": [
+        {
+          "text": "DAT checks urine protein; IAT checks liver enzymes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DAT detects antibodies/complement already bound IN VIVO to patient RBCs (e.g., haemolytic reaction, HDFN, AIHA); IAT detects unbound antibodies floating IN VITRO in serum (e.g., antibody screen/crossmatch)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "DAT only works on donor plasma bags",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both tests diagnose malaria parasites",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In an extreme life-threatening emergency hemorrhage where uncrossmatched blood is ordered immediately, which blood types represent the 'universal packed RBC donor' and 'universal plasma donor'?",
+      "rationale": "O-negative packed RBCs lack A, B, and D antigens so recipient antibodies won't attack them; AB plasma lacks both anti-A and anti-B antibodies so it won't lyse recipient red cells.",
+      "choices": [
+        {
+          "text": "RBC: AB positive; Plasma: O negative",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RBC: O negative (no A, B, or RhD antigens); Plasma: AB (no anti-A or anti-B antibodies)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "RBC: A positive; Plasma: B negative",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RBC: O positive; Plasma: O negative",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the mandatory blood-bank storage temperature range for Whole Blood / Packed Red Blood Cells versus Platelet Concentrates?",
+      "rationale": "RBCs freeze/lyse below +1°C and encourage bacterial growth above +6°C. Platelets rapidly lose viability when chilled, so they require room temperature (+20–24°C) on a gentle agitator to prevent clumping and maintain gas exchange.",
+      "choices": [
+        {
+          "text": "RBCs: −20°C frozen; Platelets: +2°C to +6°C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RBCs: +2°C to +6°C (refrigerated); Platelets: +20°C to +24°C with continuous gentle agitation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both stored at +37°C inside an incubator",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both stored outdoors in shaded crates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four transfusion-transmitted infections (TTIs) represent the core mandatory screening panel performed on every donated blood unit in Ghana prior to release?",
+      "rationale": "National Blood Service Ghana mandates universal screening of all donated units for HIV, HBV, HCV, and syphilis using sensitive quality-assured assays before any unit enters usable inventory.",
+      "choices": [
+        {
+          "text": "Cholera, measles, asthma, and diabetes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HIV 1/2, Hepatitis B (HBsAg), Hepatitis C (anti-HCV), and Syphilis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Malaria only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Typhoid, rabies, tetanus, and polio",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A unit of packed RBCs sits out on the warm ward trolley for 55 minutes before starting. What rule governs safe completion and blood-warmer/handling limits?",
+      "rationale": "Once blood warms above +10°C, bacterial multiplication accelerates sharply — risking fatal septic shock if delayed or improperly re-refrigerated.",
+      "choices": [
+        {
+          "text": "Leave the blood hanging gently for up to 12 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Do not return units kept >30 minutes outside controlled +2–6°C storage to general stock; transfusion of a unit should begin within 30 minutes of issue and finish within 4 hours to curb bacterial proliferation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Place the blood bag in the ward freezer to chill again",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Microwave the bag for 30 seconds",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which patient should receive RhD-negative red cells whenever available (especially to prevent future Haemolytic Disease of the Foetus and Newborn)?",
+      "rationale": "Exposing an RhD-negative female of childbearing age to RhD-positive red cells risks alloimmunization (forming anti-D), endangering subsequent RhD-positive pregnancies with severe HDFN.",
+      "choices": [
+        {
+          "text": "Only men aged over 75 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RhD-negative girls and women of childbearing potential (and RhD-negative recipients with anti-D)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "All AB-positive patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only patients with sickle cell trait",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can massive rapid transfusion of stored citrate-preserved packed RBCs trigger tingling lips, muscle cramps, and arrhythmias?",
+      "rationale": "Healthy livers metabolize citrate quickly, but during massive transfusion or liver failure citrate binds ionized calcium, depressing myocardial contractility and risking QT prolongation/arrhythmias alongside hyperkalaemia.",
+      "choices": [
+        {
+          "text": "Stored blood contains excess vitamin C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sodium citrate chelates ionized calcium (hypocalcaemia), and leaked RBC intracellular potassium can raise serum K+ (hyperkalaemia)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Citrate turns blood acidic above pH 9",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Massive transfusion eliminates red cells completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-221": [
+    {
+      "text": "To diagnose a Major Depressive Episode under DSM-5/ICD-11 criteria, symptoms (including depressed mood or markedly diminished interest/pleasure) must persist nearly every day for AT LEAST how long?",
+      "rationale": "A Major Depressive Episode requires ≥5 symptoms (must include low mood or anhedonia) lasting at least 2 weeks, causing clinically significant distress or impaired functioning — and excluding bipolar mania history.",
+      "choices": [
+        {
+          "text": "2 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1 week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2 consecutive weeks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "2 years",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What clinical feature strictly distinguishes Bipolar I disorder from Bipolar II disorder?",
+      "rationale": "Severe mania (causing functional impairment, psychosis, or hospitalization) defines Bipolar I. Hypomania is milder and shorter without psychosis or hospitalization, paired with major depressive episodes in Bipolar II.",
+      "choices": [
+        {
+          "text": "Presence of anxiety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bipolar I includes at least one full manic episode (≥7 days, any duration if hospitalized, or with psychosis); Bipolar II features hypomania (≥4 days, no marked impairment/hospitalization) plus major depression",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bipolar II never causes depressive episodes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bipolar I occurs only after age 60",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which symptom profile distinguishes Generalized Anxiety Disorder (GAD) from short-term normal exam stress?",
+      "rationale": "GAD reflects chronic pervasive anticipatory anxiety spanning ≥6 months alongside somatic hyperarousal, distinctly impairing work, sleep, and concentration.",
+      "choices": [
+        {
+          "text": "Single panic attack after a car near-miss",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive, difficult-to-control worry across multiple everyday domains occurring most days for at least 6 months, with restlessness, fatigue, muscle tension, or sleep disturbance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fear solely of spiders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sudden amnesia for personal identity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 46-year-old smoker arrives sweating profusely with crushing chest tightness, shortness of breath, and impending doom. Why must you NOT immediately label this a 'panic attack' without medical evaluation?",
+      "rationale": "Panic disorder is a diagnosis of exclusion after ruling out life-threatening cardiopulmonary, endocrine (thyrotoxicosis/hypoglycaemia), or toxicologic mimics.",
+      "choices": [
+        {
+          "text": "Men over 40 never experience anxiety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute coronary syndrome (MI), PE, or arrhythmia closely mimic panic attacks — urgent vitals, ECG, and medical clearance come first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Panic attacks always cause jaw pain radiating to the arm for 4 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only blood sugar causes anxiety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four core symptom clusters characterize Post-Traumatic Stress Disorder (PTSD) persisting for more than 1 month after a life-threatening event?",
+      "rationale": "Symptoms lasting <1 month represent Acute Stress Disorder; persisting >1 month across these four domains meets PTSD criteria, treated with trauma-focused therapy (e.g., TF-CBT/EMDR).",
+      "choices": [
+        {
+          "text": "Hunger, euphoria, grandiosity, and clang speech",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intrusion (flashbacks/nightmares), avoidance of reminders, negative alterations in mood/cognition, and marked hyperarousal/reactivity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fever, stiff neck, rash, and photophobia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bradykinesia, resting tremor, rigidity, and shuffling gait",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In schizophrenia, which symptoms belong to the 'negative' cluster (associated with greater long-term functional disability)?",
+      "rationale": "Positive symptoms add abnormal experiences (hallucinations, delusions, disorganized speech); negative symptoms reflect diminished normal emotional/motivational expression and often respond more slowly to antipsychotics.",
+      "choices": [
+        {
+          "text": "Auditory hallucinations and bizarre delusions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flat/blunted affect, alogia (reduced speech), avolition (loss of drive), and social withdrawal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Visual flashes of light",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sudden compulsive handwashing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient starting an SSRI (e.g., fluoxetine or sertraline) for depression reports 'no improvement after 4 days' and wants to stop. What is the BEST psychoeducation?",
+      "rationale": "Setting realistic expectations prevents premature dropout. Combining an SSRI with serotonergic agents like St. John's wort or MAOIs risks dangerous serotonin syndrome.",
+      "choices": [
+        {
+          "text": "Switch instantly to a double dose of lithium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reassure that full mood benefit typically takes 2–4+ weeks (with mild GI/sleep side effects often settling early) and advise continuing under close review without abrupt cessation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Advise stopping immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Add herbal St. John's wort alongside the SSRI",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient on long-term first-generation antipsychotics develops involuntary repetitive lip-smacking, tongue darting, and chewing movements. What late adverse effect is this?",
+      "rationale": "Tardive dyskinesia involves delayed involuntary orofacial/limb choreoathetoid movements from prolonged dopamine supersensitivity. Screen regularly (AIMS) and discuss gradual dose reduction or switching to lower-risk agents with a prescriber.",
+      "choices": [
+        {
+          "text": "Acute dystonia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tardive dyskinesia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Akathisia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neuroleptic Malignant Syndrome",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which sign differentiates 'akathisia' from ordinary worsening psychotic agitation?",
+      "rationale": "Misreading akathisia as worsening psychosis leads clinicians to raise the antipsychotic, making distress even worse (and elevating suicide risk). Lowering dose, switching, or adding propranolol helps.",
+      "choices": [
+        {
+          "text": "High fever of 40.5°C and muscle rigidity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intense subjective inner restlessness driving constant pacing, rocking, or inability to sit still — often worsened if the antipsychotic dose is raised mistakenly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total paralysis of both legs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sudden loss of sense of smell",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is structured family psychoeducation critical when supporting a young adult discharged after a first episode of psychosis in Ghana?",
+      "rationale": "Engaging families empathetically lowers relapse/rehospitalization rates substantially, supports timely crisis escalation, and protects the patient's human rights under Act 846.",
+      "choices": [
+        {
+          "text": "To instruct relatives to hide medications secretly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To explain biology and warning signs of relapse, reduce blame/high expressed emotion, strengthen medication adherence, and counter harmful stigma or chaining practices",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To isolate the patient permanently from society",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To replace all follow-up clinic appointments",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-221": [
+    {
+      "text": "Under Ghana's 2025 national cardiovascular guideline, at what clinic blood pressure threshold is adult hypertension defined, and what is the general treatment target for uncomplicated hypertension?",
+      "rationale": "Ghana's 2025 guideline (aligned broadly with WHO) defines adult hypertension at SBP ≥140 and/or DBP ≥90 mmHg and targets <140/90 mmHg in uncomplicated patients (lower targets may apply in selected high-risk groups).",
+      "choices": [
+        {
+          "text": "≥160/100 mmHg; target <150/95 mmHg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "≥140/90 mmHg; general target <140/90 mmHg",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "≥110/70 mmHg; target <100/60 mmHg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "≥180/120 mmHg; target <160/100 mmHg",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which measurement error MOST commonly causes a falsely HIGH clinic blood pressure reading during OPD triage?",
+      "rationale": "An undersized cuff, hanging arm, crossed legs, caffeine/smoking within 30 minutes, talking, or no rest artificially inflates systolic BP — risking unnecessary lifelong medication.",
+      "choices": [
+        {
+          "text": "Resting quietly for 5 minutes with back supported",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using a cuff that is too small on an unsupported arm while the patient talks with a full bladder",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Taking 3 readings 1–2 minutes apart and averaging the last two",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding caffeine for 30 minutes prior",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 62-year-old man arrives with BP 204/126 mmHg PLUS acute chest pain, pulmonary oedema, and confusion. How is this classified and managed?",
+      "rationale": "BP >180/120 mmHg WITH acute target-organ damage (MI, stroke, aortic dissection, pulmonary oedema, AKI, eclampsia) requires immediate inpatient parenteral titration and stabilization — NOT abrupt unsupervised drops.",
+      "choices": [
+        {
+          "text": "Asymptomatic elevated BP — discharge on oral diet tips",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypertensive emergency (BP >180/120 mmHg with acute target-organ injury) — admit for monitored controlled IV BP lowering and urgent organ evaluation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "White-coat hypertension — recheck next year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low-normal variant",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which red-flag feature in an acute asthma exacerbation signals imminent respiratory arrest ('life-threatening asthma')?",
+      "rationale": "Silent chest occurs when airflow drops so drastically that wheezing stops — an ominous sign of extreme bronchospasm and fatigue requiring immediate oxygen, continuous bronchodilators, systemic steroids, IV magnesium/escalation, and airway readiness.",
+      "choices": [
+        {
+          "text": "Loud expiratory wheeze with normal speech",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A 'silent chest' (minimal air movement/wheeze), inability to speak in words, drowsiness/cyanosis, or falling SpO2 <92%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mild cough after jogging yesterday",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Heart rate 76/min with SpO2 99%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should non-steroidal anti-inflammatory drugs (NSAIDs like diclofenac or ibuprofen) generally be avoided in patients with decompensated heart failure, CKD, and active peptic ulcer disease?",
+      "rationale": "NSAIDs worsen fluid overload, blunt ACEi/diuretic efficacy, precipitate acute kidney injury, and carry high risk of severe upper GI haemorrhage.",
+      "choices": [
+        {
+          "text": "NSAIDs permanently lower blood glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They inhibit renal prostaglandins (causing sodium/water retention, worsening HF and AKI) and suppress gastric mucosal protection (triggering ulcer bleeding)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "NSAIDs cause instant asthma cure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They sterilize the urinary tract",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 40-year-old man arrives vomiting dark coffee-ground blood with melaena, pulse 122/min, and BP 88/58 mmHg. What is the FIRST priority?",
+      "rationale": "Haemodynamic stabilization always precedes diagnostic imaging in acute upper GI bleeding. Restoring circulating volume, typing blood, and initiating IV PPI protect end-organ perfusion.",
+      "choices": [
+        {
+          "text": "Send him home on oral antacids for 1 week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Resuscitate ABC first: two large-bore IV cannulae, isotonic crystalloid/blood-group-and-crossmatch, IV PPI, monitor vitals/urine output, and arrange urgent endoscopic/surgical escalation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Insert an oral aspirin tablet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Schedule elective outpatient X-ray in 2 months",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which oral regimen represents standard first-line eradication therapy for confirmed *Helicobacter pylori*-associated peptic ulcer disease (in low clarithromycin-resistance settings)?",
+      "rationale": "Suppressing acid with a PPI allows dual antibiotics to eradicate H. pylori reliably, preventing ulcer recurrence and lowering gastric cancer risk. Verify penicillin allergies and local resistance patterns.",
+      "choices": [
+        {
+          "text": "Paracetamol alone for 3 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triple therapy: Proton Pump Inhibitor (e.g., omeprazole) + two antibiotics (e.g., amoxicillin + clarithromycin or metronidazole) for 10–14 days",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Single-dose oral antacid syrup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV furosemide",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient with decompensated Hepatitis B cirrhosis presents with flapping hands (asterixis), reversed sleep-wake cycle, and drowsiness (hepatic encephalopathy). Which medication lowers gut-derived ammonia absorption?",
+      "rationale": "Lactulose acidifies the colon, converting absorbable ammonia (NH3) into non-absorbable ammonium (NH4+) and clearing nitrogenous load via osmotic bowel movements. Sedatives worsen encephalopathy.",
+      "choices": [
+        {
+          "text": "Oral lactulose titrated to 2–3 soft bowel movements per day (plus treating triggers like infection, constipation, or GI bleed)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose oral benzodiazepines",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Diclofenac injection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double-dose codeine syrup",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which serologic pattern distinguishes ACUTE Hepatitis B infection from chronic infection or vaccine-induced immunity?",
+      "rationale": "IgM anti-HBc marks recent/acute infection (usually within ~6 months). Isolated anti-HBs indicates vaccine immunity; resolved past infection shows anti-HBs + IgG anti-HBc.",
+      "choices": [
+        {
+          "text": "Isolated positive anti-HBs with negative HBsAg and anti-HBc",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Positive HBsAg AND positive IgM anti-HBc",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Negative HBsAg, positive IgG anti-HBc, positive anti-HBs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated positive anti-HCV",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does an irregular irregularly timed pulse without P-waves on ECG (atrial fibrillation) carry a major risk of disabling ischaemic stroke?",
+      "rationale": "Thromboembolic stroke risk is assessed clinically (e.g., CHA2DS2-VASc score) to decide appropriate long-term anticoagulation alongside rate or rhythm control.",
+      "choices": [
+        {
+          "text": "The ventricles stop beating for 10 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stasis of blood inside the poorly contracting left atrial appendage promotes thrombus formation that can embolize to cerebral arteries",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Atrial fibrillation raises red cell size to 150 fL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It dissolves cerebral artery walls",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

@@ -218,9 +218,9 @@ class CourseDetailView(generics.RetrieveAPIView):
         if user.is_superuser:
             qs = Course.objects.filter(is_published=True)
         elif getattr(user, "is_allied_health", False):
+            mapped_ids = _allied_mapped_course_ids(user)
             qs = Course.objects.filter(
-                level=user.level,
-                program=user.program,
+                Q(level=user.level, program=user.program) | Q(id__in=mapped_ids),
                 is_published=True,
             ).exclude(category="N&MC Focus")
         else:
