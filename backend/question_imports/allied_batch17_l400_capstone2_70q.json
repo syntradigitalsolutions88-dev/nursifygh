@@ -1,0 +1,1836 @@
+{
+  "HIM-413": [
+    {
+      "text": "In health economics, what does 'opportunity cost' mean when a district health budget spends GHS 80,000 on one specific intervention?",
+      "rationale": "Scarcity forces trade-offs — recognizing opportunity cost helps managers compare what is gained against what is given up.",
+      "choices": [
+        {
+          "text": "The value of the next-best alternative health benefit or service forgone because those same GHS 80,000 resources are now committed elsewhere",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Zero cost because donor funds are infinite",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The literal printing cost of a receipt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total hospital building square footage",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In cost-effectiveness analysis, what does an Incremental Cost-Effectiveness Ratio (`ICER`) compare between a new intervention and standard care?",
+      "rationale": "ICERs help health planners judge whether extra spending buys meaningful extra health gain within budget limits.",
+      "choices": [
+        {
+          "text": "Average length of nurse shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total patient weight divided by age",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`ICER = (Cost_new - Cost_comparator) / (Effect_new - Effect_comparator)` — showing extra cost per additional health unit gained (such as per DALY averted or QALY gained)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Number of hospital beds multiplied by 100",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do high out-of-pocket (`OOP`) health payments push vulnerable households toward 'catastrophic health expenditure' and poverty?",
+      "rationale": "Prepayment and risk-pooling schemes like Ghana's NHIS aim to buffer families against unpredictable healthcare bills.",
+      "choices": [
+        {
+          "text": "OOP payments always make families wealthier",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Health shocks never affect household savings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Catastrophic spending only happens inside banks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "When families must pay large lump sums directly at care points (e.g., for medicines, labs, scans, or private care), medical bills can consume a huge share of household income/savings and force asset sales or skipping care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do provider payment incentives differ between `Fee-for-Service` (`FFS`) and `Capitation` / `Case-based / G-DRG` payment models?",
+      "rationale": "Smart health financing blends payment mechanisms and quality monitoring so providers stay both efficient and thorough.",
+      "choices": [
+        {
+          "text": "`FFS` pays per individual item/service (which can incentivize volume/over-servicing); `Capitation` pays a fixed per-enrollee amount over time (shifting focus toward preventive/primary care and cost control, though risking under-service if unmonitored); case-based rates pay a set tariff per diagnosis/episode",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "All payment models produce identical provider incentives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capitation pays higher fees for every extra unnecessary scan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "FFS pays zero money for consultations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When auditing `NHIS` claims rejection patterns at a hospital, which analytical finding points toward a documentation/coding workflow fix rather than a clinical error alone?",
+      "rationale": "Tracking rejection reasons by ward, code, and error category turns claims analytics into real revenue recovery.",
+      "choices": [
+        {
+          "text": "High rejection rates concentrated in specific diagnosis-treatment pairs or missing clinical notes/codes on a particular ward that drop sharply once coders and clinicians align documentation templates",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rejections happening randomly without ever inspecting charts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring audit logs completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming every claim rejection is unfixable",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a `DALY` (`Disability-Adjusted Life Year`) combine in measuring population disease burden?",
+      "rationale": "DALYs capture both fatal and non-fatal chronic disability burdens on a single comparable public-health scale.",
+      "choices": [
+        {
+          "text": "Daily hospital laundry loads",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Annual district rainfall in millimetres",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Years of Life Lost (`YLL`) due to premature mortality PLUS Years Lived with Disability (`YLD`), weighted for severity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Number of medical textbooks sold",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must health economists examine 'budget impact' alongside 'cost-effectiveness' before adopting a new diagnostic or drug?",
+      "rationale": "Decision-makers need both value-for-money (`cost-effectiveness`) and short-term cash feasibility (`budget impact`).",
+      "choices": [
+        {
+          "text": "Costs disappear when budgets are ignored",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Affordable programs never require budget checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An intervention can be cost-effective per QALY yet still unaffordable all at once across an entire national/district budget — budget impact shows real cash affordability over 1–5 years",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Budget impact and cost-effectiveness are identical formulas",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'moral hazard' in health insurance economics?",
+      "rationale": "Good benefit design, triage gatekeeping, and clinical guidelines support appropriate care without punishing genuine need.",
+      "choices": [
+        {
+          "text": "Patients paying cash at every kiosk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The tendency for insured individuals or providers to use more (sometimes marginally less essential) health care or take slightly lower precautions when price at the point of care is lowered/covered by insurance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital roofs leaking during rain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Insurance companies refusing every single legitimate claim",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'equity' (who benefits and who pays across income groups/regions) an essential companion to 'efficiency' in health economics?",
+      "rationale": "Progressive financing and pro-poor primary care protect equity while keeping spending disciplined.",
+      "choices": [
+        {
+          "text": "Rich households always face higher barriers than poor ones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Equity is irrelevant to public budgets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Efficiency automatically guarantees equal access for everyone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A policy can be technically efficient on average while leaving poor or rural households paying a heavier share or getting worse access — health systems value fairness alongside efficiency",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When comparing two health programmes over a multi-year horizon, why do economists apply 'discounting' to future costs and future health benefits?",
+      "rationale": "State the discount rate clearly and test sensitivity across alternative rates in economic evaluations.",
+      "choices": [
+        {
+          "text": "Discount rates always equal 90%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discounting means lying about future expenses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Future years have zero relevance in health planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "People generally value resources/benefits sooner rather than later ('time preference') and capital has alternative uses — discounting converts future costs and health effects to present values consistently",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-414": [
+    {
+      "text": "In planning a field epidemiology research proposal, what is the first step after identifying a public health problem?",
+      "rationale": "Clear objectives anchor every downstream choice: study design, sample size, instruments, and analysis plan.",
+      "choices": [
+        {
+          "text": "Conducting a focused literature and surveillance review to clarify what is already known, identify knowledge gaps, and frame a clear, answerable `FINER` / `PEO` or `PICOT` research question and specific objectives",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inventing expected results in advance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping ethical review to save two weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing 2,000 surveys before defining variables",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When should a student researcher choose a `Case-Control` design rather than a `Cohort` study for a dissertation or field investigation?",
+      "rationale": "Case-control studies are efficient in time and cost for rare outcomes, though they require careful control selection to avoid selection and recall bias.",
+      "choices": [
+        {
+          "text": "When you want to calculate direct incidence rates without external prevalence data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "When the disease affects 95% of everyone daily and takes 2 minutes to appear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "When studying a RARE disease/outcome or an outcome with a long latency period (where following a cohort forward would take years or require massive numbers), starting instead with identified cases and controls and looking back at prior exposures",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "When you never need a comparison group",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a research proposal describe 'control selection' carefully in a case-control study?",
+      "rationale": "Poorly chosen controls distort exposure distributions and produce biased Odds Ratios.",
+      "choices": [
+        {
+          "text": "Picking only exposed friends as controls guarantees zero bias",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Controls should come from the same source population that produced the cases (independent of exposure status) so exposure odds in controls reflect the true source population fairly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Anyone walking past on the street works regardless of source base",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Controls never affect odds ratios",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of 'pre-testing / piloting' a structured questionnaire or data-collection tool in the field before full data collection?",
+      "rationale": "A brief pilot catches ambiguous phrasing and clunky response categories before hundreds of interviews are lost.",
+      "choices": [
+        {
+          "text": "Skipping statistical analysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Collecting full final thesis data from your roommate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Testing clarity, wording, skip logic, cultural appropriateness, interview duration, and completeness on a small sample so confusing questions or coding traps get fixed early",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proving nobody ever misunderstands any question",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a field epidemiology proposal specify how 'selection bias' and 'information/recall bias' will be minimized?",
+      "rationale": "Thoughtful design and standardized measurement beat trying to rescue a flawed study during analysis.",
+      "choices": [
+        {
+          "text": "Sample size automatically cures all bias",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unchecked bias can distort associations or prevalence estimates in ways larger sample sizes alone cannot fix — systematic recruitment, clear definitions, calibrated instruments, and objective records strengthen validity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Methods sections don't need bias controls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bias only happens in laboratory microscopes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In an epidemiology proposal involving human participants, what must `Informed Consent` clearly communicate before someone agrees to join?",
+      "rationale": "Ethical approval plus genuine voluntary informed consent protects participants and upholds research integrity.",
+      "choices": [
+        {
+          "text": "A complex legal paragraph in an unfamiliar language with zero explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "That refusing participation will block clinic treatment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Study purpose, what participation involves, potential risks/discomforts and benefits, voluntary nature and freedom to withdraw anytime without penalty, confidentiality protections, and investigator contact details",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "That answers will be posted publicly with names",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'Conceptual Framework' help in a research proposal?",
+      "rationale": "A clear conceptual framework keeps data collection focused on variables that actually answer your research questions.",
+      "choices": [
+        {
+          "text": "It lists software keyboard shortcuts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It proves causality without data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It maps hypothesized relationships among independent/exposure variables, potential confounders/mediators, and outcome variables — guiding variable selection, questionnaire items, and analysis models",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces all tables and references",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a research proposal include a realistic `Gantt chart / Workplan` and `Itemized Budget`?",
+      "rationale": "Building buffer time for ethics approval, travel, and data cleaning keeps proposals realistic and achievable.",
+      "choices": [
+        {
+          "text": "Ethics review always finishes in 10 seconds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Timelines never slip during fieldwork",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Budgets are purely fictional numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reviewers and students need to verify that ethics approval, pilot testing, fieldwork, data entry/cleaning, analysis, and write-up fit realistically within available time and funds",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When planning secondary analysis of routine hospital or `DHIMS2` records, what data limitation should the proposal highlight?",
+      "rationale": "Documenting completeness and data-cleaning rules makes secondary health-data research credible and rigorous.",
+      "choices": [
+        {
+          "text": "Routine facility registers are always 100% error-free",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secondary data never need ethics/permission review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine records may contain missing entries, inconsistent diagnostic coding, variable completeness across shifts/facilities, or unmeasured confounders — requiring careful data-quality assessment and transparent reporting",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Missing fields never affect counts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should the `Significance / Justification` section of a research proposal establish?",
+      "rationale": "A crisp justification convinces supervisors and ethics/review panels that the study is worth doing.",
+      "choices": [
+        {
+          "text": "Why this specific study matters right now — linking the knowledge/practice gap to concrete benefits for patients, programme managers, policy, or future research",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Repeating the exact title five times",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Apologizing for writing the proposal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Listing every textbook ever published",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-422": [
+    {
+      "text": "What do 'Social Determinants of Health' (`SDOH`) refer to in public health and health promotion?",
+      "rationale": "Clinical care alone cannot overcome unsafe housing, poverty, or food insecurity — addressing SDOH tackles root causes of ill health.",
+      "choices": [
+        {
+          "text": "Genetic mutations caused by reading textbooks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The non-medical conditions in which people are born, grow, live, work, and age — including income/poverty, education, housing, food access, clean water/sanitation, transport, social support, and structural/gender norms — that shape health inequities",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only inherited single-gene disorders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital paint colours alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'gender' differ from biological 'sex' in health and equity analysis?",
+      "rationale": "Gender norms can limit women's financial autonomy or decision-making power over care, while discouraging men from early preventive/mental care.",
+      "choices": [
+        {
+          "text": "Sex is purely a social opinion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both words mean identical things in every context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sex generally refers to biological/anatomical characteristics; Gender refers to socially constructed roles, behaviours, norms, power relations, and expectations associated with men, women, and gender identities that vary across cultures and times",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Gender never influences health-seeking or resource control",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'intersectionality' in health equity research and programme design?",
+      "rationale": "For example, a young rural woman with a disability faces compounded mobility, communication, and financial hurdles that single-axis programmes miss.",
+      "choices": [
+        {
+          "text": "Drawing two roads intersecting on a map",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measuring height and weight once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognizing how overlapping social identities and axes of advantage/disadvantage — such as gender, poverty/rural residence, age/adolescence, disability, or migration status — interact to shape unique health experiences and barriers rather than adding up in isolation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating every person identically while ignoring barriers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can 'gender-blind' health programmes unintentionally widen health inequities?",
+      "rationale": "Gender-responsive and equity-focused design actively removes barriers and empowers fair participation.",
+      "choices": [
+        {
+          "text": "Every service is automatically accessible to all",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blindness improves diagnostic vision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming everyone has equal time, money, mobility, decision-making power, or safety overlooks real power and access barriers — leaving disadvantaged groups behind even when services exist on paper",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Gender roles never affect household spending",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which barrier commonly restricts healthcare access for persons with disabilities in low-resource settings?",
+      "rationale": "Universal design and inclusive service delivery make clinics welcoming and usable for everyone.",
+      "choices": [
+        {
+          "text": "Free accessible transport",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Physical/architectural barriers (steps without ramps, narrow doorways, inaccessible exam tables/toilets), transport costs, communication barriers (lack of sign language/plain formats), and stigma/attitudinal bias",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive wheelchair ramps everywhere",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Too many sign-language interpreters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'women's and girls' education' strongly correlate with better family and child health outcomes?",
+      "rationale": "Investing in girls' education and safe schooling yields broad intergenerational health gains.",
+      "choices": [
+        {
+          "text": "Higher educational attainment expands health literacy, autonomy, income/livelihood options, delayed/planned childbearing, and timely use of preventive and clinical care for mothers and children",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Schooling prevents handwashing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Literacy has zero link to health",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Education lowers household knowledge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In community health promotion, why is engaging men and boys constructively alongside women important for maternal, newborn, and reproductive health?",
+      "rationale": "Collaborative engagement builds supportive families while respecting women's agency and rights.",
+      "choices": [
+        {
+          "text": "Household budgets are always split equally without discussion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Men never live inside households",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excluding men speeds up community trust",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Partners, fathers, and male household/community leaders often influence transport decisions, household budgets, clinic accompaniment, and social norms — constructive engagement supports shared responsibility while preserving women's autonomy",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'structural determinant' of health inequity compared with an immediate behavioural tip?",
+      "rationale": "Upstream policy and environmental improvements create durable health gains across whole populations.",
+      "choices": [
+        {
+          "text": "Telling someone to 'just eat organic avocados' without addressing income or food availability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Washing a stethoscope",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking pulse rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Upstream societal/policy/economic/environmental structures (such as poverty, education access, road/water infrastructure, discrimination, and health financing) that shape daily living conditions and choices",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should health equity indicators be tracked over time during programme implementation?",
+      "rationale": "What gets measured and disaggregated gets managed intentionally.",
+      "choices": [
+        {
+          "text": "To verify whether benefits reach the most underserved groups as intended rather than being captured disproportionately by better-off urban residents",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Because equity numbers never change",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To prove inequities are imaginary",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To hide gaps from stakeholders",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can a health promotion team apply an 'equity lens' when siting a new outreach clinic or mobile screening session?",
+      "rationale": "Bringing care closer to high-need communities reduces delay and improves early detection.",
+      "choices": [
+        {
+          "text": "Schedule sessions only when target workers are unavailable",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore distance and transport costs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Map underserved/remote settlements, seasonal travel barriers, work/market schedules, and vulnerable subgroups first so services reach those with greatest need and fewest options",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Place outreach strictly next door to an existing well-staffed hospital at 2:00 AM",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-411": [
+    {
+      "text": "When should `Enteral Nutrition` (`EN`, via oral or tube feeding into a functioning GI tract) be preferred over `Parenteral Nutrition` (`PN`, intravenous feeding)?",
+      "rationale": "The classic clinical rule: 'if the gut works, use it' — reserving parenteral nutrition for non-functional, obstructed, ischaemic, or inaccessible guts.",
+      "choices": [
+        {
+          "text": "`PN` contains zero calories or nutrients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whenever the patient has a functioning, accessible gastrointestinal tract — `EN` is preferred because it is safer, more physiological, preserves gut mucosal integrity/barrier function, lowers infectious/catheter complications, and costs less",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "`EN` is strictly forbidden in all hospitalized patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`PN` should always be chosen first even when the gut works normally",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is `Refeeding Syndrome`, and which three electrolyte/vitamin shifts are classic hallmarks when restarting nutrition in severely malnourished or prolonged-fasting patients?",
+      "rationale": "Identify high-risk patients early, give thiamine BEFORE/with initial feeding, correct/monitor electrolytes closely, and advance calories gradually.",
+      "choices": [
+        {
+          "text": "Excessive vitamin C causing green sweat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal electrolytes across every organ",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A potentially fatal metabolic/electrolyte shift upon reintroducing carbohydrate/nutrition (insulin surge drives electrolytes intracellularly and consumes thiamine) — classically causing dangerous HYPOPHOSPHATAEMIA, HYPOKALAEMIA, and HYPOMAGNESAEMIA (plus thiamine deficiency)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hyperphosphataemia with giant weight gain in 10 minutes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `thiamine` (`Vitamin B1`) critical to administer early before or alongside glucose/feeding in patients at risk of refeeding syndrome or chronic alcohol use?",
+      "rationale": "Never load high carbohydrate calories into a thiamine-depleted patient without thiamine coverage.",
+      "choices": [
+        {
+          "text": "Thiamine is only a colouring dye",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thiamine is a vital cofactor for carbohydrate metabolism (pyruvate dehydrogenase, alpha-ketoglutarate dehydrogenase, transketolase) — refeeding without thiamine can precipitate acute Wernicke encephalopathy or lactic acidosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Thiamine replaces potassium inside kidneys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thiamine stops all muscle movement",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In critically ill / `ICU` patients, why do clinicians avoid aggressive overfeeding with huge calories during the very early acute phase?",
+      "rationale": "Titrate energy and protein thoughtfully across acute vs. recovery phases under clinical and biochemical monitoring.",
+      "choices": [
+        {
+          "text": "Overfeeding cures sepsis in 5 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Early critical illness involves metabolic stress, insulin resistance, and endogenous substrate mobilization — early overfeeding can worsen hyperglycaemia, hepatic steatosis/CO2 load, and clinical outcomes, so gradual target advancement is preferred",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Starving ICU patients for 3 weeks is always best",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ICU patients never need protein or energy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "For a stroke or neurological patient with `oropharyngeal dysphagia` (swallowing difficulty and aspiration risk), what role does texture/fluid modification play?",
+      "rationale": "Position upright during and after feeding, minimize distractions, and coordinate with dysphagia/clinical care plans.",
+      "choices": [
+        {
+          "text": "Adjusting food texture and liquid thickness (as recommended by speech/swallowing and clinical assessment) helps reduce choking and aspiration pneumonia while maintaining safe hydration and nutrition",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Serving hard dry biscuits to someone who aspirates liquids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing thin water rapidly into a choking/coughing patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring coughing or wet voice during meals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before starting or advancing nasogastric (`NG`) tube feeding, which safety checks help reduce aspiration and feeding complications?",
+      "rationale": "Safe positioning and hygienic formula handling protect vulnerable patients from aspiration and GI infection.",
+      "choices": [
+        {
+          "text": "Feeding flat on the back with the head dangling down",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving unlabelled formula hanging for 48 hours in heat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verify tube placement per facility protocol, keep head-of-bed elevated (typically >=30–45° unless contraindicated), check tolerance/abdominal distension/residuals per protocol, and maintain clean formula/tube care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing clogged tubes with sharp metal wire",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must clinical nutritionists monitor `blood glucose` closely in hospitalized/ICU patients receiving enteral or parenteral nutrition?",
+      "rationale": "Coordinate insulin dosing tightly with feed changes so stopping a tube feed does not cause unexpected hypoglycaemia.",
+      "choices": [
+        {
+          "text": "Insulin is only needed in outpatient clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tube feeds contain zero carbohydrate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stress hormones, corticosteroids, sepsis, or concentrated dextrose feeds can trigger clinically significant hyperglycaemia (or hypoglycaemia if insulin/feeds are interrupted abruptly), increasing infection and morbidity risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Glucose levels never change during illness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `albumin` alone have as a limitation when used as a standalone marker of nutritional status in acutely ill hospital patients?",
+      "rationale": "Combine nutrition-focused physical exam, weight/MUAC/intake history, functional status, and broader clinical context rather than relying on albumin alone.",
+      "choices": [
+        {
+          "text": "Albumin never changes during sepsis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum albumin has a long half-life (~20 days) and drops rapidly during inflammation/infection/trauma/fluid shifts due to negative acute-phase response and capillary leak — making it a poor marker of acute nutrition change on its own",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Albumin is a red blood cell",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Albumin measures exact daily calorie intake to 0.1 kcal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When transitioning a patient off `Parenteral Nutrition` (`PN`) as gut function recovers, why should `PN` be tapered gradually as enteral/oral intake increases?",
+      "rationale": "Coordinate overlap and tapering carefully with blood-glucose checks and dietetic/medical orders.",
+      "choices": [
+        {
+          "text": "Abruptly stopping high-dextrose parenteral nutrition without tapering or matching enteral/oral intake can trigger rebound hypoglycaemia, while tapering smoothly ensures total nutrient needs stay covered",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stopping PN abruptly always doubles blood pressure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tapering wastes sterile bags",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gut recovery never allows oral feeding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `electrolyte and fluid balance` monitoring daily essential during intensive clinical nutrition support?",
+      "rationale": "Prompt daily clinical and lab review catches dangerous imbalances early.",
+      "choices": [
+        {
+          "text": "Fluid balance only matters in marathon runners",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Electrolytes stay completely frozen in hospitalized patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fluid shifts, diuretics, losses from vomiting/diarrhoea/fistulae/drains, and refeeding shifts rapidly alter sodium, potassium, phosphate, magnesium, and volume status",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Potassium never affects heart rhythm",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-322": [
+    {
+      "text": "Which histochemical special stain is classic for demonstrating `GLYCOGEN`, fungal walls, and basement membranes (`PAS` — Periodic Acid-Schiff), and how do you confirm glycogen specifically?",
+      "rationale": "`PAS` with vs. without diastase is a staple diagnostic pairing in liver, muscle, kidney, and mycology pathology.",
+      "choices": [
+        {
+          "text": "Diastase stains nuclei bright blue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`PAS` turns bone green and disappears in water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`PAS` stains magenta/red; running a parallel section pre-digested with `diastase` (`PAS-D`) removes glycogen — if magenta staining disappears after diastase while mucin/fungal walls stay positive, the material was glycogen",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "PAS is only used on urine dipsticks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which special stain highlights `COLLAGEN` fibres (commonly blue or green depending on method) in evaluating tissue fibrosis (such as liver cirrhosis or cardiac/renal fibrosis)?",
+      "rationale": "Trichrome stains help distinguish dense collagenous scar tissue from smooth muscle and red blood cells.",
+      "choices": [
+        {
+          "text": "Wright-Giemsa blood stain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gram stain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Masson's Trichrome` stain",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ziehl-Neelsen stain alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which special stain is classic for detecting `AMYLOID` deposits (showing apple-green birefringence under polarized light)?",
+      "rationale": "Examine Congo Red sections under cross-polarized light with proper positive control tissue to confirm characteristic apple-green birefringence.",
+      "choices": [
+        {
+          "text": "Methyl green-pyronin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alcian blue at pH 2.5 alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Congo Red` stain",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sudan black on paraffin wax",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `Perl's Prussian Blue` stain specifically detect in tissue sections?",
+      "rationale": "Always include a known positive control section (e.g., spleen/liver with haemosiderin) to verify reagent sensitivity.",
+      "choices": [
+        {
+          "text": "Bacterial flagella",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calcium carbonate crystals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Amyloid beta fibrils",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ferric iron (`Fe3+`, haemosiderin) — staining it deep Prussian blue (useful in evaluating iron overload / siderophages)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must calcified bone or teeth specimens undergo `decalcification` before routine paraffin microtomy?",
+      "rationale": "Avoid over-decalcifying (which degrades nuclear staining and IHC) — test endpoint carefully and wash thoroughly before processing.",
+      "choices": [
+        {
+          "text": "Decalcification makes bone glow in UV light",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Microtome knives never dull on bone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bone dissolves into liquid without acid/chelators",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calcium salts make bone rock-hard, damaging microtome blades and tearing/shattering tissue sections — decalcifying agents remove calcium while preserving cellular detail",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In `Immunohistochemistry` (`IHC`), why is `Antigen Retrieval` (heat-induced epitope retrieval or enzymatic digestion) often required on formalin-fixed paraffin-embedded (`FFPE`) tissue?",
+      "rationale": "Matching pH/buffer conditions and validating protocols keeps IHC staining crisp and reproducible.",
+      "choices": [
+        {
+          "text": "Formaldehyde creates methylene cross-links between proteins that can mask target epitopes — antigen retrieval unmasks epitopes so primary antibodies can bind accurately",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "IHC never uses antibodies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Formalin destroys every protein permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antigen retrieval removes all cells from the glass slide",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In an `IHC` run, what does a `Negative Reagent Control` (omitting primary antibody or using isotype control on a test section) verify?",
+      "rationale": "Always pair negative controls with positive tissue controls on every IHC batch.",
+      "choices": [
+        {
+          "text": "Whether the patient has anaemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whether the tissue was fixed in alcohol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whether observed staining is truly specific to the primary antibody rather than non-specific background binding of detection reagents, endogenous peroxidase/biotin, or Fc binding",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Whether the microscope has 4 objectives",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which special stain highlights `RETICULIN` (Type III collagen) fibres forming delicate architectural networks in liver and bone marrow?",
+      "rationale": "Reticulin stains help evaluate hepatocyte plate thickness and bone marrow reticulin fibrosis.",
+      "choices": [
+        {
+          "text": "`Reticulin` silver impregnation stain",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Papanicolaou stain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "H&E alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oil Red O on formalin-fixed processed wax",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `Oil Red O` or `Sudan` lipid staining typically performed on frozen/cryostat sections rather than standard xylene-cleared paraffin sections?",
+      "rationale": "Preserve lipids in unfixed/frozen material (or special lipid-preserving methods) when fat demonstration is needed.",
+      "choices": [
+        {
+          "text": "Lipids turn into solid glass in paraffin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Xylene and alcohol processing solvents dissolve and extract neutral lipids/fats — leaving empty spaces ('fat vacuoles') in standard paraffin sections",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Xylene makes fat glow bright pink",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Frozen sections cannot hold dye",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the single most important quality habit when interpreting any histochemical or `IHC` special stain?",
+      "rationale": "Morphology + controls + special stain/IHC together drive accurate pathology.",
+      "choices": [
+        {
+          "text": "Reading special stains in a dark hallway",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guessing diagnosis from stain colour alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring failed control slides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Evaluating staining alongside the companion `H&E` section and verified positive/negative controls — never interpreting a special stain in isolation from tissue morphology and controls",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-422": [
+    {
+      "text": "What is a key advantage of well-designed `Tele-Mental Health` (phone/audio or video counselling/psychiatry) in reaching underserved or rural communities?",
+      "rationale": "Tailor modality (low-bandwidth phone/audio vs. video) to what the patient can access safely and privately.",
+      "choices": [
+        {
+          "text": "Every rural household already has fiber-optic broadband",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It bridges long travel distances, transport costs, and specialist shortages — allowing timely follow-up, psychoeducation, and support where local specialists are scarce",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Phone calls replace all emergency physical care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tele-health eliminates confidentiality rules completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When conducting a remote tele-mental health session with a patient at risk of self-harm or crisis, which safety step is essential at the start or during the call?",
+      "rationale": "Knowing where the person physically is and having local backup contacts turns remote support into a real safety net.",
+      "choices": [
+        {
+          "text": "Confirm the patient's exact current physical location/address and a trusted local contact/emergency plan upfront so local emergency help can be mobilized if acute risk escalates",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assume location is irrelevant during a crisis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hang up immediately if the patient mentions distress",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Share call details publicly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What privacy/confidentiality risk must be addressed during tele-counselling or tele-psychiatry?",
+      "rationale": "Help the client find a private spot, use earphones when helpful, and clarify limits of confidentiality clearly.",
+      "choices": [
+        {
+          "text": "Others nearby in the room or household overhearing sensitive conversations, unencrypted/shared devices, or lack of a private quiet space for the client",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Privacy never matters over voice calls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speakerphone in a crowded market protects privacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality only applies in brick buildings",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a `24/7 Mental Health Crisis / Mobile Outreach` response aim to provide during an acute psychiatric or psychosocial emergency?",
+      "rationale": "Accessible crisis pathways reduce emergency-room boarding, trauma, and preventable self-harm.",
+      "choices": [
+        {
+          "text": "Leaving suicidal or acutely distressed people alone overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Punitive police arrest for every distress call",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid, compassionate, de-escalating assessment and stabilization — linking people in crisis to safe care, family/community support, and appropriate inpatient/outpatient services without unnecessary delay or stigma",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Requiring 15 forms before speaking to anyone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In developing a collaborative `Safety Plan` with a person experiencing suicidal thoughts, which elements are typically included?",
+      "rationale": "Structured safety planning gives actionable steps to follow step-by-step when distress spikes.",
+      "choices": [
+        {
+          "text": "A one-word promise 'I'll try' with zero concrete steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring lethal means completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Personal warning signs/triggers, internal coping strategies, social/family contacts or places for distraction, trusted friends/family/clinicians to reach for help, and making the environment safer (reducing access to lethal means)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Publicly shaming the person",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should community crisis teams coordinate closely with `primary health care`, `families`, and `community leaders`?",
+      "rationale": "Strong local partnerships turn isolated emergencies into supported recovery journeys.",
+      "choices": [
+        {
+          "text": "Crises unfold inside real families and communities — coordinated local support helps spot early warning signs, de-escalate safely, and sustain recovery after acute stabilization",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Families never notice early behavioural changes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Crisis teams work better in total isolation from everyone else",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary clinics have zero role in mental health",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a clinician adapt tele-mental health when a client has limited data/internet or low literacy?",
+      "rationale": "Accessible low-tech communication reaches people who would otherwise be excluded.",
+      "choices": [
+        {
+          "text": "End care immediately if video buffers once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speak in technical diagnostic acronyms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Use simple voice/audio check-ins, plain jargon-free language, clear verbal summaries/teach-back, and accessible scheduling rather than relying on complex apps or dense text messages",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Insist on heavy HD video and 20-page PDFs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When should a tele-mental health provider refer or escalate a client to `in-person / emergency care`?",
+      "rationale": "Knowing when remote care is enough versus when in-person/emergency escalation is needed keeps patients safe.",
+      "choices": [
+        {
+          "text": "Never — remote care handles every medical emergency alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only after 5 years of phone calls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whenever a client asks a polite question",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "When acute self-harm/suicide risk, severe psychosis/agitation, medical emergency/withdrawal/toxicity, or need for physical exam/inpatient safety exceeds what remote care can manage safely",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `cultural responsiveness` still vital during remote or tele-mental health consultations?",
+      "rationale": "Ask respectfully about how the client understands their distress and what support fits their life.",
+      "choices": [
+        {
+          "text": "Assumptions always beat asking respectfully",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Culture disappears over a telephone wire",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Remote care ignores family context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": " idioms of distress, family dynamics, stigma, and spiritual beliefs shape how symptoms are expressed and what solutions feel realistic — even across a screen or phone line",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What quality/monitoring check helps a tele-mental health service stay safe and effective over time?",
+      "rationale": "Routine M&E and supervision keep remote services safe, equitable, and responsive.",
+      "choices": [
+        {
+          "text": "Never checking whether calls helped or whether follow-ups happened",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracking access/reach, missed/completed follow-ups, safety-incident escalations, client satisfaction/feedback, and clinical supervision quality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding adverse events",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counting only total call minutes without safety review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-424": [
+    {
+      "text": "Before running final statistical or qualitative analysis on dissertation data, which `data cleaning` step protects result integrity?",
+      "rationale": "Keep a clean raw dataset untouched, run reproducible cleaning/analysis scripts or documented steps, and report missingness honestly.",
+      "choices": [
+        {
+          "text": "Never looking at data distributions or missingness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting rows arbitrarily until p < 0.05",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overwriting raw backups with edited files without a log",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking for duplicate records, impossible/out-of-range values, inconsistent units or coding, and missing-data patterns — documenting every cleaning rule transparently rather than silently altering raw data",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the `Results` chapter of a research dissertation, what belongs in `Results` versus `Discussion`?",
+      "rationale": "Keeping `Results` objective and `Discussion` analytical gives examiners a clean, logical read.",
+      "choices": [
+        {
+          "text": "Skipping tables and exact numbers completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Results` objectively presents study findings (participant flow/demographics, tables/figures, exact statistics or themes) without speculation; `Discussion` interprets what findings mean, compares with prior literature, notes limitations, and states implications/recommendations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Putting personal opinions in `Results` and hiding numbers in `Discussion`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copy-pasting the `Discussion` identically into `Results`",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a dissertation include a candid `Limitations` section?",
+      "rationale": "Pair every limitation with how it might affect interpretation and how future research can improve.",
+      "choices": [
+        {
+          "text": "Limitations mean the entire project was worthless",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pretending your study has zero flaws convinces everyone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every study has real constraints (e.g., cross-sectional design, single-facility sample, recall/reporting bias, missing records, sample size) — acknowledging them candidly shows scientific maturity and prevents overclaiming",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Examiners never ask about limitations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should `Conclusions` and `Recommendations` in a dissertation align with the actual study findings?",
+      "rationale": "Grounded conclusions and targeted recommendations earn high marks at defence.",
+      "choices": [
+        {
+          "text": "Recommending 50 unrelated national laws from one small clinic survey",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing conclusions that contradict your own results table",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Claiming causality from a single cross-sectional correlation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conclusions must flow directly from your actual objectives and findings; Recommendations must be specific, feasible, and tied to identified gaps and named stakeholders — not grand sweeping claims unsupported by your data",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `reference / citation consistency` (matching every in-text citation to an exact, complete reference entry in one chosen style, e.g., APA or Vancouver) essential before submission?",
+      "rationale": "Check every cited source carefully so you never cite an abstract or source you haven't verified.",
+      "choices": [
+        {
+          "text": "Missing citations, mismatched years/authors, or sloppy formatting distract examiners and undermine academic rigor — verify every reference entry against the actual source read",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Formatting never matters in academic grading",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reference lists are optional filler",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Randomly inventing journal page numbers looks scholarly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an `oral dissertation defence`, how should a candidate respond to a tough or critical question from an examiner?",
+      "rationale": "Calm, clear, honest reasoning beats defensiveness or bluffing every time.",
+      "choices": [
+        {
+          "text": "Listen calmly to the full question, pause briefly to organize thoughts, answer directly and honestly based on your data/methods (acknowledging limits or saying clearly if something is beyond your data rather than bluffing), and stay polite and concise",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Read a 10-page speech word-for-word ignoring the question",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Argue defensively or interrupt the examiner mid-sentence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Panic and invent fake statistics on the spot",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `academic integrity` require regarding AI tools, paraphrasing, and prior literature in a dissertation?",
+      "rationale": "Fabricated data or fake citations are severe academic misconduct — honest work and accurate citations protect your degree and reputation.",
+      "choices": [
+        {
+          "text": "Pasting unattributed text from others or unverified sources",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using own clear scholarly prose, citing all sources accurately, following institution/supervisor rules on permissible assistance, and never fabricating data, citations, or results",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fabricating survey responses or fake reference DOIs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding data manipulation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before binding or submitting the final dissertation, why is `proofreading and visual table/figure checking` vital?",
+      "rationale": "Every table and figure should stand clearly on its own with clear title, units, sample size, and footnotes.",
+      "choices": [
+        {
+          "text": "Examiners enjoy hunting through spelling mistakes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proofreading takes 50 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Typos, mislabelled axes/units, mismatched table totals, or broken cross-references weaken readability and credibility — checking numbers, labels, and prose polish makes your work shine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Table titles don't need units or sample sizes (`n`)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes `Recommendations` practical for health managers or clinicians in Ghana?",
+      "rationale": "Actionable recommendations connect research directly to real-world improvement.",
+      "choices": [
+        {
+          "text": "Specifying *who* should do *what*, *where/when*, and *how* — grounded in real resource constraints and study evidence rather than vague wishes like 'government should do better'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Copying generic lines from unrelated topics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing one vague sentence 'More awareness should be created'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring local feasibility completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a candidate prepare effectively for a dissertation defence over the final week?",
+      "rationale": "Knowing your own study inside-out — what you did, why you did it, what you found, and what it means — is the best defence preparation.",
+      "choices": [
+        {
+          "text": "Never re-read your own methodology chapter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arrive with zero notes or data summary",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stay awake for 72 straight hours drinking energy drinks and memorizing nothing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Review core objectives, methods, key numbers/findings, strengths, limitations, and implications; practice crisp 5–10 minute summary delivery; anticipate likely methodology and interpretation questions; and rest well before defence day",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
