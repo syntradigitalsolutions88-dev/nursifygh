@@ -1,0 +1,1836 @@
+{
+  "HIM-411": [
+    {
+      "text": "In survival analysis of cancer or HIV cohorts, what does a Kaplan-Meier survival curve plot over time?",
+      "rationale": "Kaplan-Meier handles variable follow-up durations and right-censoring (patients lost to follow-up or study end before an event) cleanly.",
+      "choices": [
+        {
+          "text": "Exact number of clinic clerks per district",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total annual expenditure on x-ray film",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cumulative proportion of patients remaining event-free (e.g., alive or relapse-free) accounting for right-censored observations at each event time",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mean systolic blood pressure across hospital beds",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statistical test compares two or more Kaplan-Meier survival curves across treatment arms over the full follow-up period?",
+      "rationale": "The log-rank test compares observed vs. expected event counts across time intervals under the null hypothesis of identical survival curves.",
+      "choices": [
+        {
+          "text": "Spearman rank on two colours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "McNemar test on one visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Log-rank test",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Paired t-test on height",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In evaluating a diagnostic screening test against a gold standard, how does SENSITIVITY differ from SPECIFICITY?",
+      "rationale": "High sensitivity rules OUT disease when negative ('SnNout'); high specificity rules IN disease when positive ('SpPin').",
+      "choices": [
+        {
+          "text": "Both equal positive predictive value only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sensitivity applies only to healthy people",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specificity measures test cost in cedis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sensitivity = P(Test+ | Disease+) [true positive rate among diseased]; Specificity = P(Test- | Disease-) [true negative rate among non-diseased]",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do Positive Predictive Value (PPV) and Negative Predictive Value (NPV) shift when a screening test is deployed in a low-prevalence general community versus a high-prevalence referral clinic?",
+      "rationale": "Understanding prevalence effects prevents over-interpreting positive screening tests in low-prevalence populations.",
+      "choices": [
+        {
+          "text": "Prevalence never changes PPV or NPV",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sensitivity changes every time prevalence changes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PPV drops and NPV rises as disease prevalence falls (even when sensitivity and specificity stay constant) because false positives loom larger when true cases are rare",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "PPV always equals 100% in low-prevalence settings",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a Receiver Operating Characteristic (ROC) curve's Area Under the Curve (`AUC`) summarize for a continuous biomarker/risk score?",
+      "rationale": "Higher AUC indicates stronger ranking/discrimination, though calibration and clinical cutoffs still require separate evaluation.",
+      "choices": [
+        {
+          "text": "The model's overall ability to discriminate between event and non-event cases across all classification thresholds (`0.5` = coin flip, `1.0` = perfect discrimination)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mean patient age in years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The exact p-value of a chi-square test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sample size required for a cluster trial",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When calculating sample size for a study, what happens to the required sample size `n` if you cut the tolerable margin of error `e` in HALF while keeping confidence level and variance fixed?",
+      "rationale": "Precision is costly — tightening error margins or increasing statistical power (`1 - beta`) demands substantially larger samples.",
+      "choices": [
+        {
+          "text": "Required sample size `n` increases FOUR-FOLD (`(1/0.5)^2 = 4×`), because `n` varies inversely with the square of margin of error",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Required `n` becomes zero",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Required `n` drops by half",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Required `n` stays unchanged",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'complete-case analysis' (dropping every row with any missing value) risky when data are NOT Missing Completely At Random (MCAR)?",
+      "rationale": "Inspect missingness patterns first and consider multiple imputation or sensitivity analyses when appropriate.",
+      "choices": [
+        {
+          "text": "Complete-case analysis always removes all bias",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Software forbids complete-case analysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dropping incomplete rows can introduce selection bias and shrink statistical power if missingness relates to exposure, outcome, or severity (e.g., sicker patients missing follow-up)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Missing values never affect regression slopes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What common data-visualization distortion happens when a bar chart plotting prevalence or costs starts its vertical axis at `20%` instead of `0%`?",
+      "rationale": "Clear axis scaling and honest visual framing prevent misreading routine health-system comparisons.",
+      "choices": [
+        {
+          "text": "Sample sizes double",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Small visual differences look dramatically exaggerated — always check y-axis baselines and label clearly when truncated axes are used",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bars turn into pie slices automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Negative percentages become impossible",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When comparing two groups with a skewed continuous variable (such as monthly out-of-pocket medical spending or length of stay with a long right tail), which summary pair is more informative than mean ± SD alone?",
+      "rationale": "Extreme high-cost outliers pull the mean upward sharply; median + IQR captures typical experience and dispersion faithfully.",
+      "choices": [
+        {
+          "text": "Median and Interquartile Range (`IQR`, 25th–75th percentiles), optionally alongside mean for cost totals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Range alone (minimum minus maximum only)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Number of decimal places",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mode alone ignoring spread",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a `p`-value of `0.03` mean under a frequentist hypothesis test?",
+      "rationale": "Statistical significance (`p < 0.05`) is NOT identical to clinical or public-health importance — inspect effect sizes and confidence intervals too.",
+      "choices": [
+        {
+          "text": "Assuming the null hypothesis is true (and test assumptions hold), there is a 3% probability of observing a test statistic at least as extreme as the sample data by random chance alone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The study had a 3% sample size",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The clinical effect is guaranteed to be huge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "There is a 97% chance the null hypothesis is true",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-412": [
+    {
+      "text": "What core insight anchors the 'One Health' approach in epidemiological surveillance and outbreak prevention?",
+      "rationale": "Most emerging infectious diseases and many foodborne/antimicrobial threats originate at the human–animal–environment interface.",
+      "choices": [
+        {
+          "text": "Animal pathogens never affect humans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Human health, animal health (domestic livestock and wildlife), and shared ecosystems/environment are deeply interconnected — requiring joint cross-sector surveillance and action",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only veterinarians track infectious diseases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Environmental sanitation has zero link to zoonoses",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Polymerase Chain Reaction (`PCR` / `RT-PCR`) differ fundamentally from serological antibody tests (like IgM/IgG ELISA)?",
+      "rationale": "RT-PCR can detect viral RNA early during acute infection before IgG seroconversion occurs, while antibody tests reveal past exposure or vaccine response.",
+      "choices": [
+        {
+          "text": "PCR detects/amplifies specific pathogen genetic material (DNA or RNA from reverse transcription) directly; serology detects host immune antibodies produced in response to infection or vaccination",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "PCR measures blood pressure directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serology sequences human chromosomes only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both detect only bacterial cell walls",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is monitoring antimicrobial resistance (AMR) across human clinics, livestock/poultry farming, and wastewater/environment vital under One Health?",
+      "rationale": "Stewardship across both clinical medicine and agriculture preserves life-saving antimicrobials.",
+      "choices": [
+        {
+          "text": "Antibiotic use and resistant genes/bacteria cycle across farms, food chains, water bodies, and communities — overuse in one sector fuels resistance elsewhere",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bacteria cannot transfer resistance genes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antibiotics never enter wastewater or animal feed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Resistance only happens inside laboratories",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does genomic surveillance (whole-genome sequencing / phylogenetics) of a pathogen during an outbreak help epidemiologists answer?",
+      "rationale": "Combining genomic relatedness with epidemiological time/place/person data sharpens outbreak reconstruction.",
+      "choices": [
+        {
+          "text": "Exact household income in dollars",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "How closely linked cases are genetically, whether introduction came from abroad or local transmission, how fast variants evolve, and whether mutations affect diagnostics/vaccines/treatments",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Which hospital ward has the softest chairs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "How many ambulances were washed",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which zoonotic disease transmitted primarily via contact with infected livestock/tissue/unpasteurized milk or birth products causes undulating fever, joint pain, and abortion in animals?",
+      "rationale": "Occupational groups like herdsmen, abattoir workers, and veterinarians face heightened risk without protective practices and animal health control.",
+      "choices": [
+        {
+          "text": "Color blindness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Osteoarthritis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Brucellosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Down syndrome",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is rabies surveillance at the dog–human–community interface critical in Ghana?",
+      "rationale": "Immediate thorough soap-and-water wound washing plus timely post-exposure prophylaxis (PEP) prevents fatal rabies after high-risk exposure.",
+      "choices": [
+        {
+          "text": "Antibiotics cure symptomatic rabies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rabies is overwhelmingly transmitted by dog bites and is nearly 100% fatal once clinical symptoms appear — requiring dog vaccination, bite wound washing, timely PEP (vaccine + RIG where indicated), and community awareness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dogs never carry rabies virus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rabies heals on its own with mild rest",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In outbreak source attribution (e.g., foodborne salmonellosis or leptospirosis), why is 'epidemiological triangulation' (case interviews + food/environmental sampling + lab typing) essential?",
+      "rationale": "Triangulation prevents blaming the wrong food stall or water source prematurely.",
+      "choices": [
+        {
+          "text": "Outbreaks never have environmental sources",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guessing saves lab costs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lab typing replaces talking to sick people completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Finding a microbe in one place alone or a hunch from one interview can mislead — converging clinical, environmental, and molecular evidence pinpoints true vehicles/sources reliably",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What vector/reservoir dynamic drives Lassa fever or hantavirus emergence in rural agricultural communities?",
+      "rationale": "Rodent-proof food storage, household hygiene, safe handling of suspect cases, and early ribavirin/supportive care reduce harm.",
+      "choices": [
+        {
+          "text": "Wearing wool socks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drinking distilled bottled water only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rodent reservoirs (such as *Mastomys* multimammate rats for Lassa virus) shedding virus in excreta, contaminating food/household surfaces or exposing people through bush/storage contact",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mosquitoes flying from Antarctica",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a major epidemiological advantage of wastewater/environmental surveillance (WBS) during infectious disease monitoring?",
+      "rationale": "Environmental surveillance complements clinical reporting as an early-warning catchment indicator.",
+      "choices": [
+        {
+          "text": "Wastewater testing replaces all clinical hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sewage only contains clean drinking water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sampling sewage/wastewater can detect circulation of pathogens (e.g., poliovirus, SARS-CoV-2, enteric viruses, AMR genes) at a community/catchment level even when many infections are mild or asymptomatic",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wastewater eliminates all viruses automatically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must laboratories handling suspected high-consequence pathogens (e.g., viral haemorrhagic fevers, *Mycobacterium tuberculosis* cultures) follow strict Biosafety Level (`BSL`) containment and PPE protocols?",
+      "rationale": "Proper risk assessment, biosafety cabinets, sharps safety, and safe waste autoclaving/incineration protect frontline lab staff.",
+      "choices": [
+        {
+          "text": "To protect laboratory workers from inhalation, percutaneous sharps injury, or splash exposure and prevent accidental laboratory-acquired outbreaks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To keep lab coats looking neat for photos",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because pathogens only infect lab benches",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To speed up billing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-413": [
+    {
+      "text": "During a disease outbreak or vaccine rollout, why is listening to and tracking community 'rumours and concerns' systematically as important as broadcasting official facts?",
+      "rationale": "Social listening lets communicators answer the real question behind the rumour clearly, calmly, and respectfully.",
+      "choices": [
+        {
+          "text": "Rumours are always 100% scientific proof",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rumours reveal real underlying fears, trust gaps, and misinformation narratives early so teams can address concerns empathetically before refusal or panic spreads",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring rumours makes them vanish automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Health workers should argue angrily with every rumour",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When correcting a false health rumour or myth in public communication, which sequence works best?",
+      "rationale": "Repeating myths loudly can sometimes keep the false claim more memorable than the correction.",
+      "choices": [
+        {
+          "text": "Lead with clear accurate truth/action first, explain simply why the myth is false without repeating catchy false slogans endlessly, and connect to trusted local sources",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Refuse to answer questions until the outbreak ends",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Insult citizens who believed the myth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Repeat the false rumour 10 times in bold red letters before mentioning truth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'trust' act as the central currency of effective outbreak and emergency risk communication?",
+      "rationale": "Consistent honesty, admitting uncertainties openly, and partnering with respected local leaders build and preserve trust.",
+      "choices": [
+        {
+          "text": "Trust is irrelevant during emergencies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Technical charts alone force everyone to obey",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only foreign voices are ever trusted",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "People act on guidance from sources they trust and view as honest, competent, and caring — even technical messages fail when communities distrust authorities",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which feature makes a public health advisory during an outbreak genuinely 'actionable' for families?",
+      "rationale": "Clear practical guidance empowers people to protect themselves and seek timely care early.",
+      "choices": [
+        {
+          "text": "Publishing conflicting instructions across agencies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dense academic epidemiology tables with undefined acronyms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specific, feasible steps in plain local language (e.g., exact handwashing/ORS steps, warning signs requiring urgent clinic care, where/when to get free care) rather than vague panic or jargon",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Telling people 'be careful' without explaining how",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should health communicators handle 'uncertainty' when early outbreak facts are still evolving (e.g., unknown transmission route or emerging variant)?",
+      "rationale": "Transparent honesty about uncertainty protects credibility far better than false certainty that erodes trust when facts shift.",
+      "choices": [
+        {
+          "text": "State clearly what is known right now, what is still being investigated, why guidance may update as evidence grows, and what precautionary steps make sense meanwhile",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Say nothing until months pass",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pretend to know everything with 100% certainty and change stories secretly later",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blame reporters for asking basic questions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is engaging local journalists and community radio stations proactively during an outbreak valuable?",
+      "rationale": "Regular media briefings foster accurate, calm, public-interest reporting.",
+      "choices": [
+        {
+          "text": "Hiding from media stops all news coverage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reporters never influence public opinion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Local media reach huge audiences rapidly in everyday languages — equipping reporters with accurate briefs, spokespeople, and context helps prevent sensationalism and spread lifesaving advice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only print newspapers exist in districts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What communication mistake can backfire during a cholera or foodborne outbreak when targeting street food vendors?",
+      "rationale": "Shame drives vendors underground and breeds hostility; practical support and clear standards improve safety collaboratively.",
+      "choices": [
+        {
+          "text": "Providing safe handwashing water and practical food-safety coaching",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Explaining how cholera spreads clearly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "stigmatizing/shaming all vendors collectively as 'dirty criminals' instead of offering practical hygiene support, clean water access, and constructive partnership",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Supporting safe vendor practices",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should risk communication materials be adapted across literacy levels, languages, and disability needs (e.g., clear audio/visuals, accessible formats)?",
+      "rationale": "Equity in emergency communication ensures no household is left behind in the dark.",
+      "choices": [
+        {
+          "text": "Information that cannot be understood or accessed by non-readers, minority-language speakers, or people with sensory/cognitive disabilities leaves vulnerable groups unprotected",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Accessibility adds zero public-health value",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Everyone in every district reads small English text effortlessly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Visuals only decorate walls",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'infodemic management' during a public health emergency?",
+      "rationale": "Managing the information ecosystem alongside clinical response keeps public behaviour aligned with safety.",
+      "choices": [
+        {
+          "text": "Banning all citizen questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring social media and radio completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shutting down all hospital phone lines permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proactively monitoring and countering misinformation, disinfodemic rumours, and information overload using accurate timely guidance, trusted messengers, and community feedback loops",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "After an outbreak subsides, why should risk communicators review what worked and what failed ('after-action communication review')?",
+      "rationale": "Institutionalizing lessons learned turns hard-won field experience into stronger future preparedness.",
+      "choices": [
+        {
+          "text": "To assign personal blame for every rumour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To archive manuals in a locked drawer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capturing lessons on rumour patterns, trusted channels, message clarity, and coordination gaps strengthens readiness before the next emergency strikes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Because future outbreaks never happen",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-121": [
+    {
+      "text": "During short-term overnight fasting (e.g., 12–18 hours), how does the body maintain blood glucose near ~3.9–5.5 mmol/L once hepatic glycogen stores begin running low?",
+      "rationale": "Crucial distinction: liver has glucose-6-phosphatase to release free glucose into blood; skeletal muscle lacks it and keeps glycogen for its own contraction.",
+      "choices": [
+        {
+          "text": "Fatty acids are converted directly into net glucose via beta-oxidation in humans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Muscle glycogen exports free glucose directly into blood via glucose-6-phosphatase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatic glycogenolysis breaks down liver glycogen AND hepatic gluconeogenesis synthesizes new glucose from non-carbohydrate precursors (lactate, glycerol, glucogenic amino acids like alanine)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blood glucose drops to zero safely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can't human cells convert acetyl-CoA (from fatty acid beta-oxidation) into a NET gain of glucose via gluconeogenesis?",
+      "rationale": "Odd-chain fatty acids yield one propionyl-CoA (succinyl-CoA) at the final step, but standard even-chain fatty acids cannot generate net glucose.",
+      "choices": [
+        {
+          "text": "The pyruvate dehydrogenase reaction (`pyruvate -> acetyl-CoA`) is physiologically irreversible in animals, and the TCA cycle loses two carbons as `CO2` per acetyl-CoA before oxaloacetate is regenerated",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Gluconeogenesis uses only pure water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fatty acids cannot enter mitochondria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acetyl-CoA is poisonous to the liver",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In prolonged fasting or uncontrolled Type 1 diabetes, why does the liver accelerate KETOGENESIS (producing acetoacetate, beta-hydroxybutyrate, and acetone)?",
+      "rationale": "In starvation, insulin stays low/moderate and acid-base stays near normal; in untreated DKA, absent insulin + unrestrained ketogenesis cause dangerous ketoacidosis.",
+      "choices": [
+        {
+          "text": "Ketones are produced solely when blood insulin is sky-high",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ketogenesis stops all ATP production everywhere",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High lipolysis floods the liver with fatty acids -> excess acetyl-CoA overwhelms TCA capacity (especially when oxaloacetate is drawn off for gluconeogenesis), shunting acetyl-CoA into ketone bodies as alternative fuel for brain/heart/skeletal muscle",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The brain cannot use ketone bodies even during starvation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the biochemical role of `carnitine` (carnitine shuttle) in lipid metabolism?",
+      "rationale": "Carnitine deficiency or CPT-I/II defects impair long-chain fatty acid oxidation — causing hypoketotic hypoglycaemia, muscle weakness, or cardiomyopathy during fasting/stress.",
+      "choices": [
+        {
+          "text": "Digesting dietary starch in the mouth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Synthesizing bile salts inside the gallbladder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transporting activated long-chain fatty acyl groups across the inner mitochondrial membrane into the mitochondrial matrix for beta-oxidation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Carrying oxygen on red blood cells",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'nitrogen balance' compare in human protein metabolism?",
+      "rationale": "Positive nitrogen balance occurs in growth, pregnancy, and tissue recovery; negative balance occurs in starvation, severe trauma/sepsis, or inadequate protein intake.",
+      "choices": [
+        {
+          "text": "Dietary nitrogen intake (primarily from protein) versus total nitrogen excreted/lost (urine urea/ammonia, faeces, skin/hair/sweat)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Calorie intake versus water weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sodium intake versus potassium excretion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blood haemoglobin versus platelet count",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which B-vitamin coenzyme is essential for transamination and decarboxylation reactions in amino acid metabolism and neurotransmitter synthesis?",
+      "rationale": "PLP is indispensable for transaminases (ALT/AST), haem synthesis (ALA synthase), and neurotransmitter pathways (GABA, serotonin, dopamine).",
+      "choices": [
+        {
+          "text": "Vitamin K (phylloquinone)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin B6 (pyridoxal phosphate / `PLP`)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin C (ascorbic acid)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin D3 (cholecalciferol)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which key biochemical role does `Vitamin C` (ascorbic acid) perform in connective-tissue maintenance and wound healing?",
+      "rationale": "Without hydroxylation of proline and lysine, collagen triple helices lack stability — explaining fragile capillaries and delayed healing in scurvy.",
+      "choices": [
+        {
+          "text": "Forms the core of vitamin B12",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Synthesizes prothrombin clotting factors in the liver",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acts as a steroid hormone receptor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acts as a reducing cofactor for prolyl and lysyl hydroxylases needed to cross-link stable triple-helix COLLAGEN fibres (deficiency -> scurvy with bleeding gums, poor wound healing, perifollicular haemorrhage)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which fat-soluble vitamin is required in the liver for gamma-carboxylation of glutamate residues on clotting factors II, VII, IX, and X (and proteins C and S)?",
+      "rationale": "Warfarin works by antagonizing vitamin K epoxide reductase, blocking gamma-carboxylation of those functional clotting factors.",
+      "choices": [
+        {
+          "text": "Vitamin K",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin E",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin A",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin D",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does `Vitamin D` (activated to calcitriol, `1,25-(OH)2-D3`) regulate calcium and bone homeostasis?",
+      "rationale": "Adequate sunlight exposure plus dietary/supplemental vitamin D and calcium protects bone mineral density across the life cycle.",
+      "choices": [
+        {
+          "text": "Replaces parathyroid hormone permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lowers intestinal calcium absorption to zero",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts calcium into iron",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases intestinal calcium and phosphate absorption, promotes renal calcium reabsorption, and supports bone mineralization/remodelling (deficiency -> rickets in children, osteomalacia in adults)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does `NADPH` (generated mainly via the Pentose Phosphate Pathway) differ metabolically from `NADH` (generated mainly in glycolysis/TCA)?",
+      "rationale": "In G6PD deficiency, low NADPH impairs glutathione reduction — leaving red blood cells vulnerable to oxidative haemolysis during infections, fava beans, or certain drugs.",
+      "choices": [
+        {
+          "text": "`NADH` reduces glutathione directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`NADPH` primarily drives REDUCTIVE BIOSYNTHESIS (fatty acid, cholesterol, steroid synthesis) and antioxidant defence (glutathione reductase), whereas `NADH` primarily feeds oxidative phosphorylation/ATP generation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "`NADPH` is pure ATP",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both molecules are identical chemically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-313": [
+    {
+      "text": "Why must viral transport medium (VTM) and proper cold-chain handling be used when collecting nasopharyngeal or lesion swabs for viral PCR or culture?",
+      "rationale": "Following exact swab type, transport medium, and temperature/time limits prevents false-negative viral molecular results.",
+      "choices": [
+        {
+          "text": "Dry swabs always improve viral RNA yield",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Viruses are obligate intracellular parasites and lose viability or nucleic-acid integrity rapidly if swabs dry out or overheat before laboratory testing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "VTM makes viruses multiply into giant bacteria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Temperature never affects viral stability",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In serological testing (such as ELISA or rapid lateral-flow assays), what does a POSITIVE `IgM` antibody result with a NEGATIVE `IgG` result most commonly suggest early in an acute infection?",
+      "rationale": "Interpret IgM alongside clinical symptoms, timing, and IgG/confirmatory tests — some assays also show IgM persistence or cross-reactivity.",
+      "choices": [
+        {
+          "text": "Recent / acute primary infection (or early seroconversion window where IgM has appeared ahead of IgG), though false positives or cross-reactivity can occur",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lifelong immunity from a vaccine given 20 years ago",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A bacterial spore contamination on the slide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete absence of any immune response ever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'serological window period' after initial viral exposure (e.g., HIV or viral hepatitis)?",
+      "rationale": "Fourth-generation HIV antigen/antibody assays detect p24 antigen earlier than antibody-only tests, shortening the diagnostic window.",
+      "choices": [
+        {
+          "text": "The time required to wash a microscope slide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A period when the virus leaves the body permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A guaranteed positive antibody result on Day 1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The early post-infection interval during which viral replication may already be underway, yet specific detectable antibodies have NOT yet risen to assay threshold (causing false-negative antibody tests)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In serology, what distinguishes an ANTIGEN from an ANTIBODY?",
+      "rationale": "Serological assays either use known antigen to detect patient antibodies, or use specific antibodies to detect patient antigen (e.g., HBsAg, HIV p24, malaria HRP2).",
+      "choices": [
+        {
+          "text": "An Antigen is a foreign/non-self molecule (or target structure, e.g., viral protein/polysaccharide) capable of triggering an immune response; an Antibody (immunoglobulin) is a Y-shaped protein produced by B-cells/plasma cells that binds specifically to an antigen",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both are identical lipids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antigens are made only inside platelets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An Antibody is always a virus; an Antigen is always a syringe",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In routine viral hepatitis screening, what does a POSITIVE Hepatitis B surface antigen (`HBsAg`) result signify?",
+      "rationale": "Vaccinated individuals who have never been infected are `HBsAg-negative`, `anti-HBc-negative`, and `anti-HBs-positive`.",
+      "choices": [
+        {
+          "text": "Normal healthy liver with zero HBV exposure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guaranteed complete immunity from childhood vaccination alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Presence of Hepatitis B surface antigen — indicating acute or chronic HBV infection (requiring follow-up panels such as anti-HBc, anti-HBs, HBeAg, viral load, and liver assessment)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Infection with Hepatitis A only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the core operational principle of an indirect ELISA used to detect patient IgG antibodies against a specific virus?",
+      "rationale": "Thorough washing between steps removes unbound background proteins/conjugates and prevents false-positive signal noise.",
+      "choices": [
+        {
+          "text": "Microscopes count individual antibody atoms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Known viral antigen is coated on a plate -> patient serum is added so specific IgG binds -> enzyme-linked anti-human IgG conjugate binds -> substrate colour change signals antibody binding",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patient antibodies are boiled with bleach",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ELISA requires zero washing steps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should rapid diagnostic test (RDT) cassettes/strips be read strictly within the manufacturer's specified reading window (e.g., 15–20 minutes)?",
+      "rationale": "Also always verify that the internal Control (`C`) line appears — a valid test requires a functioning control line.",
+      "choices": [
+        {
+          "text": "Reading late turns negative tests into cures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reading too early risks missing a developing weak positive line; reading much too late can produce evaporation/non-specific 'backflow' lines or drying artifacts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "RDTs expire after 1 minute",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Timer windows are purely decorative",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What major laboratory safety risk arises when manipulating blood/serum specimens suspected of HIV, Hepatitis B, or Hepatitis C?",
+      "rationale": "Treat every patient blood, body fluid, and unfixed tissue specimen as potentially infectious.",
+      "choices": [
+        {
+          "text": "Catching tooth decay from looking at serum tubes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paper cuts turning into diabetes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Percutaneous sharps injuries (needles, lancets, broken glass) and mucous-membrane/non-intact skin splashes — prevented via Standard Precautions, puncture-proof sharps bins, and zero needle recapping",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Static electricity shocks only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do virology and serology laboratories run positive and negative quality-control samples alongside patient batches?",
+      "rationale": "If internal controls fail, invalidate the run and troubleshoot reagents/equipment before releasing results.",
+      "choices": [
+        {
+          "text": "To erase control lines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To double the cost of every kit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because controls replace patient samples",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To confirm reagent potency, conjugate activity, incubator temperature, and reader performance so invalid kit runs are caught and repeated rather than misreporting patients",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary diagnostic role of quantitative viral load testing (e.g., HIV RNA or HBV DNA PCR) in chronic viral infections?",
+      "rationale": "Viral load complements baseline serology and clinical staging in ongoing patient management.",
+      "choices": [
+        {
+          "text": "Typing ABO blood groups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counting red blood cell diameter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monitoring viral replication levels and evaluating treatment response/adherence or suppression over time",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measuring serum calcium",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-413": [
+    {
+      "text": "What is the core purpose of 'clinical supervision' for mental health nurses, community mental health officers, and counsellors?",
+      "rationale": "Good supervision creates a safe space to examine difficult cases, emotional reactions, and clinical decision-making constructively.",
+      "choices": [
+        {
+          "text": "Signing forms without ever discussing real cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing clinical training with gossip",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secret surveillance designed to humiliate junior workers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structured, supportive professional reflection, skill coaching, ethical/clinical guidance, and caseload review that improves patient care quality and prevents staff burnout",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a patient on an acute mental health unit becomes visibly agitated, pacing, and speaking loudly, what is the FIRST safe de-escalation step?",
+      "rationale": "Calm verbal de-escalation early often prevents escalation to physical restraint or seclusion — protecting both patient and staff.",
+      "choices": [
+        {
+          "text": "Maintain calm tone and non-threatening posture, ensure safe personal space/exit access, listen attentively without arguing or mocking delusions, and offer clear calm choices",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Crowd the patient tightly with 6 shouting staff and corner them immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Yell louder to prove authority",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Turn your back completely and walk out of a locked room",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under modern human-rights standards in mental health care, how should physical restraint or seclusion be viewed?",
+      "rationale": "Reviewing every restraint/seclusion incident helps teams identify early triggers and reduce future reliance on restrictive measures.",
+      "choices": [
+        {
+          "text": "A substitute for adequate staffing and therapeutic care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Used without monitoring or records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine daily punishment for non-compliance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strictly as a last-resort emergency measure of briefest possible duration when imminent serious harm cannot be prevented safely otherwise — governed by clear authorization, close monitoring, documentation, and post-event review",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must unit leaders monitor 'caseload and burnout' across community and inpatient mental health staff?",
+      "rationale": "Fair workload balancing, peer support, and timely breaks sustain compassionate care over long careers.",
+      "choices": [
+        {
+          "text": "Caseloads never affect care quality",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Burned-out staff always make faster diagnoses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Staff never experience stress",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive unmanageable caseloads, chronic emotional strain, and poor support drive exhaustion, cynicism, clinical errors, and high staff turnover",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During multidisciplinary ward rounds, what makes team communication genuinely patient-centred and effective?",
+      "rationale": "Coordinated plans prevent mixed messages and connect inpatient stabilization smoothly to community support.",
+      "choices": [
+        {
+          "text": "Skipping discharge/community follow-up planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pooling concise perspectives from nursing, medical, psychology, social work, and rehab team members around shared recovery goals while respecting patient dignity and voice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Speaking in obscure jargon to intimidate families",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Each profession reading a separate secret script and ignoring everyone else",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When orienting a newly posted junior clinician or student to a psychiatric/community mental health unit, which step builds safe practice fastest?",
+      "rationale": "Structured onboarding protects patient safety and gives newcomers confidence from Day 1.",
+      "choices": [
+        {
+          "text": "Clear orientation to safety/emergency procedures, unit workflows, key contacts, supervision schedule, and gradual supervised responsibilities with prompt feedback",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring their questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving a brand-new student completely alone on night call with zero briefing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Telling them 'just figure everything out by guessing'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is accurate handover communication between incoming and outgoing shifts vital on mental health wards?",
+      "rationale": "Clear structured handovers (e.g., SBAR: Situation, Background, Assessment, Recommendation) catch subtle risks early.",
+      "choices": [
+        {
+          "text": "Written handover logs are optional",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shifts in agitation/suicide/absconding risk, new medication orders, side effects, pending labs, and family updates must transfer seamlessly so nothing drops between shifts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patients never change between morning and night",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Handovers exist solely to complain about the previous shift",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What leadership habit strengthens ethical climate and psychological safety inside a mental health unit?",
+      "rationale": "Psychological safety lets small safety risks get fixed before becoming serious tragedies.",
+      "choices": [
+        {
+          "text": "Punishing anyone who raises a safety question",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Welcoming honest reporting of near-misses, safety concerns, and ethical dilemmas without punitive retaliation — focusing on system improvement and learning",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding adverse events from leadership",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Playing favourites with rosters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does coordinating with outpatient clinics, community mental health officers, and families BEFORE hospital discharge reduce readmissions?",
+      "rationale": "The weeks right after discharge carry high relapse and suicide risk — structured transition planning saves lives.",
+      "choices": [
+        {
+          "text": "Confirming medication supply, clear follow-up appointment dates, relapse warning signs, and local support contacts bridges the vulnerable post-discharge transition",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming patients will guess their next clinic date",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discharging patients abruptly at night with zero follow-up plan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding discharge information from families",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What role does 'reflective practice' play in a seasoned mental health clinician's ongoing growth?",
+      "rationale": "Deliberate reflection keeps clinical judgment sharp, empathetic, and responsive to real outcomes.",
+      "choices": [
+        {
+          "text": "Avoiding feedback completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing fictional stories in charts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Repeating identical habits mechanically for 30 years without reflection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Examining past clinical encounters honestly — what went well, what blind spots or biases showed up, and what to do differently next time — turning routine experience into deeper wisdom",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-414": [
+    {
+      "text": "In developing a health research proposal, what does the `FINER` framework help a researcher test for their research question?",
+      "rationale": "A brilliant question that is unfeasible in time/budget or unethical cannot succeed as a student or district research project.",
+      "choices": [
+        {
+          "text": "Whether the question is Feasible, Interesting, Novel, Ethical, and Relevant",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Whether the sample equals 1 person",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whether ethical approval can be skipped",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whether the question uses 50 Latin words",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In clinical/quantitative research questions, what do the elements of `PICOT` stand for?",
+      "rationale": "Framing PICOT sharply clarifies eligibility criteria, comparison groups, measurable endpoints, and observation window.",
+      "choices": [
+        {
+          "text": "Pulse, Infection, Cough, Oxygen, and Temperature",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pages, Index, Chapters, Tables, and References",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Population/Patient, Intervention/Exposure, Comparator/Control, Outcome, and Timeframe",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Price, Interest, Cost, Output, and Tax",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary purpose of a structured 'Literature Review' in a research proposal?",
+      "rationale": "A strong literature review connects prior evidence logically straight to your specific research objective.",
+      "choices": [
+        {
+          "text": "Listing books by font size only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proving you never need to collect any new data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Synthesizing existing evidence, identifying what is already established versus what knowledge gaps remain, and justifying why the proposed study is needed and how its methods build on prior work",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Copy-pasting paragraphs from random blogs without citation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a research proposal specify exact operational definitions and inclusion/exclusion criteria for study participants?",
+      "rationale": "Consistent definitions make study findings interpretable and replicable by other researchers.",
+      "choices": [
+        {
+          "text": "Vague criteria let researchers pick whichever answer they prefer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Definitions change randomly mid-interview",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear eligibility rules and standardized measurements prevent ambiguity, ensure reproducible selection, and protect internal/external validity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inclusion criteria never matter in studies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ethical safeguard is mandatory before enrolling human participants in a health study?",
+      "rationale": "Ethical research always prioritizes participant welfare, autonomy, and rights above investigator convenience.",
+      "choices": [
+        {
+          "text": "Starting data collection immediately and asking ethics permission 6 months later",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Independent Institutional Review Board (IRB) / ethics committee approval AND voluntary informed consent (plus assent/parental permission for minors), protecting privacy, confidentiality, and minimizing harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Coercing patients by threatening to withhold routine care if they refuse research",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publishing identifiable patient photos without permission",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a research proposal include a realistic 'Budget and Timeline / Workplan' tied directly to planned activities?",
+      "rationale": "Reviewers look closely at whether a student or team can realistically complete fieldwork and analysis within schedule and resources.",
+      "choices": [
+        {
+          "text": "Timelines never need to account for ethics review or fieldwork delays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Demonstrating that required funds, transport, printing, lab/data tools, and realistic time windows align with proposed methods prevents stalled or underfunded projects",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Workplans replace statistical analysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Budgets are purely decorative tables with random numbers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes 'informed consent' from merely getting a signature on a form?",
+      "rationale": "Consent is an ongoing respectful communication process, not just a piece of paper.",
+      "choices": [
+        {
+          "text": "Tricking participants about study risks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing attendance during a clinic queue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Handing a 6-page English sheet to a non-reader and demanding a quick signature",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Informed consent requires explaining study purpose, procedures, risks/benefits, voluntary participation, right to withdraw anytime without penalty, and privacy safeguards in understandable language so the person genuinely chooses freely",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a researcher plan 'data management, coding, and storage security' inside the proposal BEFORE collecting a single survey or chart review?",
+      "rationale": "Decoupling direct identifiers (names, phone numbers) from analytic datasets using study IDs safeguards confidentiality.",
+      "choices": [
+        {
+          "text": "Storing raw identifiable patient data on unencrypted shared drives is safe",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Planning ID coding, clean variable schemas, password/access protection, and regular backups upfront prevents lost records, messy spreadsheets, and privacy breaches later",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Codebooks are written only after graduation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Data cleaning is magical and requires zero planning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When designing a descriptive cross-sectional survey at a single hospital clinic, what major limitation must the proposal/discussion acknowledge?",
+      "rationale": "Acknowledging design limitations honestly shows methodological maturity and rigor.",
+      "choices": [
+        {
+          "text": "Cross-sectional studies always prove cause and effect definitively",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because exposure and outcome/status are measured at one snapshot in time, it estimates prevalence/associations well but generally cannot establish temporal sequence or firm causality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They never require a questionnaire",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-sectional surveys can never use percentages",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'plagiarism' include in academic research proposals and dissertations — and how is it prevented?",
+      "rationale": "Consistent reference management and honest attribution protect academic integrity and credibility.",
+      "choices": [
+        {
+          "text": "Presenting others' ideas, data, or wording as your own without proper attribution (or unacknowledged copy-pasting) — prevented through careful note-taking, accurate paraphrasing in your own voice, and complete consistent citations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Writing in your own clear academic words with proper references",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Asking your supervisor for feedback",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Citing every source you draw from accurately",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
