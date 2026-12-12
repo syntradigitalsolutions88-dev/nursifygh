@@ -1,0 +1,1574 @@
+{
+  "HIM-422": [
+    {
+      "text": "In `Strategic Health Information Management`, what does 'strategic alignment' mean when planning a new EHR module, reporting tool, or health-information initiative?",
+      "rationale": "Technology and health information systems succeed when aligned with care quality, data needs, and frontline realities.",
+      "choices": [
+        {
+          "text": "Ignoring clinicians and records staff during design",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ensuring the information system/initiative directly supports real clinical care, public-health reporting, patient safety, and operational priorities — rather than buying flashy software that fights ward workflows",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating IT as completely separate from health goals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Buying expensive software first and figuring out why it exists 3 years later",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `change management` critical when rolling out new digital health workflows or standardized reporting tools in a hospital or district?",
+      "rationale": "People and workflows matter as much as software code in strategic health-information rollouts.",
+      "choices": [
+        {
+          "text": "Staff adopt every new workflow effortlessly with zero training or explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Even well-built tools fail or face quiet workarounds if staff feel blindsided, untrained, or burdened by extra clicks — early engagement, practical hands-on training, champion support, and feedback loops build real adoption",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Change management only matters in airline cockpits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Workarounds never happen when tools are clunky",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should strategic health-information planning assess `infrastructure, power/connectivity, and workforce capacity` BEFORE large-scale deployment?",
+      "rationale": "Matching system design and fallback procedures to real local infrastructure keeps care moving smoothly.",
+      "choices": [
+        {
+          "text": "Staff training can wait until after the system crashes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hardware readiness has zero effect on system uptime",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assumptions about steady power/Wi-Fi always hold everywhere",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Power outages, unstable internet, under-powered terminals, or lack of trained support staff can stall daily operations — planning around real constraints and offline/fallback workflows prevents costly bottlenecks",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do `Key Performance Indicators` (`KPIs`) support strategic evaluation of a health information system or HIM unit?",
+      "rationale": "Pair quantitative KPIs with qualitative frontline feedback so targets don't reward gaming or sloppy shortcuts.",
+      "choices": [
+        {
+          "text": "Counting random vanity numbers that nobody uses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing clinical judgment with blind spreadsheet chasing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measuring KPIs once every 10 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracking concrete, meaningful measures — such as data completeness, timeliness, coding/claims accuracy, system uptime, or turnaround time — helps leadership spot what works and where targeted improvement is needed",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `stakeholder engagement` across clinicians, nurses, records officers, IT/biomedical staff, pharmacy/lab leads, and management vital in strategic HIM planning?",
+      "rationale": "Shared ownership across clinical, records, and technical teams makes strategic plans realistic and durable.",
+      "choices": [
+        {
+          "text": "Each group sees different bottlenecks, data needs, and patient-flow risks — bringing stakeholders together early prevents blind spots and builds shared ownership",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stakeholder input delays every project forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only one person in a corner office understands hospital data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Frontline staff have zero insight into record errors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `Total Cost of Ownership` (`TCO`) remind health managers to include beyond initial purchase/installation price?",
+      "rationale": "Looking at full lifecycle costs prevents surprise budget shortfalls after initial launch.",
+      "choices": [
+        {
+          "text": "Only the initial sticker price on day one",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero ongoing maintenance costs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ongoing licensing/subscriptions, maintenance/support, hardware replacement, staff training, power/connectivity, security updates, and data-migration/archiving costs over the system's lifecycle",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Free magical upgrades forever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should health-information strategy prioritize `data quality and governance` alongside new data collection?",
+      "rationale": "Trustworthy, well-governed data is the foundation of strategic value.",
+      "choices": [
+        {
+          "text": "Collecting more flawed, duplicate, or unstandardized data only adds clutter — strong definitions, validation rules, clear ownership, and privacy/security controls make data trustworthy for decisions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "More messy data automatically cures bad decisions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Data quality never affects policy or billing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Governance slows down clean reporting",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the value of `pilot testing and phased rollout` (e.g., starting on one ward or a few facilities before wide rollout) in strategic HIM projects?",
+      "rationale": "Iterative learning from a pilot saves wider disruption and builds confidence.",
+      "choices": [
+        {
+          "text": "Phased rollouts forbid user feedback",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exposes real workflow friction, edge cases, training gaps, and data-quality snags at a manageable scale so fixes happen before full deployment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pilot testing hides every real-world problem",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Big-bang rollouts never face teething issues",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does `business continuity / downtime planning` protect a health facility during planned maintenance, power/network outages, or cyber incidents?",
+      "rationale": "Resilient health information systems plan calmly for disruptions before they happen.",
+      "choices": [
+        {
+          "text": "Skipping downtime drills until an emergency hits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Providing clear manual/paper fallback procedures, safe offline access where appropriate, tested backups, and rapid restoration steps so patient care and essential records continue safely during disruptions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Telling clinicians to send patients home whenever Wi-Fi flickers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming outages never occur",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must strategic HIM decisions stay anchored in `patient safety, ethics, and regulatory compliance`?",
+      "rationale": "Strategic health-information leadership balances innovation and efficiency with safety, ethics, and trust.",
+      "choices": [
+        {
+          "text": "Compliance is optional for strategic planners",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Health information is not abstract data — errors, breaches, or poor workflows can harm real patients, violate privacy/regulatory duties, and damage public trust",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Speed always justifies risking patient safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ethics only apply to research papers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-424": [
+    {
+      "text": "In a field epidemiology research dissertation, what should happen FIRST before running statistical tests on your collected dataset?",
+      "rationale": "Careful data cleaning and transparent missing-data reporting protect statistical validity and honesty.",
+      "choices": [
+        {
+          "text": "Running 40 statistical tests blindly on messy raw entries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting every missing row silently without reporting how many were dropped",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing raw numbers to match expected results",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inspect and clean the data systematically — checking for duplicates, impossible/out-of-range values, inconsistent coding/units, and missingness patterns while keeping a clean raw backup and logging every cleaning rule",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should `Results` and `Discussion` be structured in an epidemiology dissertation?",
+      "rationale": "Reporting both magnitude/precision (e.g., OR/RR and 95% CI) and context makes epidemiology findings clear and balanced.",
+      "choices": [
+        {
+          "text": "Putting unverified opinions in `Results` and hiding key numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Repeating the exact same text word-for-word across both chapters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reporting p-values alone without effect sizes or confidence intervals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Results` presents empirical findings objectively (participant flow/characteristics, tables/figures, exact estimates such as prevalence/incidence/OR/RR with confidence intervals and p-values or clear themes) without over-interpretation; `Discussion` interprets what findings mean, compares with prior literature, examines plausible mechanisms/bias/confounding, states limitations candidly, and offers grounded recommendations",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must an epidemiology dissertation avoid claiming `definitive causation` from a single cross-sectional survey?",
+      "rationale": "State associations clearly and carefully without overstating causal proof beyond what the design supports.",
+      "choices": [
+        {
+          "text": "In a cross-sectional study, exposure and outcome are measured at the same point in time — making it hard to be certain which came first (`temporality`) and leaving room for confounding or unmeasured factors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every association automatically proves cause and effect",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-sectional studies never collect numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Temporality never matters in epidemiology",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What belongs in a strong `Limitations` section of an epidemiology dissertation?",
+      "rationale": "Candid, thoughtful limitations demonstrate scientific maturity and strengthen credibility.",
+      "choices": [
+        {
+          "text": "Ignoring obvious biases you noticed during fieldwork",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Honest, specific discussion of constraints such as study design limits, potential selection/recall/reporting bias, confounding, record completeness, or sample size/generalizability — paired with how they may affect interpretation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dismissing your own study as completely useless",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Claiming your study had zero limitations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should `Public Health Recommendations` in an epidemiology dissertation be formulated?",
+      "rationale": "Actionable, evidence-linked recommendations bridge epidemiology research and real-world public health practice.",
+      "choices": [
+        {
+          "text": "Recommending sweeping national policies from a tiny non-representative sample",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring practical resource constraints completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing vague wishes like 'People should be healthy'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specific, feasible, and tied directly to study findings — naming clear responsible actors (e.g., district health directorate, surveillance team, facility managers, community leaders), concrete actions, and realistic implementation context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `citation and reference accuracy` critical when submitting a dissertation?",
+      "rationale": "Accurate citations uphold academic integrity and make your scholarship easy to verify.",
+      "choices": [
+        {
+          "text": "Citation rules only apply to first-year essays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every in-text citation must match a complete, accurately formatted reference entry in one consistent style (e.g., Vancouver or APA), and you should only cite sources you have genuinely read and verified",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reference lists don't need to match in-text citations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inventing fake journal volumes or DOIs is harmless",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an `oral dissertation defence`, how should you respond when an examiner asks why you chose a particular variable, cutoff, or analysis method?",
+      "rationale": "Clear reasoning and openness to scholarly dialogue shine during a defence.",
+      "choices": [
+        {
+          "text": "Make up a technical answer you don't understand",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Get defensive or take criticism personally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give a vague non-answer that avoids the question",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Explain your rationale clearly and calmly based on your research objectives, literature, and data characteristics — and if an alternative approach would also be useful, acknowledge it openly and thoughtfully",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What protects `participant confidentiality and research ethics` through dissertation completion and archiving?",
+      "rationale": "Ethical responsibility extends through analysis, write-up, presentation, and data storage.",
+      "choices": [
+        {
+          "text": "Ignoring ethics approval terms after data collection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving identifiable spreadsheets on public/shared devices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping participant identifiers separate from analytic datasets, storing files securely with restricted access, following ethics approval conditions, and never sharing identifiable personal health details",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Publishing names next to disease status",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is checking `internal consistency` across abstract, tables, text, and conclusions before final submission so helpful?",
+      "rationale": "A tight, consistent manuscript shows care and command of your work.",
+      "choices": [
+        {
+          "text": "Abstracts don't need to match the body text",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contradictory numbers between text and tables look creative",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ensuring numbers, percentages, sample sizes (`n`), labels, and key takeaways match everywhere prevents embarrassing contradictions that distract examiners",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Consistency is optional",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the best way to prepare your `defence presentation`?",
+      "rationale": "Clear visuals, concise speaking points, and deep familiarity with your study make presentations engaging and confident.",
+      "choices": [
+        {
+          "text": "Cramming 45 lines of microscopic text onto every slide and reading silently to the wall",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping rehearsal completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structure slides cleanly around problem/rationale, objectives, key methods, main findings (clear readable tables/charts — not walls of tiny text), limitations, and recommendations, and practice speaking clearly within your allotted time",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Memorizing every word mechanically without understanding your tables",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-324": [
+    {
+      "text": "During a `Community Health Promotion Practicum`, what should a student team do FIRST when entering a partner community or setting (such as a town, market, school, or CHPS zone)?",
+      "rationale": "Respectful community entry and listening first lay the groundwork for genuine participation and trust.",
+      "choices": [
+        {
+          "text": "March in unannounced and lecture residents like outsiders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secure proper institutional/health-authority introduction and meet local leaders/gatekeepers respectfully to explain purpose, listen to community priorities and norms, and build collaborative trust before launching activities",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore local leaders and community customs completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Start handing out random flyers without knowing local needs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `participatory needs and asset assessment` (listening to community members and mapping existing strengths like community health volunteers, schools, groups, local venues) valuable in health promotion practicum?",
+      "rationale": "Building on community assets and voiced priorities fosters ownership rather than one-off handouts.",
+      "choices": [
+        {
+          "text": "Communities already possess local knowledge, networks, and strengths alongside needs — partnering with local assets makes health promotion culturally relevant, realistic, and sustainable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Needs assessment wastes time before talking to people",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Top-down assumptions always beat listening to residents",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Communities have zero strengths or local knowledge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When facilitating a `community health education session or group discussion`, which communication practice is most effective?",
+      "rationale": "Two-way dialogue in plain, respectful language helps people connect health messages to daily life.",
+      "choices": [
+        {
+          "text": "Reading dense medical textbooks aloud in technical jargon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refusing to answer questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Use clear, respectful, jargon-free language (and local language where appropriate), encourage two-way dialogue and questions rather than one-way lecturing, and check understanding respectfully",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Talking down to participants or mocking misconceptions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must practicum students uphold `confidentiality and respect` when community members share personal health, family, or social challenges during outreach or home/group visits?",
+      "rationale": "Trust earned in a community can be lost in minutes through careless talk.",
+      "choices": [
+        {
+          "text": "Community outreach means sharing private stories around town",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Respect is optional during field visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality only exists inside hospital buildings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gossiping about what residents share destroys community trust quickly and can harm individuals or families — keep personal disclosures confidential and respectful",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a `practicum logbook and reflection journal` genuinely valuable during community health promotion placement?",
+      "rationale": "Honest, timely reflection turns daily field experiences into lasting professional skill.",
+      "choices": [
+        {
+          "text": "Filling in fake dates at the very last night of placement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing one vague line per week with zero reflection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording dates, activities, target groups, key observations, what went well vs. challenges faced, supervisor/mentor feedback, and lessons for future health promotion practice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding challenges instead of learning from them",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a practicum student handle a `cultural belief or misconception` around illness or prevention during community health promotion?",
+      "rationale": "Empathy and respectful dialogue open doors to behaviour change far better than confrontation.",
+      "choices": [
+        {
+          "text": "Argue loudly to win an argument rather than help",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mock or insult elders/participants for their beliefs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore cultural context completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Listen respectfully without ridicule to understand why people hold that belief, explain clear evidence-based health information empathetically, and explore practical steps that fit their real context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `safe field conduct and teamwork` essential during community health promotion practicum?",
+      "rationale": "Professionalism, safety awareness, and strong teamwork make practicum smooth and safe for everyone.",
+      "choices": [
+        {
+          "text": "Arriving late and unprepared for community sessions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wandering off alone into unfamiliar areas without telling anyone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring supervisor guidance during field activities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Moving together responsibly as planned, respecting safety/travel guidance, communicating clearly with supervisors/teammates, and acting professionally at all times protects students and strengthens institutional reputation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When planning a practical `health promotion activity` (such as hygiene, nutrition, maternal/adolescent health, or non-communicable disease awareness) during practicum, what keeps it realistic?",
+      "rationale": "Realistic, well-executed activities with clear follow-up notes beat over-ambitious promises.",
+      "choices": [
+        {
+          "text": "Planning sessions at times nobody can attend",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Matching scope, materials, timing, and messages to actual local needs, available resources, and the short practicum timeframe — rather than promising a massive multi-year programme you cannot sustain",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Promising 500 free hospital beds during a 3-week student placement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring feasibility completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can practicum students `evaluate` whether a health promotion session or outreach activity actually connected with participants?",
+      "rationale": "Simple, respectful feedback checks show what landed clearly and what needs clearer explanation next time.",
+      "choices": [
+        {
+          "text": "Faking attendance numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring participant feedback",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Observing participation and questions, asking brief plain-language check-back/feedback questions, and reviewing simple attendance/reach and takeaways honestly rather than assuming attendance alone equals understanding",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming everyone understood everything without ever asking",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What key element ties together a strong `end-of-practicum report or presentation`?",
+      "rationale": "A clear, honest practicum report demonstrates growth, accountability, and readiness for practice.",
+      "choices": [
+        {
+          "text": "Generic filler paragraphs copied from another group",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Claiming perfection with zero lessons learned",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear summary of community setting and activities, key observations/lessons learned, honest reflections on strengths and challenges, practical takeaways for future promotion work, and verified documentation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Missing dates, locations, or supervisor verification",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-414": [
+    {
+      "text": "When drafting a `Nutrition` research proposal, why should your `Problem Statement` cite local/relevant nutritional burden or programme gaps before stating your research aim?",
+      "rationale": "A grounded problem statement gives clear purpose and urgency to your nutrition research question.",
+      "choices": [
+        {
+          "text": "Ignoring local nutrition context completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Starting with a conclusion before showing any problem",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing two vague sentences with no evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Demonstrating clear magnitude, affected groups (e.g., children under five, adolescents, pregnant/lactating women, or clinical patients), and specific knowledge or practice gaps shows why your study matters",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a nutrition research proposal specify exact `anthropometric, dietary, or biochemical measurement methods and quality controls`?",
+      "rationale": "Clear measurement protocols and pre-testing protect the validity of nutritional findings.",
+      "choices": [
+        {
+          "text": "Measurement accuracy never affects nutrition results",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inconsistent tape/scale/height technique, unstandardized 24-hour recall/FFQ tools, or uncalibrated lab assays introduce measurement error that can bias nutritional status estimates — explicit protocols and standardization keep data reliable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dietary tools never need pre-testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Any bathroom scale works identically without checking calibration",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a nutrition proposal, why is defining `inclusion and exclusion criteria` alongside `sampling` essential?",
+      "rationale": "Transparent eligibility and sampling steps make your methods clear and reproducible.",
+      "choices": [
+        {
+          "text": "Vague selection rules make data cleaner",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Age windows, physiological status (e.g., pregnancy/lactation), clinical exclusions, or geographic boundaries define the exact target population and help readers judge generalizability and potential bias",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sampling choices never affect findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Age groups never matter in nutrition studies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What ethical safeguards should a nutrition research proposal include when studying children, caregivers, or vulnerable households?",
+      "rationale": "Referring children or participants found in acute need to appropriate care is a vital ethical duty in nutrition research.",
+      "choices": [
+        {
+          "text": "Ignoring a severely malnourished child identified during fieldwork because 'it's just a survey'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pressuring caregivers to participate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publishing identifiable household records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Appropriate ethics clearance, informed consent/assent in plain language without coercion, strict confidentiality, non-stigmatizing handling of malnutrition/food insecurity, and clear referral of any acute malnourished or sick child identified to care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does `pilot-testing` a dietary questionnaire or data-collection form strengthen a nutrition proposal?",
+      "rationale": "Checking local foods, portion concepts, and question flow early prevents messy data later.",
+      "choices": [
+        {
+          "text": "Pilot testing replaces statistical analysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Local food portion terms are identical everywhere without checking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pilots only test whether printers have paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It checks local food names/portion descriptions, clarity of questions, interview length, skip patterns, and cultural appropriateness so confusing items get refined before full fieldwork",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a nutrition proposal explain how `confounders and bias` (such as socioeconomic status, illness/infection, household food access, or recall bias) will be considered?",
+      "rationale": "Thoughtful handling of confounding and bias makes your study design and interpretation stronger.",
+      "choices": [
+        {
+          "text": "Recall bias only happens on Tuesdays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nutrition outcomes are shaped by multiple overlapping factors — anticipating key confounders and measurement/recall biases helps you design better tools and choose appropriate analysis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Analysis plans don't need variable relationships",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confounders never exist in nutrition research",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should the `Data Analysis Plan` in a nutrition proposal match?",
+      "rationale": "Aligning objectives, data types, and analysis methods upfront keeps your workflow smooth.",
+      "choices": [
+        {
+          "text": "Waiting until after collecting data to figure out every objective",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Each specific objective and variable type — specifying how indices/scores (e.g., z-scores, dietary diversity, knowledge/practice scores) are computed, how missingness/outliers are checked, and which descriptive/inferential tests or qualitative coding steps will be used",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Picking random tests without checking whether variables are continuous, ordinal, categorical, or normally distributed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping data cleaning completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a realistic `Workplan and Budget` important in a nutrition research proposal?",
+      "rationale": "Realistic planning shows feasibility and helps you manage time and money wisely.",
+      "choices": [
+        {
+          "text": "Budgets don't need realistic cost estimates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ethics review always finishes overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It maps ethics approval, tool pre-testing, training, fieldwork, data entry/cleaning, analysis, and write-up onto a realistic timeline with accurate itemization for transport, printing, supplies/tools, and contingency",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fieldwork timelines never face weather or travel delays",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you ensure `academic integrity` when writing a nutrition research proposal?",
+      "rationale": "Honest scholarship and accurate referencing build credible academic work.",
+      "choices": [
+        {
+          "text": "Omitting references you used",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copying text from papers without attribution",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Synthesizing literature in your own clear scholarly prose, citing every source accurately in one consistent style, never fabricating numbers or citations, and following institutional rules on writing tools",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inventing fake prevalence figures or fake reference citations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a research proposal include `anticipated limitations` thoughtfully?",
+      "rationale": "Candid foresight strengthens both your proposal and your eventual defence.",
+      "choices": [
+        {
+          "text": "Limitations mean you shouldn't write a proposal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Examiners never ask about study limitations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pretending a nutrition study has zero possible limitations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identifying likely constraints (e.g., cross-sectional design, seasonal food variation, single-site/district scope, self-reported diet recall) upfront shows realistic scientific judgment and informs careful interpretation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-412": [
+    {
+      "text": "In `Forensic and Toxicological Analysis`, why is strict `Chain of Custody` (`COC`) documentation essential from specimen collection through analysis and reporting?",
+      "rationale": "Any gap in chain of custody can cast serious doubt on forensic or toxicological evidence.",
+      "choices": [
+        {
+          "text": "Chain of custody is only for decorating folders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specimens never need signature/date transfer logs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It creates an unbroken, verifiable record of every person who collected, handled, transferred, stored, or analyzed the specimen — protecting legal admissibility and preventing mix-ups, tampering, or unlogged handling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mix-ups never matter in medicolegal work",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a `screening` toxicology test (such as an immunoassay) generally differ from a `confirmatory` test (such as `GC-MS` or `LC-MS/MS`)?",
+      "rationale": "Following appropriate screening-to-confirmation workflows reduces false positives and misidentification.",
+      "choices": [
+        {
+          "text": "Confirmatory tests never confirm substance identity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screening tests are typically rapid and high-throughput for initial triage, but can have cross-reactivity or presumptive limits; confirmatory chromatographic/mass-spectrometric methods provide higher structural specificity to identify and quantify specific substances reliably",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Screening tests have higher chemical specificity than mass spectrometry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both methods are identical in every respect",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must toxicologists and laboratory scientists consider `specimen type, timing, and post-mortem/physiological distribution` when interpreting toxicology results?",
+      "rationale": "Interpret toxicology findings alongside clinical history, specimen type, timing, and analytical method limits.",
+      "choices": [
+        {
+          "text": "Timing since ingestion never affects blood levels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post-mortem changes never occur",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drug/toxin concentrations vary across blood, urine, serum/plasma, saliva, hair, or tissues depending on dose, route, timing since exposure, metabolism, and post-mortem redistribution — so concentration alone without context can mislead",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every body fluid always holds the exact same drug level at every minute",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `proper sample preservation, labelling, and storage` (e.g., fluoride/oxalate preservative for blood alcohol/glucose stability where indicated, airtight/refrigerated/frozen storage) critical in toxicology?",
+      "rationale": "Pre-analytical stability safeguards ensure test results reflect the specimen rather than storage decay.",
+      "choices": [
+        {
+          "text": "Preservatives never affect analyte stability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving toxicology specimens warm in sunlight improves accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Improper storage or missing preservatives can allow microbial fermentation/putrefaction, chemical breakdown, or volatilization — altering analyte levels before testing even begins",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Storage temperature is irrelevant",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `Quality Assurance` (`QA`) — including method validation, calibration curves, positive/negative/matrix controls, and proficiency testing — vital in forensic and clinical toxicology?",
+      "rationale": "Objective quality metrics and clear documentation underpin reliable forensic and clinical reporting.",
+      "choices": [
+        {
+          "text": "Analytical drift, carry-over, matrix interference, or calibration error can cause false results with major clinical or legal consequences — rigorous QA keeps measurements accurate, traceable, and defensible",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Carry-over between samples is impossible",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "QA is unnecessary in specialized labs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calibration curves never drift over time",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must forensic/toxicology laboratory staff maintain `strict confidentiality, objectivity, and biosafety`?",
+      "rationale": "Neutrality, biosafety, and confidentiality protect people, staff, and the integrity of science.",
+      "choices": [
+        {
+          "text": "Confidentiality never matters in legal cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specimens may carry infectious bloodborne/respiratory hazards while cases involve sensitive personal, medical, or legal matters — requiring universal biosafety precautions, neutral scientific objectivity, and strict privacy protection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forensic analysts should take sides emotionally before testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Biosafety only applies to hospital laundry",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `limit of detection` (`LOD`) versus `limit of quantitation` (`LOQ`) describe in analytical toxicology?",
+      "rationale": "Knowing `LOD` and `LOQ` prevents over-interpreting trace signals near background noise.",
+      "choices": [
+        {
+          "text": "`LOQ` is always higher than the lethal dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neither relates to analytical reliability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both mean the highest toxic dose possible",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`LOD` is the lowest analyte concentration reliably distinguishable from background noise (presence/detection); `LOQ` is the lowest concentration that can be measured quantitatively with acceptable precision and accuracy",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `sample carryover` a serious analytical risk in chromatographic/mass-spectrometric or automated toxicology assays?",
+      "rationale": "Running solvent/matrix blanks after high samples and validating wash protocols guards against carryover.",
+      "choices": [
+        {
+          "text": "High-concentration analyte from one specimen can linger in injection syringes, columns, or lines and carry over into the next specimen — potentially causing a false positive in a negative sample if not monitored with blanks and validated wash steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blank injections never detect carryover",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carryover only happens on paper forms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-concentration samples never leave residues",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must forensic/toxicology reports state `scope and limitations` clearly (such as which specific drugs/toxins were tested and what was NOT included in the panel)?",
+      "rationale": "Clear scope and limitations help clinicians and investigators interpret negative and positive results accurately.",
+      "choices": [
+        {
+          "text": "Scope limitations never affect case interpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A negative screen for a standard panel does NOT mean 'zero toxins exist' — a substance outside the panel or below detection limits could still be present, so clear scope prevents false reassurance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every toxicology panel tests for every chemical in existence automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Negative panels prove total absence of all chemicals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of `documentation and error/deviation logging` in a toxicology or forensic laboratory?",
+      "rationale": "Transparent, thorough records make laboratory work trustworthy and auditable.",
+      "choices": [
+        {
+          "text": "Deviations never need investigation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding instrument glitches or out-of-range controls improves reliability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Logs are never reviewed by supervisors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording reagent lots, instrument runs, QC checks, and any deviations or anomalies transparently ensures traceability, supports auditability, and enables timely root-cause correction",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-324": [
+    {
+      "text": "During a `Community Mental Health Practicum`, what is a core goal of community-based outreach and home/clinic support?",
+      "rationale": "Community mental health combines clinical/psychosocial care with respect, family partnership, and real-world support.",
+      "choices": [
+        {
+          "text": "Treating community visits as casual sightseeing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refusing to listen to the person's own goals and concerns",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delivering respectful, accessible, recovery-oriented care and psychoeducation close to where individuals and families live — supporting early recognition, adherence, community inclusion, and safe referral rather than isolating people unnecessarily",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shaming families in public for mental health struggles",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When conducting `psychoeducation` with a client's family or caregivers during practicum, what approach is most helpful?",
+      "rationale": "Supportive, stigma-free psychoeducation empowers families to help safely without burning out.",
+      "choices": [
+        {
+          "text": "Blaming the family harshly for everything",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Explaining the condition, early warning signs, treatment/support plan, and practical coping/communication strategies in plain, compassionate language — while addressing myths/stigma gently and respecting confidentiality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Telling families that recovery is impossible",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using dense psychiatric jargon nobody understands",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must practicum students uphold `strict confidentiality` during community mental health placements?",
+      "rationale": "Protecting privacy builds trust and keeps people safe in close-knit communities.",
+      "choices": [
+        {
+          "text": "Mental health conditions and substance/psychosocial struggles carry heavy stigma in communities — leaking someone's diagnosis or personal story outside care duties can cause severe social harm and break trust",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality only matters inside psychiatric hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Community members have a right to know every neighbour's health details",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Talking about clients at the market is harmless",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "If a client during a community visit or clinic session expresses `suicidal thoughts, severe distress, or potential harm to self/others`, what should a practicum student do?",
+      "rationale": "Promptly involving your supervisor and following safety/referral protocols protects life and ensures proper care.",
+      "choices": [
+        {
+          "text": "Dismiss it as 'just seeking attention' and walk away",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Promise to keep acute danger secret from supervisors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Argue or lecture the person",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stay calm, compassionate, and non-judgmental; listen carefully without dismissing feelings; notify the clinical supervisor/preceptor promptly; and follow established safety/referral protocols immediately",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a practicum student maintain healthy `professional boundaries` during community mental health work?",
+      "rationale": "Clear, compassionate boundaries protect both the client's recovery and the practitioner's sustainability.",
+      "choices": [
+        {
+          "text": "Making promises you cannot keep",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Staying warm, empathetic, and respectful while keeping clear role boundaries — avoiding inappropriate financial/personal entanglements, over-promising personal availability outside agreed channels, or exploiting vulnerability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting cold and robotic so you never listen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Crossing personal/financial boundaries freely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `reflective journaling and logbook documentation` important during a community mental health practicum?",
+      "rationale": "Thoughtful reflection helps you recognize triggers, grow in empathy, and refine your practice.",
+      "choices": [
+        {
+          "text": "Writing fake entries at the end of placement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracking encounters, observations, emotional reactions, ethical/cultural lessons, and supervisor feedback helps students build self-awareness, clinical judgment, and resilience",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring emotional reactions completely without reflection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving logbooks blank",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does `culturally sensitive, non-judgmental communication` strengthen community mental health care?",
+      "rationale": "Respectful curiosity and non-judgmental listening build genuine therapeutic alliance.",
+      "choices": [
+        {
+          "text": "People express distress, hope, and coping through cultural idioms, faith, and family roles — listening respectfully without imposing stereotypes builds rapport and helps care fit real lives",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring how stigma shapes care-seeking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming every person feels and expresses distress identically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ridiculing cultural or spiritual perspectives",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `collaboration with primary health care, families, and community resources` important in community mental health?",
+      "rationale": "Coordinated local care helps prevent relapses and supports meaningful community living.",
+      "choices": [
+        {
+          "text": "Working in total isolation from clinics and families",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating every visit as a one-off isolated event",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring medication adherence or follow-up appointments",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sustained recovery depends on ongoing clinic follow-up, medication/psychosocial continuity, supportive family environments, and social/livelihood links — no single worker can do it alone",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should a student do when encountering an unfamiliar mental health presentation or complex family dynamic on practicum?",
+      "rationale": "Practicing within scope and seeking timely supervision are signs of safe, growing clinical judgment.",
+      "choices": [
+        {
+          "text": "Observe carefully, ask respectful clarifying questions within your scope, consult your preceptor/supervisor for guidance, and review evidence-based principles afterward rather than guessing beyond your training",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pretend to know everything when unsure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Act outside your student scope without supervision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore supervisor advice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What characterizes a strong `end-of-practicum reflection/summary` in community mental health?",
+      "rationale": "A grounded practicum summary reflects real learning and readiness for continued growth.",
+      "choices": [
+        {
+          "text": "Missing dates or verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear overview of community experiences, key insights on stigma/recovery/care delivery, honest reflection on personal growth and learning needs, and verified preceptor sign-off",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Generic copied sentences with no real field observations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Claiming zero growth across the rotation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
