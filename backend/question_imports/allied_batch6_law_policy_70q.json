@@ -1,0 +1,1836 @@
+{
+  "HIM-224": [
+    {
+      "text": "Under Ghana's Health Professions Regulatory Bodies Act, 2013 (Act 857), which statutory Part establishes the Allied Health Professions Council (AHPC) that regulates Health Information Officers?",
+      "rationale": "Act 857 is organized into five parts: Part One establishes the AHPC, Part Two the Medical and Dental Council, Part Three the Nursing and Midwifery Council, Part Four the Pharmacy Council, and Part Five the Ghana Psychology Council.",
+      "choices": [
+        {
+          "text": "Part One",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Part Two",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Part Three",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Part Five",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A registered Allied Health Officer under Act 857 changes their residential address and legal surname after marriage. Within how many days must they notify the Registrar?",
+      "rationale": "Act 857 requires registered practitioners to notify the Registrar of any change in name or address within 30 days so the national register and regulatory correspondence remain accurate.",
+      "choices": [
+        {
+          "text": "7 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "14 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "30 days",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "90 days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Act 857, how long is a Temporary Registration certificate valid in any given year, and for how many consecutive years may it be renewed?",
+      "rationale": "Temporary registration under Act 857 supports time-limited approved practice (such as visiting specialists or missions), valid for up to 3 months yearly and renewable for a maximum of 3 years.",
+      "choices": [
+        {
+          "text": "Up to 6 months per year, renewable for 10 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Not more than 3 months per year, renewable yearly for not more than 3 years",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1 full year, non-renewable",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Permanent for life once issued",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before the Board of a regulatory council under Act 857 can cancel a practitioner's registration, what minimum advance notice must be given, and which court hears appeals?",
+      "rationale": "Procedural fairness under Act 857 requires giving at least 30 days' notice before cancelling registration, and practitioners dissatisfied with a Board decision may appeal to the High Court.",
+      "choices": [
+        {
+          "text": "No notice required; appeal to the local police station",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "14 days' notice; appeal to the District Assembly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At least 30 days' notice of intention to cancel; appeal to the High Court",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "90 days' notice; appeal directly to Parliament",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Data Protection Act, 2012 (Act 843), how are patient medical records and diagnoses classified?",
+      "rationale": "Act 843 classifies health information as special personal data, requiring strict lawful processing, access controls, security safeguards, and registration of data controllers with the Data Protection Commission.",
+      "choices": [
+        {
+          "text": "Public open-access directory records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Special personal data requiring heightened legal safeguards and confidentiality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Disposable administrative scrap records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intellectual property owned exclusively by hospital IT vendors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A journalist calls a district hospital Records Unit asking whether a local assemblyman was admitted with liver disease after a minor road crash. What is the legally and ethically CORRECT response?",
+      "rationale": "Even confirming that a named individual is receiving care breaches patient confidentiality unless authorized by the patient, valid legal process, or narrow statutory exceptions.",
+      "choices": [
+        {
+          "text": "Confirm the ward number only so the reporter does not visit the wrong room",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give the diagnosis off the record if the journalist promises not to name you",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neither confirm nor deny whether the person is a patient and politely direct the caller to official hospital management/patient consent channels",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Send a redacted screenshot of the admission ledger",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a patient requests access to copies of their own clinical folder, which principle under Ghana's Data Protection Act and GHS Patient's Charter governs the Records Unit's action?",
+      "rationale": "The original folder remains hospital custody for legal continuity, while patients retain a right to inspect or obtain verified copies/summaries of their own personal health data without unauthorized edits.",
+      "choices": [
+        {
+          "text": "Patient records are strictly forbidden from ever being shared with the patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The patient has a lawful right to information and access to their personal health record subject to verified identity and formal hospital release procedures",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only neighbours may inspect the folder after paying a fee",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Records may be altered quietly before handing over copies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice preserves medico-legal integrity when correcting an inaccurate clinical entry discovered inside a signed paper patient folder?",
+      "rationale": "Obscuring, deleting, or tearing pages destroys the legal audit trail and looks like tampering in court. Single-line strike-throughs preserve complete accountability and transparency.",
+      "choices": [
+        {
+          "text": "Apply liquid correction fluid (Tipp-Ex) so the error disappears completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tear out the page and rewrite it neatly from memory",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Draw a single neat line through the error keeping it legible, write the correct entry beside it, and add date, time, and initials/signature",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leave the mistake and ask a colleague to erase it quietly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Act governs the National Health Insurance Authority (NHIA), provider credentialing, and supervision of both commercial and mutual private health insurance schemes in Ghana?",
+      "rationale": "Act 852 establishes the NHIA to operate Ghana's NHIS, credential facilities, and supervise private health insurance schemes — and permits residents to hold both NHIS and private cover simultaneously.",
+      "choices": [
+        {
+          "text": "Data Protection Act, 2012 (Act 843)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National Health Insurance Act, 2012 (Act 852)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Public Health Act, 2012 (Act 851)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Health Professions Regulatory Bodies Act, 2013 (Act 857)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A police investigator arrives at the Records Department demanding a patient's full confidential HIV clinic notes verbally with no warrant or court order. What should the Records Officer do?",
+      "rationale": "Law enforcement requests still require lawful authority (patient authorization, court order/subpoena, or specific statutory mandate). Escalating through hospital leadership protects both the patient's rights and the officer legally.",
+      "choices": [
+        {
+          "text": "Hand over the original physical folder immediately out of fear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Decline unauthorized verbal release, escalate promptly to the Hospital Director/Legal Officer, and require a valid written court order or documented patient consent before releasing copies",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Read the notes aloud over the telephone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hide the folder permanently outside the hospital",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-313": [
+    {
+      "text": "Under Ghana's 5th Edition Guidelines for Case Management of Malaria (2023/2024), which NEW oral ACT option was added alongside Artesunate-Amodiaquine, Artemether-Lumefantrine, and Dihydroartemisinin-Piperaquine for uncomplicated malaria?",
+      "rationale": "Ghana's 5th Edition malaria guideline (based on the December 2022 revised Antimalarial Medicine Policy) expanded first-line uncomplicated ACT choices to include Artesunate-Pyronaridine alongside AA, AL, and DHA-PPQ.",
+      "choices": [
+        {
+          "text": "Chloroquine monotherapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sulphadoxine-Pyrimethamine monotherapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Artesunate-Pyronaridine (AP)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral penicillin V",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How did Ghana's 5th Edition malaria guideline (2023/2024) update treatment of UNCOMPLICATED Plasmodium falciparum malaria during the FIRST trimester of pregnancy?",
+      "rationale": "Updated WHO (March 2023) and Ghana 5th Edition guidelines removed the historical blanket restriction against AL in the first trimester, recognizing its strong safety and superior efficacy against maternal/foetal malaria complications.",
+      "choices": [
+        {
+          "text": "ACTs remain completely forbidden even when life-saving",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only herbal decoctions are permitted",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Artemether-Lumefantrine (AL) and other recommended ACTs are now supported in the first trimester",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose primaquine is given first-line",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the three headline 2024-2028 targets of Ghana's National Malaria Elimination Strategic Plan (NMESP) using 2022 as baseline?",
+      "rationale": "NMESP 2024-2028 shifts Ghana decisively from broad control toward targeted elimination — aiming for 50% lower morbidity, 90% lower mortality, and zero local transmission in 21 designated districts.",
+      "choices": [
+        {
+          "text": "Eliminate malaria in all 261 districts by 2025",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduce morbidity by 50%, reduce mortality by 90%, and eliminate malaria in 21 very-low-burden districts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stop distributing bed nets while keeping drugs only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Achieve 10% reduction in testing rates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which parenteral medication is the first-line treatment for SEVERE/COMPLICATED malaria in adults and children (weight-adjusted: 2.4 mg/kg above 20 kg; 3.0 mg/kg under 20 kg)?",
+      "rationale": "Parenteral artesunate clears parasites rapidly and lowers mortality markedly compared with quinine. Complete a full 3-day oral ACT course once the patient completes at least 24 hours of parenteral therapy and tolerates oral intake.",
+      "choices": [
+        {
+          "text": "Oral Sulphadoxine-Pyrimethamine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intravenous (or intramuscular) Artesunate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral doxycycline alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intramuscular gentamicin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under WHO Consolidated Tuberculosis Guidelines (Module 4, updated 2025 / 2nd edition Sept 2026), which 6-month all-oral regimen is recommended for MDR/RR-TB in patients aged 14 years and older?",
+      "rationale": "All-oral 6-month BPaLM (plus 6-month BDLLfxC, which extends shorter all-oral care to children) replaces toxic prolonged injectable regimens with far higher cure rates and better tolerability.",
+      "choices": [
+        {
+          "text": "24 months of daily injectable kanamycin alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2HRZE/4HR",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "BPaLM (bedaquiline, pretomanid, linezolid, and moxifloxacin)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Isoniazid monotherapy for 1 month",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "For a newly diagnosed HIV-negative adult with drug-susceptible pulmonary TB, what is the standard 6-month daily regimen, and which 4-month shorter alternative exists for non-severe TB in children/adolescents (3 months-16 years)?",
+      "rationale": "Daily fixed-dose combination 2HRZE/4HR remains the backbone of DS-TB care, while WHO recommends 4-month 2HRZ(E)/2HR for eligible children/adolescents with non-severe TB (and 4-month 2HPMZ/2HPM for ages 12+ where available).",
+      "choices": [
+        {
+          "text": "Standard 6-month: 2HRZE/4HR; paediatric non-severe 4-month: 2HRZ(E)/2HR",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Standard 12-month streptomycin; paediatric 1-month rifampicin only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Standard 2-week amoxicillin; paediatric 3-week ethambutol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Standard 9-month monotherapy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A newly diagnosed pulmonary TB patient also tests HIV-positive with CD4 count of 180 cells/mm3. Under WHO TB-HIV guidance, when should antiretroviral therapy (ART) be initiated?",
+      "rationale": "Starting ART within 2 weeks of TB therapy markedly reduces mortality among PLHIV co-infected with TB. Screen closely for TB-IRIS and verify rifampicin-ART drug interactions (e.g., dolutegravir dose adjustment).",
+      "choices": [
+        {
+          "text": "Wait until the entire 6-month TB treatment finishes completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "As soon as possible within 2 weeks of starting TB treatment, regardless of CD4 count (except special caution in TB meningitis)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never give ART alongside rifampicin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait 12 months after sputum smear clears",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What do the three numbers in the UNAIDS 95-95-95 HIV targets represent, and approximately where did Ghana's cascade stand per Ghana AIDS Commission reporting (Oct 2026)?",
+      "rationale": "Ghana's largest gap remains the FIRST 95 (case-finding/testing at 70%), highlighting the urgency of HIV self-testing, PITC, index testing, and stigma reduction alongside strong viral suppression (92%).",
+      "choices": [
+        {
+          "text": "95% vaccinated, 95% hospitalized, 95% cured; Ghana at 10-20-30",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "95% of PLHIV know their status, 95% diagnosed on ART, 95% on ART virally suppressed; Ghana working from 70-81-92",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "95% male testing, 95% urban funding, 95% condom sales; Ghana at 50-50-50",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "95% CD4>500, 95% free transport, 95% zero stigma",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does Ghana's malaria elimination strategy integrate single low-dose primaquine in low-transmission areas alongside standard ACT case management?",
+      "rationale": "ACTs rapidly clear asexual blood-stage parasites causing illness, whereas single low-dose primaquine kills mature P. falciparum gametocytes responsible for infecting feeding Anopheles mosquitoes.",
+      "choices": [
+        {
+          "text": "To replace bed nets completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To act as a gametocytocidal transmission-blocking agent reducing onward spread of Plasmodium falciparum to mosquitoes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To prevent yellow fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To treat bacterial sepsis concurrently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Ghana, which statutory body established under Act 938 (2016) coordinates the multisectoral national HIV and AIDS response?",
+      "rationale": "The Ghana AIDS Commission Act, 2016 (Act 938) empowers GAC to coordinate policy, resource mobilization, prevention strategies, and monitoring toward ending AIDS as a public health threat.",
+      "choices": [
+        {
+          "text": "Food and Drugs Authority (FDA)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ghana AIDS Commission (GAC)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pharmacy Council",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National Accreditation Board",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-312": [
+    {
+      "text": "Under Ghana's Public Health Act, 2012 (Act 851) and Tobacco Control Regulations, 2016 (L.I. 2247), which legal duties fall on the manager/owner of a public place or workplace?",
+      "rationale": "Act 851 (Secs. 58, 77) and L.I. 2247 enforce smoke-free public spaces by requiring visible no-smoking signage, removal of ashtrays, active enforcement, and barring anyone under 18 from designated smoking areas.",
+      "choices": [
+        {
+          "text": "Supply free ashtrays at every desk and allow indoor smoking after 6 PM",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post compliant no-smoking signs at entrances, remove ashtrays, and take steps to stop anyone smoking in prohibited areas",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allow teenagers aged 15 inside designated smoking rooms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replace signs only once every 10 years",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What statutory penalty applies in Ghana for violating smoke-free provisions under the Public Health Act, 2012 (Act 851), including ongoing noncompliance?",
+      "rationale": "Enforcing meaningful statutory penalties deters indoor secondhand-smoke exposure and aligns Ghana's tobacco laws with WHO FCTC Article 8 smoke-free obligations.",
+      "choices": [
+        {
+          "text": "Verbal warning only with zero legal penalty",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A fine of 750 penalty units and/or imprisonment up to 3 years, plus an additional 10 penalty units per day for a continuing offence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Automatic confiscation of a driver's licence for 1 month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GHS 5 administrative parking ticket",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which action exemplifies the Ottawa Charter action area 'Build Healthy Public Policy' rather than pure individual health education?",
+      "rationale": "Healthy public policy alters the wider legal, fiscal, and commercial environment so the healthier choice becomes the easier default for the entire population.",
+      "choices": [
+        {
+          "text": "Handing out pamphlets telling teenagers to avoid sugary drinks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Advocating for sugar-sweetened beverage excise taxes, clear front-of-pack nutrition labels, and smoke-free legislation enacted by government",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Running one private fitness class for 12 friends",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Putting a poster behind a clinic door",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When preparing a 1-page policy brief for a busy District Chief Executive (DCE) or Member of Parliament, which structure is MOST persuasive?",
+      "rationale": "Decision-makers scan briefs in under 2 minutes; leading with local burden, practical feasible options, and a concrete decision ask dramatically boosts policy adoption.",
+      "choices": [
+        {
+          "text": "Twelve pages of unformatted raw regression output with no recommendation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Short punchy problem statement with local data, concise policy options with cost/impact trade-offs, and one clear actionable 'Ask'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Academic literature review starting in 1920",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A dense legal complaint attacking the DCE personally",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes 'media advocacy' from traditional social-marketing health advertising?",
+      "rationale": "Rather than telling individuals merely to try harder, media advocacy shifts the spotlight onto policy accountability — such as safe school water, road-traffic speed limits, or tobacco regulation.",
+      "choices": [
+        {
+          "text": "Media advocacy buys billboards reminding people to brush teeth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Media advocacy uses news coverage, op-eds, and public dialogue strategically to reframe health issues as structural/policy problems and pressure decision-makers to act",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Media advocacy avoids journalists completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both mean handing out printed clinic receipts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In stakeholder analysis using a Power-Interest Grid, how should an advocacy coalition engage stakeholders who have HIGH Power and LOW current Interest in a proposed sanitation bye-law?",
+      "rationale": "Tailoring communication frequency and framing to power and interest prevents influential neutral actors from unexpectedly blocking a policy late in approval.",
+      "choices": [
+        {
+          "text": "Ignore them completely until launch day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keep them satisfied through crisp, concise high-level updates framing benefits relevant to their priorities (e.g., cost savings, reputation, votes) without overwhelming detail",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Flood them with 40 daily technical WhatsApp voice notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Attack them publicly on radio first",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the core benefit of building a broad cross-sector advocacy coalition (e.g., linking youth groups, religious leaders, clinicians, transport unions, and media)?",
+      "rationale": "Broad alliances make health policy reforms politically durable and resilient against opposition from commercial or entrenched interests.",
+      "choices": [
+        {
+          "text": "It lets every group hide responsibility",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It pools credibility, diverse networks, technical evidence, and grassroots voice so policy-makers cannot dismiss the ask as a single self-interested lobby",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates the need for any data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It guarantees zero debate ever occurs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which strategy helps health advocates overcome industry pushback during policy debates (e.g., alcohol or ultra-processed food marketing to children)?",
+      "rationale": "Credibility and transparency are an advocate's strongest shields; opposing commercial interests quickly exploit overstated claims or sloppy evidence.",
+      "choices": [
+        {
+          "text": "Inventing exaggerated fake mortality statistics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using transparent peer-reviewed evidence, disclosing conflicts of interest, mobilizing parent/community voices, and proactively framing policies around child protection and economic productivity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Negotiating secret unrecorded backroom deals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refusing to speak to the public",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'policy window' in Kingdon's Multiple Streams Framework?",
+      "rationale": "Prepared advocates keep evidence-based briefs ready on the shelf so they can move rapidly the moment public attention and political will converge.",
+      "choices": [
+        {
+          "text": "An actual glass window inside the Ministry of Health",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A brief strategic moment when the Problem, Policy, and Political streams align (e.g., after an outbreak or election manifesto launch), opening rare momentum to pass a ready policy proposal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A fixed 10-year ban on proposing new laws",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A hospital billing receipt",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must health advocates monitor 'policy implementation' AFTER a bye-law or parliamentary act is formally passed?",
+      "rationale": "A law on paper delivers zero health benefit until regulations, budgets, inspectors, and community oversight turn statutory text into daily lived protection.",
+      "choices": [
+        {
+          "text": "Passing a law automatically enforces itself with zero budget",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Many well-written laws fail quietly due to missing legislative instruments, unfunded inspection teams, weak public awareness, or poor enforcement",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Monitoring is illegal after Presidential assent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "So advocates can erase the policy next month",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-222": [
+    {
+      "text": "Which three mass-consumption food vehicles are covered by Ghana's mandatory large-scale food fortification programme (salt iodization since 1996; wheat flour and vegetable oil since 2010)?",
+      "rationale": "Ghana targets widely consumed staple condiments and ingredients so vulnerable households receive essential micronutrients daily without changing cooking habits.",
+      "choices": [
+        {
+          "text": "Bottled soda, white candy, and biscuits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Salt (iodine), wheat flour (iron, zinc, folic acid, vitamin B12, B vitamins, vitamin A), and edible vegetable oil (vitamin A)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cassava dough, fresh plantain, and bottled water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coffee, tea, and powdered milk only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At household level in Ghana, what iodine concentration target corresponds to standard salt iodization compliance?",
+      "rationale": "Ghana's household-level standard targets 15 ppm iodate (higher at production/import to offset transport and storage losses) to prevent goitre, stillbirths, and irreversible iodine-deficiency cognitive impairment.",
+      "choices": [
+        {
+          "text": "15 ppm (potassium, calcium, or sodium iodate per kg salt)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "0.05 ppm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "500 ppm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5,000 ppm",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does Ghana strictly BAN potassium bromate as a flour improver in bread manufacturing?",
+      "rationale": "Under Ghana's food additive regulations (enforced by FDA Ghana), potassium bromate is banned in flour/bread production and replaced with safer oxidizers such as ascorbic acid (Vitamin C).",
+      "choices": [
+        {
+          "text": "It turns bread bright green",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It is a recognized public-health/carcinogenic hazard; approved alternatives such as ascorbic acid are mandated instead",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It makes loaves expire in 2 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It blocks iron absorption by 99%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which clinical eye signs represent progressive xerophthalmia caused by severe Vitamin A deficiency, moving from earliest functional sign to emergency corneal damage?",
+      "rationale": "Spotting early night blindness or foamy triangular Bitot's spots allows rapid oral Vitamin A rescue before irreversible corneal melting (keratomalacia) causes permanent blindness.",
+      "choices": [
+        {
+          "text": "Cataract -> glaucoma -> myopia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Night blindness (nyctalopia) -> conjunctival xerosis / Bitot's spots -> corneal xerosis/ulceration -> keratomalacia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Conjunctivitis -> stye -> drooping eyelid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Colour blindness -> optic neuritis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which nutrient-drug/diet pairing markedly ENHANCES absorption of non-haeme plant iron (e.g., from beans, kontomire, or fortified flour), versus which compound INHIBITS it?",
+      "rationale": "Advising families to pair bean/leafy stews with fresh tomato, orange, or pepper — and take tea/coffee away from mealtimes — practically doubles bioavailable iron.",
+      "choices": [
+        {
+          "text": "Tea/coffee tannins enhance absorption; Vitamin C blocks it",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin C (ascorbic acid from citrus/tomatoes/peppers) enhances non-haeme iron absorption; phytates (whole grain bran), tannins/polyphenols (tea/coffee), and calcium inhibit it",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Milk blocks Vitamin C completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cooking salt doubles iron content",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the mandatory Vitamin A fortification target in Ghana's Standard GS 813:2006 for named edible vegetable oils?",
+      "rationale": "Fat-soluble Vitamin A dissolves uniformly in edible cooking oil at 10.0 mg/kg, improving dietary absorption dramatically in meals cooked with oil — though light-protective opaque containers and proper storage prevent degradation.",
+      "choices": [
+        {
+          "text": "0.1 mg/kg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10.0 mg/kg (retinyl palmitate)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "250 mg/kg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero Vitamin A is permitted",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must children aged 6-59 months receive biannual prophylactic high-dose Vitamin A capsules during Child Welfare Clinics / campaigns even where oil fortification exists?",
+      "rationale": "Combining fortification (population baseline) with targeted supplementation (under-5s, postpartum/deficient groups) and dietary diversification delivers synergistic micronutrient protection.",
+      "choices": [
+        {
+          "text": "Supplementation eliminates the need for breastmilk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose supplementation gives reliable hepatic storage surges for young children who consume tiny oil volumes, slashing child mortality from measles and diarrhoea",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It prevents peanut allergy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oil contains toxic levels of zinc",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which micronutrient deficiency in pregnant women drives elevated risks of neural tube defects (spina bifida/anencephaly), explaining why Ghana fortifies wheat flour with folic acid?",
+      "rationale": "Fortifying flour with folic acid reaches women of reproductive age BEFORE they realize they are pregnant — protecting early neural-tube closure (completed within ~28 days post-conception).",
+      "choices": [
+        {
+          "text": "Vitamin D deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Folate (Vitamin B9) deficiency",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Selenium toxicity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iodine excess",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the core difference between 'fortification', 'biofortification', and 'supplementation' as public health nutrition strategies?",
+      "rationale": "Programs layer all three strategies depending on reach, urgency, food-market access, and cost-effectiveness across rural and urban populations.",
+      "choices": [
+        {
+          "text": "All three require daily hospital injections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fortification adds micronutrients during commercial food processing; Biofortification breeds higher nutrient levels into crops (e.g., orange-fleshed sweet potato for Vitamin A); Supplementation delivers concentrated pills/capsules/syrups directly to target groups",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Biofortification uses plastic packaging additives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supplementation is banned in children under 5",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Ghana's Northern and southern pilot surveillance studies, why do mothers and children frequently show 'hidden hunger' (multiple micronutrient deficiencies) despite normal daily calorie intake?",
+      "rationale": "Starchy staples fill stomachs cheaply without supplying sufficient vitamins and trace minerals — explaining why stunting, anaemia, and folate gaps persist alongside rising overweight/obesity.",
+      "choices": [
+        {
+          "text": "Calories from pure sugar supply abundant iron and zinc",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diets dominated by refined starchy staples with low animal-source foods, fruit, vegetable, and legume diversity satisfy energy hunger while falling short on bioavailable iron, zinc, folate, and Vitamin A",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clean water removes minerals from blood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sunlight destroys iron inside the liver",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-222": [
+    {
+      "text": "What is the correct sequence of reagents in a standard Gram stain, and what colour do Gram-positive vs Gram-negative bacteria appear under light microscopy?",
+      "rationale": "Thick peptidoglycan in Gram-positive walls retains the crystal violet-iodine complex during decolourization (purple); thinner Gram-negative walls and outer lipid membranes wash clear and pick up pink safranin.",
+      "choices": [
+        {
+          "text": "Safranin -> Iodine -> Alcohol -> Crystal Violet; Gram+ pink, Gram- purple",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Crystal violet -> Gram's iodine (mordant) -> Decolourizer (acetone-alcohol) -> Safranin (counterstain); Gram+ purple/violet, Gram- pink/red",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Methylene blue -> Acid-alcohol -> Carbol fuchsin; both green",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Crystal violet -> Water only -> Safranin; both black",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On MacConkey agar, how do lactose-fermenting coliforms (e.g., Escherichia coli) differ visually from non-lactose fermenters (e.g., Salmonella or Shigella)?",
+      "rationale": "Bile salts and crystal violet inhibit most Gram-positives, while neutral red indicator turns pink when lactose fermentation lowers pH — making MacConkey both selective and differential.",
+      "choices": [
+        {
+          "text": "Lactose fermenters turn bright black; non-fermenters turn neon blue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lactose fermenters produce acid and form PINK/RED colonies; non-lactose fermenters form COLOURLESS/PALE colonies",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both are completely inhibited on MacConkey agar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-fermenters dissolve the plastic Petri dish",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is CLED (Cystine-Lactose-Electrolyte-Deficient) agar widely preferred over MacConkey alone for routine quantitative urine culture plating?",
+      "rationale": "Low electrolyte concentration inhibits Proteus swarming so discrete countable colonies (CFU/mL) can be read accurately from calibrated loops across diverse uropathogens.",
+      "choices": [
+        {
+          "text": "CLED prevents swarming of Proteus species while supporting growth of both Gram-positive and Gram-negative urinary pathogens (and differentiates lactose fermenters as yellow vs blue/green)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "CLED kills E. coli immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CLED only grows Mycobacterium tuberculosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CLED requires anaerobic incubation at 4 degrees C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which solid growth medium is strictly standardized globally for performing Kirby-Bauer disk diffusion Antimicrobial Susceptibility Testing (AST)?",
+      "rationale": "Reproducible zone diameters under CLSI and EUCAST breakpoints demand standardized Mueller-Hinton composition, depth, inoculum density (0.5 McFarland), incubation time/atmosphere, and routine ATCC QC strain checks.",
+      "choices": [
+        {
+          "text": "Blood agar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chocolate agar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mueller-Hinton agar (with standardized depth ~4 mm, pH 7.2-7.4, and 0.5 McFarland inoculum)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sabouraud dextrose agar",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which phenotypic screening result on Staphylococcus aureus strongly predicts MRSA (methicillin-resistant S. aureus) by inducing mecA expression reliably?",
+      "rationale": "Cefoxitin induces PBP2a/mecA expression more strongly and reproducibly than oxacillin disks, making it the recommended surrogate screen under CLSI/EUCAST guidelines — reporting resistance to virtually all beta-lactams (except anti-MRSA cephalosporins).",
+      "choices": [
+        {
+          "text": "Optochin susceptibility",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cefoxitin disk resistance (standardized surrogate for oxacillin/mecA detection)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bacitracin zone of 10 mm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Positive oxidase test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which confirmatory test detects Extended-Spectrum Beta-Lactamase (ESBL) production in Klebsiella pneumoniae or E. coli?",
+      "rationale": "Clavulanate inhibits Ambler Class A ESBL enzymes, restoring cephalosporin activity and widening the inhibition zone noticeably (>=5 mm) on disk diffusion testing.",
+      "choices": [
+        {
+          "text": "A >=5 mm increase in zone diameter around ceftazidime or cefotaxime combined with clavulanic acid compared with the cephalosporin disk alone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Positive coagulase tube test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dark green haemolysis on blood agar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Motility at 22 degrees C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which rapid benchtop biochemical tests distinguish Staphylococcus aureus from Coagulase-Negative Staphylococci (CoNS) and Streptococcus species?",
+      "rationale": "Simple step-wise flowcharts (Gram+ cocci in clusters -> Catalase+ -> Coagulase+) differentiate clinically vital S. aureus rapidly from common skin-contaminant CoNS.",
+      "choices": [
+        {
+          "text": "Urease positive only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Catalase positive (separates Staphylococci from catalase-negative Streptococci) AND Coagulase positive (separates S. aureus from CoNS)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oxidase positive and lactose negative",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Indole positive and citrate positive",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During adult blood culture collection, why is strict skin asepsis (e.g., 70% alcohol + chlorhexidine/tincture iodine allowed to dry fully) plus adequate blood volume (e.g., 8-10 mL per bottle, 2 sets) essential?",
+      "rationale": "Draw 2 sets from separate venipuncture sites before starting antibiotics (without delaying resuscitation in septic shock) and disinfect bottle rubber septa too.",
+      "choices": [
+        {
+          "text": "To avoid using rubber gloves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inadequate volume misses low-density bacteraemia (false negatives), while poor asepsis/wet skin introduces skin flora contaminants (false positives) driving unnecessary antibiotics",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To turn aerobic bottles anaerobic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blood volume has zero effect on sensitivity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which combination identifies Pseudomonas aeruginosa quickly on routine plates?",
+      "rationale": "Oxidase positivity quickly separates non-fermenting Pseudomonas from oxidase-negative Enterobacterales (E. coli, Klebsiella, Salmonella, Proteus).",
+      "choices": [
+        {
+          "text": "Gram-positive diplococci, optochin-sensitive, catalase-negative",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gram-negative rod, OXIDASE-positive, non-lactose fermenter, often grape-like odour and blue-green pyocyanin pigment on Mueller-Hinton/nutrient agar",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Yeast buds showing germ tubes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spore-forming anaerobic club-shaped rod",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the 'D-test' (double-disk diffusion) detect in Staphylococcus aureus isolates that appear Erythromycin-RESISTANT yet Clindamycin-SUSCEPTIBLE on initial reading?",
+      "rationale": "Missing inducible clindamycin resistance leads to rapid clinical treatment failure on therapy. Performing the D-test avoids dangerous false-susceptible reporting.",
+      "choices": [
+        {
+          "text": "Metronidazole synergy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inducible MLS_B resistance (erm gene) — visible as flattening ('D-shape') of the clindamycin zone facing erythromycin, warning NOT to report clindamycin as safely susceptible",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vancomycin dependence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carbapenemase production",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-323": [
+    {
+      "text": "What is the core operational goal of the WHO Mental Health Gap Action Programme (mhGAP) guideline (3rd edition, 2023; executive summary Nov 2025)?",
+      "rationale": "mhGAP scales evidence-based care in low- and middle-income countries by integrating practical algorithms for MNS conditions (depression, psychosis, epilepsy, dementia, substance use, self-harm, child/adolescent disorders) directly into routine general healthcare.",
+      "choices": [
+        {
+          "text": "Restricting all psychiatric care solely to teaching-hospital psychiatrists",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Equipping non-specialized health workers at primary, secondary, and district-level facilities to assess, manage, and refer priority mental, neurological, and substance use (MNS) conditions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing all talking therapies with mandatory sedation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating community mental health nurses",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core principle comes FIRST at the start of every mhGAP clinical module before prescribing medication?",
+      "rationale": "Good clinical communication, ruling out physical medical mimics, protecting human rights, and shared decision-making underpin safe non-specialist MNS care.",
+      "choices": [
+        {
+          "text": "Order an immediate brain MRI for every anxious patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Essential Care and Practice: respectful communication, confidentiality, dignity, human rights, informed consent, physical comorbidity check, and engaging supportive caregivers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Write the highest-dose sedative immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discharge without follow-up",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Mental Health Act, 2012 (Act 846), which earlier colonial-era/decree framework did Act 846 formally replace to shift care toward human rights and community integration?",
+      "rationale": "Act 846 replaced NRCD 30, establishing the Mental Health Authority, human-rights safeguards, independent review mechanisms, and decentralization from isolated asylums toward general/community care.",
+      "choices": [
+        {
+          "text": "The Public Health Act, 2012 (Act 851)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The Mental Health Decree, 1972 (NRCD 30)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The Data Protection Act, 2012 (Act 843)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The Pharmacy Act, 1994",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Part 3 of Ghana's Mental Health Act, 2012 (Act 846), what is the core mandate of the Mental Health Review Tribunal?",
+      "rationale": "Independent Mental Health Review Tribunals (alongside Visiting Committees under Part 4) provide vital judicial/oversight checks preventing unlawful prolonged involuntary detention and abuse.",
+      "choices": [
+        {
+          "text": "Running hospital pharmacy procurement tenders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reviewing treatment/detention orders, hearing applications for discharge, and safeguarding informed consent and rights of detained persons",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Issuing nursing examination licences",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grading medical student essays",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Part 7 of Act 846 (Rights of Persons with Mental Disorders), which practices are explicitly addressed to protect human dignity?",
+      "rationale": "Act 846 explicitly prohibits cruel/degrading treatment, protects equal citizenship rights, and restricts seclusion or physical restraint strictly to exceptional last-resort safety circumstances.",
+      "choices": [
+        {
+          "text": "Chaining patients permanently in prayer camps as routine treatment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-discrimination, basic human rights, confidentiality, privacy/autonomy, access to information, employment rights, and strict safeguards governing seclusion and restraint",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Banning patients from ever speaking to lawyers or family",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Automatic dismissal from jobs upon diagnosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the WHO mhGAP 'Epilepsy' module, which practical primary-care message prevents life-threatening status epilepticus and injuries during routine clinic follow-up?",
+      "rationale": "Never restrain limbs or put objects in the mouth during convulsions; turn safely into the recovery position, protect the head, time the seizure, and maintain steady medication supply.",
+      "choices": [
+        {
+          "text": "Tell patients to stop anti-seizure medicines instantly after 1 seizure-free month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ensure consistent daily adherence to prescribed anti-seizure medicines, avoid unsafe sudden withdrawal, counsel on triggers/drowning/fire safety, and teach urgent escalation for seizures lasting >5 minutes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Force a wooden spoon into the mouth during a convulsion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pour cold water over the face until unconscious",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which red-flag medical emergencies must a primary-care nurse rule out using mhGAP before diagnosing a patient's sudden confusion and agitation as 'primary psychosis'?",
+      "rationale": "Sudden fluctuating confusion, disorientation, and visual hallucinations point strongly toward organic delirium/medical emergency — missing hypoglycaemia or cerebral malaria can be fatal.",
+      "choices": [
+        {
+          "text": "Mild short-sightedness and dry hair",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute delirium from severe malaria, sepsis, hypoglycaemia, hypoxia, head trauma, stroke, alcohol/drug withdrawal, or toxic ingestion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Preference for loud music",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Long-standing toenail fungus",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'stepped care' when integrating mental health into Ghanaian CHPS compounds and district hospitals?",
+      "rationale": "Stepped care deploys scarce specialist psychiatrists efficiently while expanding timely care to thousands of patients within their own home districts.",
+      "choices": [
+        {
+          "text": "Sending every mildly stressed client straight to a tertiary psychiatric ward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Starting with accessible low-intensity evidence-based interventions at primary level (psychoeducation, brief counselling, community support) and stepping up promptly to medication or specialist referral for severe, complex, or high-risk cases",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating only rich urban patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using identical treatment plans regardless of severity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Act 846, how are Voluntary Treatment (Part 5) and Involuntary Treatment (Part 6) legally separated?",
+      "rationale": "Treating proxy relative consent as 'voluntary' violates patient autonomy. True voluntary admission relies on the individual's own informed choice; involuntary detention requires statutory oversight.",
+      "choices": [
+        {
+          "text": "Any neighbour can lock up a relative without court or clinical review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Voluntary patients consent freely to care and discharge rights; Involuntary admission strictly requires defined legal grounds (court recommendation / certificate of urgency procedures) with mandatory review safeguards",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Voluntary care is illegal in Ghana",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only police officers may approve voluntary admissions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does WHO mhGAP strongly recommend pairing brief structured psychosocial interventions (e.g., Problem Management Plus, Healthy Activity) alongside pharmacotherapy in primary care?",
+      "rationale": "Biopsychosocial primary care addresses biological symptoms AND real-life socioeconomic stressors, reducing long-term disability and stigma together.",
+      "choices": [
+        {
+          "text": "Drugs work only if sold with printed booklets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Psychosocial interventions tackle daily stressors, problem-solving, social isolation, and relapse triggers — giving stronger, longer-lasting recovery than pills alone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They eliminate the need to monitor suicide risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They double the price of paracetamol",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-413": [
+    {
+      "text": "Under Ghana's Health Professions Regulatory Bodies Act, 2013 (Act 857), which regulatory council oversees the licensing, registration, and professional discipline of Physician Assistants (Medical)?",
+      "rationale": "Physician Assistants (Medical) and Physician Assistants (Dental) are regulated under Part Two of Act 857 by the Medical and Dental Council (MDC), separate from AHPC and NMC.",
+      "choices": [
+        {
+          "text": "Allied Health Professions Council (Part One)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medical and Dental Council (Part Two)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nursing and Midwifery Council (Part Three)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pharmacy Council (Part Four)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the official edition of Ghana's Ministry of Health / Ghana National Drugs Programme Standard Treatment Guidelines (STG) published as the core national prescribing reference?",
+      "rationale": "The active published national edition hosted by MOH/GHS is the Ghana Standard Treatment Guidelines, 7th Edition (2017), supporting rational, cost-effective prescribing alongside specialized updated programme guidelines (e.g., 2023/2024 malaria, 2025 cardiovascular).",
+      "choices": [
+        {
+          "text": "STG 7th Edition (2017)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "STG 1st Edition (1960)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "STG 15th Edition (2026)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "US FDA Orange Book",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Ghana's rational prescribing principles, which elements make a clinical prescription legally complete and safe for dispensing?",
+      "rationale": "Using generic INN names, exact metric strengths, duration, and identifiable prescriber credentials prevents dispensing errors, antibiotic misuse, and NHIS vetting rejections.",
+      "choices": [
+        {
+          "text": "Brand nickname of the drug and 'take nicely' only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient's full name/age/weight (when paediatric), date, generic (INN) drug name, strength, dosage form, dose/frequency/duration, total quantity, clear instructions, and prescriber's name, registration number, and signature",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prescriber's nickname scribbled in pencil with zero dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Three unrelated antibiotics on one unsigned note",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ethical principle requires a Physician Assistant to respect a competent adult patient's informed refusal of a recommended elective surgical procedure — even if the clinician disagrees?",
+      "rationale": "Autonomy protects a capacitated adult's right to make decisions about their own body after receiving clear, honest disclosure of diagnosis, options, risks, benefits, and consequences of refusal.",
+      "choices": [
+        {
+          "text": "Paternalism",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Autonomy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Maleficence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Utility",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the four core elements required for valid 'informed consent' before an invasive procedure?",
+      "rationale": "A signature on paper does not equal valid consent unless the patient actually understood the information and agreed freely without pressure.",
+      "choices": [
+        {
+          "text": "Speed, silence, authority, and family payment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Decision-making capacity, adequate clear disclosure (risks, benefits, alternatives), comprehension, and voluntary agreement free of coercion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Signed blank form collected at the front gate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Agreement from the clinic cleaner alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reporting a serious unexpected Adverse Drug Reaction (ADR) observed in a Ghana district hospital, which national regulatory body receives pharmacovigilance reports (via Med Safety App or ADR portal)?",
+      "rationale": "FDA Ghana leads national pharmacovigilance, collecting ADR and AEFI reports through the Med Safety App, online reporting portal, and hospital Institutional Contact Persons to flag unsafe batches or drug signals early.",
+      "choices": [
+        {
+          "text": "Ghana Statistical Service",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food and Drugs Authority (FDA Ghana)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ministry of Trade and Industry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Electoral Commission",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which prescribing habit directly fuels Antimicrobial Resistance (AMR) and violates rational STG prescribing?",
+      "rationale": "Antibiotics have zero effect against viruses; unnecessary use destroys protective flora, increases adverse reactions, wastes patient/NHIS money, and accelerates deadly resistant infections.",
+      "choices": [
+        {
+          "text": "Confirming malaria with RDT/microscopy before prescribing an ACT",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine empiric broad-spectrum antibiotics (e.g., amoxicillin or azithromycin) for uncomplicated viral common colds or watery viral diarrhoea",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tailoring narrow-spectrum antibiotics once culture/AST returns",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Completing prescribed TB courses under DOT",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the WHO AWaRe antibiotic classification help clinicians steward prescriptions responsibly in district hospitals?",
+      "rationale": "Prioritizing Access agents for common community infections preserves Watch and Reserve antibiotics (like carbapenems or colistin) for life-threatening resistant sepsis.",
+      "choices": [
+        {
+          "text": "It sorts drugs alphabetically by price",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It groups antibiotics into Access (first-choice narrow-spectrum, lower resistance risk), Watch (broader-spectrum, higher resistance risk — reserve carefully), and Reserve (last-resort agents for MDR infections)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It encourages prescribing Reserve drugs for sore throats",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It bans oral antibiotics permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Act 852 and Ghana NHIS claims rules, why can prescribing medicines OUTSIDE the NHIS Medicines List or without matching documented ICD-10 diagnosis lead to facility claim rejections?",
+      "rationale": "Aligning clinical notes, confirmed diagnosis, and STG/NHIS Medicines List prescribing prevents denied claims that drain district hospital operating budgets.",
+      "choices": [
+        {
+          "text": "NHIS computers hate handwritten numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "NHIS vets claims strictly against approved benefit lists, STG alignment, prescriber level-of-care authorization, and clinical diagnosis consistency to ensure sustainable funds",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only imported brand names qualify for reimbursement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All herbal drugs are reimbursed automatically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "After an accidental needle-stick or blood-splash injury occurs while suturing a patient, what is the FIRST immediate ethical and occupational-safety action for the clinician?",
+      "rationale": "Prompt gentle washing, confidential incident reporting, risk stratification, and rapid HIV post-exposure prophylaxis (plus HBV assessment) dramatically minimize seroconversion risk.",
+      "choices": [
+        {
+          "text": "Squeeze and suck the wound aggressively, then hide the incident",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wash/flush immediately with soap and running water (no harsh bleach/squeezing), report immediately to the PEP focal person/supervisor, assess baseline HIV/HBV source risk, and start urgent PEP within hours if indicated (ideally <72 hrs, best within 2 hrs)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wait 3 weeks to check for fever before reporting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blame the patient publicly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
