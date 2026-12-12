@@ -18,7 +18,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from accounts.permissions import IsSubscribed
-from .models import Choice, Course, Question, QuizAnswer, QuizAttempt
+from .models import Choice, Course, Question, QuizAnswer, QuizAttempt, StudentCourseEnrollment
 from .serializers import (
     CourseDetailSerializer,
     CourseListSerializer,
@@ -168,14 +168,14 @@ class CourseListView(generics.ListAPIView):
         if user.is_superuser:
             qs = Course.objects.filter(is_published=True)
         elif getattr(user, "is_allied_health", False):
-            mapped_ids = _allied_mapped_course_ids(user)
+            mapped_ids = _allied_mapped_course_ids(user) | _enrolled_course_ids(user)
             qs = Course.objects.filter(
-                Q(level=user.level, program=user.program) | Q(id__in=mapped_ids),
+                Q(level=user.level, program=user.program) | Q(id__in=_enrolled_course_ids(user)) | Q(id__in=mapped_ids),
                 is_published=True,
             ).exclude(category="N&MC Focus")
         else:
             qs = Course.objects.filter(
-                Q(level=user.level, program=user.program)
+                Q(level=user.level, program=user.program) | Q(id__in=_enrolled_course_ids(user))
                 | Q(category="N&MC Focus"),
                 is_published=True,
             )
@@ -218,14 +218,14 @@ class CourseDetailView(generics.RetrieveAPIView):
         if user.is_superuser:
             qs = Course.objects.filter(is_published=True)
         elif getattr(user, "is_allied_health", False):
-            mapped_ids = _allied_mapped_course_ids(user)
+            mapped_ids = _allied_mapped_course_ids(user) | _enrolled_course_ids(user)
             qs = Course.objects.filter(
-                Q(level=user.level, program=user.program) | Q(id__in=mapped_ids),
+                Q(level=user.level, program=user.program) | Q(id__in=_enrolled_course_ids(user)) | Q(id__in=mapped_ids),
                 is_published=True,
             ).exclude(category="N&MC Focus")
         else:
             qs = Course.objects.filter(
-                Q(level=user.level, program=user.program)
+                Q(level=user.level, program=user.program) | Q(id__in=_enrolled_course_ids(user))
                 | Q(category="N&MC Focus"),
                 is_published=True,
             )
@@ -907,3 +907,67 @@ class PracticeAttemptLogView(APIView):
             "attempt_id": str(attempt.id),
             "score_percentage": score,
         }, status=201)
+
+
+def _enrolled_course_ids(user):
+    if not user or not getattr(user, "is_authenticated", False):
+        return set()
+    return set(
+        StudentCourseEnrollment.objects.filter(user=user).values_list("course_id", flat=True)
+    )
+
+
+from rest_framework.permissions import IsAuthenticated
+
+
+class CourseCatalogSearchView(APIView):
+    """Search-only catalog lookup. Returns [] unless q has at least 2 characters."""
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        q = (request.query_params.get("q") or "").strip()
+        if len(q) < 2:
+            return Response({"results": [], "query": q})
+
+        matches = (
+            Course.objects.filter(is_published=True)
+            .filter(Q(code__icontains=q) | Q(title__icontains=q))
+            .order_by("level", "semester", "code")[:25]
+        )
+        enrolled_ids = {str(cid) for cid in _enrolled_course_ids(request.user)}
+        payload = CourseListSerializer(matches, many=True).data
+        for item in payload:
+            item["is_added"] = str(item["id"]) in enrolled_ids
+        return Response({"results": payload, "query": q})
+
+
+class CourseEnrollmentView(APIView):
+    """Add or remove a published course from the authenticated student's courses."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, course_id):
+        try:
+            course = Course.objects.get(id=course_id, is_published=True)
+        except Course.DoesNotExist:
+            return Response({"error": "Course not found."}, status=status.HTTP_404_NOT_FOUND)
+
+        _, created = StudentCourseEnrollment.objects.get_or_create(
+            user=request.user,
+            course=course,
+        )
+        return Response(
+            {
+                "course_id": str(course.id),
+                "code": course.code,
+                "title": course.title,
+                "is_added": True,
+                "created": created,
+            },
+            status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
+        )
+
+    def delete(self, request, course_id):
+        StudentCourseEnrollment.objects.filter(user=request.user, course_id=course_id).delete()
+        return Response({"course_id": str(course_id), "is_added": False}, status=status.HTTP_200_OK)

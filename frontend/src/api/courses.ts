@@ -137,3 +137,25 @@ export async function getQuizQuestions(courseId: string): Promise<any[]> {
     const course = await getCourse(courseId)
     return (course as any).questions ?? []
 }
+
+
+export interface CatalogSearchCourse extends Course {
+    is_added?: boolean
+}
+
+export async function searchCourses(q: string): Promise<CatalogSearchCourse[]> {
+    const trimmed = q.trim()
+    if (trimmed.length < 2) return []
+    const { data } = await api.get<{ results: CatalogSearchCourse[]; query: string }>(
+        `/academics/courses/search/?q=${encodeURIComponent(trimmed)}`,
+    )
+    return data.results ?? []
+}
+
+export async function addCourseToMyCourses(courseId: string): Promise<void> {
+    await api.post(`/academics/courses/${courseId}/enroll/`)
+}
+
+export async function removeCourseFromMyCourses(courseId: string): Promise<void> {
+    await api.delete(`/academics/courses/${courseId}/enroll/`)
+}

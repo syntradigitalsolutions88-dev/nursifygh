@@ -1,8 +1,8 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
-import { useQuery } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
-import { getSmartQuizQuestions, listCourses } from "../api/courses"
+import { addCourseToMyCourses, getSmartQuizQuestions, listCourses, searchCourses } from "../api/courses"
 import { listOfflinePacks, saveOfflineCoursePack } from "../utils/offlineExamPack"
 import { useAuth } from "../contexts/AuthContext"
 import AppShell from "../components/shell/AppShell"
@@ -15,11 +15,27 @@ export default function CoursesPage() {
   const { user } = useAuth()
   const [selectedSemester, setSelectedSemester] = useState("ALL")
   const [search, setSearch] = useState("")
+  const [catalogQuery, setCatalogQuery] = useState("")
+  const queryClient = useQueryClient()
 
   const { data: courses, isLoading, error } = useQuery({
     queryKey: ["courses"],
     queryFn: listCourses,
     enabled: !!user,
+  })
+
+  const { data: catalogResults = [], isFetching: isSearchingCatalog } = useQuery({
+    queryKey: ["course-catalog-search", catalogQuery.trim()],
+    queryFn: () => searchCourses(catalogQuery),
+    enabled: !!user && catalogQuery.trim().length >= 2,
+  })
+
+  const addCourseMutation = useMutation({
+    mutationFn: (courseId: string) => addCourseToMyCourses(courseId),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["courses"] })
+      await queryClient.invalidateQueries({ queryKey: ["course-catalog-search"] })
+    },
   })
 
   if (!user) return null
@@ -116,7 +132,69 @@ export default function CoursesPage() {
 
         {!isLoading && !isAlliedHealth && <NmcFocusHub courses={courses ?? []} />}
 
-        {!isLoading && grouped.length > 0 && (
+                  <div className="rounded-xl border border-border bg-white p-4 space-y-3">
+            <div>
+              <h2 className="text-sm font-bold text-on-surface">
+                Missing a course from your list? Search &amp; add it
+              </h2>
+              <p className="text-xs text-on-surface-muted">
+                Type 2+ characters of the course code or title. Nothing displays until you search.
+              </p>
+            </div>
+            <input
+              type="text"
+              value={catalogQuery}
+              onChange={(e) => setCatalogQuery(e.target.value)}
+              placeholder="Search catalog by code or title (e.g., BIO, Epidemiology)..."
+              className="w-full max-w-md rounded-lg border border-border bg-white px-3 py-2 text-sm"
+            />
+            {catalogQuery.trim().length >= 2 && (
+              <div className="space-y-2 pt-1">
+                {isSearchingCatalog ? (
+                  <p className="text-xs text-on-surface-muted">Searching courses...</p>
+                ) : catalogResults.length === 0 ? (
+                  <p className="text-xs text-on-surface-muted">
+                    No published courses found for &ldquo;{catalogQuery.trim()}&rdquo;.
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {catalogResults.map((item) => {
+                      const isAdded = allCourses.some((c) => String(c.id) === String(item.id)) || Boolean(item.is_added)
+                      return (
+                        <div
+                          key={item.id}
+                          className="flex items-center justify-between gap-3 rounded-lg border border-border p-3"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-brand-700">{item.code}</p>
+                            <p className="text-sm font-semibold text-on-surface truncate">{item.title}</p>
+                            <p className="text-[11px] text-on-surface-muted">
+                              {item.program_display} · {item.level_display} · {item.question_count} Qs
+                            </p>
+                          </div>
+                          {isAdded ? (
+                            <span className="shrink-0 rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-bold text-emerald-700">
+                              Added
+                            </span>
+                          ) : (
+                            <Button
+                              size="sm"
+                              disabled={addCourseMutation.isPending}
+                              onClick={() => addCourseMutation.mutate(String(item.id))}
+                            >
+                              Add Course
+                            </Button>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {!isLoading && grouped.length > 0 && (
           <div className="space-y-6">
             <div className="border-b border-border overflow-x-auto">
               <div className="flex gap-1 min-w-max">

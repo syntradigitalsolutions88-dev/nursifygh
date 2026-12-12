@@ -866,3 +866,31 @@ class LicensureExamBlueprint(models.Model):
 
     def __str__(self) -> str:
         return f"{self.code} ({self.council}, {self.pass_mark_pct}% pass)"
+
+
+class StudentCourseEnrollment(models.Model):
+    """Courses explicitly added/enrolled by a student outside their default level/program."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="enrolled_courses",
+    )
+    course = models.ForeignKey(
+        Course,
+        on_delete=models.CASCADE,
+        related_name="student_enrollments",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "course"],
+                name="uniq_student_course_enrollment",
+            )
+        ]
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.user_id} -> {self.course.code}"

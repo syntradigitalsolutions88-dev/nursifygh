@@ -35,7 +35,9 @@ from .revision_views import (
 )
 
 from .views import (
+    CourseCatalogSearchView,
     CourseDetailView,
+    CourseEnrollmentView,
     CourseListView,
     CourseQuestionsSmartView,
     MockExamSubmitView,
@@ -55,6 +57,8 @@ app_name = "academics"
 
 urlpatterns = [
     path("courses/", CourseListView.as_view(), name="course-list"),
+    path("courses/search/", CourseCatalogSearchView.as_view(), name="course-catalog-search"),
+    path("courses/<uuid:course_id>/enroll/", CourseEnrollmentView.as_view(), name="course-enroll"),
     path("courses/<uuid:id>/", CourseDetailView.as_view(), name="course-detail"),
 
     # Smart question fetcher (unseen-first priority)
