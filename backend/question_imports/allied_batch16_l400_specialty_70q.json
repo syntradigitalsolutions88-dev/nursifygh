@@ -1,0 +1,1836 @@
+{
+  "HIM-412": [
+    {
+      "text": "In digital health governance, what does Role-Based Access Control (`RBAC`) enforce across an electronic health record (EHR) system?",
+      "rationale": "Least privilege limits damage if an account is compromised or misused while letting each staff member do their job smoothly.",
+      "choices": [
+        {
+          "text": "Users receive system permissions matched to their specific clinical/administrative role and need-to-know duties (principle of least privilege), rather than everyone having unrestricted admin rights",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "System access is granted based on shoe size",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every cleaner and intern gets full permissions to edit and delete any patient's medical history",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Passwords are shared on a sticky note on the monitor",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is an immutable 'audit trail / access log' indispensable inside an electronic health information system?",
+      "rationale": "Knowing whether snooping or unauthorized chart viewing occurred requires reliable, tamper-evident logs.",
+      "choices": [
+        {
+          "text": "It replaces patient informed consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It records who accessed, viewed, created, edited, exported, or printed which patient record and when — enabling accountability, privacy breach investigation, and medicolegal verification",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It speeds up Wi-Fi download speeds automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It erases old diagnoses every midnight",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'encryption in transit' differ from 'encryption at rest' in securing health data?",
+      "rationale": "Protecting both transit and storage — plus full-disk encryption and strong MFA on laptops/phones — defends against theft and interception.",
+      "choices": [
+        {
+          "text": "Encryption in transit turns passwords into plain text",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encryption at rest only works on paper folders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encryption in transit protects data moving across networks (e.g., TLS/HTTPS between browser/mobile app and server); Encryption at rest protects data stored on servers, databases, backups, or laptops/drives",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both mean turning off the screen",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A hospital laptop containing unencrypted patient spreadsheets is stolen from an unlocked car. What is the FIRST governance/security priority once discovered?",
+      "rationale": "Prompt, transparent containment and breach evaluation limit patient harm and satisfy regulatory obligations.",
+      "choices": [
+        {
+          "text": "Pretend the laptop never existed and hide it from leadership",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disable all remaining backups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contain and assess immediately: revoke compromised credentials/sessions where applicable, report to facility IT/governance leadership and data protection/privacy channels as required, document facts objectively, and tighten physical/device security",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Post patient names online to ask thieves for return",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'interoperability' mean in digital health systems?",
+      "rationale": "Syntactic and semantic interoperability (shared standards, terminologies, and IDs) prevents fragmented care and duplicate tests.",
+      "choices": [
+        {
+          "text": "Using five incompatible spelling rules for one drug",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blocking two clinics from sharing referral summaries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing every ward to re-type data manually on paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The ability of different health information systems, applications, and devices to exchange, interpret, and use clinical/administrative data accurately and seamlessly across facilities and platforms",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must health data governance treat 'de-identified' or 'anonymized' datasets carefully before sharing for research or analytics?",
+      "rationale": "Combine direct identifier removal with aggregation/suppression of small cells and data-use governance.",
+      "choices": [
+        {
+          "text": "Names are the only way anyone can ever identify a person",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removing only a patient's name can still leave indirect quasi-identifiers (rare diagnosis + age + small village + admission date) that allow re-identification — requiring proper de-identification/governance review",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ethics rules vanish once a spreadsheet is exported",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anonymized data can never be leaked",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What practice protects electronic health systems against ransomware and accidental data loss when a server crashes or gets infected?",
+      "rationale": "Tested backups are the ultimate safety net against hardware failure, human deletion errors, and ransomware.",
+      "choices": [
+        {
+          "text": "Keeping only one copy of the database on the same drive that runs the app",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring backup restore tests",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Regular automated backups stored safely (including offline/immutable/versioned copies tested via restoration drills) alongside OS/software patching and endpoint protection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never updating operating systems for 8 years",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is Multi-Factor Authentication (`MFA`) strongly recommended for clinicians and administrators accessing EHRs or cloud health portals?",
+      "rationale": "Combining something you know (password) with something you have/are (authenticator app/token/biometric) stops most credential attacks.",
+      "choices": [
+        {
+          "text": "MFA lets users pick `'1234'` as their only security check",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MFA replaces basic data hygiene",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Even if a password is guessed, phished, or reused elsewhere, an attacker still lacks the second verification factor — dramatically raising account takeover resistance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "MFA slows down typing speed to zero",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of a 'Data Steward' in a health facility or health information unit?",
+      "rationale": "Clear data stewardship bridges technical IT teams and clinical/epidemiological users.",
+      "choices": [
+        {
+          "text": "Deleting audit logs weekly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Buying office snacks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fixing broken air conditioners",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Owning data quality, definitions, metadata standards, access alignment, and clean workflows for a specific domain/dataset so reports remain trustworthy and fit for purpose",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should staff be trained regularly on phishing and social-engineering scams in health facilities?",
+      "rationale": "Brief realistic exercises help staff spot lookalike domains, urgent lures, and credential traps before clicking.",
+      "choices": [
+        {
+          "text": "Training takes 6 months per person",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phishing emails only target bank vault doors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Attackers routinely trick staff via fake urgent emails, SMS links, or phone calls pretending to be IT support or supervisors to harvest logins — human vigilance is a vital defense layer",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Staff never receive suspicious messages",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-413": [
+    {
+      "text": "In public health surveillance, how does 'Event-Based Surveillance' (`EBS`) complement routine 'Indicator-Based Surveillance' (`IBS`, such as weekly/monthly IDSR tally reports)?",
+      "rationale": "Pairing structured indicator trends with agile event-based signals catches emerging outbreaks earlier at community and facility levels.",
+      "choices": [
+        {
+          "text": "EBS captures unstructured early signals/rumours/alerts of unusual health events or clusters (e.g., sudden unexplained deaths, school/community clusters, media/hotline tips) quickly — even before formal lab confirmation or routine monthly tallies arrive",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "EBS waits 12 months before reporting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "EBS replaces all routine clinic registers forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IBS only counts hospital chairs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under integrated disease surveillance and response (`IDSR`), why must immediate-notifiable epidemic-prone diseases (such as cholera, measles, viral haemorrhagic fevers, or meningitis) be reported urgently rather than waiting for next month's routine summary?",
+      "rationale": "Timely detection and rapid response save lives and keep localized clusters from becoming regional epidemics.",
+      "choices": [
+        {
+          "text": "Diseases stop spreading on weekends",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate reports never reach district teams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monthly summaries are printed on gold paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid alert triggers immediate field investigation, lab confirmation, ring vaccination/contact tracing, and containment before secondary transmission explodes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In `DHIMS2` routine reporting, what do built-in data validation rules and completeness/timeliness dashboards help district health teams spot?",
+      "rationale": "Automated checks flag anomalies right at entry or review so managers verify facts before decisions rely on flawed numbers.",
+      "choices": [
+        {
+          "text": "Exact weather forecasts for next year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Impossible values (e.g., 500 antenatal first visits in a CHPS compound with 20 expected births/month), missing facility submissions, arithmetic mismatches, and late reports requiring follow-up",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patient bank PINs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Surgical suture sharpness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When plotting an 'epidemic curve' (`epi curve`) during a suspected foodborne or waterborne outbreak, what does a tight clustering of cases over a short window followed by a rapid drop typically suggest?",
+      "rationale": "Shaping the epi curve alongside incubation period helps teams narrow exposure windows and transmission modes quickly.",
+      "choices": [
+        {
+          "text": "A computer monitor glitch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A common-source (often point-source) exposure — such as a single contaminated meal, water source, or gathering — whereas a gradual sawtooth/rising wave over multiple incubation periods points toward propagated person-to-person spread",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "100% immunity across all patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero exposure ever occurred",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the core purpose of a surveillance 'case definition' (suspected, probable, confirmed) during an outbreak investigation?",
+      "rationale": "Consistent case definitions prevent double-counting or wildly inconsistent tallies across clinics.",
+      "choices": [
+        {
+          "text": "Preventing sick patients from receiving care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counting only people wearing blue shirts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Applying a clear, consistent standard of clinical, epidemiological, and/or laboratory criteria so everyone on the team counts comparable cases reliably across facilities and days",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing rules every hour without notice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must surveillance teams calculate 'attack rate' or 'incidence rate' alongside raw case counts when comparing two communities?",
+      "rationale": "Rates contextualize burden relative to the population at risk and guide targeted resource allocation.",
+      "choices": [
+        {
+          "text": "Percentages always equal 100",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Raw counts are illegal in epidemiology",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Raw case counts ignore population size — a town of 2,000 with 40 cases (2.0% attack rate) has a far higher concentration of illness than a city of 200,000 with 60 cases (0.03%)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Population size never affects risk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a 'Data Review / Performance Review Meeting' at district or facility level productive for M&E?",
+      "rationale": "Data only improves health when review meetings turn numbers into practical operational fixes.",
+      "choices": [
+        {
+          "text": "Reviewing indicator trends against targets honestly, digging into root causes of gaps/anomalies, agreeing on concrete action items with named owners and deadlines, and tracking follow-through next cycle",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming junior clerks for missing supplies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping data checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reading tables aloud monotonously with zero discussion or follow-up",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'zero reporting' (explicitly confirming `0` cases of a priority notifiable disease for a reporting period rather than leaving the cell blank) important in surveillance?",
+      "rationale": "Distinguishing true zeros from non-reporting keeps surveillance sensitivity honest.",
+      "choices": [
+        {
+          "text": "A blank cell is ambiguous (did the clinic see 0 cases, or did the nurse simply forget/fail to report?), whereas explicit `0` reporting confirms active surveillance coverage",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Zero reporting replaces lab tests",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero reporting creates fake cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blank cells automatically mean 100 cases",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an outbreak investigation, what is the purpose of 'line listing' every identified case?",
+      "rationale": "A well-maintained line list is the backbone of descriptive outbreak analysis and contact tracing.",
+      "choices": [
+        {
+          "text": "Deleting patients who recover",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing a poetry book about symptoms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing clinical care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording structured key variables per case (ID, age, sex, residence/GPS, onset date, symptoms, exposure history, lab status, outcome) in a clean table to analyze person, place, and time patterns",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should programme M&E track 'equity disaggregation' (e.g., by rural vs. urban, sex, age/adolescents, wealth/NHIS status, or sub-district) rather than relying solely on a national or district average?",
+      "rationale": "Closing health gaps requires seeing where underserved groups are falling behind.",
+      "choices": [
+        {
+          "text": "Equity is unrelated to public health",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disaggregation increases total disease cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Averages always show every village accurately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A healthy average can hide severe pockets of exclusion or high mortality among remote or marginalized communities — disaggregation exposes inequities needing targeted action",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-421": [
+    {
+      "text": "Under Ghana's *Health Professions Regulatory Bodies Act, 2013 (Act 857)*, what is the overarching public-interest mandate of health regulatory councils/boards?",
+      "rationale": "Statutory regulation exists first and foremost to safeguard patients and uphold safe, ethical health practice.",
+      "choices": [
+        {
+          "text": "Issuing driving licences for commercial trucks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating all clinical training standards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maximizing private profit for one political party",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protecting the public by setting standards for training/qualification, registering and licensing eligible practitioners, maintaining codes of ethics/practice, and investigating professional misconduct or impairment",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must health practitioners maintain active registration and periodic licensing/CPD renewal as required by regulatory law?",
+      "rationale": "Verifying credentials and keeping licensure current protects public trust and lawful practice.",
+      "choices": [
+        {
+          "text": "Licensing is purely an optional hobby",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Practising while unregistered, unlicensed, or lapsed puts patients at risk and exposes both the individual and employing facility to serious legal and disciplinary consequences",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Registration never expires once granted",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CPD only applies to non-health clerks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'conflict of interest' mean in health systems governance and clinical decision-making?",
+      "rationale": "Identifying, disclosing, and managing conflicts of interest (such as improper referral kickbacks or biased procurement) preserves integrity.",
+      "choices": [
+        {
+          "text": "Disagreeing politely with a colleague during a team meeting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A situation where a practitioner's or leader's personal, financial, or secondary interests could improperly influence — or reasonably be seen to influence — impartial clinical judgment or public duty",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reading two textbooks on the same topic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Washing hands before an exam",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In health facility governance, why is clear separation between clinical quality/ethics oversight and routine administrative/financial tasks helpful?",
+      "rationale": "Strong governance aligns clinical excellence, ethical conduct, and sustainable resource stewardship.",
+      "choices": [
+        {
+          "text": "Governance boards never meet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It ensures clinical safety, patient rights, and ethical standards receive dedicated attention alongside financial and operational stewardship",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Finances have zero connection to care quality",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinicians never need to care about patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a patient or relative raises a formal complaint about perceived disrespect, billing confusion, or poor care quality, what governance approach best promotes learning and fairness?",
+      "rationale": "Fair, responsive grievance handling resolves issues early, restores trust, and highlights system flaws to fix.",
+      "choices": [
+        {
+          "text": "Threaten complainants with police for asking questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Listening respectfully, acknowledging concerns without defensiveness, following transparent complaint-handling procedures, investigating objectively, and communicating clear outcomes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Argue loudly in front of the OPD crowd and tear up the complaint",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore written complaints indefinitely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the ethical duty of a health practitioner when asked to sign a false medical report, sick note, or insurance/fitness certificate for someone who is NOT genuinely fit or examined?",
+      "rationale": "Clinical honesty and truthfulness in official records are foundational to professional integrity.",
+      "choices": [
+        {
+          "text": "Forge a colleague's signature",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sign it quickly to avoid awkwardness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Charge extra money and sign anyway",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refuse firmly and professionally — falsifying clinical/medico-legal documents violates professional ethics, honesty, and statutory law",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'accountability' operate at both individual and organizational levels inside a health system?",
+      "rationale": "Shared accountability distinguishes honest system gaps from reckless misconduct while keeping patients safe.",
+      "choices": [
+        {
+          "text": "Accountability means hiding mistakes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individuals own their clinical competence, conduct, and documentation; organizations own safe staffing, equipment/supplies, clear protocols, and fair support systems",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only junior staff are accountable when systems fail",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Organizations have zero responsibility for broken equipment",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is protecting 'patient confidentiality and privacy' essential across every part of a health system?",
+      "rationale": "Disclose confidential information only when legally authorized, consented, or strictly necessary to prevent serious harm under established rules.",
+      "choices": [
+        {
+          "text": "Telling neighbours about a patient's diagnosis speeds healing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patients share sensitive physical, mental, reproductive, and social information only when they trust it won't be gossiped about or leaked — trust is essential for timely care-seeking and public health",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Privacy laws apply only on Sunday",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality only matters for celebrities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'whistleblowing / speaking up safely' protect within a health facility?",
+      "rationale": "Safe escalation channels let staff flag serious risks early before harm compounds.",
+      "choices": [
+        {
+          "text": "Spreading malicious lies about innocent coworkers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping emergency care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Violating patient privacy on public social media",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient safety and public integrity when dangerous practices, fraud, abuse, or severe safety hazards are occurring and not corrected through normal channels",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should health promotion and health-systems leaders champion 'health equity' across rural and underserved districts in Ghana?",
+      "rationale": "Stronger primary care, fair workforce distribution, and financial protection narrow avoidable health gaps.",
+      "choices": [
+        {
+          "text": "Rural residents need fewer health services",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Equity lowers life expectancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Everyone deserves a fair opportunity to achieve good health regardless of geography, income, gender, age, or disability — addressing avoidable disparities improves population well-being nationwide",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Urban hospitals already have zero health challenges",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-323": [
+    {
+      "text": "For an endurance athlete or active youth training in hot, humid Ghanaian weather, why is paying attention to BOTH fluid AND electrolyte (especially sodium) replacement important during prolonged heavy sweating?",
+      "rationale": "Match fluid intake roughly to sweat losses without over-drinking plain water excessively, and include sodium during prolonged/heavy sweat sessions.",
+      "choices": [
+        {
+          "text": "Sweat contains pure motor oil only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dehydration improves muscle power during 2-hour runs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Electrolytes are harmful in all exercise",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Heavy sweat loses water and sodium; drinking huge volumes of plain water alone while sweating heavily can dilute blood sodium (hyponatraemia), whereas balanced fluids/electrolytes support thermoregulation and performance",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are CARBOHYDRATES essential fuel for moderate-to-high-intensity exercise and rapid muscle/liver glycogen replenishment?",
+      "rationale": "Pairing quality carbohydrates with ~20–40 g of high-quality protein across the day supports training adaptation and recovery.",
+      "choices": [
+        {
+          "text": "Athletes should eat zero carbohydrates before matches",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carbohydrates stop all muscle contraction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Working muscles rely heavily on glycogen and blood glucose during moderate-to-vigorous effort, and post-exercise carbohydrate (alongside adequate protein) restores glycogen and supports muscle repair",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Protein alone replaces all glycogen instantly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During ADOLESCENCE (rapid growth spurt + onset of menstruation in girls), which two micronutrients deserve special nutritional attention?",
+      "rationale": "Building strong bone density and adequate iron stores during adolescence pays lifelong dividends.",
+      "choices": [
+        {
+          "text": "Zero extra micronutrients are needed during growth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arsenic and fluoride excess",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iron (supporting expanding blood/muscle mass plus menstrual iron losses) and Calcium/Vitamin D (supporting peak bone mass accrual)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mercury and lead",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do energy and nutrient priorities shift during PREGNANCY compared with non-pregnant status?",
+      "rationale": "Focus on nutrient-rich whole foods, antenatal supplements, safe food hygiene, and healthy gestational weight gain.",
+      "choices": [
+        {
+          "text": "Starvation diets are recommended throughout pregnancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quality nutrient density (folate, iron, calcium, iodine, protein, healthy fats) is vital from day one, with modest additional energy needs mainly in the 2nd and 3rd trimesters rather than 'eating for two' junk calories",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Folate and iron are useless during pregnancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pregnant women should double fried snacks daily in Trimester 1",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do LACTATING mothers require extra energy and fluid support compared with pregnancy?",
+      "rationale": "Nutrient-dense meals and regular fluid intake support milk production and maternal recovery.",
+      "choices": [
+        {
+          "text": "Breastmilk is made from thin air with zero energy cost",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lactating mothers must never drink water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Breastmilk has zero calories",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exclusive breastfeeding produces nutrient-rich breastmilk daily (~700–800+ mL/day once established), requiring extra energy (~400–500 kcal/day benchmark), key micronutrients, and drinking to thirst",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In OLDER ADULTS, what age-related muscle condition ('sarcopenia') is countered by adequate distributed protein intake paired with resistance/strength exercise?",
+      "rationale": "Older adults often show 'anabolic resistance' — spreading protein across breakfast, lunch, and dinner stimulates muscle protein synthesis better than one huge evening portion.",
+      "choices": [
+        {
+          "text": "Progressive loss of skeletal muscle mass, strength, and physical function — making ~1.0–1.2+ g/kg/day of quality protein (spread across meals) plus resistance activity valuable alongside vitamin D/calcium",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Complete immunity from bone loss",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sudden rapid height growth of 15 cm per year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive infant teething",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'hydration to thirst + sensible pre/post-session fluid habits' generally safer and more practical for everyday recreational exercisers than rigid over-drinking rules?",
+      "rationale": "Tailor fluid and fuel strategies to workout duration, intensity, and heat rather than one-size-fits-all extremes.",
+      "choices": [
+        {
+          "text": "Recreational walkers need IV drips every 10 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thirst never occurs during exercise",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Over-drinking 5 litres of plain water in 30 minutes is always healthy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Listening to thirst plus rehydrating sensibly after activity prevents both mild dehydration and dangerous exercise-associated hyponatraemia from over-drinking excess plain water",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'iron deficiency' especially common among female adolescent and reproductive-age athletes or active women?",
+      "rationale": "Fatigue, poor exercise tolerance, or pallor warrants proper lab evaluation (CBC/ferritin) rather than blind high-dose iron without medical guidance.",
+      "choices": [
+        {
+          "text": "Menstrual blood loss, growth/training demands, and lower dietary haem-iron intake (especially where meat intake is low) easily deplete iron stores unless addressed via food and clinical assessment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Iron is lost only through fingernails",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Women have no red blood cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exercise creates excess iron automatically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When planning meals for a young athlete or active student before an afternoon match or exam, what meal timing/composition works best 2–3 hours beforehand?",
+      "rationale": "Familiar, well-tolerated meals reduce stomach upset and keep blood glucose steady during exertion.",
+      "choices": [
+        {
+          "text": "A giant plate of heavy deep-fried food 15 minutes before sprint events",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fast-ing for 24 hours before heavy physical exertion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drinking huge sugary energy drinks on an empty stomach",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A familiar, easily digestible carbohydrate-rich meal with moderate protein and modest fat/fibre (e.g., rice/kenkey/yam/oats with fish/beans/egg and fruit/veg) — avoiding heavy greasy food or brand-new risky foods right before competing",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'bone health' across the lifecycle rely on BOTH childhood/adolescent bone building AND later-life preservation?",
+      "rationale": "Nutrition and physical activity work together across every life stage to protect mobility and independence.",
+      "choices": [
+        {
+          "text": "Peak bone mass achieved by young adulthood acts as a lifelong reserve — pairing adequate calcium and vitamin D with weight-bearing/resistance exercise lowers future osteoporosis and fracture risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fractures never occur in older adults",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calcium is stored only in hair",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bones stop needing calcium after age 10",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-321": [
+    {
+      "text": "In molecular diagnostics, what is the primary purpose of the `PCR` (`Polymerase Chain Reaction`) thermal cycling steps — denaturation, annealing, and extension?",
+      "rationale": "Each cycle roughly doubles target DNA amplicons exponentially (`2^n` after `n` cycles), enabling sensitive detection from tiny amounts of nucleic acid.",
+      "choices": [
+        {
+          "text": "Denaturation freezes samples into ice cubes; Extension boils off all DNA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Annealing dissolves glass tubes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Denaturation separates double-stranded DNA into single strands (~94–95 °C); Annealing lets specific primers bind target sequences (~50–65 °C); Extension lets thermostable DNA polymerase synthesize new complementary strands (~72 °C)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Extension counts white blood cells visually",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must an `RT-PCR` (`Reverse Transcription-PCR`) workflow include a reverse transcription step BEFORE standard DNA amplification when testing for an RNA virus (such as SARS-CoV-2, influenza, or Ebola)?",
+      "rationale": "RNA is also more prone to ribonuclease (`RNase`) degradation than DNA — handle RNA specimens and extracts carefully.",
+      "choices": [
+        {
+          "text": "Reverse transcription turns DNA into salt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RNA viruses contain no genetic material",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RNA polymerase can amplify RNA directly without cDNA in standard DNA PCR",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reverse transcriptase converts viral single-stranded RNA into complementary DNA (`cDNA`), which DNA polymerase can then amplify reliably",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In real-time quantitative `PCR` (`qPCR` / `RT-qPCR`), what does a lower Quantification Cycle / Threshold Cycle (`Cq` or `Ct`) value generally indicate (assuming valid amplification and comparable assay efficiency)?",
+      "rationale": "Always interpret `Ct` alongside assay cutoffs, internal control performance, and clinical context — never treat `Ct` as a crude direct conversion to exact disease severity on its own.",
+      "choices": [
+        {
+          "text": "`Ct` is identical to patient body temperature",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A `Ct` of `45` always means a massive viral load",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Higher initial target nucleic acid concentration in the sample (fewer amplification cycles needed to cross the fluorescence threshold), whereas a high `Ct` indicates lower initial target load or partial inhibition/degradation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "`Ct` measures sample colour in millilitres",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is strict unidirectional workflow and physical separation between 'pre-PCR' (reagent prep / nucleic acid extraction) and 'post-PCR' (amplification / detection) areas critical in molecular labs?",
+      "rationale": "Dedicated pipettes, filtered tips, frequent surface decontamination, and negative controls keep amplicon contamination out.",
+      "choices": [
+        {
+          "text": "Separation prevents tubes from rolling off desks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post-PCR rooms have lower air pressure to cool coffee",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Amplified PCR products (`amplicons`) exist in billions of copies — even microscopic aerosol carryover into pre-PCR reagents causes devastating false-positive results across patient samples",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Amplicons destroy microscopes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of a 'No-Template Control' (`NTC` / negative reagent control) in every PCR run?",
+      "rationale": "If the `NTC` amplifies (shows signal), run validity is compromised and contamination must be investigated.",
+      "choices": [
+        {
+          "text": "Extends primer length automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all positive controls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contains master mix and water/buffer instead of patient nucleic acid to verify that reagents, water, and workspace are free from contaminating target nucleic acid",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measures exact patient haemoglobin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does an 'Internal Control' (such as an endogenous human housekeeping gene like `RNase P` or a spiked exogenous control) verify in a clinical specimen test?",
+      "rationale": "A negative pathogen result is trustworthy only when both positive/negative run controls and internal sample controls behave as expected.",
+      "choices": [
+        {
+          "text": "That the incubator light works",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "That specimen collection, nucleic acid extraction, reverse transcription (if RNA), and PCR amplification worked properly without PCR inhibitors or sample-collection failure — helping prevent false negatives",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "That the patient has zero antibodies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "That sample IDs were typed in capital letters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When extracting DNA/RNA from a clinical sample, what do spectrophotometric absorbance ratios (`A260/A280` and `A260/A230`) help assess?",
+      "rationale": "PCR inhibitors from blood haem, mucin, stool, or residual extraction reagents can stall amplification and cause false negatives.",
+      "choices": [
+        {
+          "text": "Patient blood group",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exact bacterial Gram-stain colour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nucleic acid concentration (`A260`) and relative purity — where low `A260/A280` can suggest protein/phenol carryover and low `A260/A230` can suggest guanidine, carbohydrate, or solvent contamination that may inhibit downstream reactions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Expiry date of plastic gloves",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is primer/probe 'specificity' (designing sequences unique to the target pathogen rather than cross-reacting with closely related organisms or human DNA) essential?",
+      "rationale": "In silico sequence alignment and empirical wet-lab specificity testing guard against cross-reactivity.",
+      "choices": [
+        {
+          "text": "Primers bind randomly to every gene equally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specificity makes PCR take 48 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-specific primer binding or cross-reactivity with closely related species or human sequences can generate false-positive signals or misidentify the pathogen",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Human DNA never exists in clinical swabs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do nucleic acid amplification tests (`NAATs` / `PCR`) often remain positive longer — or become positive earlier — than antigen or culture tests in certain infections?",
+      "rationale": "Matching the right diagnostic method (molecular, antigen, culture, serology) to illness stage and clinical question avoids misinterpretation.",
+      "choices": [
+        {
+          "text": "`PCR` detects viral/microbial genetic fragments directly (which can appear early in infection and sometimes linger at low levels even after live culturable virus declines), whereas culture requires viable replicating organisms and serology waits for antibodies",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Culture is faster than every molecular assay",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antigen tests always detect single DNA molecules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`PCR` creates live bacteria out of thin air",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pre-analytical collection mistake commonly compromises molecular diagnostic accuracy?",
+      "rationale": "Even the best `PCR` instrument cannot rescue a poorly collected or degraded specimen ('garbage in, garbage out').",
+      "choices": [
+        {
+          "text": "Keeping cold-chain temperature within range",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Following manufacturer swab instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Labeling the tube clearly before collection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using an inappropriate swab/transport medium or expired/dry swab, poor sample collection (e.g., swabbing dry cheek instead of proper nasopharynx/lesion), or delayed/improper storage degrading nucleic acids",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-421": [
+    {
+      "text": "What does the 'mental health treatment gap' refer to in global and Ghanaian public health?",
+      "rationale": "Closing the treatment gap requires integrating mental health into primary care, community services, social support, and stigma reduction.",
+      "choices": [
+        {
+          "text": "A physical gap between two hospital beds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excess psychiatrists in every rural village",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The large proportion of people with significant mental, neurological, or substance-use conditions who receive NO appropriate evidence-based care — driven by stigma, workforce shortages, decentralization gaps, and financing barriers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patients taking too many vitamins",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the core strategy behind WHO's `mhGAP` (`Mental Health Gap Action Programme` Intervention Guide)?",
+      "rationale": "Task-sharing and primary-care integration bring basic mental health care closer to where communities actually live.",
+      "choices": [
+        {
+          "text": "Equipping non-specialist primary health-care providers (nurses, physician assistants, community clinicians) with structured, evidence-based clinical assessment, psychosocial care, and basic pharmacotherapy protocols supported by supervision and referral",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing every primary clinic with a giant isolated asylum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Banning referral to specialist teams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating all mental illness without listening to patients",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which indicator captures 'effective / service coverage' in mental health M&E better than raw outpatient headcount alone?",
+      "rationale": "Counting a single first visit without tracking retention, adherence, and functional recovery overstates real impact.",
+      "choices": [
+        {
+          "text": "Proportion of people in need with a target condition who access appropriate services AND receive adequate ongoing care/follow-up — tracked alongside quality, human rights, and recovery outcomes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Distance from the capital city in miles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Number of locked isolation cells built",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total number of pens bought by headquarters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should mental health M&E include 'social inclusion and human rights' indicators alongside symptom scales?",
+      "rationale": "QualityRights and community-based models measure real-world dignity and participation alongside clinical improvement.",
+      "choices": [
+        {
+          "text": "Recovery in mental health is not just fewer symptoms — it includes dignity, freedom from abuse/coercion, family/community acceptance, housing/livelihood participation, and rights protection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Community inclusion happens automatically without effort",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Symptom scales measure shoe comfort",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Human rights are unrelated to health outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When using routine facility mental health registers (`DHIMS2` / clinic logs) for M&E, what common limitation must analysts keep in mind?",
+      "rationale": "Combining routine facility surveillance with periodic community surveys and quality audits gives a fuller picture.",
+      "choices": [
+        {
+          "text": "Facility registers never have missing entries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine facility data only capture people who actually reach participating clinics and get diagnosed/recorded — missing untreated community cases, under-reporting in under-resourced areas, or diagnostic variation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clinic diagnoses never vary across providers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine data magically count every hidden household in a district",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'stigma reduction' central to public mental health programme evaluation and planning?",
+      "rationale": "Tracking attitudes, help-seeking delays, and lived-experience feedback helps programmes address stigma intentionally.",
+      "choices": [
+        {
+          "text": "Stigma lowers clinic waiting times",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stigma helps patients recover twice as fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stigma only exists in textbooks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stigma stops people from seeking care early, fuels family abandonment or human-rights abuses, and blocks employment/social recovery — even good clinics underperform when stigma is high",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does involving 'persons with lived experience' (service users and caregivers) strengthen mental health policy and M&E?",
+      "rationale": "Meaningful participation grounds policies and evaluations in real-world dignity and recovery.",
+      "choices": [
+        {
+          "text": "Service users should never give feedback",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Planning ignores real human impact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lived experience has zero relevance to care quality",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lived-experience voices highlight practical barriers, service quality gaps, dignity issues, and recovery priorities that technical planners alone often miss",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In planning district mental health resources, why must planners look at 'burden and need' rather than historical spending alone?",
+      "rationale": "Aligning medicines, trained staff, supervision, and community outreach with population need improves fairness and reach.",
+      "choices": [
+        {
+          "text": "Historical budgets always match current population need",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Historical budgets often concentrate heavily in one urban facility while rural districts have minimal community outreach, essential psychotropics, or referral links",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rural districts have zero mental health needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Essential medicines never run out",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'continuity of care' mean across inpatient, outpatient, and community mental health services?",
+      "rationale": "Strong continuity prevents avoidable relapses, crisis admissions, and frustrated families.",
+      "choices": [
+        {
+          "text": "Starting from scratch with zero history every single visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Seamless sharing of relevant care plans, medication continuity, timely follow-up after discharge, and coordination with families and community teams so patients don't fall through cracks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping outpatient and inpatient teams in total isolation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discharging patients without medication or follow-up dates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is tracking 'essential psychotropic medicine availability' part of mental health M&E?",
+      "rationale": "Reliable supply chains paired with psychosocial support are essential for safe, effective community care.",
+      "choices": [
+        {
+          "text": "Stockouts never happen in health facilities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medication stockouts improve adherence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Psychotropics are never needed in chronic care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stockouts of core essential medicines interrupt treatment, trigger relapse or withdrawal symptoms, erode trust in clinics, and push families toward unaffordable out-of-pocket costs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-323": [
+    {
+      "text": "What is the primary educational purpose of a structured 'Clinical Rotation Portfolio' during undergraduate health training?",
+      "rationale": "A strong portfolio turns clinical rotations from passive time-serving into intentional, evidenced competence building.",
+      "choices": [
+        {
+          "text": "Documenting verified clinical exposure, procedural/assessment competencies, reflective learning from real patient encounters, preceptor feedback, and ongoing self-directed study goals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing hands-on supervised patient care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Collecting random photocopies with zero reflection or verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing a 200-page dictionary",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In clinical reflection (such as Gibbs' or Schön's reflective cycle inside a rotation portfolio), what makes a reflection genuinely useful rather than a bare diary entry?",
+      "rationale": "Reflective analysis builds clinical judgment, humility, and better habits on subsequent rotations.",
+      "choices": [
+        {
+          "text": "Writing one sentence: `'Today I saw patients and went home.'`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming everyone else without examining your own learning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inventing fake clinical cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Describing the situation briefly, examining honest feelings/thoughts, analyzing *why* events unfolded clinically/communicatively, identifying what worked vs. what to improve, and stating concrete action steps for future patients",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must clinical rotation case write-ups and portfolio entries strictly protect patient confidentiality?",
+      "rationale": "De-identifying cases preserves rich educational value while safeguarding patient dignity and privacy.",
+      "choices": [
+        {
+          "text": "Student portfolios are exempt from privacy ethics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "De-identifying cases makes clinical lessons disappear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Even during student learning, sharing identifiable patient details (name, folder number, exact admission date/ward + rare condition) breaches privacy and trust — always de-identify appropriately",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Posting patient photos on personal social media is harmless",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a clinical preceptor or supervisor gives constructive feedback on your history-taking, physical exam, or clinical reasoning during a rotation, what is the most mature response?",
+      "rationale": "Feedback is free coaching from experienced clinicians — acting on it quickly accelerates growth.",
+      "choices": [
+        {
+          "text": "Ignore feedback because you already read a textbook",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Argue back or sulk silently and repeat the same mistake",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hide your logbook",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Listen openly without becoming defensive, ask clarifying questions to understand exact improvements needed, apply the feedback on the very next patient, and record the lesson in your portfolio",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a clinical rotation logbook track BOTH 'observed/assisted' experiences and 'performed under direct supervision' competencies honestly?",
+      "rationale": "Accurate competency tracking protects patients and helps preceptors tailor coaching to your exact readiness.",
+      "choices": [
+        {
+          "text": "Faking signatures makes skills magically appear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Honest progression tracking shows genuine skill growth safely and prevents overstating independent competence before mastering a skill reliably",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Logbooks only measure how many hours you stood still",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Honesty is optional in clinical training",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can a student use a difficult or surprising clinical case from an OPD, ward, or emergency rotation to drive deeper learning?",
+      "rationale": "Connecting real bedside cases to targeted reading cements long-term clinical memory far better than cramming alone.",
+      "choices": [
+        {
+          "text": "Guess wildly without checking guidelines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copy someone else's essay word-for-word",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forget the case immediately and never review the topic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Look up evidence-based guidelines/pathophysiology on the condition or diagnostic dilemma afterward, discuss key takeaways with your preceptor/peers, and note how it shapes future differential diagnosis or management",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is documenting 'interprofessional teamwork and communication' (working alongside nurses, midwives, lab scientists, pharmacists, records staff, and orderlies) valuable in a clinical rotation portfolio?",
+      "rationale": "Respecting every member of the care team improves communication, speed, and patient experience.",
+      "choices": [
+        {
+          "text": "Clinicians work in a solo bubble with zero teammates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Safe patient care relies on smooth collaboration across health-care roles — observing and practicing respectful teamwork prepares you for real clinical practice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Other health professionals never contribute insights",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Teamwork is irrelevant to patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should a student do immediately if uncertain or out of their depth during a hands-on clinical task on rotation?",
+      "rationale": "Knowing your limits and asking for help early is a hallmark of safe, trustworthy clinical practice.",
+      "choices": [
+        {
+          "text": "Refuse to learn anything new",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pause, ask your preceptor/supervisor for guidance or direct supervision BEFORE acting — never bluff or perform an unfamiliar invasive/high-risk procedure unsupervised",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hide the mistake if something goes sideways",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guess and hope nothing goes wrong",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does reviewing your portfolio midway through a clinical rotation help you get more out of the second half?",
+      "rationale": "Mid-rotation self-audit turns remaining weeks into targeted, high-yield practice.",
+      "choices": [
+        {
+          "text": "It reveals which conditions, clinical skills, or rotation settings you haven't seen enough of yet — letting you proactively seek those learning opportunities before the rotation ends",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It deletes missed learning targets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces end-of-rotation assessments",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It proves you never need another shift",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes a high-quality end-of-rotation summary in a clinical portfolio?",
+      "rationale": "A thoughtful portfolio documents real readiness, honest self-awareness, and commitment to lifelong safe practice.",
+      "choices": [
+        {
+          "text": "Random filler paragraphs copied from the internet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving every section blank",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unverified claims with missing dates and missing reflections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear synthesis of key clinical lessons learned, strengths built, remaining learning gaps with concrete action plans, and verified preceptor/logbook sign-off",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
