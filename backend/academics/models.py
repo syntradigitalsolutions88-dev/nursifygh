@@ -15,7 +15,7 @@ from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from accounts.models import StudentLevel
+from accounts.models import CredentialTier, RegulatoryCouncil, StudentLevel
 
 
 class CourseCategory(models.TextChoices):
@@ -712,3 +712,157 @@ class StudentToolkitActivity(models.Model):
         ordering = ["-created_at"]
         verbose_name = "Student Toolkit Activity"
         verbose_name_plural = "Student Toolkit Activities"
+
+
+class Institution(models.Model):
+    """Ghanaian tertiary health training institution for syllabus mapping."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    slug = models.SlugField(max_length=40, unique=True)
+    name = models.CharField(max_length=160)
+    short_name = models.CharField(max_length=32)
+    grading_system = models.CharField(max_length=16, default="GPA")
+    supported_tiers = models.JSONField(default=list)
+    is_active = models.BooleanField(default=True, db_index=True)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self) -> str:
+        return f"{self.short_name} ({self.slug})"
+
+
+class CanonicalTopic(models.Model):
+    """Single source of truth for a subject question bank shared across schools."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    slug = models.SlugField(max_length=80, unique=True)
+    title = models.CharField(max_length=160)
+    category = models.CharField(
+        max_length=max(20, Course._meta.get_field("category").max_length or 20),
+        choices=Course._meta.get_field("category").choices,
+        db_index=True,
+    )
+    is_shared_foundation = models.BooleanField(default=False)
+    backing_course = models.ForeignKey(
+        Course,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="canonical_topic_alias",
+    )
+    description = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ["title"]
+
+    def __str__(self) -> str:
+        return f"{self.title} ({self.slug})"
+
+
+class TopicQuestion(models.Model):
+    """M2M link allowing one Question row to serve multiple topics & schools."""
+    TIER_RANK = {"CERT": 1, "DIPLOMA": 2, "DEGREE": 3, "DOCTORATE": 4}
+    COUNCIL_SCOPE_CHOICES = [
+        ("ALL", "Shared Neutral"),
+        ("NMC", "N&MC Only"),
+        ("AHPC", "AHPC Only"),
+        ("MDC", "MDC Only"),
+    ]
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    topic = models.ForeignKey(CanonicalTopic, on_delete=models.CASCADE, related_name="question_links")
+    question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name="topic_links")
+    min_tier = models.CharField(
+        max_length=16,
+        choices=CredentialTier.choices,
+        default=CredentialTier.CERT,
+        db_index=True,
+    )
+    max_tier = models.CharField(
+        max_length=16,
+        choices=CredentialTier.choices,
+        default=CredentialTier.DOCTORATE,
+    )
+    council_scope = models.CharField(
+        max_length=12,
+        choices=COUNCIL_SCOPE_CHOICES,
+        default="ALL",
+        db_index=True,
+    )
+    weight = models.PositiveSmallIntegerField(default=1)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["topic", "question"], name="uniq_topic_question"),
+        ]
+        indexes = [
+            models.Index(fields=["topic", "council_scope", "min_tier"], name="idx_tq_topic_scope_tier"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.topic.slug} -> {self.question_id}"
+
+
+class InstitutionCourseMap(models.Model):
+    """School-specific code, title, level, semester, and credit mapping to CanonicalTopics."""
+    SEMESTER_CHOICES = [("S1", "Semester 1"), ("S2", "Semester 2")]
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    institution = models.ForeignKey(
+        Institution,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="course_maps",
+    )
+    program = models.CharField(max_length=20, db_index=True)
+    credential_tier = models.CharField(max_length=16, choices=CredentialTier.choices, db_index=True)
+    level = models.PositiveSmallIntegerField(choices=StudentLevel.choices, db_index=True)
+    semester = models.CharField(max_length=2, choices=SEMESTER_CHOICES, db_index=True)
+    local_code = models.CharField(max_length=24)
+    local_title = models.CharField(max_length=200)
+    credits = models.PositiveSmallIntegerField(default=3)
+    topics = models.ManyToManyField(CanonicalTopic, related_name="course_maps")
+    is_published = models.BooleanField(default=True, db_index=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["institution", "program", "credential_tier", "level", "semester", "local_code"],
+                condition=models.Q(institution__isnull=False),
+                name="uniq_icm_inst_prog_tier_lvl_sem_code",
+            ),
+            models.UniqueConstraint(
+                fields=["program", "credential_tier", "level", "semester", "local_code"],
+                condition=models.Q(institution__isnull=True),
+                name="uniq_icm_nat_prog_tier_lvl_sem_code",
+            ),
+        ]
+        indexes = [
+            models.Index(fields=["institution", "program", "credential_tier", "level"], name="idx_icm_lookup"),
+        ]
+        ordering = ["program", "level", "semester", "local_code"]
+
+    def __str__(self) -> str:
+        inst = self.institution.short_name if self.institution_id else "NATIONAL"
+        return f"{inst} {self.program} L{self.level} {self.semester} {self.local_code}"
+
+
+class LicensureExamBlueprint(models.Model):
+    """Metadata driving N&MC Focus, AHPC Focus, and MDC PA Focus separately."""
+    code = models.CharField(max_length=32, unique=True)
+    council = models.CharField(max_length=12, choices=RegulatoryCouncil.choices, db_index=True)
+    program = models.CharField(max_length=20, db_index=True)
+    credential_tier = models.CharField(max_length=16, choices=CredentialTier.choices)
+    title = models.CharField(max_length=160)
+    mcq_count = models.PositiveSmallIntegerField(default=100)
+    duration_minutes = models.PositiveSmallIntegerField(default=120)
+    pass_mark_pct = models.PositiveSmallIntegerField(default=60)
+    has_practical_osce = models.BooleanField(default=False)
+    is_pro_only = models.BooleanField(default=True)
+    topics = models.ManyToManyField(CanonicalTopic, related_name="licensure_blueprints")
+
+    class Meta:
+        ordering = ["council", "program", "credential_tier"]
+
+    def __str__(self) -> str:
+        return f"{self.code} ({self.council}, {self.pass_mark_pct}% pass)"

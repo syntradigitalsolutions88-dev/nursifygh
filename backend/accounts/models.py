@@ -25,6 +25,21 @@ class StudentLevel(models.IntegerChoices):
     LEVEL_200 = 200, _("Level 200")
     LEVEL_300 = 300, _("Level 300")
     LEVEL_400 = 400, _("Level 400")
+    LEVEL_500 = 500, _("Level 500")
+    LEVEL_600 = 600, _("Level 600")
+
+
+class CredentialTier(models.TextChoices):
+    CERT = "CERT", _("Certificate (2-year)")
+    DIPLOMA = "DIPLOMA", _("Diploma / Technical Officer (3-year)")
+    DEGREE = "DEGREE", _("Bachelor's / B.Sc. / BPH (4-year)")
+    DOCTORATE = "DOCTORATE", _("Professional Doctorate / MLS.D (6-year)")
+
+
+class RegulatoryCouncil(models.TextChoices):
+    NMC = "NMC", _("Nursing & Midwifery Council (N&MC)")
+    AHPC = "AHPC", _("Allied Health Professions Council (AHPC)")
+    MDC = "MDC", _("Medical & Dental Council (MDC)")
 
 
 class PlanTier(models.TextChoices):
@@ -339,6 +354,40 @@ class User(AbstractBaseUser, PermissionsMixin):
     def is_on_trial(self) -> bool:
         """True if the user is active but has not paid yet."""
         return self.has_active_subscription and not self.has_paid
+
+    institution_ref = models.ForeignKey(
+        "academics.Institution",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="students",
+        db_index=True,
+    )
+    credential_tier = models.CharField(
+        max_length=16,
+        choices=CredentialTier.choices,
+        default=CredentialTier.DEGREE,
+        db_index=True,
+    )
+
+    @property
+    def regulatory_council(self) -> str:
+        if self.program == "PA":
+            return RegulatoryCouncil.MDC
+        if self.program in ALLIED_HEALTH_PROGRAMS:
+            return RegulatoryCouncil.AHPC
+        return RegulatoryCouncil.NMC
+
+    @property
+    def licensure_label(self) -> str:
+        if self.program == "PA":
+            return "MDC Licentiate"
+        if self.program in ALLIED_HEALTH_PROGRAMS:
+            return {
+                CredentialTier.CERT: "AHPC Assistant",
+                CredentialTier.DIPLOMA: "AHPC Technical Officer",
+            }.get(self.credential_tier, "AHPC Officer")
+        return "N&MC Licensing"
 
     @property
     def is_allied_health(self) -> bool:

@@ -45,9 +45,13 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
                 "level": "NAC and NAP are two-year certificate programs (Level 100 or Level 200)."
             })
         from .models import ALLIED_HEALTH_PROGRAMS
-        if attrs.get("program") not in ALLIED_HEALTH_PROGRAMS and attrs.get("level") == 400:
+        if attrs.get("program") not in ALLIED_HEALTH_PROGRAMS and attrs.get("level") in {400, 500, 600}:
             raise serializers.ValidationError({
-                "level": "Level 400 is only available for 4-year B.Sc. Allied Health programmes."
+                "level": "Levels 400-600 are only available for Allied Health / clinical degree programmes."
+            })
+        if attrs.get("program") != "MLS" and attrs.get("level") in {500, 600}:
+            raise serializers.ValidationError({
+                "level": "Levels 500 and 600 are currently reserved for the 6-year MLS.D programme."
             })
         return attrs
 
