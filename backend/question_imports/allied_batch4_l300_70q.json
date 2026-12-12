@@ -1,0 +1,1836 @@
+{
+  "HIM-321": [
+    {
+      "text": "Under WHO Data Quality Review (DQR) dimensions, a district reporting 280 total outpatient malaria visits while the age-disaggregated sum (<5 yrs + ≥5 yrs) equals 245 violates which dimension?",
+      "rationale": "Internal consistency checks mathematical and logical agreement within the same dataset (e.g., totals matching sub-group sums, or positive tests not exceeding total tests done). External consistency compares against separate sources such as population surveys.",
+      "choices": [
+        {
+          "text": "Timeliness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Internal consistency",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "External consistency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accessibility",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A health centre leaves the 'Cholera Cases' cell completely blank in DHIMS2 during a month with zero cases instead of entering '0'. What error does this create?",
+      "rationale": "Entering an explicit '0' confirms surveillance occurred with no cases detected (zero reporting), whereas blank cells signal missing submissions and drag down facility completeness indicators.",
+      "choices": [
+        {
+          "text": "None — blank and zero mean the exact same thing in DHIMS2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It distorts reporting completeness because reviewers cannot distinguish verified zero cases from missing/unreported data",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It automatically doubles hospital revenue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It deletes the facility's org unit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a DHIMS2 validation check, 62 pregnant women are recorded as testing HIV-positive at ANC, yet only 54 women were entered under 'Total HIV Tests Performed at ANC'. What is the MOST likely root cause and fix?",
+      "rationale": "Subsets cannot logically exceed their parent denominator. Always trace discrepancies back to source registers and verify whether re-testing, duplicate counting, or missed tally sheets caused the error.",
+      "choices": [
+        {
+          "text": "Valid rare statistical anomaly — approve immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Data-entry or tallying error — cross-check the primary ANC HIV testing register with the midwife-in-charge and correct the erroneous numerator or denominator before locking the report",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delete the 8 extra positive cases from the register",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Divide both numbers by 2",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statistical auditing method uses a small random sample of folders/records to quickly classify whether a facility meets a preset accuracy threshold (e.g., ≥90% agreement) without auditing all 2,000 charts?",
+      "rationale": "LQAS tests a small fixed sample per supervision area ('lot') against a decision rule, allowing district supervisors to pinpoint poorly performing facilities rapidly and affordably.",
+      "choices": [
+        {
+          "text": "Full census enumeration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lot Quality Assurance Sampling (LQAS)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Double-blind placebo trial",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Survival Kaplan-Meier curve",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A clinic logs 100% completeness on monthly reporting, yet consistently enters monthly figures 18 days after the official 5th-of-the-month deadline. Which DQR dimension fails?",
+      "rationale": "Completeness tracks whether required reports and data elements are filled; timeliness tracks whether they arrive on or before the reporting deadline so decision-makers can act promptly.",
+      "choices": [
+        {
+          "text": "Timeliness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Completeness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Validity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Precision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Comparing a district hospital's annual DHIMS2 'Fully Immunized Child' rate (98%) against a recent national household survey showing 76% coverage checks which dimension of data quality?",
+      "rationale": "Large gaps between routine facility totals and independent household surveys (like DHS/MICS) reveal numerator inflation, inaccurate catchment-population denominators, or cross-border client leakage.",
+      "choices": [
+        {
+          "text": "Internal consistency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "External consistency (plausibility against independent benchmarks)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Encryption integrity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Typographic formatting",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a quarterly outlier check, a small CHPS compound normally reporting 40–65 monthly OPD visits suddenly shows 650 visits in July. What should the Health Information Officer do FIRST?",
+      "rationale": "Outlier screening catches transposition/extra-zero typos as well as genuine events (like an outbreak or outreach surge). Source verification ensures real signals are never erased.",
+      "choices": [
+        {
+          "text": "Publish 650 in the regional dashboard immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flag it as a statistical outlier (e.g., potential extra zero typo or mass outreach campaign) and verify directly with the CHPS officer and OPD register",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Subtract 600 arbitrarily without asking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disable the CHPS compound's login permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the difference between a 'duplicate record' error and a 'transposition' error in electronic health data entry?",
+      "rationale": "Duplicates inflate incidence/utilization counts directly, while transpositions corrupt demographics, ages, or numeric lab/MRN values — requiring edit checks and MPI matching.",
+      "choices": [
+        {
+          "text": "Both mean a patient died",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Duplicate = same patient or encounter entered twice; Transposition = two adjacent digits/characters swapped (e.g., age 42 entered as 24)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Transposition only happens on paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Duplicate records are automatically ignored in totals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a monthly Health Data Validation Meeting truly effective rather than a passive signature exercise?",
+      "rationale": "Collaborative review catches cross-department mismatches (e.g., lab malaria positives vs OPD diagnoses vs ACT dispensed) and builds shared ownership of data accuracy.",
+      "choices": [
+        {
+          "text": "Signing blank sheets 5 minutes before lunch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-disciplinary review (HIM, clinicians, lab, pharmacy, nurse-in-charge) comparing primary registers to DHIMS2, documenting root causes, assigning named owners, and tracking action-plan closure next month",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Punishing staff publicly for asking questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding errors from the Medical Superintendent",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should routine validation rules in DHIMS2 use clear min/max ranges and compulsory fields rather than relying solely on year-end manual reviews?",
+      "rationale": "Preventive automated validation at data entry costs far less time than retroactive cleaning and preserves timely data quality for monthly outbreak detection and resource allocation.",
+      "choices": [
+        {
+          "text": "Compulsory fields look brighter on mobile phones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Point-of-entry automated checks prevent invalid, missing, or implausible entries immediately before errors contaminate quarterly and national analyses",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They eliminate the need for trained staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Year-end manual checks are illegal in Ghana",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-321": [
+    {
+      "text": "Which step comes FIRST in the classic 10-step field outbreak investigation?",
+      "rationale": "Preparing team roles, PPE, specimen transport, and confirming whether observed cases exceed the expected baseline (endemic threshold) ensures resources are mobilized accurately before launching field investigation.",
+      "choices": [
+        {
+          "text": "Immediately publish the final journal paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prepare for fieldwork (verify supplies, lab kits, team roles, logistics) and establish the existence of the outbreak",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Implement permanent national legislation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Randomize patients into a drug trial",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A district reports 15 suspected typhoid cases during Week 4, compared with an average of 2–3 cases in Week 4 across the previous 5 years. Before declaring a true outbreak, what potential 'pseudo-outbreak' artefact must be ruled out?",
+      "rationale": "Confirming both the lab/clinical diagnosis and denominator shifts ensures the spike reflects genuine excess transmission rather than a lab reagent fault or reporting artefact.",
+      "choices": [
+        {
+          "text": "Global warming overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changes in reporting system, new lab RDT/testing kit causing false positives, heightened surveillance sensitivity, or sudden population influx",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normal seasonal rainfall solely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero travel by patients",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On an epidemic curve of a foodborne event, new cases keep appearing steadily at a flat elevated plateau for 3 weeks before stopping suddenly once a leaking municipal water pipe is shut off. Which pattern is this?",
+      "rationale": "Ongoing exposure to a single persistent source (e.g., contaminated pipe or borehole) creates an extended plateau without sharp successive incubation waves until the source is eliminated.",
+      "choices": [
+        {
+          "text": "Single point-source exposure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Continuous common-source outbreak",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Propagated person-to-person outbreak",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Seasonal endemic fluctuation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An epidemic curve displays progressively taller waves spaced approximately 12–14 days apart across two months. What transmission pattern does this indicate?",
+      "rationale": "Measles, meningococcal disease, or Ebola spread person-to-person produce sequential peaks separated roughly by one incubation period as secondary and tertiary generations emerge.",
+      "choices": [
+        {
+          "text": "Point-source contaminated wedding rice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Propagated outbreak (person-to-person transmission matching successive serial incubation periods)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pure laboratory contamination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One-time chemical spill",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a tiered outbreak case definition, why do field epidemiologists define 'suspected', 'probable', and 'confirmed' categories separately?",
+      "rationale": "Tiered definitions let teams isolate and trace rapidly while lab confirmation is pending, preventing delays in life-saving containment.",
+      "choices": [
+        {
+          "text": "To confuse journalists",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To maximize early sensitivity (capturing potential cases rapidly via clinical/epi links) while keeping high specificity for final laboratory-confirmed analysis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only confirmed cases need isolation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Suspected cases are excluded from line lists",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "One child in a household of 5 susceptible siblings develops chickenpox (primary case). Over the next 2 weeks, 3 of the 4 remaining susceptible siblings also fall ill. What is the Secondary Attack Rate (SAR)?",
+      "rationale": "SAR = (Secondary cases / Exposed susceptible contacts excluding the primary case) × 100 = (3 / 4) × 100 = 75%. It measures contagiousness within close-contact settings.",
+      "choices": [
+        {
+          "text": "40%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "60%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "75%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "80%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a geographic 'spot map' created early during a district cholera investigation?",
+      "rationale": "Mapping cases by residence or exposure site rapidly reveals geographic clusters (e.g., around one borehole), though teams must keep underlying population density in mind.",
+      "choices": [
+        {
+          "text": "To advertise local restaurants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To visualize spatial clustering of cases around specific water points, markets, or drainage lines and generate hypotheses about the exposure source",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To measure staff transport fuel prices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To replace laboratory stool cultures",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In an outbreak where the affected population is a small, clearly defined group (e.g., 120 guests at a funeral meal), which analytical study design is BEST to test suspected foods?",
+      "rationale": "When everyone at risk can be listed, a retrospective cohort compares exact attack rates among exposed vs unexposed individuals cleanly. When the base population is large/undefined, a case-control study (OR) is preferred.",
+      "choices": [
+        {
+          "text": "Retrospective cohort study calculating food-specific attack rates and Relative Risks (RR)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ecological correlation across 5 countries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Descriptive single case report",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-sectional census of another region",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core roles typically compose a multidisciplinary District Rapid Response Team (RRT)?",
+      "rationale": "Effective containment pairs clinical care, active surveillance, lab specimen transport, WASH, community risk communication, and clean line-list data simultaneously.",
+      "choices": [
+        {
+          "text": "Only accountants and drivers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disease control/surveillance officer, clinician, laboratory scientist, environmental/WASH officer, health promotion/RCCE lead, and data/HIM officer",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only hospital security guards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Solely external foreign journalists",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the PRIMARY objective of conducting an After-Action Review (AAR) within 1–3 months after closing an outbreak?",
+      "rationale": "Blameless AARs convert real operational lessons (e.g., cold-chain gaps, lab turnaround delays, rumour spikes) into concrete funded improvements.",
+      "choices": [
+        {
+          "text": "To assign blame and fire frontline staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To review response timelines, bottlenecks, and best practices objectively so district preparedness plans improve before the next emergency",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To archive records unread forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To cancel future IDSR training",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-311": [
+    {
+      "text": "In Motivational Interviewing (MI), what do the four letters of the core communication framework OARS stand for?",
+      "rationale": "OARS keeps conversations collaborative and client-centred — inviting autonomy and intrinsic motivation rather than lecturing or interrogating.",
+      "choices": [
+        {
+          "text": "Observe, Analyze, React, Silence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Open questions, Affirmations, Reflective listening, Summaries",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Order, Argue, Repeat, Solve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Outline, Assess, Refer, Screen",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A client with poorly controlled hypertension says, 'I know cutting salt matters, yet I hate how bland the food tastes when I try.' Which MI response is the BEST reflective listening statement?",
+      "rationale": "Double-sided reflection validates ambivalence empathetically without judging or triggering defensiveness, keeping the client engaged in solving the taste barrier.",
+      "choices": [
+        {
+          "text": "'You just have to stop complaining and eat bland food or you'll have a stroke.'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'It sounds like protecting your health matters to you, and finding meals that still taste satisfying is the tricky part.'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "'Salt tastes terrible anyway.'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'I will put you on double tablets today.'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'righting reflex' in health counselling, and why should practitioners resist it?",
+      "rationale": "Jumping straight to instructions strips ownership from the client. Drawing out the client's own reasons for change ('change talk') yields much stronger follow-through.",
+      "choices": [
+        {
+          "text": "Checking pupil reflexes in emergencies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The natural urge to immediately fix, lecture, and hand out unsolicited advice — which often pushes ambivalent clients into defensiveness and 'sustain talk'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Referring suicidal patients quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Summarizing a session accurately",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which client remark is an example of 'change talk' (desire, ability, reasons, or need)?",
+      "rationale": "Change talk voices the client's own motivation, benefits, or confidence toward change. Counsellors deliberately reinforce change talk through affirmations and open follow-up questions.",
+      "choices": [
+        {
+          "text": "'There's zero point trying to quit smoking.'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'If I cut down before my baby arrives, I'll breathe easier and save money.'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "'My uncle smoked until 80 and was fine.'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'Stop asking me about cigarettes.'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the family planning counselling acronym GATHER, what does the 'E' stand for?",
+      "rationale": "GATHER walks through Greet, Ask, Tell, Help (client chooses), Explain (details/side effects), and Return (follow-up). Clear explanation prevents panic-driven discontinuation.",
+      "choices": [
+        {
+          "text": "Enforce one method",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Explain the chosen method thoroughly (how it works, side effects, warning signs, and follow-up)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exit immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exclude partner input always",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'empathy' differ from 'sympathy' during a grief or chronic-diagnosis counselling session?",
+      "rationale": "Empathy keeps the emotional spotlight calmly on the client, creating psychological safety without infantilizing pity or emotional burnout.",
+      "choices": [
+        {
+          "text": "Sympathy builds deep boundaries; empathy ignores feelings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Empathy strives to understand and validate the client's emotional perspective without pity or taking it over; sympathy feels pity from a distance or shifts focus toward one's own sorrow",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both mean handing out cash donations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Empathy means agreeing blindly with harmful choices",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which counselling technique verifies whether a patient truly understood complex home-medication or oral-rehydration instructions?",
+      "rationale": "Patients often nod politely even when confused. Framing teach-back on the clinician ('So I can check I explained clearly...') catches misunderstandings immediately without shaming.",
+      "choices": [
+        {
+          "text": "Asking 'Do you understand?' and accepting a quick nod",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Teach-back: kindly asking the patient to show or explain in their own words how they will take/prepare it at home",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Handing over a 10-page English leaflet silently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speaking louder and faster",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A client living with HIV confides fears of stigma if family members see her ARV bottle. When is a counsellor ethically justified in breaching patient confidentiality?",
+      "rationale": "Respecting confidentiality sustains trust and clinic attendance. Exceptions are narrow, legally grounded, documented carefully, and limited to minimum necessary disclosure.",
+      "choices": [
+        {
+          "text": "Whenever a curious neighbour asks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only under strict legal/ethical exceptions such as imminent credible risk of serious harm to self or an identifiable others, mandatory statutory reporting, or valid court order — never for casual curiosity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Whenever the client misses one refill",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "On social media anonymously with town details",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When using a 'decisional balance' exercise with an ambivalent client, what are the counsellor and client jointly weighing?",
+      "rationale": "Mapping perceived trade-offs visually surfaces hidden barriers (like social pressure or cost) alongside personal motivators, helping the client resolve ambivalence independently.",
+      "choices": [
+        {
+          "text": "Clinic electricity bills vs staff overtime",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The perceived pros and cons of staying the same versus the pros and cons of making the behaviour change",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blood pressure vs pulse rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Past exam scores",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an individual counselling session, which nonverbal behaviour communicates attentive, respectful listening across Ghanaian clinic contexts?",
+      "rationale": "Respectful presence and calm pacing build rapport quickly — particularly in culturally diverse settings where direct eye contact norms vary by age and status.",
+      "choices": [
+        {
+          "text": "Checking WhatsApp notifications while asking questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Open relaxed posture, appropriate eye contact adapted to cultural norms, calm tone, unhurried silence, and minimal interruptions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Standing behind the door with arms crossed tightly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Typing non-stop facing away from the client",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-311": [
+    {
+      "text": "In the ADIME Nutrition Care Process, which sequence correctly orders the four standardized clinical documentation steps?",
+      "rationale": "ADIME standardizes dietetic reasoning globally: gather ABCD data (Assessment), write a PES statement (Diagnosis), set targeted measurable goals/therapy (Intervention), and track progress against outcomes (Monitoring & Evaluation).",
+      "choices": [
+        {
+          "text": "Assessment → Diagnosis (PES) → Intervention → Monitoring & Evaluation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Action → Diet → Intake → Menu",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assessment → Discharge → Imaging → Evaluation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audit → Diagnosis → Inspection → Meal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hospital diet is appropriate immediately post-abdominal surgery for a patient waking up with faint returning bowel sounds before advancing to solids?",
+      "rationale": "Clear liquids leave virtually zero GI residue and restore hydration gently. Because they are nutritionally inadequate in calories/protein, they should advance promptly once tolerated.",
+      "choices": [
+        {
+          "text": "Regular high-fibre spicy waakye diet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear liquid diet (clear broth, water, clear juice/gelatin — minimal residue) for short-term transition only",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High-fat fried plantain meal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whole nuts and raw cabbage salad",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the MINIMUM recommended head-of-bed (HOB) elevation during and immediately after continuous or bolus enteral tube feeding to reduce aspiration pneumonia risk?",
+      "rationale": "Keeping the upper torso elevated 30°–45° during infusion and for ~30–60 minutes after bolus feeds uses gravity to prevent reflux and pulmonary aspiration.",
+      "choices": [
+        {
+          "text": "Completely flat at 0°",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "30° to 45° elevation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "90° vertical standing only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trendelenburg head-down tilt (−15°)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before starting the very first enteral feed through a newly inserted nasogastric (NG) tube, which confirmation method is safe/reliable — and which method MUST NEVER be relied upon alone?",
+      "rationale": "Air sounds transmit easily from lungs/oesophagus to the epigastrium, causing fatal misplacement errors. X-ray confirmation (and validated bedside pH checks per local SOP) prevents catastrophic lung feeding.",
+      "choices": [
+        {
+          "text": "Auscultating air ('whoosh' test) over the stomach is the gold standard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Radiographic (X-ray) verification is the gold standard for initial placement (with acidic gastric aspirate pH check at bedside); the air-insufflation 'whoosh' test must NEVER be used alone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Submerging the tube end in water for bubbles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measuring the tube against the leg",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a low serum albumin (e.g., 28 g/L) in a febrile septic ICU patient NOT a reliable standalone marker of acute malnutrition?",
+      "rationale": "Inflammation downregulates hepatic albumin synthesis and increases vascular leak. Assess malnutrition using combined history, intake, weight loss, muscle/fat stores, and functional status (e.g., GLIM/SGA).",
+      "choices": [
+        {
+          "text": "Albumin is made strictly inside red blood cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Albumin is a negative acute-phase reactant that falls sharply during inflammation, infection, trauma, and fluid shifts regardless of recent calorie intake",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Albumin rises to 80 g/L during starvation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Albumin only measures fat intake",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A post-gastrectomy patient experiences sweating, palpitations, dizziness, and diarrhoea 20 minutes after eating a sugary porridge meal (early dumping syndrome). Which dietary advice BEST relieves symptoms?",
+      "rationale": "Hyperosmolar sugars entering the small bowel rapidly pull fluid intraluminally and trigger gut-hormone surges. Smaller balanced dry meals slow gastric emptying dramatically.",
+      "choices": [
+        {
+          "text": "Drink large glasses of sweet juice together with meals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eat small, frequent meals rich in protein and soluble fibre, avoid concentrated simple sugars, and separate liquids from solid meals by ~30 minutes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skip food all day and eat one massive dinner",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double refined sugar for fast energy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which key food-safety limit defines the 'temperature danger zone' where foodborne bacteria multiply rapidly in institutional hospital kitchens?",
+      "rationale": "Keep cold foods chilled below 5°C and hot foods held above 60°C. Avoid holding cooked hospital meals in the 5°C–60°C zone where Clostridium, Salmonella, and S. aureus proliferate.",
+      "choices": [
+        {
+          "text": "−18°C to 0°C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5°C to 60°C (approx. 4°C–60°C)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "75°C to 100°C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Above 120°C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the core clinical purpose of standardized dysphagia texture frameworks (such as IDDSI levels 0–7)?",
+      "rationale": "Standardizing thin-to-thick fluids and pureed-to-regular solids prevents fatal miscommunication between nurses, kitchen staff, and dietitians across wards.",
+      "choices": [
+        {
+          "text": "To lower salt costs on cardiac wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To match food particle size and liquid thickness precisely to a patient's swallowing safety, lowering silent aspiration and choking risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To calculate renal potassium clearance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To replace speech-language assessments",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When planning a DASH-style dietary prescription for an adult with hypertension, which nutrient adjustments work together to reduce systolic blood pressure?",
+      "rationale": "Sodium reduction plus potassium/magnesium-rich whole foods markedly lowers blood pressure and improves endothelial function alongside Ghana's lifestyle guidelines.",
+      "choices": [
+        {
+          "text": "High sodium, low potassium, high saturated fat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduced sodium intake paired with abundant potassium, magnesium, calcium, vegetables, fruits, legumes, whole grains, and low-fat dairy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exclusive white bread and canned soup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High daily energy drinks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An adult inpatient receiving continuous enteral nutrition develops watery diarrhoea (5 loose stools/day). What should the clinical nutrition team investigate FIRST before stopping feeds permanently?",
+      "rationale": "Enteral feeding itself is rarely the sole cause of diarrhoea; sorbitol-containing syrups, C. difficile/antibiotics, or contaminated hanging bags are far more common reversible culprits.",
+      "choices": [
+        {
+          "text": "Assume every patient is permanently allergic to food",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Review medications (liquid sorbitol elixirs, broad-spectrum antibiotics/C. difficile), infusion rate/bolus speed, formula osmolality, and hygiene/contamination of feeding sets",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stop all fluids immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double the infusion rate to flush the gut",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-314": [
+    {
+      "text": "Under the current ISO 15189:2022 medical laboratory standard (whose transition period closed in December 2025), how is Point-of-Care Testing (POCT) regulated?",
+      "rationale": "ISO 15189:2022 folds POCT governance, operator competency, IQC/EQA, and oversight into a single management system, withdrawing standalone ISO 22870.",
+      "choices": [
+        {
+          "text": "POCT still uses a completely separate ISO 22870 certificate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ISO 22870 was withdrawn and POCT requirements were absorbed directly into ISO 15189:2022 (primarily via Annex A) under one laboratory management system",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "POCT devices are completely exempt from QC and training",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ISO 15189:2022 bans ward glucometers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which major overarching theme distinguishes ISO 15189:2022 from the older 2012 edition?",
+      "rationale": "ISO 15189:2022 places patient welfare and risk management (aligned with ISO 22367) at the centre of every process clause, replacing standalone preventive-action paperwork with integrated risk planning.",
+      "choices": [
+        {
+          "text": "Eliminating internal audits entirely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stronger risk-based thinking focused directly on risk to patient care across every laboratory process, plus dedicated patient-focused requirements (Clause 4.3)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Removing confidentiality rules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing unverified methods in routine patient care",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under ISO 15189:2022 Clause 6.2.3, why is a generic 'competence checklist' no longer enough on its own for laboratory personnel?",
+      "rationale": "Competence proves skill; formal authorisation defines legal/operational permission to execute specific critical tasks such as releasing patient reports.",
+      "choices": [
+        {
+          "text": "Checklists cost too much paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The lab must maintain an explicit authorisation register naming exactly which activities each person is formally authorised to perform (e.g., method selection, result review/release, LIS access)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only the hospital driver needs authorisation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All interns must sign off blood-bank crossmatches immediately",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On a Levey-Jennings IQC chart, control points hover cleanly near the mean for 2 weeks, then suddenly jump ~2.5 SD above the mean and stay clustered up there over the next 8 consecutive runs. What pattern is this?",
+      "rationale": "A shift represents a sudden sustained step-change in the mean (often tied to a discrete event like switching reagent lots or recalibration). A drift/trend slopes gradually day by day (e.g., ageing lamps or deteriorating reagents).",
+      "choices": [
+        {
+          "text": "Random scatter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Systematic 'shift' (abrupt change in calibration, fresh reagent lot, pipette swap, or wavelength jump)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normal drift",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acceptable weekend pause",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Two controls are run simultaneously inside the same analytical batch: Level-1 reads +2.2 SD and Level-2 reads −2.1 SD (range = 4.3 SD). Which Westgard rule is violated and what error type does it detect?",
+      "rationale": "R_4s triggers when the spread between two control materials in the same run exceeds 4 SD (+2 SD and −2 SD). It specifically flags increased imprecision/random error.",
+      "choices": [
+        {
+          "text": "1_2s warning rule",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "R_4s rejection rule — detects random error within that single run",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "10_x rule — detects systematic error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "No rule violated",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Ten consecutive daily control measurements all fall slightly above the mean (+0.4 to +1.1 SD) without crossing +2 SD. Which Westgard rule flags this?",
+      "rationale": "Ten consecutive results on the same side of the mean have a <0.1% probability by pure chance alone (0.5^10), signaling subtle systematic bias/calibration drift.",
+      "choices": [
+        {
+          "text": "1_3s",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10_x (systematic bias/drift warning requiring investigation)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "R_4s",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "No bias can exist below +2 SD",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does External Quality Assessment (EQA / Proficiency Testing) complement daily Internal Quality Control (IQC)?",
+      "rationale": "A lab can be wonderfully precise yet consistently inaccurate (tight cluster around the wrong value). Combining daily IQC with periodic blind EQA proves both precision and accuracy.",
+      "choices": [
+        {
+          "text": "EQA replaces daily IQC completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IQC monitors day-to-day precision/stability; EQA compares the lab's blind results against peer laboratories/reference targets to verify accuracy and uncover inter-lab bias",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "EQA is only for checking staff salaries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IQC checks mail delivery speed",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A laboratory discovers an error in an automated glucose report already released 3 hours ago to the medical ward. Which step MUST follow under ISO 15189 nonconforming-work control?",
+      "rationale": "Prompt clinician notification prevents harmful dosing errors (like inappropriate insulin). Amended reports must remain traceable and clearly show both original and corrected values.",
+      "choices": [
+        {
+          "text": "Quietly overwrite the old number without telling anyone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediately notify the clinician of the erroneous result, issue a clearly marked amended/corrected report retaining full audit trail, assess clinical impact, and launch root-cause corrective action",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delete the patient's entire visit from the LIS",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blame the analyser vendor verbally without documentation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the crucial difference between a 'correction' (immediate containment) and a 'corrective action' in CAPA?",
+      "rationale": "Simply repeating failed samples masks recurring problems. True root-cause analysis (e.g., 5 Whys / Fishbone diagram) drives permanent process improvement.",
+      "choices": [
+        {
+          "text": "They mean the exact same thing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Correction fixes the immediate visible issue (e.g., repeating a bad specimen); Corrective action investigates and removes the underlying root cause so the error does not recur",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Correction is illegal during audits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Corrective action applies only to buildings",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does Turnaround Time (TAT) matter as a core laboratory quality indicator?",
+      "rationale": "Quality requires the right result on the right patient in time to guide action. Breaking TAT down into pre-analytical, analytical, and post-analytical segments reveals exact delays.",
+      "choices": [
+        {
+          "text": "Faster printers impress visitors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinicians rely on timely STAT results (e.g., potassium, troponin, malaria, CBC) to start life-saving care; tracking receipt-to-release TAT flags pre- and post-analytical bottlenecks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "TAT measures how long reagents sit on cargo ships",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only teaching hospitals track TAT",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-311": [
+    {
+      "text": "Which set correctly captures the essential elements of a collaborative Stanley-Brown Safety Plan?",
+      "rationale": "Collaborative written safety planning gives distressed patients concrete, rehearsed steps to navigate intense short-lived suicidal waves before urges peak.",
+      "choices": [
+        {
+          "text": "Signing a contract promising never to cry again",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Personal warning signs, internal coping strategies, distracting social settings/people, trusted family/friends for help, professional/crisis contact lines, and reducing access to lethal means",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Locking the patient's phone away permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only writing down medication names",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'lethal means restriction/safety counselling' one of the highest-impact evidence-based suicide prevention interventions?",
+      "rationale": "In Ghana and across LMICs, restricting impulsive access to toxic pesticides or large medication stockpiles during acute distress saves lives because most survivors of averted crises do not go on to die by suicide.",
+      "choices": [
+        {
+          "text": "People who lose access to one method automatically always switch instantly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Suicidal crises are frequently acute and brief; creating time and physical distance between impulse and highly lethal means (pesticides, firearms, excess tablets) substantially reduces fatal outcomes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It works only for adolescents",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces talking therapy completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An acutely agitated, pacing patient shouts angrily in the clinic waiting area. What is the FIRST principle of safe verbal de-escalation?",
+      "rationale": "Calm tone, adequate space, clear non-confrontational limits, and respectful empathy rapidly reduce sympathetic arousal — minimizing injuries and avoiding traumatic physical restraint.",
+      "choices": [
+        {
+          "text": "Match the shouting volume to show authority",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ensure physical safety/exit space, lower your voice calmly, use open non-threatening body language, respect personal space, listen actively, and offer simple concrete choices",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Grab the patient's arms from behind immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Crowd six guards in a tight circle blocking the door",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statement distinguishes ACTIVE suicidal ideation with plan/intent from PASSIVE death wishes?",
+      "rationale": "Clarifying ideation → intent → plan → access to means → past attempts guides proportional safety triage (structured ambulatory plan vs urgent continuous monitoring/inpatient stabilization).",
+      "choices": [
+        {
+          "text": "Passive = wishing not to wake up without thoughts/plans of causing death; Active with plan/intent = specific thoughts, method/plan, preparatory acts, or intention to end one's life — carrying higher imminent risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both carry zero risk and need no screening",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Passive thoughts automatically require police arrest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Active ideation never happens in older adults",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which factor is a well-established SHORT-TERM acute warning sign signaling urgent same-day suicide risk?",
+      "rationale": "Sudden mood calmness after intense agitation/despair can reflect resolved ambivalence after deciding to act — never dismiss farewell behaviour without immediate direct assessment.",
+      "choices": [
+        {
+          "text": "Graduating from school 8 years ago",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Expressing hopelessness/being a burden, giving away prized possessions, writing farewell messages, sudden calm relief after severe despair, or escalating substance use",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mild headache after studying",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preferring tea over coffee",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When performing a suicide risk handover to an emergency physician or crisis unit, why is a 'warm handoff' far safer than simply handing the patient a referral slip?",
+      "rationale": "Drop-off between OPD and specialist care is one of the deadliest transition windows. Direct communication, active escort/confirmation, and immediate safety planning close the gap.",
+      "choices": [
+        {
+          "text": "Warm handoffs keep the waiting room cooler",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Directly introducing the patient to the receiving clinician/family support in real time prevents dangerous drop-off during high-risk transitions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Written slips are banned by law",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It saves printing paper only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ethical rule governs breaking confidentiality for an adult client disclosing an active, credible plan to end their life tonight with means at home?",
+      "rationale": "Preventing imminent serious harm to self or others overrides routine privacy rules, limited strictly to what is necessary to ensure immediate safety.",
+      "choices": [
+        {
+          "text": "Never tell anyone under any circumstance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Duty to protect life permits narrowly sharing essential safety information with appropriate clinical/emergency/family contacts while informing the client transparently whenever safe",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Post details on the clinic noticeboard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait until the next monthly appointment",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which factor serves as an evidence-based PROTECTIVE factor lowering suicide risk (though never eliminating acute screening)?",
+      "rationale": "Protective factors buffer stress and guide strength-based safety planning — reinforcing hope, social connection, and accessible clinical care.",
+      "choices": [
+        {
+          "text": "Social isolation and chronic bullying",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strong supportive family/community ties, reasons for living/sense of purpose, access to compassionate mental health care, and active problem-solving/coping skills",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unfettered access to lethal pesticides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uncontrolled heavy alcohol binges",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During acute grief or trauma crisis intervention, why should clinicians AVOID pressuring survivors into mandatory graphic 'psychological debriefing' of every painful detail immediately?",
+      "rationale": "Aligning with WHO Psychological First Aid, supportive non-intrusive listening respects individual coping pace while linking survivors to shelter, family, and follow-up.",
+      "choices": [
+        {
+          "text": "It ruins clipboards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Evidence shows forced rapid re-exposure can intensify distress and even worsen subsequent PTSD; calm emotional stabilization, practical help, and voluntary sharing are safer",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Talking about grief is illegal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Survivors always forget trauma in 2 hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does scheduling a brief supportive phone check-in within 48–72 hours after discharge from acute crisis care significantly reduce repeat self-harm?",
+      "rationale": "Suicide/self-harm risk peaks sharply in the days and weeks right after hospital/ED discharge; structured early follow-up ('caring contacts') consistently saves lives.",
+      "choices": [
+        {
+          "text": "It bills double consultation fees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Early caring contact bridges the highest-risk post-discharge transition, reinforces safety-plan use, catches worsening distress early, and lowers isolation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It cures bipolar disorder without medication",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces family support",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-321": [
+    {
+      "text": "Under the **ATLS 11th Edition** primary trauma survey (published July 2025), what does the updated mnemonic **xABCDE** put FIRST before Airway?",
+      "rationale": "ATLS 11th Edition elevated catastrophic external hemorrhage control ('x') ahead of Airway because massive arterial bleeding can cause fatal exsanguination within minutes — before even hypoxia kills.",
+      "choices": [
+        {
+          "text": "X-ray of the skull",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "eXsanguinating (catastrophic) external hemorrhage control (direct pressure, windlass tourniquet high-and-tight on limbs, wound packing/hemostatic dressing)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "eXercise testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "eXposure to cold air",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A road-traffic trauma patient lies unresponsive with suspected cervical spine injury and snoring respirations. Which airway-opening manoeuvre is safest FIRST?",
+      "rationale": "Jaw thrust opens the airway anteriorly without flexing or extending the potentially fractured cervical spine. Head-tilt chin-lift risks devastating spinal-cord displacement.",
+      "choices": [
+        {
+          "text": "Maximal head-tilt chin-lift",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Jaw thrust manoeuvre while maintaining manual inline cervical-spine stabilization",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sitting the patient upright unsupported",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inserting a rigid nasal catheter blindly with suspected basilar skull fracture",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which classic triad (Beck's triad) points strongly toward acute cardiac tamponade following penetrating chest trauma?",
+      "rationale": "Rapid blood accumulation inside the pericardial sac compresses the chambers, impeding filling (obstructive shock). Note Cushing's triad (hypertension + bradycardia + irregular respirations) signals raised intracranial pressure, not tamponade.",
+      "choices": [
+        {
+          "text": "Bradycardia, hypertension, and irregular breathing (Cushing's triad)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypotension, distended neck veins (JVD), and muffled heart sounds",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fever, stiff neck, and petechial rash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wheezing, urticaria, and stridor",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do bedside chest findings distinguish MASSIVE HAEMOTHORAX from TENSION PNEUMOTHORAX on the affected side?",
+      "rationale": "Air under pressure sounds hollow/hyperresonant and traps venous return (JVD); large blood volume (>1,500 mL) sounds dull and causes haemorrhagic shock with collapsed neck veins.",
+      "choices": [
+        {
+          "text": "Both produce identical resonant drum-like percussion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tension pneumothorax gives hyperresonance to percussion + distended neck veins; Massive haemothorax gives dullness to percussion + often flat neck veins from severe blood loss",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Massive haemothorax produces bright cyanotic fingers only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only MRI can differentiate them",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Using the Glasgow Coma Scale (GCS), a trauma patient opens his eyes to speech (E3), makes only incomprehensible groaning sounds (V2), and withdraws his arm from pain (M4). What is his total GCS?",
+      "rationale": "E3 + V2 + M4 = 9. Remember GCS ≤ 8 demands definitive airway protection ('GCS 8, intubate'), and GCS 9 warrants continuous close reassessment for deterioration.",
+      "choices": [
+        {
+          "text": "GCS 7 (Severe)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GCS 9 (Moderate — close to ≤8 intubation threshold, reassess closely)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "GCS 11 (Moderate)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GCS 13 (Mild)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 70 kg adult suffers deep partial/full-thickness burns covering 20% Total Body Surface Area (TBSA). Using the classic Parkland formula (4 mL × kg × %TBSA), how much isotonic crystalloid (Ringer's lactate) is estimated for the FIRST 8 hours (counted from time of burn)?",
+      "rationale": "Total 24-hr estimate = 4 × 70 × 20 = 5,600 mL. Half (2,800 mL) runs over the first 8 hours measured strictly FROM the time of the burn injury (titrated clinically to target urine output), and the remaining 2,800 mL over the next 16 hours.",
+      "choices": [
+        {
+          "text": "1,400 mL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2,800 mL",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "4,200 mL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5,600 mL",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the ATLS 11th Edition manual, which structured communication mnemonic guides safe inter-facility trauma transfer handovers?",
+      "rationale": "S-xABCDE-BAR embeds life-threat resuscitation status directly inside the structured Situation–Background–Assessment–Recommendation handover so receiving trauma teams act without gaps.",
+      "choices": [
+        {
+          "text": "SOAP-ZZ",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "S-xABCDE-BAR (Situation, xABCDE summary, Background, Assessment, Recommendations)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "GATHER",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "OARS",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A blunt-trauma victim in a district hospital shows BP 82/50 mmHg, pulse 132/min, and narrow pulse pressure despite no visible external bleeding. Where are the five classic occult compartments ('blood on the floor and four more')?",
+      "rationale": "Rapid bedside chest/pelvis assessment, FAST ultrasound, and femur splinting locate occult litre-scale haemorrhage early before decompensation.",
+      "choices": [
+        {
+          "text": "Eyes, ears, nose, mouth, and throat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chest (pleural space), abdomen (peritoneum), pelvis (retroperitoneum), and long-bone thighs (femur fractures) — plus external loss",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fingers, wrists, toes, and scalp",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Larynx, bladder, spleen, and thyroid only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When should the detailed head-to-toe 'Secondary Survey' (including AMPLE/SAMPLE history) begin during trauma resuscitation?",
+      "rationale": "Never get distracted by minor extremity bruises or full allergy lists while catastrophic bleeding, tension pneumothorax, or airway collapse remains untreated.",
+      "choices": [
+        {
+          "text": "Before stopping spurting femoral artery bleeding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ONLY after completing the primary xABCDE survey, stabilizing immediate life-threats, and seeing reassessment improve",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Two days after discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skip the secondary survey whenever X-ray is working",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which immediate action is contraindicated/dangerous when stabilizing a patient with an impaled metal rod sticking out of the abdomen?",
+      "rationale": "Impaled objects often tamponade severed major vessels; blind field/ED removal risks catastrophic uncontrollable internal haemorrhage.",
+      "choices": [
+        {
+          "text": "Stabilize the object in place with bulky dressings, establish IV access, and arrange urgent surgical transport",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pulling the impaled rod straight out in the emergency bay without operating-theatre vascular control",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Monitoring serial vital signs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preparing blood type & crossmatch",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
