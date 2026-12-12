@@ -15,6 +15,7 @@ import { loadFlashcardDeck } from "../utils/flashcardDeck"
 import { listOfflinePacks } from "../utils/offlineExamPack"
 import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
 import StudentNotificationInbox from "../components/StudentNotificationInbox"
+import { getProgramLabel, getProgramShortCode, isAlliedHealthProgram } from "../types/api"
 import { getSubscriptionStatus } from "../api/payments"
 import { openUpgradeModal } from "../components/UpgradeModal"
 
@@ -28,23 +29,11 @@ function getGreeting(): string {
 }
 
 function getProgramCode(program: string): string {
-    const p = String(program || "").toUpperCase()
-    if (p === "PSYCHIATRIC") return "RPN"
-    if (p === "MIDWIFERY") return "RM"
-    if (p === "COMMUNITY") return "CHN"
-    if (p === "NAC") return "NAC"
-    if (p === "NAP") return "NAP"
-    return "RGN"
+    return getProgramShortCode(program)
 }
 
 function formatProgram(program: string): string {
-    const p = String(program || "").toUpperCase()
-    if (p === "PSYCHIATRIC") return "Psychiatric Nursing (RPN)"
-    if (p === "MIDWIFERY") return "Midwifery (RM)"
-    if (p === "COMMUNITY") return "Community Health (CHN)"
-    if (p === "NAC") return "Nurse Assistant Clinical (NAC)"
-    if (p === "NAP") return "Nurse Assistant Preventive (NAP)"
-    return "General Nursing (RGN)"
+    return getProgramLabel(program)
 }
 
 function getCountdownText(msLeft: number): string {
@@ -198,6 +187,7 @@ export default function DashboardPage() {
     })
 
     const isStaff = Boolean(user.is_staff || user.is_superuser)
+    const isAlliedHealth = isAlliedHealthProgram(user.program)
 
     const quickTools = [
         {
@@ -727,8 +717,8 @@ export default function DashboardPage() {
                                         </p>
                                     </div>
                                 </div>
-
                         {/* Prosper's N&MC High-Yield Conditions & Rapid MCQ-Only Drill Launcher */}
+                        {!isAlliedHealth && (
                         <Link
                             to="/courses#nmc-focus"
                             className="flex items-center justify-between gap-3 rounded-2xl border border-amber-300/80 bg-gradient-to-r from-amber-50 via-white to-teal-50 px-4 py-3.5 shadow-2xs hover:border-amber-400 hover:shadow-sm transition-all"
@@ -750,6 +740,7 @@ export default function DashboardPage() {
                                 Open →
                             </span>
                         </Link>
+                        )}
 
                                 <span className="w-full sm:w-auto text-center shrink-0 rounded-xl bg-emerald-400 group-hover:bg-emerald-300 text-slate-950 px-4 py-2.5 text-sm font-extrabold shadow-xs transition-colors">
                                     Ask AI Tutor →

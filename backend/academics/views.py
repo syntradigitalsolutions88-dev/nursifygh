@@ -42,6 +42,12 @@ class CourseListView(generics.ListAPIView):
         user = self.request.user
         if user.is_superuser:
             qs = Course.objects.filter(is_published=True)
+        elif getattr(user, "is_allied_health", False):
+            qs = Course.objects.filter(
+                level=user.level,
+                program=user.program,
+                is_published=True,
+            ).exclude(category="N&MC Focus")
         else:
             qs = Course.objects.filter(
                 Q(level=user.level, program=user.program)
@@ -78,6 +84,12 @@ class CourseDetailView(generics.RetrieveAPIView):
         user = self.request.user
         if user.is_superuser:
             qs = Course.objects.filter(is_published=True)
+        elif getattr(user, "is_allied_health", False):
+            qs = Course.objects.filter(
+                level=user.level,
+                program=user.program,
+                is_published=True,
+            ).exclude(category="N&MC Focus")
         else:
             qs = Course.objects.filter(
                 Q(level=user.level, program=user.program)

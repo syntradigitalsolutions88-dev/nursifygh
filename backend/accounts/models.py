@@ -24,6 +24,7 @@ class StudentLevel(models.IntegerChoices):
     LEVEL_100 = 100, _("Level 100")
     LEVEL_200 = 200, _("Level 200")
     LEVEL_300 = 300, _("Level 300")
+    LEVEL_400 = 400, _("Level 400")
 
 
 class PlanTier(models.TextChoices):
@@ -34,13 +35,25 @@ class PlanTier(models.TextChoices):
     SQUAD_REWARD = "SQUAD_REWARD", _("Squad Referral Reward Pass")
 
 
+ALLIED_HEALTH_PROGRAMS = frozenset({"HIM", "DCE", "HP", "NUT", "MLS", "CMH", "PA"})
+
+
 class NursingProgram(models.TextChoices):
+    # Nursing & Midwifery (N&MC)
     GENERAL = "GENERAL", _("General Nursing (RGN)")
     MIDWIFERY = "MIDWIFERY", _("Midwifery (RM)")
     PSYCHIATRIC = "PSYCHIATRIC", _("Psychiatric Nursing (RPN)")
     COMMUNITY = "COMMUNITY", _("Community Health Nursing (CHN)")
     NAC = "NAC", _("Nurse Assistant Clinical (NAC)")
     NAP = "NAP", _("Nurse Assistant Preventive (NAP)")
+    # Allied Health & Medical Sciences (AHPC / MDC)
+    HIM = "HIM", _("Health Information Management (HIM)")
+    DCE = "DCE", _("Disease Control & Epidemiology (DCE)")
+    HP = "HP", _("Health Promotion (HP)")
+    NUT = "NUT", _("Community Health Nutrition (NUT)")
+    MLS = "MLS", _("Medical Laboratory Sciences (MLS)")
+    CMH = "CMH", _("Community Mental Health (CMH)")
+    PA = "PA", _("Physician Assistantship (PA)")
 
 
 GHANA_PHONE_REGEX = RegexValidator(
@@ -326,6 +339,15 @@ class User(AbstractBaseUser, PermissionsMixin):
     def is_on_trial(self) -> bool:
         """True if the user is active but has not paid yet."""
         return self.has_active_subscription and not self.has_paid
+
+    @property
+    def is_allied_health(self) -> bool:
+        """True for B.Sc. Allied Health & Medical Sciences programmes."""
+        return self.program in ALLIED_HEALTH_PROGRAMS
+
+    @property
+    def track(self) -> str:
+        return "ALLIED_HEALTH" if self.program in ALLIED_HEALTH_PROGRAMS else "NURSING"
 
 
 class ClinicalSkill(models.Model):

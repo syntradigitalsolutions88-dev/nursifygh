@@ -7,7 +7,7 @@ import Alert from "../components/ui/Alert"
 import Button from "../components/ui/Button"
 import Input from "../components/ui/Input"
 import { useAuth } from "../contexts/AuthContext"
-import type { NursingProgram, StudentLevel } from "../types/api"
+import { isAlliedHealthProgram, type NursingProgram, type StudentLevel } from "../types/api"
 
 type FieldErrors = Record<string, string[]>
 
@@ -21,7 +21,7 @@ export default function RegisterPage() {
         email: "",
         full_name: "",
         phone_number: "",
-        level: "100" as "100" | "200" | "300",
+        level: "100" as "100" | "200" | "300" | "400",
         program: "GENERAL" as NursingProgram,
         institution: "",
         password: "",
@@ -60,8 +60,13 @@ export default function RegisterPage() {
     function set<K extends keyof typeof form>(key: K, value: (typeof form)[K]) {
         setForm((f) => {
             const updated = { ...f, [key]: value }
-            if (key === "program" && (value === "NAC" || value === "NAP") && f.level === "300") {
-                updated.level = "100"
+            if (key === "program") {
+                const nextProg = String(value)
+                if ((nextProg === "NAC" || nextProg === "NAP") && (f.level === "300" || f.level === "400")) {
+                    updated.level = "100"
+                } else if (!isAlliedHealthProgram(nextProg) && f.level === "400") {
+                    updated.level = "300"
+                }
             }
             return updated
         })
@@ -186,12 +191,23 @@ export default function RegisterPage() {
                                 disabled={submitting}
                                 className="block w-full h-11 rounded-lg border border-border bg-white px-3.5 text-sm text-on-surface focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 disabled:opacity-60"
                             >
-                                <option value="GENERAL">RGN (General Nursing)</option>
-                                <option value="MIDWIFERY">RM (Midwifery)</option>
-                                <option value="PSYCHIATRIC">RPN (Psychiatric)</option>
-                                <option value="COMMUNITY">CHN (Community Health)</option>
-                                <option value="NAC">NAC (Nurse Assistant Clinical)</option>
-                                <option value="NAP">NAP (Nurse Assistant Preventive)</option>
+                                <optgroup label="Nursing & Midwifery (N&MC)">
+                                    <option value="GENERAL">RGN (General Nursing)</option>
+                                    <option value="MIDWIFERY">RM (Midwifery)</option>
+                                    <option value="PSYCHIATRIC">RPN (Psychiatric)</option>
+                                    <option value="COMMUNITY">CHN (Community Health)</option>
+                                    <option value="NAC">NAC (Nurse Assistant Clinical)</option>
+                                    <option value="NAP">NAP (Nurse Assistant Preventive)</option>
+                                </optgroup>
+                                <optgroup label="Allied Health & Medical Sciences (B.Sc.)">
+                                    <option value="HIM">B.Sc. Health Information Management (HIM)</option>
+                                    <option value="DCE">B.Sc. Disease Control &amp; Epidemiology (Expanding)</option>
+                                    <option value="HP">B.Sc. Health Promotion (Expanding)</option>
+                                    <option value="NUT">B.Sc. Community Health Nutrition (Expanding)</option>
+                                    <option value="MLS">B.Sc. Medical Laboratory Sciences (Expanding)</option>
+                                    <option value="CMH">B.Sc. Community Mental Health (Expanding)</option>
+                                    <option value="PA">B.Sc. Physician Assistantship (Expanding)</option>
+                                </optgroup>
                             </select>
                             {fieldError("program") && <p className="mt-1.5 text-sm text-danger-700">{fieldError("program")}</p>}
                         </div>
@@ -199,7 +215,7 @@ export default function RegisterPage() {
                             <label className="block text-sm font-medium text-on-surface mb-1.5">Level</label>
                             <select
                                 value={form.level}
-                                onChange={(e) => set("level", e.target.value as "100" | "200" | "300")}
+                                onChange={(e) => set("level", e.target.value as "100" | "200" | "300" | "400")}
                                 disabled={submitting}
                                 className="block w-full h-11 rounded-lg border border-border bg-white px-3.5 text-sm text-on-surface focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 disabled:opacity-60"
                             >
@@ -208,9 +224,15 @@ export default function RegisterPage() {
                                 {form.program !== "NAC" && form.program !== "NAP" && (
                                     <option value="300">Level 300</option>
                                 )}
+                                {isAlliedHealthProgram(form.program) && (
+                                    <option value="400">Level 400</option>
+                                )}
                             </select>
                             {(form.program === "NAC" || form.program === "NAP") && (
                                 <p className="mt-1 text-xs text-on-surface-muted">2-year N&amp;MC certificate (Level 100–200)</p>
+                            )}
+                            {isAlliedHealthProgram(form.program) && (
+                                <p className="mt-1 text-xs text-on-surface-muted">4-year B.Sc. programme (Level 100–400)</p>
                             )}
                             {fieldError("level") && <p className="mt-1.5 text-sm text-danger-700">{fieldError("level")}</p>}
                         </div>

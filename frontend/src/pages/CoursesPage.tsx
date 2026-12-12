@@ -9,7 +9,7 @@ import AppShell from "../components/shell/AppShell"
 import NmcFocusHub from "../components/NmcFocusHub"
 import Button from "../components/ui/Button"
 import EmptyState from "../components/ui/EmptyState"
-import type { Course } from "../types/api"
+import { isAlliedHealthProgram, type Course } from "../types/api"
 
 export default function CoursesPage() {
   const { user } = useAuth()
@@ -24,6 +24,7 @@ export default function CoursesPage() {
 
   if (!user) return null
   const isPro = Boolean(user.has_active_subscription || user.is_staff || user.is_superuser)
+  const isAlliedHealth = isAlliedHealthProgram(user.program)
 
   const allCourses = courses ?? []
   const curriculumCourses = allCourses.filter((c) => c.category !== "N&MC Focus")
@@ -81,7 +82,7 @@ export default function CoursesPage() {
             <StatCard
               label="Total Questions"
               value={totalQuestions.toLocaleString()}
-              hint={focusQuestionCount > 0 ? `Includes ${focusQuestionCount} N&MC Focus MCQs (all 6 cadres)` : "More added every week"}
+              hint={!isAlliedHealth && focusQuestionCount > 0 ? `Includes ${focusQuestionCount} N&MC Focus MCQs (all 6 cadres)` : "More added every week"}
               accent
             />
             <StatCard
@@ -113,7 +114,7 @@ export default function CoursesPage() {
           />
         )}
 
-        {!isLoading && <NmcFocusHub courses={courses ?? []} />}
+        {!isLoading && !isAlliedHealth && <NmcFocusHub courses={courses ?? []} />}
 
         {!isLoading && grouped.length > 0 && (
           <div className="space-y-6">

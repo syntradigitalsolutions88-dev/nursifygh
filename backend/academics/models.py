@@ -29,6 +29,16 @@ class CourseCategory(models.TextChoices):
     MIDWIFERY = "MIDWIFERY", _("Midwifery")
     RESEARCH = "RESEARCH", _("Nursing Research & Statistics")
     ETHICS = "ETHICS", _("Professional Ethics & Law")
+    # Allied Health & Medical Sciences
+    HEALTH_INFO = "HEALTH_INFO", _("Health Information Management")
+    EPIDEMIOLOGY = "EPIDEMIOLOGY", _("Epidemiology & Disease Control")
+    BIOSTATISTICS = "BIOSTATISTICS", _("Biostatistics & Health Data")
+    HEALTH_PROMO = "HEALTH_PROMO", _("Health Promotion & Education")
+    NUTRITION = "NUTRITION", _("Community Health Nutrition")
+    MED_LAB = "MED_LAB", _("Medical Laboratory Sciences")
+    MED_TERMS = "MED_TERMS", _("Medical Terminology & Coding")
+    HEALTH_IT = "HEALTH_IT", _("Health IT & Digital Systems")
+    CLINICAL_MED = "CLINICAL_MED", _("Clinical Medicine & PA Studies")
 
 
 class Semester(models.TextChoices):
@@ -54,6 +64,13 @@ class Course(models.Model):
             ("COMMUNITY", "Community Health"),
             ("NAC", "Nurse Assistant Clinical (NAC)"),
             ("NAP", "Nurse Assistant Preventive (NAP)"),
+            ("HIM", "Health Information Management (HIM)"),
+            ("DCE", "Disease Control & Epidemiology (DCE)"),
+            ("HP", "Health Promotion (HP)"),
+            ("NUT", "Community Health Nutrition (NUT)"),
+            ("MLS", "Medical Laboratory Sciences (MLS)"),
+            ("CMH", "Community Mental Health (CMH)"),
+            ("PA", "Physician Assistantship (PA)"),
         ],
         default="GENERAL",
         db_index=True,

@@ -44,6 +44,11 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError({
                 "level": "NAC and NAP are two-year certificate programs (Level 100 or Level 200)."
             })
+        from .models import ALLIED_HEALTH_PROGRAMS
+        if attrs.get("program") not in ALLIED_HEALTH_PROGRAMS and attrs.get("level") == 400:
+            raise serializers.ValidationError({
+                "level": "Level 400 is only available for 4-year B.Sc. Allied Health programmes."
+            })
         return attrs
 
     def validate_referred_by(self, value):

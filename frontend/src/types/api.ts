@@ -3,7 +3,68 @@
  */
 
 export type StudentLevel = 100 | 200 | 300 | 400
-export type NursingProgram = "GENERAL" | "MIDWIFERY" | "PSYCHIATRIC" | "COMMUNITY" | "NAC" | "NAP"
+export type NursingProgram =
+    | "GENERAL"
+    | "MIDWIFERY"
+    | "PSYCHIATRIC"
+    | "COMMUNITY"
+    | "NAC"
+    | "NAP"
+    | "HIM"
+    | "DCE"
+    | "HP"
+    | "NUT"
+    | "MLS"
+    | "CMH"
+    | "PA"
+
+export const ALLIED_HEALTH_PROGRAMS: ReadonlySet<string> = new Set([
+    "HIM",
+    "DCE",
+    "HP",
+    "NUT",
+    "MLS",
+    "CMH",
+    "PA",
+])
+
+export function isAlliedHealthProgram(program?: string | null): boolean {
+    return ALLIED_HEALTH_PROGRAMS.has(String(program || "").toUpperCase())
+}
+
+export function getProgramShortCode(program?: string | null): string {
+    const p = String(program || "").toUpperCase()
+    if (p === "PSYCHIATRIC") return "RPN"
+    if (p === "MIDWIFERY") return "RM"
+    if (p === "COMMUNITY") return "CHN"
+    if (p === "NAC") return "NAC"
+    if (p === "NAP") return "NAP"
+    if (p === "HIM") return "HIM"
+    if (p === "DCE") return "DCE"
+    if (p === "HP") return "HP"
+    if (p === "NUT") return "NUT"
+    if (p === "MLS") return "MLS"
+    if (p === "CMH") return "CMH"
+    if (p === "PA") return "PA"
+    return "RGN"
+}
+
+export function getProgramLabel(program?: string | null): string {
+    const p = String(program || "").toUpperCase()
+    if (p === "PSYCHIATRIC") return "Psychiatric Nursing (RPN)"
+    if (p === "MIDWIFERY") return "Midwifery (RM)"
+    if (p === "COMMUNITY") return "Community Health (CHN)"
+    if (p === "NAC") return "Nurse Assistant Clinical (NAC)"
+    if (p === "NAP") return "Nurse Assistant Preventive (NAP)"
+    if (p === "HIM") return "Health Information Management (HIM)"
+    if (p === "DCE") return "Disease Control & Epidemiology (DCE)"
+    if (p === "HP") return "Health Promotion (HP)"
+    if (p === "NUT") return "Community Health Nutrition (NUT)"
+    if (p === "MLS") return "Medical Laboratory Sciences (MLS)"
+    if (p === "CMH") return "Community Mental Health (CMH)"
+    if (p === "PA") return "Physician Assistantship (PA)"
+    return "General Nursing (RGN)"
+}
 export type PlanTier = "FREE" | "SPRINT_7" | "MONTHLY_30" | "SEMESTER_120" | "SQUAD_REWARD"
 
 export interface User {
