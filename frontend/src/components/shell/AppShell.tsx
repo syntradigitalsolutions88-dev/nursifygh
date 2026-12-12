@@ -599,7 +599,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                 title="Open Offline GHS STGs, Normal Labs & Antidotes Pocket Reference"
                                 className="inline-flex items-center gap-1 rounded-full border border-teal-300 bg-teal-50 px-2 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-extrabold text-teal-900 hover:bg-teal-100 transition-colors whitespace-nowrap shrink-0"
                             >
-                                <span>Ward Ref</span>
+                                <span>{isAlliedHealthProgram(user?.program) && !(user?.is_staff || user?.is_superuser) ? "Ref Atlas" : "Ward Ref"}</span>
                             </button>
 
                             <Link to="/support" className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface" aria-label="Help & Support" title="Help & Support">

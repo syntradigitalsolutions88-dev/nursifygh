@@ -743,7 +743,7 @@ export default function DashboardPage() {
                                             {isAlliedHealth ? "24/7 AI Study Tutor & Photo Question Solver" : "24/7 AI Nursing Tutor & Photo Question Solver"}
                                         </h2>
                                         <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                                            Ask or snap any N&amp;MC question, NANDA care plan, dosage math, or OSCE topic for step-by-step clinical explanations.
+                                            {isAlliedHealth ? "Ask or snap any exam question, calculation, data/lab scenario, or study topic for step-by-step explanations." : "Ask or snap any N&MC question, NANDA care plan, dosage math, or OSCE topic for step-by-step clinical explanations."}
                                         </p>
                                     </div>
                                 </div>
@@ -867,7 +867,7 @@ export default function DashboardPage() {
                                         </span>
                                     </div>
                                     <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                                        Format school-ready cover pages, NANDA-I nursing care plans, seminar slides &amp; referenced term papers in minutes.
+                                        {isAlliedHealth ? "Format school-ready cover pages, structured reports, seminar slides & referenced term papers in minutes." : "Format school-ready cover pages, NANDA-I nursing care plans, seminar slides & referenced term papers in minutes."}
                                     </p>
                                 </div>
                                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
