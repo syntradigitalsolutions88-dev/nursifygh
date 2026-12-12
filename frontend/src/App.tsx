@@ -320,11 +320,9 @@ export default function App() {
         {/* Clinicals */}
         <Route path="/clinicals" element={
           <ProtectedRoute>
-            <ProgramGate allow={hasClinicalPractice} feature="Clinical Tracker">
-              <PaywallGate feature="Clinical Tracker" description="Log procedures with hospital, ward, and supervisor - ready for your N&MC booklet.">
+            <PaywallGate feature="Practicum & Clinical Logbook" description="Log procedures or attachment activities with facility, unit, and supervisor — ready to export as PDF.">
               <ClinicalsPage />
             </PaywallGate>
-            </ProgramGate>
           </ProtectedRoute>
         } />
 
