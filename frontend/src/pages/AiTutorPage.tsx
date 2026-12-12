@@ -844,8 +844,18 @@ export default function AiTutorPage() {
     const [executiveMode, setExecutiveMode] = useState<boolean>(initialAdmin)
     const [activeExecToolId, setActiveExecToolId] = useState<string>("exec-all")
 
-    const isAlliedHealth = Boolean(user?.program && isAlliedHealthProgram(user.program))
+    const isAlliedHealth = Boolean(user?.program && isAlliedHealthProgram(user.program)) && !(user?.is_staff || user?.is_superuser)
     const [activeDeptId, setActiveDeptId] = useState<DepartmentId>("RGN")
+
+    useEffect(() => {
+        const code = getProgramShortCode(user?.program || "").toUpperCase() as DepartmentId
+        const pool = isAlliedHealth ? ALLIED_DEPT_ORDER : NURSING_DEPT_ORDER
+        if (code && pool.includes(code)) {
+            setActiveDeptId(code)
+        } else if (!isAlliedHealth && !pool.includes(activeDeptId)) {
+            setActiveDeptId("RGN")
+        }
+    }, [user?.program, isAlliedHealth])
     const [selectedLevel, setSelectedLevel] = useState<string>("All Levels")
     const [activeToolId, setActiveToolId] = useState<string | null>(null)
     const [workspaceTab, setWorkspaceTab] = useState<"tools" | "questions" | "notes">("tools")
@@ -947,8 +957,10 @@ export default function AiTutorPage() {
         }
     }, [])
 
-    const visibleDeptOrder: DepartmentId[] = isAlliedHealth || isAdminAccount ? ALLIED_DEPT_ORDER : NURSING_DEPT_ORDER
-    const effectiveDeptId: DepartmentId = DEPARTMENTS[activeDeptId] ? activeDeptId : "RGN"
+    const visibleDeptOrder: DepartmentId[] = isAlliedHealth ? ALLIED_DEPT_ORDER : NURSING_DEPT_ORDER
+    const effectiveDeptId: DepartmentId = visibleDeptOrder.includes(activeDeptId)
+        ? activeDeptId
+        : visibleDeptOrder[0] || "RGN"
     const dept = DEPARTMENTS[effectiveDeptId]
     const activeScopeKey = executiveMode ? "EXEC" : activeDeptId
     const selectedTool = executiveMode
@@ -1172,7 +1184,7 @@ export default function AiTutorPage() {
             : activePrefix
             ? executiveMode
                 ? `${activePrefix}${cleanTopic}`
-                : `${activePrefix} ${cleanTopic} (Curriculum context: Ghanaian N&MC ${dept.fullName} [${dept.shortName}]${levelTag}.)`
+                : `${activePrefix} ${cleanTopic} (Curriculum context: ${isAlliedHealth ? `${getRegulatoryCouncilCode(user?.program)} / Ghana MoH` : "Ghanaian N&MC"} ${dept.fullName} [${dept.shortName}]${levelTag}.)`
             : cleanTopic
 
         const userMsg: TutorMessage = {
