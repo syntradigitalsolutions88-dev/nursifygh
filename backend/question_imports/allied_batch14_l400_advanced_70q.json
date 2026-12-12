@@ -1,0 +1,1836 @@
+{
+  "HIM-323": [
+    {
+      "text": "In a hospital Health Information Management (HIM) department, how does STRATEGIC planning differ from OPERATIONAL planning?",
+      "rationale": "Aligning daily operational targets with multi-year strategic priorities prevents short-term fire-fighting from derailing long-term EHR or quality goals.",
+      "choices": [
+        {
+          "text": "Operational planning ignores budgets completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both mean counting stationery drawers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strategic planning happens once every 50 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strategic planning sets 3–5 year direction, service scope, staffing models, and digital transformation goals; Operational planning translates those into annual/monthly shift schedules, budgets, and daily workflows",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which operational metric best monitors patient-facing efficiency at a busy district hospital's outpatient records and filing desk?",
+      "rationale": "Tracking retrieval latency and missing-folder rates pinpoints bottlenecks during peak Monday/market-day rushes.",
+      "choices": [
+        {
+          "text": "Average chart retrieval / registration turnaround time (e.g., arrival-to-OPD/consulting flow) and lost/unmatched folder rate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Number of lightbulbs in the parking lot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printer toner colour alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total length of staff surnames",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of a formal 'Records Retention and Disposition Schedule' in health information management?",
+      "rationale": "Clear schedules balance legal/clinical continuity and medico-legal requirements against physical storage limits and privacy risks.",
+      "choices": [
+        {
+          "text": "Throwing away patient files randomly whenever shelves look full",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Defining how long different record types (adult inpatient, paediatric/birth records, medico-legal charts, registers) must be kept actively, archived off-site, or securely destroyed/anonymized under law",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting records before discharge completes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping every single scrap of paper forever in damp corridors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When permanently retiring obsolete paper health records that have met their legal retention period, which disposal method protects patient confidentiality?",
+      "rationale": "Sensitive health data remains protected right through end-of-life disposal.",
+      "choices": [
+        {
+          "text": "Cross-cut shredding, pulping, or certified incineration with witness documentation and certificate of destruction — never dumping readable charts in open municipal bins",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving stacks beside open street drains",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Selling old patient folders as market wrap paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reusing backs of old charts as scrap pads",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do records managers use terminal-digit or middle-digit filing (e.g., grouping by the last two digits of a numeric folder ID) in large active medical record rooms?",
+      "rationale": "Even shelf growth and balanced clerk workload speed filing and reduce misfiles in high-volume registries.",
+      "choices": [
+        {
+          "text": "It eliminates the need for folder labels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It distributes new folders evenly across all shelves/clerks and isolates bulky inactive blocks at the end rather than jamming one single active alphabet/number front",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It makes folders turn invisible",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It works only when zero folders are borrowed",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which workspace hazard must be controlled when designing or upgrading a physical medical records repository?",
+      "rationale": "Irreplaceable clinical and medico-legal records need physical protection from fire, dampness, and pests.",
+      "choices": [
+        {
+          "text": "Leaving ground-level windows unlatched overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Parking motorcycles between filing racks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fire risk (no open flames/cooking, smoke detection, fire extinguishers), water/leak/humidity damage, pest/rodent entry, and poor ventilation/ergonomics",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Storing loose chemical bleach bottles above paper shelves",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'chart deficiency / incomplete record tracking' system designed to achieve after patient discharge?",
+      "rationale": "Timely chart completion improves clinical continuity on readmission, coding accuracy, and medico-legal defensibility.",
+      "choices": [
+        {
+          "text": "Identifying missing discharge summaries, unsigned orders, or uncoded diagnoses promptly and following up with clinicians so charts complete cleanly within target timelines",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delaying discharge billing for 3 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Punishing ward clerks for missing doctor signatures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding incomplete charts under desks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When introducing a new electronic tracking workflow to long-serving records clerks, which change-management step reduces resistance most effectively?",
+      "rationale": "People support changes they help shape and feel equipped to execute smoothly.",
+      "choices": [
+        {
+          "text": "Mocking older staff's typing speed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring network or scanner slowness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Involving frontline clerks early in workflow testing, providing hands-on training tailored to daily tasks, addressing fears transparently, and naming trusted peer champions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Announcing sudden rule changes via a one-line notice at 4:55 PM Friday",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines a 'Master Patient Index (MPI)' entry's minimum core dataset in a health facility?",
+      "rationale": "Consistent core demographic fields are essential for accurate record matching and avoiding duplicate charts.",
+      "choices": [
+        {
+          "text": "Only a first name",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blood type guessed without lab test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unique patient/MPI ID, full legal name(s), date of birth (or estimated age), sex, contact/residence details, and cross-referenced identifiers (e.g., Ghana Card / NHIS / folder number)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Favourite football team and shoe size",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a 'charge-out / loan tracking system' (physical or digital) essential whenever a clinical folder leaves the central records library?",
+      "rationale": "Accountability for every movement keeps charts traceable across OPD, wards, specialty clinics, and medico-legal review.",
+      "choices": [
+        {
+          "text": "It prevents doctors from seeing patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It charges patients GHS 500 per page read",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces clinical handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It records who took the folder, which clinic/ward/department holds it, and when — allowing rapid location instead of hours of searching when another unit needs it",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-411": [
+    {
+      "text": "In analytical epidemiology, when is a third variable `Z` a true CONFOUNDER of an observed association between exposure `X` and disease `Y`?",
+      "rationale": "Do NOT adjust for a true mediator (`X -> Z -> Y`) when estimating total causal effect — controlling for a mediator blocks part of the real effect!",
+      "choices": [
+        {
+          "text": "`Z` is caused directly by `X` on the way to `Y`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Z` happens 10 years AFTER outcome `Y` is diagnosed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Z` has zero link to both `X` and `Y`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Z` is associated with exposure `X` (in the source population), is an independent risk factor/predictor for outcome `Y` among the unexposed, and does NOT lie on the causal pathway between `X` and `Y`",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does EFFECT MODIFICATION (statistical interaction) differ from CONFOUNDING?",
+      "rationale": "Report stratum-specific effect estimates clearly when effect modification is present rather than hiding meaningful subgroup differences inside one pooled number.",
+      "choices": [
+        {
+          "text": "Confounding is a bias to remove so you estimate one valid overall effect; Effect modification means the true magnitude/direction of `X -> Y` genuinely DIFFERS across strata of a third factor (e.g., drug response differing by age or genetic status)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Confounding only happens in randomized trials",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both require deleting half the dataset",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Effect modification means the study had a typo",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which regression model is most appropriate when the outcome variable is a BINARY indicator (e.g., survived vs. died, hypertensive vs. normotensive)?",
+      "rationale": "Logistic regression models probabilities bounded between 0 and 1 via the logit link while adjusting for multiple covariates simultaneously.",
+      "choices": [
+        {
+          "text": "Simple linear regression predicting negative probabilities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Binary logistic regression (estimating adjusted log-odds / adjusted Odds Ratios)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Survival Kaplan-Meier plot with zero events",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pearson correlation on two text labels",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which regression model suits COUNT outcomes (e.g., number of clinic visits or asthma exacerbations per person over a follow-up period, optionally with an offset for person-time)?",
+      "rationale": "Using negative binomial regression when counts are overdispersed prevents artificially narrow confidence intervals and inflated Type I error.",
+      "choices": [
+        {
+          "text": "Linear regression ignoring counts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paired t-test on binary yes/no",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One-way ANOVA on blood types",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Poisson regression (or negative binomial regression when count data show overdispersion — variance greater than mean)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When is an Odds Ratio (OR) a close numerical approximation to a Risk Ratio (RR)?",
+      "rationale": "When outcomes are common (>10–20%), OR exaggerates the distance from 1.0 compared with RR — report RR or log-binomial/modified Poisson models where appropriate.",
+      "choices": [
+        {
+          "text": "When every single participant develops the outcome (100%)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only in cross-sectional surveys of 12-year-olds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "When the disease/outcome is relatively RARE in the study population (commonly cited as <10%)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Whenever sample size is 2 people",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a Hazard Ratio (HR) from Cox proportional hazards regression capture in survival / time-to-event analysis?",
+      "rationale": "Unlike cumulative risk at one fixed time point, HR accounts for varying follow-up durations and right-censoring.",
+      "choices": [
+        {
+          "text": "The relative instantaneous event rate (hazard) over time between exposed and unexposed groups among individuals still event-free and under observation at each time point",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total cost of hospital food",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Number of survey questionnaires printed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exact mean height in centimetres",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What statistical problem arises when a multivariable model includes too many predictor variables relative to the number of outcome events (e.g., 25 predictors for only 12 deaths)?",
+      "rationale": "A rough rule of thumb (events per variable) guards against fitting noise when outcome events are scarce.",
+      "choices": [
+        {
+          "text": "Overfitting — the model memorizes random noise in the sample, producing unstable wide confidence intervals and poor prediction on new data",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Zero standard error on every variable",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Automatic elimination of confounding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guaranteed 100% external validity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is MULTICOLLINEARITY in multivariable regression, and why can it cause trouble?",
+      "rationale": "Check Variance Inflation Factors (VIF) and drop/combine redundant collinear predictors rather than over-interpreting flipped signs.",
+      "choices": [
+        {
+          "text": "The dependent variable has no mean",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The p-value equals 0.500",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Two or more predictor variables are strongly correlated with each other (e.g., weight and BMI together), inflating standard errors and making individual regression coefficients unstable/noisy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Missing values equal zero",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In epidemiological data analysis, what does a 95% Confidence Interval (CI) for a Relative Risk of `0.45 to 0.82` indicate?",
+      "rationale": "Always interpret both statistical significance (whether 1.0 is excluded for ratios, or 0 for differences) AND clinical/public-health magnitude.",
+      "choices": [
+        {
+          "text": "Exposure doubles disease risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The study had zero participants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The true RR is guaranteed to equal 0.00",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because the entire 95% interval lies below `1.0` (the null value of no association), the observed inverse association is statistically significant at the 5% level and consistent with ~18% to 55% lower risk in that sample/model",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must researchers inspect data for missingness mechanisms and outliers BEFORE running final regression models?",
+      "rationale": "Document missing-data counts, check for coding/unit errors, and run sensitivity analyses when appropriate.",
+      "choices": [
+        {
+          "text": "Outliers are always magic discoveries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Data cleaning is forbidden in epidemiology",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Missing values fix themselves automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Extreme data-entry typos or biased non-random missing data can skew estimates or shrink complete-case sample size silently",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-412": [
+    {
+      "text": "In public health SOCIAL MARKETING, what does the 'Competition' element recognize?",
+      "rationale": "To win behaviour change, a health offer must deliver perceived value that beats competing habits, stress relief, or convenience.",
+      "choices": [
+        {
+          "text": "Rival hospitals hiding ambulances",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Banning all sports teams in a district",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Competing alternatives — both unhealthy behaviours (e.g., sugary drinks, smoking, convenience) AND competing demands on time/money — that offer immediate appeal compared with the healthy behaviour",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Setting prices at zero forever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the classic social marketing '4 Ps' mix, what does 'Price' encompass beyond literal money?",
+      "rationale": "Lowering 'price' can mean extending clinic hours, cutting queue times, or normalizing discreet confidential services.",
+      "choices": [
+        {
+          "text": "Wholesale gold prices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-monetary costs/barriers to the priority audience — such as travel time, clinic waiting queues, social stigma, effort, discomfort, or side-effect fears (plus any direct fee)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only bank interest rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stamp duty alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does effective social marketing divide a broad population into distinct 'Audience Segments' (e.g., young first-time mothers vs. older grandparents vs. adolescent boys)?",
+      "rationale": "Segmenting on actionable behavioural/contextual traits makes limited promotion budgets hit harder.",
+      "choices": [
+        {
+          "text": "Different segments face distinct barriers, motivators, media habits, and trust sources — tailored messages and channels outperform one generic mass slogan",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Because all age groups speak identical dialects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To exclude rural areas completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To make campaigns more confusing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Product' in a public health social marketing campaign (e.g., promoting insecticide-treated nets, HPV vaccination, or handwashing with soap)?",
+      "rationale": "Core product = the benefit gained; actual product = the specific behaviour/item/service; augmented product = support tools/follow-up.",
+      "choices": [
+        {
+          "text": "The desired health behaviour or product/service offer — framed around tangible benefits the audience actually values (e.g., peaceful uninterrupted sleep, protecting children's future)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A government press release only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A physical box of soap with zero message",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An academic journal article",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Place' in the social marketing mix?",
+      "rationale": "Bringing vaccination, HIV testing, or healthy food options closer to communities removes physical access friction.",
+      "choices": [
+        {
+          "text": "Only a building roof",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Where and when the priority audience accesses the behaviour, product, or service — making it convenient, welcoming, and available where daily routines happen",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A map legend",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A database table name",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must draft social marketing posters, audio spots, and messages be PRE-TESTED with members of the target audience BEFORE mass printing or broadcast?",
+      "rationale": "Even smart planners sometimes design visuals that confuse local viewers — early pre-testing is essential quality control.",
+      "choices": [
+        {
+          "text": "Pre-testing catches confusing jargon, unintended offensive meanings, or low appeal early while cheap to fix — saving expensive wasted production",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pre-testing guarantees zero questions will ever be asked",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To delay campaigns for 4 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because focus groups write laws",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does commercial marketing differ fundamentally from public health SOCIAL MARKETING?",
+      "rationale": "Social marketing borrows audience insight, segmentation, exchange, and channel strategy to serve public well-being.",
+      "choices": [
+        {
+          "text": "Commercial marketing aims primarily for financial profit/sales; Social marketing uses marketing principles to achieve voluntary behaviour change that benefits individuals and society",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Commercial marketing never uses research",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both have identical profit motives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social marketing uses coercion and lies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'value exchange' mean when asking a busy parent or youth to adopt a new health behaviour?",
+      "rationale": "Highlighting immediate practical wins (e.g., fewer missed school days, saved medical expenses, stronger energy) strengthens perceived value.",
+      "choices": [
+        {
+          "text": "Paying cash to every person who blinks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing compliance without explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trading hospital beds for bicycles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The perceived benefits/rewards of adopting the behaviour must clearly outweigh the perceived costs, effort, and sacrifices from the audience's perspective",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which channel mix is most effective when promoting routine child immunization and postnatal care in a rural Ghanaian district?",
+      "rationale": "Mass media builds awareness while trusted interpersonal voices drive real decision-making and action.",
+      "choices": [
+        {
+          "text": "Combining trusted interpersonal channels (CHOs, CHVs, chiefs, mothers' groups) with community durbars and local FM radio/SMS reminders",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "English-only university email newsletters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Billboards placed inside uninhabited forest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Silent mime shows with no translation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What evaluation question tests whether a social marketing campaign actually succeeded rather than merely generating noise?",
+      "rationale": "Measure reach, comprehension, attitude/barrier shifts, and actual behaviour/uptake rather than output counts alone.",
+      "choices": [
+        {
+          "text": "How many boxes of flyers sat in storage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "How loud the speaker sounded at launch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Did intended behaviour, service uptake, or risk-reduction practices shift measurably in the target audience — not just 'how many flyers were printed'?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Whether the campaign logo looked shiny",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-322": [
+    {
+      "text": "What is a 'cycle menu' in institutional food service (e.g., boarding schools, hospitals, residential care), and why is it used?",
+      "rationale": "Cycle menus can adjust seasonally (rainy vs. dry harvest availability and prices) while keeping kitchen planning predictable.",
+      "choices": [
+        {
+          "text": "Serving identical plain porridge every single meal forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A menu printed once and never checked for nutrition",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A rotating set of planned menus over a fixed cycle (e.g., 2- or 3-week rotation) that standardizes procurement, balances nutrition/cost, and avoids monotonous day-to-day repetition",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A restaurant wine list",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are 'standardized recipes' (exact ingredient weights/measures, preparation steps, cooking times/temperatures, and yield/portion size) vital in institutional kitchens?",
+      "rationale": "Accurate yield and portion control prevent both costly food waste and under-portioning vulnerable residents/patients.",
+      "choices": [
+        {
+          "text": "They ensure consistent nutrition, predictable portion costs, repeatable food quality, and reliable allergen/safety control regardless of which cook is on duty",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They replace food hygiene completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They forbid cooks from measuring ingredients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They double cooking time accidentally",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In institutional food inventory management, what does the `FIFO` ('First-In, First-Out') rule require?",
+      "rationale": "Pair `FIFO` with `FEFO` (First-Expired, First-Out) and dry, off-floor, pest-proof storage.",
+      "choices": [
+        {
+          "text": "Throw away every delivery after 2 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Use older stock (with earlier receipt/expiry dates) BEFORE newly delivered stock so ingredients do not expire or spoil untouched at the back of shelves",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Always eat the newest items first and bury old stock",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mix expired tins with fresh ones",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When scaling a standardized recipe from 10 servings up to 250 institutional servings, why can't you always multiply every ingredient blindly without checking?",
+      "rationale": "Over-salting or excess liquid in huge vats ruins batches — verify scaled portions and seasoning carefully.",
+      "choices": [
+        {
+          "text": "Large pots never need stirring",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "250 servings weigh less than 10 servings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scaling removes nutrients automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spices, seasonings, liquids, evaporation rates, and equipment capacity do not always scale linearly — test and verify scaled batches before serving hundreds",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which special dietary need must a hospital food-service unit accommodate safely alongside general diets?",
+      "rationale": "Close coordination between clinicians/dietitians and kitchen supervisors prevents dangerous diet errors on wards.",
+      "choices": [
+        {
+          "text": "Ignoring food allergies noted on charts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving identical high-sugar, high-salt meals to every ward patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Therapeutic and clinical diets (e.g., renal/low-potassium or fluid-controlled, diabetic/carbohydrate-consistent, low-sodium cardiac, dysphagia texture-modified, or allergies/intolerances)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Serving raw unwashed produce to neutropenic patients",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which kitchen sanitation rule prevents cross-contamination between raw meat/poultry/fish and ready-to-eat foods (salads, fruits, cooked staples)?",
+      "rationale": "Lower-shelf placement for raw meats and dedicated prep zones stop pathogen transfer cold.",
+      "choices": [
+        {
+          "text": "Storing raw chicken directly above uncovered cooked stew",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using one dirty sponge across raw fish and fruit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rinsing hands only after finishing all cooking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Separate cutting boards, knives, and prep surfaces/sinks, thorough handwashing between tasks, and storing raw meats on LOWER fridge shelves below ready-to-eat items so juices cannot drip down",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'food waste audit / plate-waste tracking' in an institutional food-service operation?",
+      "rationale": "High plate waste on a specific dish signals poor palatability, wrong temperature, or excessive portion size.",
+      "choices": [
+        {
+          "text": "Hiding uneaten food in secret pits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counting forks only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measuring leftover prep trimmings and uneaten food returned on plates to identify unpopular dishes, over-large portions, or prep inefficiencies and cut waste/cost",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming diners for not eating burnt food",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which personal-hygiene standard is mandatory for institutional food handlers?",
+      "rationale": "Sick food handlers are classic sources of norovirus, *Salmonella*, *Staphylococcus*, and hepatitis A outbreaks.",
+      "choices": [
+        {
+          "text": "Clean outer clothing/apron, hair restraint/cap, short clean unpolished nails, no jewellery on hands/wrists, handwashing with soap/water, and exclusion from food handling when ill with vomiting, diarrhoea, sore throat with fever, or infected skin sores",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working while actively vomiting or having infectious diarrhoea",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wiping sweat with bare hands then touching bread",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Long acrylic nails with rings during dough/meat prep",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is holding hot cooked foods at >=60 °C (and cold foods <5 °C) critical when serving large institutional meal lines?",
+      "rationale": "Use heated holding cabinets/bains-marie or rapid batch-cooking matched to serving speed rather than letting large vats sit lukewarm.",
+      "choices": [
+        {
+          "text": "It makes plates glow in the dark",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It turns water into oil",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It keeps food outside the 5–60 °C bacterial danger zone during serving delays so surviving or post-cooking pathogens cannot multiply to infectious/toxigenic levels",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates the need for dishwashing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should an institutional food-service manager do immediately upon receiving a delivery of canned goods with swollen/bulging ends, deep dents along seams, or rust leaks?",
+      "rationale": "Swollen cans signal gas production from microbial growth/spoilage — discard/quarantine safely without tasting.",
+      "choices": [
+        {
+          "text": "Hide damaged cans at the bottom of the pantry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pour contents into baby porridge anyway",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reject/quarantine the suspect items immediately — never serve or use compromised cans (risk of *Clostridium botulinum* or spoilage)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hit bulging cans with a hammer to flatten them",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-312": [
+    {
+      "text": "Which coagulation test monitors the EXTRINSIC and COMMON pathways and is reported as the International Normalized Ratio (`INR`) to standardize warfarin therapy?",
+      "rationale": "Standardizing via `INR` (using each thromboplastin reagent's ISI) makes warfarin dosing comparable across laboratories and visits.",
+      "choices": [
+        {
+          "text": "Prothrombin Time (`PT` / `INR`)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bleeding time alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum fibrinogen only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Activated Partial Thromboplastin Time (`aPTT`)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which coagulation test monitors the INTRINSIC and COMMON pathways and is routinely used to monitor unfractionated heparin (UFH) therapy or screen haemophilia A/B and von Willebrand disease?",
+      "rationale": "Remember `PT` tests extrinsic (Factor VII) + common (X, V, II, I); `aPTT` tests intrinsic (XII, XI, IX, VIII) + common pathways.",
+      "choices": [
+        {
+          "text": "D-dimer alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HbA1c",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Activated Partial Thromboplastin Time (`aPTT`)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prothrombin Time (`PT`)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a coagulation mixing study (mixing patient plasma 1:1 with normal pooled plasma), what does CORRECTION of a prolonged `aPTT` back toward normal usually indicate?",
+      "rationale": "Incubated mixing studies (e.g., 1–2 hours at 37 °C) help detect time-dependent inhibitors such as acquired Factor VIII inhibitors.",
+      "choices": [
+        {
+          "text": "A coagulation FACTOR DEFICIENCY (the normal plasma supplies the missing factor, e.g., Factor VIII or IX) — whereas failure to correct points toward a circulating INHIBITOR / anticoagulant (e.g., lupus anticoagulant or specific factor inhibitor)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Haemolysis is 100% present",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The patient has zero platelets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The blood tube was made of glass",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which classic laboratory triad/pattern characterizes Disseminated Intravascular Coagulation (DIC)?",
+      "rationale": "DIC consumes platelets and clotting factors while activating fibrinolysis — always treat the underlying trigger (sepsis, obstetric complication, trauma, malignancy) urgently.",
+      "choices": [
+        {
+          "text": "Normal platelets, normal PT/aPTT, zero D-dimer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elevated serum potassium alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated high platelet count of 900 × 10^9/L with normal clotting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thrombocytopenia, prolonged `PT` and `aPTT`, LOW fibrinogen, and ELEVATED D-dimer / fibrin degradation products alongside clinical bleeding and/or microvascular thrombosis",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which inherited X-linked coagulation disorder results from deficiency of Factor VIII (whereas Haemophilia B reflects Factor IX deficiency)?",
+      "rationale": "X-linked recessive inheritance means affected males present clinically while female carriers are typically asymptomatic (rarely symptomatic via skewed X-inactivation).",
+      "choices": [
+        {
+          "text": "Haemophilia A",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Immune thrombocytopenia (ITP)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Polycythaemia vera",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Haemophilia B (Christmas disease)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is accurate 9:1 blood-to-sodium-citrate ratio (and proper haematocrit adjustment when PCV/Hct is very high, e.g., >55%) critical for coagulation tubes?",
+      "rationale": "Never 'top up' one half-full citrate tube from another tube — reject short draws and collect a fresh properly filled tube.",
+      "choices": [
+        {
+          "text": "Underfilled tubes shorten clotting time to 0 seconds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Citrate turns red blood cells into platelets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excess citrate binds extra calcium during testing, falsely prolonging `PT` and `aPTT` — while underfilled tubes alter plasma-to-anticoagulant ratios and distort results",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Citrate only affects malaria slides",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Immune Thrombocytopenia (ITP) typically present on peripheral blood smear and lab workup?",
+      "rationale": "Always rule out EDTA-induced platelet clumping ('pseudothrombocytopenia') by checking the blood smear or repeating in citrate if platelet count drops unexpectedly.",
+      "choices": [
+        {
+          "text": "Normal platelets with INR > 10",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated marked thrombocytopenia (low platelets) with otherwise normal RBC/WBC morphology and normal PT/aPTT (a diagnosis of exclusion after ruling out secondary causes/pseudothrombocytopenia)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pancytopenia with massive blast cells everywhere",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe haemolytic schistocytes with renal failure and fever (think TTP/HUS)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pre-transfusion compatibility test checks whether the RECIPIENT'S serum/plasma contains antibodies against the DONOR'S red blood cells?",
+      "rationale": "Combining ABO/Rh typing, antibody screen, and crossmatch prevents acute haemolytic transfusion reactions.",
+      "choices": [
+        {
+          "text": "Major crossmatch (recipient serum + donor RBCs)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fasting lipid panel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urine dipstick glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor crossmatch (recipient RBCs + donor serum)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient receiving a red-cell transfusion develops sudden fever/chills, back/flank pain, dark red/cola-coloured urine, or hypotension within minutes. What is the IMMEDIATE first bedside action?",
+      "rationale": "Acute haemolytic transfusion reaction is a medical emergency — stopping blood flow right away limits complement-mediated red cell destruction.",
+      "choices": [
+        {
+          "text": "Ignore it until the bag is empty",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "STOP the transfusion immediately, keep IV line open with normal saline, verify patient/unit identity labels, notify the physician and blood bank immediately, and monitor vitals/urine output",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Speed up the transfusion drip to finish faster",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give oral multivitamins and walk away",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does von Willebrand Disease (vWD) often cause mucocutaneous bleeding (epistaxis, menorrhagia, post-dental bleeding) and sometimes prolong `aPTT`?",
+      "rationale": "vWD is the most common inherited bleeding disorder — laboratory workup evaluates vWF antigen, vWF activity, and Factor VIII.",
+      "choices": [
+        {
+          "text": "vWF replaces haemoglobin inside red cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "vWF only exists in saliva",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "von Willebrand factor (vWF) mediates platelet adhesion/aggregation AND acts as a carrier protein stabilizing Factor VIII in circulation (so low vWF can lower Factor VIII activity too)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "vWF prevents all blood clotting permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-412": [
+    {
+      "text": "How do Ghana's Mental Health Act, 2012 (Act 846) and Health Professions Regulatory Bodies Act, 2013 (Act 857) intersect in clinical mental health practice?",
+      "rationale": "Practicing lawfully and ethically requires knowing both patient-protection law (Act 846) and professional regulatory accountability (Act 857).",
+      "choices": [
+        {
+          "text": "Neither Act applies to clinical staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Act 846 regulates road traffic fines only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Act 846 governs mental health care rights, involuntary admission/safeguards, and service delivery; Act 857 regulates health practitioner registration, licensing, standards, and disciplinary conduct",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Act 857 bans all mental health clinics in Ghana",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes valid 'informed consent' from 'substituted decision-making' when a patient lacks decision-making capacity for a treatment?",
+      "rationale": "Always maximize supported decision-making first and limit substituted decisions strictly to the specific decision lacking capacity.",
+      "choices": [
+        {
+          "text": "Informed consent requires a capable person choosing voluntarily after clear disclosure; when a person lacks capacity for that decision, a legally/clinically appropriate surrogate or statutory safeguard decides in their best interests",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping consent for every competent patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Letting a stranger sign for a fully capable person",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing a capable adult to sign under threats",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which boundary violation occurs when a clinician accepts an intimate romantic/sexual relationship or exploitative financial loan from a vulnerable psychiatric patient?",
+      "rationale": "Clear professional boundaries protect patients from exploitation and keep clinical judgment objective.",
+      "choices": [
+        {
+          "text": "Routine medical record keeping",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Standard therapeutic rapport",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A serious professional boundary violation exploiting power imbalance and trust — undermining therapy, safety, and regulatory standing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mandatory community outreach",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a colleague repeatedly practices impaired by alcohol/substances on night shifts or abuses patients physically, what is the ethical and regulatory duty?",
+      "rationale": "Patient safety comes first — use established clinical governance and regulatory reporting pathways responsibly.",
+      "choices": [
+        {
+          "text": "Ignore patient harm permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post defamatory memes on social media instead of using proper channels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lock patients in closets to cover mistakes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Address/escalate through proper confidential supervisory or regulatory channels (Act 857 / facility leadership) to protect patient safety rather than covering up dangerous harm",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must clinical notes written in forensic or mental health settings remain objective, factual, and clearly separated between observation and opinion?",
+      "rationale": "Avoid judgmental slang or unverified speculation — write crisp, accurate, timely clinical entries.",
+      "choices": [
+        {
+          "text": "Mental health charts can be subpoenaed in court or reviewed by Tribunals/auditors — clear distinction between direct quotes/observed behaviour and clinical assessment protects fairness and accuracy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Court judges prefer vague gossip",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Objective notes shorten sentences automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinical notes are never read by anyone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'cultural and religious respect' require when a patient or family in Ghana requests prayer or spiritual support alongside psychiatric care?",
+      "rationale": "Compassionate, rights-respecting care bridges clinical safety with cultural dignity.",
+      "choices": [
+        {
+          "text": "Replacing antipsychotic care for acute psychosis with solitary chaining",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mocking the patient's faith openly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Respecting spiritual beliefs and allowing safe prayer/spiritual support while protecting medical safety, human rights, and evidence-based treatment — without endorsing harmful abuse or chaining",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forbidding all family contact",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In multi-disciplinary mental health teams (psychiatrists, psychiatric nurses, clinical psychologists, social workers, occupational therapists), why does 'shared care planning' matter?",
+      "rationale": "Clear role clarity and shared recovery goals keep care coherent for the patient and family.",
+      "choices": [
+        {
+          "text": "Team meetings waste time always",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only one person needs to read the chart",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coordinating medical, psychological, social, and rehabilitation goals prevents fragmented conflicting advice and supports holistic recovery",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Each discipline working in total secrecy gives better care",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes 'advance directives' or naming a trusted nominated support person valuable in mental health care?",
+      "rationale": "Empowering forward planning respects autonomy and continuity across relapses.",
+      "choices": [
+        {
+          "text": "They apply only to hospital buildings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They require a Supreme Court judge for every meal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They let individuals express preferences for future care, trusted contacts, or de-escalation approaches during periods of wellness before a potential crisis arises",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They cancel all medical rights permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should clinicians avoid 'dual relationships' (e.g., treating a close relative, business partner, or subordinate) whenever avoidable?",
+      "rationale": "When unavoidable in small rural towns, extra care around confidentiality, objectivity, and appropriate referral/supervision is essential.",
+      "choices": [
+        {
+          "text": "Personal or financial ties can cloud clinical objectivity, complicate confidentiality, and make honest boundary-setting difficult",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality disappears inside families",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Close relatives never feel awkward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dual relationships always double diagnostic accuracy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the overarching goal of ethical mental health practice under modern human-rights standards?",
+      "rationale": "Human rights and clinical quality reinforce one another across every stage of care.",
+      "choices": [
+        {
+          "text": "Prioritizing convenience over safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maximizing long-term institutional confinement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding patient rights from families",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Promoting autonomy, dignity, non-discrimination, evidence-based recovery, and community inclusion while safeguarding against harm",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-422": [
+    {
+      "text": "In Ghana's primary care and NHIS context, how does a 'gatekeeping' referral system work?",
+      "rationale": "Strong primary care with clear referral pathways catches problems early and prevents tertiary hospitals from drowning in routine cases.",
+      "choices": [
+        {
+          "text": "Patients first access primary care (CHPS / health centre / district hospital OPD) for initial evaluation and routine care, with structured referral upward to higher specialist levels when clinically indicated — improving continuity and cost-effectiveness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Refusing all emergency transfers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bypassing primary care for every minor headache at a national teaching hospital without referral",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Charging higher fees only at rural clinics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In pharmacy and medical-store stock management, what does `FEFO` ('First-Expired, First-Out') prioritize?",
+      "rationale": "Combining `FEFO` with regular stock-card/inventory checks and prompt quarantine of expired/damaged items prevents medication errors and financial waste.",
+      "choices": [
+        {
+          "text": "Storing expired drugs mixed with active stock",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using newest stock first and letting older stock expire on shelves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dispensing or issuing stock with the EARLIEST expiration date first so medicines/supplies are used safely before expiring",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring expiry dates on IV fluids and vaccines",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'reorder level' (ROL) in essential medicines inventory management?",
+      "rationale": "Calculating reorder levels accurately prevents chronic stockouts of key primary-care medicines (antimalarials, antihypertensives, antibiotics, ORS/zinc).",
+      "choices": [
+        {
+          "text": "The exact number of expired tablets thrown away",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total annual staff salary",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maximum shelf height in centimetres",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The stock level that triggers a new replenishment order so supplies arrive BEFORE stock runs out (accounting for daily/monthly consumption rate plus lead time and safety buffer)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In NHIS claims management, why do incomplete clinical documentation, mismatched diagnosis/procedure codes, or missing required fields cause claim rejection/delay?",
+      "rationale": "Accurate real-time clinical notes and coding protect both patient care quality and sustainable facility financing.",
+      "choices": [
+        {
+          "text": "Rejections happen only because of weather",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documentation never affects reimbursement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Claims assessors ignore clinical records completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Claims vetting checks that billed services match documented clinical indications, valid codes, and eligibility rules — missing evidence triggers rejections that drain facility revenue",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which leadership style / practice helps a Physician Assistant or clinic lead build high team morale and reliable primary care in a busy sub-district facility?",
+      "rationale": "Steady, fair day-to-day leadership keeps small primary-care teams cohesive under pressure.",
+      "choices": [
+        {
+          "text": "Public humiliation, favouritism, and unpredictable arbitrary rule changes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring safety complaints",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding schedule rosters until 5 minutes before shift",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear communication, fair shift/task allocation, listening to staff concerns, modelling clinical standards, and recognizing good work",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'stockout monitoring' of essential medicines and rapid diagnostic tests (e.g., malaria RDTs, pregnancy/HIV tests, basic antihypertensives) a core primary-care management duty?",
+      "rationale": "Tracking stockout days alongside consumption data supports timely district supply-chain action.",
+      "choices": [
+        {
+          "text": "RDTs never run out",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stockouts improve patient adherence automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patients enjoy walking to three pharmacies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stockouts force patients to pay out-of-pocket at private shops, delay treatment, risk antimicrobial resistance from incomplete courses, and erode trust in public clinics",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary purpose of a regular 'Mortality & Morbidity (M&M) / clinical case review' meeting in a primary care or district facility?",
+      "rationale": "Psychological safety lets teams spot system gaps (triage delays, missing oxygen/drugs, communication breakdowns) and fix them.",
+      "choices": [
+        {
+          "text": "Covering up preventable deaths",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigning blame and shaming junior staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping follow-up actions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Constructive, non-punitive learning from adverse events, near-misses, delays, and difficult cases to strengthen clinical protocols, referral readiness, and systems — not witch-hunting individuals",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'continuing professional development' (CPD) support primary-care practitioners in Ghana?",
+      "rationale": "Medicine and public health protocols evolve continuously — structured CPD keeps frontline care current and safe.",
+      "choices": [
+        {
+          "text": "Eliminating the need for reference guidelines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Applying only to retired staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping clinical knowledge, guidelines, and practical skills current (e.g., emergency triage, NCD protocols, infection control) to maintain safe practice and licensure/renewal standards",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing all clinical experience permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a patient presents with an acute life-threatening emergency (e.g., severe respiratory distress, shock, status epilepticus) at a primary-care clinic, what overrides standard administrative queues?",
+      "rationale": "Triage exists specifically to treat the sickest first — stabilize life and limb immediately.",
+      "choices": [
+        {
+          "text": "Refusing care until a relative brings cash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate emergency stabilization and life-saving resuscitation/triage first — administrative registration or billing paperwork must NEVER delay life-saving emergency care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making an unconscious patient wait 2 hours in a folder queue first",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Closing the treatment room for lunch",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is keeping accurate, legible, dated, and signed clinical progress notes essential in primary care?",
+      "rationale": "Good documentation protects both the patient and the clinician.",
+      "choices": [
+        {
+          "text": "Dates and signatures are optional decorations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Notes are written solely to fill blank pages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They ensure continuity across shifts and providers, support accurate coding/claims and quality audit, and provide clear medico-legal documentation of assessment, plan, and advice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Illegible shorthand helps other clinicians guess",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
