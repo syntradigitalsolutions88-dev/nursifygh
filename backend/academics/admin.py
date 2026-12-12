@@ -4,6 +4,7 @@ from django.contrib import admin, messages
 from django.utils import timezone
 
 from .models import (
+    CourseEnrollmentRequest,
     Choice,
     Course,
     Flashcard,
@@ -220,3 +221,32 @@ class StudentToolkitActivityAdmin(admin.ModelAdmin):
     list_filter = ("tool_type", "created_at")
     search_fields = ("user__email", "user__full_name", "summary")
     readonly_fields = ("created_at",)
+
+
+@admin.register(CourseEnrollmentRequest)
+class CourseEnrollmentRequestAdmin(admin.ModelAdmin):
+    list_display = ("user", "course", "status", "reason", "created_at", "reviewed_by", "reviewed_at")
+    list_filter = ("status", "created_at")
+    search_fields = ("user__email", "user__username", "course__code", "course__title", "reason")
+    actions = ["approve_requests", "reject_requests"]
+
+    @admin.action(description="Approve selected course requests and grant access")
+    def approve_requests(self, request, queryset):
+        from django.utils import timezone
+
+        for req in queryset:
+            req.status = CourseEnrollmentRequest.Status.APPROVED
+            req.reviewed_by = request.user
+            req.reviewed_at = timezone.now()
+            req.save(update_fields=["status", "reviewed_by", "reviewed_at"])
+            StudentCourseEnrollment.objects.get_or_create(user=req.user, course=req.course)
+
+    @admin.action(description="Reject selected course requests")
+    def reject_requests(self, request, queryset):
+        from django.utils import timezone
+
+        queryset.update(
+            status=CourseEnrollmentRequest.Status.REJECTED,
+            reviewed_by=request.user,
+            reviewed_at=timezone.now(),
+        )

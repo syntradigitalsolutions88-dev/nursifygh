@@ -18,7 +18,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from accounts.permissions import IsSubscribed
-from .models import Choice, Course, Question, QuizAnswer, QuizAttempt, StudentCourseEnrollment
+from .models import Choice, Course, Question, QuizAnswer, QuizAttempt, StudentCourseEnrollment, CourseEnrollmentRequest
 from .serializers import (
     CourseDetailSerializer,
     CourseListSerializer,
@@ -920,6 +920,20 @@ def _enrolled_course_ids(user):
 from rest_framework.permissions import IsAuthenticated
 
 
+MAX_EXTRA_COURSES_PER_STUDENT = 5
+
+
+def _request_status_map(user):
+    if not user or not getattr(user, "is_authenticated", False):
+        return {}
+    return {
+        str(course_id): req_status
+        for course_id, req_status in CourseEnrollmentRequest.objects.filter(user=user).values_list(
+            "course_id", "status"
+        )
+    }
+
+
 class CourseCatalogSearchView(APIView):
     """Search-only catalog lookup. Returns [] unless q has at least 2 characters."""
 
@@ -936,14 +950,18 @@ class CourseCatalogSearchView(APIView):
             .order_by("level", "semester", "code")[:25]
         )
         enrolled_ids = {str(cid) for cid in _enrolled_course_ids(request.user)}
+        req_map = _request_status_map(request.user)
         payload = CourseListSerializer(matches, many=True).data
         for item in payload:
-            item["is_added"] = str(item["id"]) in enrolled_ids
+            cid = str(item["id"])
+            is_added = cid in enrolled_ids
+            item["is_added"] = is_added
+            item["request_status"] = "APPROVED" if is_added else req_map.get(cid)
         return Response({"results": payload, "query": q})
 
 
 class CourseEnrollmentView(APIView):
-    """Add or remove a published course from the authenticated student's courses."""
+    """Requires prior approval before enrolling; POST submits/checks a permission request."""
 
     permission_classes = [IsAuthenticated]
 
@@ -953,21 +971,76 @@ class CourseEnrollmentView(APIView):
         except Course.DoesNotExist:
             return Response({"error": "Course not found."}, status=status.HTTP_404_NOT_FOUND)
 
-        _, created = StudentCourseEnrollment.objects.get_or_create(
+        if StudentCourseEnrollment.objects.filter(user=request.user, course=course).exists():
+            return Response(
+                {
+                    "course_id": str(course.id),
+                    "code": course.code,
+                    "title": course.title,
+                    "is_added": True,
+                    "request_status": CourseEnrollmentRequest.Status.APPROVED,
+                },
+                status=status.HTTP_200_OK,
+            )
+
+        existing_req = CourseEnrollmentRequest.objects.filter(user=request.user, course=course).first()
+        if existing_req:
+            if existing_req.status == CourseEnrollmentRequest.Status.APPROVED:
+                StudentCourseEnrollment.objects.get_or_create(user=request.user, course=course)
+                return Response(
+                    {
+                        "course_id": str(course.id),
+                        "is_added": True,
+                        "request_status": CourseEnrollmentRequest.Status.APPROVED,
+                    },
+                    status=status.HTTP_200_OK,
+                )
+            return Response(
+                {
+                    "course_id": str(course.id),
+                    "is_added": False,
+                    "request_status": existing_req.status,
+                    "message": "Permission request already submitted for this course.",
+                },
+                status=status.HTTP_200_OK,
+            )
+
+        active_extra_count = StudentCourseEnrollment.objects.filter(user=request.user).count() + CourseEnrollmentRequest.objects.filter(
+            user=request.user,
+            status=CourseEnrollmentRequest.Status.PENDING,
+        ).count()
+        if active_extra_count >= MAX_EXTRA_COURSES_PER_STUDENT:
+            return Response(
+                {
+                    "error": f"Limit reached: you can have at most {MAX_EXTRA_COURSES_PER_STUDENT} extra/pending course permissions."
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        reason = (request.data.get("reason") or "").strip()[:240]
+        req_obj = CourseEnrollmentRequest.objects.create(
             user=request.user,
             course=course,
+            reason=reason,
+            status=CourseEnrollmentRequest.Status.PENDING,
         )
         return Response(
             {
                 "course_id": str(course.id),
                 "code": course.code,
                 "title": course.title,
-                "is_added": True,
-                "created": created,
+                "is_added": False,
+                "request_status": req_obj.status,
+                "message": "Permission requested. Await approval before the course is added.",
             },
-            status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
+            status=status.HTTP_201_CREATED,
         )
 
     def delete(self, request, course_id):
         StudentCourseEnrollment.objects.filter(user=request.user, course_id=course_id).delete()
+        CourseEnrollmentRequest.objects.filter(
+            user=request.user,
+            course_id=course_id,
+            status=CourseEnrollmentRequest.Status.PENDING,
+        ).delete()
         return Response({"course_id": str(course_id), "is_added": False}, status=status.HTTP_200_OK)

@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
-import { addCourseToMyCourses, getSmartQuizQuestions, listCourses, searchCourses } from "../api/courses"
+import { getSmartQuizQuestions, listCourses, requestCoursePermission, searchCourses } from "../api/courses"
 import { listOfflinePacks, saveOfflineCoursePack } from "../utils/offlineExamPack"
 import { useAuth } from "../contexts/AuthContext"
 import AppShell from "../components/shell/AppShell"
@@ -30,8 +30,8 @@ export default function CoursesPage() {
     enabled: !!user && catalogQuery.trim().length >= 2,
   })
 
-  const addCourseMutation = useMutation({
-    mutationFn: (courseId: string) => addCourseToMyCourses(courseId),
+  const requestPermissionMutation = useMutation({
+    mutationFn: (courseId: string) => requestCoursePermission(courseId, "Student requested course permission"),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["courses"] })
       await queryClient.invalidateQueries({ queryKey: ["course-catalog-search"] })
@@ -172,17 +172,25 @@ export default function CoursesPage() {
                               {item.program_display} · {item.level_display} · {item.question_count} Qs
                             </p>
                           </div>
-                          {isAdded ? (
+                          {isAdded || item.request_status === "APPROVED" ? (
                             <span className="shrink-0 rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-bold text-emerald-700">
-                              Added
+                              Permitted &amp; Added
+                            </span>
+                          ) : item.request_status === "PENDING" ? (
+                            <span className="shrink-0 rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-bold text-amber-800">
+                              Pending Permission
+                            </span>
+                          ) : item.request_status === "REJECTED" ? (
+                            <span className="shrink-0 rounded-lg bg-red-50 border border-red-200 px-2.5 py-1 text-xs font-bold text-red-700">
+                              Not Permitted
                             </span>
                           ) : (
                             <Button
                               size="sm"
-                              disabled={addCourseMutation.isPending}
-                              onClick={() => addCourseMutation.mutate(String(item.id))}
+                              disabled={requestPermissionMutation.isPending}
+                              onClick={() => requestPermissionMutation.mutate(String(item.id))}
                             >
-                              Add Course
+                              Request Permission
                             </Button>
                           )}
                         </div>

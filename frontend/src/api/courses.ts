@@ -139,8 +139,11 @@ export async function getQuizQuestions(courseId: string): Promise<any[]> {
 }
 
 
+export type CoursePermissionStatus = "PENDING" | "APPROVED" | "REJECTED" | null
+
 export interface CatalogSearchCourse extends Course {
     is_added?: boolean
+    request_status?: CoursePermissionStatus
 }
 
 export async function searchCourses(q: string): Promise<CatalogSearchCourse[]> {
@@ -152,8 +155,12 @@ export async function searchCourses(q: string): Promise<CatalogSearchCourse[]> {
     return data.results ?? []
 }
 
-export async function addCourseToMyCourses(courseId: string): Promise<void> {
-    await api.post(`/academics/courses/${courseId}/enroll/`)
+export async function requestCoursePermission(
+    courseId: string,
+    reason = "",
+): Promise<{ is_added: boolean; request_status: CoursePermissionStatus; message?: string }> {
+    const { data } = await api.post(`/academics/courses/${courseId}/enroll/`, { reason })
+    return data
 }
 
 export async function removeCourseFromMyCourses(courseId: string): Promise<void> {
