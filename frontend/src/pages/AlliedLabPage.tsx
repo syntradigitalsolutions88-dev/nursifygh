@@ -69,7 +69,7 @@ function Field({
 }) {
     return (
         <label className="block space-y-1">
-            <span className="text-[11px] font-bold uppercase tracking-wide text-slate-600">{label}</span>
+            <span className="text-xs font-bold uppercase tracking-wide text-slate-600">{label}</span>
             <input
                 type="number"
                 step={step}
@@ -87,9 +87,9 @@ function Field({
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
     return (
         <div className="rounded-xl border border-teal-200/80 bg-teal-50/60 p-3">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-teal-800">{label}</p>
+            <p className="text-xs font-bold uppercase tracking-wide text-teal-800">{label}</p>
             <p className="text-lg font-extrabold text-slate-900 mt-0.5 tabular-nums">{value}</p>
-            {hint && <p className="text-[11px] text-slate-600 mt-0.5">{hint}</p>}
+            {hint && <p className="text-xs text-slate-600 mt-0.5">{hint}</p>}
         </div>
     )
 }
@@ -1059,7 +1059,7 @@ export default function AlliedLabPage() {
                             }`}
                         >
                             <span className="block text-xs font-extrabold">{tr.short}</span>
-                            <span className={`block text-[10px] ${activeTrack === tr.code ? "text-teal-100" : "text-slate-500"}`}>
+                            <span className={`block text-xs mt-0.5 leading-snug ${activeTrack === tr.code ? "text-teal-100" : "text-slate-600"}`}>
                                 {tr.focus}
                             </span>
                         </button>

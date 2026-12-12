@@ -552,7 +552,7 @@ export default function ReferenceAtlasPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {cards.map((card) => (
                                 <section key={card.title} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-2.5">
-                                    <span className="inline-flex rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[10px] font-bold uppercase text-teal-800">
+                                    <span className="inline-flex rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-xs font-bold uppercase text-teal-800">
                                         {card.category}
                                     </span>
                                     <h2 className="text-base font-extrabold text-slate-900">{card.title}</h2>
@@ -658,7 +658,7 @@ export default function ReferenceAtlasPage() {
                         <section className="lg:col-span-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
                             <div className="flex items-start justify-between gap-2">
                                 <div>
-                                    <span className="text-[10px] font-bold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">
+                                    <span className="text-xs font-bold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
                                         {track} Mock Station {(promptIdx % prompts.length) + 1}/{prompts.length}
                                     </span>
                                     <h2 className="text-lg font-extrabold text-slate-900 mt-1.5">
