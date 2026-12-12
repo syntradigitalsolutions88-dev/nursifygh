@@ -7,6 +7,7 @@ import AppShell from "../components/shell/AppShell"
 import Button from "../components/ui/Button"
 import { useAuth } from "../contexts/AuthContext"
 
+import { getRegulatoryCouncilCode, hasClinicalPractice, isAlliedHealthProgram } from "../types/api"
 interface ClinicalSkill {
     id: number
     procedure_name: string
@@ -35,6 +36,9 @@ const EMPTY_FORM = {
 
 export default function ClinicalsPage() {
     const { user } = useAuth()
+    const isAllied = isAlliedHealthProgram(user?.program)
+    const isPracticum = isAllied && !hasClinicalPractice(user?.program)
+    const councilCode = getRegulatoryCouncilCode(user?.program)
     const queryClient = useQueryClient()
     const [addSkill, setAddSkill] = useState<ClinicalSkill | null>(null)
     const [editLog, setEditLog] = useState<{ log: ClinicalLog; skill: ClinicalSkill } | null>(null)
@@ -140,7 +144,7 @@ export default function ClinicalsPage() {
             link.href = url
             link.setAttribute(
                 "download",
-                `NMC_Logbook_${(user?.full_name ?? "student").replace(/\s+/g, "_")}.pdf`
+                `${councilCode.replace("&", "")}_${isPracticum ? "Practicum" : "Clinical"}_Logbook_${(user?.full_name ?? "student").replace(/\s+/g, "_")}.pdf`
             )
             document.body.appendChild(link)
             link.click()
@@ -238,10 +242,10 @@ export default function ClinicalsPage() {
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                     <div>
-                        <p className="text-xs font-bold text-brand-700 uppercase tracking-wider">Clinical Tracker</p>
-                        <h1 className="mt-1 text-h1">Your N&amp;MC Logbook</h1>
+                        <p className="text-xs font-bold text-brand-700 uppercase tracking-wider">{isPracticum ? "Practicum Tracker" : "Clinical Tracker"}</p>
+                        <h1 className="mt-1 text-h1">{isPracticum ? "Your Practicum & Attachment Logbook" : `Your ${councilCode} Logbook`}</h1>
                         <p className="text-sm text-on-surface-muted mt-2 leading-relaxed max-w-2xl">
-                            Log every procedure you perform during clinical rotations. Your logbook is tailored for the{" "}
+                            {isPracticum ? "Log every activity, audit, or meeting completed during your attachment. Your logbook is tailored for the" : "Log every procedure you perform during clinical rotations. Your logbook is tailored for the"}{" "}
                             <strong className="text-brand-700">{user?.program_display || "Nursing"}</strong> program.
                         </p>
                     </div>
@@ -279,7 +283,7 @@ export default function ClinicalsPage() {
                         {/* Stat Cards */}
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                             <div className="rounded-xl border border-border bg-white p-4">
-                                <p className="text-[10px] font-bold text-on-surface-muted uppercase tracking-wider">Procedures</p>
+                                <p className="text-[10px] font-bold text-on-surface-muted uppercase tracking-wider">{isPracticum ? "Activities" : "Procedures"}</p>
                                 <p className="mt-1 text-2xl font-black text-on-surface">
                                     {totalCompleted}{" "}
                                     <span className="text-base font-medium text-on-surface-muted">/ {totalRequired}</span>
@@ -311,7 +315,7 @@ export default function ClinicalsPage() {
                                 type="search"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                placeholder="Search procedures (e.g. wound dressing, IV cannulation, vital signs)..."
+                                placeholder={isPracticum ? "Search practicum activities (e.g. LHIMS, coding, validation, MUAC)..." : "Search procedures (e.g. wound dressing, IV cannulation, vital signs)..."}
                                 className="w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
                             />
 
@@ -414,7 +418,7 @@ export default function ClinicalsPage() {
             {/* Add / Edit Modal */}
             {(addSkill || editLog) && (
                 <Modal
-                    title={addSkill ? "Log Procedure" : "Edit Log Entry"}
+                    title={addSkill ? (isPracticum ? "Log Activity" : "Log Procedure") : "Edit Log Entry"}
                     subtitle={addSkill?.procedure_name || editLog?.skill.procedure_name}
                     onClose={() => {
                         setAddSkill(null)
@@ -441,10 +445,10 @@ export default function ClinicalsPage() {
                             />
                         </Field>
 
-                        <Field label="Ward / Unit">
+                        <Field label={isPracticum ? "Unit / Department" : "Ward / Unit"}>
                             <input
                                 type="text"
-                                placeholder="e.g. Medical Ward A"
+                                placeholder={isPracticum ? "e.g. Records Unit / Biostats" : "e.g. Medical Ward A"}
                                 value={form.ward}
                                 onChange={(e) => setForm({ ...form, ward: e.target.value })}
                                 className="w-full rounded-lg border border-border px-3 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
@@ -463,7 +467,7 @@ export default function ClinicalsPage() {
 
                         <Field label="Notes" hint="optional">
                             <textarea
-                                placeholder="e.g. Assisted with 2 patients. Patient tolerated procedure well."
+                                placeholder={isPracticum ? "e.g. Verified OPD monthly tally and logged validation notes." : "e.g. Assisted with 2 patients. Patient tolerated procedure well."}
                                 value={form.notes}
                                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
                                 rows={3}

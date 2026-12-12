@@ -431,12 +431,76 @@ class PasswordResetConfirmView(APIView):
 
 # ─── Clinical Tracker ──────────────────────────────────────────────────────────
 
+ALLIED_HEALTH_SKILLS = {
+    "HIM": [
+        ("Patient Registration (LHIMS / OPD)", "Records Management", 10),
+        ("Updating Patient Demographics & Folders", "Records Management", 10),
+        ("Retrieving Patient Records via Global Search", "Records Management", 10),
+        ("Requesting & Rescheduling Services", "Records Management", 5),
+        ("ICD-10 Morbidity & Mortality Coding", "Coding & Classification", 10),
+        ("Data Collation & Monthly Returns (DHIMS2)", "Health Data & Reporting", 5),
+        ("Health Data Validation Meeting", "Health Data & Reporting", 3),
+        ("Records Audit & Completeness Check", "Quality Assurance", 5),
+    ],
+    "DCE": [
+        ("IDSR Case Line-Listing", "Surveillance", 5),
+        ("Suspected Outbreak Investigation Log", "Epidemiology", 3),
+        ("Weekly Epidemiological Data Entry", "Surveillance", 5),
+        ("Vector Control / Sanitation Field Inspection", "Disease Control", 5),
+        ("Immunization Cold-Chain Temperature Log", "EPI & Control", 5),
+        ("Community Case Finding & Contact Tracing", "Field Practice", 5),
+    ],
+    "HP": [
+        ("Community Durbar / Health Talk Facilitation", "Health Education", 5),
+        ("BCC / SBCC Material Design & Pre-Testing", "Communication", 3),
+        ("ANC / OPD Group Counselling Session", "Health Education", 5),
+        ("School Health Promotion Outreach", "Community Outreach", 3),
+        ("KAP Survey Interview / Data Collection", "Research & M&E", 5),
+        ("Stakeholder Mobilisation Meeting", "Community Engagement", 3),
+    ],
+    "NUT": [
+        ("Child MUAC & Oedema Screening (CMAM)", "Anthropometry", 10),
+        ("Growth Monitoring & Promotion (GMP)", "Community Nutrition", 10),
+        ("Adult BMI & Nutrition Assessment", "Clinical Nutrition", 5),
+        ("IYCF Caregiver Counselling Session", "Counselling", 5),
+        ("24-Hour Dietary Recall Interview", "Dietetics", 5),
+        ("OTP / SFP Follow-Up Log", "Therapeutic Feeding", 5),
+    ],
+    "MLS": [
+        ("Venepuncture & Order-of-Draw Compliance", "Phlebotomy", 10),
+        ("Blood Film / Malaria RDT & Microscopy", "Parasitology", 10),
+        ("Full Blood Count (FBC) & RBC Indices", "Haematology", 5),
+        ("Urinalysis & Stool Routine Examination", "Microbiology", 5),
+        ("Daily Internal Quality Control (IQC) Log", "Quality Assurance", 5),
+        ("Reagent Preparation & Serial Dilution", "Clinical Chemistry", 5),
+    ],
+    "CMH": [
+        ("Mental Status Examination (MSE)", "Assessment", 5),
+        ("PHQ-9 / GAD-7 / AUDIT-C Screening", "Assessment", 5),
+        ("Biopsychosocial Case Formulation", "Clinical Care", 3),
+        ("Suicide Risk & Safety Plan Review", "Crisis Care", 3),
+        ("Psychoeducation & Family Counselling", "Community Care", 5),
+        ("Home Visit & Community Follow-Up", "Outreach", 5),
+    ],
+    "PA": [
+        ("Focused History Taking & SOAP Note", "Clerkship", 10),
+        ("ABCDE Emergency Primary Survey", "Acute Care", 5),
+        ("GCS & CURB-65 Bedside Scoring", "Acute Care", 5),
+        ("Weight-Based Prescription & Dose Check", "Therapeutics", 5),
+        ("Diagnostic Request & Result Interpretation", "Investigations", 5),
+        ("Minor Procedure Observation / Assistance", "Clinical Skills", 5),
+    ],
+}
+
 class ClinicalSkillsView(APIView):
     permission_classes = (permissions.IsAuthenticated,)
 
     def get(self, request):
-        user_program = request.user.program
-        skills_to_seed = UNIVERSAL_SKILLS + PROGRAM_SKILLS.get(user_program, [])
+        user_program = str(request.user.program or "").upper()
+        if user_program in ALLIED_HEALTH_SKILLS:
+            skills_to_seed = ALLIED_HEALTH_SKILLS[user_program]
+        else:
+            skills_to_seed = UNIVERSAL_SKILLS + PROGRAM_SKILLS.get(user_program, [])
 
         for name, category, required in skills_to_seed:
             ClinicalSkill.objects.get_or_create(
@@ -555,7 +619,14 @@ class ClinicalLogbookExportView(APIView):
 
         elements = []
 
-        elements.append(Paragraph("N&amp;MC Clinical Logbook Transcript", title_style))
+        _prog_up = str(request.user.program or "").upper()
+        if _prog_up == "PA":
+            _pdf_title = "MDC Clinical Logbook Transcript"
+        elif _prog_up in ALLIED_HEALTH_SKILLS:
+            _pdf_title = "AHPC Practicum &amp; Attachment Logbook Transcript"
+        else:
+            _pdf_title = "N&amp;MC Clinical Logbook Transcript"
+        elements.append(Paragraph(_pdf_title, title_style))
         elements.append(Paragraph(
             f"Student: <b>{request.user.full_name}</b> &nbsp;|&nbsp; Program: {request.user.get_program_display()} &nbsp;|&nbsp; Level: {request.user.get_level_display()}",
             subtitle_style,
@@ -572,7 +643,7 @@ class ClinicalLogbookExportView(APIView):
         percent = round((total_completed / total_required) * 100) if total_required > 0 else 0
 
         summary_data = [
-            ["Total Required Procedures", "Completed Procedures", "Overall Progress"],
+            ["Total Required Activities" if _prog_up in ALLIED_HEALTH_SKILLS and _prog_up not in ("PA", "CMH") else "Total Required Procedures", "Completed Activities" if _prog_up in ALLIED_HEALTH_SKILLS and _prog_up not in ("PA", "CMH") else "Completed Procedures", "Overall Progress"],
             [str(total_required), str(total_completed), f"{percent}%"]
         ]
         summary_table = Table(summary_data, colWidths=[160, 160, 160])
