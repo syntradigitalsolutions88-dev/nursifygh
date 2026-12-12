@@ -11,7 +11,7 @@ export const WHATSAPP_COMMUNITY_URL: string = (
 export function getWhatsAppShareUrl(): string {
     const appUrl = "https://nursifygh.vercel.app"
     const text =
-        "Chale, check out NursifyGH! It has 19,789+ semester & NMC past questions, OSCE checklists, NANDA care plans, Dosage calculators, and a 24/7 AI Tutor for all 43 NMTCs (Levels 100-400). Try the 3-day free trial here: " +
+        "Chale, check out NursifyGH! It has semester & licensure practice questions, timed CBT drills, calculators, reference tools, Assignment Studio, and a 24/7 AI Tutor for Health & Allied Health students (Levels 100-400). Try the free trial here: " +
         appUrl
     return `https://wa.me/?text=${encodeURIComponent(text)}`
 }

@@ -352,7 +352,7 @@ export default function DashboardPage() {
                                 className="rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 px-3 py-1.5 text-right transition-colors"
                             >
                                 <p className="text-xs font-medium text-slate-400">
-                                    N&amp;MC Exam
+                                    {isAlliedHealth ? `${getRegulatoryCouncilCode(user.program)} Exam` : "N&MC Exam"}
                                 </p>
                                 <p className="text-sm font-extrabold text-emerald-300 tabular-nums">
                                     {examDaysLeft !== null && examDaysLeft > 0
