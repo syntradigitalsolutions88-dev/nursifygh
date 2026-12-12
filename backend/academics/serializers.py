@@ -118,7 +118,12 @@ class QuizSubmissionSerializer(serializers.Serializer):
             course.category == "N&MC Focus"
             and not getattr(request.user, "is_allied_health", False)
         )
-        if not request.user.is_superuser and not is_nmc_focus_allowed:
+        is_allied_mapped = False
+        if getattr(request.user, "is_allied_health", False) and course.category != "N&MC Focus":
+            from .views import _allied_mapped_course_ids
+            is_allied_mapped = course.id in _allied_mapped_course_ids(request.user)
+
+        if not request.user.is_superuser and not is_nmc_focus_allowed and not is_allied_mapped:
             if course.level != request.user.level or course.program != request.user.program:
                 raise serializers.ValidationError(
                     "This course is not available for your level and program."
