@@ -16,6 +16,7 @@ export default function CoursesPage() {
   const [selectedSemester, setSelectedSemester] = useState("ALL")
   const [search, setSearch] = useState("")
   const [catalogQuery, setCatalogQuery] = useState("")
+  const [requestNotice, setRequestNotice] = useState<{ type: "ok" | "err"; text: string } | null>(null)
   const queryClient = useQueryClient()
 
   const { data: courses, isLoading, error } = useQuery({
@@ -32,9 +33,17 @@ export default function CoursesPage() {
 
   const requestPermissionMutation = useMutation({
     mutationFn: (courseId: string) => requestCoursePermission(courseId, "Student requested course permission"),
-    onSuccess: async () => {
+    onSuccess: async (data) => {
+      setRequestNotice({
+        type: "ok",
+        text: data?.message || "Permission request sent. Waiting for admin approval.",
+      })
       await queryClient.invalidateQueries({ queryKey: ["courses"] })
       await queryClient.invalidateQueries({ queryKey: ["course-catalog-search"] })
+    },
+    onError: (err: any) => {
+      const msg = err?.response?.data?.error || "Could not submit permission request."
+      setRequestNotice({ type: "err", text: msg })
     },
   })
 
@@ -132,29 +141,65 @@ export default function CoursesPage() {
 
         {!isLoading && !isAlliedHealth && <NmcFocusHub courses={courses ?? []} />}
 
-                  <div className="rounded-xl border border-border bg-white p-4 space-y-3">
-            <div>
-              <h2 className="text-sm font-bold text-on-surface">
-                Missing a course from your list? Search &amp; add it
-              </h2>
-              <p className="text-xs text-on-surface-muted">
-                Type 2+ characters of the course code or title. Nothing displays until you search.
-              </p>
+                            <div className="rounded-2xl border-2 border-brand-200 bg-gradient-to-br from-brand-50/80 via-white to-amber-50/40 p-4 sm:p-5 shadow-xs space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full bg-brand-700 px-2.5 py-0.5 text-[11px] font-bold text-white">
+                  <span>Course Finder &amp; Access Request</span>
+                </div>
+                <h2 className="mt-1.5 text-base font-extrabold text-on-surface">
+                  Don&apos;t see your course in {user.level_display}? Search &amp; request permission
+                </h2>
+                <p className="text-xs text-on-surface-muted">
+                  Type at least 2 characters of a course code or title to search across courses. Extra courses require admin approval before they are added.
+                </p>
+              </div>
+              <span className="self-start sm:self-center shrink-0 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-900">
+                Max 5 extra/pending requests
+              </span>
             </div>
-            <input
-              type="text"
-              value={catalogQuery}
-              onChange={(e) => setCatalogQuery(e.target.value)}
-              placeholder="Search catalog by code or title (e.g., BIO, Epidemiology)..."
-              className="w-full max-w-md rounded-lg border border-border bg-white px-3 py-2 text-sm"
-            />
+
+            <div className="flex flex-col sm:flex-row gap-2 max-w-xl">
+              <input
+                type="text"
+                value={catalogQuery}
+                onChange={(e) => {
+                  setCatalogQuery(e.target.value)
+                  if (requestNotice) setRequestNotice(null)
+                }}
+                placeholder="Type code or title (e.g., BIO, Epidemiology, Pharmacology)..."
+                className="flex-1 rounded-xl border border-brand-300 bg-white px-3.5 py-2.5 text-sm font-medium text-on-surface focus:border-brand-600 focus:outline-none"
+              />
+              {catalogQuery.trim().length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setCatalogQuery("")}
+                  className="rounded-xl border border-border bg-white px-3 py-2 text-xs font-bold text-on-surface-muted hover:text-on-surface"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+
+            {requestNotice && (
+              <div
+                className={`rounded-xl border px-3.5 py-2.5 text-xs font-semibold ${
+                  requestNotice.type === "ok"
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                    : "border-red-200 bg-red-50 text-red-800"
+                }`}
+              >
+                {requestNotice.text}
+              </div>
+            )}
+
             {catalogQuery.trim().length >= 2 && (
               <div className="space-y-2 pt-1">
                 {isSearchingCatalog ? (
-                  <p className="text-xs text-on-surface-muted">Searching courses...</p>
+                  <p className="text-xs font-medium text-on-surface-muted">Searching catalog...</p>
                 ) : catalogResults.length === 0 ? (
                   <p className="text-xs text-on-surface-muted">
-                    No published courses found for &ldquo;{catalogQuery.trim()}&rdquo;.
+                    No published courses matched &ldquo;{catalogQuery.trim()}&rdquo;.
                   </p>
                 ) : (
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -163,11 +208,11 @@ export default function CoursesPage() {
                       return (
                         <div
                           key={item.id}
-                          className="flex items-center justify-between gap-3 rounded-lg border border-border p-3"
+                          className="flex items-center justify-between gap-3 rounded-xl border border-border bg-white p-3.5 shadow-2xs"
                         >
                           <div className="min-w-0">
-                            <p className="text-xs font-bold text-brand-700">{item.code}</p>
-                            <p className="text-sm font-semibold text-on-surface truncate">{item.title}</p>
+                            <p className="text-xs font-extrabold text-brand-700">{item.code}</p>
+                            <p className="text-sm font-bold text-on-surface truncate">{item.title}</p>
                             <p className="text-[11px] text-on-surface-muted">
                               {item.program_display} · {item.level_display} · {item.question_count} Qs
                             </p>
