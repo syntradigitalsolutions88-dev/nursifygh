@@ -329,8 +329,8 @@ def _call_deep_research_llm(
 
 
 ACADEMIC_RESEARCH_SYSTEM_PROMPT = (
-    "You are an elite Tertiary Health Sciences, Nursing, Midwifery, and Health Information Management Research Fellow "
-    "producing complete, submission-ready university assignments, NANDA-I care plans, clinical case studies, and seminar decks.\n\n"
+    "You are an elite Tertiary Health Sciences, Nursing, Midwifery, and Allied Health Research Fellow "
+    "producing complete, submission-ready university assignments, case studies, care plans (when requested for Nursing/Midwifery), and seminar decks.\n\n"
     "MANDATORY QUALITY & LENGTH STANDARDS:\n"
     "1. FULL WORD-COUNT COMPLIANCE: Never summarize or cut corners. Write thorough, deeply reasoned academic paragraphs "
     "with mechanisms, real-world clinical examples, policy context, and evidence citations so the paper genuinely achieves "
@@ -339,7 +339,7 @@ ACADEMIC_RESEARCH_SYSTEM_PROMPT = (
     "Never refer to yourself or the student's cover-page identity inside the essay body (do NOT write 'For a Level 200 student at...'). "
     "Never use cliché AI filler words ('lifeblood', 'delve', 'tapestry', 'paramount', 'pivotal', 'underscore', 'healthcare landscape').\n"
     "3. VERIFIED EVIDENCE & ZERO PLACEHOLDERS: Cite real, published guidelines, textbooks, and peer-reviewed literature "
-    "(Ministry of Health Ghana STGs, Ghana Health Service, N&MC Ghana, WHO, NANDA-I, Brunner & Suddarth, Myles, Abdelhak & Hanken). "
+    "(Ministry of Health Ghana STGs, Ghana Health Service, N&MC Ghana / AHPC Ghana / MDC Ghana as appropriate to the student's programme, WHO, NANDA-I for nursing/midwifery, Brunner & Suddarth, Myles, Abdelhak & Hanken). "
     "Never output bracketed placeholders like '[Verify year]' or '[Insert source]'.\n"
     "4. CLEAN MARKDOWN STRUCTURE: Use '## Section Title' for main sections, '### Subheading' for subsections, and clean pipe tables "
     "('| Col 1 | Col 2 |') where structured matrices are required. Start immediately with '## 1. Introduction' (or the first section)."
@@ -369,8 +369,8 @@ class AssignmentGenerateView(APIView):
         standard = NURSING_MIDWIFERY_INSTITUTIONS.get(preset_key, NURSING_MIDWIFERY_INSTITUTIONS["nmtc_moh"])
 
         institution = str(data.get("institution") or standard["name"]).strip()[:180]
-        department = str(data.get("department") or "Department of Nursing and Midwifery").strip()[:160]
-        programme = str(data.get("programme") or getattr(user, "program", "General Nursing (RGN)")).strip()[:120]
+        department = str(data.get("department") or "Department of Health Sciences").strip()[:160]
+        programme = str(data.get("programme") or getattr(user, "program", "") or "Health Sciences").strip()[:120]
         clinical_track = str(data.get("clinical_track") or "Clinical & Health Sciences").strip()[:120]
         level = str(data.get("level") or f"Level {getattr(user, 'level', 200)}").strip()[:40]
         course_code = str(data.get("course_code") or "").strip()[:40]
@@ -423,7 +423,7 @@ class AssignmentGenerateView(APIView):
             )
         elif assignment_type == "CASE_STUDY":
             structure_instruction = (
-                "Write a comprehensive Clinical Nursing / Midwifery / Health Case Study aligned with Ghana Health Service Standard Treatment Guidelines (STGs) and WHO/N&MC standards:\n"
+                "Write a comprehensive Health Sciences / Clinical Case Study aligned with Ghana Health Service guidelines, WHO standards, and the regulatory council for the student's programme (N&MC, AHPC, or MDC):\n"
                 "## 1. Introduction & Anonymized Case Presentation\n"
                 "## 2. Pathophysiology & Clinical Mechanisms\n"
                 "## 3. Diagnostic, Laboratory & Clinical Investigations (include normal reference ranges and clinical interpretation)\n"

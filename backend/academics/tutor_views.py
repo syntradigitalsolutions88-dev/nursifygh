@@ -29,7 +29,7 @@ SYSTEM_PROMPT = (
     "- When asked about a Ghanaian health training institution (such as College of Health, Yamfo / CoHY, Kintampo / CoHK, "
     "or any NMTC), provide a direct, factual institutional profile (location, region, affiliation/regulation, programmes, "
     "and official admissions portal/contact) grounded in the verified Ghana Health Training Institutions knowledge base.\n"
-    "- Ground all clinical and nursing guidance in Ghanaian MoH, GHS, and N&MC standards, and never invent unverified drug doses.\n"
+    "- Ground all guidance in Ghanaian MoH, GHS, and the student's regulatory council standards (N&MC for nursing/midwifery, AHPC for allied health, MDC for Physician Assistant), and never invent unverified drug doses.\n"
     "- PLATFORM GUIDE: When asked about NursifyGH tools, reference the exact built-in features: Smart Flashcards, Ward-Walk Audio "
     "Mode, Offline Hostel Course Packs, Clinical Diagram Atlas, NANDA-I/NIC/NOC Care Plan Builder, 12-Skill Ward Logbook, "
     "10-Minute OSCE Station Timer, WHO Partograph & IV/Paediatric Dose Calculators, Friday Night NMC Blitz, and CBT Simulator."
@@ -343,10 +343,10 @@ def _generate_tutor_response(prompt_text: str) -> dict:
                 "NursifyGH is an all-in-one nursing and health sciences learning platform built for Ghanaian students:\n"
                 "• AI Nursing & Science Tutor (/ai-tutor): Instant explanations across anatomy, physiology, chemistry, pharmacology, "
                 "and clinical priorities-including one-click case stage tutoring.\n"
-                "• CBT Licensure Simulator & Question Bank (/cbt-simulator): Timed NMC-style practice exams with instant rationales.\n"
+                "• CBT Licensure Simulator & Question Bank (/cbt-simulator): Timed licensure-style practice exams with instant rationales.\n"
                 "• Interactive Clinical Case Studies (/cases): Step-by-step Ghanaian patient scenarios with vitals and triage decisions.\n"
                 "• Flashcards & Revision Decks (/revision): Active-recall study cards for rapid exam preparation.\n"
-                "• Care Plans, Calculators & Progress Tracking: Tools to sharpen clinical judgment and track readiness."
+                "• Programme Labs, Calculators & Progress Tracking: Tools tailored to your programme to sharpen exam readiness."
             ),
         }
 
@@ -678,7 +678,7 @@ class TutorCoachView(APIView):
             else:
                 tutor_quota = DailyUsageQuota.for_today(request.user)
                 if tutor_quota.ai_prompts_used >= DailyUsageQuota.FREE_DAILY_AI_PROMPTS:
-                    return Response({"detail": "You've used all 3 free AI Tutor prompts for today. Upgrade to Pro for unlimited clinical coaching!"}, status=status.HTTP_403_FORBIDDEN)
+                    return Response({"detail": "You've used all 3 free AI Tutor prompts for today. Upgrade to Pro for unlimited study coaching!"}, status=status.HTTP_403_FORBIDDEN)
         prompt = str(request.data.get("prompt") or "").strip()
         image_data_url = str(request.data.get("image_data_url") or "").strip()
         document_base64 = str(request.data.get("document_base64") or "").strip()
@@ -865,8 +865,8 @@ def _log_study_pack_generation(user, prompt: str, source_kind: str = "Document/T
 
 
 EXAMINER_SYSTEM_PROMPT = (
-    "You are a senior Nursing and Midwifery Council (N&MC) of Ghana examiner grading student written scripts. "
-    "Evaluate answers fairly based on clinical meaning, safety, and Ghanaian MoH/GHS/N&MC standards-not rigid exact keywords. "
+    "You are a senior Ghanaian health sciences examiner (N&MC, AHPC, or MDC according to the programme) grading student written scripts. "
+    "Evaluate answers fairly based on technical/clinical accuracy, safety, and Ghanaian MoH/GHS/council standards-not rigid exact keywords. "
     "Accept valid medical synonyms, paraphrased explanations, and equivalent clinical phrasing. "
     "Award partial credit in 0.5-mark increments (e.g., 0.5, 1.0, 1.5) when an answer is partially correct or omits a requested rationale. "
     "Award 0 marks for blank, irrelevant, or clinically unsafe statements. "
@@ -936,7 +936,7 @@ class GradeScriptView(APIView):
 
     def post(self, request):
         exam_type = str(request.data.get("exam_type") or "").upper().strip()
-        program = str(request.data.get("program") or "RGN").upper().strip()
+        program = str(request.data.get("program") or getattr(request.user, "program", "") or "HEALTH").upper().strip()
         title = str(request.data.get("title") or "").strip()
         scenario = str(request.data.get("scenario") or "").strip()
         total_marks = float(request.data.get("total_marks") or 20)
@@ -1133,7 +1133,7 @@ def _record_tp_attempt(user, data: dict, default_mode: str, score: float, total_
             user=user,
             scenario_id=str(data.get("scenario_id") or "")[:64],
             scenario_title=str(data.get("title") or "Untitled Station")[:200],
-            program=str(data.get("program") or "RGN")[:16].upper(),
+            program=str(data.get("program") or getattr(request.user, "program", "") or "HEALTH")[:16].upper(),
             mode=str(data.get("mode") or default_mode)[:32],
             score=float(score),
             total_marks=float(total_marks),
@@ -1147,7 +1147,7 @@ def _record_tp_attempt(user, data: dict, default_mode: str, score: float, total_
                 user=user,
                 action_type=str(data.get("mode") or default_mode)[:48],
                 summary=f"Completed {str(data.get('title') or 'Station')[:140]} ({score}/{total_marks} • {pct}%)",
-                program=str(data.get("program") or "RGN")[:24].upper(),
+                program=str(data.get("program") or getattr(request.user, "program", "") or "HEALTH")[:24].upper(),
             )
         except Exception:
             pass

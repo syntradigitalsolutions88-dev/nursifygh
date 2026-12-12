@@ -28,10 +28,10 @@ def _clean_text(text: str) -> str:
 
 def _serialize_post(post: VibePost, user):
     if post.is_anonymous:
-        author_label = f"Anonymous {post.program or 'Nurse'} · L{post.level or 100}"
+        author_label = f"Anonymous {post.program or 'Student'} · L{post.level or 100}"
     else:
         first = (getattr(post.user, "full_name", "") or "Student").strip().split()[0]
-        author_label = f"{first} · {post.program or 'Nurse'} L{post.level or 100}"
+        author_label = f"{first} · {post.program or 'Student'} L{post.level or 100}"
 
     return {
         "id": post.pk,
@@ -39,7 +39,7 @@ def _serialize_post(post: VibePost, user):
         "body": post.body,
         "is_anonymous": post.is_anonymous,
         "author_label": author_label,
-        "program": post.program or "RGN",
+        "program": post.program or "HEALTH",
         "level": post.level or 100,
         "laugh_count": post.laugh_count,
         "heart_count": post.heart_count,
@@ -114,9 +114,9 @@ class VibeHubFeedView(APIView):
             perks = [
                 "Golden Ward Badge +50 Vibe XP",
                 "Campus Trendsetter Boost +50 Vibe XP",
-                "Clinical Resilience Streak +50 Vibe XP",
+                "Study Resilience Streak +50 Vibe XP",
                 "Hostel VIP Aura +50 Vibe XP",
-                "N&MC Confidence Surge +50 Vibe XP",
+                "Exam Confidence Surge +50 Vibe XP",
             ]
             day_idx = now.timetuple().tm_yday + (request.user.pk.int % 7)
             reward = perks[day_idx % len(perks)]
@@ -150,13 +150,13 @@ class VibeHubFeedView(APIView):
             cat = "WARD_GIST"
 
         is_anon = bool(request.data.get("is_anonymous", True))
-        prog_code = str(getattr(request.user, "program", "") or "GENERAL").upper()
+        prog_code = str(getattr(request.user, "program", "") or "").upper()
         short_prog = {
             "GENERAL": "RGN",
             "MIDWIFERY": "RM",
             "PSYCHIATRIC": "RPN",
             "COMMUNITY": "CHN",
-        }.get(prog_code, prog_code[:6] or "RGN")
+        }.get(prog_code, prog_code[:6] or "HEALTH")
         lvl_val = int(getattr(request.user, "level", 100) or 100)
 
         post = VibePost.objects.create(
