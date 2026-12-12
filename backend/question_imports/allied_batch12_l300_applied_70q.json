@@ -1,0 +1,1836 @@
+{
+  "HIM-313": [
+    {
+      "text": "A hospital SQL report searching 2 million `LabResults` rows by `patient_id` takes 18 seconds. Adding which database structure speeds up lookups dramatically without changing table rows?",
+      "rationale": "Indexes maintain sorted lookup structures that let the database jump directly to matching rows instead of running a full table scan.",
+      "choices": [
+        {
+          "text": "A B-tree index on `patient_id`",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting half the historical records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converting the column to a large image",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Renaming the table",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In SQL, which function cleanly replaces a `NULL` phone number or missing middle name with a readable fallback like `'Not Provided'` in query output?",
+      "rationale": "`COALESCE` returns the first non-NULL expression in its argument list, preventing broken display strings in patient lists.",
+      "choices": [
+        {
+          "text": "`DROP(phone)`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`COALESCE(phone, 'Not Provided')`",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "`COUNT(NULL)`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`SUM(phone)`",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A clinic table `Admissions` tracks whether a patient's stay lasted `<3 days`, `3-7 days`, or `>7 days`. Which SQL expression creates that dynamic grouping column directly inside a `SELECT` query?",
+      "rationale": "`CASE WHEN` embeds conditional categorization cleanly inside reporting queries without mutating underlying clinical data.",
+      "choices": [
+        {
+          "text": "`CASE WHEN ... THEN ... ELSE ... END`",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "`ROLLBACK TRANSACTION`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`ALTER TABLE ... ADD`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`GRANT SELECT ON`",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "You need to return ONLY the single MOST RECENT blood-pressure reading for each of 5,000 hypertensive patients. Which SQL window function ranks readings per patient cleanly without collapsing rows prematurely?",
+      "rationale": "Filtering `rn = 1` in a CTE or subquery retrieves the exact latest observation per patient reliably.",
+      "choices": [
+        {
+          "text": "`DISTINCT patient_id`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`ROW_NUMBER() OVER (PARTITION BY patient_id ORDER BY recorded_at DESC)`",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "`CROSS JOIN`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`TRUNCATE TABLE`",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary operational difference between a standard SQL `VIEW` and a `MATERIALIZED VIEW`?",
+      "rationale": "Materialized views speed up heavy monthly DHIMS2/hospital KPI dashboards when real-time millisecond freshness is unnecessary.",
+      "choices": [
+        {
+          "text": "A Materialized View cannot contain `WHERE` clauses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both are identical in storage and speed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A standard View deletes source tables after running",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A standard View runs its query dynamically on every read; a Materialized View physically stores the precomputed result set for fast dashboard reads (requiring periodic refresh)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In database design, why do many EHRs use a meaningless integer/UUID `patient_id` (surrogate key) instead of using `phone_number` or `full_name` as the Primary Key?",
+      "rationale": "Natural keys that can change (like surnames after marriage or SIM swaps) break foreign-key stability across linked clinical tables.",
+      "choices": [
+        {
+          "text": "SQL forbids numeric Primary Keys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Names repeat and phone numbers change over time, whereas a surrogate key stays permanently unique and immutable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Surrogate keys take up 100× more disk space",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phone numbers cannot be indexed",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a `VisitDiagnoses` junction table links `Visits` and `ICD_Codes` in a many-to-many relationship, what forms its ideal Primary Key?",
+      "rationale": "Composite keys enforce uniqueness across the exact combination of paired foreign keys.",
+      "choices": [
+        {
+          "text": "Only `diagnosis_notes` free text",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A random date from next year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A composite Primary Key `(visit_id, icd_code)` preventing the exact same diagnosis code from being duplicated twice on one visit",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The patient's home address",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which SQL command lets a database analyst inspect *how* PostgreSQL plans to execute a slow query (e.g., spotting sequential scans vs. index scans)?",
+      "rationale": "`EXPLAIN ANALYZE` runs the query and prints actual row counts and execution times per step — essential for tuning slow hospital reports.",
+      "choices": [
+        {
+          "text": "`DELETE PLAN ...;`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`PING DATABASE;`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`EXPLAIN ANALYZE SELECT ...;`",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "`VACUUM DROP ...;`",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which `UNION` operator combines rows from two compatible `SELECT` queries while automatically removing duplicate rows?",
+      "rationale": "Use `UNION ALL` when you already know datasets are disjoint (e.g., 2025 archive + 2026 live table) to avoid unnecessary sort/deduplication overhead.",
+      "choices": [
+        {
+          "text": "`INNER JOIN`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`GROUP BY`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`UNION` (whereas `UNION ALL` keeps duplicates and runs faster)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "`HAVING`",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a `FOREIGN KEY ... ON DELETE RESTRICT` constraint protect against in a hospital EHR database?",
+      "rationale": "Strict referential integrity prevents orphaned clinical histories; hospitals archive/soft-delete records rather than hard-deleting linked patients.",
+      "choices": [
+        {
+          "text": "Forgetting to back up the server on Fridays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Power outages during night shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Users typing lowercase SQL keywords",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accidentally deleting a `Patient` record that still has linked `Admissions` or `LabOrders` in child tables",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-314": [
+    {
+      "text": "During an acute cholera outbreak in a rural Ghanaian community lacking piped water, which emergency household point-of-use water treatment delivers immediate safe disinfection?",
+      "rationale": "In turbid water, settle and filter first before chlorinating so organic matter does not neutralize free chlorine.",
+      "choices": [
+        {
+          "text": "Straining solely through a mosquito net",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Letting water sit uncovered in a bucket for 1 hour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adding table salt until cloudy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Point-of-use chlorination (e.g., Aquatabs/liquid bleach following exact dosing and 30-min contact time) or boiling",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does SODIS (Solar Water Disinfection) inactivate diarrhoeal pathogens in clear PET plastic bottles?",
+      "rationale": "SODIS requires clear, unscratched bottles (<30 NTU turbidity) — it is a practical zero-cost backup option when fuel or chlorine runs out.",
+      "choices": [
+        {
+          "text": "Wrapping bottles tightly in black foil",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Freezing bottles inside sand overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shaking bottles vigorously for 5 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combined UV-A radiation and solar thermal heating (typically 6 hours full sun, or 2 days if cloudy) damage microbial DNA",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which list names the five classic critical moments for handwashing with soap to break faecal-oral transmission?",
+      "rationale": "Handwashing with soap at critical moments cuts diarrhoeal disease incidence by roughly 30–40% in community settings.",
+      "choices": [
+        {
+          "text": "After defecation, after cleaning a child's bottom, before preparing food, before eating, and before feeding a child",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Before bathing, after bathing, and before praying only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Solely after touching paper money",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only before sleeping at night and after waking up",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines safely managed Faecal Sludge Management (FSM) along the full sanitation service chain?",
+      "rationale": "A clean toilet alone fails public health if vacuum trucks discharge untreated septage openly into surface water.",
+      "choices": [
+        {
+          "text": "Burning plastic bags inside a latrine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Containment → Emptying → Transport → Treatment → Safe Reuse or Disposal (preventing raw sludge dumping into drains/farms)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Building a toilet with zero roof or door",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Digging a pit and dumping overflowing waste directly into the nearest stream",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must sanitary inspection checklists accompany microbiological water testing during routine community WASH audits?",
+      "rationale": "Combining sanitary inspection scores with *E. coli* results classifies risk accurately and directs immediate preventive repairs.",
+      "choices": [
+        {
+          "text": "They measure electricity usage only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sanitary inspections identify physical contamination pathways (cracked aprons, missing covers, uphill latrines) even on days when a single grab sample looks clean",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Checklists automatically kill *E. coli* in boreholes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They replace all laboratory thermometers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a rural handwashing station like a 'tippy-tap' effective for households without running piped water?",
+      "rationale": "Tippy-taps cost almost nothing to build with local jerrycans and sticks, making daily handwashing practical anywhere.",
+      "choices": [
+        {
+          "text": "It uses minimal water, operates hands-free via a foot pedal (preventing recontamination of taps), and pairs cleanly with hanging soap and a gravel soak-pit",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It requires 500 litres of pressurized water daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It operates solely on diesel fuel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates the need for soap",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Ghana's WASH-in-Schools standards, what feature makes a latrine block truly 'girl-friendly' and supportive of Menstrual Hygiene Management (MHM)?",
+      "rationale": "Dignified MHM facilities prevent monthly school absenteeism and protect adolescent girls' health and comfort.",
+      "choices": [
+        {
+          "text": "Separate lockable stalls with privacy, safe water and soap inside/adjacent, and covered sanitary-pad disposal bins",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Removing water points 200 m away from toilets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One single open communal room without doors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Locking toilets during afternoon classes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does safe household water storage (narrow-mouthed covered jerrycan or spigot/tap container) matter *after* water has been treated at a borehole?",
+      "rationale": "Good source water routinely becomes unsafe inside the home — safe collection and covered dispensing close the last-mile gap.",
+      "choices": [
+        {
+          "text": "Narrow mouths double mineral content",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spigots remove heavy metals instantly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Covers prevent water from turning acidic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wide-mouthed open buckets invite hands, dirty cups, flies, and dust that recontaminate safe water before drinking",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which soil/environmental condition makes a standard unlined pit latrine prone to rapid collapse or groundwater contamination during Ghana's rainy season?",
+      "rationale": "In flood-prone or high-water-table zones, raised/lined latrines, urine-diverting dry toilets (UDDT), or septic tanks protect groundwater.",
+      "choices": [
+        {
+          "text": "Loose sandy soil with a very high water table (near the surface)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shallow dry ridge far from streams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Properly reinforced concrete-lined pits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Solid raised clay well above groundwater",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In humanitarian refugee or flood camps, what is the Sphere minimum emergency target for safe water supply per person per day (covering drinking, cooking, and basic hygiene)?",
+      "rationale": "Survival drinking alone needs ~2.5–3 L/day, but preventing cholera, scabies, and trachoma requires ~15 L/person/day total.",
+      "choices": [
+        {
+          "text": "15 litres per person per day",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "0.5 litres per person per day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2 litres per person per day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "150 litres per person per day",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-321": [
+    {
+      "text": "How does 'cultural humility' differ from static 'cultural competence' in community health promotion?",
+      "rationale": "Treating every household as the expert on its own lived realities prevents stereotyping and builds deeper mutual trust.",
+      "choices": [
+        {
+          "text": "Both require zero listening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cultural humility avoids speaking to community elders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cultural humility is a lifelong practice of self-reflection, power-sharing, and learning from patients/communities rather than assuming one can master another culture from a checklist",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cultural competence means memorizing stereotypes about ethnic groups",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Arthur Kleinman's Explanatory Model of Illness, which simple question helps a health promoter understand a patient's cultural beliefs before advising treatment?",
+      "rationale": "Exploring perceived causes (spiritual, dietary, biomedical) lets providers negotiate shared treatment plans respectfully.",
+      "choices": [
+        {
+          "text": "'What do you think caused this illness, and what kind of treatment or help do you believe will work best?'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "'Forget your beliefs and just take this pill silently.'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'Who told you to waste my clinic time?'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'Why didn't you study medicine yourself?'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What characterizes Asset-Based Community Development (ABCD) compared with a purely 'needs/deficit' approach?",
+      "rationale": "Building on local pride and existing social networks drives far stronger ownership and post-project sustainability.",
+      "choices": [
+        {
+          "text": "ABCD ignores all local leaders completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ABCD maps and mobilizes existing community strengths (women's groups, local artisans, elders, savings clubs) first rather than portraying the community only as helpless victims",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "ABCD bans volunteer participation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ABCD waits for foreign donors to buy everything",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Participatory Rural Appraisal (PRA), why do facilitators ask community members to draw a 'social/resource map' on the ground using local stones, leaves, and chalk?",
+      "rationale": "Visual participatory tools flatten power hierarchies and uncover local barriers outsiders routinely miss.",
+      "choices": [
+        {
+          "text": "To entertain children while excluding women",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To replace GPS satellites permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To test residents' artistic drawing grades",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It enables non-literate and literate residents alike to contribute local knowledge equitably about water points, clinics, hazards, and vulnerable households",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When conducting a community health project in a multilingual Ghanaian district, what ensures informed consent and educational materials are truly equitable?",
+      "rationale": "True comprehension — not just a thumbprint — is the ethical standard for culturally respectful community engagement.",
+      "choices": [
+        {
+          "text": "Printing dense 10-page English legal forms only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping consent whenever literacy is low",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Asking a 6-year-old passerby to translate sensitive HIV results",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Translating *and* back-translating materials into local languages, using simple visual pictograms, and engaging trusted bilingual community facilitators",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice helps protect marginalized subgroups (e.g., persons with disabilities, elderly widows, migrant farmers) from being silenced during a village town-hall meeting?",
+      "rationale": "Inclusive consultation ensures programmes actually serve the most vulnerable rather than reinforcing existing inequities.",
+      "choices": [
+        {
+          "text": "Holding small separate focus groups or home visits in safe accessible spaces so quieter voices share freely without fear of dominant elites",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Publishing private complaints with full names",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Meeting strictly on an inaccessible steep second floor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Letting only the richest businessman speak for everyone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of 'key informant interviews' during the rapid community assessment phase of a health project?",
+      "rationale": "Triangulating key informant insights with focus groups and routine DHIMS2 data yields balanced, actionable findings.",
+      "choices": [
+        {
+          "text": "Collecting laboratory blood samples",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Auditing hospital payroll taxes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing all quantitative household surveys permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speaking with knowledgeable local figures (chiefs, TBAs, schoolteachers, youth leaders, pharmacists) to gain nuanced context on local norms, resources, and bottlenecks",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should community health promoters observe 'cultural entry protocols' (e.g., greeting chiefs/elders and explaining project goals formally) before launching door-to-door surveys?",
+      "rationale": "Formal community entry opens doors smoothly while still maintaining individual voluntary consent at every household.",
+      "choices": [
+        {
+          "text": "It guarantees zero people will ever get sick",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It lets surveyors skip informed consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces IRB ethical clearance completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Respecting traditional governance structures builds legitimacy, prevents community suspicion or backlash, and protects fieldworkers' safety",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A community attributes a cluster of childhood measles deaths to a spiritual curse rather than a virus. What is the MOST effective culturally responsive response?",
+      "rationale": "Empathy paired with trusted local messengers shifts vaccine hesitancy far better than confrontational lecturing.",
+      "choices": [
+        {
+          "text": "Pack up and refuse to vaccinate children in that town",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirm falsely that vaccines remove curses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Listen respectfully without mocking, partner with respected faith/traditional leaders to share clear local-language facts about measles spread, and link urgent vaccination outreach directly to trusted community venues",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Publicly shame elders on local radio",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should happen at the END of a community health project ('community feedback/dissemination')?",
+      "rationale": "Closing the feedback loop respects community time and sustains trust for future health initiatives.",
+      "choices": [
+        {
+          "text": "Blame the community for any unfinished targets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lock all reports inside a private laptop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disappear immediately with the data to write a journal paper abroad",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Return findings in clear local language to the community and stakeholders, celebrate shared wins, discuss next steps, and ensure ethical transition",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-313": [
+    {
+      "text": "In Motivational Interviewing (MI) for nutrition counselling, what does the core communication acronym `OARS` stand for?",
+      "rationale": "OARS helps clients articulate their own reasons for healthier eating rather than resisting directive 'you must stop eating salt' lectures.",
+      "choices": [
+        {
+          "text": "Observation, Assessment, Reprimand, and Silence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Open-ended questions, Affirmations, Reflective listening, and Summaries",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Orders, Arguments, Reminders, and Scolding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Options, Advice, Rules, and Statistics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A client says, 'I know I should cut down sugary sodas, but when I'm tired after work it's the quickest boost.' Which response models REFLECTIVE LISTENING?",
+      "rationale": "Reflecting both sides of ambivalence warmly lowers defensiveness and invites the client to brainstorm practical swaps (e.g., chilled water + fruit/nuts).",
+      "choices": [
+        {
+          "text": "'Just drink plain water and stop making excuses.'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'It sounds like you really want to cut back on soda, yet reaching for a quick energy pick-me-up after a long shift makes it hard to resist.'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "'Soda causes diabetes — stop drinking it tomorrow.'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'Do you even care about your health?'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 24-hour dietary recall differ from a Food Frequency Questionnaire (FFQ) in dietary assessment?",
+      "rationale": "Multiple non-consecutive 24-h recalls estimate usual group intake well, whereas FFQs rank individuals' long-term dietary patterns in epidemiological studies.",
+      "choices": [
+        {
+          "text": "24-hour recall captures detailed exact foods/portions eaten over the previous single day; FFQ measures usual consumption frequency of listed foods over weeks, months, or a year",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both replace blood haemoglobin testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "FFQ weighs stomach contents directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "24-hour recall tracks diets over the past 10 years",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do nutrition counsellors use visual Ghanaian portion aids (e.g., standard soup ladles, tin cups, food models, or the hand-portion guide) during counselling?",
+      "rationale": "Concrete local visuals ('one level ladle of rice + half plate vegetables + palm-sized fish') drive immediate everyday application.",
+      "choices": [
+        {
+          "text": "Clients rarely visualize grams accurately, so everyday household measures turn abstract calorie/carb targets into realistic meal portions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They replace cooking utensils permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To make sessions take twice as long",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because grams do not exist in Ghana",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dietary goal set collaboratively with a patient living with hypertension best meets SMART criteria?",
+      "rationale": "Small, specific, realistic steps build early success and confidence before tackling larger long-term shifts.",
+      "choices": [
+        {
+          "text": "'Never touch salt again for the rest of your life'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'Improve blood pressure magically'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'Gradually reduce seasoning-cube use from 3 cubes to 1 cube per pot of stew and skip table salt at meals for the next 4 weeks'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "'Eat healthier someday'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should nutrition educators prioritize teaching ONE or TWO key actionable messages per clinic visit rather than handing out 15 rules at once?",
+      "rationale": "Confirm mastery with teach-back and build sequentially across follow-up visits.",
+      "choices": [
+        {
+          "text": "Because patients can only remember one word per year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To shorten appointment times to 10 seconds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Information overload overwhelms working memory and lowers retention; focused achievable steps maximize follow-through",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clinic rules prohibit mentioning more than one food",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Nutrition Care Process (NCP), which four sequential steps structure clinical dietetic documentation?",
+      "rationale": "Standardized NCP documentation (ADIME) makes nutrition outcomes trackable and comparable across clinics.",
+      "choices": [
+        {
+          "text": "Survey → Lecture → Fine → Release",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assessment → Diagnosis (PES statement) → Intervention → Monitoring & Evaluation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cooking → Serving → Washing → Sleeping",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnosis → Billing → Discharge → Guesswork",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When counseling a low-income family in Ghana about affordable iron-rich meals, which practical advice is culturally realistic and evidence-based?",
+      "rationale": "Vitamin C reduces ferric (`Fe3+`) to absorbable ferrous (`Fe2+`) iron, while tannins in tea/coffee markedly inhibit absorption.",
+      "choices": [
+        {
+          "text": "Tell them beans contain zero iron",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pair affordable plant sources (beans, dark leafy greens like kontomire, groundnuts) with Vitamin C-rich foods (orange, tomato, pepper) to boost non-haem iron absorption, and avoid tea/coffee right with meals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tell them to buy imported beef steak and salmon three times daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recommend drinking strong black tea with every iron tablet",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of 'active listening' (open posture, nodding, pausing, avoiding interruptions) during the first 2 minutes of a nutrition counselling session?",
+      "rationale": "Letting the patient finish their opening story builds rapport and cuts misunderstandings later in the visit.",
+      "choices": [
+        {
+          "text": "To force the client to agree with everything",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It hides the counsellor's lack of knowledge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patients reveal their true barriers (budget, cooking time, family preferences, medication timing) quickly when they feel heard rather than judged",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It wastes appointment slots",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is involving the primary household meal preparer (e.g., spouse or parent) often essential when counselling a patient with diabetes or CKD?",
+      "rationale": "Family-centred nutrition counselling turns a lonely struggle into supportive shared healthy eating.",
+      "choices": [
+        {
+          "text": "Because family members never eat together",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shared household meals mean lasting diet change succeeds far better when the person shopping and cooking understands portions, seasoning swaps, and meal timing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To double the clinic registration fee",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because patients are legally forbidden from entering kitchens",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-212": [
+    {
+      "text": "How does SERUM differ physically and chemically from PLASMA in the clinical chemistry laboratory?",
+      "rationale": "Allow plain red/SST tubes to clot fully (~20–30 min) before centrifugation to prevent delayed fibrin clots from jamming analyzer probes.",
+      "choices": [
+        {
+          "text": "Serum contains intact red blood cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum is obtained from clotted blood (contains NO fibrinogen/clotting factors); Plasma is obtained from anticoagulated blood (retains fibrinogen)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both have identical fibrinogen concentrations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plasma can only be collected from urine",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which blood-collection tube additive is preferred specifically for accurate PLASMA GLUCOSE testing when transport to the lab is delayed?",
+      "rationale": "Without glycolysis inhibition, RBCs inside whole blood consume roughly 5–7% of glucose per hour at room temperature, causing falsely low results.",
+      "choices": [
+        {
+          "text": "EDTA for potassium testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pure heparin stored in sunlight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain red-top left warm for 4 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sodium fluoride / potassium oxalate (grey-top tube) — fluoride inhibits enolase to stop ongoing RBC glycolysis",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must an EDTA (purple-top) tube never be poured into a serum chemistry tube to 'top up' a short draw for potassium or calcium?",
+      "rationale": "Follow the standard Clinical Order of Draw strictly (Blood cultures → Citrate → Serum/SST → Heparin → EDTA → Fluoride/Oxalate) to prevent carryover contamination.",
+      "choices": [
+        {
+          "text": "EDTA dissolves glass test tubes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "EDTA turns serum bright blue permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It falsely doubles fasting glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "K2-EDTA floods the sample with potassium (false extreme hyperkalaemia) AND chelates calcium/magnesium (false lethal hypocalcaemia!)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On a Levey-Jennings internal quality control (IQC) chart, what does a Westgard `1_3s` rule violation signal?",
+      "rationale": "Pair `1_3s` with `2_2s` (two consecutive controls beyond ±2 SD on the same side — systematic drift/shift!) to catch analyzer faults early.",
+      "choices": [
+        {
+          "text": "A single QC measurement fell MORE than ±3 SD from the mean — indicating probable serious random (or large systematic) error; reject the run and investigate before releasing patient results",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normal acceptable precision — ignore it",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The patient needs a second breakfast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The centrifuge requires painting",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Internal Quality Control (IQC) differ from External Quality Assessment (EQA / proficiency testing)?",
+      "rationale": "Passing both IQC (precision) and EQA (accuracy) proves laboratory reports are trustworthy nationwide.",
+      "choices": [
+        {
+          "text": "IQC runs daily known controls inside the lab to verify real-time stability; EQA compares blinded samples across multiple peer laboratories periodically to assess accuracy/bias",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "EQA runs every 15 minutes on every patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both replace reagent expiry checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IQC is mailed once a year from abroad",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes an ENDPOINT colorimetric assay from a KINETIC (rate) enzymatic assay on a chemistry analyzer?",
+      "rationale": "In kinetic enzyme assays, reading during the linear zero-order phase prevents substrate-depletion errors in extremely high patient samples.",
+      "choices": [
+        {
+          "text": "Endpoint reads final colour absorbance once the reaction completes; Kinetic measures the *rate of absorbance change over time* (`ΔA/min`) — standard for enzymes like ALT, AST, ALP",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Endpoint assays never use reagents",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both require zero calibration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kinetic assays take 24 hours per sample",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient's total cholesterol reads above the analyzer's upper Analytical Measurement Range (AMR). What is the correct laboratory step before reporting?",
+      "rationale": "Always document dilution ratios clearly and follow assay-specific maximum dilution limits.",
+      "choices": [
+        {
+          "text": "Reject the patient permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guess a slightly higher number mentally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Report the raw maxed-out error code as zero",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dilute the sample properly with approved diluent, re-run within the linear range, and multiply the result by the exact dilution factor",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pre-analytical condition requires a strict 8–12 hour overnight fast (plain water allowed) for accurate interpretation?",
+      "rationale": "Non-fasting meals spike chylomicrons and triglycerides sharply for hours, distorting calculated LDL-C equations.",
+      "choices": [
+        {
+          "text": "ABO blood grouping",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triglycerides (and fasting plasma glucose / fasting lipid panel)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Malaria thick blood film",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urine pregnancy hCG test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a phlebotomist release the tourniquet promptly (within ~1 minute) rather than leaving it tight during a slow blood draw?",
+      "rationale": "Also avoid fist-pumping during blood draws, which similarly drives transient pseudohyperkalaemia.",
+      "choices": [
+        {
+          "text": "Prolonged venous stasis causes haemoconcentration — falsely elevating protein-bound analytes (calcium, albumin, total protein) and potassium",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It turns arterial blood into venous blood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It lowers white blood cell count to zero",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It sterilizes the skin puncture site",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines a 'critical (panic) value' in clinical chemistry (e.g., K+ 6.9 mmol/L, glucose 2.1 mmol/L)?",
+      "rationale": "Document who was called, exact time, critical result read back verbatim, and caller identity inside the lab critical-value log.",
+      "choices": [
+        {
+          "text": "Any result slightly outside reference range by 1%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A routine monthly QC control",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A sample received with a faded sticker",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A dangerously abnormal lab result signalling imminent life-threatening risk that MUST be verified and telephoned IMMEDIATELY to the responsible clinician with read-back confirmation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-321": [
+    {
+      "text": "What is the core objective of Psychosocial Rehabilitation (PSR) for individuals recovering from severe mental illness?",
+      "rationale": "Medication reduces acute symptoms; PSR rebuilds the practical life skills, confidence, and social belonging that sustain recovery.",
+      "choices": [
+        {
+          "text": "Eliminating all medications abruptly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping patients permanently locked indoors for life",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing family support with isolation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supporting independent living, social skills, meaningful work/education, self-care, and community inclusion — helping people thrive beyond symptom control alone",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In family therapy for schizophrenia, what does high 'Expressed Emotion' (EE) describe — and why do teams target it?",
+      "rationale": "Brief family psychoeducation teaching calm problem-solving, clear boundaries, and stress reduction markedly cuts relapse and re-hospitalization.",
+      "choices": [
+        {
+          "text": "Patients laughing during a comedy show",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Families asking polite questions about medication",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A household communication pattern marked by critical comments, hostility, and emotional over-involvement — strongly predicting higher psychotic relapse rates",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Calm supportive encouragement",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'supported employment' (e.g., Individual Placement and Support / IPS) help persons with psychiatric disabilities return to work?",
+      "rationale": "Meaningful work boosts self-esteem, income, structure, and social identity — acting as a powerful recovery accelerator.",
+      "choices": [
+        {
+          "text": "Rapid placement into real competitive jobs matching individual interests paired with ongoing job-coaching and flexible workplace accommodations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Waiting until all symptoms vanish permanently before applying",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disclosing full psychiatric files to every coworker",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping people inside unpaid workshops forever with zero pay",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core element defines Family Psychoeducation?",
+      "rationale": "Educated families spot subtle early relapse signals (sleep drop, irritability, withdrawal) weeks before full crisis hospitalization.",
+      "choices": [
+        {
+          "text": "Replacing clinical care with secrecy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Telling families the illness is strictly their fault",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding the diagnosis completely from supportive caregivers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving relatives accurate, non-blaming information about the illness, early warning signs of relapse, medication benefits/side effects, communication skills, and crisis plans",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'behavioural activation' — a practical, evidence-based psychosocial intervention widely used in depression recovery?",
+      "rationale": "Action often precedes motivation in depression — small structured routines lift mood and rebuild mastery steadily.",
+      "choices": [
+        {
+          "text": "Avoiding all friends and hobbies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing exhausting 10-hour marathons on Day 1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Waiting passively in bed until full energy suddenly appears",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Collaboratively scheduling small, rewarding, achievable daily activities to break inertia and restore positive reinforcement even before motivation returns",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Clubhouse model of psychosocial rehabilitation, what principle empowers recovering members?",
+      "rationale": "Voluntary membership fosters dignity, mutual peer support, and smooth transitions into community education or work.",
+      "choices": [
+        {
+          "text": "Staff do 100% of tasks while forbidding member input",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict hospital uniforms and locked gates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Members sit silently in rows watching TV all day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Members work side-by-side with staff as valued colleagues running daily tasks (kitchen, clerical, outreach) — building purpose, routine, and peer belonging",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should rehabilitation clinicians screen caregivers of people with chronic severe mental illness for 'caregiver burden' and burnout?",
+      "rationale": "Supporting the family system keeps long-term community care sustainable.",
+      "choices": [
+        {
+          "text": "Exhausted, financially strained caregivers risk depression, conflict, or abandoning support — offering respite, peer groups, and social welfare links protects both caregiver and patient",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To blame families for patient relapse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because caregivers are paid hospital salaries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Caregivers never experience emotional stress",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'Relapse Prevention Plan' (or Wellness Recovery Action Plan / WRAP) developed jointly with a recovering client?",
+      "rationale": "Co-authoring crisis plans while the client is well preserves autonomy and speeds compassionate early intervention.",
+      "choices": [
+        {
+          "text": "A generic textbook chapter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A hospital billing invoice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A personalized written roadmap listing daily wellness tools, early warning triggers, trusted contacts, preferred crisis steps, and clear action plans before symptoms worsen",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A surprise arrest warrant",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'social skills training' (role-playing eye contact, assertiveness, polite disagreement, asking for help) benefit clients after prolonged psychosis?",
+      "rationale": "Keep role-plays brief, encouraging, and grounded in real local scenarios (e.g., negotiating at the market, speaking with a landlord).",
+      "choices": [
+        {
+          "text": "It cures diabetes instantly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates the need for sleep",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To punish shy clients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Negative symptoms and isolation erode everyday interpersonal skills; structured rehearsal with positive feedback builds confidence for real-world interactions",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does linking a recovering client to Ghana's Livelihood Empowerment Against Poverty (LEAP) or disability common fund support psychosocial rehabilitation?",
+      "rationale": "Social determinants directly drive mental health outcomes — holistic rehab connects clinical care with economic dignity.",
+      "choices": [
+        {
+          "text": "It guarantees zero future medication side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alleviating extreme poverty addresses basic food, shelter, and transport needs so recovery and clinic adherence become realistically achievable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cash grants replace medical checkups completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It only applies to foreign tourists",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-412": [
+    {
+      "text": "A farmer arrives with an open tibial shaft fracture contaminated with farm soil after a motorcycle crash. What are the immediate priorities (per standard open-fracture / Gustilo-Anderson care)?",
+      "rationale": "Early IV antibiotics and thorough surgical irrigation/debridement drastically lower deep osteomyelitis and amputation risk.",
+      "choices": [
+        {
+          "text": "Give oral paracetamol and send home for 5 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Force dirty bone back inside immediately with bare hands and cast tightly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sterile moist dressing coverage, immobilization, neurovascular check, urgent IV antibiotics (cefazolin + Gram-negative/anaerobic coverage for severe soil contamination), tetanus prophylaxis, analgesia, and urgent orthopaedic debridement/washout",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Apply herbal paste directly onto exposed bone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Six hours after a tight circumferential plaster cast is applied for a closed forearm fracture, the patient reports EXCRUCIATING pain disproportionate to injury, worsened sharply by passive finger stretching. What emergency must you suspect FIRST?",
+      "rationale": "Waiting for late pulselessness or pallor guarantees irreversible muscle necrosis and Volkmann contracture — pain on passive stretch is the earliest hallmark!",
+      "choices": [
+        {
+          "text": "Acute compartment syndrome — immediately split/bivalve the cast AND padding down to skin, elevate to heart level (NOT high above heart!), and call urgent surgical fasciotomy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simple superficial bruise — give ice only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dehydration — give plain water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal minor healing itch — tell patient to sleep",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 7-year-old boy presents with acute fever, refusal to bear weight on the right leg, and severe pain on even tiny passive hip rotation. Why is distinguishing SEPTIC ARTHRITIS from transient synovitis urgent?",
+      "rationale": "Kocher criteria (fever >38.5 °C, non-weight-bearing, ESR >40, WBC >12) help stratify urgency alongside urgent ultrasound/aspiration.",
+      "choices": [
+        {
+          "text": "Transient synovitis requires immediate limb amputation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Septic arthritis destroys articular cartilage rapidly within hours-to-days — requiring urgent diagnostic joint aspiration, IV antibiotics, and surgical washout",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both heal identically with zero treatment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Septic arthritis never causes fever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which tropical neglected skin disease in Ghana — caused by *Mycobacterium ulcerans* producing mycolactone toxin — begins as a painless nodule/plaque progressing to undermined chronic necrotic ulcers, treated with 8 weeks of rifampicin + clarithromycin?",
+      "rationale": "WHO-recommended oral rifampicin + clarithromycin (plus wound care and physiotherapy to prevent contractures) achieves high cure rates when caught early.",
+      "choices": [
+        {
+          "text": "Buruli ulcer",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chickenpox",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scabies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple ringworm",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient bitten by a venomous snake in rural Ghana arrives scared and swollen. Which immediate first-aid practice is SAFE — and which common myth is DANGEROUS?",
+      "rationale": "Tourniquets cause severe limb ischaemia/gangrene and worsen local tissue necrosis while offering zero systemic benefit.",
+      "choices": [
+        {
+          "text": "Running rapidly for 2 km to sweat venom out",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pouring battery acid onto fang marks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Safe: keep patient calm, immobilize limb near heart level, remove rings/watches, rush to hospital for antivenom evaluation. Dangerous: cutting the wound, sucking venom, or applying tight arterial tourniquets",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tight tourniquet + razor incision + rubbing black stone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which urinary symptom in a Ghanaian school-age child living near a lake or river strongly points toward *Schistosoma haematobium* infection?",
+      "rationale": "Untreated chronic urinary schistosomiasis causes bladder fibrosis, hydronephrosis, and markedly elevates squamous cell carcinoma of the bladder risk.",
+      "choices": [
+        {
+          "text": "Sudden ankle dislocation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Terminal haematuria (visible blood at the end of urination) — treated with single-dose oral praziquantel",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Severe unilateral ear pain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bright yellow sclera from birth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does clinical suspicion of *Plasmodium* severe malaria (cerebral malaria, prostration, severe anaemia, respiratory distress, or repeated convulsions) require immediate parenteral IV artesunate rather than oral ACT?",
+      "rationale": "Always complete a full 3-day oral ACT course after at least 24 hours of parenteral artesunate once the patient tolerates oral intake.",
+      "choices": [
+        {
+          "text": "IV artesunate cures bacterial meningitis simultaneously",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quinine is faster and never causes hypoglycaemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral absorption is unreliable in vomiting/unconscious patients and IV artesunate clears high-density parasitaemia rapidly, cutting mortality dramatically over quinine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral ACT is toxic to adult livers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the hallmark clinical feature separating acute Osteomyelitis from simple superficial cellulitis?",
+      "rationale": "Early aggressive therapy prevents progression to chronic osteomyelitis with dead sequestrum bone.",
+      "choices": [
+        {
+          "text": "Sneezing and watery eyes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focal deep bone tenderness over the metaphysis, persistent high fever, and refusal to bear weight — requiring targeted IV antibiotics and imaging (MRI/bone scan; early X-rays may be normal for 10–14 days)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mild painless itching after a mosquito bite",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Redness clearing completely within 1 hour of lotion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which tetanus-prone wound management principle applies when a farmer steps on a rusty nail and last received tetanus toxoid 12 years ago?",
+      "rationale": "*Clostridium tetani* spores thrive inside deep anaerobic puncture wounds — prevention is vastly safer than managing generalized rigid spasms.",
+      "choices": [
+        {
+          "text": "Close dirty puncture wounds tightly with stitches immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clean thoroughly, give tetanus toxoid booster, AND administer Tetanus Immunoglobulin (TIG) immediately for incomplete/uncertain or contaminated high-risk wounds per protocol",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore vaccination because rusty nails contain no spores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Apply warm ash to the sole",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In suspected spinal trauma after a road traffic accident, what immediate stabilization protects the spinal cord during transfer?",
+      "rationale": "Preserving spinal alignment prevents secondary devastating cord injury after unstable vertebral fractures.",
+      "choices": [
+        {
+          "text": "Forcing the patient to touch chin to chest to test neck stiffness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pulling the victim upright rapidly by the arms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Driving rapidly over bumps without neck support",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Manual in-line stabilization (cervical collar + rigid log-roll board precautions) maintaining neutral alignment until clinically or radiographically cleared",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
