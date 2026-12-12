@@ -1,0 +1,1836 @@
+{
+  "HIM-311": [
+    {
+      "text": "Which modern interoperability standard uses RESTful APIs and JSON/XML 'resources' (e.g., Patient, Observation, Encounter) to exchange data smoothly between hospital EHRs, lab systems, and mobile apps?",
+      "rationale": "FHIR simplifies web-based health data exchange across heterogeneous systems compared with legacy HL7 v2 pipe-delimited messages.",
+      "choices": [
+        {
+          "text": "Flat CSV emailed weekly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HL7 FHIR (Fast Healthcare Interoperability Resources)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Printed dot-matrix carbon forms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Manual fax transmission",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A regional hospital discovers that the same patient has THREE separate medical record numbers after visiting OPD, Maternity, and A&E under slightly different spellings. Which EHR component prevents and resolves duplicate patient records?",
+      "rationale": "An EMPI uses deterministic and probabilistic matching (name, DOB, sex, Ghana Card/NHIS ID, phone) to link identities safely and prevent fragmented clinical histories.",
+      "choices": [
+        {
+          "text": "Pharmacy stock ledger",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enterprise Master Patient Index (EMPI)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Payroll tax calculator",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laundry inventory tracker",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a facility Electronic Health Record (e.g., LHIMS/OpenMRS) connect operationally to Ghana's national DHIMS2 platform?",
+      "rationale": "Separating patient-level clinical EHR operations from aggregate surveillance/DHIMS2 analytics keeps both systems fast, private, and fit for purpose.",
+      "choices": [
+        {
+          "text": "DHIMS2 replaces bedside nursing charts completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient-level transactional care happens in the EHR, while aggregated monthly/weekly service indicators (or automated API summaries) report into DHIMS2 for public-health management",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "DHIMS2 prints patient X-ray films directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both databases are identical paper registers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Nurses begin clicking 'Dismiss' automatically on every EHR drug-interaction pop-up because 90% are minor low-value warnings. What patient-safety risk has occurred?",
+      "rationale": "Tiering Clinical Decision Support (CDS) alerts so only high-severity actionable warnings interrupt workflow preserves clinician attention and catches true errors.",
+      "choices": [
+        {
+          "text": "Optimal encryption",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alert fatigue (leading clinicians to accidentally ignore rare life-threatening alerts)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Referential integrity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Two-factor authentication",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In EHR security architecture, what does the 'Principle of Least Privilege' under Role-Based Access Control (RBAC) require?",
+      "rationale": "RBAC limits internal snooping and accidental damage — for example, a records clerk views demographics and billing without editing physician medication orders.",
+      "choices": [
+        {
+          "text": "Give every staff member full administrator delete rights",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grant each user role ONLY the minimum data access strictly required to perform their assigned job duties",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Share one single password across the entire ward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disable audit logs to save hard-drive space",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which EHR feature records *who* viewed, edited, or printed a specific patient chart, *when* they did it, and *from which terminal*?",
+      "rationale": "Audit logs deter unauthorized VIP/neighbour chart snooping and provide forensic accountability during privacy investigations.",
+      "choices": [
+        {
+          "text": "Spell-checker dictionary",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immutable audit trail / access log",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Screen saver timeout",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Print preview mode",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should EHRs deployed in rural Ghanaian clinics support 'offline-first' local storage with automated background synchronization?",
+      "rationale": "Store-and-forward sync prevents reverting to duplicate paper registers during mobile-network downtime.",
+      "choices": [
+        {
+          "text": "To eliminate the need for passwords",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To ensure clinical registration, triage, and documentation continue uninterrupted during internet outages, syncing safely once connectivity returns",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To disable all backups permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To prevent doctors from reading lab results",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'structured discrete data field' (e.g., dropdown ICD-11 code, numeric BP) superior to compared with long free-text clinical paragraphs?",
+      "rationale": "Use structured fields for core coded items (vitals, diagnoses, meds, allergies) and reserve free text for nuanced clinical reasoning and patient narrative.",
+      "choices": [
+        {
+          "text": "It eliminates the need for clinical judgment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It enables automated decision support, accurate quality dashboards, NHIS claim validation, and fast SQL reporting",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It takes 10 times longer to read",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It blocks nurses from typing notes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an EHR cutover from paper to digital, which rollout approach reduces catastrophic disruption to a busy district hospital?",
+      "rationale": "Phased go-live lets super-users resolve network, printer, and workflow bottlenecks early while maintaining safe patient care.",
+      "choices": [
+        {
+          "text": "Phased rollout (pilot one ward, refine workflows/training, then expand) with parallel backup readiness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Switch off paper at midnight across all wards with zero staff training",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait 10 years before letting anyone log in",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delete all historical paper folders immediately",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines 'semantic interoperability' between two separate hospital EHR systems?",
+      "rationale": "Technical connectivity moves bits; semantic interoperability ensures a lab code or diagnosis means the exact same clinical concept on both ends.",
+      "choices": [
+        {
+          "text": "Both hospitals buy the exact same desk chairs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exchanged data carries shared standardized meaning via controlled vocabularies (e.g., ICD-11, LOINC, SNOMED CT, RxNorm) so receiving systems interpret it accurately",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both hospitals use identical email signatures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sending scanned PDF photos of handwritten notes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-312": [
+    {
+      "text": "Under the WHO International Health Regulations (IHR 2005), within what timeframe must a State Party notify WHO after assessing an event that may constitute a Public Health Emergency of International Concern (PHEIC)?",
+      "rationale": "Rapid 24-hour notification through the National IHR Focal Point enables early global coordination without waiting for full laboratory confirmation.",
+      "choices": [
+        {
+          "text": "Within 30 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Within 24 hours of assessment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only at the annual World Health Assembly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Within 7 days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At a designated Point of Entry (PoE) such as Kotoka International Airport or Tema Port, how soon does a Yellow Fever vaccination certificate become valid after primary vaccination, and how long does it remain valid?",
+      "rationale": "Since July 2016 under IHR (2005) Annex 7, a single WHO-approved yellow fever dose confers lifelong certificate validity starting 10 days post-vaccination.",
+      "choices": [
+        {
+          "text": "Valid immediately; expires after 1 year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Valid 10 days after vaccination; valid for the LIFE of the vaccinated person",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Valid 30 days after vaccination; expires every 5 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Valid 3 days after vaccination; expires every 10 years",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How long is a Ship Sanitation Control Certificate (SSCC) or Ship Sanitation Control Exemption Certificate (SSCEC) issued by Port Health valid under IHR (2005)?",
+      "rationale": "Port Health inspects vessels for vectors, potable water safety, food hygiene, and waste control before issuing or renewing the 6-month certificate.",
+      "choices": [
+        {
+          "text": "1 month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6 months (may be extended by 1 month in specified circumstances)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "2 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lifelong",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core capacity distinguishes a 'designated' Point of Entry under IHR (2005) from a small informal border crossing?",
+      "rationale": "IHR requires both routine capacities (safe food/water, vector control, inspections) and emergency response capacities (triage, isolation, ambulance transfer).",
+      "choices": [
+        {
+          "text": "Duty-free perfume shops",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dedicated medical examination/isolation access, vector surveillance within 400 m perimeter, trained port health personnel, and a Public Health Emergency Contingency Plan",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Luxury passenger lounges",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Automated passport photo booths",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A traveller arrives at Kotoka International Airport from a viral haemorrhagic fever outbreak zone with fever 38.8 °C and severe prostration. What is the immediate Port Health priority?",
+      "rationale": "Early isolation, contact tracing of adjacent seated passengers, and safe referral prevent airport-to-community transmission.",
+      "choices": [
+        {
+          "text": "Send the passenger home by public trotro to rest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolate promptly in the designated PoE holding/isolation room using appropriate PPE, assess exposure history, notify the district/regional public health response team, and arrange safe ambulance transfer",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stamp the passport quickly to avoid queue delays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give oral antimalarials and release without follow-up",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must Port Health teams maintain active vector surveillance and control within at least a 400-metre perimeter around international airports and seaports?",
+      "rationale": "Container ships and aircraft have repeatedly transported invasive *Aedes* eggs/adults across continents, seeding dengue and yellow fever outbreaks.",
+      "choices": [
+        {
+          "text": "To keep grass neatly trimmed for photos",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To prevent importation or exportation of disease vectors (especially *Aedes* mosquitoes) via aircraft or cargo ships",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To raise airport parking fees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To protect runway lighting from birds only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which document gives Port Health officers advance notice of illness on board an arriving international aircraft before passengers disembark?",
+      "rationale": "Reviewing the Health Part of the Aircraft General Declaration (or Maritime Declaration of Health for ships) lets Port Health pre-stage PPE and isolation before doors open.",
+      "choices": [
+        {
+          "text": "Aircraft General Declaration (Health Part)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Passenger boarding pass stub",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Customs baggage receipt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Duty-free invoice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the difference between 'isolation' and 'quarantine' in cross-border disease control?",
+      "rationale": "Precise legal and public-health use prevents unnecessary panic and protects human rights during border alerts.",
+      "choices": [
+        {
+          "text": "Isolation separates SICK, infected people; Quarantine separates HEALTHY exposed contacts for the duration of the incubation period",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Quarantine applies only to luggage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolation applies exclusively to animals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both terms mean closing borders permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do IHR (2005) emphasize avoiding unnecessary blanket travel bans and trade restrictions during outbreaks?",
+      "rationale": "Targeted, evidence-based measures (risk communication, screening, vaccination, contact follow-up) protect health while preserving global solidarity and supply lines.",
+      "choices": [
+        {
+          "text": "Because outbreaks never cross borders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because disproportionate bans penalize transparent reporting, disrupt essential food/medical supply chains, and often drive irregular border crossings that evade screening",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To increase airline profits solely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because WHO prohibits all health screening at airports",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A Ghanaian border post notices sudden clusters of febrile illness in traders crossing daily from a neighbouring country. Which mechanism enables rapid cross-border information sharing?",
+      "rationale": "Pathogens do not respect administrative borders — joint cross-border contact tracing and synchronized vaccination campaigns halt outbreaks faster.",
+      "choices": [
+        {
+          "text": "Deleting the clinic register to avoid embarrassment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-border IDSR surveillance coordination through District/Regional Directors and National IHR Focal Points",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Waiting for the next national census",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Posting unverified rumours on social media",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-323": [
+    {
+      "text": "In a Logical Framework (LogFrame) matrix, which causal sequence runs cleanly from resources up to long-term population change?",
+      "rationale": "Example: Nurses & funds (Inputs) → Train 40 CHVs (Activities) → 40 CHVs certified (Outputs) → Higher ITN nightly use (Outcomes) → Reduced under-5 malaria mortality (Impact).",
+      "choices": [
+        {
+          "text": "Impact → Outcomes → Outputs → Inputs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inputs → Activities → Outputs → Outcomes → Impact",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Outcomes → Budgets → Activities → Impact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Activities → Impact → Inputs → Outputs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which indicator meets all SMART criteria for a district adolescent nutrition project?",
+      "rationale": "SMART stands for Specific, Measurable, Achievable, Relevant, and Time-bound — enabling unambiguous endline verification.",
+      "choices": [
+        {
+          "text": "'Improve teen diets soon'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'Reduce iron-deficiency anaemia prevalence among in-school adolescent girls aged 10-19 in Berekum Municipality from 32% to 22% by December 2027'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "'Make students happier about food'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'Run some talks next year'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does MONITORING differ from EVALUATION in public health programme management?",
+      "rationale": "Strong routine monitoring lets managers fix stockouts or low attendance mid-course rather than discovering failure only at the final evaluation.",
+      "choices": [
+        {
+          "text": "Monitoring is continuous routine tracking of activities/outputs during implementation; Evaluation is periodic rigorous assessment of outcomes, impact, efficiency, and relevance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Monitoring happens 5 years after closure; Evaluation happens daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both mean counting office pens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Evaluation requires zero data",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is collecting a BASELINE survey essential BEFORE launching a community health promotion intervention?",
+      "rationale": "Without a baseline (e.g., baseline open-defecation rate or screening uptake), endline percentages cannot show how much real change occurred.",
+      "choices": [
+        {
+          "text": "To prove the budget was spent quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To establish the pre-intervention starting value so post-intervention change (attribution/progress) can be measured accurately",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To delay project kickoff permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To replace ethical approval",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which project-management chart maps tasks, durations, start/end dates, and overlapping timelines horizontally across weeks or months?",
+      "rationale": "Pairing a Gantt chart with named responsible officers makes implementation bottlenecks and dependencies immediately visible.",
+      "choices": [
+        {
+          "text": "Pie chart",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gantt chart",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Scatter plot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Epidemic curve",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a PROGRAMME budget differ from a traditional LINE-ITEM budget?",
+      "rationale": "Programme-based budgeting helps district directors defend funding decisions by tying each cedi spent to measurable service outcomes.",
+      "choices": [
+        {
+          "text": "Line-item budgets group spending by input category (salaries, fuel, printing); Programme budgets organize funds around specific health goals/activities (e.g., Maternal Health, Malaria Control) to link cost directly to results",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Programme budgets prohibit tracking expenses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Line-item budgets never use currency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both are illegal in public health",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'cost-effectiveness ratio' (ICER) used when choosing between two competing health promotion programmes?",
+      "rationale": "Comparing incremental cost per unit of health gain ensures scarce district budgets maximize population health.",
+      "choices": [
+        {
+          "text": "Total staff birthdays divided by office rooms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The additional cost divided by the additional health benefit gained (e.g., GHS per DALY averted or per life-year saved)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total budget multiplied by zero",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Number of posters printed per month",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the LogFrame 'Assumptions / Risks' column, which condition must stay true for an Output ('clean borehole built') to translate into an Outcome ('fewer childhood diarrhoea cases')?",
+      "rationale": "Mapping assumptions explicitly exposes external dependencies outside the project team's direct control before money is wasted.",
+      "choices": [
+        {
+          "text": "The borehole must be painted bright red",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Community members actually use the borehole water safely for drinking and prevent recontamination during household storage",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Health workers stop teaching hygiene",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only adults are allowed to drink water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice BEST ensures a community health promotion project remains SUSTAINABLE after donor grant funding ends?",
+      "rationale": "Donor-funded 'vertical islands' collapse rapidly once funding closes; institutional integration preserves gains long-term.",
+      "choices": [
+        {
+          "text": "Keeping all decisions strictly with foreign consultants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Integrating activities into existing GHS/District Assembly budgets, training local CHVs/committees, and transferring ownership early",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Buying proprietary equipment with zero local spare parts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stopping all data sharing with the district",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a mid-term review, you discover rural women rarely attend your morning nutrition counselling sessions because they are farming or trading in the market. What is the correct managerial action?",
+      "rationale": "Adaptive management uses monitoring feedback to remove real access barriers and keep interventions equitable.",
+      "choices": [
+        {
+          "text": "Blame the women for being lazy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cancel the project immediately without consultation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reschedule sessions flexibly to afternoon/market days or village outreach hubs based on community feedback",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Print thicker English manuals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-122": [
+    {
+      "text": "When yams, rice, or cassava flour are heated in abundant water (typically 60-80 °C), starch granules absorb water, swell, and burst to thicken porridge or soup. What chemical-physical process is this?",
+      "rationale": "Upon cooling, amylose chains realign and expel water ('retrogradation' — driving staling of bread and firming of cooled banku/tuo zaafi).",
+      "choices": [
+        {
+          "text": "Caramelization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Starch gelatinization",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hydrogenation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Saponification",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which non-enzymatic browning reaction between reducing sugars and free amino acids creates the savoury brown crust on roasted plantain, grilled meat, and baked bread?",
+      "rationale": "Unlike caramelization (pure sugar pyrolysis at high heat without amino acids), the Maillard reaction involves both sugars and proteins/amino acids.",
+      "choices": [
+        {
+          "text": "Maillard reaction",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fermentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Emulsification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pasteurization",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which food-preservation factor measures the FREE, unbound water available for microbial growth (distinct from total moisture content)?",
+      "rationale": "Most pathogenic bacteria stop multiplying below `aw = 0.85` — explaining why properly dried fish, grains, honey, and salted meat resist spoilage longer.",
+      "choices": [
+        {
+          "text": "Specific gravity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water activity (aw)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Refractive index",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boiling point",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does food preservation via salt or sugar (e.g., salted dried fish, fruit jam) inhibit spoilage microbes?",
+      "rationale": "Osmotic dehydration slows bacterial growth, though xerophilic moulds and yeasts can still tolerate lower water activity if exposed to moisture.",
+      "choices": [
+        {
+          "text": "Salt and sugar turn into antibiotics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They bind free water and create high osmotic pressure that dehydrates microbial cells (lowering water activity)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They increase oxygen levels inside jars",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They raise food pH above 12",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary purpose of BLANCHING vegetables briefly in boiling water or steam prior to freezing or drying?",
+      "rationale": "Without blanching, residual enzymes continue degrading flavour, texture, and vitamin C even during frozen storage.",
+      "choices": [
+        {
+          "text": "To double sodium content",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To inactivate spoilage/browning enzymes (e.g., polyphenol oxidase, peroxidase), brighten colour, reduce surface microbes, and expel trapped air",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To cook vegetables into liquid paste",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To destroy all dietary fibre",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Ultra-High Temperature (UHT) processing (e.g., 135-150 °C for 2-5 seconds) differ from standard HTST pasteurization (72 °C for 15 seconds) for milk?",
+      "rationale": "Once an aseptic UHT milk carton is opened, microbes can re-enter — requiring immediate refrigeration and consumption within days.",
+      "choices": [
+        {
+          "text": "UHT kills virtually all vegetative microbes AND spores, enabling months of shelf-stable ambient storage in aseptic cartons; HTST kills pathogens and reduces spoilage microbes, requiring continuous refrigeration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "HTST requires zero cooling after opening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "UHT leaves milk completely raw",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both require boiling for 2 hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cooking method preserves the HIGHEST share of water-soluble vitamins (Vitamin C, folate, B1) in leafy greens like kontomire or spinach?",
+      "rationale": "Heat, prolonged cooking time, oxygen, and leaching into discarded water are the biggest drivers of water-soluble vitamin loss.",
+      "choices": [
+        {
+          "text": "Boiling 45 minutes in abundant water then discarding the water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Brief steaming, quick stir-frying, or microwaving with minimal water (and reusing any cooking liquid in stews)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Deep-frying until charred black",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Soaking chopped leaves overnight in warm water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes egg yolk or mustard act as an effective EMULSIFIER in salad dressings and sauces?",
+      "rationale": "Emulsifiers stabilize mixtures of immiscible liquids (oil-in-water or water-in-oil) that would otherwise separate immediately.",
+      "choices": [
+        {
+          "text": "It dissolves stainless steel bowls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Amphiphilic molecules (like lecithin/phospholipids) have both water-loving and fat-loving ends, lowering surface tension so oil droplets stay dispersed in water",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It freezes water at 30 °C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It removes all lipids chemically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does applying a squeeze of fresh lemon/lime juice prevent freshly cut avocado, apple, or yam from turning brown rapidly?",
+      "rationale": "Enzymatic browning degrades visual appeal and texture rapidly once cut tissues expose phenolic substrates to oxygen.",
+      "choices": [
+        {
+          "text": "Lemon adds green food dye",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acidic low pH and ascorbic acid inhibit polyphenol oxidase (enzymatic browning) and act as an antioxidant",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It freezes the starch granules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It removes protein completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What causes oxidative rancidity in stored palm or groundnut oil, and how do food stores prevent it?",
+      "rationale": "Rancid oils lose essential fatty acids and vitamin E while forming unpalatable compounds — always store oils away from direct sunlight and stovetop heat.",
+      "choices": [
+        {
+          "text": "Air (oxygen), light, heat, and trace metals oxidize unsaturated fatty acids into off-odour aldehydes/ketones; prevent using cool, dark, tightly sealed containers and antioxidants",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oil turning into pure water overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Storing oil in total darkness inside sealed glass",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adding vitamin E accelerates spoilage",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-122": [
+    {
+      "text": "A laboratory technician loads 3 blood tubes into a 4-place centrifuge rotor. What MUST be done before starting the spin?",
+      "rationale": "An unbalanced centrifuge causes violent vibration, bearing/motor destruction, rotor failure, and dangerous broken-tube aerosol exposure.",
+      "choices": [
+        {
+          "text": "Run it immediately at maximum speed to save time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Place a water-filled balance tube of EQUAL mass directly opposite the unpaired tube so the rotor is symmetrically balanced",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tape the lid closed with masking tape",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leave the lid wide open to check balance visually",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which safety rule governs opening a centrifuge lid after a glass blood tube shatters inside during a high-speed spin?",
+      "rationale": "Aerosolized bloodborne pathogens (HBV, HIV, TB) pose severe inhalation hazards right after rotor breakage — sealed buckets and waiting times protect staff.",
+      "choices": [
+        {
+          "text": "Open the lid immediately and blow out dust with your mouth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keep the lid CLOSED for at least 30 minutes to let aerosols settle, wear PPE (gloves, eye/face shield), remove broken glass with forceps (never bare hands), and disinfect with appropriate bleach/disinfectant",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rinse the spinning motor directly under a running tap",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore the spill until tomorrow",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which quality indicator is tested directly when an autoclave run includes a *Geobacillus stearothermophilus* biological spore strip?",
+      "rationale": "Chemical indicator tape only proves the pack reached heat on the outside; weekly/routine biological spore indicators prove actual sterilization inside the load.",
+      "choices": [
+        {
+          "text": "Room humidity outside the lab",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "True microbial sterilization efficacy — confirming steam penetrated at 121 °C / 15 psi long enough to kill the most heat-resistant spores",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Voltage stability of the microscope",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distilled water pH",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When examining a stained blood film under the 100× oil-immersion microscope objective, why is immersion oil placed between the slide and the lens?",
+      "rationale": "Never drag the 40× high-dry lens through immersion oil, and always wipe the 100× lens gently with lens paper (never rough tissue) right after use.",
+      "choices": [
+        {
+          "text": "To clean dust off the glass permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oil shares a similar refractive index (~1.51) with glass, preventing light refraction away from the narrow objective aperture and maximizing resolution",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To stain white blood cells purple",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To keep the slide stuck forever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before measuring test samples on a benchtop spectrophotometer, why must a 'reagent blank' be read and zeroed?",
+      "rationale": "Always handle optical cuvettes by their frosted/matte sides only — fingerprints on clear faces scatter light and distort Beer-Lambert readings.",
+      "choices": [
+        {
+          "text": "To warm the room air",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To subtract baseline absorbance contributed by the cuvette, solvent, and reagents themselves so reported absorbance reflects ONLY the target analyte",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To sterilize the optical lamp",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To measure battery charge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a biomedical technician routinely verify the accuracy and precision of an adjustable air-displacement micropipette?",
+      "rationale": "Small pipetting drift (e.g., 5-10% off) silently ruins ELISA curves, PCR master mixes, and clinical chemistry standards.",
+      "choices": [
+        {
+          "text": "By shaking it vigorously in the air",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gravimetric testing — dispensing repeated volumes of distilled water onto a calibrated analytical balance and comparing actual mass/volume (using water density) against the nominal setting",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Guessing volume by eye against a coffee cup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boiling the pipette shaft in water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How often should temperature logs be checked and recorded for a blood-bank refrigerator (2-6 °C) and reagent fridge (2-8 °C)?",
+      "rationale": "Daily min/max tracking catches silent overnight power dips or compressor faults before expensive reagents or lifesaving blood units spoil.",
+      "choices": [
+        {
+          "text": "Once every 6 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At least twice daily (e.g., morning and afternoon) using a calibrated min/max thermometer, with immediate escalation rules if out of range",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only when reagents smell bad",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Never if electricity stays on",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines 'preventive maintenance' (PM) versus 'corrective maintenance' for lab analyzers?",
+      "rationale": "A simple wall PM checklist (daily/weekly/monthly tasks) dramatically extends analyzer lifespan in humid, dusty, power-fluctuating environments.",
+      "choices": [
+        {
+          "text": "PM performs scheduled cleaning, calibration, filter/tubing swaps, and checks to PREVENT breakdowns; Corrective maintenance repairs equipment AFTER a fault or breakdown occurs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "PM happens only after the machine catches fire",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Corrective maintenance replaces the lab manager",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both mean buying new machines monthly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should sensitive clinical chemistry analyzers and lab computers ALWAYS connect through an Uninterruptible Power Supply (UPS) and voltage stabilizer?",
+      "rationale": "Power instability is a top cause of premature lab downtime across district hospitals — surge protection and proper grounding are essential preventive investments.",
+      "choices": [
+        {
+          "text": "To speed up centrifuge RPM",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To protect delicate electronic boards from power surges/brownouts and give safe controlled shutdown time during blackouts, preventing corrupted runs and board burnout",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To replace reagent calibration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To eliminate the need for earthing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the difference between RCF (`× g`, relative centrifugal force) and RPM (revolutions per minute) on a centrifuge?",
+      "rationale": "Always follow assay SOPs specified in `× g` (RCF) — the same RPM on a small rotor generates far less separating force than on a wide-radius rotor.",
+      "choices": [
+        {
+          "text": "Both are identical numbers across all rotors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RPM counts rotor spins per minute regardless of size; RCF (`× g`) measures the actual gravitational force applied to particles, depending on BOTH RPM and rotor radius",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "RCF measures water temperature",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RPM applies only to microscopes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-313": [
+    {
+      "text": "How does SELF-STIGMA (internalized stigma) differ from PUBLIC STIGMA in community mental health?",
+      "rationale": "Internalized shame creates the 'why try?' effect — stopping talented individuals from applying for jobs, marrying, or attending clinic follow-ups.",
+      "choices": [
+        {
+          "text": "Public stigma holds society's negative stereotypes/prejudices toward mental illness; Self-stigma occurs when an individual internalizes those beliefs, driving shame, low self-worth, and treatment avoidance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Self-stigma only affects politicians",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Public stigma is always positive praise",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both mean medication side effects",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which evidence-based anti-stigma strategy consistently produces the STRONGEST lasting attitude shift among students, police, and community elders?",
+      "rationale": "Myth-busting lectures alone fade fast; humanizing recovery through real local voices dismantles fear and 'us vs. them' stereotypes powerfully.",
+      "choices": [
+        {
+          "text": "Showing scary posters of chained patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structured social contact — facilitated, respectful dialogue with persons with lived experience sharing stories of recovery alongside accurate education",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Threatening arrests for negative comments",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding the word 'mental health' altogether",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which phrasing models respectful, recovery-oriented PERSON-FIRST language in clinical documentation and community talks?",
+      "rationale": "Person-first language separates human identity from a medical diagnosis — reducing dehumanization on wards and in family conversations.",
+      "choices": [
+        {
+          "text": "'He is a violent lunatic/schizo'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'A 28-year-old man living with schizophrenia who is recovering in community care'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "'A crazy hopeless case'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'That bipolar in Bed 4'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines STRUCTURAL (institutional) stigma in health policy and law?",
+      "rationale": "Examples include historic underfunding of psychiatric care relative to physical illness or workplace policies discriminating automatically against anyone disclosing depression.",
+      "choices": [
+        {
+          "text": "Personal gossip between two neighbours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Systemic policies, laws, budget under-allocation, or institutional practices that restrict rights, funding, or opportunities for people with mental health conditions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "An individual forgetting a clinic appointment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal sadness after a loss",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does partnering respectfully with traditional healers, faith leaders, and prayer camps matter in Ghanaian mental health advocacy?",
+      "rationale": "Meeting communities where they already seek help builds trust faster than hostile confrontation.",
+      "choices": [
+        {
+          "text": "Because clinicians should abandon evidence-based medicine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Many families consult spiritual/traditional leaders first; collaborative dialogue, education on Act 846 human rights, and mutual referral pathways reduce chaining/abuse and link patients earlier to clinical care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To replace hospitals with camps permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because psychiatric medications never work",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core principle underpins meaningful involvement of People with Lived Experience (PWLE) in mental health advocacy ('Nothing About Us Without Us')?",
+      "rationale": "Lived-experience leadership spots blind spots in clinic dignity, language, and recovery barriers that professionals alone often miss.",
+      "choices": [
+        {
+          "text": "Inviting PWLE solely to pose silently for donor group photos",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Including PWLE as genuine co-designers, peer supporters, speakers, and decision-makers across policies, campaigns, and service evaluation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excluding PWLE because they might disagree",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paying PWLE nothing while paying consultants heavily",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In planning an anti-stigma advocacy campaign in a district, what is the purpose of 'stakeholder mapping'?",
+      "rationale": "Engaging high-influence allies early (e.g., traditional chiefs, Queen Mothers, SHS headteachers) accelerates community norm shifts.",
+      "choices": [
+        {
+          "text": "Drawing road potholes on a map",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identifying key groups by their level of influence and interest (chiefs, teachers, youth leaders, GHS, media, PWLE) to tailor engagement and build supportive coalitions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Calculating clinic electricity bills",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Listing only people who already agree with you",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does responsible media reporting help prevent suicide contagion ('Werther effect') during national mental health advocacy?",
+      "rationale": "Evidence shows safe reporting ('Papageno effect') lowers imitation risk and actively directs distressed readers toward support.",
+      "choices": [
+        {
+          "text": "Publishing graphic method details and front-page headlines praising suicide as a 'solution'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding graphic details/methods, steering clear of sensational headlines, emphasizing hope/recovery, and ALWAYS attaching verified crisis help lines (e.g., Ghana MHA helpline 0800 678 678)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing leaked autopsy photos online",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding all discussion of depression forever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'diagnostic overshadowing' represent a dangerous form of stigma inside general hospital emergency rooms?",
+      "rationale": "People living with severe mental illness already die years earlier largely from untreated physical NCDs — always evaluate new physical complaints objectively!",
+      "choices": [
+        {
+          "text": "Patients receive double free meals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinicians dismiss genuine physical emergencies (e.g., chest pain, sepsis, stroke, head injury) as 'just psychiatric/anxiety' simply because the patient has a mental health diagnosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Labs lose blood tubes automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nurses speak too softly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which advocacy activity best translates Ghana's decriminalization of attempted suicide (Act 1092, 2023) into real community protection?",
+      "rationale": "Law reform changes words on paper; multi-sector education turns legal reform into safe everyday practice.",
+      "choices": [
+        {
+          "text": "Keeping the law secret inside Parliament files",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sensitizing police officers, magistrates, nurses, schools, and families to refer survivors to compassionate mental health care rather than arrest or public shaming",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Charging survivors court fines for hospital stays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Banning emergency rooms from treating poisonings",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-322": [
+    {
+      "text": "What is the primary operational goal of Ghana's Community-based Health Planning and Services (CHPS) initiative?",
+      "rationale": "CHPS closes geographic access gaps by transforming passive clinics into active household outreach paired with community leadership.",
+      "choices": [
+        {
+          "text": "Building tertiary heart-transplant centres inside every village",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bringing essential primary health care, preventive services, and basic curative care closer to rural households by relocating trained Community Health Officers (CHOs) into demarcated CHPS zones",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing all district hospitals nationwide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating community participation completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Who typically leads day-to-day clinical and outreach operations inside a functional CHPS compound in Ghana?",
+      "rationale": "CHOs deliver immunization, ANC/PNC, family planning, growth monitoring, basic curative care (malaria, diarrhoea, ARI), and timely referral to health centres/district hospitals.",
+      "choices": [
+        {
+          "text": "Community Health Officer (CHO — usually a trained CHN or Midwife with CHO orientation) working alongside Community Health Volunteers (CHVs)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A specialist neurosurgeon full-time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A private pharmacy sales rep",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The municipal accountant",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the vital governance role of the Community Health Management Committee (CHMC) within a CHPS zone?",
+      "rationale": "Strong CHMCs build local ownership, accountability, compound maintenance, and emergency transport networks.",
+      "choices": [
+        {
+          "text": "Prescribing IV antibiotics independently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Representing community leadership to co-manage the compound, mobilize local resources/volunteers, resolve access barriers, and link chiefs/families with the CHO",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Setting national NHIS tariffs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Auditing hospital radiology machines",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core activity distinguishes active 'community-based' CHPS outreach from static OPD waiting?",
+      "rationale": "Regular home visits catch missed vaccines, high-risk pregnancies, and isolated elderly clients before emergencies escalate.",
+      "choices": [
+        {
+          "text": "Waiting inside the building strictly for walk-in patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scheduled household home visits, mobile immunization/ANC durbars, defaulter tracing, and community health education mapped across the zone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Closing the compound every afternoon at 12 PM",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only treating patients who own cars",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In district immunization micro-planning ('Reaching Every District' / RED strategy), what is a 'catchment area map' used for?",
+      "rationale": "Updating catchment maps yearly ensures zero settlements (e.g., nomadic or farming hamlets) fall invisibly between zones.",
+      "choices": [
+        {
+          "text": "Decorating the waiting room wall only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Visualizing communities, distances, hard-to-reach hamlets, outreach sites, and population targets so teams assign realistic staffing, transport, and cold-chain routes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tracking staff personal vacations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculating building paint costs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a CHPS compound sees a pregnant woman with severe pre-eclampsia (BP 170/115 mmHg, severe headache, blurred vision), what is the safe primary-care action?",
+      "rationale": "Timely pre-referral stabilization and communication save lives across the 'second delay' (reaching care) and 'third delay' (receiving prompt care).",
+      "choices": [
+        {
+          "text": "Give paracetamol and ask her to return in 2 weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Provide immediate pre-referral stabilization per protocol (e.g., loading MgSO4/antihypertensive if stocked & authorized), arrange urgent emergency transport, notify the receiving district hospital, and send a clear referral note",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Discharge her home to rest alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait until labour starts next month",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is tracking 'defaulters' (e.g., children overdue for Penta3/MR2 or TB/HIV/hypertension patients missing refills) essential in community medicine?",
+      "rationale": "A simple tickler/appointment register plus CHV home tracing dramatically cuts drop-out rates.",
+      "choices": [
+        {
+          "text": "To punish families with police fines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To identify practical barriers (distance, travel cost, stockouts, side-effect fears) early and reconnect clients safely before outbreaks or treatment failure occur",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To inflate register totals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because vaccines expire inside human bodies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'community durbar' in Ghanaian public health practice?",
+      "rationale": "Durbars harness respected traditional authority and two-way dialogue to boost uptake of immunization, ITNs, sanitation, and maternal care.",
+      "choices": [
+        {
+          "text": "A secret closed-door board meeting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A traditional open public gathering convened with chiefs, elders, women's/youth groups, and residents to share health information, gather feedback, and mobilize collective action",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A private laboratory auction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A hospital exam hall",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During supportive supervision of a rural CHPS compound by the Sub-District / District Health Management Team (DHMT), what should supervisors emphasize?",
+      "rationale": "Supportive supervision builds motivation and problem-solving rather than driving fear-based hidden errors.",
+      "choices": [
+        {
+          "text": "Shaming staff publicly in front of patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Constructive coaching, reviewing register completeness/DHIMS2 data quality, checking vaccine cold-chain (2-8 °C), solving stockouts, and reinforcing clinical protocols",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Checking only whether floors shine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cancelling clinic hours without notice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does maintaining a reliable community emergency-transport fund/plan reduce maternal and neonatal mortality in rural Ghana?",
+      "rationale": "Even the best clinic care cannot save a hemorrhaging mother who waits 6 hours by the roadside for transport.",
+      "choices": [
+        {
+          "text": "It replaces skilled birth attendants completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates the fatal 'delay in reaching care' by ensuring rapid affordable vehicle/ambulance linkage at night or during heavy rains when obstetric emergencies strike",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It lowers hospital drug prices automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It diagnoses ectopic pregnancy without ultrasound",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
