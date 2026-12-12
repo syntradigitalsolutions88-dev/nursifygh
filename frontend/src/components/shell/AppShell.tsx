@@ -676,7 +676,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             <div className="bg-amber-950 text-amber-50 border-b border-amber-700/60 px-3 py-2 sm:px-6 lg:px-8 print:hidden">
                                 <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
                                     <span>
-                                        <strong>Your 3-day free access has ended</strong> — your quiz history is safely saved. You still have 15 free MCQs &amp; 3 AI Tutor prompts daily — or unlock unlimited CBT, OSCE &amp; Assignment Studio exports from GHS 12.
+                                        <strong>Your 3-day free access has ended</strong> — your quiz history is safely saved. {isAlliedHealthProgram(user?.program) && !(user?.is_staff || user?.is_superuser) ? "You still have 15 free MCQs & 3 AI Tutor prompts daily — or unlock unlimited CBT, Practicum & Assignment Studio exports from GHS 12." : "You still have 15 free MCQs & 3 AI Tutor prompts daily — or unlock unlimited CBT, OSCE & Assignment Studio exports from GHS 12."}
                                     </span>
                                     <Link
                                         to="/subscribe"
@@ -736,7 +736,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                     Clinical &amp; Study Tools
                                 </h3>
                                 <p className="text-xs text-slate-500">
-                                    Ward practice, revision &amp; account tools
+                                    {isAlliedHealthProgram(user?.program) && !(user?.is_staff || user?.is_superuser) ? "Practicum, revision & account tools" : "Ward practice, revision & account tools"}
                                 </p>
                             </div>
                             <button
@@ -790,7 +790,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                               { label: "Pharmacology", to: "/pharmacology", img: "/images/features/pharmacology.svg", cardBg: "bg-rose-50/70 border-rose-200/80" },
                                               { label: "Smart Revision", to: "/revision", img: "/images/features/revision.svg", cardBg: "bg-amber-50/70 border-amber-200/80" },
                                               { label: "10-Min OSCE", to: "/theory-practical?tool=osce", img: "/images/features/clinicals.svg", cardBg: "bg-rose-50/70 border-rose-200/80" },
-                                              { label: "Ward Audio", to: "/dashboard?toolkit=audio_offline", img: "/images/features/courses.svg", cardBg: "bg-cyan-50/70 border-cyan-200/80" },
+                                              { label: isAlliedHealthProgram(user?.program) && !(user?.is_staff || user?.is_superuser) ? "Study Audio" : "Ward Audio", to: "/dashboard?toolkit=audio_offline", img: "/images/features/courses.svg", cardBg: "bg-cyan-50/70 border-cyan-200/80" },
                                           ]),
                                 ].map((tool) => (
                                     <Link

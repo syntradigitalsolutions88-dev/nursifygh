@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { useAuth } from "../contexts/AuthContext"
+import { isAlliedHealthProgram } from "../types/api"
 import Button from "./ui/Button"
 
 interface PaywallGateProps {
@@ -7,6 +8,15 @@ interface PaywallGateProps {
     description: string
     children: React.ReactNode
 }
+
+const ALLIED_PASS_HIGHLIGHTS = [
+    "Allied Health Past & Scenario Questions across HIM, DCE, HP, NUT, MLS, CMH & PA",
+    "Unlimited Timed CBT Mock Exams & Structured Rationales",
+    "Offline Calculator Lab, Reference Atlas & Practicum Logbook",
+    "Study Audio Revision, Smart Flashcards & Missed-Question Rescue Deck",
+    "Assignment & Academic Studio (Cover Pages, Essays, Reports & Slides)",
+    "24/7 AI Study Tutor (Photo Solver, File Reader & Voice)",
+]
 
 const PASS_HIGHLIGHTS = [
     "19,789+ N&MC Past & Scenario Questions with Clinical Rationales",
@@ -31,6 +41,8 @@ export default function PaywallGate({ feature, description, children }: PaywallG
     const isExpired =
         user.subscription_expires_at !== null && new Date(user.subscription_expires_at) < new Date()
     const isTrialExpired = isExpired && !user.has_paid
+    const isAlliedHealth = Boolean(user.program && isAlliedHealthProgram(user.program)) && !(user.is_staff || user.is_superuser)
+    const highlights = isAlliedHealth ? ALLIED_PASS_HIGHLIGHTS : PASS_HIGHLIGHTS
 
     return (
         <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4 bg-surface-subtle">
@@ -64,7 +76,7 @@ export default function PaywallGate({ feature, description, children }: PaywallG
                             Included in your Semester Pass
                         </p>
                         <ul className="space-y-2">
-                            {PASS_HIGHLIGHTS.map((label) => (
+                            {highlights.map((label) => (
                                 <li key={label} className="flex items-start gap-2.5 text-sm text-gray-700">
                                     <svg className="h-4 w-4 text-brand-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />

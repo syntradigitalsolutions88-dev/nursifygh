@@ -2168,7 +2168,7 @@ export default function AiTutorPage() {
                                     <button
                                         type="button"
                                         onClick={() => {
-                                            const base = prompt.trim() || "Explain this nursing/midwifery topic clearly like a Ghanaian NMTC lecturer step-by-step with exam pearls."
+                                            const base = prompt.trim() || (isAlliedHealth ? `Explain this ${getProgramShortCode(user?.program || "")} topic clearly step-by-step with exam pearls and key definitions.` : "Explain this nursing/midwifery topic clearly like a Ghanaian NMTC lecturer step-by-step with exam pearls.")
                                             askTutor(`Explain like an experienced Ghanaian NMTC lecturer (clear steps, clinical priorities, common exam traps): ${base}`)
                                         }}
                                         disabled={sending}

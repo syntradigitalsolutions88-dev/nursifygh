@@ -1527,7 +1527,7 @@ export default function DashboardPage() {
                                         Allied Health Revision &amp; Offline Tools
                                     </h3>
                                     <p className="text-xs sm:text-sm text-slate-600">
-                                        Ward walk audio is tailored to nursing/clinical ward rounds. Jump straight into your {getProgramShortCode(user.program)} calculators, reference atlas, or practicum logbook.
+                                        Audio walk sessions focus on clinical ward rounds, while your {getProgramShortCode(user.program)} calculators, reference atlas, study audio, and practicum logbook are ready right below.
                                     </p>
                                 </div>
                                 <div className="flex flex-wrap gap-2">
