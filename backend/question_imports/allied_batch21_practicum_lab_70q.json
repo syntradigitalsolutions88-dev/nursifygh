@@ -1,0 +1,1836 @@
+{
+  "HIM-123": [
+    {
+      "text": "In critical thinking and practical reasoning, what is the role of `premises` versus a `conclusion` in an argument?",
+      "rationale": "Spotting what a speaker/writer is trying to prove (`conclusion`) and why (`premises`) is the first step in evaluating any claim.",
+      "choices": [
+        {
+          "text": "`Premises` are the reasons, evidence, or statements offered in support; the `conclusion` is the claim or judgment that those premises are meant to support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both mean a random emotional insult",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arguments never have a conclusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Premises` always come at the end of a paragraph; `conclusions` never rely on reasons",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does `deductive` reasoning differ broadly from `inductive` reasoning?",
+      "rationale": "Inductive arguments are evaluated by strength/cogency and evidence quality rather than strict deductive necessity.",
+      "choices": [
+        {
+          "text": "Deductive reasoning ignores logic completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Deductive` reasoning aims for a conclusion that follows necessarily if premises are true (valid deduction); `inductive` reasoning generalizes or infers probable conclusions from observations, samples, or patterns without guaranteeing certainty",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "`Inductive` reasoning proves 100% mathematical certainty from 1 anecdote; `deductive` reasoning is pure guesswork",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both words mean identical things",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which informal fallacy occurs when someone distorts or exaggerates an opponent's position into a weaker caricature and attacks that distortion instead of the real argument?",
+      "rationale": "Always address what the person actually argued rather than knocking down an inflated version of it.",
+      "choices": [
+        {
+          "text": "`Hasty generalization`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Straw man` fallacy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "`Appeal to tradition` alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sound logical proof",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is wrong with `ad hominem` reasoning in academic or clinical/policy debate?",
+      "rationale": "Even if someone has flaws or biases, evaluate their actual evidence and argument on its merits.",
+      "choices": [
+        {
+          "text": "It tests hypotheses objectively",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It states clear definitions upfront",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It attacks a person's character, background, or motive rather than addressing the merit, evidence, or logic of the claim itself",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It checks primary data and sample sizes carefully",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is `hasty generalization` in everyday and academic reasoning?",
+      "rationale": "One or two dramatic stories do not establish a universal rule across an entire population.",
+      "choices": [
+        {
+          "text": "Drawing a broad sweeping conclusion about an entire group, system, or phenomenon from a tiny, unrepresentative, or atypical handful of examples",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Carefully sampling an unbiased representative group",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distinguishing correlation from causation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking multiple independent sources",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does a `false dilemma` (`false dichotomy`) distort practical decision-making?",
+      "rationale": "Most real-world health and management problems offer more than two binary extremes.",
+      "choices": [
+        {
+          "text": "It lists every possible option fairly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It clarifies trade-offs transparently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates bias automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It artificially forces a choice between only two extreme options while ignoring viable middle grounds, phased steps, or additional alternatives",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In critical reading of health claims or news reports, why is checking `correlation versus causation` essential?",
+      "rationale": "Ask whether alternative explanations, confounding, or bias could account for an observed pattern.",
+      "choices": [
+        {
+          "text": "Time order never matters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Two variables moving together over time or across groups may share a third confounding factor, coincidence, or reverse direction — association alone does not prove one directly caused the other",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Confounders never exist in observational data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Correlation always proves direct causation with zero confounding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What characterizes `clear, objective academic writing` in university assignments?",
+      "rationale": "Precision, clarity, and proportion between claim and evidence mark strong critical reasoning in writing.",
+      "choices": [
+        {
+          "text": "Defining key terms clearly, stating claims with measured precision matching the evidence, supporting points with sound reasons/sources, and organizing ideas logically without fluff or emotional exaggeration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using loaded emotional words in place of evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Making sweeping absolute claims from weak evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing rambling paragraphs with no clear point",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is identifying `unstated / implicit assumptions` useful when analyzing a policy proposal or clinical argument?",
+      "rationale": "Surfacing implicit assumptions reveals where an argument can succeed or fail in practice.",
+      "choices": [
+        {
+          "text": "Hidden premises never affect whether a conclusion follows",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assumptions are always true without checking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hidden assumptions often carry questionable premises (e.g., assuming everyone has free transport, steady power, or zero stigma) — bringing them into the open lets you test whether the argument really holds",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Critical thinkers never question assumptions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the difference between `validity` and `soundness` in deductive logic?",
+      "rationale": "A valid argument with a false premise is valid but NOT sound.",
+      "choices": [
+        {
+          "text": "`Soundness` means speaking loudly; `validity` means having a loud voice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Validity` is a structural property of the argument (if premises were true, the conclusion would have to follow); `soundness` requires BOTH a valid argument structure AND genuinely true premises in reality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both words mean 'true in real life'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An invalid argument can still be sound",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-324": [
+    {
+      "text": "During a `Field Practicum / Health Records Portfolio` placement in a hospital or clinic, why is accurate `patient registration and folder/ID verification` vital at the start of care?",
+      "rationale": "Verify key identifiers carefully and check existing records before issuing a new folder/ID.",
+      "choices": [
+        {
+          "text": "Duplicate folders improve patient safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Similar names never exist in clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Creating accidental duplicate folders or mixing up two patients with similar names (`name/age/sex/residence`) can cause wrong-patient treatment, lost history, or broken continuity of care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Checking patient identity wastes time",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must health records students maintain `strict confidentiality` in records rooms, OPDs, wards, and corridors?",
+      "rationale": "Keep records secure, never discuss patients casually outside authorized care duties, and respect access rules.",
+      "choices": [
+        {
+          "text": "Folders lying open on public benches protect privacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality only applies to surgical theatres",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Curious questions from visitors justify sharing chart details",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient folders and electronic records contain sensitive personal, clinical, and social information — unauthorized viewing, corridor gossip, or careless handling violates ethics, trust, and law",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a core purpose of `filing, tracking, and retrieving` patient records systematically in a health records unit?",
+      "rationale": "Consistent filing order, out-guides/tracking logs, and prompt retrieval keep clinical workflows moving.",
+      "choices": [
+        {
+          "text": "Tearing out pages randomly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding folders where nobody can find them for 6 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ensuring authorized clinicians have complete, accurate records quickly when needed for consultations, admissions, follow-ups, audits, or medicolegal requests — without misfiling or loss",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring missing-folder tracking",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When recording clinical or administrative entries in registers or electronic systems during practicum, what practice supports `data quality`?",
+      "rationale": "Good data quality starts at the point of capture with care and accuracy.",
+      "choices": [
+        {
+          "text": "Writing illegible scribbles that nobody can read",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording entries legibly, accurately, and promptly using standardized terms/codes and checking completeness/consistency rather than guessing or leaving key fields blank carelessly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inventing missing ages or diagnoses to finish faster",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring obvious tally mismatches",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a practicum student respond to `preceptor or supervisor feedback` in the health records unit?",
+      "rationale": "Acting quickly on constructive feedback turns practicum into rapid skill mastery.",
+      "choices": [
+        {
+          "text": "Repeat the same error without checking why it happened",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Listen attentively, ask clarifying questions to understand exact standards or workflow rules, apply corrections immediately, and note key lessons in your practicum logbook",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore feedback because you already read a slide once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Argue back defensively when corrected on a filing or registration mistake",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is keeping a `structured practicum logbook and reflective portfolio` valuable?",
+      "rationale": "A well-kept portfolio provides concrete evidence of your practical growth and professionalism.",
+      "choices": [
+        {
+          "text": "Filling out fake dates on the final day is identical to ongoing reflection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Portfolios only need a cover page",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It documents daily/weekly tasks performed, competencies practiced, real workflow challenges and how they were handled, supervisor feedback, and personal growth over the placement",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reflecting on mistakes harms learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should a student do if they notice a `potential record mix-up, missing folder, or data discrepancy` during practicum?",
+      "rationale": "Prompt, transparent escalation protects patient safety and record integrity.",
+      "choices": [
+        {
+          "text": "Ignore the discrepancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alter entries secretly without authorization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Report it promptly to the records supervisor/preceptor following unit procedures so it can be investigated and resolved safely — never covering it up or altering records improperly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hide the missing folder behind a cabinet",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `respecting institutional rules, punctuality, and professional conduct` essential during a health records practicum?",
+      "rationale": "Reliability and courtesy make supervisors eager to teach and mentor you.",
+      "choices": [
+        {
+          "text": "Teamwork doesn't matter in records rooms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Showing up whenever you feel like it has zero effect on teamwork",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unit protocols are optional for students",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Health records units run on tight schedules and trust — punctuality, appropriate attire, teamwork, and following facility protocols reflect professionalism and build strong mentorship",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does `clinical coding / disease & procedure indexing` exposure during practicum connect clinical notes to health statistics?",
+      "rationale": "Accurate coding depends on clear, complete clinical documentation and careful code selection.",
+      "choices": [
+        {
+          "text": "Clinical documentation never affects coding accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coding is random guesswork with zero link to clinical notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Translating clear clinician documentation into standardized diagnostic/procedure codes enables accurate morbidity/mortality statistics, disease surveillance, and health-service planning",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Statistics never use coded records",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What characterizes a strong `end-of-practicum portfolio summary` for health records?",
+      "rationale": "A thoughtful portfolio shows genuine reflection, accountability, and readiness for higher-level work.",
+      "choices": [
+        {
+          "text": "Concise synthesis of units rotated through, core records/HIS skills practiced, key lessons on accuracy and confidentiality, honest self-assessment of areas for continued growth, and verified sign-off",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Claiming you already know everything",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Missing dates, unit names, or supervisor sign-off",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Generic filler text copied from another student",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-323": [
+    {
+      "text": "During a `Field Disease Control Practicum`, what is a primary purpose of `active case finding and contact tracing` during suspected or confirmed infectious disease events?",
+      "rationale": "Early detection and contact follow-up cut transmission chains while they are still manageable.",
+      "choices": [
+        {
+          "text": "Proactively identifying additional unrecognized cases in clinics or communities and tracing exposed contacts early so timely testing, isolation/care, or prophylaxis can interrupt further spread before more people fall sick",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring household and school/work contacts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Waiting passively at a desk for every case to walk in 3 weeks later",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publicly shaming exposed contacts in the village square",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When conducting `community or environmental field inspections` (e.g., water sources, sanitation/waste sites, breeding habitats, or food/market hygiene) during practicum, why is respectful engagement with residents and leaders essential?",
+      "rationale": "Collaborative field communication turns inspection findings into practical community action.",
+      "choices": [
+        {
+          "text": "Cooperation, accurate context, and lasting hygiene improvements come far more readily when teams explain why inspections matter, listen respectfully, and work with local leaders rather than acting combatively",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Local leaders never know local water/waste points",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Insulting residents improves sanitation habits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Respect is optional during field work",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must disease-control practicum students follow `infection prevention, biosafety, and personal safety` rules strictly during field visits?",
+      "rationale": "Protecting yourself and your teammates keeps field response safe and sustainable.",
+      "choices": [
+        {
+          "text": "Hand hygiene is useless after field visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Field settings can expose workers to infectious agents, contaminated water/waste, sharps/hazards, or uneven terrain/transport risks — proper PPE, hand hygiene, safe sample/waste handling, and buddy/team safety protect everyone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Infectious agents never exist outside hospital walls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wandering off alone in unfamiliar terrain is always safe",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When recording cases or field observations in a `line list or field register` during practicum, why is accuracy across `Person, Place, and Time` variables so important?",
+      "rationale": "Careful field recording turns raw observations into actionable epidemiological evidence.",
+      "choices": [
+        {
+          "text": "Person, place, and time are irrelevant in epidemiology",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guessing onset dates or village names makes outbreak maps sharper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Missing fields never distort counts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accurate age/sex, residence/community location, symptom onset date, exposure history, and lab/outcome status allow teams to spot clusters, incubation patterns, and transmission links reliably",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a practicum student handle `confidentiality and stigma` when interviewing households or tracking cases in a community?",
+      "rationale": "Confidentiality and empathy keep communities willing to share accurate information and seek care.",
+      "choices": [
+        {
+          "text": "Sharing field notes on personal social media",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating sick individuals as outcasts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Announcing positive cases over a megaphone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conduct interviews privately/respectfully, never disclose a person's illness or household status to neighbours or on social media, and use non-stigmatizing language that encourages trust and honest answers",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a `field practicum logbook` genuinely useful for learning and assessment?",
+      "rationale": "Consistent logbook entries capture concrete field learning that exams alone don't test.",
+      "choices": [
+        {
+          "text": "Recording dates, locations, field activities (surveillance checks, outreach, inspections, tracing, data review), key observations, challenges overcome, supervisor feedback, and lessons learned",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring supervisor feedback",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing one vague sentence per month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Faking entries on the last evening of placement",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `checking data completeness and consistency` before submitting field or facility surveillance summaries essential?",
+      "rationale": "A calm two-minute check before submission prevents preventable reporting errors.",
+      "choices": [
+        {
+          "text": "Errors in surveillance tallies never affect response",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-checking wastes time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Duplicates are always helpful",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arithmetic errors, blank required fields, duplicate entries, or mismatched dates can distort district surveillance and misdirect resources — quick cross-checking catches mistakes early",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When communicating `prevention messages` (such as safe water/sanitation, vaccination, vector control, or early care-seeking) during practicum outreach, what works best?",
+      "rationale": "Practical, respectful communication helps families adopt realistic protective habits.",
+      "choices": [
+        {
+          "text": "Clear, practical, culturally appropriate guidance in plain language tailored to what households can realistically do locally — paired with open questions and respectful dialogue",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mocking local practices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lecturing in dense technical jargon with zero room for questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving advice that ignores local water or cost realities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should a student do if uncertain about a `case definition, field protocol, or safety step` during practicum?",
+      "rationale": "Asking early prevents errors and shows sound professional judgment.",
+      "choices": [
+        {
+          "text": "Bluff confidently when unsure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perform unverified procedures alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask your field supervisor/preceptor promptly and check official guidelines before acting — rather than guessing or improvising high-risk steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore standard protocols",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What characterizes a strong `end-of-practicum field report` in disease control?",
+      "rationale": "Clear, honest reporting reflects real field engagement and readiness for practice.",
+      "choices": [
+        {
+          "text": "Overclaiming conclusions beyond field observations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Missing dates, locations, or verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear summary of field activities and sites, accurate observations/data takeaways, honest reflection on challenges and growth, practical recommendations grounded in field reality, and verified sign-off",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Generic filler copied from a past report",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-324": [
+    {
+      "text": "During a `Clinical & Community Nutrition Practicum`, why is combining `nutritional history, physical/anthropometric assessment, and clinical context` better than relying on a single number or lab value alone?",
+      "rationale": "Holistic assessment ensures nutrition advice fits both the patient's physiology and real life.",
+      "choices": [
+        {
+          "text": "Clinical context never affects diet planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Illness, fluid shifts, appetite changes, household food access, and feeding practices all shape nutrition — looking at the whole picture prevents misinterpretation and guides safer, realistic care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "One single number captures every aspect of nutrition perfectly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Appetite and home food access don't matter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When counselling a patient or caregiver on `practical diet or feeding adjustments` during practicum, why must recommendations respect `local foods, affordability, and cultural feasibility`?",
+      "rationale": "Effective nutrition counselling meets families where they are with realistic options.",
+      "choices": [
+        {
+          "text": "Families can magically buy rare imported foods on any budget",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Culturally incompatible advice always succeeds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cost and food availability never affect adherence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribing expensive or unavailable foods that a family cannot afford or prepare locally leads to non-adherence — practical guidance using accessible local foods is far more realistic and sustainable",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In `community nutrition screening and outreach` (such as child growth/MUAC checks or maternal/adolescent nutrition education), what is vital when a child shows signs of acute malnutrition or illness?",
+      "rationale": "Timely referral links community screening directly to life-saving care.",
+      "choices": [
+        {
+          "text": "Telling a caregiver with a very sick/malnourished child to 'just wait 6 months and see'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measuring carelessly without checking oedema or danger signs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Follow established screening/referral protocols promptly so the child gets proper clinical evaluation and treatment — never ignoring danger signs or nutritional oedema",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forgetting referral pathways",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must practicum students maintain `confidentiality and respectful, non-judgmental communication` during nutrition counselling and home/community visits?",
+      "rationale": "Warmth and respect help caregivers share honest challenges and ask for help.",
+      "choices": [
+        {
+          "text": "Food insecurity, child malnutrition, or chronic illness can feel sensitive or shameful for families — respectful, private, non-blaming counselling builds trust and open communication",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Judgmental lectures help families change",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shaming caregivers over a malnourished child improves outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality only matters in private offices",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a nutrition practicum student use a `logbook and reflective journal`?",
+      "rationale": "Reflective documentation turns rotation experiences into lasting competence.",
+      "choices": [
+        {
+          "text": "Hiding learning gaps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing one vague line per week with zero reflection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documenting clinical/community cases seen, assessments/counselling practiced, challenges faced, preceptor feedback, and lessons on communication and clinical reasoning",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Filling out fake entries at the end of rotation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `checking accuracy and units` (e.g., kg vs. g, cm vs. m, age in months) critical during anthropometric assessment and documentation?",
+      "rationale": "Careful measurement and clear units prevent costly clinical and data errors.",
+      "choices": [
+        {
+          "text": "Age in months is identical to age in years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scales and tapes never need careful reading",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Units don't matter as long as you write a number",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Swapping units or misreading scales/stadiometers/MUAC tapes can misclassify nutritional status and produce wrong care or surveillance numbers",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When working with `multidisciplinary clinical or community health teams` during practicum, why does clear communication matter?",
+      "rationale": "Aligned communication across team members gives patients clear, consistent support.",
+      "choices": [
+        {
+          "text": "Conflicting instructions help patients recover faster",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nutritionists never speak with nurses, doctors, or community workers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coordinating diet plans, medical/nursing care, pharmacy/supplements, and community follow-up keeps patient care cohesive and avoids conflicting advice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Team communication is optional",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should a student do when faced with a `complex clinical nutrition case or unfamiliar condition` on practicum?",
+      "rationale": "Safe practice relies on sound evidence, clear scope, and timely supervision.",
+      "choices": [
+        {
+          "text": "Ignore preceptor advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Act independently beyond student scope",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guess an extreme diet without checking guidelines or supervision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Consult your preceptor/supervisor, review evidence-based nutrition guidelines carefully, and stay within your student scope rather than improvising unsafe regimens",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can a student check whether a `nutrition education session` in a clinic or community was understood?",
+      "rationale": "Gentle check-back reveals unclear points right away so you can explain more simply.",
+      "choices": [
+        {
+          "text": "Speak too fast to leave room for questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore participant feedback",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assume everyone understood every detail without asking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask open, friendly check-back questions (e.g., 'How might you try this at home this week?') and invite questions rather than assuming silence means full understanding",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes a strong `end-of-practicum nutrition portfolio summary`?",
+      "rationale": "A thoughtful portfolio documents real clinical and community growth honestly.",
+      "choices": [
+        {
+          "text": "Missing dates, settings, or supervisor sign-off",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear summary of clinical and community experiences, key skills practiced, honest reflections on growth and remaining learning needs, practical takeaways, and verified preceptor sign-off",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Claiming zero lessons learned",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Generic filler copied from another student",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-421": [
+    {
+      "text": "Why do `food laws, food safety regulations, and ethical standards` exist in public health and nutrition?",
+      "rationale": "Sound food regulation and ethical practice safeguard public health across the food chain.",
+      "choices": [
+        {
+          "text": "To make fresh vegetables illegal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To protect consumers from unsafe, contaminated, adulterated, or misleading foods, promote fair/honest market practices, support informed choices, and hold producers/handlers accountable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ethics rules never apply to food businesses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because foodborne illness never harms people",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `food adulteration` mean in food law and quality control?",
+      "rationale": "Adulteration harms both consumer health and honest food producers.",
+      "choices": [
+        {
+          "text": "Illegally or improperly substituting, diluting, adding undeclared/harmful substances to, or lowering the quality/authenticity of food — risking toxicity, nutritional fraud, or deceptive claims",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Storing food at safe temperatures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Labeling ingredients clearly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Washing hands before cooking",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must `food labels and nutrition/health claims` be truthful, clear, and non-misleading?",
+      "rationale": "Honest labelling empowers informed choices and guards against deceptive marketing.",
+      "choices": [
+        {
+          "text": "Expiry/best-before dates never matter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allergen information is useless",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fake health cures printed on snacks protect consumers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Consumers, caregivers, and clinicians rely on accurate ingredient lists, allergen/date markings, and honest nutrition claims to make safe, informed choices — false or exaggerated claims can mislead vulnerable buyers or delay proper care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the context of Ghanaian health/regulatory governance (such as `FDA` food safety oversight and ethical/regulatory principles under `Act 857` / health governance), why must regulatory officers act with `integrity and impartiality`?",
+      "rationale": "Fair, consistent enforcement protects consumers and upholds institutional credibility.",
+      "choices": [
+        {
+          "text": "Taking a bribe makes contaminated food safe to eat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Impartiality slows down honest inspections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bribery, favouritism, or ignoring safety violations during inspections or licensing can allow unsafe or substandard food onto the market and erode public trust in regulatory institutions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Integrity only applies to accountants",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `hygiene, temperature control, and cross-contamination prevention` across food handling, processing, and storage critical?",
+      "rationale": "Clean hands/surfaces, safe temperatures, separating raw from ready-to-eat foods, and safe water protect food safety.",
+      "choices": [
+        {
+          "text": "Food hygiene only matters in 5-star hotels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Raw poultry and ready-to-eat salads should always share the same unwashed knife and board",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pathogens, toxins, and spoilage organisms multiply rapidly when foods sit in unsafe temperatures or contact contaminated surfaces/raw foods/hands — causing foodborne illness and waste",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Temperature control has zero effect on bacteria",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `traceability / recall readiness` mean in food safety and regulation?",
+      "rationale": "Rapid traceability limits outbreak size and consumer exposure when problems arise.",
+      "choices": [
+        {
+          "text": "Being able to track where food ingredients and finished batches came from and where they were distributed so unsafe, contaminated, or mislabelled products can be located and removed quickly if a hazard emerges",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving unsafe food on shelves during a recall",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Losing all batch records as soon as food leaves a factory",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Never keeping supplier or batch logs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is supporting `small-scale food processors and vendors` with practical hygiene training and clear guidance helpful alongside enforcement?",
+      "rationale": "Combining clear standards, practical education, and fair enforcement builds safer food systems.",
+      "choices": [
+        {
+          "text": "Practical guidance has zero value",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Punitive fines alone always teach proper food hygiene",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Many local foods are produced and sold by small/informal vendors — pairing clear standards and practical coaching with fair enforcement helps safer local foods thrive without needlessly destroying livelihoods",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Small vendors never sell food to families",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is an `ethical conflict of interest` for a nutritionist or food regulator?",
+      "rationale": "Disclosing and avoiding conflicts of interest keeps public health and consumer safety first.",
+      "choices": [
+        {
+          "text": "Documenting findings accurately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing personal financial ties, gifts, or undisclosed commercial interests to bias food safety assessments, nutrition advice, procurement, or regulatory decisions away from public interest",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Asking questions during an inspection briefing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reading food safety regulations carefully",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must `vulnerable groups` (such as infants/young children, pregnant women, older adults, and immunocompromised individuals) receive special attention in food safety and nutrition regulation?",
+      "rationale": "Protecting high-risk groups is a core priority of public health nutrition and food regulation.",
+      "choices": [
+        {
+          "text": "Infants have stronger immune systems than adults at day one",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They face higher risk of severe complications from foodborne pathogens, contaminants, or misleading infant/therapeutic nutrition claims — requiring strict safety standards and clear guidance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Foodborne illness never affects pregnant women",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vulnerable groups never eat food",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What role does `consumer education` play alongside food law and inspection?",
+      "rationale": "Informed consumers and strong regulatory enforcement reinforce each other.",
+      "choices": [
+        {
+          "text": "Informed consumers make worse safety choices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Education replaces all food inspections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Consumers never handle or store food at home",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Helping consumers read labels critically, practice safe home food handling/storage, spot suspicious claims, and report unsafe products — turning legal rules into everyday protection",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-324": [
+    {
+      "text": "During a `Clinical Laboratory Rotation Portfolio` placement, why is rotating across multiple bench sections (such as haematology, clinical chemistry, microbiology, serology/blood bank, or histopathology as scheduled) valuable?",
+      "rationale": "Cross-bench exposure helps you see the whole diagnostic workflow from sample receipt to final report.",
+      "choices": [
+        {
+          "text": "It builds broad appreciation of how different laboratory disciplines work together, connects test results to patient care, and exposes you to varied workflows, instruments, and quality checks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rotation variety has zero learning value",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory sections never share specimen or patient context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Standing in one corner watching one machine for 12 weeks teaches every lab principle",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must laboratory practicum students follow `pre-analytical rules` (patient/specimen ID verification, proper tube/container selection, collection order/volume, and prompt transport) strictly?",
+      "rationale": "Getting the sample right upfront is essential for accurate downstream testing.",
+      "choices": [
+        {
+          "text": "Most laboratory errors originate in the pre-analytical phase — mislabelling, wrong tube/anticoagulant, haemolysis/clotting, or delayed transport can ruin an otherwise accurate analyzer run",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pre-analytical mistakes never affect test results",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking specimen labels twice is a waste of time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Any tube works for every blood test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `biosafety and infection control` (PPE, hand hygiene, safe sharps disposal, splash/aerosol care, proper biohazard waste segregation) non-negotiable from day one on lab rotation?",
+      "rationale": "Safe habits practiced every single shift keep everyone out of harm's way.",
+      "choices": [
+        {
+          "text": "Gloves replace handwashing completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharps bins can be overfilled past the line",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinical specimens can carry infectious bloodborne or respiratory pathogens alongside chemical/sharps hazards — consistent precautions protect you, colleagues, cleaners, and the environment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lab students are immune to all pathogens automatically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a laboratory practicum student respond if they make a `procedural or labelling error` (or notice an out-of-range control/unusual result) on the bench?",
+      "rationale": "Honesty and immediate escalation protect patients and build trustworthy laboratory habits.",
+      "choices": [
+        {
+          "text": "Write down fake QC numbers to make the sheet look neat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Argue with the supervisor when corrected",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hide the error quietly and hope nobody notices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Report it immediately and honestly to the bench supervisor/mentor so it can be investigated and corrected before a wrong result reaches a patient's chart — never hiding mistakes or faking QC",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a `clinical laboratory rotation logbook and portfolio` genuinely useful?",
+      "rationale": "Structured reflection helps you track real technical growth and identify areas to practice more.",
+      "choices": [
+        {
+          "text": "Writing one vague line per week with zero reflection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving logbooks incomplete",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording dates, bench sections, tests/procedures observed or performed under supervision, QC/troubleshooting insights, mentor feedback, and personal reflection on skills and learning goals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Filling out fake dates at the very end of rotation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `patient confidentiality` important even when laboratory staff rarely see patients face-to-face?",
+      "rationale": "Protect patient privacy across benches, printed sheets, phone calls, and digital screens.",
+      "choices": [
+        {
+          "text": "Privacy rules never apply to specimen logs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lab results are public entertainment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory reports and LIS/register entries contain sensitive diagnostic, infectious, genetic, or clinical details — sharing test results casually or leaving screens/sheets exposed breaches patient privacy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality only matters when speaking directly to a patient",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should a student do when asked to perform an `unfamiliar assay or operate equipment` they haven't been trained on yet?",
+      "rationale": "Following SOPs and working under proper supervision protects both equipment and patient safety.",
+      "choices": [
+        {
+          "text": "Ignore SOPs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Press random buttons until something beeps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask your bench supervisor/preceptor for instruction and direct supervision first — never guess settings or run unfamiliar instruments unsupervised",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pretend you already know how to run the analyzer",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does `observing quality control (`QC`)` during rotation help a student understand test reliability?",
+      "rationale": "Understanding QC builds critical judgment about when to trust or re-check a result.",
+      "choices": [
+        {
+          "text": "Seeing how control materials, target ranges/rules, calibration checks, and troubleshooting determine whether a run is acceptable shows how labs keep patient results dependable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patient results don't depend on QC",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "QC is just random numbers written for decoration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Controls never fail on real benches",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `respecting turnaround time (`TAT`) while maintaining accuracy` important in a clinical laboratory?",
+      "rationale": "Good workflow discipline delivers dependable results promptly without cutting safety corners.",
+      "choices": [
+        {
+          "text": "TAT never affects urgent patient care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinicians rely on timely, accurate results for urgent diagnosis and treatment — dawdling wastes precious clinical time, while rushing carelessly risks dangerous errors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Accuracy can be sacrificed whenever a ward is busy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rushing sloppy results is better than accuracy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What characterizes a strong `end-of-rotation laboratory portfolio summary`?",
+      "rationale": "A clear, honest portfolio reflects genuine hands-on learning and readiness for advanced study.",
+      "choices": [
+        {
+          "text": "Missing dates, bench names, or sign-off",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Claiming zero learning across the rotation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear overview of benches rotated through, technical and quality lessons learned, honest reflection on strengths and skills needing further practice, and verified supervisor sign-off",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Generic filler copied from another student",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-413": [
+    {
+      "text": "In `Laboratory Management, Audits & Accreditation`, what is the core purpose of a `Quality Management System` (`QMS`) in a medical laboratory?",
+      "rationale": "A living `QMS` embeds quality into daily routines across the entire testing cycle.",
+      "choices": [
+        {
+          "text": "Testing only one random sample per year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coordinating policies, processes, resources, documentation, quality control, equipment/inventory management, and continuous improvement systematically so every test result is accurate, reliable, timely, and safe",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing technical skill with paperwork alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Creating thick binders that sit untouched on a shelf while bench quality is ignored",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do `Internal Audits` differ from `External Audits / Accreditation Assessments` (such as against `ISO 15189` or national quality standards)?",
+      "rationale": "Regular internal audits prepare a lab smoothly and catch gaps long before external assessors arrive.",
+      "choices": [
+        {
+          "text": "Both mean never checking procedures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Internal audits are done by aliens; external audits are imaginary",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accreditation means zero ongoing improvement is needed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`Internal audits` are planned self-checks conducted by trained staff within the lab/organization to verify compliance and spot gaps early; `external/accreditation audits` are independent evaluations by external assessors/bodies against formal standards to verify competence and grant/maintain accreditation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `CAPA` (`Corrective and Preventive Action`) require when a nonconformity, error, or audit finding is identified?",
+      "rationale": "Root-cause analysis plus verified follow-up makes `CAPA` genuinely effective rather than cosmetic.",
+      "choices": [
+        {
+          "text": "Closing the audit report without checking whether the fix actually worked",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming the nearest junior clerk and changing nothing in the workflow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Investigating to find the true `root cause` (not just a superficial symptom), taking `corrective action` to fix the current issue, and implementing `preventive action` / follow-up verification to stop recurrence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding nonconformities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `Standard Operating Procedure` (`SOP`) version control and accessibility at the bench essential?",
+      "rationale": "Current, clear, well-reviewed SOPs support consistent execution and audit readiness.",
+      "choices": [
+        {
+          "text": "Procedures never change over years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Outdated SOPs can contain old cutoffs, old reagents, or superseded steps — keeping current approved SOPs accessible where work happens (and archiving obsolete versions clearly) ensures consistent practice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "SOPs should be locked in a basement safe away from the bench",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping 6 conflicting old versions taped to different walls improves consistency",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must laboratory managers track `reagent/supply inventory, expiration dates, cold-chain storage, and lot-to-lot verification`?",
+      "rationale": "FIFO/FEFO stock rotation, temperature monitoring, and lot verification safeguard continuity and accuracy.",
+      "choices": [
+        {
+          "text": "Expired reagents, broken cold-chain temperatures, or unverified new lots can silently degrade assay performance and cause false results or stockouts that halt patient testing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Expired kits always perform better than fresh ones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stockouts never disrupt lab testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fridge temperatures don't affect diagnostic reagents",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does `Turnaround Time` (`TAT`) measure in clinical laboratory management, and why is analyzing its components (`order-to-collection`, `transport/receipt`, `analytical`, `verification/reporting`) useful?",
+      "rationale": "Targeted workflow fixes where bottlenecks actually sit improve `TAT` far better than vague pressure.",
+      "choices": [
+        {
+          "text": "Delays only ever happen inside the analyzer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`TAT` measures how fast a technician walks across the parking lot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "TAT is irrelevant in emergency medicine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`TAT` tracks elapsed time from test order/collection to verified result availability — breaking it down by stage pinpoints where delays actually happen (e.g., slow transport or result sign-off vs. analyzer runtime)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `equipment maintenance, calibration, and competency assessment` central to laboratory management and accreditation?",
+      "rationale": "Reliable equipment and competent personnel are twin pillars of diagnostic quality.",
+      "choices": [
+        {
+          "text": "Unmaintained/uncalibrated instruments and unverified staff competence undermine result accuracy and safety — scheduled preventive maintenance, calibration checks, and documented competency records keep performance reliable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Staff competency never needs checking after day one",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maintenance logs are optional",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Instruments never drift or wear out",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the value of `External Quality Assessment` (`EQA` / proficiency testing) alongside internal daily QC?",
+      "rationale": "External benchmarking gives an objective check on accuracy and comparability across laboratories.",
+      "choices": [
+        {
+          "text": "`EQA` replaces daily internal QC completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`EQA` compares your lab's results on unknown challenge samples against peer laboratories using an external provider — revealing systematic bias or calibration drift that internal QC alone might miss",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Scoring poorly on an EQA sample means never investigating why",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "EQA is only for fun trivia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a laboratory manager foster a `just / learning quality culture` when reporting incidents or near-misses?",
+      "rationale": "Transparency around near-misses and errors lets teams fix weak processes before patients are harmed.",
+      "choices": [
+        {
+          "text": "Pretend errors never happen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Punish anyone who ever reports a near-miss so staff hide mistakes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore near-misses until a major patient harm occurs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encourage prompt, honest reporting of errors and near-misses without fear of unfair retaliation when acting in good faith, analyze system/process causes objectively, and fix underlying vulnerabilities — while still addressing reckless misconduct appropriately",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is `leadership commitment and staff engagement` critical for sustaining laboratory quality and accreditation?",
+      "rationale": "Shared ownership and leadership backing turn quality standards into lasting daily practice.",
+      "choices": [
+        {
+          "text": "Quality is a one-week event before an inspection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accreditation and quality cannot be sustained by a quality manager working alone — leaders must allocate resources and support, while bench staff must understand and own daily quality practices",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "One person can run an entire quality system without team buy-in",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leadership support has zero effect on resources or morale",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
