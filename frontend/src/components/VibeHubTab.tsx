@@ -1170,7 +1170,7 @@ export default function VibeHubTab({
             className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+              <h3 className="text-sm font-extrabold text-slate-900">
                 Share a Campus Gist or Confession
               </h3>
               <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
@@ -1473,7 +1473,7 @@ export default function VibeHubTab({
       {section === "roster" && (
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm sm:text-base font-extrabold text-slate-900">Weekly Schedule &amp; Allowance</h3>
+            <h3 className="text-sm font-extrabold text-slate-900">Weekly Schedule &amp; Allowance</h3>
             <span className="text-[11px] font-semibold text-slate-500">Tap day to cycle</span>
           </div>
           <div className="grid grid-cols-7 gap-1 text-center">

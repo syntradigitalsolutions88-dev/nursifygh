@@ -786,7 +786,7 @@ export default function DashboardPage() {
                                 <span className="inline-flex items-center rounded-full bg-teal-700 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
                                     {getRegulatoryCouncilCode(user.program)} Lab • Works Offline
                                 </span>
-                                <p className="text-sm sm:text-base font-extrabold text-slate-900 mt-1">
+                                <p className="text-sm font-bold text-slate-900 mt-1">
                                     {getProgramShortCode(user.program)} Calculators, Reference Atlas &amp; Viva Timer
                                 </p>
                                 <p className="text-xs text-slate-600 mt-0.5">
@@ -1526,7 +1526,7 @@ export default function DashboardPage() {
                                     <h3 className="text-base font-extrabold text-slate-900">
                                         Allied Health Revision &amp; Offline Tools
                                     </h3>
-                                    <p className="text-xs sm:text-sm text-slate-600">
+                                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                                         Audio walk sessions focus on clinical ward rounds, while your {getProgramShortCode(user.program)} calculators, reference atlas, study audio, and practicum logbook are ready right below.
                                     </p>
                                 </div>
