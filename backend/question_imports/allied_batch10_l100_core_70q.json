@@ -1,0 +1,1836 @@
+{
+  "HIM-122": [
+    {
+      "text": "Why should a district hospital replace a shared Excel patient register with a relational database management system (e.g., PostgreSQL or SQL Server)?",
+      "rationale": "While spreadsheets suit quick ad-hoc analysis, clinical registries require transactional safety, unique keys, strict permissions, and reliable multi-user concurrency.",
+      "choices": [
+        {
+          "text": "Spreadsheets cannot store text strings longer than 10 letters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Databases eliminate the need for electricity or backups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relational databases enforce referential integrity, safe concurrent multi-user edits, role-based access control, audit logs, and minimize duplicate patient records",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Spreadsheets only run on Apple computers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a relational health-records schema, how does a PRIMARY KEY differ from a FOREIGN KEY?",
+      "rationale": "For example, `patient_id` is the Primary Key in `Patients` and a Foreign Key inside `Visits` — preventing orphan visits tied to non-existent patients.",
+      "choices": [
+        {
+          "text": "A Primary Key uniquely identifies each row in its own table (non-NULL); a Foreign Key references a Primary Key in another table to enforce valid relational links",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A Primary Key stores only passwords; a Foreign Key stores only images",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Foreign Keys must always be unique inside child visit tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both keys are optional free-text comment fields",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A clerk enters 'Malaria, Typhoid, Hypertension' inside a single `Diagnoses` cell of one table row. Which database normalization rule does this violate?",
+      "rationale": "Splitting multi-valued diagnoses into a separate child table (`VisitDiagnoses`) makes ICD coding, counting, and SQL filtering accurate and fast.",
+      "choices": [
+        {
+          "text": "Third Normal Form (3NF) exclusively",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Referential deletion cascade",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ACID Isolation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "First Normal Form (1NF) — each cell must hold a single atomic value with no repeating groups",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A hospital `Visits` table stores `Visit_ID`, `Patient_ID`, `Facility_Code`, and `Facility_District` (where district depends solely on `Facility_Code`, not directly on `Visit_ID`). Removing that transitive dependency satisfies which normal form?",
+      "rationale": "Moving `Facility_Code` + `Facility_District` to a `Facilities` lookup table prevents update anomalies if a district boundary or facility name changes.",
+      "choices": [
+        {
+          "text": "Unnormalized Form (0NF)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Third Normal Form (3NF)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Binary Indexing Form",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flat-File Archive Form",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In SQL reporting, what is the operational difference between the `WHERE` clause and the `HAVING` clause?",
+      "rationale": "Use `WHERE visit_date >= '2026-01-01'` first to shrink rows, then `GROUP BY diagnosis` and `HAVING COUNT(*) >= 10` to return high-volume diagnoses.",
+      "choices": [
+        {
+          "text": "`WHERE` filters individual rows BEFORE grouping; `HAVING` filters grouped aggregate results (e.g., `COUNT(*) > 50`) AFTER `GROUP BY`",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "`HAVING` replaces `SELECT` completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`WHERE` works exclusively with dates while `HAVING` handles text",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They produce identical results in every query",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A Health Information Officer wants a report listing ALL registered pregnant clients in a clinic — INCLUDING those who have attended ZERO ANC visits so far — alongside any visit dates. Which SQL join should be used?",
+      "rationale": "An `INNER JOIN` silently hides defaulters with zero visits; `LEFT JOIN` keeps every client and returns `NULL` for missing visit columns so outreach teams can follow up.",
+      "choices": [
+        {
+          "text": "`CROSS JOIN`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`INNER JOIN`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`LEFT JOIN` (with `Clients` on the left and `ANC_Visits` on the right)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "`RIGHT JOIN` dropping unmatched clients",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which SQL command permanently removes the entire table structure, schema definition, indexes, AND all stored records?",
+      "rationale": "`DELETE` removes selected rows conditionally (can roll back inside a transaction), `TRUNCATE` empties all rows fast while keeping the table schema, and `DROP` destroys the table object itself.",
+      "choices": [
+        {
+          "text": "`DELETE FROM patients WHERE id = 5;`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`UPDATE patients SET status = 'inactive';`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`SELECT * FROM patients;`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "`DROP TABLE patients;`",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an NHIS claims posting, power fails halfway between debiting a hospital balance and inserting the claim payment receipt. Which ACID database property ensures EITHER both steps succeed OR neither takes effect?",
+      "rationale": "Atomicity guarantees all-or-nothing transactions (automatic rollback on interruption), preventing half-written financial or clinical records.",
+      "choices": [
+        {
+          "text": "Compression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Atomicity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Portability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Formatting",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the PRIMARY defence against SQL Injection attacks in web-based health apps (e.g., Django ORM, login forms, search boxes)?",
+      "rationale": "Never concatenate raw user text straight into SQL strings (`'... WHERE name = ' + user_input`); bound parameters neutralize inputs like `' OR 1=1 --`.",
+      "choices": [
+        {
+          "text": "Hiding the browser scrollbar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Typing table names strictly in lowercase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using parameterized queries / prepared statements (or ORM bindings) so user input is treated strictly as data, never executable SQL code",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing the monitor brightness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines the standard `3-2-1` backup rule protecting hospital EHR and DHIMS2 exports against hardware failure, fire, theft, or ransomware?",
+      "rationale": "Always test restore drills periodically — an untested backup sitting next to a flooded or stolen server offers zero disaster recovery.",
+      "choices": [
+        {
+          "text": "Keep 3 total copies of data, on 2 different storage media/devices, with at least 1 copy stored off-site (or immutable/air-gapped)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Back up once every 3 years using 2 USB sticks taped to 1 server",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Save 3 identical copies inside the exact same laptop folder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delete old records after 3 hours, 2 minutes, and 1 second",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-121": [
+    {
+      "text": "Under Ghana's Public Health Act, 2012 (Act 851, Part 5 on Environmental Sanitation), which core responsibilities are legally regulated?",
+      "rationale": "Act 851 consolidated older colonial sanitation laws (Infectious Diseases, Mosquitoes, Quarantine Acts) and empowers Environmental Health Officers and District Assemblies to inspect and enforce sanitary standards.",
+      "choices": [
+        {
+          "text": "Solely airline ticket pricing and maritime oil drilling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Safe food vending and hygiene, nuisance abatement, slaughterhouses, waste disposal, and prohibition of insanitary practices contaminating water or endangering public health",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Private software licensing across universities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "International bank interest rates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Per WHO Guidelines for Drinking-water Quality (4th ed., incorporating 1st-3rd addenda, June 2026) and Ghana Standard DGS 175:2021, what is the permissible count of *Escherichia coli* (and total coliforms) in safe drinking water?",
+      "rationale": "Detection of even 1 *E. coli*/100 mL indicates recent faecal contamination and demands immediate sanitary inspection, source protection, and disinfection review.",
+      "choices": [
+        {
+          "text": "Up to 50 CFU/100 mL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Up to 10 CFU/100 mL in dry seasons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Up to 5 CFU/100 mL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Less than 1 count per 100 mL (absent in any 100 mL sample)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "For effective chlorination disinfection of drinking water (per Ghana Standard DGS 175:2021 / WHO guidance), what free residual chlorine target should be achieved after at least 30 minutes contact time at pH < 8.0?",
+      "rationale": "High pH (>=8.0) weakens chlorine's killing form (hypochlorous acid shifts to weaker hypochlorite ion), while excess chlorine drives taste/odour rejection.",
+      "choices": [
+        {
+          "text": "At least 0.5 mg/L after 30 minutes contact time (with a distribution residual maintained at least >=0.2 mg/L)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "0.00 mg/L strictly before serving",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "50 mg/L at household taps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5.0 mg/L regardless of contact time",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which order accurately represents the conventional municipal surface-water treatment sequence?",
+      "rationale": "Physical clarification steps remove suspended silt, organic matter, and parasite cysts (*Cryptosporidium*!) first so final chlorination kills remaining bacteria and viruses efficiently.",
+      "choices": [
+        {
+          "text": "Disinfection -> Screening -> Storage -> Coagulation -> Filtration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sedimentation -> Chlorination -> Boiling -> Screening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screening -> Coagulation/Flocculation -> Sedimentation -> Filtration -> Disinfection -> Safe Storage/Distribution",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Filtration -> Raw distribution -> Coagulation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must water turbidity be lowered (target <=5 NTU per DGS 175:2021; ideally <1 NTU prior to disinfection) BEFORE adding chlorine?",
+      "rationale": "In turbid emergency floodwater, allow settling, decant, or filter through clean cloth/sand/ceramic (or use alum coagulant) before point-of-use chlorination.",
+      "choices": [
+        {
+          "text": "Clear water freezes faster in Ghana",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Suspended particles physically shield pathogens from chlorine contact AND consume free chlorine demand, crippling disinfection efficacy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Turbidity turns chlorine straight into pure sugar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chlorine refuses to dissolve unless water is boiling",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the classic F-diagram of faecal-oral disease transmission, how do PRIMARY barriers differ from SECONDARY barriers?",
+      "rationale": "Cutting transmission early at the toilet and handwashing sink blocks multiple downstream pathways (Fluids, Fields, Flies, Fingers, Food) simultaneously.",
+      "choices": [
+        {
+          "text": "Primary barriers treat severe cholera with IV fluids; secondary barriers build hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both barriers mean digging deeper rivers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary barriers apply solely to animals; secondary barriers apply to humans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary barriers (safe toilets, handwashing with soap after defecation) stop faeces from entering the environment; secondary barriers (water treatment, covering food) block ingestion after contamination",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A rural Ghanaian community plans to dig a new VIP latrine near a shallow hand-dug drinking well. Where should the latrine be sited?",
+      "rationale": "Hydrogeology drives safety: steep sandy/fractured soils require even greater setbacks than dense clay soils to prevent faecal plume migration into drinking water.",
+      "choices": [
+        {
+          "text": "Directly uphill 3 metres from the well mouth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inside the well apron wall for short walking distance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DOWNHILL (downgradient) from the well, separated horizontally (typically >=15-30 m depending on soil permeability and groundwater flow), with pit base well above the wet-season water table",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Direction and slope never affect groundwater",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the standard solid-waste management hierarchy, which sequence runs from MOST preferred to LEAST preferred option?",
+      "rationale": "Preventing waste generation at source cuts collection costs, urban flood drainage blockages, and vector/rodent harbourage.",
+      "choices": [
+        {
+          "text": "Prevent/Reduce -> Reuse -> Recycle -> Recover (energy/compost) -> Safe Disposal/Landfill",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Open burning -> Dumping in drains -> Recycling -> Reduction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Landfill -> Dumping near rivers -> Reuse -> Prevention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Incineration without controls -> Reduce -> Compost",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the core strategy of Community-Led Total Sanitation (CLTS) in rural Ghana?",
+      "rationale": "CLTS targets behaviour change across the whole village simultaneously — because even a few households practicing open defecation leave everyone vulnerable to diarrhoeal outbreaks.",
+      "choices": [
+        {
+          "text": "Paying every household cash bonuses before they build a toilet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Facilitating collective community awareness/disgust around open defecation so communities ignite local pride, build low-cost latrines with local materials, and sustain Open Defecation Free (ODF) status",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sending police trucks weekly to issue fines without dialogue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing pit latrines with chemical sprayers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do public health laboratories monitor *E. coli* rather than testing every borehole directly for 40+ individual enteric viruses and protozoa?",
+      "rationale": "Absence of *E. coli* confirms low bacterial faecal risk, though remember chlorine-resistant protozoan oocysts (*Cryptosporidium*) also require physical filtration and sanitary source protection.",
+      "choices": [
+        {
+          "text": "*E. coli* is the only microbe capable of causing diarrhoea",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Viruses cannot survive inside water pipes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "*E. coli* multiplies rapidly inside pure distilled water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "*E. coli* occurs abundantly in human/animal faeces and is far cheaper, faster, and more practical to detect as a reliable indicator of faecal contamination risk",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-121": [
+    {
+      "text": "In the Health Belief Model (HBM), how does PERCEIVED SUSCEPTIBILITY differ from PERCEIVED SEVERITY?",
+      "rationale": "Together, susceptibility and severity create perceived threat — but people still act poorly unless perceived benefits outweigh barriers and self-efficacy is strong.",
+      "choices": [
+        {
+          "text": "Both measure pharmacy drug prices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Susceptibility means trusting a nurse; Severity means fearing needles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Susceptibility describes vaccine side effects only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Susceptibility is a person's belief about their personal likelihood of getting a condition; Severity is their belief about how serious the consequences would be if they got it",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A district nurse sends automated SMS reminders before childhood Pentavalent vaccination due dates, AND coaches mothers step-by-step on holding their infants calmly during immunization. Which two HBM constructs do these target?",
+      "rationale": "External cues prompt action right when readiness peaks, while confidence-building skills eliminate perceived barriers that keep parents away.",
+      "choices": [
+        {
+          "text": "Social exclusion and fatalism",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cue to action (SMS reminder) and Self-efficacy (confidence to act successfully)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fear appeals and cognitive avoidance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Punishment and financial penalty",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Albert Bandura's Social Cognitive Theory (SCT), what does 'Reciprocal Determinism' mean?",
+      "rationale": "Observational learning (role modelling), outcome expectations, and self-efficacy sit inside this dynamic loop — showing why pairing peer role models with supportive environments works.",
+      "choices": [
+        {
+          "text": "Genetics alone lock human behaviour permanently at birth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Government laws unilaterally erase all social habits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Personal factors (beliefs/skills), Behaviour, and the social/physical Environment continuously influence one another bidirectionally",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "People copy behaviours exclusively from textbooks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which three constructs directly predict Behavioural Intention inside Icek Ajzen's Theory of Planned Behaviour (TPB)?",
+      "rationale": "TPB added Perceived Behavioural Control to the earlier Theory of Reasoned Action to handle behaviours not completely under voluntary willpower (e.g., condom negotiation or healthy eating on tight budgets).",
+      "choices": [
+        {
+          "text": "Attitude toward the behaviour, Subjective norms, and Perceived behavioural control",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Income, blood pressure, and age",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fear, shame, and hospital distance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Literacy, television ownership, and BMI",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Susan Michie's COM-B behaviour-change framework, what three essential conditions must align for a target health behaviour to occur?",
+      "rationale": "Before shouting 'just educate them!', diagnose whether the real barrier is missing skill (Capability), lack of clean water/social support (Opportunity), or competing habits/beliefs (Motivation).",
+      "choices": [
+        {
+          "text": "Cost, Organization, and Marketing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coercion, Observation, and Media",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinics, Oxygen, and Medicines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capability (physical/psychological), Opportunity (physical/social), and Motivation (reflective/automatic)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Applying the Socio-Ecological Model to prevent adolescent pregnancy in a municipality means acting across which set of levels simultaneously?",
+      "rationale": "Multi-level strategies outperform single-level brochures because individual choices sit embedded inside households, peer groups, clinics, and laws.",
+      "choices": [
+        {
+          "text": "Individual knowledge/skills, Interpersonal/family/peer ties, Community/school norms, Institutional health services, and National/local Public Policy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delivering a single poster strictly to one headmaster's locked drawer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming individual teenagers solely while ignoring poverty, access, and norms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Running TV ads only after midnight",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A heavy smoker reads that smoking causes lung cancer and responds defensively, 'My uncle smoked two packs daily and lived to 92!' Which psychological concept explains this discomfort-reducing rationalization?",
+      "rationale": "When behaviour clashes with distressing health facts, people ease mental tension either by changing the behaviour OR by discounting the risk — empathetic non-judgmental counselling lowers defensiveness better than lecturing.",
+      "choices": [
+        {
+          "text": "Classical conditioning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cognitive dissonance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Learned helplessness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Placebo effect",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a DESCRIPTIVE social norm differ from an INJUNCTIVE social norm in youth health promotion?",
+      "rationale": "Correcting exaggerated misperceptions ('actually 75% of SHS students do NOT vape/drink!') leverages descriptive norms powerfully without accidentally normalizing harmful behaviour.",
+      "choices": [
+        {
+          "text": "Descriptive norms are written strictly in legal statutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Injunctive norms measure body weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Descriptive norms reflect perceived beliefs about what most peers actually DO; Injunctive norms reflect what peers APPROVE or disapprove of doing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both terms refer exclusively to parents",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When using the 'teach-back' method to bridge health-literacy gaps in a busy outpatient clinic, what should the health worker ask?",
+      "rationale": "Asking yes/no ('Do you understand?') almost always gets a polite 'yes' to save face — teach-back tests how clearly the provider communicated and catches dosing mistakes immediately.",
+      "choices": [
+        {
+          "text": "'To make sure I explained this clearly, can you show or tell me in your own words how you will take these tablets at home?'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "'Do you understand everything? Yes or no?'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'Did you fail secondary school science?'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'Read this 12-page English pamphlet tonight and call if confused.'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Placing bottled water and fresh fruit prominently at eye level at a school canteen checkout while leaving sodas on a lower rear shelf (still available!) illustrates which behavioural strategy?",
+      "rationale": "Nudges redesign defaults and micro-environments so the healthier choice becomes the easiest automatic choice without removing personal freedom.",
+      "choices": [
+        {
+          "text": "Criminal prohibition",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aversive shock therapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A behavioural 'nudge' (choice architecture)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tertiary surgical rehabilitation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-111": [
+    {
+      "text": "According to the Henderson-Hasselbalch equation (`pH = pKa + log10([A-]/[HA])`), when does a weak acid-conjugate base buffer resist pH changes MOST effectively?",
+      "rationale": "Equal concentrations of proton donor (`HA`) and acceptor (`A-`) neutralize added acid or base evenly — crucial for blood bicarbonate, phosphate, and intracellular protein buffers.",
+      "choices": [
+        {
+          "text": "When `pH ≈ pKa` (so `[A-] = [HA]`, effective roughly within ±1 pH unit of pKa)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "At pH 1.0 regardless of the acid's pKa",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "When zero conjugate base is present",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "When pH equals pKa + 6",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can DNA strands unzip reversibly during replication yet remain highly stable inside cells at body temperature?",
+      "rationale": "Hydrogen bonds also stabilize water networks, protein alpha-helices/beta-sheets, and enzyme-substrate recognition — balancing strength with biological reversibility.",
+      "choices": [
+        {
+          "text": "DNA holds bases together with indestructible metallic bonds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ionic sodium glue seals the double helix",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individual hydrogen bonds between complementary bases are weak non-covalent links, but thousands acting cooperatively plus base-stacking yield strong collective stability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "DNA contains zero chemical bonds between strands",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is SUCROSE classified as a NON-reducing sugar (giving a negative Benedict's test unless first hydrolyzed with acid), unlike glucose, maltose, and lactose?",
+      "rationale": "Any sugar with a free anomeric carbon can ring-open into an aldehyde/ketone reducing group — explaining why lactose and maltose test positive on Benedict's reagent.",
+      "choices": [
+        {
+          "text": "Sucrose contains no carbon atoms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "BOTH anomeric carbons (C1 of glucose and C2 of fructose) are locked together in the glycosidic bond, leaving no free hemiacetal/hemiketal group to reduce Cu2+",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sucrose evaporates during heating",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sucrose contains only amino acids",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Humans digest cooked yam/cassava STARCH efficiently into glucose, yet cannot extract glucose from dietary CELLULOSE (plant fibre) even though both are pure glucose polymers. Why?",
+      "rationale": "Cellulose stays intact as insoluble dietary fibre — promoting stool bulk, gut motility, and healthy colonic transit.",
+      "choices": [
+        {
+          "text": "Cellulose consists strictly of pure fatty acids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cellulose absorbs straight into the lungs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Human stomach acid turns cellulose into rock",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Humans have alpha-amylase to cleave `alpha(1->4)` starch linkages, but lack cellulase enzymes to hydrolyze `beta(1->4)` glycosidic linkages in cellulose",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do CIS-unsaturated vegetable oils (e.g., olive, canola, groundnut oil) remain liquid at room temperature, whereas saturated fats and industrial TRANS fats pack solidly?",
+      "rationale": "That straight trans-fat geometry lets them pack in membranes and LDL particles tightly — raising LDL and cutting protective HDL cholesterol.",
+      "choices": [
+        {
+          "text": "Liquid oils have zero molecular weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cis fats contain dissolved oxygen bubbles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cis double bonds create rigid bends ('kinks') preventing tight parallel packing (lowering melting point); saturated and straight trans chains stack tightly together",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Trans fats evaporate rapidly at 20 C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which two polyunsaturated fatty acids are nutritionally ESSENTIAL in human diets because humans lack delta-12 and delta-15 desaturase enzymes?",
+      "rationale": "Dietary omega-6 and omega-3 precursors support eicosanoid signalling, brain/retinal membrane structure, and inflammation resolution.",
+      "choices": [
+        {
+          "text": "Palmitic acid and stearic acid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Linoleic acid (omega-6, 18:2) and alpha-linolenic acid (omega-3, 18:3)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oleic acid and butyric acid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cholesterol and cholesterol ester",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At an amino acid's isoelectric point (pI), what characterizes its predominant zwitterion form?",
+      "rationale": "Knowing pI explains protein solubility (lowest near pI) and enables electrophoretic separation of proteins and haemoglobin variants (e.g., HbA vs. HbS)!",
+      "choices": [
+        {
+          "text": "Equal positive (`-NH3+`) and negative (`-COO-`) charges yielding a NET charge of ZERO (no migration in an electric field)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Strictly -3 overall charge at every pH",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total loss of nitrogen atoms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conversion into a monosaccharide",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which level of protein architecture describes the assembly of two or more separate folded polypeptide chains (such as haemoglobin's `alpha2-beta2` tetramer)?",
+      "rationale": "Primary = amino-acid sequence; Secondary = local H-bonded alpha-helix/beta-sheet; Tertiary = single chain 3D fold; Quaternary = multi-subunit complex.",
+      "choices": [
+        {
+          "text": "Primary sequence only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secondary local fold only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peptide-bond isomerization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quaternary structure",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Michaelis-Menten enzyme kinetics, what does the constant `Km` represent physically?",
+      "rationale": "Example: Liver glucokinase has a HIGH `Km` (acts heavily after carb-rich meals), whereas brain hexokinase has a LOW `Km` (captures scarce glucose even during fasting!).",
+      "choices": [
+        {
+          "text": "The maximum temperature before denaturation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The substrate concentration at which reaction velocity reaches HALF of `Vmax` (inversely reflecting apparent affinity — lower Km ≈ tighter binding)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The total protein mass inside one cell",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The exact number of peptide bonds in an enzyme",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What biochemical role do water-soluble B-vitamins (such as thiamine/B1, riboflavin/B2, niacin/B3, and pyridoxine/B6) play inside human metabolism?",
+      "rationale": "Severe B1 (thiamine) deficiency blocks pyruvate dehydrogenase (TPP), triggering lactic acidosis and beriberi; B6 (PLP) deficiency impairs transaminases and neurotransmitter synthesis.",
+      "choices": [
+        {
+          "text": "Primary structural bone minerals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Direct oxygen carriers replacing haemoglobin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Precursors of catalytic COENZYMES (e.g., TPP, FAD, NAD+, PLP) that transfer electrons or functional groups during enzymatic reactions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Indigestible insoluble fibre",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-111": [
+    {
+      "text": "What mass of solid sodium chloride (NaCl, molar mass = 58.44 g/mol) is required to prepare 500 mL of a 1.0 M NaCl solution?",
+      "rationale": "`Mass = Molarity x Volume (L) x Molar mass = 1.0 mol/L x 0.50 L x 58.44 g/mol = 29.22 g` dissolved and brought to exactly 500 mL total volume.",
+      "choices": [
+        {
+          "text": "58.44 g",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "116.88 g",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "29.22 g",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "4.50 g",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How many grams of NaCl are needed to prepare 500 mL of 0.9% (w/v) physiological normal saline?",
+      "rationale": "`% (w/v)` means grams per 100 mL of final solution: `0.9 g/100 mL x 5 = 4.5 g NaCl` made up to 500 mL with distilled water.",
+      "choices": [
+        {
+          "text": "0.9 g",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4.5 g",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "9.0 g",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "45.0 g",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Using `C1V1 = C2V2`, how much 10 M concentrated HCl stock is needed to make 250 mL of 2 M HCl, and what is the MANDATORY mixing safety rule?",
+      "rationale": "`V1 = (2 x 250) / 10 = 50 mL`. Always add acid TO water — pouring water into concentrated acid causes violent exothermic splashing and severe chemical burns!",
+      "choices": [
+        {
+          "text": "50 mL stock HCl — added SLOWLY to ~150 mL distilled water ('acid to water'), cooled, then topped up to 250 mL",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "50 mL water poured rapidly straight into 200 mL concentrated acid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "125 mL stock HCl + 125 mL water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20 mL stock HCl + 230 mL water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A microbiologist performs three sequential 1:10 serial dilutions (1 mL sample + 9 mL sterile saline at each tube). What is the final dilution factor in Tube 3?",
+      "rationale": "Multiply dilution steps: `(1/10) x (1/10) x (1/10) = 1/1,000`. Plating 1 mL yielding 45 colonies corresponds to `45 x 1,000 = 45,000 CFU/mL` in the original urine.",
+      "choices": [
+        {
+          "text": "1:30",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1:100 (`10^-2`)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1:3 (`0.33`)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1:1,000 (`10^-3`)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Convert a fasting plasma glucose result of 126 mg/dL into SI units (mmol/L) using the standard conversion factor (~18 mg/dL per 1 mmol/L; molar mass 180 g/mol).",
+      "rationale": "`126 / 18 = 7.0 mmol/L` — the exact ADA/WHO fasting diabetes diagnostic threshold!",
+      "choices": [
+        {
+          "text": "3.5 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "7.0 mmol/L",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "12.6 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "22.7 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "If a solution's pH drops from pH 7.0 down to pH 5.0, by what factor has the hydrogen ion concentration `[H+]` changed?",
+      "rationale": "Because `pH = -log10[H+]`, each whole pH unit drop multiplies `[H+]` by 10: two units (`7 -> 5`) multiplies `[H+]` by `10 x 10 = 100`.",
+      "choices": [
+        {
+          "text": "Increased 2-fold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Decreased 2-fold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increased 20-fold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increased 100-fold (`10^2`)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the Beer-Lambert relationship (`A = 2 - log10(%T)`), if a spectrophotometer reads 10% transmittance (%T), what is the Absorbance (A)?",
+      "rationale": "`log10(10) = 1.0`, so `A = 2 - 1.0 = 1.0`. Absorbance is directly proportional to analyte concentration (`A = epsilon x c x l`), unlike %T which curves logarithmically.",
+      "choices": [
+        {
+          "text": "1.0",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "0.1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.0",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10.0",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the NORMALITY (`N`) of a 1.0 M sulfuric acid (`H2SO4`) solution in complete acid-base neutralization reactions?",
+      "rationale": "`Normality = Molarity x n` (reactive equivalents/mol). Because diprotic `H2SO4` donates 2 `H+` ions per mole, `1.0 M x 2 = 2.0 N`.",
+      "choices": [
+        {
+          "text": "0.5 N",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1.0 N",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.0 N",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "4.0 N",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A chemistry analyzer runs normal glucose QC material giving Mean = 100 mg/dL and Standard Deviation (SD) = 5 mg/dL. What is the Coefficient of Variation (CV%)?",
+      "rationale": "`CV% = (SD / Mean) x 100 = (5 / 100) x 100 = 5.0%`. Lower CV% reflects tighter analytical precision/repeatability across QC runs.",
+      "choices": [
+        {
+          "text": "5.0%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "0.05%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20.0%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "50.0%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must primary standard molar solutions be brought to the etched calibration line inside a VOLUMETRIC FLASK rather than a graduated beaker?",
+      "rationale": "Dissolve solid solutes completely in less than final volume first, let cool to room temperature, transfer quantitatively, then fill to bottom of meniscus at eye level.",
+      "choices": [
+        {
+          "text": "Beakers dissolve in distilled water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Volumetric flasks have narrow necks calibrated precisely 'to contain' (TC) exact volume at specified temperature (usually 20 C), cutting meniscus reading error dramatically",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Beakers alter molar mass chemically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Volumetric flasks never require dissolving solutes first",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-121": [
+    {
+      "text": "A feverish ward patient points at a hanging IV bag rope and screams 'That snake is crawling toward me!' — while a different patient hears threatening voices inside an empty silent room. Classify each correctly:",
+      "rationale": "Accurate symptom labelling guides differential diagnosis immediately: illusions are common in acute delirium/dim lighting, whereas commanding voices often indicate psychosis or severe mood/substance states.",
+      "choices": [
+        {
+          "text": "Both are fixed persecutory delusions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "First is an ILLUSION (misinterpreting a real stimulus); second is an AUDITORY HALLUCINATION (perception with NO external stimulus)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "First is a hallucination; second is normal imagination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both represent concrete proverb interpretation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a Mental Status Examination (MSE), how does MOOD differ from AFFECT?",
+      "rationale": "Checking congruence matters: a patient stating 'my mother just died and I feel crushed' while laughing broadly exhibits incongruent affect.",
+      "choices": [
+        {
+          "text": "Mood is the patient's sustained subjective internal emotional state (quoted in their own words); Affect is the clinician's objective observed external expression (e.g., flat, blunted, labile, congruent)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mood lasts 2 seconds; Affect lasts 6 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Affect is written solely by the laboratory",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both describe memory recall tests",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient asked why she visited the clinic spends 5 minutes describing her bus ride, her nephew's shoes, and the market tomato prices — yet eventually answers 'so I came for my BP refill.' What thought-form pattern is this?",
+      "rationale": "Circumstantiality shows over-inclusive detail but retains ultimate goal-direction — unlike severe tangentiality or loose associations.",
+      "choices": [
+        {
+          "text": "Thought blocking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Word salad",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Echolalia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Circumstantiality (vs. tangentiality, which drifts away and NEVER returns to answer the question)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Speech that jumps rapidly from one unrelated clause to another with broken logical links ('The nurse wears white. Rice grows underwater. Lock the tractor.') represents which symptom?",
+      "rationale": "Severe derailment progressing to completely unintelligible grammar is termed word salad (schizophasia) — a marker of acute thought-form disorganization.",
+      "choices": [
+        {
+          "text": "Pressured normal storytelling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neologism alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Derailment (loose associations)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Obsessive rumination",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cluster consists strictly of NEGATIVE symptoms of schizophrenia (diminished/absent normal functioning)?",
+      "rationale": "Negative symptoms often impair work, relationships, and self-care far longer than positive symptoms — requiring psychosocial rehabilitation alongside medication.",
+      "choices": [
+        {
+          "text": "Command hallucinations, grandiose delusions, and agitation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avolition (lack of drive), alogia (poverty of speech), anhedonia (reduced pleasure), flat/blunted affect, and asociality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Waxy flexibility and loud singing only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compulsive handwashing and panic attacks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A young man insists his private thoughts are actively beamed aloud over Accra radio stations so passersby on the street hear every word inside his head. What symptom is this?",
+      "rationale": "Differentiate from thought insertion (belief that alien thoughts are placed inside one's mind) and thought withdrawal (belief that thoughts are physically extracted from one's mind).",
+      "choices": [
+        {
+          "text": "Thought broadcasting (a bizarre/passivity delusion)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simple hypochondriasis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild exam anxiety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confabulation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Mental Status Examination, what separates INSIGHT from JUDGMENT?",
+      "rationale": "Clinicians evaluate judgment through recent real-life actions (e.g., stopping insulin during crisis, crossing busy highway recklessly) rather than solely textbook 'envelope on the street' questions.",
+      "choices": [
+        {
+          "text": "Insight checks reading speed; Judgment checks arithmetic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both mean knowing today's calendar date",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Insight is awareness/recognition of having an illness and needing care; Judgment is the ability to make safe, adaptive real-world decisions weighing consequences",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Insight tests distant childhood memory only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the WHO ICD-11 (2026 release, with DORIS 1.2 mortality rules and CoDEdiT validation) compare with APA's DSM-5-TR?",
+      "rationale": "Note that Ghana and global WHO health ministries align official health reporting and cause-of-death coding to ICD frameworks while DSM-5-TR criteria remain widely taught alongside ICD-11.",
+      "choices": [
+        {
+          "text": "DSM-5-TR covers surgery, malaria, and fractures globally while ICD-11 covers only US psychiatry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ICD-11 replaced all psychiatric diagnosis with blood tests in 2026",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neither system contains mental disorders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ICD-11 is global, freely digital across physical + mental health (dimensional severity in Chapter 6); DSM-5-TR is APA's psychiatry-focused manual widely used in teaching/research/US billing with mapped ICD codes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which description accurately contrasts FEAR, ANXIETY, and a SPECIFIC PHOBIA?",
+      "rationale": "Distinguishing proportionate fear (e.g., jumping back from a speeding trotro) from impairing phobia prevents over-medicalizing normal protective alertness.",
+      "choices": [
+        {
+          "text": "Anxiety hits strictly after physical trauma; Fear never raises heart rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fear responds to an immediate real threat; Anxiety anticipates a future/diffuse threat; Phobia involves persistent excessive fear/avoidance out of proportion to actual danger causing functional impairment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Phobias are harmless preferences without avoidance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All three are cured by 2 days of antibiotics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A woman suddenly develops left-arm paralysis following acute family trauma; neurological exam shows Hoover-sign inconsistency incompatible with neuroanatomy — and she is genuinely distressed with NO deliberate faking. Contrast this with Malingering:",
+      "rationale": "Never treat Conversion/Functional Neurological Disorder with hostility or accusation — empathetic validation paired with physiotherapy and psychological support yields strong recovery.",
+      "choices": [
+        {
+          "text": "Functional Neurological Symptom (Conversion) Disorder arises UNCONSCIOUSLY without intentional deceit; Malingering is DELIBERATE conscious fabrication/exaggeration for clear external gain (e.g., money, avoiding court)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Conversion disorder is always intentional fraud",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Malingering is strictly an autoimmune nerve disease",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both represent normal tendon reflexes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-111": [
+    {
+      "text": "What exact ion stoichiometry does the `Na+/K+-ATPase` primary active transport pump execute per single ATP hydrolyzed?",
+      "rationale": "Because 3 positive charges exit while only 2 enter, the pump builds the electrochemical Na+ gradient driving nerve action potentials and SGLT secondary active glucose transport.",
+      "choices": [
+        {
+          "text": "2 Na+ IN, 3 K+ OUT",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1 Na+ OUT, 1 K+ IN",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3 Na+ IN, 2 K+ OUT",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3 Na+ OUT, 2 K+ IN (creating electrogenic negative resting potential)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which intracellular locations correctly house Glycolysis, the Citric Acid (Krebs) cycle, and Oxidative Phosphorylation (ETC/ATP synthase)?",
+      "rationale": "Note that mature red blood cells lack mitochondria entirely — relying 100% on cytosolic anaerobic glycolysis for ATP.",
+      "choices": [
+        {
+          "text": "Nucleus -> Golgi -> Ribosome",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mitochondrial matrix -> Cytosol -> Lysosome",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cytosol -> Mitochondrial matrix -> Inner mitochondrial membrane",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Plasma membrane -> Peroxisome -> Smooth ER",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a pure COMPETITIVE enzyme inhibitor alter Michaelis-Menten parameters compared with a pure NON-competitive inhibitor?",
+      "rationale": "Flooding with excess substrate outcompetes a competitive inhibitor at the active site (restoring `Vmax`), whereas non-competitive inhibitors bind an allosteric site so extra substrate cannot overcome the ceiling drop.",
+      "choices": [
+        {
+          "text": "Competitive: increases apparent `Km`, `Vmax` UNCHANGED; Non-competitive: decreases `Vmax`, `Km` UNCHANGED",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Competitive lowers `Vmax` permanently even at infinite substrate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both cut `Km` straight to zero",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-competitive increases `Vmax` dramatically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "The classic mutation causing sickle cell disease (`HbS`) swaps glutamate (hydrophilic) for valine (hydrophobic) at position 6 of the beta-globin chain (codon 6). Which type of point mutation is this?",
+      "rationale": "That single exposed hydrophobic valine patch causes deoxygenated HbS molecules to polymerize into rigid sickled rods — driving vaso-occlusive crises and haemolysis.",
+      "choices": [
+        {
+          "text": "Silent (synonymous) mutation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Missense mutation (changes one amino acid)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nonsense mutation (creates stop codon)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Frameshift deletion of 2 base pairs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which morphological and clinical features differentiate APOPTOSIS from NECROSIS cell death?",
+      "rationale": "Physiologic apoptosis shapes fingers embryonically and eliminates virus-infected/damaged cells safely without collateral tissue scarring.",
+      "choices": [
+        {
+          "text": "Apoptosis ruptures membranes violently causing pus and massive inflammation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Necrosis requires ATP caspase cascades with zero inflammation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both always preserve intact plasma membranes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Apoptosis = ATP-dependent programmed shrinkage/caspase blebbing with intact membrane and NO acute inflammation; Necrosis = swelling, membrane lysis, content leakage, and marked inflammation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A newborn presents with accumulated very-long-chain fatty acids and severe hypotonia from impaired `H2O2` detoxification. Which organelle is defective compared with acidic garbage-disposal vesicles and secreted-protein factories?",
+      "rationale": "Note smooth ER handles lipid/steroid synthesis, drug detoxification (CYP450), and muscle calcium storage (`sarcoplasmic reticulum`).",
+      "choices": [
+        {
+          "text": "Rough ER degrades `H2O2`; Peroxisomes build bone collagen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lysosomes generate cellular ATP by oxidative phosphorylation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peroxisomes oxidize VLCFAs & decompose `H2O2` via catalase (Zellweger syndrome); Lysosomes hold acidic hydrolases; Rough ER synthesizes secreted/membrane proteins",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nucleoli store calcium ions exclusively",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which enzyme serves as the key committed rate-limiting regulator of glycolysis — strongly activated by AMP and fructose-2,6-bisphosphate when energy runs low?",
+      "rationale": "High ATP and citrate signal abundant energy and feedback-inhibit PFK-1, redirecting carbon toward glycogen storage instead of redundant ATP burn.",
+      "choices": [
+        {
+          "text": "Amylase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phosphofructokinase-1 (PFK-1)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Catalase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DNA polymerase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does skeletal muscle in severe hypoxia/shock convert pyruvate into LACTATE via lactate dehydrogenase (LDH) instead of letting pyruvate pile up?",
+      "rationale": "Rising serum lactate in sepsis or haemorrhage signals cellular hypoperfusion/oxygen debt and guides urgent resuscitation.",
+      "choices": [
+        {
+          "text": "Solely to regenerate `NAD+` so anaerobic glycolysis keeps producing 2 ATP per glucose (the liver then recycles lactate back to glucose via the Cori cycle)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lactate yields 38 extra ATP directly inside red cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To convert glucose directly into nitrogen gas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lactate destroys haemoglobin permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is the liver's UREA CYCLE (spanning mitochondria and cytosol) critical after high-protein meals or severe GI bleeding?",
+      "rationale": "When liver cirrhosis or urea-cycle defects impair clearance, rising ammonia crosses the blood-brain barrier and triggers asterixis, confusion, and coma.",
+      "choices": [
+        {
+          "text": "It synthesizes vitamin D directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It absorbs dietary calcium from the colon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It converts bilirubin straight into insulin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It detoxifies neurotoxic free ammonia (`NH3`) into water-soluble non-toxic urea for safe renal excretion (failing in cirrhosis -> hepatic encephalopathy)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In arterial acid-base homeostasis (`CO2 + H2O <-> H2CO3 <-> H+ + HCO3-`), which organs independently control the volatile acid component versus the metabolic bicarbonate component?",
+      "rationale": "Carbonic anhydrase speeds interconversion instantaneously — explaining why Kussmaul hyperventilation compensates DKA acidosis within minutes while renal compensation takes days.",
+      "choices": [
+        {
+          "text": "Stomach controls `CO2`; Heart controls `HCO3-`",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lungs regulate volatile `CO2` rapidly (minutes via ventilation); Kidneys regulate `HCO3-` reabsorption and `H+` excretion slowly (hours to days)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skin sweats out 95% of blood bicarbonate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Liver controls alveolar breathing depth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
