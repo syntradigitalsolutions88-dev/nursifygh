@@ -1499,7 +1499,7 @@ export default function AiTutorPage() {
                                     }`}
                                 >
                                     <p className="text-sm font-bold leading-tight">{item.shortName}</p>
-                                    <p className="text-[11px] opacity-85 truncate mt-0.5">{item.fullName}</p>
+                                    <p className="text-xs opacity-90 truncate mt-0.5">{item.fullName}</p>
                                 </button>
                             )
                         })}

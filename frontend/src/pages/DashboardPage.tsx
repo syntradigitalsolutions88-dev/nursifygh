@@ -597,14 +597,14 @@ export default function DashboardPage() {
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                     </svg>
                                 </span>
-                                <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-white shadow-2xs">
+                                <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wide text-white shadow-2xs">
                                     Field
                                 </span>
                             </div>
                             <div>
                                 <p className="text-xs sm:text-sm font-black text-slate-900 leading-tight">Practicum Log</p>
-                                <p className="text-[10px] sm:text-xs text-teal-800 font-bold mt-0.5 line-clamp-1">{getProgramShortCode(user.program)} attachment tasks</p>
-                                <p className="text-[10px] font-extrabold text-teal-700 mt-1">Open Logbook →</p>
+                                <p className="text-xs text-teal-800 font-bold mt-0.5 line-clamp-1">{getProgramShortCode(user.program)} attachment tasks</p>
+                                <p className="text-xs font-extrabold text-teal-700 mt-1">Open Logbook →</p>
                             </div>
                         </Link>
                     ) : (
@@ -619,15 +619,15 @@ export default function DashboardPage() {
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802" />
                                     </svg>
                                 </span>
-                                <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-white shadow-2xs">
+                                <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wide text-white shadow-2xs">
                                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-200 animate-ping" />
                                     Audio
                                 </span>
                             </div>
                             <div>
                                 <p className="text-xs sm:text-sm font-black text-slate-900 leading-tight">Ward Languages</p>
-                                <p className="text-[10px] sm:text-xs text-teal-800 font-bold mt-0.5 line-clamp-1">Twi • Ga • Ewe • Hausa</p>
-                                <p className="text-[10px] font-extrabold text-teal-700 mt-1">Tap to Listen →</p>
+                                <p className="text-xs text-teal-800 font-bold mt-0.5 line-clamp-1">Twi • Ga • Ewe • Hausa</p>
+                                <p className="text-xs font-extrabold text-teal-700 mt-1">Tap to Listen →</p>
                             </div>
                         </button>
                     )}
@@ -642,15 +642,15 @@ export default function DashboardPage() {
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
                                 </svg>
                             </span>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-indigo-600 px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-white shadow-2xs">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-indigo-600 px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wide text-white shadow-2xs">
                                 <span className="h-1.5 w-1.5 rounded-full bg-amber-300 animate-ping" />
                                 Voice AI
                             </span>
                         </div>
                         <div>
                             <p className="text-xs sm:text-sm font-black text-slate-900 leading-tight">AI Oral Viva</p>
-                            <p className="text-[10px] sm:text-xs text-indigo-800 font-bold mt-0.5 line-clamp-1">5-Q Panel Examiner</p>
-                            <p className="text-[10px] font-extrabold text-indigo-700 mt-1">Speak Live →</p>
+                            <p className="text-xs text-indigo-800 font-bold mt-0.5 line-clamp-1">5-Q Panel Examiner</p>
+                            <p className="text-xs font-extrabold text-indigo-700 mt-1">Speak Live →</p>
                         </div>
                     </Link>
 
@@ -664,15 +664,15 @@ export default function DashboardPage() {
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
                                 </svg>
                             </span>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-600 px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-white shadow-2xs">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-600 px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wide text-white shadow-2xs">
                                 <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
                                 Live
                             </span>
                         </div>
                         <div>
                             <p className="text-xs sm:text-sm font-black text-slate-900 leading-tight">Unfolding Cases</p>
-                            <p className="text-[10px] sm:text-xs text-amber-800 font-bold mt-0.5 line-clamp-1">{isAlliedHealth ? `${getProgramShortCode(user.program)} case scenarios` : "Eclampsia • PPH • DKA"}</p>
-                            <p className="text-[10px] font-extrabold text-amber-700 mt-1">{isAlliedHealth ? "Explore Cases →" : "Treat Patient →"}</p>
+                            <p className="text-xs text-amber-800 font-bold mt-0.5 line-clamp-1">{isAlliedHealth ? `${getProgramShortCode(user.program)} case scenarios` : "Eclampsia • PPH • DKA"}</p>
+                            <p className="text-xs font-extrabold text-amber-700 mt-1">{isAlliedHealth ? "Explore Cases →" : "Treat Patient →"}</p>
                         </div>
                     </Link>
                 </section>
