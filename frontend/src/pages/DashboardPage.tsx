@@ -748,11 +748,14 @@ export default function DashboardPage() {
                                 <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 min-w-0 flex-1">
                                     <div className="relative w-full sm:w-36 h-40 sm:h-24 rounded-xl border border-indigo-300/30 overflow-hidden shrink-0 bg-slate-900">
                                         <img
-                                            src={isAlliedHealth ? "/images/features/assignment-studio.jpg" : "/images/features/osce-clinical.jpg"}
+                                            src={isAlliedHealth ? "/images/features/allied-tutor-banner.jpg" : "/images/features/osce-clinical.jpg"}
                                             onError={(e) => {
                                                 const img = e.currentTarget
                                                 if (!img.dataset.fallback) {
                                                     img.dataset.fallback = "1"
+                                                    img.src = isAlliedHealth ? "/images/features/assignment-studio.jpg" : "/images/features/osce-clinical.jpg"
+                                                } else if (img.dataset.fallback === "1") {
+                                                    img.dataset.fallback = "2"
                                                     img.src = "/images/features/osce-clinical.jpg"
                                                 }
                                             }}
@@ -777,23 +780,45 @@ export default function DashboardPage() {
                                         </p>
                                     </div>
                                 </div>
+                                <span className="w-full sm:w-auto text-center shrink-0 rounded-xl bg-emerald-400 group-hover:bg-emerald-300 text-slate-950 px-4 py-2.5 text-sm font-extrabold shadow-xs transition-colors">
+                                    Ask AI Tutor →
+                                </span>
+                            </div>
+                        </Link>
+
                         {isAlliedHealth && (
                         <Link
                             to="/allied-lab"
-                            className="flex items-center justify-between gap-3 rounded-2xl border border-teal-300/80 bg-gradient-to-r from-teal-50 via-white to-emerald-50 px-4 py-3.5 shadow-2xs hover:border-teal-400 hover:shadow-sm transition-all"
+                            className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-teal-300/80 bg-gradient-to-r from-teal-50 via-white to-emerald-50 p-3.5 sm:p-4 shadow-2xs hover:border-teal-400 hover:shadow-sm transition-all"
                         >
-                            <div className="min-w-0">
-                                <span className="inline-flex items-center rounded-full bg-teal-700 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                                    {getRegulatoryCouncilCode(user.program)} Lab • Works Offline
-                                </span>
-                                <p className="text-sm font-bold text-slate-900 mt-1">
-                                    {getProgramShortCode(user.program)} Calculators, Reference Atlas &amp; Viva Timer
-                                </p>
-                                <p className="text-xs text-slate-600 mt-0.5">
-                                    Instant track-specific calculators, templates, and timed practical prompts — zero data cost.
-                                </p>
+                            <div className="flex items-center gap-3.5 min-w-0">
+                                <div className="w-20 h-16 sm:w-28 sm:h-20 rounded-xl border border-teal-200 overflow-hidden shrink-0 bg-teal-900">
+                                    <img
+                                        src="/images/features/allied-lab-banner.jpg"
+                                        onError={(e) => {
+                                            const img = e.currentTarget
+                                            if (!img.dataset.fallback) {
+                                                img.dataset.fallback = "1"
+                                                img.src = "/images/features/courses.svg"
+                                            }
+                                        }}
+                                        alt="Allied Health laboratory and calculator tools"
+                                        className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                                    />
+                                </div>
+                                <div className="min-w-0">
+                                    <span className="inline-flex items-center rounded-full bg-teal-700 px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider text-white">
+                                        {getRegulatoryCouncilCode(user.program)} Lab • Works Offline
+                                    </span>
+                                    <p className="text-sm sm:text-base font-bold text-slate-900 mt-1">
+                                        {getProgramShortCode(user.program)} Calculators, Reference Atlas &amp; Viva Timer
+                                    </p>
+                                    <p className="text-xs text-slate-600 mt-0.5">
+                                        Instant track-specific calculators, templates, and timed practical prompts — zero data cost.
+                                    </p>
+                                </div>
                             </div>
-                            <span className="shrink-0 rounded-xl bg-teal-700 px-3 py-2 text-xs font-extrabold text-white">
+                            <span className="w-full sm:w-auto text-center shrink-0 rounded-xl bg-teal-700 group-hover:bg-teal-800 px-3.5 py-2 text-xs font-extrabold text-white transition-colors">
                                 Open Lab →
                             </span>
                         </Link>
@@ -806,7 +831,7 @@ export default function DashboardPage() {
                         >
                             <div className="min-w-0">
                                 <div className="flex flex-wrap items-center gap-1.5">
-                                    <span className="rounded-full bg-amber-500 text-slate-950 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">
+                                    <span className="rounded-full bg-amber-500 text-slate-950 px-2.5 py-0.5 text-xs font-black uppercase tracking-wider">
                                         N&amp;MC Focus
                                     </span>
                                     <span className="text-xs font-extrabold text-teal-900">
@@ -823,12 +848,6 @@ export default function DashboardPage() {
                         </Link>
                         )}
 
-                                <span className="w-full sm:w-auto text-center shrink-0 rounded-xl bg-emerald-400 group-hover:bg-emerald-300 text-slate-950 px-4 py-2.5 text-sm font-extrabold shadow-xs transition-colors">
-                                    Ask AI Tutor →
-                                </span>
-                            </div>
-                        </Link>
-
                         {/* Featured Illustrated Snap-to-Study-Pack Redirect Card */}
                         <Link
                             to="/study-pack"
@@ -838,8 +857,17 @@ export default function DashboardPage() {
                                 <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 min-w-0 flex-1">
                                     <div className="w-full sm:w-36 h-36 sm:h-24 rounded-xl border border-emerald-400/30 overflow-hidden shrink-0 bg-slate-900">
                                         <img
-                                            src="/images/features/snap-study-notes.jpg"
-                                    onError={(e) => { const img = e.currentTarget; if (!img.dataset.fb) { img.dataset.fb = "1"; img.src = "/images/features/snap-study-pack.svg"; } }}
+                                            src={isAlliedHealth ? "/images/features/allied-snap-banner.jpg" : "/images/features/snap-study-notes.jpg"}
+                                            onError={(e) => {
+                                                const img = e.currentTarget
+                                                if (!img.dataset.fb) {
+                                                    img.dataset.fb = "1"
+                                                    img.src = isAlliedHealth ? "/images/features/snap-study-notes.jpg" : "/images/features/snap-study-pack.svg"
+                                                } else if (img.dataset.fb === "1") {
+                                                    img.dataset.fb = "2"
+                                                    img.src = "/images/features/snap-study-pack.svg"
+                                                }
+                                            }}
                                             alt="Snap to Study Pack"
                                             className="h-full w-full object-cover object-center rounded-xl"
                                         />
@@ -871,11 +899,14 @@ export default function DashboardPage() {
                         >
                             <div className="relative h-44 w-full sm:h-auto sm:w-56 shrink-0 overflow-hidden bg-slate-900">
                                 <img
-                                    src="/images/features/assignment-studio.jpg"
+                                    src={isAlliedHealth ? "/images/features/allied-studio-banner.jpg" : "/images/features/assignment-studio.jpg"}
                                     onError={(e) => {
                                         const img = e.currentTarget
                                         if (!img.dataset.fallback) {
                                             img.dataset.fallback = "1"
+                                            img.src = "/images/features/assignment-studio.jpg"
+                                        } else if (img.dataset.fallback === "1") {
+                                            img.dataset.fallback = "2"
                                             img.src = isAlliedHealth ? "/images/features/courses.svg" : "/images/features/osce-clinical.jpg"
                                         }
                                     }}
@@ -976,8 +1007,17 @@ export default function DashboardPage() {
                                 <div className="flex items-center gap-3 min-w-0">
                                     <div className="relative h-14 w-20 rounded-xl bg-teal-900 border border-teal-200 overflow-hidden shrink-0">
                                         <img
-                                            src="/images/features/ward-audio.jpg"
-                                            onError={(e) => { e.currentTarget.src = "/images/features/osce-clinical.jpg" }}
+                                            src={isAlliedHealth ? "/images/features/allied-audio-banner.jpg" : "/images/features/ward-audio.jpg"}
+                                            onError={(e) => {
+                                                const img = e.currentTarget
+                                                if (!img.dataset.fb) {
+                                                    img.dataset.fb = "1"
+                                                    img.src = "/images/features/ward-audio.jpg"
+                                                } else if (img.dataset.fb === "1") {
+                                                    img.dataset.fb = "2"
+                                                    img.src = "/images/features/osce-clinical.jpg"
+                                                }
+                                            }}
                                             alt={isAlliedHealth ? "Student listening to audio revision" : "Student nurse listening to Ward Walk Audio"}
                                             className="h-full w-full object-cover object-center"
                                         />
@@ -1250,11 +1290,14 @@ export default function DashboardPage() {
                         >
                             <div className="sm:col-span-5 relative h-36 sm:h-full min-h-[132px] overflow-hidden bg-slate-900">
                                 <img
-                                    src="/images/features/vibe-hub-fun.jpg"
+                                    src={isAlliedHealth ? "/images/features/allied-vibe-banner.jpg" : "/images/features/vibe-hub-fun.jpg"}
                                     onError={(e) => {
                                         const img = e.currentTarget
                                         if (!img.dataset.fallback) {
                                             img.dataset.fallback = "1"
+                                            img.src = "/images/features/vibe-hub-fun.jpg"
+                                        } else if (img.dataset.fallback === "1") {
+                                            img.dataset.fallback = "2"
                                             img.src = "/images/features/vibe-hub-students.svg"
                                             img.className = "h-full w-full object-cover"
                                         }
