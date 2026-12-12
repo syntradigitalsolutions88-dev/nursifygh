@@ -1,0 +1,1836 @@
+{
+  "HIM-423": [
+    {
+      "text": "A district hospital ward has 20 available beds and records 480 inpatient service days during a 30-day month. What is the ward's Bed Occupancy Rate (BOR)?",
+      "rationale": "BOR = (Inpatient service days / [Available beds × Days]) × 100 = (480 / [20 × 30]) × 100 = (480 / 600) × 100 = 80%. This indicates healthy utilization without severe overcrowding.",
+      "choices": [
+        {
+          "text": "60%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "75%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "80%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "85%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a quarter, a surgical ward logs 1,200 total inpatient days among discharged patients and 300 total discharges (including deaths). What is the Average Length of Stay (ALOS)?",
+      "rationale": "ALOS = Total inpatient days of discharged patients / Total discharges (including deaths) = 1,200 / 300 = 4.0 days. Tracking ALOS helps evaluate discharge efficiency and care coordination.",
+      "choices": [
+        {
+          "text": "2.5 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3.0 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4.0 days",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "5.0 days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A hospital Health Information Officer plans to share an identifiable spreadsheet of maternity patients with an external private researcher without patient consent or ethics approval. Under Ghana's Data Protection Act, 2012 (Act 843), why is this prohibited?",
+      "rationale": "Act 843 requires lawful processing, purpose limitation, security safeguards, and prohibits knowing or reckless unauthorized disclosure or sale of personal data. Research datasets must be de-identified and backed by ethics approval or lawful consent.",
+      "choices": [
+        {
+          "text": "Spreadsheets cannot be encrypted in Ghana",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It breaches lawfulness, purpose specification, and confidentiality safeguards — reckless disclosure of personal data is an offence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only paper files are covered under Act 843",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maternity records belong to the District Assembly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's National Health Insurance Act, 2012 (Act 852), which core safeguard helps hospitals minimize claim rejections when submitting NHIS claims?",
+      "rationale": "Act 852 empowers the NHIA to credential facilities, verify claims, and curb gaming or improper billing. Complete clinical coding matching Ghana STG management directly reduces claim vetting rejections.",
+      "choices": [
+        {
+          "text": "Leaving discharge diagnoses blank until payment arrives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ensuring accurate ICD-10 diagnosis-to-tariff linkage, active membership verification, and complete clinical documentation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Billing all OPD visits as inpatient admissions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Submitting handwritten duplicates three years late",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A regional hospital wants its LHIMS laboratory module to exchange structured results automatically with an external imaging platform over standard HTTPS web APIs. Which health IT interoperability standard is designed for this modern JSON/REST workflow?",
+      "rationale": "HL7 FHIR exchanges modular clinical resources (Patient, Observation, DiagnosticReport) over modern RESTful JSON/XML APIs. It enables faster, cleaner real-time interoperability than static document uploads.",
+      "choices": [
+        {
+          "text": "PDF flat-file printing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HL7 FHIR (Fast Healthcare Interoperability Resources)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Manual Excel macros",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain-text SMS batches",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a monthly Health Data Validation Meeting, a HIM officer discovers 120 inpatient malaria admissions on the ward register but only 85 confirmed malaria cases reported in DHIMS2. What is the BEST next action before finalizing the monthly report?",
+      "rationale": "Effective data validation verifies accuracy, completeness, and consistency against primary source documents (registers, lab logs, folders). Reconciling discrepancies collaboratively prevents distorted national morbidity estimates.",
+      "choices": [
+        {
+          "text": "Force-edit DHIMS2 to 120 without checking charts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reconcile source registers, lab confirmation logs, and discharge summaries with the ward nurse-in-charge and records clerk to resolve discrepancies",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delete the 35 extra ward admissions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Submit both conflicting numbers in separate emails",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a hospital EHR enforce Role-Based Access Control (RBAC) paired with immutable audit logs?",
+      "rationale": "RBAC restricts permissions strictly by job function (minimum necessary access), while immutable audit logs deter snooping and provide forensic accountability under data-privacy audits.",
+      "choices": [
+        {
+          "text": "To give every staff member identical delete rights",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To apply least-privilege access so staff view only data needed for their role while tracking every chart access or edit",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To eliminate the need for passwords",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To block clinicians from reading lab results",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the difference between Recovery Point Objective (RPO) and Recovery Time Objective (RTO) in a hospital EHR disaster recovery plan?",
+      "rationale": "RPO dictates how frequently backups must run (e.g., hourly backups for 1-hour RPO), whereas RTO sets how quickly the EHR must return online after an outage to safeguard patient care.",
+      "choices": [
+        {
+          "text": "RPO measures server price; RTO measures staff salary",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RPO is the maximum acceptable data loss measured in time; RTO is the maximum tolerable system downtime before restoration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both measure internet upload speed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RTO only applies to paper archives",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On a mortality certificate, a patient with long-standing diabetes mellitus develops diabetic nephropathy, chronic kidney disease, and finally dies of cardiac arrest. Under ICD-10 rules, what should be selected as the underlying cause of death?",
+      "rationale": "The underlying cause of death is the disease or injury that initiated the chain of morbid events leading directly to death. Modes of dying such as cardiac arrest or respiratory failure are never selected when a precipitating disease is recorded.",
+      "choices": [
+        {
+          "text": "Cardiac arrest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic kidney disease",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diabetic nephropathy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diabetes mellitus",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A records auditor notices that three inpatient discharge summaries list 'fever' as the principal diagnosis even though confirmed severe P. falciparum malaria was treated for four days. How should this coding integrity issue be resolved?",
+      "rationale": "Symptoms like fever should not replace a confirmed underlying diagnosis responsible for admission after study. Clinician queries preserve medical-legal accuracy and accurate morbidity statistics.",
+      "choices": [
+        {
+          "text": "Keep 'fever' permanently so the numbers look lower",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Query the attending clinician for documentation clarification and code the confirmed definitive diagnosis treated",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Guess any infectious disease code without reviewing labs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drop the patient's chart from monthly reporting",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-423": [
+    {
+      "text": "In a district cohort study tracking food handlers, 40 out of 200 exposed workers developed gastroenteritis compared with 20 out of 400 unexposed workers. What is the Relative Risk (RR)?",
+      "rationale": "Risk in exposed = 40/200 = 0.20 (20%); Risk in unexposed = 20/400 = 0.05 (5%). RR = 0.20 / 0.05 = 4.0, meaning exposed workers had four times the risk of illness.",
+      "choices": [
+        {
+          "text": "1.5",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.0",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4.0",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "8.0",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A cholera case-control study finds 60 cases and 30 controls drank from Borehole A, while 40 cases and 70 controls used Borehole B. What is the Odds Ratio (OR) for Borehole A?",
+      "rationale": "OR = (a × d) / (b × c) = (60 × 70) / (40 × 30) = 4,200 / 1,200 = 3.5. Cases had 3.5 times the odds of exposure to Borehole A compared with controls.",
+      "choices": [
+        {
+          "text": "1.75",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.5",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3.5",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "4.2",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An observed association between carrying a lighter and lung cancer disappears after stratifying by cigarette smoking status. What explains this phenomenon?",
+      "rationale": "A confounder is associated with both the exposure (carrying a lighter) and the outcome (lung cancer) without lying on the causal pathway. Stratification or multivariable regression isolates the true effect.",
+      "choices": [
+        {
+          "text": "Random sampling error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confounding by smoking",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lead-time bias",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reverse causality",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "If a surveillance programme lowers the positivity threshold of a screening RDT to catch more true cases of a fatal outbreak disease, what happens to sensitivity and specificity?",
+      "rationale": "Lowering the positivity cutoff captures more true cases (higher sensitivity) at the cost of flagging more uninfected individuals (lower specificity, more false positives).",
+      "choices": [
+        {
+          "text": "Both rise sharply",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sensitivity increases while specificity decreases (more false positives)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Specificity increases while sensitivity decreases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neither value changes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When screening a very rare disease (0.1% prevalence) using a test with 99% sensitivity and 95% specificity, why is the Positive Predictive Value (PPV) surprisingly low?",
+      "rationale": "PPV depends heavily on prevalence. At very low prevalence, even a small false-positive rate (5%) across 99.9% healthy people produces far more false positives than true cases.",
+      "choices": [
+        {
+          "text": "The test suddenly loses sensitivity in rare diseases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "False positives from the huge healthy majority vastly outnumber true positives from the tiny diseased group",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Negative predictive value cancels out sensitivity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevalence never affects PPV",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which outbreak-investigation step should be completed right AFTER confirming the diagnosis and establishing that an outbreak truly exists?",
+      "rationale": "A standardized case definition (person, place, time, clinical/lab criteria) ensures consistent case counting so the line list, epi curve, and spot map remain valid.",
+      "choices": [
+        {
+          "text": "Shut down the district hospital immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Create a clear working case definition and conduct systematic case-finding with a line list",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Publish final journal conclusions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discard all stool and blood samples",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an anthrax alert affecting both cattle herders and grazing livestock in northern Ghana, which response model brings human health, veterinary, and environmental authorities together jointly?",
+      "rationale": "One Health integrates human, animal, and environmental sectors to rapidly detect, contain, and prevent zoonotic spillover and antimicrobial resistance.",
+      "choices": [
+        {
+          "text": "Vertical hospital-only triage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One Health multisectoral approach",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Private clinic privatization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Passive annual reporting",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the International Health Regulations (IHR 2005), how quickly must a State Party notify the WHO of an assessed potential Public Health Emergency of International Concern (PHEIC)?",
+      "rationale": "IHR 2005 mandates National IHR Focal Points notify WHO within 24 hours of assessing an event that may constitute a PHEIC to coordinate timely global support and containment.",
+      "choices": [
+        {
+          "text": "Within 24 hours of assessment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Within 7 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At the end of the quarter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only after 100 deaths occur",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an epidemic, public health measures reduce the effective reproduction number (R_t) below 1.0 (e.g., 0.7). What does this indicate?",
+      "rationale": "Sustained control requires pushing R_t < 1.0 so each generation of cases shrinks progressively until transmission chains die out.",
+      "choices": [
+        {
+          "text": "Each case now generates more than one new case; the outbreak accelerates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transmission is declining because each infected person infects fewer than one new person on average",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Zero immunity exists in the community",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The pathogen has mutated into a non-living toxin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a district IDSR 'weekly timeliness' indicator measure?",
+      "rationale": "Timeliness measures promptness of submission against the official deadline, while completeness measures the percentage of expected facilities reporting overall. High timeliness enables rapid outbreak detection.",
+      "choices": [
+        {
+          "text": "Total hospital revenue collected per week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The proportion of expected reporting facilities submitting weekly surveillance reports on or before the designated deadline",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Number of ambulance tyres replaced",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Average waiting time at OPD pharmacy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-423": [
+    {
+      "text": "In social marketing for public health, reducing clinic waiting times, travel distance, and social stigma associated with getting condoms or PrEP targets which 'P' of the 4 Ps?",
+      "rationale": "In social marketing, 'Price' covers all non-monetary and monetary costs the audience pays to adopt a behaviour — including effort, time, embarrassment, and stigma — not just cash fees.",
+      "choices": [
+        {
+          "text": "Product",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Price",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Promotion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Policy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a viral haemorrhagic fever rumour surge on WhatsApp, which Risk Communication and Community Engagement (RCCE) approach BEST builds public trust?",
+      "rationale": "Transparent, rapid, empathetic two-way communication via trusted leaders counters misinformation early and protects cooperation during emergencies.",
+      "choices": [
+        {
+          "text": "Delete community questions and silence local radio",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acknowledge uncertainty honestly, share verified updates promptly via trusted community voices, and address rumours empathetically",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wait six months until final lab papers publish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Use complex virology jargon to sound authoritative",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the Ottawa Charter for Health Promotion, passing national legislation restricting trans-fats and requiring front-of-pack nutrition labels exemplifies which action area?",
+      "rationale": "Healthy public policy embeds health considerations across legislation, taxation, and regulation so healthier choices become the default option.",
+      "choices": [
+        {
+          "text": "Develop personal skills",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Build healthy public policy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reorient health services",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strengthen hospital inpatient wards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In qualitative research (e.g., FGDs on vaccine hesitancy), combining interview transcripts, field observations, and community leader feedback to strengthen credibility is known as:",
+      "rationale": "Triangulation cross-checks findings across multiple data sources, methods, or researchers to enhance trustworthiness and credibility of qualitative interpretations.",
+      "choices": [
+        {
+          "text": "Randomization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triangulation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Confounding adjustment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Statistical power calculation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When conducting key informant interviews for a district SBCC needs assessment, what indicates the researcher has reached 'thematic saturation'?",
+      "rationale": "Saturation guides qualitative sample size: data collection concludes once additional interviews confirm existing patterns without adding meaningful new concepts.",
+      "choices": [
+        {
+          "text": "Exactly 5 interviews have been typed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "New interviews stop producing novel codes, insights, or themes beyond what has already emerged",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "All participants answer yes to Question 1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The voice recorder battery runs out",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a health promotion programme logic model, training 40 CHPS volunteers in clean-delivery counselling is an 'activity', and '40 volunteers trained' is an:",
+      "rationale": "Outputs count direct immediate deliverables produced by activities (e.g., sessions held, people trained, leaflets distributed), whereas outcomes capture resulting behaviour/health changes.",
+      "choices": [
+        {
+          "text": "Input",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Output",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Long-term impact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confounder",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes an effective executive policy brief written for a Municipal Director of Health from a 40-page academic thesis?",
+      "rationale": "Busy decision-makers read briefs rapidly; highlighting the urgent problem, local evidence, trade-offs, and one concrete recommended action drives policy adoption.",
+      "choices": [
+        {
+          "text": "Dense literature citations with no clear recommendation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Concise, plain-language structure leading with the problem, key evidence, actionable options, and clear costed recommendation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excluding all local district data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing entirely in passive voice with jargon",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does allocating mobile outreach vans specifically to hard-to-reach farming settlements reflect health EQUITY rather than simple equality?",
+      "rationale": "Equality treats everyone identically; equity recognizes unequal starting barriers (distance, income, literacy) and distributes resources proportionally to achieve fair outcomes.",
+      "choices": [
+        {
+          "text": "It gives every resident the exact same bus ticket",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It directs extra tailored support to groups facing higher structural barriers so all communities can achieve fair health outcomes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It reduces urban clinics to zero staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces primary care with private insurance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does involving adolescent girls directly when co-designing a menstrual-hygiene campaign improve programme sustainability?",
+      "rationale": "Participatory design ensures solutions actually fit the community's day-to-day context and fosters pride and ownership long after external funding ends.",
+      "choices": [
+        {
+          "text": "It eliminates the need for evaluation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It builds local ownership, catches cultural blind spots, and aligns interventions with lived realities",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It removes all programme costs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It guarantees zero future policy changes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When documenting outreach photos and testimonials for a public campaign under professional ethics and Act 857 accountability, what is REQUIRED?",
+      "rationale": "Ethical health communication protects privacy, dignity, and autonomy — requiring informed consent, special parental/assent safeguards for minors, and non-stigmatizing representation.",
+      "choices": [
+        {
+          "text": "No permission is needed in public markets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Written informed consent explaining exactly where the media will appear, preserving participants' dignity and avoiding stigmatizing imagery",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only ask consent if the person objects loudly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post patients' clinic folders alongside their photos",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-423": [
+    {
+      "text": "A severely malnourished inpatient started on aggressive high-calorie feeds develops sudden muscle weakness, arrhythmias, and confusion on Day 3. Which electrolyte abnormality is the hallmark driver of refeeding syndrome?",
+      "rationale": "Abrupt carbohydrate loads trigger an insulin surge that drives phosphate, potassium, and magnesium rapidly intracellularly. Slow staged refeeding with thiamine and electrolyte monitoring prevents fatal arrhythmias and respiratory failure.",
+      "choices": [
+        {
+          "text": "Hypernatraemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe hypophosphataemia (alongside hypokalaemia and hypomagnesaemia)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hypercalcaemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elevated serum iron",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana/WHO CMAM guidelines, which child aged 18 months with SAM MUST be admitted to inpatient Stabilisation Centre (SC) care rather than Outpatient Therapeutic Programme (OTP)?",
+      "rationale": "Uncomplicated SAM with a good appetite is safely managed in OTP with RUTF. Medical complications, failed appetite test, lethargy, or severe generalised (+++) oedema require inpatient SC stabilisation first.",
+      "choices": [
+        {
+          "text": "Alert child, MUAC 11.2 cm, no oedema, passes RUTF appetite test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MUAC 11.0 cm with poor appetite/failed appetite test, bilateral +++ oedema, or severe fever/dehydration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "MUAC 12.1 cm with active play and good appetite",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weight-for-Height -2.3 SD with no illness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In inpatient management of Severe Acute Malnutrition, what is the distinct role of F-75 compared with F-100 therapeutic milk?",
+      "rationale": "Fragile Phase 1 organs cannot tolerate high protein/energy/sodium loads. F-75 prevents metabolic failure and refeeding stress until appetite returns and oedema subsides, after which F-100 or RUTF supports rapid recovery.",
+      "choices": [
+        {
+          "text": "F-75 is used for rapid catch-up weight gain; F-100 is for emergency shock",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "F-75 (~75 kcal/100 mL) gently stabilises metabolism without overload during Phase 1; F-100 (~100 kcal/100 mL) drives catch-up growth during rehabilitation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both formulas have identical protein and electrolyte loads",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "F-75 is strictly for healthy athletes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Nutrition Care Process (ADIME), which step converts assessment data into a structured PES statement (Problem, Etiology, Signs/Symptoms)?",
+      "rationale": "A PES statement clearly names the nutrition diagnosis (Problem), its root cause (Etiology), and objective evidence (Signs/Symptoms), directly guiding targeted intervention.",
+      "choices": [
+        {
+          "text": "Assessment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nutrition Diagnosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Intervention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monitoring & Evaluation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dietary modification is MOST appropriate when counselling an adult with Stage 4 Chronic Kidney Disease and rising serum potassium (5.8 mmol/L)?",
+      "rationale": "Failing kidneys excrete potassium, sodium, phosphorus, and nitrogenous wastes poorly. Avoiding potassium-based salt substitutes and excess protein while maintaining energy prevents wasting and hyperkalaemic arrhythmias.",
+      "choices": [
+        {
+          "text": "Encourage high-potassium banana smoothies and salt substitutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restrict sodium, limit high-potassium foods, monitor phosphorus, and individualize moderate protein while preserving adequate calories",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Advise zero carbohydrates and triple daily protein powder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Add double table salt to prevent cramps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A newly diagnosed patient with Type 2 diabetes asks how to manage daily meals using Ghanaian staples. Which recommendation is MOST evidence-based?",
+      "rationale": "Consistent complex-carbohydrate portioning with soluble fibre flattens postprandial glucose spikes and improves lipid/weight control without unsustainable extreme restriction.",
+      "choices": [
+        {
+          "text": "Skip all carbohydrates completely every day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focus on consistent moderate portions of fibre-rich staples (e.g., beans, whole maize, unripe plantain) paired with vegetables/lean protein while cutting sugary drinks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Drink sweetened malt beverages with every meal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double evening fufu portions to skip breakfast",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the WHO International Code of Marketing of Breast-milk Substitutes, which practice is prohibited inside hospital maternity wards?",
+      "rationale": "Free samples and aggressive promotion undermine exclusive breastfeeding initiation and create commercial dependency. Ethical maternity care protects informed infant-feeding decisions free from marketing pressure.",
+      "choices": [
+        {
+          "text": "Teaching mothers optimal positioning and attachment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing infant formula companies to distribute free formula samples or branded promotional gifts to new mothers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Promoting skin-to-skin contact at birth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supporting mothers who have documented medical need for formula",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does Ghana mandate universal salt iodization and vitamin A fortification of cooking oil?",
+      "rationale": "Fortifying widely consumed condiments reaches entire populations passively, reducing micronutrient deficiencies equitably without demanding daily behaviour changes.",
+      "choices": [
+        {
+          "text": "To increase shelf life of imported canned meat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "As cost-effective mass population strategies to prevent iodine deficiency disorders (goitre/impaired neurodevelopment) and vitamin A deficiency (xerophthalmia/mortality)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To turn staples bright yellow for export",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To replace routine antenatal iron tablets completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a SMART emergency nutrition survey in a drought-affected zone, which indicator BEST signals an immediate acute nutrition crisis needing emergency feeding?",
+      "rationale": "Acute wasting (WHZ/MUAC) and bilateral oedema respond rapidly to acute food shocks and disease outbreaks, serving as the primary trigger for emergency humanitarian nutrition interventions.",
+      "choices": [
+        {
+          "text": "Global Acute Malnutrition (GAM) prevalence via low Weight-for-Height / MUAC and oedema",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adult shoe size distribution",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Historical literacy rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic mild iron deficiency alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An adult patient recovering from 35% total-body-surface-area burns has an intact GI tract. Which nutrition support route is preferred to protect gut integrity and reduce sepsis?",
+      "rationale": "Early enteral feeding preserves intestinal mucosa, lowers bacterial translocation and infection risk, and meets hypermetabolic burn protein demands far more safely than prolonged fasting or parenteral nutrition alone.",
+      "choices": [
+        {
+          "text": "Keep nil-by-mouth for 14 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Early enteral nutrition (tube/oral high-protein, high-energy feeding) initiated promptly once haemodynamically stable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exclusive dextrose 5% IV infusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low-calorie liquid tea diet",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-423": [
+    {
+      "text": "During morning clinical chemistry internal QC, one Level-2 control result falls at +3.4 SD above the mean on the Levey-Jennings chart. Under Westgard rules, which rule is violated and what is the required action?",
+      "rationale": "A single control exceeding ±3 SD violates 1_3s, indicating probable random error or major analytical shift. Patient results must not be released until the issue is identified, corrected, and QC passes.",
+      "choices": [
+        {
+          "text": "1_2s warning — release all patient results immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1_3s rejection rule — hold patient results, check for random error (bubble, pipetting, clot, power glitch), troubleshoot and repeat QC before releasing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "2_2s rule — ignore until tomorrow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "R_4s rule — lower the target mean manually",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Two consecutive Level-1 and Level-2 control values both land at +2.3 SD on consecutive runs (same side of the mean). Which Westgard rule is violated and what error type does it signal?",
+      "rationale": "Violating 2_2s signals systematic bias shifting results consistently in one direction — warranting recalibration, fresh reagent checks, or temperature verification.",
+      "choices": [
+        {
+          "text": "1_3s — purely random error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2_2s — systematic error (e.g., calibration drift, expired reagent, incubator temp shift)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1_2s — always acceptable",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal Gaussian scatter — do nothing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Prepare 100 mL of a 10% disinfectant solution from a 50% stock solution using C1V1 = C2V2. How much stock and diluent are needed?",
+      "rationale": "V1 = (C2 × V2) / C1 = (10 × 100) / 50 = 20 mL stock solution, topped up with 80 mL diluent to reach exactly 100 mL final volume.",
+      "choices": [
+        {
+          "text": "10 mL stock + 90 mL water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20 mL stock + 80 mL water",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "50 mL stock + 50 mL water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5 mL stock + 95 mL water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to the Beer-Lambert Law (A = εbc), why can severe sample lipaemia or turbidity cause inaccurate spectrophotometric chemistry results?",
+      "rationale": "Spectrophotometry assumes light loss occurs strictly through analyte absorption. Turbidity scatters incident light, raising apparent absorbance and biasing calculated concentrations.",
+      "choices": [
+        {
+          "text": "Lipids turn cuvettes completely transparent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Light scattering artificially inflates measured absorbance independent of analyte concentration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Beer-Lambert stops working at room temperature",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lipaemia eliminates all enzyme reactions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under ISO 15189 and SLIPTA quality management frameworks, which testing phase consistently accounts for the HIGHEST share of clinical laboratory errors?",
+      "rationale": "Studies consistently attribute ~60–70% of total lab errors to pre-analytical steps outside the analyser — reinforcing strict bedside verification, CLSI draw order, and specimen-rejection rules.",
+      "choices": [
+        {
+          "text": "Post-analytical report formatting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pre-analytical phase (misidentification, wrong tube, underfilling, haemolysis, delayed transport)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Software license renewals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printer ink replacement",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What components are directly mixed during the MAJOR crossmatch before red blood cell transfusion?",
+      "rationale": "The major crossmatch detects preformed recipient antibodies that could destroy transfused donor red cells and trigger a fatal acute haemolytic transfusion reaction.",
+      "choices": [
+        {
+          "text": "Donor serum + Recipient RBCs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recipient serum/plasma + Donor RBCs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Donor serum + Donor RBCs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recipient whole blood + Normal saline only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An automated electrolyte analyser flags a serum potassium of 6.9 mmol/L (verified free of haemolysis/EDTA contamination). What is the REQUIRED post-analytical action?",
+      "rationale": "Panic/critical values carry imminent life-threatening risk (e.g., cardiac arrest from severe hyperkalaemia). Immediate direct verbal escalation with documented read-back is mandatory under ISO 15189.",
+      "choices": [
+        {
+          "text": "Wait for the afternoon courier batch printout",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediately phone the responsible clinician, confirm critical value using read-back with two patient identifiers, and document caller/receiver/time in the LIS",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delete the value and repeat next morning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Text the result to a general hospital WhatsApp group",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which advantage makes GeneXpert MTB/RIF a frontline molecular diagnostic tool in Ghanaian TB laboratories?",
+      "rationale": "Automated cartridge PCR (GeneXpert) delivers rapid, high-sensitivity TB detection and flags multidrug-resistance risk early, slashing treatment-initiation delays.",
+      "choices": [
+        {
+          "text": "Requires 8 weeks of incubator growth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simultaneously detects Mycobacterium tuberculosis complex DNA and rifampicin resistance (rpoB mutation) in roughly 2 hours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Detects malaria parasites inside red cells only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all biosafety cabinets for culture",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's national HIV rapid testing algorithm, what is required when the first screening RDT is reactive?",
+      "rationale": "No single reactive rapid assay should ever yield a definitive HIV diagnosis. Sequential confirmation with distinct assays maximizes positive predictive value and prevents devastating false-positive misdiagnoses.",
+      "choices": [
+        {
+          "text": "Immediately issue a final HIV-positive diagnosis from the single strip",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Follow the validated serial testing algorithm using a second (and third tie-breaker if discordant) distinct HIV assay before confirming status",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Discard the blood and wait 5 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Report as indeterminate without repeating",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a documented 'chain of custody' strictly mandatory for forensic toxicology specimens?",
+      "rationale": "Any undocumented gap breaks legal admissibility, exposing results to tampering challenges. Every handoff requires signatures, timestamps, and intact tamper-evident seals.",
+      "choices": [
+        {
+          "text": "To speed up courier motorcycle fuel refunds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To maintain an unbroken, tamper-evident legal record proving exact possession, seal integrity, identity, dates, and transfers from collection to court",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To let family members store specimens at home",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To shorten chemistry analyser run times",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-423": [
+    {
+      "text": "A psychiatric inpatient treated with a high-potency antipsychotic develops a temperature of 40.1°C, severe 'lead-pipe' muscle rigidity, fluctuating BP, and confusion with markedly elevated CK. What is the suspected emergency?",
+      "rationale": "NMS is a rare but potentially fatal reaction to dopamine-receptor blockade. Stopping the offending drug immediately alongside IV cooling, hydration, and ICU monitoring saves lives.",
+      "choices": [
+        {
+          "text": "Simple common cold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neuroleptic Malignant Syndrome (NMS) — immediately stop the antipsychotic and arrange urgent inpatient ICU-level supportive care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mild tension headache",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Benign caffeine tremor",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient on lithium maintenance presents with coarse hand tremor, persistent vomiting/diarrhoea, ataxia, and slurred speech after a week of severe dehydration and NSAID use. What is the priority action?",
+      "rationale": "Lithium has a narrow therapeutic index and is cleared renally; dehydration and NSAIDs precipitate dangerous accumulation. Toxicity requires immediate discontinuation and emergency medical evaluation.",
+      "choices": [
+        {
+          "text": "Double the lithium dose immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hold lithium, evaluate urgently for lithium toxicity with serum lithium level, renal function/electrolytes, and IV hydration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Advise extra NSAIDs for comfort",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Send home with reassurance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bedside pattern BEST distinguishes DELIRIUM from dementia in an elderly hospital patient?",
+      "rationale": "Acute onset, fluctuating course, and impaired attention define delirium — a medical emergency requiring urgent treatment of the underlying cause rather than just sedatives.",
+      "choices": [
+        {
+          "text": "Delirium progresses slowly over 5 years with steady alertness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delirium presents acutely (hours to days) with fluctuating attention/consciousness and an underlying reversible medical trigger (infection, hypoxia, drugs)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dementia always resolves overnight after one antibiotic dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delirium never causes confusion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During community disaster response, what are the three core action principles of WHO Psychological First Aid (PFA)?",
+      "rationale": "PFA prioritizes safety checking (Look), calm supportive listening without pressuring survivors to relive trauma (Listen), and connecting them to practical aid, family, and services (Link).",
+      "choices": [
+        {
+          "text": "Interrogate, Medicate, Isolate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Look, Listen, Link",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Analyze, Diagnose, Hospitalize",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Debate, Record, Broadcast",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A malnourished adult presenting in severe alcohol withdrawal requires IV fluids and dextrose. What MUST be administered BEFORE IV dextrose?",
+      "rationale": "Giving glucose to thiamine-depleted patients exhausts remaining B1 coenzyme stores and can trigger acute Wernicke encephalopathy (confusion, ataxia, ophthalmoplegia).",
+      "choices": [
+        {
+          "text": "High-dose oral sucrose syrup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thiamine (Vitamin B1) to prevent precipitating Wernicke encephalopathy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Haloperidol intramuscularly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral potassium chloride",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Mental Health Act, 2012 (Act 846), what legal mechanism protects people placed under involuntary psychiatric care against arbitrary prolonged detention?",
+      "rationale": "Act 846 establishes independent review tribunals, least-restrictive care principles, informed-consent protections, and explicit bans on cruel or degrading confinement.",
+      "choices": [
+        {
+          "text": "Family veto only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Independent Mental Health Review Tribunal oversight, time-limited review rules, and human-rights protections against inhumane treatment/shackling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Indefinite detention without review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removal of all clinical records",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient stabilized on clozapine calls the clinic reporting a sudden sore throat and fever of 38.6°C. What is the MOST urgent clinical step?",
+      "rationale": "Clozapine carries a well-known risk of severe neutropenia/agranulocytosis, often first presenting with fever or sore throat. Prompt WBC/ANC testing prevents fatal sepsis.",
+      "choices": [
+        {
+          "text": "Ignore it as seasonal flu",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stop clozapine immediately/urgently obtain a CBC with Absolute Neutrophil Count (ANC) to rule out life-threatening agranulocytosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Increase the evening clozapine dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recommend over-the-counter sedatives only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A young woman with bipolar disorder declines a suggested medication change while calmly explaining its risks, alternatives, and her personal goals. Does her psychiatric diagnosis automatically mean she lacks decision-making capacity?",
+      "rationale": "Both clinical ethics and Act 846 recognize that psychiatric diagnosis alone does not eliminate autonomy; capacity must be evaluated specifically for each clinical decision.",
+      "choices": [
+        {
+          "text": "Yes — all mental health diagnoses remove legal capacity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "No — capacity is decision-specific, assessed by whether she can understand, retain, weigh relevant info, and communicate a choice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only court judges may talk to her",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Yes — family preference automatically overrides consent",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which element is MOST essential inside a collaborative suicide safety plan created with an ambulatory patient?",
+      "rationale": "Structured safety plans (e.g., Stanley-Brown) reduce immediate crisis risk by rehearsing accessible coping steps, supportive contacts, and safe environments before urges escalate.",
+      "choices": [
+        {
+          "text": "Signing a promise never to feel sad again",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Written warning signs, internal coping steps, trusted support contacts, emergency crisis phone lines, and explicit restriction of lethal means",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding warning signs from family",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stopping all follow-up visits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does WHO mhGAP strengthen mental health access inside Ghana's primary health care clinics?",
+      "rationale": "mhGAP narrows the treatment gap by decentralizing evidence-based assessment and first-line care into accessible district clinics and community settings.",
+      "choices": [
+        {
+          "text": "By reserving all epilepsy and depression care exclusively for Accra teaching hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "By equipping non-specialist primary-care clinicians with standardized algorithms to assess, treat, and refer priority conditions (depression, psychosis, epilepsy, substance use)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "By banning psychological counselling at CHPS compounds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "By requiring CT scans before starting basic psychoeducation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-423": [
+    {
+      "text": "A 29-year-old motorcyclist arrives after blunt trauma speaking garbled words, bruising over the neck, HR 128/min, and BP 88/54 mmHg. Following ATLS primary survey, what is the FIRST priority?",
+      "rationale": "ATLS ABCDE prioritizes the fastest life-threats first: securing a patent airway while protecting the cervical spine precedes ventilation, haemorrhage control, disability, and exposure.",
+      "choices": [
+        {
+          "text": "Order an immediate lumbar spine X-ray",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Airway maintenance with cervical-spine motion restriction (A), followed sequentially by Breathing (B) and Circulation (C)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Suture superficial scalp lacerations first",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Take a full childhood immunization history",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A head-injury patient opens his eyes only to painful stimulus (E2), speaks inappropriate random words (V3), and localizes pain with his arm (M5). What is his Glasgow Coma Scale (GCS) score and severity?",
+      "rationale": "Total GCS = E2 + V3 + M5 = 10. Scores of 13–15 indicate mild, 9–12 moderate, and ≤8 severe traumatic brain injury requiring urgent airway protection.",
+      "choices": [
+        {
+          "text": "GCS 8 — Severe injury",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GCS 10 — Moderate brain injury",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "GCS 12 — Mild injury",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GCS 14 — Normal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient develops sudden stridor, widespread urticaria, lip swelling, and BP 78/46 mmHg five minutes after IV ceftriaxone. What is the FIRST-line life-saving medication?",
+      "rationale": "IM epinephrine rapidly reverses life-threatening airway oedema, bronchospasm, and vasodilation in anaphylaxis. Antihistamines and steroids are secondary adjuncts and must never delay epinephrine.",
+      "choices": [
+        {
+          "text": "Oral loratadine only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate intramuscular (IM) epinephrine (adrenaline) into the mid-outer thigh (vastus lateralis)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "IV hydrocortisone alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sublingual paracetamol",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 22-year-old arrives in Diabetic Ketoacidosis (DKA) with glucose 28 mmol/L, Kussmaul breathing, hypotension, and dry mucosae. Before initiating an IV insulin infusion, what must be addressed FIRST?",
+      "rationale": "Severe volume depletion and electrolyte shifts drive DKA mortality. Fluid resuscitation stabilizes perfusion first, and checking potassium avoids fatal hypokalaemia triggered when insulin shifts K+ into cells.",
+      "choices": [
+        {
+          "text": "Give high-dose oral metformin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Start aggressive IV isotonic crystalloid (0.9% NaCl) resuscitation and verify serum potassium (holding insulin if K+ < 3.3 mmol/L until repleted)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Administer IV potassium blindly with no labs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give subcutaneous long-acting insulin and discharge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana STG / WHO guidelines, what is the FIRST-line antimalarial for severe Plasmodium falciparum malaria in adults and pregnant women (including first trimester)?",
+      "rationale": "Parenteral artesunate markedly reduces mortality over quinine across severe malaria cases in both children, adults, and pregnancy. Supportive blood-glucose and organ-function monitoring are essential.",
+      "choices": [
+        {
+          "text": "Oral chloroquine tablets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intravenous (IV) artesunate (plus monitoring for hypoglycaemia and organ complications)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral amodiaquine monotherapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Herbal decoction only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A woman at 34 weeks gestation has an eclamptic seizure in a district maternity ward. Which drug is FIRST-line to abort and prevent recurrent seizures, and what is its antidote?",
+      "rationale": "MgSO4 is the gold standard for eclampsia/severe pre-eclampsia seizure control. Clinicians monitor respiratory rate, patellar reflexes, and urine output for toxicity, keeping IV calcium gluconate immediately available.",
+      "choices": [
+        {
+          "text": "Diazepam; antidote flumazenil",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Magnesium sulfate (MgSO4); antidote IV calcium gluconate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Phenytoin; antidote naloxone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aspirin; antidote vitamin K",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 58-year-old diabetic man arrives with sudden crushing chest pain radiating to the left jaw and diaphoresis. What is the immediate diagnostic target?",
+      "rationale": "Rapid 12-lead ECG identifies STEMI immediately so reperfusion/ACS protocols start without delay. Nitrates are contraindicated in hypotension or right ventricular infarction.",
+      "choices": [
+        {
+          "text": "Routine fasting cholesterol next Monday",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Obtain a resting 12-lead ECG within 10 minutes alongside troponin, oxygen only if hypoxic, aspirin (if no contraindication), and urgent ACS escalation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Send home on antacids for dyspepsia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Administer high-dose nitrates despite BP 76/48 mmHg",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 2-year-old weighing 10 kg with severe dehydration from acute watery diarrhoea (Plan C) needs emergency IV Ringer's lactate. Per WHO Plan C (age ≥12 months), what volume is given first over 30 minutes?",
+      "rationale": "WHO Plan C total is 100 mL/kg: for children ≥12 months, give 30 mL/kg over 30 minutes (300 mL for 10 kg) then 70 mL/kg over 2.5 hours (700 mL), reassessing pulse and perfusion closely.",
+      "choices": [
+        {
+          "text": "100 mL (10 mL/kg)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "300 mL (30 mL/kg) over 30 minutes, followed by 700 mL (70 mL/kg) over 2.5 hours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1,000 mL bolus in 5 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral sip only while lethargic",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A stab-wound patient shows severe dyspnoea, hypotension, distended neck veins, absent left breath sounds, and trachea shifted to the right. What is the IMMEDIATE action?",
+      "rationale": "Tension pneumothorax is a clinical diagnosis that rapidly causes obstructive shock and cardiac arrest. Immediate decompression precedes imaging.",
+      "choices": [
+        {
+          "text": "Wait for an upright chest X-ray first",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perform immediate needle decompression of the left chest (tension pneumothorax), followed by definitive chest-tube thoracostomy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Give oral antibiotics and observe",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perform lumbar puncture",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A well-hydrated 4-year-old arrives with 2 days of acute non-bloody watery diarrhoea and no fever or danger signs. Under Ghana STG and rational prescribing principles, what is the BEST prescription?",
+      "rationale": "Most acute watery paediatric diarrhoea is viral and self-limiting; antibiotics drive antimicrobial resistance without benefit, while antimotility drugs are unsafe in young children. ORS + zinc reduces duration, severity, and mortality.",
+      "choices": [
+        {
+          "text": "Empirical IV ceftriaxone plus metronidazole",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral Rehydration Salts (ORS) plus oral zinc supplementation for 10–14 days, advising continued feeding and return danger signs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose loperamide tablets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restrict all fluids until diarrhoea stops",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
