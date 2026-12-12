@@ -29,6 +29,25 @@ export default function RegisterPage() {
         referred_by: "",
     })
     const [referralSource, setReferralSource] = useState<"url" | "saved" | null>(null)
+    const [track, setTrack] = useState<"nursing" | "allied">("nursing")
+
+    function handleSelectTrack(nextTrack: "nursing" | "allied") {
+        setTrack(nextTrack)
+        setForm((f) => {
+            if (nextTrack === "allied") {
+                const nextProg = (isAlliedHealthProgram(f.program) ? f.program : "HIM") as NursingProgram
+                return { ...f, program: nextProg }
+            }
+            const nextProg = (!isAlliedHealthProgram(f.program) ? f.program : "GENERAL") as NursingProgram
+            let nextLevel = f.level
+            if ((nextProg === "NAC" || nextProg === "NAP") && (nextLevel === "300" || nextLevel === "400")) {
+                nextLevel = "100"
+            } else if (nextLevel === "400") {
+                nextLevel = "300"
+            }
+            return { ...f, program: nextProg, level: nextLevel }
+        })
+    }
     const [error, setError] = useState<string | null>(null)
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
     const [submitting, setSubmitting] = useState(false)
@@ -181,7 +200,35 @@ export default function RegisterPage() {
                 </div>
 
                 <div className="space-y-4 pt-4 border-t border-border">
-                    <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Academic Details</h3>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Academic Details</h3>
+                        <div className="inline-flex rounded-lg border border-border bg-surface-muted p-0.5">
+                            <button
+                                type="button"
+                                disabled={submitting}
+                                onClick={() => handleSelectTrack("nursing")}
+                                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
+                                    track === "nursing"
+                                        ? "bg-brand-600 text-white shadow-2xs"
+                                        : "text-on-surface-muted hover:text-on-surface"
+                                }`}
+                            >
+                                Nursing &amp; Midwifery
+                            </button>
+                            <button
+                                type="button"
+                                disabled={submitting}
+                                onClick={() => handleSelectTrack("allied")}
+                                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
+                                    track === "allied"
+                                        ? "bg-brand-600 text-white shadow-2xs"
+                                        : "text-on-surface-muted hover:text-on-surface"
+                                }`}
+                            >
+                                Allied Health
+                            </button>
+                        </div>
+                    </div>
                     <div className="grid grid-cols-2 gap-4">
                         <div>
                             <label className="block text-sm font-medium text-on-surface mb-1.5">Program</label>
@@ -191,23 +238,26 @@ export default function RegisterPage() {
                                 disabled={submitting}
                                 className="block w-full h-11 rounded-lg border border-border bg-white px-3.5 text-sm text-on-surface focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 disabled:opacity-60"
                             >
-                                <optgroup label="Nursing & Midwifery (N&MC)">
-                                    <option value="GENERAL">RGN (General Nursing)</option>
-                                    <option value="MIDWIFERY">RM (Midwifery)</option>
-                                    <option value="PSYCHIATRIC">RPN (Psychiatric)</option>
-                                    <option value="COMMUNITY">CHN (Community Health)</option>
-                                    <option value="NAC">NAC (Nurse Assistant Clinical)</option>
-                                    <option value="NAP">NAP (Nurse Assistant Preventive)</option>
-                                </optgroup>
-                                <optgroup label="Allied Health & Medical Sciences (B.Sc.)">
-                                    <option value="HIM">B.Sc. Health Information Management (HIM)</option>
-                                    <option value="DCE">B.Sc. Disease Control &amp; Epidemiology (Expanding)</option>
-                                    <option value="HP">B.Sc. Health Promotion (Expanding)</option>
-                                    <option value="NUT">B.Sc. Community Health Nutrition (Expanding)</option>
-                                    <option value="MLS">B.Sc. Medical Laboratory Sciences (Expanding)</option>
-                                    <option value="CMH">B.Sc. Community Mental Health (Expanding)</option>
-                                    <option value="PA">B.Sc. Physician Assistantship (Expanding)</option>
-                                </optgroup>
+                                {track === "nursing" ? (
+                                    <>
+                                        <option value="GENERAL">RGN (General Nursing)</option>
+                                        <option value="MIDWIFERY">RM (Midwifery)</option>
+                                        <option value="PSYCHIATRIC">RPN (Psychiatric)</option>
+                                        <option value="COMMUNITY">CHN (Community Health)</option>
+                                        <option value="NAC">NAC (Nurse Assistant Clinical)</option>
+                                        <option value="NAP">NAP (Nurse Assistant Preventive)</option>
+                                    </>
+                                ) : (
+                                    <>
+                                        <option value="HIM">B.Sc. Health Information Management (HIM)</option>
+                                        <option value="DCE">B.Sc. Disease Control &amp; Epidemiology</option>
+                                        <option value="HP">B.Sc. Health Promotion</option>
+                                        <option value="NUT">B.Sc. Community Health Nutrition</option>
+                                        <option value="MLS">B.Sc. Medical Laboratory Sciences</option>
+                                        <option value="CMH">B.Sc. Community Mental Health</option>
+                                        <option value="PA">B.Sc. Physician Assistantship</option>
+                                    </>
+                                )}
                             </select>
                             {fieldError("program") && <p className="mt-1.5 text-sm text-danger-700">{fieldError("program")}</p>}
                         </div>
@@ -243,7 +293,7 @@ export default function RegisterPage() {
                         list="ghana-institutions-list"
                         value={form.institution}
                         onChange={(e) => set("institution", e.target.value)}
-                        placeholder="e.g. University of Energy and Natural Resources (UENR), Sunyani"
+                        placeholder={track === "allied" ? "e.g. College of Health, Yamfo" : "e.g. Holy Family NMTC, Berekum"}
                         error={fieldError("institution")}
                         disabled={submitting}
                     />
