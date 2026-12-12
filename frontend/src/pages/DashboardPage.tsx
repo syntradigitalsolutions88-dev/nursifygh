@@ -586,28 +586,51 @@ export default function DashboardPage() {
 
                 {/* 1-Tap Clinical & Ward Readiness Launchers (Mobile + Desktop) */}
                 <section aria-label="Clinical and ward readiness tools" className="grid grid-cols-3 gap-2.5 sm:gap-3.5">
-                    <button
-                        type="button"
-                        onClick={() => window.dispatchEvent(new Event("nursify:open-ward-languages"))}
-                        className="group relative text-left rounded-2xl border-2 border-teal-400/80 bg-gradient-to-br from-teal-50 via-white to-emerald-50/80 hover:border-teal-500 p-3 sm:p-4 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-2.5"
-                    >
-                        <div className="flex items-center justify-between gap-1">
-                            <span className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs group-hover:scale-105 transition-transform">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" className="h-5 w-5">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802" />
-                                </svg>
-                            </span>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-white shadow-2xs">
-                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-200 animate-ping" />
-                                Audio
-                            </span>
-                        </div>
-                        <div>
-                            <p className="text-xs sm:text-sm font-black text-slate-900 leading-tight">Ward Languages</p>
-                            <p className="text-[10px] sm:text-xs text-teal-800 font-bold mt-0.5 line-clamp-1">Twi • Ga • Ewe • Hausa</p>
-                            <p className="text-[10px] font-extrabold text-teal-700 mt-1">Tap to Listen →</p>
-                        </div>
-                    </button>
+                    {isAlliedHealth ? (
+                        <Link
+                            to="/clinicals"
+                            className="group relative text-left rounded-2xl border-2 border-teal-400/80 bg-gradient-to-br from-teal-50 via-white to-emerald-50/80 hover:border-teal-500 p-3 sm:p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-2.5"
+                        >
+                            <div className="flex items-center justify-between gap-1">
+                                <span className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs group-hover:scale-105 transition-transform">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" className="h-5 w-5">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                </span>
+                                <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-white shadow-2xs">
+                                    Field
+                                </span>
+                            </div>
+                            <div>
+                                <p className="text-xs sm:text-sm font-black text-slate-900 leading-tight">Practicum Log</p>
+                                <p className="text-[10px] sm:text-xs text-teal-800 font-bold mt-0.5 line-clamp-1">{getProgramShortCode(user.program)} attachment tasks</p>
+                                <p className="text-[10px] font-extrabold text-teal-700 mt-1">Open Logbook →</p>
+                            </div>
+                        </Link>
+                    ) : (
+                        <button
+                            type="button"
+                            onClick={() => window.dispatchEvent(new Event("nursify:open-ward-languages"))}
+                            className="group relative text-left rounded-2xl border-2 border-teal-400/80 bg-gradient-to-br from-teal-50 via-white to-emerald-50/80 hover:border-teal-500 p-3 sm:p-4 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-2.5"
+                        >
+                            <div className="flex items-center justify-between gap-1">
+                                <span className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs group-hover:scale-105 transition-transform">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" className="h-5 w-5">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802" />
+                                    </svg>
+                                </span>
+                                <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-white shadow-2xs">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-200 animate-ping" />
+                                    Audio
+                                </span>
+                            </div>
+                            <div>
+                                <p className="text-xs sm:text-sm font-black text-slate-900 leading-tight">Ward Languages</p>
+                                <p className="text-[10px] sm:text-xs text-teal-800 font-bold mt-0.5 line-clamp-1">Twi • Ga • Ewe • Hausa</p>
+                                <p className="text-[10px] font-extrabold text-teal-700 mt-1">Tap to Listen →</p>
+                            </div>
+                        </button>
+                    )}
 
                     <Link
                         to="/ai-tutor?viva=1"
@@ -910,27 +933,27 @@ export default function DashboardPage() {
                             </button>
 
                             <Link
-                                to="/theory-practical"
+                                to={isAlliedHealth ? "/clinicals" : "/theory-practical"}
                                 className="text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-4 shadow-2xs transition-all flex flex-col justify-between gap-3"
                             >
                                 <div className="flex items-center justify-between gap-2">
                                     <div className="h-11 w-11 rounded-xl bg-rose-50 border border-rose-200/80 p-1.5 flex items-center justify-center shrink-0">
                                         <img
                                             src="/images/features/clinicals.svg"
-                                            alt="Theory and OSCE"
+                                            alt={isAlliedHealth ? "Practicum Logbook" : "Theory and OSCE"}
                                             className="h-full w-full object-contain"
                                         />
                                     </div>
                                     <span className="rounded-full bg-rose-50 border border-rose-200 px-2.5 py-0.5 text-xs font-bold text-rose-800">
-                                        OSCE
+                                        {isAlliedHealth ? "Logbook" : "OSCE"}
                                     </span>
                                 </div>
                                 <div>
                                     <p className="text-base font-bold text-slate-900">
-                                        Theory &amp; OSCE
+                                        {isAlliedHealth ? "Practicum Logbook" : "Theory & OSCE"}
                                     </p>
                                     <p className="text-sm font-semibold text-teal-700 mt-0.5">
-                                        Practice guides →
+                                        {isAlliedHealth ? "Track attachment →" : "Practice guides →"}
                                     </p>
                                 </div>
                             </Link>
@@ -948,7 +971,7 @@ export default function DashboardPage() {
                                         <img
                                             src="/images/features/ward-audio.jpg"
                                             onError={(e) => { e.currentTarget.src = "/images/features/osce-clinical.jpg" }}
-                                            alt="Student nurse listening to Ward Walk Audio"
+                                            alt={isAlliedHealth ? "Student listening to audio revision" : "Student nurse listening to Ward Walk Audio"}
                                             className="h-full w-full object-cover object-center"
                                         />
                                         <span className="absolute bottom-1 right-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-slate-950/80 text-white">
@@ -960,7 +983,7 @@ export default function DashboardPage() {
                                     <div className="min-w-0">
                                         <div className="flex items-center gap-2">
                                             <p className="text-base font-bold text-slate-900">
-                                                Ward Audio
+                                                {isAlliedHealth ? "Study Audio" : "Ward Audio"}
                                             </p>
                                             {offlineCount > 0 && (
                                                 <span className="rounded-full bg-teal-50 border border-teal-200 px-2 py-0.5 text-[11px] font-bold text-teal-800 tabular-nums">
@@ -969,7 +992,7 @@ export default function DashboardPage() {
                                             )}
                                         </div>
                                         <p className="text-xs sm:text-sm text-slate-600 truncate">
-                                            Hands-free audio revision on your walk to ward or class
+                                            {isAlliedHealth ? "Hands-free audio revision between lectures and attachment" : "Hands-free audio revision on your walk to ward or class"}
                                         </p>
                                     </div>
                                 </div>
@@ -1466,7 +1489,7 @@ export default function DashboardPage() {
                     <div className="space-y-4">
                         <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-200 bg-slate-100 p-1">
                             {[
-                                { id: "audio", label: "Ward Audio" },
+                                { id: "audio", label: isAlliedHealth ? "Study Audio" : "Ward Audio" },
                                 { id: "exam", label: "Exam Target" },
                             ].map((sub) => (
                                 <button
