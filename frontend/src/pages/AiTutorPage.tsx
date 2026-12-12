@@ -592,7 +592,8 @@ const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {
     },
 }
 
-const DEPT_ORDER: DepartmentId[] = ["RGN", "RM", "RPN", "CHN", "NAC", "NAP"]
+const NURSING_DEPT_ORDER: DepartmentId[] = ["RGN", "RM", "RPN", "CHN", "NAC", "NAP"]
+const ALLIED_DEPT_ORDER: DepartmentId[] = ["HIM", "DCE", "HP", "NUT", "MLS", "CMH", "PA"]
 const LEVELS = ["All Levels", "Level 100", "Level 200", "Level 300"]
 const PEARLS_STORAGE_KEY = "nursify_ai_tutor_saved_pearls_v3"
 
@@ -843,6 +844,7 @@ export default function AiTutorPage() {
     const [executiveMode, setExecutiveMode] = useState<boolean>(initialAdmin)
     const [activeExecToolId, setActiveExecToolId] = useState<string>("exec-all")
 
+    const isAlliedHealth = Boolean(user?.program && isAlliedHealthProgram(user.program))
     const [activeDeptId, setActiveDeptId] = useState<DepartmentId>("RGN")
     const [selectedLevel, setSelectedLevel] = useState<string>("All Levels")
     const [activeToolId, setActiveToolId] = useState<string | null>(null)
@@ -945,7 +947,9 @@ export default function AiTutorPage() {
         }
     }, [])
 
-    const dept = DEPARTMENTS[activeDeptId]
+    const visibleDeptOrder: DepartmentId[] = isAlliedHealth || isAdminAccount ? ALLIED_DEPT_ORDER : NURSING_DEPT_ORDER
+    const effectiveDeptId: DepartmentId = DEPARTMENTS[activeDeptId] ? activeDeptId : "RGN"
+    const dept = DEPARTMENTS[effectiveDeptId]
     const activeScopeKey = executiveMode ? "EXEC" : activeDeptId
     const selectedTool = executiveMode
         ? EXECUTIVE_TOOLS.find((t) => t.id === activeExecToolId) || EXECUTIVE_TOOLS[0]
@@ -1331,9 +1335,11 @@ export default function AiTutorPage() {
 
     return (
         <AppShell>
-            <div className="max-w-5xl mx-auto px-4 pt-3">
-                <OralVivaExaminer />
-            </div>
+{!isAlliedHealth && (
+                <div className="max-w-5xl mx-auto px-4 pt-3">
+                    <OralVivaExaminer />
+                </div>
+            )}
             <div className="max-w-4xl mx-auto space-y-4 pb-28 sm:pb-10">
                 {/* Live Camera Modal */}
                 {liveCameraOpen && (
@@ -1435,7 +1441,7 @@ export default function AiTutorPage() {
                     </div>
 
                     <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-                        {DEPT_ORDER.map((id) => {
+                        {visibleDeptOrder.map((id) => {
                             const item = DEPARTMENTS[id]
                             const isActive = !executiveMode && id === activeDeptId
                             return (
