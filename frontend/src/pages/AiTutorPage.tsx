@@ -332,10 +332,7 @@ const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {
         accentBorder: "border-teal-700",
         accentBg: "bg-teal-700",
         accentText: "text-teal-800",
-        accentSoftBg: "bg-teal-50",
-        greetingTitle: "Health Information Management (HIM) Study & Practicum Coach",
-        greetingBody:
-            "Ask about LHIMS/DHIMS2 workflows, ICD-10 coding, hospital KPIs, biostatistics, epidemiology, or research methodology.",
+        tagline: "Health Information Management (HIM) Study & Practicum Coach — Ask about LHIMS/DHIMS2 workflows, ICD-10 coding, hospital KPIs, biostatistics, epidemiology, or research methodology.",
         placeholder: "Ask a HIM, ICD-10, DHIMS2, biostatistics, or research question...",
         tools: [
             {
@@ -372,10 +369,7 @@ const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {
         accentBorder: "border-emerald-700",
         accentBg: "bg-emerald-700",
         accentText: "text-emerald-800",
-        accentSoftBg: "bg-emerald-50",
-        greetingTitle: "Disease Control & Epidemiology (DCE) Coach",
-        greetingBody:
-            "Practice IDSR surveillance, outbreak investigation, vector/sanitation control, EPI cold chain, and field epidemiology.",
+        tagline: "Disease Control & Epidemiology (DCE) Coach — Practice IDSR surveillance, outbreak investigation, vector/sanitation control, EPI cold chain, and field epidemiology.",
         placeholder: "Ask about IDSR, outbreak investigation, cold chain, or field epidemiology...",
         tools: [
             {
@@ -406,10 +400,7 @@ const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {
         accentBorder: "border-teal-700",
         accentBg: "bg-teal-700",
         accentText: "text-teal-800",
-        accentSoftBg: "bg-teal-50",
-        greetingTitle: "Health Promotion (HP) Coach",
-        greetingBody:
-            "Develop SBCC/BCC messages, community outreach plans, health education talks, and KAP survey items.",
+        tagline: "Health Promotion (HP) Coach — Develop SBCC/BCC messages, community outreach plans, health education talks, and KAP survey items.",
         placeholder: "Ask about health promotion models, SBCC campaigns, or community outreach...",
         tools: [
             {
@@ -440,10 +431,7 @@ const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {
         accentBorder: "border-green-700",
         accentBg: "bg-green-700",
         accentText: "text-green-800",
-        accentSoftBg: "bg-green-50",
-        greetingTitle: "Nutrition & Dietetics Coach",
-        greetingBody:
-            "Review MUAC/BMI/BMR calculations, CMAM/SAM protocols, IYCF counselling, and therapeutic nutrition.",
+        tagline: "Nutrition & Dietetics Coach — Review MUAC/BMI/BMR calculations, CMAM/SAM protocols, IYCF counselling, and therapeutic nutrition.",
         placeholder: "Ask about MUAC, CMAM, IYCF, macronutrients, or therapeutic dietetics...",
         tools: [
             {
@@ -474,10 +462,7 @@ const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {
         accentBorder: "border-sky-700",
         accentBg: "bg-sky-700",
         accentText: "text-sky-800",
-        accentSoftBg: "bg-sky-50",
-        greetingTitle: "Medical Laboratory Science (MLS) Coach",
-        greetingBody:
-            "Work through phlebotomy order of draw, malaria microscopy/RDT, haematology indices, IQC/Westgard rules, and dilutions.",
+        tagline: "Medical Laboratory Science (MLS) Coach — Work through phlebotomy order of draw, malaria microscopy/RDT, haematology indices, IQC/Westgard rules, and dilutions.",
         placeholder: "Ask a haematology, parasitology, clinical chemistry, or lab QC question...",
         tools: [
             {
@@ -508,10 +493,7 @@ const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {
         accentBorder: "border-teal-700",
         accentBg: "bg-teal-700",
         accentText: "text-teal-800",
-        accentSoftBg: "bg-teal-50",
-        greetingTitle: "Community Mental Health (CMH) Coach",
-        greetingBody:
-            "Practice Mental Status Examination (MSE), PHQ-9/GAD-7/AUDIT-C screening, safety planning, and community care.",
+        tagline: "Community Mental Health (CMH) Coach — Practice Mental Status Examination (MSE), PHQ-9/GAD-7/AUDIT-C screening, safety planning, and community care.",
         placeholder: "Ask about MSE domains, screening tools, crisis safety, or community mental health...",
         tools: [
             {
@@ -542,10 +524,7 @@ const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {
         accentBorder: "border-emerald-800",
         accentBg: "bg-emerald-800",
         accentText: "text-emerald-900",
-        accentSoftBg: "bg-emerald-50",
-        greetingTitle: "Physician Assistantship (PA) Clinical Coach",
-        greetingBody:
-            "Work through clerkship history/SOAP notes, ABCDE/GCS/CURB-65 scoring, weight-based dosing, and GHS STG management.",
+        tagline: "Physician Assistantship (PA) Clinical Coach — Work through clerkship history/SOAP notes, ABCDE/GCS/CURB-65 scoring, weight-based dosing, and GHS STG management.",
         placeholder: "Ask a PA clinical reasoning, differential, dosing, or GHS STG question...",
         tools: [
             {
