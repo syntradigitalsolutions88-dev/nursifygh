@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { WHATSAPP_COMMUNITY_URL, getWhatsAppShareUrl } from "../config/community"
 import { useAuth } from "../contexts/AuthContext"
+import { isAlliedHealthProgram } from "../types/api"
 
 interface WhatsAppCommunityBannerProps {
     compact?: boolean
@@ -16,6 +17,7 @@ export default function WhatsAppCommunityBanner({
     const { user } = useAuth()
     const hasInviteLink = Boolean(WHATSAPP_COMMUNITY_URL)
     const isAdmin = Boolean(user?.is_staff || user?.is_superuser)
+    const isAlliedHealth = Boolean(user?.program && isAlliedHealthProgram(user.program))
     const [copiedLink, setCopiedLink] = useState(false)
     const [modalOpen, setModalOpen] = useState(false)
 
@@ -71,8 +73,11 @@ export default function WhatsAppCommunityBanner({
                         </div>
 
                         <p className="text-sm text-slate-600 leading-relaxed">
-                            Connect with nursing &amp; midwifery colleagues across Ghana—get instant support,
-                            exam alerts, Friday Blitz reminders, and study updates right on WhatsApp.
+                            {isAlliedHealth ? (
+                                <>Connect with nursing, midwifery &amp; allied health colleagues across Ghana—get instant support, exam alerts, Friday Blitz reminders, and study updates right on WhatsApp.</>
+                            ) : (
+                                <>Connect with nursing &amp; midwifery colleagues across Ghana—get instant support, exam alerts, Friday Blitz reminders, and study updates right on WhatsApp.</>
+                            )}
                         </p>
 
                         <div className="flex flex-col gap-2 pt-1">
@@ -120,8 +125,11 @@ export default function WhatsAppCommunityBanner({
                             </h3>
                             {!compact && (
                                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
-                                    Connect with nursing &amp; midwifery students across Ghana—get instant support,
-                                    share semester &amp; ward tips, receive exam alerts, and vibe with peers.
+                                    {isAlliedHealth ? (
+                                        <>Connect with nursing, midwifery &amp; allied health students across Ghana—get instant support, share semester &amp; practicum tips, receive exam alerts, and vibe with peers.</>
+                                    ) : (
+                                        <>Connect with nursing &amp; midwifery students across Ghana—get instant support, share semester &amp; ward tips, receive exam alerts, and vibe with peers.</>
+                                    )}
                                 </p>
                             )}
                             {!hasInviteLink && isAdmin && (
