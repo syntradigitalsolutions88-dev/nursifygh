@@ -1,0 +1,3146 @@
+{
+  "HIM-112": [
+    {
+      "text": "Which hardware component executes arithmetic, logic, and control instructions in a computer system?",
+      "rationale": "The Central Processing Unit (CPU) fetches, decodes, and executes instructions using its ALU and control unit.",
+      "choices": [
+        {
+          "text": "Central Processing Unit (CPU)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Optical mouse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monitor stand",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "UPS casing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is Random Access Memory (RAM) classified as VOLATILE memory?",
+      "rationale": "RAM loses its stored working data rapidly when electrical power is removed, unlike persistent SSD/HDD storage.",
+      "choices": [
+        {
+          "text": "It cannot be read by the CPU",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Its contents are lost when power is turned off",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It only stores operating system installers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It has slower access than optical discs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary role of an Operating System (such as Windows or Linux) on a healthcare workstation?",
+      "rationale": "The OS manages hardware resources, memory, file systems, device drivers, and user/application execution.",
+      "choices": [
+        {
+          "text": "Printing paper prescriptions only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing antivirus firewalls permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Managing hardware resources, processes, files, and user/app execution",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Compiling SQL queries manually",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In computing storage units, how many megabytes (MB) approximately equal 1 gigabyte (GB) in decimal SI notation?",
+      "rationale": "1 GB equals 1,000 MB in decimal SI units (and 1,024 MiB per GiB in binary kibibyte/mebibyte notation).",
+      "choices": [
+        {
+          "text": "1,000 MB (decimal SI)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "8 MB",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100 MB",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "64 MB",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice best protects hospital computer files against accidental hardware failure or ransomware loss?",
+      "rationale": "Automated regular backups stored securely off-device or in tested cloud/offline snapshots allow fast recovery after failure or attack.",
+      "choices": [
+        {
+          "text": "Saving everything only on the Desktop folder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maintaining automated, verified backups including off-device copies",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Disabling automatic security updates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reusing weak passwords across staff",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which software category directly supports end-user productivity tasks such as spreadsheets, word processing, and presentations?",
+      "rationale": "Application software (e.g., spreadsheets, word processors, EHR clients) serves user tasks above the operating system.",
+      "choices": [
+        {
+          "text": "BIOS firmware",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CPU cache",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Application software",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "SATA cable",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the shortcut Ctrl + S (or Cmd + S) perform in standard desktop applications?",
+      "rationale": "Saving frequently prevents losing entered patient or analytical work during sudden power outages.",
+      "choices": [
+        {
+          "text": "Saves the current document or file",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Permanently deletes the hard drive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restarts the network router",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Opens print preview only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which peripheral device converts physical paper records or clinical forms into digital image files?",
+      "rationale": "A document scanner captures physical pages into digital formats (PDF/TIFF/JPEG) for archiving or OCR processing.",
+      "choices": [
+        {
+          "text": "Plotter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Document scanner",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Surge strip",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HDMI cable",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key distinction between DATA and INFORMATION in health information management?",
+      "rationale": "Data are raw unprocessed facts/observations (e.g., an individual blood pressure reading), whereas information is data organized, contextualized, and interpreted to support decisions.",
+      "choices": [
+        {
+          "text": "Data are always encrypted; information is always public",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Data are raw facts/figures; information is processed, meaningful data for decision-making",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Information requires zero collection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Data only exist on paper",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is an Uninterruptible Power Supply (UPS) valuable for desktop computers running clinical data entry?",
+      "rationale": "A UPS supplies immediate battery backup during brief power dips or outages, giving users time to save work and shut down cleanly.",
+      "choices": [
+        {
+          "text": "Increases screen resolution",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Provides short-term battery backup and surge protection during power loss",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces database indexing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cools room air permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-113": [
+    {
+      "text": "In Ghana's primary health care delivery tiers, which facility level serves as the frontline community-based service point for outreach and basic care?",
+      "rationale": "CHPS (Community-based Health Planning and Services) compounds bring preventive, promotive, and basic curative care closest to rural and peri-urban communities.",
+      "choices": [
+        {
+          "text": "CHPS (Community-based Health Planning and Services)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Teaching hospital specialty ward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National reference laboratory",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Central medical stores",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which national health financing scheme in Ghana was established under Act 850 (2012) to improve financial access to essential health services?",
+      "rationale": "The National Health Insurance Scheme (NHIS), regulated by the National Health Insurance Authority (NHIA), reduces out-of-pocket barriers for covered services.",
+      "choices": [
+        {
+          "text": "NHIS (National Health Insurance Scheme)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "NHIS is a weather forecast body",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DVLA road fund",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "COCOBOD scholarship",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary distinction between the Ministry of Health (MoH) and the Ghana Health Service (GHS) in Ghana's health sector?",
+      "rationale": "MoH focuses on sector-wide policy formulation, resource mobilization, and regulation, whereas GHS is an autonomous service delivery agency implementing public health and clinical services across regions and districts.",
+      "choices": [
+        {
+          "text": "MoH sets policy/oversight; GHS leads service delivery across regions and districts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "GHS prints currency notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MoH operates only private pharmacies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They are identical legal entities with zero distinction",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which routine national health information platform is widely used across Ghana to aggregate facility-level service and disease indicators?",
+      "rationale": "DHIMS2 (District Health Information Management System) aggregates routine health data from facilities through district, regional, and national levels.",
+      "choices": [
+        {
+          "text": "DHIMS2",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "SWIFT banking wire",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GPS navigation app",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Customs manifest ledger",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which WHO health system building block directly encompasses medical records, health statistics, disease surveillance, and reporting systems?",
+      "rationale": "Health Information Systems is one of the six WHO health system building blocks essential for governance, planning, and monitoring.",
+      "choices": [
+        {
+          "text": "Health Information Systems",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Highway toll collection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Port maritime tariffs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mining royalty audit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Ghana's district health system, which administrative tier coordinates CHPS zones, health centres, and sub-districts locally?",
+      "rationale": "The District Health Directorate (DHMT) plans, supervises, and aggregates routine reports across sub-districts and facilities within the district.",
+      "choices": [
+        {
+          "text": "District Health Directorate (DHMT)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "National Electoral Commission",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Meteorological Agency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Controller & Accountant-General's payroll only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do district and municipal hospitals in Ghana serve as key referral hubs in the care continuum?",
+      "rationale": "District hospitals receive referrals from CHPS compounds and health centres for inpatient care, diagnostics, and emergency obstetric/surgical services while referring complex cases higher.",
+      "choices": [
+        {
+          "text": "They only distribute pamphlets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They manage referred cases from lower tiers and escalate complex cases to regional/tertiary centres",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They replace all community clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They issue driving licences",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Ghanaian statute consolidates public health provisions including communicable disease control, sanitation, and environmental health?",
+      "rationale": "The Public Health Act, 2012 (Act 851) provides the statutory public health framework in Ghana.",
+      "choices": [
+        {
+          "text": "Public Health Act, 2012 (Act 851)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Companies Act, 2019",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copyright Act, 2005",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Land Act, 2020",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'timeliness' mean when evaluating routine facility health data submitted to the district health office?",
+      "rationale": "Timeliness means reports arrive on or before their scheduled reporting deadline so surveillance and action remain actionable.",
+      "choices": [
+        {
+          "text": "Reports are submitted on or before the required reporting deadline",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reports are printed in colour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reports contain zero numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reports are archived for 100 years before reading",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which partnership group complements public GHS facilities in delivering healthcare across Ghana?",
+      "rationale": "Faith-based institutions (such as CHAG) and accredited private providers deliver a substantial share of clinical and primary services alongside GHS.",
+      "choices": [
+        {
+          "text": "Faith-based (e.g., CHAG) and accredited private health providers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Foreign embassies only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Commercial shipping lines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mining exploration rigs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-124": [
+    {
+      "text": "In medical terminology, what does the prefix 'brady-' mean in 'bradycardia'?",
+      "rationale": "The prefix 'brady-' denotes slowness (so bradycardia means an abnormally slow heart rate, typically <60 bpm in adults).",
+      "choices": [
+        {
+          "text": "Slow",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid/fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Irregular",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absent",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the suffix '-ectomy' signify in surgical terms such as 'appendectomy' or 'cholecystectomy'?",
+      "rationale": "'-ectomy' means surgical excision or removal of a structure or organ.",
+      "choices": [
+        {
+          "text": "Visual examination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Surgical removal/excision",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inflammation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Surgical repair",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which combining form refers specifically to the KIDNEY in medical terms such as 'nephritis' or 'nephrectomy'?",
+      "rationale": "Nephr/o (and ren/o) refers to the kidney.",
+      "choices": [
+        {
+          "text": "Hepat/o",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nephr/o",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cardi/o",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pneumon/o",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the medical term 'dyspnoea' (dyspnea) mean in a clinical record?",
+      "rationale": "'Dys-' means difficult, painful, or laboured, and '-pnoea/-pnea' refers to breathing -> shortness of breath or laboured breathing.",
+      "choices": [
+        {
+          "text": "Difficulty breathing / shortness of breath",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive sweating",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Loss of hearing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nosebleed",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which anatomical plane divides the body into LEFT and RIGHT portions?",
+      "rationale": "A sagittal plane passes vertically to divide the body into left and right parts (midsagittal divides into equal left and right halves).",
+      "choices": [
+        {
+          "text": "Transverse (horizontal) plane",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coronal (frontal) plane",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sagittal plane",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oblique plane only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the term 'hepatomegaly', what does '-megaly' indicate?",
+      "rationale": "'-megaly' means enlargement of an organ (so hepatomegaly = enlargement of the liver).",
+      "choices": [
+        {
+          "text": "Surgical puncture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enlargement",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hardening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rupture",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which abbreviation in a clinical chart stands for 'twice daily' (two times a day)?",
+      "rationale": "'bd' (bis die) is commonly used in prescriptions/charts to indicate twice daily administration.",
+      "choices": [
+        {
+          "text": "bd (twice daily)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "stat (at once)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "NPO (nothing by mouth)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PRN (as needed)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the prefix 'hypo-' mean in 'hypoglycaemia' or 'hypotension'?",
+      "rationale": "'Hypo-' denotes below normal, deficient, or under.",
+      "choices": [
+        {
+          "text": "Above normal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Below normal / deficient",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Around/surrounding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Within/inside",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which suffix denotes inflammation of an anatomical site, as in 'gastritis' or 'arthritis'?",
+      "rationale": "'-itis' denotes inflammation (e.g., gastritis = inflammation of the stomach lining).",
+      "choices": [
+        {
+          "text": "-itis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "-osis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "-scopy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "-plasty",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is avoiding ambiguous shorthand abbreviations in clinical documentation essential for patient safety and coding?",
+      "rationale": "Ambiguous abbreviations can be misread by clinicians or coders, risking medication errors or inaccurate diagnosis coding.",
+      "choices": [
+        {
+          "text": "It saves ink only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It prevents misinterpretation, clinical errors, and coding mistakes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It makes charts unreadable on purpose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates patient identifiers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-125": [
+    {
+      "text": "What is the primary purpose of a Master Patient Index (MPI) within a health information system?",
+      "rationale": "An MPI uniquely links each patient's identity and medical record number across encounters and service units to prevent duplicate records or chart mix-ups.",
+      "choices": [
+        {
+          "text": "Uniquely identifying patients and linking their records across episodes/units",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Scheduling staff shifts only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracking ambulance fuel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ordering hospital furniture",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which attribute is critical when checking for potential DUPLICATE patient records during registration?",
+      "rationale": "Comparing full name, date of birth, sex, and contact/national/folder identifiers helps spot duplicate records before creating a redundant ID.",
+      "choices": [
+        {
+          "text": "Full name, date of birth, sex, and contact/ID details",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shoe size alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Favourite colour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Day of the week only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key difference between an Electronic Medical Record (EMR) and an Electronic Health Record (EHR)?",
+      "rationale": "An EMR typically resides within a single healthcare organization/facility, whereas an EHR is designed to share longitudinal patient health information across multiple care settings.",
+      "choices": [
+        {
+          "text": "EMR is facility-centric; EHR supports longitudinal sharing across care settings",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "EHR never uses computers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "EMR is only for billing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "There is zero difference in scope",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which health information standard governs structured classification of diseases and related health problems for morbidity/mortality statistics?",
+      "rationale": "ICD (International Classification of Diseases, e.g., ICD-10 / ICD-11) standardizes diagnostic coding for epidemiology, reimbursement, and health reporting.",
+      "choices": [
+        {
+          "text": "ICD (International Classification of Diseases)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "ISO 9001 paper sizing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HTML colour hex codes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ZIP postal codes only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does INTEROPERABILITY mean in health information systems?",
+      "rationale": "Interoperability is the ability of different health IT systems and applications to exchange, interpret, and use shared data accurately.",
+      "choices": [
+        {
+          "text": "Ability of systems to exchange and meaningfully use shared health data",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Turning off network cards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing every screen on paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blocking authorized clinicians",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which security control ensures staff only view or edit health records necessary for their authorized job role?",
+      "rationale": "Role-Based Access Control (RBAC) restricts access according to job duties (e.g., records clerk vs clinician vs billing officer).",
+      "choices": [
+        {
+          "text": "Role-Based Access Control (RBAC)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving monitors unlocked unattended",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing one universal login",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disabling audit logs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are AUDIT LOGS important in an electronic health information system?",
+      "rationale": "Audit logs record who accessed, created, modified, or exported which record and when—supporting accountability and breach investigation.",
+      "choices": [
+        {
+          "text": "They track who accessed or modified records and when for accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They replace clinical notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They increase monitor brightness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They delete patient histories automatically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which primary purpose does a well-structured health record serve directly during clinical care?",
+      "rationale": "Accurate, timely clinical records support continuity of care, safe clinical decisions, and communication among healthcare providers.",
+      "choices": [
+        {
+          "text": "Supporting safe clinical care continuity and provider communication",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Serving as a personal diary for clerks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing informed consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding adverse events",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a major risk of unvalidated free-text entry instead of structured/coded fields in health information systems?",
+      "rationale": "Unstructured free text with typos or inconsistent terms makes reliable aggregation, analytics, and automated decision support much harder.",
+      "choices": [
+        {
+          "text": "Harder data aggregation, inconsistency, and higher error/ambiguity in reporting",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Automatic 100% coding accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero storage space usage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Instant national immunization",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'data completeness' measure in a patient registration or clinical dataset?",
+      "rationale": "Completeness measures the extent to which required fields and expected records are populated rather than missing.",
+      "choices": [
+        {
+          "text": "Proportion of required fields/records present without missing values",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Font size used on reports",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Number of printers in the building",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speed of internet browsing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-126": [
+    {
+      "text": "Which four classic management functions were originally articulated by Henri Fayol?",
+      "rationale": "Planning, organizing, commanding/leading, and controlling (alongside coordinating) form foundational management functions.",
+      "choices": [
+        {
+          "text": "Planning, organizing, leading/commanding, and controlling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Coding, welding, farming, and sailing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Typing, scanning, laminating, and sweeping",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guessing, ignoring, delaying, and blaming",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the 'S' stand for in SMART objectives used for operational planning?",
+      "rationale": "SMART stands for Specific, Measurable, Achievable, Relevant, and Time-bound.",
+      "choices": [
+        {
+          "text": "Specific",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Secret",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Random",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In organizational structure, what does 'span of control' refer to?",
+      "rationale": "Span of control is the number of subordinates a manager can supervise effectively.",
+      "choices": [
+        {
+          "text": "Number of subordinates a manager supervises effectively",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Voltage of wall sockets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Length of a lunch break",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Width of a corridor",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which leadership style involves consulting team members, sharing information, and encouraging input before final decisions?",
+      "rationale": "Democratic/participative leadership engages staff input, often boosting morale and buy-in when time permits.",
+      "choices": [
+        {
+          "text": "Democratic / participative leadership",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total neglect/abdication",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Purely punitive silence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero communication",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is delegation important for a Records or Health Information Unit supervisor?",
+      "rationale": "Effective delegation assigns appropriate tasks with clear authority and accountability so supervisors focus on oversight, quality, and bottlenecks.",
+      "choices": [
+        {
+          "text": "It distributes workload appropriately while maintaining accountability and staff development",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It means dumping blame without guidance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates quality checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It removes all deadlines",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which management tool visually maps tasks, start/end dates, and timelines across a project schedule?",
+      "rationale": "A Gantt chart displays project activities along a timeline to track progress and schedule dependencies.",
+      "choices": [
+        {
+          "text": "Gantt chart",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stethoscope",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Centrifuge rotor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Microtome blade",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a SWOT analysis used for service planning, what do 'Strengths' and 'Opportunities' represent?",
+      "rationale": "Strengths and Weaknesses are internal to the unit/organization, whereas Opportunities and Threats are external environmental factors.",
+      "choices": [
+        {
+          "text": "Strengths are internal advantages; opportunities are favourable external factors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both are strictly financial debts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strengths are external threats",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Opportunities are internal staffing shortages",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary purpose of a standard operating procedure (SOP) in a health records department?",
+      "rationale": "SOPs establish consistent, repeatable, compliant step-by-step workflows across staff and shifts.",
+      "choices": [
+        {
+          "text": "Ensuring consistent, accurate, and compliant execution of routine tasks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing staff training completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding errors from auditors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preventing workflow improvements",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which motivation theory groups human needs from physiological and safety up to esteem and self-actualization?",
+      "rationale": "Maslow's hierarchy of needs outlines foundational survival/safety needs before higher-order growth and recognition needs.",
+      "choices": [
+        {
+          "text": "Maslow's hierarchy of needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Beer-Lambert law",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hooke's law",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ohm's law",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When resolving a workflow conflict between two clerks over filing backlogs, what is a constructive supervisory step?",
+      "rationale": "Listening neutrally to both sides, clarifying facts and priorities objectively, and agreeing on a fair action plan addresses root causes constructively.",
+      "choices": [
+        {
+          "text": "Hear both perspectives objectively, clarify priorities, and agree on concrete next steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shouting publicly in front of patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring the issue until files pile up",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Punishing bystanders",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-127": [
+    {
+      "text": "Which level of measurement (NOIR) classifies patient blood group (A, B, AB, O) or sex into named categories with NO intrinsic order?",
+      "rationale": "Nominal scale categorizes qualitative labels without ranking or numerical distance.",
+      "choices": [
+        {
+          "text": "Nominal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ordinal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Interval",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ratio",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which NOIR scale applies to pain severity rated as 'mild', 'moderate', or 'severe'?",
+      "rationale": "Ordinal scale orders categories by rank (mild < moderate < severe), though intervals between ranks are not necessarily equal.",
+      "choices": [
+        {
+          "text": "Ordinal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nominal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ratio",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Binary only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is patient age in years or birth weight in kilograms classified as a RATIO variable?",
+      "rationale": "Ratio variables have equal intervals AND a true meaningful zero point (0 kg means zero weight), allowing valid ratios like twice as heavy.",
+      "choices": [
+        {
+          "text": "Equal intervals plus a true meaningful zero point",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "No zero point exists",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It is always a text label",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It cannot be averaged",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "For the outpatient waiting times (in minutes): 10, 12, 15, 18, 95—which measure of central tendency is LEAST distorted by the extreme outlier (95)?",
+      "rationale": "The median (middle ordered value = 15 minutes) resists extreme skew/outliers far better than the arithmetic mean.",
+      "choices": [
+        {
+          "text": "Median",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Arithmetic mean",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sum of values",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maximum value",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the arithmetic mean of the five daily admissions counts: 12, 18, 15, 20, and 15?",
+      "rationale": "Mean = (12 + 18 + 15 + 20 + 15) / 5 = 80 / 5 = 16.",
+      "choices": [
+        {
+          "text": "16",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "15",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "18",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which measure of dispersion equals the square root of variance and sits in the SAME units as the original data?",
+      "rationale": "Standard deviation takes the square root of variance, returning spread to the original measurement units.",
+      "choices": [
+        {
+          "text": "Standard deviation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mode",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Percentage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sample size n",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key difference between a POPULATION and a SAMPLE in medical statistics?",
+      "rationale": "A population is the complete set of all individuals/units of interest, whereas a sample is a subset selected from that population for study.",
+      "choices": [
+        {
+          "text": "Population is all units of interest; sample is a subset drawn from it",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sample is always larger than population",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Population never has a parameter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They mean the exact same thing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which sampling method divides the population into distinct subgroups (strata, e.g., wards or age groups) and samples from each?",
+      "rationale": "Stratified sampling partitions the population into homogeneous strata and draws samples from each stratum to ensure representation.",
+      "choices": [
+        {
+          "text": "Stratified sampling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Convenience sampling only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accidental street picking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guessing without frame",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which chart type is most appropriate for displaying frequencies of DISCRETE nominal categories such as diagnosis groups?",
+      "rationale": "A bar chart (or column chart) cleanly compares discrete categories with separated bars.",
+      "choices": [
+        {
+          "text": "Bar chart",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Box-and-whisker for nominal names",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pie chart with 40 slices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scatterplot of one category",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In systematic sampling with N = 600 folders and target sample n = 60, what is the sampling interval k?",
+      "rationale": "Sampling interval k = N / n = 600 / 60 = 10 (select every 10th folder after a random start between 1 and 10).",
+      "choices": [
+        {
+          "text": "10",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "6",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "60",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-225": [
+    {
+      "text": "In the Software Development Life Cycle (SDLC), what is the primary goal of the REQUIREMENTS ANALYSIS phase?",
+      "rationale": "Requirements analysis gathers, clarifies, and documents functional and non-functional user/clinical needs before committing to system design and coding.",
+      "choices": [
+        {
+          "text": "Clarifying and documenting what users and workflows need the system to do",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping testing entirely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Buying printers before talking to staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting legacy archives on day one",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a Data Flow Diagram (DFD), what does a rounded rectangle or circle typically represent?",
+      "rationale": "Processes transform incoming data flows into outgoing data flows (e.g., 'Register Patient' or 'Generate Monthly Report').",
+      "choices": [
+        {
+          "text": "A process that transforms input data into output data",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A physical server power cord",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A paper folder rack",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A staff lunch break",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the practical value of building a UI PROTOTYPE early with records clerks and nurses before full coding?",
+      "rationale": "Prototypes let end users test screens and workflows early, catching usability gaps and workflow mismatches cheaply before full development.",
+      "choices": [
+        {
+          "text": "Surfacing workflow and screen usability issues early before full build cost",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing database security",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating user testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing final certificates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which system changeover approach runs the NEW system and OLD system side by side for a transition period to reduce risk?",
+      "rationale": "Parallel changeover keeps the legacy workflow running alongside the new system temporarily so failures don't halt operations immediately.",
+      "choices": [
+        {
+          "text": "Parallel changeover",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Abrupt unbacked cutover at noon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Never testing before launch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding manuals from users",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'User Acceptance Testing (UAT)' verify prior to go-live?",
+      "rationale": "UAT confirms with real or representative end users that the system supports actual clinical/records tasks accurately and reliably in realistic scenarios.",
+      "choices": [
+        {
+          "text": "End users verify real-world task support and readiness before go-live",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Checking wall paint colour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measuring office room height",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counting desk chairs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Entity-Relationship (ER) modelling, what does a 'one-to-many' (1:N) relationship between PATIENT and ENCOUNTER represent?",
+      "rationale": "One patient can have zero, one, or many clinic/ward encounters over time, while each encounter belongs to a single patient.",
+      "choices": [
+        {
+          "text": "One patient can have multiple encounters over time",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every encounter has ten different patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patients never visit more than once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Entities have no attributes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is change management crucial when introducing a new digital records tool into a busy hospital unit?",
+      "rationale": "Staff workflows, habits, and anxiety affect adoption; clear training, champions, and workflow support prevent workarounds and resistance.",
+      "choices": [
+        {
+          "text": "Workflow habits and training strongly shape smooth adoption and safe use",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Staff never need training on new tools",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Change management adds unnecessary confusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only IT staff ever touch patient data",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'non-functional requirement' in system design?",
+      "rationale": "Non-functional requirements specify quality attributes such as performance/response speed, uptime reliability, security, and usability rather than specific features.",
+      "choices": [
+        {
+          "text": "System quality attributes like performance, security, reliability, and availability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A feature that does nothing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A broken hyperlink",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An unused spreadsheet",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a Use Case diagram, what does an 'Actor' represent?",
+      "rationale": "An actor represents an external user role, person, or external system interacting with the system to achieve a goal.",
+      "choices": [
+        {
+          "text": "An external role, user, or system interacting with the system",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A database table column",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A CSS stylesheet rule",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A hardware cooling fan",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should system analysts document assumptions and edge cases (such as poor internet connectivity) in health IT design?",
+      "rationale": "Documenting constraints like intermittent connectivity informs offline queuing, sync handling, and realistic expectations in facilities.",
+      "choices": [
+        {
+          "text": "It guides resilient design (such as offline/retry handling) under real-world constraints",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It slows down project planning permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Edge cases never happen in hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assumptions replace user feedback",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-226": [
+    {
+      "text": "Which SQL statement retrieves selected columns from a database table?",
+      "rationale": "SELECT specifies the columns/expressions to query from a table via FROM.",
+      "choices": [
+        {
+          "text": "SELECT",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "DROP DATABASE",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "FORMAT DRIVE",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SHUTDOWN",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a relational database, what is the primary role of a PRIMARY KEY?",
+      "rationale": "A primary key uniquely identifies each row in a table and cannot contain NULL values.",
+      "choices": [
+        {
+          "text": "Uniquely identifying each record row with non-null values",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing duplicate blank rows",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compressing image files",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sending SMS messages",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a FOREIGN KEY in a relational schema?",
+      "rationale": "A foreign key is a column (or set of columns) in one table referencing the primary key of another table to enforce referential integrity.",
+      "choices": [
+        {
+          "text": "A field linking to a primary key in another table to maintain relational integrity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A password stored in plain text",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An unindexed text blob",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A backup zip archive",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the main goal of database NORMALIZATION (such as 1NF, 2NF, 3NF)?",
+      "rationale": "Normalization reduces redundant duplicated data and prevents update, insertion, and deletion anomalies.",
+      "choices": [
+        {
+          "text": "Reducing data redundancy and preventing update/insertion/deletion anomalies",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Duplicating every patient address 20 times",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting primary keys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removing all table relationships",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which SQL clause filters rows based on a specified condition before grouping or projection?",
+      "rationale": "WHERE filters individual rows matching criteria (e.g., WHERE encounter_date >= '2026-01-01').",
+      "choices": [
+        {
+          "text": "WHERE",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "RENAME COLUMN",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "TRUNCATE ALL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "REBOOT",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does ACID stand for in reliable database transaction processing?",
+      "rationale": "Atomicity, Consistency, Isolation, and Durability guarantee safe, reliable transactions even amid crashes or concurrent access.",
+      "choices": [
+        {
+          "text": "Atomicity, Consistency, Isolation, Durability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Audio, Cache, Input, Display",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Access, Copy, Insert, Delete",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Archive, Compress, Index, Drop",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which SQL aggregate function counts the number of rows or non-null values in a group?",
+      "rationale": "COUNT() returns row or non-null value counts, commonly paired with GROUP BY for summary tables.",
+      "choices": [
+        {
+          "text": "COUNT()",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "FORMAT_DISK()",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PING()",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SCAN_WIFI()",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is parameterized querying (prepared statements) vital when building database-backed applications?",
+      "rationale": "Parameterized queries separate SQL command structure from user input, preventing SQL injection attacks.",
+      "choices": [
+        {
+          "text": "It prevents SQL injection by separating code structure from user input",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It makes queries run slower on purpose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It exposes passwords in URLs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It disables table constraints",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a database INDEX primarily improve?",
+      "rationale": "An index accelerates data lookup/filtering speed on indexed columns at the cost of extra storage and write overhead.",
+      "choices": [
+        {
+          "text": "Query read/lookup speed on indexed columns",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Physical screen brightness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Room ventilation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Battery charging speed",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should production database changes be tested in a staging/test environment first?",
+      "rationale": "Testing migrations and queries in staging catches schema errors, data loss risks, or slow queries before touching live patient/operational data.",
+      "choices": [
+        {
+          "text": "Catching errors and migration risks safely before affecting live production data",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Staging servers have no data types",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Production databases never have backups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Testing is only for games",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-227": [
+    {
+      "text": "Which network scope connects computers and devices within a single building or hospital campus?",
+      "rationale": "A Local Area Network (LAN) interconnects devices across a localized area such as a clinic or hospital building.",
+      "choices": [
+        {
+          "text": "Local Area Network (LAN)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Solar eclipse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Magnetic tape reel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paper ledger",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary function of a ROUTER connecting a local hospital network to the wider internet?",
+      "rationale": "A router forwards packets between distinct networks (such as LAN and WAN/internet) using IP routing logic.",
+      "choices": [
+        {
+          "text": "Forwarding data packets between different networks such as LAN and WAN",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Printing barcode labels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Storing patient blood samples",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cutting optical fibres",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does HTTPS add over plain HTTP when transmitting health data across web browsers and servers?",
+      "rationale": "HTTPS encrypts data in transit via TLS and authenticates server identity, protecting sensitive data against eavesdropping or tampering.",
+      "choices": [
+        {
+          "text": "TLS encryption and server authentication for data in transit",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Free unlimited mobile airtime",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Automatic paper printing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removal of all passwords",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which protocol translates human-readable domain names (like `example.org`) into IP addresses?",
+      "rationale": "DNS (Domain Name System) resolves domain names to IP addresses so clients can locate network hosts.",
+      "choices": [
+        {
+          "text": "DNS (Domain Name System)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "HDMI",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SATA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "USB-C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common wireless security risk on an open or weakly configured Wi-Fi network in a busy clinic?",
+      "rationale": "Unencrypted or weakly protected Wi-Fi exposes network traffic to interception and unauthorized access.",
+      "choices": [
+        {
+          "text": "Eavesdropping and unauthorized access on unencrypted/weakly secured traffic",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Preventing computer boot-up",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Magnetizing steel filing cabinets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increasing paper weight",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a FIREWALL do on a network boundary?",
+      "rationale": "A firewall filters incoming and outgoing network traffic based on security rules to block unauthorized connections.",
+      "choices": [
+        {
+          "text": "Filters network traffic according to security rules to block unauthorized access",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Extinguishes electrical sparks in walls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compresses JPEG photos",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Schedules nurse shifts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'latency' measure in a computer network connection?",
+      "rationale": "Latency is the time delay for data packets to travel from source to destination (often measured as round-trip ping time in milliseconds).",
+      "choices": [
+        {
+          "text": "Time delay for data packets to travel across a network",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Number of monitors on a desk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hard drive capacity in terabytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screen contrast ratio",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is network segmentation (e.g., separating guest Wi-Fi from clinical/records systems) good security practice?",
+      "rationale": "Segmenting networks limits lateral movement if a guest or lower-trust device is compromised, protecting core health systems.",
+      "choices": [
+        {
+          "text": "It isolates higher-trust health systems from lower-trust guest or general traffic",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It requires buying ten servers per room",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It slows down local typing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It removes access controls",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which tool/command is commonly used to test basic network reachability and round-trip delay to a host?",
+      "rationale": "Ping sends ICMP echo requests and measures response time and packet loss to test reachability.",
+      "choices": [
+        {
+          "text": "ping",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "SELECT *",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "EXCEL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "AUTOCLAVE",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary advantage of a Virtual Private Network (VPN) for authorized remote health information workers?",
+      "rationale": "A VPN creates an encrypted tunnel over public networks so authorized remote users can reach internal resources more securely.",
+      "choices": [
+        {
+          "text": "Encrypted tunnel protecting remote access over untrusted networks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating need for user authentication",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Doubling monitor size",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing local backups",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-228": [
+    {
+      "text": "In pathophysiology, what is the difference between a SYMPTOM and a SIGN?",
+      "rationale": "A symptom is a subjective experience reported by the patient (e.g., dizziness or nausea), whereas a sign is an objective finding observed or measured (e.g., fever 39.2°C or rash).",
+      "choices": [
+        {
+          "text": "Symptom is subjective (patient-reported); sign is objective (observable/measurable)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sign is always imaginary; symptom is always a lab test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They mean the exact same thing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Symptoms only appear after death",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'aetiology' (etiology) refer to in pathology and clinical coding?",
+      "rationale": "Aetiology is the underlying cause or origin of a disease or pathological condition (e.g., Plasmodium falciparum infection or hypertension).",
+      "choices": [
+        {
+          "text": "Underlying cause or origin of a disease",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Post-mortem burial site",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital cafeteria menu",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medical record folder colour",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key distinction between ACUTE and CHRONIC disease course?",
+      "rationale": "Acute conditions generally have a rapid onset and relatively short duration, whereas chronic conditions develop gradually or persist over a long period.",
+      "choices": [
+        {
+          "text": "Acute typically has rapid onset/shorter course; chronic persists or progresses long-term",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic conditions last less than 5 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute conditions never require hospital care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic conditions cannot be recorded in charts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cardinal signs characterize classic acute inflammation?",
+      "rationale": "Heat (calor), redness (rubor), swelling (tumour), pain (dolor), and loss of function (functio laesa) reflect vascular and cellular inflammatory responses.",
+      "choices": [
+        {
+          "text": "Redness, heat, swelling, pain, and altered function",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hair growth and fingernail whitening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Decreased blood flow and zero immune cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Painless bone lengthening",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'hypertension' mean pathophysiologically when documented in an outpatient record?",
+      "rationale": "Persistently elevated systemic arterial blood pressure above established clinical thresholds.",
+      "choices": [
+        {
+          "text": "Persistently elevated arterial blood pressure",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Abnormally low blood sugar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slow resting heart rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive red blood cell destruction only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In diabetes mellitus, what core endocrine/metabolic disruption impairs blood glucose regulation?",
+      "rationale": "Deficient insulin secretion, impaired insulin action (insulin resistance), or both disrupt glucose uptake and metabolic homeostasis.",
+      "choices": [
+        {
+          "text": "Impaired insulin secretion, insulin resistance, or both affecting glucose homeostasis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive bile production only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absence of stomach acid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overproduction of growth hormone in toes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'ischaemia' (ischemia) in tissue pathophysiology?",
+      "rationale": "Ischaemia is inadequate blood supply (and thus reduced oxygen/nutrient delivery) to an organ or tissue, which if prolonged can cause infarction.",
+      "choices": [
+        {
+          "text": "Inadequate blood supply to a tissue or organ",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive water intake",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal resting breathing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Healthy skin tanning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is distinguishing 'primary diagnosis' from 'comorbidities' important in health information and coding?",
+      "rationale": "The principal/primary diagnosis captures the main condition established as chiefly responsible for the admission/episode, while comorbidities reflect coexisting conditions affecting care and risk.",
+      "choices": [
+        {
+          "text": "It separates the main reason for the episode from coexisting conditions for accurate coding and analysis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Comorbidities never affect patient care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary diagnosis is chosen randomly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coding ignores discharge summaries",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'sepsis' in broad clinical terms?",
+      "rationale": "Sepsis is a life-threatening organ dysfunction caused by a dysregulated host response to infection.",
+      "choices": [
+        {
+          "text": "Life-threatening organ dysfunction from a dysregulated host response to infection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A mild seasonal allergy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A healed superficial scratch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A normal fasting lipid value",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'prognosis' mean when recorded in a clinical summary?",
+      "rationale": "Prognosis is the predicted likely course and outcome of a disease or condition based on clinical factors and treatment.",
+      "choices": [
+        {
+          "text": "Expected likely course and outcome of a condition",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The patient's home address",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The hospital's telephone number",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A laboratory centrifuge speed",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-229": [
+    {
+      "text": "What is the purpose of a 'conditional statement' (`if / elif / else`) in programming?",
+      "rationale": "Conditional statements branch execution so different code blocks run depending on whether boolean conditions evaluate to true or false.",
+      "choices": [
+        {
+          "text": "Executing different code paths based on true/false conditions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Storing plain-text passwords in source code",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shutting down the monitor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting Git history",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should input validation run on both client forms AND the backend server in web applications?",
+      "rationale": "Client-side validation gives instant user feedback, while backend validation enforces data integrity and security even if browser checks are bypassed.",
+      "choices": [
+        {
+          "text": "Backend validation protects integrity and security even if client checks are bypassed",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Backend servers cannot read numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Browsers never allow editing requests",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Validation slows down typing to zero",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'loop' (such as `for` or `while`) used for in software development?",
+      "rationale": "Loops repeat a block of instructions across items in a collection or while a condition holds, avoiding repetitive code.",
+      "choices": [
+        {
+          "text": "Repeating instructions over items or while a condition holds",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Formatting hard drives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Turning off Wi-Fi",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing a single static word once",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is version control (such as Git) essential when developing software projects?",
+      "rationale": "Version control tracks code changes over time, supports safe branching/experimentation, enables rollbacks when bugs appear, and aids collaboration.",
+      "choices": [
+        {
+          "text": "Tracking history, enabling safe changes/rollbacks, and supporting collaboration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Automatically fixing broken hardware",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing all unit tests",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypting office chairs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is an API (Application Programming Interface) in modern software systems?",
+      "rationale": "An API defines clear endpoints, contracts, and data formats allowing one software component or service to communicate with another.",
+      "choices": [
+        {
+          "text": "A defined interface enabling software components or services to communicate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A physical keyboard key",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A paper attendance book",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A cooling fan",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a 'syntax error' mean when running or compiling a program?",
+      "rationale": "A syntax error violates the programming language's grammar/rules (e.g., missing colon, bracket, or quote), preventing parsing/execution.",
+      "choices": [
+        {
+          "text": "Code violates language grammar/syntax rules",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The patient forgot their ID card",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The office electricity bill is unpaid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The printer ran out of toner",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is writing clear functions with descriptive names and brief comments valuable in application code?",
+      "rationale": "Modular functions with clear names make code easier to read, test, debug, and maintain over time.",
+      "choices": [
+        {
+          "text": "Improving readability, maintainability, testing, and debugging",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making the file size larger for no reason",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding logic from every developer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preventing code reuse",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'unit test' in software engineering?",
+      "rationale": "A unit test verifies a small, isolated piece of logic (such as a function or calculation) against expected outputs and edge cases.",
+      "choices": [
+        {
+          "text": "Automated check verifying a small isolated piece of logic behaves as expected",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Testing an entire hospital building with water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reading user reviews on a poster",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unplugging the server rack",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should sensitive secrets (such as API keys or database credentials) NOT be stored in?",
+      "rationale": "Hardcoding secrets in source files or committing them to Git repositories risks accidental exposure.",
+      "choices": [
+        {
+          "text": "Hardcoded source code or committed Git repositories",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Environment variables/secret managers outside source control",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypted deployment vaults",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricted server configs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'logic error' in a program?",
+      "rationale": "A logic error allows the program to run without crashing yet produces wrong outputs because the algorithm or condition is flawed.",
+      "choices": [
+        {
+          "text": "Program runs without syntax crash but produces incorrect results due to flawed logic",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Missing a closing parenthesis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A power outage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A cracked screen",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-230": [
+    {
+      "text": "In healthcare quality and patient safety, what is an 'adverse event'?",
+      "rationale": "An adverse event is an unintended injury or complication resulting from healthcare management rather than the underlying disease process itself.",
+      "choices": [
+        {
+          "text": "Unintended harm/complication resulting from healthcare management rather than underlying illness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A routine scheduled follow-up",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A normal vital sign reading",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A clean surgical handwash",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'near miss' (close call) in patient safety reporting?",
+      "rationale": "A near miss is an event or error that could have caused harm to a patient but was caught or averted before reaching the patient.",
+      "choices": [
+        {
+          "text": "An error/hazard caught before reaching or harming the patient",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A confirmed fatal error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An annual holiday leave",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A printed brochure",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does a 'just culture' in patient safety encourage incident reporting rather than cover-ups?",
+      "rationale": "A just culture distinguishes honest system/workflow vulnerabilities and human error from reckless misconduct, encouraging open reporting so systems can be improved.",
+      "choices": [
+        {
+          "text": "It addresses system flaws and human error fairly without punishing honest reporting blindly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It ignores every mistake permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It blames junior staff automatically for every system gap",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It forbids incident logs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary goal of a Root Cause Analysis (RCA) after a serious safety incident?",
+      "rationale": "RCA looks beyond surface blame to uncover underlying system, process, communication, or design factors that allowed the error to happen.",
+      "choices": [
+        {
+          "text": "Identifying underlying system and process causes to prevent recurrence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Finding a scapegoat quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting incident records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delaying corrective action indefinitely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Donabedian's quality framework, what does 'PROCESS' measure?",
+      "rationale": "Process measures how care or workflows are actually delivered (e.g., hand hygiene compliance, timely triage, accurate registration checks).",
+      "choices": [
+        {
+          "text": "How care/workflows are delivered in practice (actions and steps)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital building square metres",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Long-term patient mortality alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Annual rain gauge totals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Donabedian's quality framework, what does 'STRUCTURE' measure?",
+      "rationale": "Structure covers relatively stable resources, staffing, equipment, facilities, and organizational arrangements supporting care.",
+      "choices": [
+        {
+          "text": "Resources, facilities, equipment, staffing, and organizational readiness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patient satisfaction scores alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thirty-day readmission rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Average outpatient wait time",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the 'PDSA' cycle stand for in continuous quality improvement?",
+      "rationale": "Plan–Do–Study–Act provides a structured iterative cycle for testing small workflow changes and evaluating results.",
+      "choices": [
+        {
+          "text": "Plan–Do–Study–Act",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Print–Delete–Save–Archive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pulse–Diastole–Systole–Auscultation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paper–Desk–Shelf–Audit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is verifying 'two patient identifiers' before procedures, medication, or specimen/record actions a core safety practice?",
+      "rationale": "Using at least two reliable identifiers (such as full name and date of birth or folder ID) prevents wrong-patient care or record mix-ups.",
+      "choices": [
+        {
+          "text": "Preventing wrong-patient errors, mislabelled samples, and record mix-ups",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Increasing clerk typing speed by 500%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shortening consultation rooms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing clinical judgement",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'sentinel event' in patient safety terminology?",
+      "rationale": "A sentinel event is an unexpected occurrence involving death or serious physical or psychological injury/risk requiring immediate investigation and response.",
+      "choices": [
+        {
+          "text": "An unexpected event involving death or serious harm requiring urgent review",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A routine stock count",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A normal discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A scheduled staff meeting",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does clear handoff/communication across shifts or units improve patient safety?",
+      "rationale": "Structured handoffs transfer critical status, pending tests, allergies, and risks accurately so nothing drops between shifts or teams.",
+      "choices": [
+        {
+          "text": "Transferring key status, risks, and pending actions accurately across transitions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating shift notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speaking quietly in hallways",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on memory alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
