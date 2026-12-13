@@ -1,0 +1,1836 @@
+{
+  "PA-419": [
+    {
+      "text": "Which core clinical competency is emphasized in Psychiatry Clerkship (PA-419) for Physician Assistant practice?",
+      "rationale": "Competency in Psychiatry Clerkship centers on structured assessment, sound clinical judgment, and safe patient-centered decision-making.",
+      "choices": [
+        {
+          "text": "Structured assessment, sound clinical judgment, and safe patient-centered care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Jumping to conclusions without verifying history or examination findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient safety risks or allergies during care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acting outside authorized training without supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering thorough clinical and social context important in Psychiatry Clerkship (PA-419)?",
+      "rationale": "Symptom patterns, risk factors, comorbidities, medications, and living context help differentiate possibilities and tailor safe plans.",
+      "choices": [
+        {
+          "text": "Patient background never affects risk or presentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinical context, risk factors, and history refine differentials and safe plans",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every similar complaint shares one identical cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or access barriers never impact outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient in Psychiatry Clerkship (PA-419), what should be prioritized first?",
+      "rationale": "Recognizing immediate life- or limb-threatening red flags, physiological instability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Routine administrative steps before checking acute stability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor details while warning signs go unaddressed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate life/limb red flags, instability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unnecessary delay when acute risk is present",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common clinical reasoning pitfall to avoid in Psychiatry Clerkship (PA-419)?",
+      "rationale": "Premature closure or relying on a single isolated clue without cross-checking full clinical context can miss key conditions.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests strengthens accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing when symptoms persist or worsen is sound practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accounting for test limitations avoids over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Premature closure or relying on one isolated clue without full context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with nurses, diagnostic/records staff, and doctors strengthen Psychiatry Clerkship (PA-419) workflows?",
+      "rationale": "Clear communication, accurate handovers, and mutual role respect keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Clear communication, accurate handovers, and coordinated teamwork",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Issuing conflicting instructions without team alignment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving critical updates out of handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied teams never affect patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate clinical documentation essential in Psychiatry Clerkship (PA-419)?",
+      "rationale": "Thorough notes capture assessment findings, clinical reasoning, management plans, counselling, and follow-up for continuity and accountability.",
+      "choices": [
+        {
+          "text": "Trusting memory instead of recording key details",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capturing findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Writing unclear or incomplete entries after care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as optional",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to care and follow-up be monitored in Psychiatry Clerkship (PA-419)?",
+      "rationale": "Re-checking symptoms, vitals, side effects, and adherence allows timely adjustment or escalation if a patient deteriorates.",
+      "choices": [
+        {
+          "text": "Never reviewing whether management helped or caused harm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking new or worsening warning signs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-checking clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple therapies blindly without tracking effect",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What approach best supports safe patient adherence and understanding in Psychiatry Clerkship (PA-419)?",
+      "rationale": "Plain language, checking understanding ('teach-back'), and realistic steps tailored to daily life help patients follow care safely.",
+      "choices": [
+        {
+          "text": "Rushing through dense jargon without checking comprehension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overloading patients with unprioritized instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring cost, access, or side-effect realities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, teach-back checks, and realistic everyday steps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should consent, privacy, and professional ethics be maintained in Psychiatry Clerkship (PA-419)?",
+      "rationale": "Obtaining informed consent, safeguarding privacy and dignity, respecting scope limits, and reporting errors honestly protect trust and safety.",
+      "choices": [
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proceeding without explaining or respecting informed consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually outside authorized care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding mistakes instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is pre-procedure and clinical safety verification critical in Psychiatry Clerkship (PA-419)?",
+      "rationale": "Verifying patient identity, indication, allergies, sterile/equipment checks, and post-care monitoring prevents avoidable harm.",
+      "choices": [
+        {
+          "text": "Skipping safety checks during busy clinic hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verifying identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared supplies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-procedure observation needs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-425": [
+    {
+      "text": "Which core clinical competency is emphasized in Emergency Medicine Clerkship (PA-425) for Physician Assistant practice?",
+      "rationale": "Competency in Emergency Medicine Clerkship centers on structured assessment, sound clinical judgment, and safe patient-centered decision-making.",
+      "choices": [
+        {
+          "text": "Jumping to conclusions without verifying history or examination findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient safety risks or allergies during care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structured assessment, sound clinical judgment, and safe patient-centered care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting outside authorized training without supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering thorough clinical and social context important in Emergency Medicine Clerkship (PA-425)?",
+      "rationale": "Symptom patterns, risk factors, comorbidities, medications, and living context help differentiate possibilities and tailor safe plans.",
+      "choices": [
+        {
+          "text": "Patient background never affects risk or presentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every similar complaint shares one identical cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or access barriers never impact outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinical context, risk factors, and history refine differentials and safe plans",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient in Emergency Medicine Clerkship (PA-425), what should be prioritized first?",
+      "rationale": "Recognizing immediate life- or limb-threatening red flags, physiological instability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Immediate life/limb red flags, instability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Routine administrative steps before checking acute stability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor details while warning signs go unaddressed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unnecessary delay when acute risk is present",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common clinical reasoning pitfall to avoid in Emergency Medicine Clerkship (PA-425)?",
+      "rationale": "Premature closure or relying on a single isolated clue without cross-checking full clinical context can miss key conditions.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests strengthens accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Premature closure or relying on one isolated clue without full context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing when symptoms persist or worsen is sound practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accounting for test limitations avoids over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with nurses, diagnostic/records staff, and doctors strengthen Emergency Medicine Clerkship (PA-425) workflows?",
+      "rationale": "Clear communication, accurate handovers, and mutual role respect keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Issuing conflicting instructions without team alignment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving critical updates out of handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear communication, accurate handovers, and coordinated teamwork",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied teams never affect patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate clinical documentation essential in Emergency Medicine Clerkship (PA-425)?",
+      "rationale": "Thorough notes capture assessment findings, clinical reasoning, management plans, counselling, and follow-up for continuity and accountability.",
+      "choices": [
+        {
+          "text": "Trusting memory instead of recording key details",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing unclear or incomplete entries after care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as optional",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capturing findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to care and follow-up be monitored in Emergency Medicine Clerkship (PA-425)?",
+      "rationale": "Re-checking symptoms, vitals, side effects, and adherence allows timely adjustment or escalation if a patient deteriorates.",
+      "choices": [
+        {
+          "text": "Re-checking clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never reviewing whether management helped or caused harm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking new or worsening warning signs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple therapies blindly without tracking effect",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What approach best supports safe patient adherence and understanding in Emergency Medicine Clerkship (PA-425)?",
+      "rationale": "Plain language, checking understanding ('teach-back'), and realistic steps tailored to daily life help patients follow care safely.",
+      "choices": [
+        {
+          "text": "Rushing through dense jargon without checking comprehension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, teach-back checks, and realistic everyday steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Overloading patients with unprioritized instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring cost, access, or side-effect realities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should consent, privacy, and professional ethics be maintained in Emergency Medicine Clerkship (PA-425)?",
+      "rationale": "Obtaining informed consent, safeguarding privacy and dignity, respecting scope limits, and reporting errors honestly protect trust and safety.",
+      "choices": [
+        {
+          "text": "Proceeding without explaining or respecting informed consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually outside authorized care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding mistakes instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is pre-procedure and clinical safety verification critical in Emergency Medicine Clerkship (PA-425)?",
+      "rationale": "Verifying patient identity, indication, allergies, sterile/equipment checks, and post-care monitoring prevents avoidable harm.",
+      "choices": [
+        {
+          "text": "Skipping safety checks during busy clinic hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared supplies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-procedure observation needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verifying identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-426": [
+    {
+      "text": "Which core clinical competency is emphasized in Preceptorship / Primary Care Clerkship (PA-426) for Physician Assistant practice?",
+      "rationale": "Competency in Preceptorship / Primary Care Clerkship centers on structured assessment, sound clinical judgment, and safe patient-centered decision-making.",
+      "choices": [
+        {
+          "text": "Structured assessment, sound clinical judgment, and safe patient-centered care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Jumping to conclusions without verifying history or examination findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient safety risks or allergies during care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acting outside authorized training without supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering thorough clinical and social context important in Preceptorship / Primary Care Clerkship (PA-426)?",
+      "rationale": "Symptom patterns, risk factors, comorbidities, medications, and living context help differentiate possibilities and tailor safe plans.",
+      "choices": [
+        {
+          "text": "Patient background never affects risk or presentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinical context, risk factors, and history refine differentials and safe plans",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every similar complaint shares one identical cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or access barriers never impact outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient in Preceptorship / Primary Care Clerkship (PA-426), what should be prioritized first?",
+      "rationale": "Recognizing immediate life- or limb-threatening red flags, physiological instability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Routine administrative steps before checking acute stability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor details while warning signs go unaddressed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate life/limb red flags, instability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unnecessary delay when acute risk is present",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common clinical reasoning pitfall to avoid in Preceptorship / Primary Care Clerkship (PA-426)?",
+      "rationale": "Premature closure or relying on a single isolated clue without cross-checking full clinical context can miss key conditions.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests strengthens accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing when symptoms persist or worsen is sound practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accounting for test limitations avoids over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Premature closure or relying on one isolated clue without full context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with nurses, diagnostic/records staff, and doctors strengthen Preceptorship / Primary Care Clerkship (PA-426) workflows?",
+      "rationale": "Clear communication, accurate handovers, and mutual role respect keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Clear communication, accurate handovers, and coordinated teamwork",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Issuing conflicting instructions without team alignment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving critical updates out of handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied teams never affect patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate clinical documentation essential in Preceptorship / Primary Care Clerkship (PA-426)?",
+      "rationale": "Thorough notes capture assessment findings, clinical reasoning, management plans, counselling, and follow-up for continuity and accountability.",
+      "choices": [
+        {
+          "text": "Trusting memory instead of recording key details",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capturing findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Writing unclear or incomplete entries after care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as optional",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to care and follow-up be monitored in Preceptorship / Primary Care Clerkship (PA-426)?",
+      "rationale": "Re-checking symptoms, vitals, side effects, and adherence allows timely adjustment or escalation if a patient deteriorates.",
+      "choices": [
+        {
+          "text": "Never reviewing whether management helped or caused harm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking new or worsening warning signs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-checking clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple therapies blindly without tracking effect",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What approach best supports safe patient adherence and understanding in Preceptorship / Primary Care Clerkship (PA-426)?",
+      "rationale": "Plain language, checking understanding ('teach-back'), and realistic steps tailored to daily life help patients follow care safely.",
+      "choices": [
+        {
+          "text": "Rushing through dense jargon without checking comprehension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overloading patients with unprioritized instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring cost, access, or side-effect realities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, teach-back checks, and realistic everyday steps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should consent, privacy, and professional ethics be maintained in Preceptorship / Primary Care Clerkship (PA-426)?",
+      "rationale": "Obtaining informed consent, safeguarding privacy and dignity, respecting scope limits, and reporting errors honestly protect trust and safety.",
+      "choices": [
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proceeding without explaining or respecting informed consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually outside authorized care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding mistakes instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is pre-procedure and clinical safety verification critical in Preceptorship / Primary Care Clerkship (PA-426)?",
+      "rationale": "Verifying patient identity, indication, allergies, sterile/equipment checks, and post-care monitoring prevents avoidable harm.",
+      "choices": [
+        {
+          "text": "Skipping safety checks during busy clinic hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verifying identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared supplies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-procedure observation needs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-427": [
+    {
+      "text": "Which core clinical competency is emphasized in ENT Clerkship (PA-427) for Physician Assistant practice?",
+      "rationale": "Competency in ENT Clerkship centers on structured assessment, sound clinical judgment, and safe patient-centered decision-making.",
+      "choices": [
+        {
+          "text": "Jumping to conclusions without verifying history or examination findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient safety risks or allergies during care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structured assessment, sound clinical judgment, and safe patient-centered care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting outside authorized training without supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering thorough clinical and social context important in ENT Clerkship (PA-427)?",
+      "rationale": "Symptom patterns, risk factors, comorbidities, medications, and living context help differentiate possibilities and tailor safe plans.",
+      "choices": [
+        {
+          "text": "Patient background never affects risk or presentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every similar complaint shares one identical cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or access barriers never impact outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinical context, risk factors, and history refine differentials and safe plans",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient in ENT Clerkship (PA-427), what should be prioritized first?",
+      "rationale": "Recognizing immediate life- or limb-threatening red flags, physiological instability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Immediate life/limb red flags, instability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Routine administrative steps before checking acute stability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor details while warning signs go unaddressed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unnecessary delay when acute risk is present",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common clinical reasoning pitfall to avoid in ENT Clerkship (PA-427)?",
+      "rationale": "Premature closure or relying on a single isolated clue without cross-checking full clinical context can miss key conditions.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests strengthens accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Premature closure or relying on one isolated clue without full context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing when symptoms persist or worsen is sound practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accounting for test limitations avoids over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with nurses, diagnostic/records staff, and doctors strengthen ENT Clerkship (PA-427) workflows?",
+      "rationale": "Clear communication, accurate handovers, and mutual role respect keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Issuing conflicting instructions without team alignment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving critical updates out of handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear communication, accurate handovers, and coordinated teamwork",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied teams never affect patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate clinical documentation essential in ENT Clerkship (PA-427)?",
+      "rationale": "Thorough notes capture assessment findings, clinical reasoning, management plans, counselling, and follow-up for continuity and accountability.",
+      "choices": [
+        {
+          "text": "Trusting memory instead of recording key details",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing unclear or incomplete entries after care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as optional",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capturing findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to care and follow-up be monitored in ENT Clerkship (PA-427)?",
+      "rationale": "Re-checking symptoms, vitals, side effects, and adherence allows timely adjustment or escalation if a patient deteriorates.",
+      "choices": [
+        {
+          "text": "Re-checking clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never reviewing whether management helped or caused harm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking new or worsening warning signs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple therapies blindly without tracking effect",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What approach best supports safe patient adherence and understanding in ENT Clerkship (PA-427)?",
+      "rationale": "Plain language, checking understanding ('teach-back'), and realistic steps tailored to daily life help patients follow care safely.",
+      "choices": [
+        {
+          "text": "Rushing through dense jargon without checking comprehension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, teach-back checks, and realistic everyday steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Overloading patients with unprioritized instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring cost, access, or side-effect realities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should consent, privacy, and professional ethics be maintained in ENT Clerkship (PA-427)?",
+      "rationale": "Obtaining informed consent, safeguarding privacy and dignity, respecting scope limits, and reporting errors honestly protect trust and safety.",
+      "choices": [
+        {
+          "text": "Proceeding without explaining or respecting informed consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually outside authorized care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding mistakes instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is pre-procedure and clinical safety verification critical in ENT Clerkship (PA-427)?",
+      "rationale": "Verifying patient identity, indication, allergies, sterile/equipment checks, and post-care monitoring prevents avoidable harm.",
+      "choices": [
+        {
+          "text": "Skipping safety checks during busy clinic hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared supplies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-procedure observation needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verifying identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-428": [
+    {
+      "text": "Which core clinical competency is emphasized in Ophthalmology Clerkship (PA-428) for Physician Assistant practice?",
+      "rationale": "Competency in Ophthalmology Clerkship centers on structured assessment, sound clinical judgment, and safe patient-centered decision-making.",
+      "choices": [
+        {
+          "text": "Structured assessment, sound clinical judgment, and safe patient-centered care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Jumping to conclusions without verifying history or examination findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient safety risks or allergies during care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acting outside authorized training without supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering thorough clinical and social context important in Ophthalmology Clerkship (PA-428)?",
+      "rationale": "Symptom patterns, risk factors, comorbidities, medications, and living context help differentiate possibilities and tailor safe plans.",
+      "choices": [
+        {
+          "text": "Patient background never affects risk or presentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinical context, risk factors, and history refine differentials and safe plans",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every similar complaint shares one identical cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or access barriers never impact outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient in Ophthalmology Clerkship (PA-428), what should be prioritized first?",
+      "rationale": "Recognizing immediate life- or limb-threatening red flags, physiological instability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Routine administrative steps before checking acute stability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor details while warning signs go unaddressed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate life/limb red flags, instability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unnecessary delay when acute risk is present",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common clinical reasoning pitfall to avoid in Ophthalmology Clerkship (PA-428)?",
+      "rationale": "Premature closure or relying on a single isolated clue without cross-checking full clinical context can miss key conditions.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests strengthens accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing when symptoms persist or worsen is sound practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accounting for test limitations avoids over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Premature closure or relying on one isolated clue without full context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with nurses, diagnostic/records staff, and doctors strengthen Ophthalmology Clerkship (PA-428) workflows?",
+      "rationale": "Clear communication, accurate handovers, and mutual role respect keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Clear communication, accurate handovers, and coordinated teamwork",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Issuing conflicting instructions without team alignment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving critical updates out of handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied teams never affect patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate clinical documentation essential in Ophthalmology Clerkship (PA-428)?",
+      "rationale": "Thorough notes capture assessment findings, clinical reasoning, management plans, counselling, and follow-up for continuity and accountability.",
+      "choices": [
+        {
+          "text": "Trusting memory instead of recording key details",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capturing findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Writing unclear or incomplete entries after care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as optional",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to care and follow-up be monitored in Ophthalmology Clerkship (PA-428)?",
+      "rationale": "Re-checking symptoms, vitals, side effects, and adherence allows timely adjustment or escalation if a patient deteriorates.",
+      "choices": [
+        {
+          "text": "Never reviewing whether management helped or caused harm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking new or worsening warning signs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-checking clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple therapies blindly without tracking effect",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What approach best supports safe patient adherence and understanding in Ophthalmology Clerkship (PA-428)?",
+      "rationale": "Plain language, checking understanding ('teach-back'), and realistic steps tailored to daily life help patients follow care safely.",
+      "choices": [
+        {
+          "text": "Rushing through dense jargon without checking comprehension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overloading patients with unprioritized instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring cost, access, or side-effect realities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, teach-back checks, and realistic everyday steps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should consent, privacy, and professional ethics be maintained in Ophthalmology Clerkship (PA-428)?",
+      "rationale": "Obtaining informed consent, safeguarding privacy and dignity, respecting scope limits, and reporting errors honestly protect trust and safety.",
+      "choices": [
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proceeding without explaining or respecting informed consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually outside authorized care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding mistakes instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is pre-procedure and clinical safety verification critical in Ophthalmology Clerkship (PA-428)?",
+      "rationale": "Verifying patient identity, indication, allergies, sterile/equipment checks, and post-care monitoring prevents avoidable harm.",
+      "choices": [
+        {
+          "text": "Skipping safety checks during busy clinic hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verifying identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared supplies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-procedure observation needs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-429": [
+    {
+      "text": "Which core clinical competency is emphasized in Oral Health Clerkship (PA-429) for Physician Assistant practice?",
+      "rationale": "Competency in Oral Health Clerkship centers on structured assessment, sound clinical judgment, and safe patient-centered decision-making.",
+      "choices": [
+        {
+          "text": "Jumping to conclusions without verifying history or examination findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient safety risks or allergies during care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structured assessment, sound clinical judgment, and safe patient-centered care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting outside authorized training without supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering thorough clinical and social context important in Oral Health Clerkship (PA-429)?",
+      "rationale": "Symptom patterns, risk factors, comorbidities, medications, and living context help differentiate possibilities and tailor safe plans.",
+      "choices": [
+        {
+          "text": "Patient background never affects risk or presentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every similar complaint shares one identical cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or access barriers never impact outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinical context, risk factors, and history refine differentials and safe plans",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient in Oral Health Clerkship (PA-429), what should be prioritized first?",
+      "rationale": "Recognizing immediate life- or limb-threatening red flags, physiological instability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Immediate life/limb red flags, instability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Routine administrative steps before checking acute stability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor details while warning signs go unaddressed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unnecessary delay when acute risk is present",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common clinical reasoning pitfall to avoid in Oral Health Clerkship (PA-429)?",
+      "rationale": "Premature closure or relying on a single isolated clue without cross-checking full clinical context can miss key conditions.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests strengthens accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Premature closure or relying on one isolated clue without full context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing when symptoms persist or worsen is sound practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accounting for test limitations avoids over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with nurses, diagnostic/records staff, and doctors strengthen Oral Health Clerkship (PA-429) workflows?",
+      "rationale": "Clear communication, accurate handovers, and mutual role respect keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Issuing conflicting instructions without team alignment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving critical updates out of handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear communication, accurate handovers, and coordinated teamwork",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied teams never affect patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate clinical documentation essential in Oral Health Clerkship (PA-429)?",
+      "rationale": "Thorough notes capture assessment findings, clinical reasoning, management plans, counselling, and follow-up for continuity and accountability.",
+      "choices": [
+        {
+          "text": "Trusting memory instead of recording key details",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing unclear or incomplete entries after care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as optional",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capturing findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to care and follow-up be monitored in Oral Health Clerkship (PA-429)?",
+      "rationale": "Re-checking symptoms, vitals, side effects, and adherence allows timely adjustment or escalation if a patient deteriorates.",
+      "choices": [
+        {
+          "text": "Re-checking clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never reviewing whether management helped or caused harm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking new or worsening warning signs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple therapies blindly without tracking effect",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What approach best supports safe patient adherence and understanding in Oral Health Clerkship (PA-429)?",
+      "rationale": "Plain language, checking understanding ('teach-back'), and realistic steps tailored to daily life help patients follow care safely.",
+      "choices": [
+        {
+          "text": "Rushing through dense jargon without checking comprehension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, teach-back checks, and realistic everyday steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Overloading patients with unprioritized instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring cost, access, or side-effect realities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should consent, privacy, and professional ethics be maintained in Oral Health Clerkship (PA-429)?",
+      "rationale": "Obtaining informed consent, safeguarding privacy and dignity, respecting scope limits, and reporting errors honestly protect trust and safety.",
+      "choices": [
+        {
+          "text": "Proceeding without explaining or respecting informed consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually outside authorized care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding mistakes instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is pre-procedure and clinical safety verification critical in Oral Health Clerkship (PA-429)?",
+      "rationale": "Verifying patient identity, indication, allergies, sterile/equipment checks, and post-care monitoring prevents avoidable harm.",
+      "choices": [
+        {
+          "text": "Skipping safety checks during busy clinic hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared supplies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-procedure observation needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verifying identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-430": [
+    {
+      "text": "Which core clinical competency is emphasized in Medical Imaging Clerkship (PA-430) for Physician Assistant practice?",
+      "rationale": "Competency in Medical Imaging Clerkship centers on structured assessment, sound clinical judgment, and safe patient-centered decision-making.",
+      "choices": [
+        {
+          "text": "Structured assessment, sound clinical judgment, and safe patient-centered care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Jumping to conclusions without verifying history or examination findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient safety risks or allergies during care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acting outside authorized training without supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering thorough clinical and social context important in Medical Imaging Clerkship (PA-430)?",
+      "rationale": "Symptom patterns, risk factors, comorbidities, medications, and living context help differentiate possibilities and tailor safe plans.",
+      "choices": [
+        {
+          "text": "Patient background never affects risk or presentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinical context, risk factors, and history refine differentials and safe plans",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every similar complaint shares one identical cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or access barriers never impact outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient in Medical Imaging Clerkship (PA-430), what should be prioritized first?",
+      "rationale": "Recognizing immediate life- or limb-threatening red flags, physiological instability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Routine administrative steps before checking acute stability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor details while warning signs go unaddressed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate life/limb red flags, instability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unnecessary delay when acute risk is present",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common clinical reasoning pitfall to avoid in Medical Imaging Clerkship (PA-430)?",
+      "rationale": "Premature closure or relying on a single isolated clue without cross-checking full clinical context can miss key conditions.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests strengthens accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing when symptoms persist or worsen is sound practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accounting for test limitations avoids over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Premature closure or relying on one isolated clue without full context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with nurses, diagnostic/records staff, and doctors strengthen Medical Imaging Clerkship (PA-430) workflows?",
+      "rationale": "Clear communication, accurate handovers, and mutual role respect keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Clear communication, accurate handovers, and coordinated teamwork",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Issuing conflicting instructions without team alignment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving critical updates out of handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied teams never affect patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate clinical documentation essential in Medical Imaging Clerkship (PA-430)?",
+      "rationale": "Thorough notes capture assessment findings, clinical reasoning, management plans, counselling, and follow-up for continuity and accountability.",
+      "choices": [
+        {
+          "text": "Trusting memory instead of recording key details",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capturing findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Writing unclear or incomplete entries after care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as optional",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to care and follow-up be monitored in Medical Imaging Clerkship (PA-430)?",
+      "rationale": "Re-checking symptoms, vitals, side effects, and adherence allows timely adjustment or escalation if a patient deteriorates.",
+      "choices": [
+        {
+          "text": "Never reviewing whether management helped or caused harm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking new or worsening warning signs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-checking clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple therapies blindly without tracking effect",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What approach best supports safe patient adherence and understanding in Medical Imaging Clerkship (PA-430)?",
+      "rationale": "Plain language, checking understanding ('teach-back'), and realistic steps tailored to daily life help patients follow care safely.",
+      "choices": [
+        {
+          "text": "Rushing through dense jargon without checking comprehension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overloading patients with unprioritized instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring cost, access, or side-effect realities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, teach-back checks, and realistic everyday steps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should consent, privacy, and professional ethics be maintained in Medical Imaging Clerkship (PA-430)?",
+      "rationale": "Obtaining informed consent, safeguarding privacy and dignity, respecting scope limits, and reporting errors honestly protect trust and safety.",
+      "choices": [
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proceeding without explaining or respecting informed consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually outside authorized care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding mistakes instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is pre-procedure and clinical safety verification critical in Medical Imaging Clerkship (PA-430)?",
+      "rationale": "Verifying patient identity, indication, allergies, sterile/equipment checks, and post-care monitoring prevents avoidable harm.",
+      "choices": [
+        {
+          "text": "Skipping safety checks during busy clinic hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verifying identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared supplies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-procedure observation needs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
