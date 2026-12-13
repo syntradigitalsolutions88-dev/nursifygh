@@ -6,7 +6,7 @@ import AppShell from "../components/shell/AppShell"
 import Alert from "../components/ui/Alert"
 import Button from "../components/ui/Button"
 import { useAuth } from "../contexts/AuthContext"
-import { getProgramShortCode, isAlliedHealthProgram } from "../types/api"
+import { isAlliedHealthProgram } from "../types/api"
 import {
     PLAN_OPTIONS,
     getManualPaymentInfo,
@@ -121,7 +121,7 @@ const ALLIED_INCLUDED_FEATURES = [
 
 const INCLUDED_FEATURES = [
     {
-        title: "19,789+ N&MC Past Questions",
+        title: "19,789+ N&MC, AHPC & MDC Questions",
         detail: "Full question banks for RGN, RM, RPN, CHN, NAC, and NAP with clinical rationales.",
         icon: (
             <svg className="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -131,7 +131,7 @@ const INCLUDED_FEATURES = [
     },
     {
         title: "60-Minute Timed CBT Mocks",
-        detail: "Simulate real N&MC licensure exam timing and drill weak topics with Weak-Topic Rescue.",
+        detail: "Simulate real N&MC, AHPC CBE, or MDC licentiate timing with Weak-Topic Rescue.",
         icon: (
             <svg className="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -140,7 +140,7 @@ const INCLUDED_FEATURES = [
     },
     {
         title: "Assignment Studio (.DOCX / .PPTX / PDF)",
-        detail: "Generate school-compliant cover pages, NANDA care plans, essays, and slide decks.",
+        detail: "Generate school-compliant cover pages, essays, care plans, reports, and slide decks.",
         icon: (
             <svg className="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2m-6 9l2 2 4-4" />
@@ -157,8 +157,8 @@ const INCLUDED_FEATURES = [
         ),
     },
     {
-        title: "Chief AI Nursing Tutor",
-        detail: "24/7 clinical explanations across pharmacology, anatomy, and priority nursing care.",
+        title: "24/7 Track-Aware AI Tutor & Viva",
+        detail: "Tailored explanations, Photo Solver & Voice Oral Viva matched to your exact programme.",
         icon: (
             <svg className="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
@@ -166,8 +166,8 @@ const INCLUDED_FEATURES = [
         ),
     },
     {
-        title: "Clinical Logbook & Ward-Walk Audio",
-        detail: "Log ward procedures across every level and revise hands-free on commute.",
+        title: "Practical Labs & Study Audio",
+        detail: "Access OSCE/Logbook, Allied Health Lab (/allied-lab), and hands-free study audio.",
         icon: (
             <svg className="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -463,16 +463,58 @@ export default function SubscribePage() {
                 <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm space-y-6">
                     <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
                         <div>
-                            <span className="inline-flex items-center rounded-full bg-teal-50 border border-teal-200 px-3 py-0.5 text-xs font-extrabold text-teal-800">
-                                {user?.program && isAlliedHealthProgram(user.program) && !(user?.is_staff || user?.is_superuser) ? `Instant MoMo & Card Activation • ${getProgramShortCode(user.program)} & Allied Health` : "Instant MoMo & Card Activation • RGN · RM · RPN · CHN · NAC · NAP"}
+                            <div>
+                            <span className="inline-flex items-center rounded-full bg-teal-50 border border-teal-200 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-teal-800">
+                                {user?.program && isAlliedHealthProgram(user.program) && !(user?.is_staff || user?.is_superuser)
+                                    ? "NursifyGH Pro · Allied Health (AHPC) & PA (MDC)"
+                                    : "NursifyGH Pro · 13 Programmes (N&MC · AHPC · MDC)"}
                             </span>
-                            <h1 className="mt-2 text-xl sm:text-2xl font-black text-slate-900">
-                                Choose Your Study &amp; Assignment Pass
+                            <h1 className="mt-2 text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                                One pass built for Nursing, Midwifery, Allied Health &amp; PA students.
                             </h1>
-                            <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                                {user?.program && isAlliedHealthProgram(user.program) && !(user?.is_staff || user?.is_superuser) ? "Unlock unlimited practice questions, timed CBT mocks, Assignment Studio (.docx/.pptx/PDF) & Study Packs." : "Unlock unlimited N&MC MCQs, timed CBT mocks, Assignment Studio (.docx/.pptx/PDF) & Examiner-Trap Study Packs."}
+                            <p className="mt-1.5 text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+                                Unlock exam-ready MCQs, AI tutoring, Voice Oral Viva, Assignment Studio, and practical labs tailored directly to your exact council and level (Levels 100–600).
                             </p>
                         </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                            <div className="rounded-xl border border-teal-200/80 bg-teal-50/50 p-3.5">
+                                <p className="text-[11px] font-extrabold uppercase tracking-wider text-teal-800">
+                                    Nursing &amp; Midwifery · N&amp;MC
+                                </p>
+                                <p className="mt-1 text-xs font-bold text-slate-900">
+                                    RGN · RM · RPN · CHN · NAC · NAP
+                                </p>
+                                <p className="mt-1 text-[11px] text-slate-600 leading-snug">
+                                    19,789+ MCQs, NANDA-I Care Plans, 10-min OSCE Timer, WHO Partograph &amp; Drug Lab.
+                                </p>
+                            </div>
+
+                            <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/50 p-3.5">
+                                <p className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-800">
+                                    Allied Health · AHPC
+                                </p>
+                                <p className="mt-1 text-xs font-bold text-slate-900">
+                                    HIM · DCE · HP · NUT · MLS · CMH
+                                </p>
+                                <p className="mt-1 text-[11px] text-slate-600 leading-snug">
+                                    CBE 4-option MCQs, Allied Health Lab, DHIMS2/IDSR/QC tools &amp; tailored AI Tutor.
+                                </p>
+                            </div>
+
+                            <div className="rounded-xl border border-amber-200/80 bg-amber-50/50 p-3.5">
+                                <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">
+                                    Physician Assistant · MDC
+                                </p>
+                                <p className="mt-1 text-xs font-bold text-slate-900">
+                                    PA Clinical Track (Act 857 Part Two)
+                                </p>
+                                <p className="mt-1 text-[11px] text-slate-600 leading-snug">
+                                    Clinical vignettes, differentials, GHS STG management plans, Viva &amp; case studies.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
                         {user.subscription_expires_at && new Date(user.subscription_expires_at).getTime() > Date.now() && (
                             <div className="rounded-xl bg-teal-50 border border-teal-200 px-3.5 py-2 text-xs text-teal-900">
                                 <strong>Stacking active:</strong> extends access to{" "}
@@ -850,7 +892,7 @@ export default function SubscribePage() {
                 {/* INCLUDED TOOLS */}
                 <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
                     <div>
-                        <h2 className="text-base font-bold text-gray-900">What&apos;s included in every Pro Pass</h2>
+                        <h2 className="text-base font-bold text-gray-900">What&apos;s included in every Pro Pass (All 13 Programmes)</h2>
                         <p className="text-xs text-gray-500">Everything unlocks immediately upon activation</p>
                     </div>
 
