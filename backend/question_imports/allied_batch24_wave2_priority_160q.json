@@ -1,0 +1,4194 @@
+{
+  "MLS-218": [
+    {
+      "text": "Under standard CLSI order of draw for venipuncture, which evacuated tube should be filled AFTER blood culture bottles to prevent additive cross-contamination?",
+      "rationale": "Light blue (sodium citrate) comes directly after blood cultures so tissue thromboplastin or clot activators/EDTA do not distort coagulation assays like PT and aPTT.",
+      "choices": [
+        {
+          "text": "Lavender (EDTA)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grey (sodium fluoride/oxalate)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Green (heparin)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Light blue (sodium citrate)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is the lavender-top (K2EDTA) tube standard for Full Blood Count (FBC) and peripheral blood film requests?",
+      "rationale": "EDTA chelates calcium ions to prevent clotting while preserving red cell, white cell, and platelet morphology for haematology analysis.",
+      "choices": [
+        {
+          "text": "It accelerates clot retraction for serum harvest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It chelates calcium to prevent clotting while preserving cell morphology",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It inhibits glycolysis permanently for glucose assays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It activates thrombin for PT/INR testing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which phase of the total testing process accounts for the highest proportion of diagnostic laboratory errors (such as mislabelling or haemolysed samples)?",
+      "rationale": "Pre-analytical errors—patient ID mix-ups, wrong tube choice, prolonged tourniquet stasis, and haemolysis—represent the largest share of lab errors.",
+      "choices": [
+        {
+          "text": "Pre-analytical phase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Analytical phase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post-analytical phase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "External proficiency grading phase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On a Levey-Jennings quality control chart, a single control measurement exceeds the mean + 3 SD line. Which Westgard rule is violated?",
+      "rationale": "Westgard 1_3s flags any single control value beyond ±3 SD from the mean as a run rejection rule sensitive to large random error.",
+      "choices": [
+        {
+          "text": "1_2s (warning only)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2_2s (systematic drift)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1_3s (run rejection)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "4_1s (shift warning)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An analyser flags a serum potassium of 6.9 mmol/L in an inpatient specimen with no visible haemolysis. What is the lab officer's FIRST mandatory post-analytical action?",
+      "rationale": "A critical (panic) potassium value poses an immediate lethal arrhythmia risk; verify the result and phone the attending clinician promptly, documenting read-back.",
+      "choices": [
+        {
+          "text": "Hold the result until the next morning batch printout",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Silently dilute the result down into the normal range",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait for the ward nurse to call the laboratory first",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verify the result and immediately notify the clinician with documented read-back",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary purpose of sodium fluoride inside a grey-top blood collection tube?",
+      "rationale": "Sodium fluoride inhibits enolase in the glycolytic pathway, preventing blood cells from consuming glucose in vitro before laboratory measurement.",
+      "choices": [
+        {
+          "text": "Preserves platelet aggregation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inhibits glycolysis to stabilize blood glucose concentration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dissolves fibrin clots rapidly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stabilizes coagulation factor VIII",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before performing venipuncture on a conscious outpatient, what is the minimum safe patient-identification practice?",
+      "rationale": "Using at least two independent active identifiers (e.g., full name and date of birth or folder MRN) verified against the request form prevents wrong-blood-in-tube errors.",
+      "choices": [
+        {
+          "text": "Confirm at least two independent identifiers (e.g., full name and DOB/MRN)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rely solely on the bed number or bench seat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask 'Are you Mr Mensah?' without checking the form",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identify the patient solely by their disease diagnosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A courier delivers a completely unlabelled EDTA blood tube alongside a request form for blood grouping and cross-matching. What is the safest laboratory action?",
+      "rationale": "Unlabelled pre-transfusion specimens carry fatal ABO-mismatch risk; standard SOPs mandate strict rejection and recollection with bedside labelling.",
+      "choices": [
+        {
+          "text": "Process it immediately to save time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Write the name from the request form onto the tube",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reject the specimen, document the event, and request proper recollection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assign it a temporary guess barcode",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Immediately after withdrawing a venipuncture needle from a patient's arm, what is the safest disposal step?",
+      "rationale": "Never recap used needles by hand; engage the safety shield if present and drop the needle directly into an adjacent puncture-proof yellow sharps box.",
+      "choices": [
+        {
+          "text": "Recap the needle using both hands before discarding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bend the needle tip backward against the tray",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Place it loose inside the black general-waste bin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discard immediately without recapping into a puncture-proof sharps container",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An analyser consistently measures a 10.0 mmol/L glucose control as 12.1, 12.2, 12.1, and 12.0 mmol/L. How is this performance described?",
+      "rationale": "The repeated measurements cluster tightly together (high precision/repeatability) yet sit far from the true target value (low accuracy/high bias).",
+      "choices": [
+        {
+          "text": "High accuracy and low precision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High precision and low accuracy (systematic bias)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High accuracy and high precision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low accuracy and low precision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-219": [
+    {
+      "text": "Which superficial vein in the antecubital fossa is generally the FIRST choice for routine adult venipuncture due to its size and lower risk to nearby nerves/arteries?",
+      "rationale": "The median cubital vein is well-anchored in subcutaneous tissue and avoids direct proximity to the brachial artery and median/ulnar nerves.",
+      "choices": [
+        {
+          "text": "Femoral vein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Basilic vein directly over the brachial artery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Median cubital vein",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Internal jugular vein",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which heart valve sits between the left atrium and the left ventricle to prevent backflow during ventricular systole?",
+      "rationale": "The mitral (bicuspid) valve guards the left atrioventricular orifice, whereas the tricuspid valve sits on the right side.",
+      "choices": [
+        {
+          "text": "Mitral (bicuspid) valve",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tricuspid valve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pulmonary semilunar valve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aortic semilunar valve",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which large vessel carries nutrient-rich venous blood from the stomach, intestines, and spleen directly to the liver sinusoids?",
+      "rationale": "The hepatic portal vein delivers absorbed gastrointestinal blood to the liver for first-pass metabolism and detoxification before entering the IVC via hepatic veins.",
+      "choices": [
+        {
+          "text": "Inferior mesenteric artery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coronary sinus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatic artery proper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatic portal vein",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which anatomical plane divides the body vertically into equal right and left halves?",
+      "rationale": "The median (midsagittal) plane runs vertically down the exact midline, creating symmetrical left and right halves.",
+      "choices": [
+        {
+          "text": "Coronal (frontal) plane",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Median (midsagittal) plane",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Transverse (axial) plane",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oblique plane",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do aspirated foreign bodies more frequently lodge in the RIGHT main bronchus than the left?",
+      "rationale": "The right main bronchus is wider, shorter, and more vertical than the left, creating a direct path from the trachea.",
+      "choices": [
+        {
+          "text": "It is longer and narrower than the left",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It lacks hyaline cartilage rings completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It is shorter, wider, and more vertical than the left",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It connects directly to the oesophagus",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In which anatomical region of the kidney are the renal corpuscles (glomeruli and Bowman's capsules) predominantly located?",
+      "rationale": "Glomeruli, PCTs, and DCTs reside in the outer renal cortex, while loops of Henle and collecting ducts extend deep into the renal medulla.",
+      "choices": [
+        {
+          "text": "Renal cortex",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Renal pelvis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Major calyx",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ureteric lumen",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which delicate, vascular meningeal layer adheres directly to the gyri and sulci on the surface of the brain?",
+      "rationale": "From outermost to innermost, the meninges are dura mater, arachnoid mater, and pia mater (which hugs the neural cortex closely).",
+      "choices": [
+        {
+          "text": "Dura mater",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arachnoid mater",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Periosteum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pia mater",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cranial nerve supplies the major parasympathetic innervation to the heart, lungs, and digestive tract down to the splenic flexure?",
+      "rationale": "Cranial nerve X (the vagus nerve) travels widely through the thorax and abdomen to slow heart rate and promote digestive motility and secretions.",
+      "choices": [
+        {
+          "text": "Trigeminal nerve (CN V)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vagus nerve (CN X)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hypoglossal nerve (CN XII)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abducens nerve (CN VI)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Where is bile stored and concentrated between meals after being synthesized by hepatocytes?",
+      "rationale": "Hepatocytes synthesize bile, which drains via hepatic ducts and the cystic duct into the gallbladder for storage and concentration.",
+      "choices": [
+        {
+          "text": "Head of the pancreas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spleen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gallbladder",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Duodenal bulb",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In which abdominal quadrant is the adult spleen normally located beneath ribs 9 to 11?",
+      "rationale": "The spleen lies in the left upper quadrant (left hypochondrium), protected by the lower left rib cage, and is vulnerable to blunt thoracic/abdominal trauma.",
+      "choices": [
+        {
+          "text": "Left upper quadrant (LUQ)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Right lower quadrant (RLQ)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Right upper quadrant (RUQ)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Left lower quadrant (LLQ)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-220": [
+    {
+      "text": "Which segment of the nephron normally reabsorbs virtually 100% of filtered glucose and amino acids in a healthy person?",
+      "rationale": "The proximal convoluted tubule (PCT) reabsorbs all filtered glucose via SGLT2/SGLT1 co-transporters unless plasma glucose exceeds renal threshold.",
+      "choices": [
+        {
+          "text": "Distal convoluted tubule",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proximal convoluted tubule (PCT)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Collecting duct",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Renal pelvis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hormone increases water permeability of the renal collecting ducts by triggering aquaporin-2 insertion?",
+      "rationale": "Antidiuretic hormone (ADH / vasopressin) released from the posterior pituitary concentrates urine by increasing free-water reabsorption.",
+      "choices": [
+        {
+          "text": "Atrial natriuretic peptide (ANP)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Parathyroid hormone (PTH)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calcitonin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antidiuretic hormone (ADH / vasopressin)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Within the renin-angiotensin-aldosterone system (RAAS), which cells release renin in response to low renal perfusion pressure?",
+      "rationale": "Juxtaglomerular (JG) cells lining the afferent arteriole secrete renin to cleave angiotensinogen into angiotensin I.",
+      "choices": [
+        {
+          "text": "Juxtaglomerular (JG) cells of the kidney",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Beta cells of the pancreas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatocytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alveolar type II pneumocytes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pancreatic islet cells synthesize and secrete insulin to lower elevated blood glucose?",
+      "rationale": "Beta cells secrete insulin after meals, whereas alpha cells secrete glucagon during fasting to raise blood glucose.",
+      "choices": [
+        {
+          "text": "Alpha cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delta cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Beta cells",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acinar exocrine cells",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which gastric mucosal cell produces both hydrochloric acid (HCl) and intrinsic factor needed for vitamin B12 absorption?",
+      "rationale": "Parietal (oxyntic) cells secrete HCl and intrinsic factor; destruction of these cells in pernicious anaemia causes megaloblastic B12 deficiency.",
+      "choices": [
+        {
+          "text": "Chief cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Parietal cells",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Goblet cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "G cells",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In primary hypothyroidism caused by thyroid gland failure, what classic laboratory pattern of TSH and free T4 is expected?",
+      "rationale": "Loss of negative feedback from low free T4 drives the anterior pituitary to release high levels of TSH.",
+      "choices": [
+        {
+          "text": "Low TSH, high free T4",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low TSH, low free T4",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High TSH, high free T4",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High TSH, low free T4",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What ionic event causes the rapid upward depolarization phase of a typical neuronal action potential?",
+      "rationale": "Once threshold potential is reached, voltage-gated Na+ channels snap open, rushing Na+ into the cell and reversing membrane polarity.",
+      "choices": [
+        {
+          "text": "Rapid opening of voltage-gated Na+ channels and Na+ influx",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Massive efflux of negatively charged proteins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slow opening of Cl- channels only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Closure of all K+ channels at +60 mV",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ovarian hormone peaks during the luteal phase to maintain the secretory endometrium for potential implantation?",
+      "rationale": "Progesterone secreted by the corpus luteum prepares and maintains the vascularized secretory endometrium; its drop triggers menstruation if no pregnancy occurs.",
+      "choices": [
+        {
+          "text": "Follicle-stimulating hormone (FSH)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prolactin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Progesterone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oxytocin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which region of the gastrointestinal tract performs the vast majority of enzymatic digestion and nutrient absorption across mucosal villi?",
+      "rationale": "The small intestine (duodenum, jejunum, and ileum) maximizes absorptive surface area via circular folds, villi, and microvilli.",
+      "choices": [
+        {
+          "text": "Oesophagus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stomach fundus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sigmoid colon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Small intestine",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which physiological response is mediated by SYMPATHETIC nervous system activation during acute stress?",
+      "rationale": "Sympathetic beta-1 stimulation elevates heart rate and contractility while beta-2 activation causes bronchodilation to maximize oxygen delivery.",
+      "choices": [
+        {
+          "text": "Pupil constriction and reduced heart rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increased heart rate and bronchodilation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Increased gastric peristalsis and salivation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contraction of the urinary bladder detrusor",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-216": [
+    {
+      "text": "For coding and monitoring diabetes mellitus, HbA1c reflects a patient's approximate average blood glucose control over what period?",
+      "rationale": "Because haemoglobin glycation persists over the roughly 120-day lifespan of red blood cells, HbA1c summarizes average glucose over the preceding 2-3 months.",
+      "choices": [
+        {
+          "text": "Past 24 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Past 7 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Past 2 to 3 months",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Past 2 years",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A markedly elevated serum cardiac Troponin I or T result in a chest-pain record supports clinical coding for which condition?",
+      "rationale": "Cardiac troponins are highly sensitive and specific structural proteins released from damaged cardiomyocytes during acute myocardial infarction/injury.",
+      "choices": [
+        {
+          "text": "Acute myocardial injury / infarction",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Iron-deficiency anaemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple urinary tract infection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute otitis media",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Markedly elevated serum AST and ALT enzymes in a patient chart primarily point to injury of which organ?",
+      "rationale": "Alanine aminotransferase (ALT, more liver-specific) and aspartate aminotransferase (AST) leak into blood during hepatocellular necrosis or hepatitis.",
+      "choices": [
+        {
+          "text": "Thyroid gland",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pancreatic islets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Renal medulla",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Liver (hepatocellular injury)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which routine biochemical analyte is combined with age and sex to calculate eGFR for staging chronic kidney disease?",
+      "rationale": "Serum creatinine is cleared predominantly by glomerular filtration; rising creatinine and falling eGFR stage acute or chronic kidney disease.",
+      "choices": [
+        {
+          "text": "Serum amylase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum creatinine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total cholesterol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lactate dehydrogenase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the normal reference range for human arterial blood pH?",
+      "rationale": "Arterial pH is tightly buffered between 7.35 and 7.45; values below 7.35 denote acidaemia and above 7.45 denote alkalaemia.",
+      "choices": [
+        {
+          "text": "6.80 to 7.00",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "7.05 to 7.20",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "7.35 to 7.45",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "7.55 to 7.75",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A record showing gallstone biliary obstruction with dark urine and pale stools typically exhibits elevation of which bilirubin fraction?",
+      "rationale": "Post-hepatic obstruction backs up water-soluble conjugated (direct) bilirubin into blood, turning urine dark while blocking stercobilin formation in stools.",
+      "choices": [
+        {
+          "text": "Conjugated (direct) bilirubin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unconjugated bilirubin only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glycated haemoglobin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum ferritin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which electrolyte abnormality carries the highest immediate risk of peaked T waves and fatal cardiac arrhythmia?",
+      "rationale": "Severe hyperkalaemia alters resting myocardial membrane potential, causing peaked T waves, widened QRS, and potential ventricular fibrillation.",
+      "choices": [
+        {
+          "text": "Mild hyponatraemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild hypophosphataemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Borderline hypermagnesaemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe hyperkalaemia (elevated K+)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In lipid-profile documentation, which lipoprotein transports excess cholesterol AWAY from peripheral tissues back to the liver?",
+      "rationale": "High-density lipoprotein (HDL) mediates reverse cholesterol transport and is inversely associated with atherosclerotic cardiovascular risk.",
+      "choices": [
+        {
+          "text": "LDL cholesterol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HDL cholesterol",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chylomicrons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "VLDL remnants",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A chart shows blood glucose 26 mmol/L, arterial pH 7.18, low bicarbonate, and strongly positive urine ketones. Which diagnosis aligns with this biochemical profile?",
+      "rationale": "Hyperglycaemia, ketonaemia/ketonuria, and high-anion-gap metabolic acidosis define diabetic ketoacidosis (DKA).",
+      "choices": [
+        {
+          "text": "SIADH",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary hyperthyroidism",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diabetic ketoacidosis (DKA)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic gout",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Markedly elevated alkaline phosphatase (ALP) alongside elevated GGT most strongly indicates pathology in which system?",
+      "rationale": "Because ALP originates from both bone and bile ducts, parallel elevation of GGT confirms a hepatobiliary/cholestatic source rather than isolated bone turnover.",
+      "choices": [
+        {
+          "text": "Pulmonary alveoli",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skeletal muscle only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peripheral sensory nerves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatobiliary / cholestatic ducts",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-217": [
+    {
+      "text": "An OPD queue system serves patients in the exact order they picked ticket numbers. Which linear data structure models this behaviour?",
+      "rationale": "A queue operates on First-In, First-Out (FIFO): items are added at the rear (enqueue) and removed from the front (dequeue).",
+      "choices": [
+        {
+          "text": "Queue (FIFO)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stack (LIFO)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unordered set",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hash collision bucket",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which data structure powers a text editor's 'Undo' history so the MOST RECENT edit is reversed first?",
+      "rationale": "A stack uses Last-In, First-Out (LIFO), pushing each action on top and popping the most recent one first.",
+      "choices": [
+        {
+          "text": "Queue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Circular buffer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stack (LIFO)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Directed graph",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which data structure stores unique patient MRNs mapped to record pointers for O(1) average-case direct lookup?",
+      "rationale": "Hash tables (dictionaries) compute an array index via a hash function on the key, achieving constant-time O(1) average retrieval.",
+      "choices": [
+        {
+          "text": "Unsorted linked list",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stack",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Queue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hash table (dictionary)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the worst-case time complexity of scanning an unsorted array of n patient names one by one (linear search)?",
+      "rationale": "Without sorting or indexing, linear search may have to examine every single element up to the n-th slot, giving O(n) time.",
+      "choices": [
+        {
+          "text": "O(1)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "O(n)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "O(log n)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "O(n^2)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When searching a SORTED array of 1,000,000 MRNs using binary search, what is the maximum time complexity?",
+      "rationale": "Binary search halves the remaining search space on every comparison, yielding logarithmic O(log n) performance (~20 checks for 1 million items).",
+      "choices": [
+        {
+          "text": "O(log n)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "O(n)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "O(n log n)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "O(n^2)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a key structural advantage of a linked list over a fixed-size contiguous array?",
+      "rationale": "Linked list nodes allocate memory dynamically and insert/delete efficiently via pointer updates without shifting large blocks of contiguous elements.",
+      "choices": [
+        {
+          "text": "Instant O(1) random access by integer index",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero extra memory overhead per element",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dynamic sizing and easy insertion/deletion by updating pointers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Automatic encryption of stored strings",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which balanced tree indexing structure do relational databases like PostgreSQL commonly use to speed up exact and range queries?",
+      "rationale": "B-trees (and B+ trees) keep keys sorted across multi-way disk/memory pages, making equality, ORDER BY, and BETWEEN range queries very fast.",
+      "choices": [
+        {
+          "text": "FIFO queue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "LIFO stack",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unindexed CSV file",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "B-tree index",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "The nested hierarchy of ICD-10 (Chapter -> Block -> Category -> Subcategory) is naturally represented by which non-linear data structure?",
+      "rationale": "A tree organizes parent-child relationships cleanly from a single root down to leaf specificity codes.",
+      "choices": [
+        {
+          "text": "Stack",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tree",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Circular queue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flat string array",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "To model patient referrals flowing across CHPS zones, health centres, district hospitals, and teaching hospitals, which data structure fits BEST?",
+      "rationale": "A graph represents facilities as nodes (vertices) and referral links as edges, optionally weighted by travel time or distance.",
+      "choices": [
+        {
+          "text": "Graph (nodes and edges)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Single boolean variable",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "FIFO stack",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scalar float",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a zero-indexed programming array containing exactly 10 elements, what is the index of the LAST element?",
+      "rationale": "Zero-based indexing starts at 0, so 10 elements occupy indices 0 through 9; accessing index 10 triggers an out-of-bounds error.",
+      "choices": [
+        {
+          "text": "1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "8",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "9",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "10",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-218": [
+    {
+      "text": "A district audit inspects 200 maternal records and finds 180 have all required delivery fields filled. What is the completeness score?",
+      "rationale": "Completeness = (filled required fields / total expected required fields) x 100% = (180 / 200) x 100% = 90%.",
+      "choices": [
+        {
+          "text": "80%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "90%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "95%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A DHIMS2 validation rule flags a facility that recorded 'Normal vaginal delivery' for a male patient. Which data quality dimension failed?",
+      "rationale": "Internal consistency checks verify that related data elements make logical and biological sense together.",
+      "choices": [
+        {
+          "text": "Timeliness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uniqueness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accessibility",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Consistency",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A health centre submits its monthly morbidity summary on the 18th of the following month when the GHS deadline is the 5th. Which dimension is compromised?",
+      "rationale": "Timeliness evaluates whether data are captured, reported, and made available promptly enough for public health action and decision-making.",
+      "choices": [
+        {
+          "text": "Timeliness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Precision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uniqueness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Granularity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Duplicate registration of the same patient under two different MRNs violates which core data quality dimension?",
+      "rationale": "Uniqueness ensures each real-world patient or admission event is represented once and only once in the database.",
+      "choices": [
+        {
+          "text": "Timeliness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Readability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uniqueness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Currency",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In DHIMS2 routine monthly reporting, when a facility confirms ZERO measles cases occurred that month, what should be entered in the cell?",
+      "rationale": "Explicitly entering '0' confirms zero cases occurred (enabling zero reporting), whereas leaving the cell blank signals missing/unreported data.",
+      "choices": [
+        {
+          "text": "Leave it blank to save typing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enter '0' explicitly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Enter 'N/A' or a dash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enter '1' as a placeholder",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An analyst compares monthly malaria counts reported in DHIMS2 against actual entries counted inside the OPD register and discovers DHIMS2 shows 140 instead of 104. Which dimension failed?",
+      "rationale": "Accuracy reflects how closely recorded/reported figures mirror the true underlying primary source or real-world event.",
+      "choices": [
+        {
+          "text": "Portability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uniqueness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Timeliness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accuracy",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Cross-checking tally sheets, ward admission registers, and DHIMS2 summary entries together during a validation meeting is known as what?",
+      "rationale": "Triangulation (source reconciliation) verifies that independent data sources agree within acceptable tolerance, exposing transcription or counting errors.",
+      "choices": [
+        {
+          "text": "Data triangulation / reconciliation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Terminal digit filing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double blinding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple truncation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do district supervisors frequently use Lot Quality Assurance Sampling (LQAS) during routine data audits?",
+      "rationale": "LQAS uses small random samples per supervision area to quickly classify whether a facility meets a target data-quality threshold without exhaustive census review.",
+      "choices": [
+        {
+          "text": "To replace ICD-10 diagnosis codes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To generate hospital billing tariffs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To quickly assess whether a facility meets a quality benchmark using a small sample",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To encrypt patient passwords",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A rural health centre reports 118% Pentavalent-3 immunization coverage. Which explanation is MOST likely?",
+      "rationale": "Coverage exceeding 100% commonly signals an underestimated target-population denominator or cross-catchment vaccination of infants from neighbouring districts.",
+      "choices": [
+        {
+          "text": "Impossible biological immunity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The vaccine became doubly potent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero infants were born in the country",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Outdated/underestimated target denominator or cross-catchment clients",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "After discovering a transcription error during a hospital data validation meeting, what is the proper corrective workflow?",
+      "rationale": "Tracing back to the primary source, updating the reported figure with documented authorization/audit trail, and coaching staff prevents recurrence without concealing edits.",
+      "choices": [
+        {
+          "text": "Delete the primary source register silently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verify against the primary register, correct with an audit trail, and give staff feedback",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wait until next year's audit to mention it",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Average the wrong and right figures together",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-219": [
+    {
+      "text": "What are the THREE core interconnected functions of a national health financing system?",
+      "rationale": "WHO characterizes health financing through revenue collection (raising funds), risk pooling (sharing financial risk), and purchasing (paying providers for services).",
+      "choices": [
+        {
+          "text": "Hiring, building, and advertising",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triage, diagnosis, and discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Revenue collection, risk pooling, and purchasing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Coding, filing, and archiving",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which 2012 statute replaced Act 650 (2003) to govern Ghana's National Health Insurance Authority (NHIA) and Scheme?",
+      "rationale": "The National Health Insurance Act, 2012 (Act 852) consolidated governance, licensing, and operations of NHIS and private schemes.",
+      "choices": [
+        {
+          "text": "Act 852 (2012)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Act 829 (2011)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Act 846 (2012)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Act 857 (2013)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Section 29 of Ghana's Act 852, which group is EXEMPT from paying annual cash NHIS premiums?",
+      "rationale": "Exempt groups under Act 852 include children under 18, pregnant women, persons aged 70+, indigents, SSNIT contributors/pensioners, and persons with mental disorders.",
+      "choices": [
+        {
+          "text": "High-income informal sector merchants aged 35",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unregistered foreign tourists on vacation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Private corporate employers buying VIP add-ons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pregnant women, children under 18, persons aged 70+, and indigents",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which provider payment mechanism pays a primary care clinic a fixed lump sum per enrolled member for a defined period regardless of how often the patient visits?",
+      "rationale": "Capitation transfers financial risk partially to providers and encourages preventive efficiency, though it requires quality monitoring to prevent under-provision.",
+      "choices": [
+        {
+          "text": "Fee-for-service",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capitation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Line-item budget",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Out-of-pocket cash-and-carry",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Ghana's G-DRG (Ghana Diagnostic Related Groupings) system reimburse credentialed hospitals for inpatient and outpatient episodes?",
+      "rationale": "G-DRG groups clinically similar diagnoses/procedures into standardized bundled tariffs per episode (separately from itemized medicines).",
+      "choices": [
+        {
+          "text": "Fixed annual salary paid directly by patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unlimited itemized payment for every single bandage and hour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Standardized bundled tariff per diagnostic/treatment grouping",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Percentage of hospital utility bills",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When high-risk, sick individuals enrol in a voluntary insurance plan at much higher rates than healthy people, driving up average claims costs, what problem occurs?",
+      "rationale": "Adverse selection undermines risk pooling when low-risk individuals opt out, leaving a predominantly high-cost pool.",
+      "choices": [
+        {
+          "text": "Adverse selection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Moral hazard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capitation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Progressive taxation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "After becoming fully insured with zero co-pay, a patient requests unnecessary repeat imaging tests because someone else pays the bill. Which economic concept is this?",
+      "rationale": "Moral hazard describes increased consumption of healthcare (or over-servicing by providers) triggered by insulation from the true cost at the point of care.",
+      "choices": [
+        {
+          "text": "Adverse selection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-subsidization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Catastrophic expenditure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Moral hazard",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'catastrophic health expenditure'?",
+      "rationale": "When out-of-pocket medical bills absorb a dangerously high share of a household's income or capacity to pay, forcing families to sacrifice food, rent, or education.",
+      "choices": [
+        {
+          "text": "Government capital spending on a new teaching hospital",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Out-of-pocket payments consuming an unsustainable share of household resources",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Routine annual NHIS levy collection by GRA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Loss of hospital electricity during storms",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which earmarked public tax contributes the largest share of Ghana's National Health Insurance Fund (NHIF) alongside SSNIT transfers?",
+      "rationale": "The 2.5% National Health Insurance Levy (NHIL) on taxable goods and services forms a central revenue pillar of Ghana's NHIF.",
+      "choices": [
+        {
+          "text": "Road toll stickers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Passport application fees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.5% National Health Insurance Levy (NHIL)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "District market stall rent",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do vertical disease programmes (such as Ghana's TB and HIV treatment programmes) differ financially from NHIS premium exemptions?",
+      "rationale": "Vertical programmes provide designated medicines/care free at the point of use regardless of a patient's NHIS membership status, whereas NHIS exemptions waive contribution fees for eligible groups.",
+      "choices": [
+        {
+          "text": "Vertical programmes treat designated diseases free regardless of NHIS membership",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vertical programmes require double cash-and-carry fees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "NHIS exemptions cover only private cosmetic surgery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They are strictly prohibited by Act 852",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-220": [
+    {
+      "text": "Which primitive data type is BEST for storing whether a patient signed an informed consent form (yes/no)?",
+      "rationale": "A boolean stores strictly one of two logical truth values (True or False), preventing ambiguous free-text variants like 'y', 'YES', or 'ok'.",
+      "choices": [
+        {
+          "text": "Float",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "String",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Integer array",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boolean",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Python or JavaScript, what does evaluating the expression '5' + '3' produce compared with 5 + 3?",
+      "rationale": "The '+' operator concatenates string literals ('53') rather than adding them numerically (8), a classic beginner type-casting bug in health forms.",
+      "choices": [
+        {
+          "text": "Both produce 8",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'5' + '3' produces '53' (concatenation), while 5 + 3 produces 8",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "'5' + '3' produces 8.0",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5 + 3 throws a syntax error",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which loop construct is BEST when a data-entry script should keep prompting until the clerk types 'QUIT' (unknown number of repetitions)?",
+      "rationale": "A while loop runs indefinitely as long as a boolean condition holds true, fitting event-driven or sentinel-controlled input loops.",
+      "choices": [
+        {
+          "text": "while loop",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fixed 3-step print statement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single if statement without iteration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Comment block",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A BMI calculator program runs cleanly without crashing, yet mistakenly computes weight / height instead of weight / (height * height). What kind of error is this?",
+      "rationale": "Logic errors pass syntax parsing and execute without crashing, yet produce mathematically or clinically incorrect results.",
+      "choices": [
+        {
+          "text": "Syntax error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compiler timeout",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Logic error",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hardware fault",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do software engineers split repetitive clinic fee calculations into named functions?",
+      "rationale": "Modular functions eliminate copy-paste duplication, improve readability, isolate bugs, and simplify unit testing.",
+      "choices": [
+        {
+          "text": "To make files run slower",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To prevent saving code in Git",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To disable input validation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "For code reuse, readability, and easier testing/maintenance",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the result of evaluating the modulo (remainder) operation 17 % 5?",
+      "rationale": "17 divided by 5 equals 3 with a remainder of 2, so 17 % 5 evaluates to 2.",
+      "choices": [
+        {
+          "text": "3",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "3.4",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient registration form rejects negative ages (e.g., -4) and non-numeric phone numbers before saving to Postgres. What practice is this?",
+      "rationale": "Input validation blocks malformed, impossible, or malicious payloads at entry, protecting both data quality and system security.",
+      "choices": [
+        {
+          "text": "Input validation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Defragmentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overclocking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normalization to 3NF",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which control-flow structure allows a program to pick one of three triage labels (Emergency, Priority, Routine) based on vital sign rules?",
+      "rationale": "Conditional branching (if / elif / else) evaluates boolean conditions sequentially to execute exactly one matching branch.",
+      "choices": [
+        {
+          "text": "Infinite loop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "String slicing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conditional branching (if / elif / else)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Variable declaration only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is Git version control essential when building a web application like a hospital records tracker?",
+      "rationale": "Git tracks snapshot history of every change, lets developers test features safely on branches, and enables clean rollback if a regression ships.",
+      "choices": [
+        {
+          "text": "It replaces database backups automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It speeds up hospital Wi-Fi bandwidth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It translates Python into SQL schemas automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It tracks revision history, supports safe branching, and allows rollbacks",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Python, what is the fundamental difference between '=' and '=='?",
+      "rationale": "A single '=' assigns a value to a variable, whereas double '==' tests whether two expressions are equal and returns True or False.",
+      "choices": [
+        {
+          "text": "They are completely interchangeable",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'=' assigns a value, while '==' compares equality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "'==' multiplies numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'=' compares strings only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-115": [
+    {
+      "text": "Under Bradley's classification of water-related infections, scabies and trachoma decrease mainly when households receive adequate water QUANTITY for personal washing. Which class are they?",
+      "rationale": "Water-washed diseases spread from person to person when insufficient water limits handwashing, bathing, and domestic hygiene.",
+      "choices": [
+        {
+          "text": "Water-borne",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water-based",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water-washed",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Water-related insect vector",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Schistosomiasis requires freshwater snails as an intermediate host to complete its life cycle. Which Bradley category does it belong to?",
+      "rationale": "Water-based diseases involve pathogens spending an obligatory developmental stage inside an aquatic host such as snails or copepods.",
+      "choices": [
+        {
+          "text": "Water-based",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Water-washed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Airborne",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fomite-only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which chemical measurement at household taps confirms ongoing protection against microbial re-contamination along piped water networks?",
+      "rationale": "Maintaining free residual chlorine (typically ~0.2-0.5 mg/L at point of delivery per WHO guidance) confirms active disinfection remains after chlorine demand is met.",
+      "choices": [
+        {
+          "text": "Dissolved oxygen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water hardness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alkalinity only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free residual chlorine",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the distinctive engineering feature of a Ventilated Improved Pit (VIP) latrine that controls both odours and houseflies?",
+      "rationale": "A dark interior plus a tall external vent pipe topped with a fly screen pulls odours upward and traps emerging phototropic flies before they escape.",
+      "choices": [
+        {
+          "text": "A flush tank connected to a sewer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A screened external vent pipe and darkened superstructure",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A transparent roof with no door",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weekly insecticide fogging inside the pit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's healthcare waste segregation guidelines, where must used hypodermic needles, lancets, and scalpel blades be discarded immediately?",
+      "rationale": "Sharps must go straight into rigid, puncture-resistant yellow safety boxes filled no more than three-quarters full to prevent needlestick injuries.",
+      "choices": [
+        {
+          "text": "Black general-waste bin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blue paper recycling sack",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Puncture-proof yellow sharps safety box",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Open cardboard medicine carton",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the food-safety 'temperature danger zone' within which most foodborne bacteria multiply rapidly?",
+      "rationale": "Keeping perishable foods cold (<5°C) or piping hot (>60°C) limits bacterial growth across the 5°C-60°C danger zone.",
+      "choices": [
+        {
+          "text": "5°C to 60°C",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "-18°C to 0°C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "65°C to 100°C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100°C to 121°C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to the occupational hierarchy of hazard controls, which control measure is MOST effective at protecting workers?",
+      "rationale": "Physically removing the hazard entirely (elimination) beats substitution, engineering controls, administrative policies, and PPE (which relies on continuous human compliance).",
+      "choices": [
+        {
+          "text": "Personal protective equipment (PPE)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Administrative warning posters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rotating shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elimination of the hazard",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Indoor cooking over poorly ventilated firewood or charcoal fires increases acute child pneumonia primarily via exposure to which pollutants?",
+      "rationale": "Incomplete biomass combustion emits fine particulate matter (PM2.5) and carbon monoxide that inflame airways and impair mucociliary defences.",
+      "choices": [
+        {
+          "text": "Atmospheric nitrogen (N2)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fine particulate matter (PM2.5) and carbon monoxide",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Water vapour and oxygen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Argon gas",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "To minimize groundwater faecal contamination, what is the standard minimum horizontal separation generally recommended between a pit latrine and a shallow drinking-water well?",
+      "rationale": "Locating pit latrines at least 30 metres away and downhill from shallow wells allows soil filtration and pathogen die-off before reaching drinking water.",
+      "choices": [
+        {
+          "text": "2 metres uphill",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5 metres level ground",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "30 metres downhill",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "100 centimetres downhill",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which environmental intervention specifically targets breeding sites of Aedes aegypti (yellow fever and dengue vector)?",
+      "rationale": "Aedes mosquitoes breed preferentially in small stagnant clean-water containers (discarded tyres, cans, uncovered water barrels), so source reduction is critical.",
+      "choices": [
+        {
+          "text": "Clearing, covering, or emptying small stagnant water containers and old tyres",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Spraying indoor walls for rodents only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chlorinating dry firewood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Banning deep boreholes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-122": [
+    {
+      "text": "Under Ghana's Integrated Disease Surveillance and Response (IDSR) guidelines, how many suspected cases of CHOLERA trigger an immediate alert and notification?",
+      "rationale": "Cholera is an immediately notifiable epidemic-prone disease under IDSR: even 1 suspected case exceeds the alert threshold and demands urgent reporting and stool sampling.",
+      "choices": [
+        {
+          "text": "10 suspected cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1 suspected case",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "50 suspected cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5 deaths in one week",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A Disease Control Officer actively visits private clinics and reviews outpatient registers each week to look for missed AFP or measles cases. Which surveillance type is this?",
+      "rationale": "Active surveillance involves health authorities proactively contacting facilities or visiting communities to identify cases rather than waiting for routine incoming reports.",
+      "choices": [
+        {
+          "text": "Passive surveillance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero reporting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Random census",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Active surveillance",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Monitoring annual HIV prevalence or influenza trends continuously at a small group of selected, well-resourced hospitals illustrates which surveillance system?",
+      "rationale": "Sentinel surveillance tracks high-quality longitudinal data at designated sites to detect emerging trends without burdening every peripheral clinic.",
+      "choices": [
+        {
+          "text": "Sentinel surveillance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mandatory case-control study",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "House-to-house eradication sweep",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-sectional billing audit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does IDSR mandate 'zero reporting' even during weeks when a clinic sees NO meningitis or yellow fever cases?",
+      "rationale": "Submitting an explicit '0' proves the facility checked its registers and reported on time, distinguishing true absence of disease from a silent/missing report.",
+      "choices": [
+        {
+          "text": "To inflate district budget allocations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To bypass laboratory confirmation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To confirm true absence of cases rather than missing/unsubmitted reports",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To erase past outbreak records",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An epidemic curve from a school wedding dinner shows a sudden sharp spike and rapid decline, all cases falling within one single incubation period. What outbreak pattern is this?",
+      "rationale": "A point-source epidemic occurs when individuals are exposed to the same contaminated source during a brief, shared time window.",
+      "choices": [
+        {
+          "text": "Propagated (person-to-person)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Point-source outbreak",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Endemic baseline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secular multi-decade trend",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An epidemic curve showing successive, progressively taller waves separated by roughly one incubation period strongly suggests what mode of spread?",
+      "rationale": "Propagated outbreaks arise from person-to-person transmission (e.g., measles, Ebola, influenza) as each infected wave seeds the next generation.",
+      "choices": [
+        {
+          "text": "Single contaminated banquet dish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Industrial chemical spill",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory miscalibration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Propagated person-to-person transmission",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient presenting solely with acute fever, generalized rash, and cough—without an epidemiological link or IgM lab test yet—meets which case-definition tier?",
+      "rationale": "Standard case definitions escalate from Suspected (clinical criteria only) to Probable (epidemiologically linked) to Confirmed (laboratory-verified).",
+      "choices": [
+        {
+          "text": "Suspected case",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory-confirmed case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eradicated case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discarded case",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the main operational value of maintaining a standardized 'line list' during a suspected cholera outbreak?",
+      "rationale": "A line list stores one row per case (demographics, village, symptom onset, lab status, outcome), allowing rapid epi-curves, spot maps, and fatality tracking.",
+      "choices": [
+        {
+          "text": "It replaces oral rehydration therapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It calculates staff overtime pay",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It organizes individual case details cleanly for rapid outbreak analysis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It certifies hospital equipment",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A district expects 20 weekly IDSR reports by Tuesday noon; 18 arrive total, and 12 arrive before noon. What are completeness and timeliness?",
+      "rationale": "Completeness = 18/20 (90% submitted); Timeliness = 12/20 (60% submitted on or before the deadline).",
+      "choices": [
+        {
+          "text": "Completeness 60%, Timeliness 90%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Completeness 100%, Timeliness 60%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Completeness 90%, Timeliness 67%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Completeness 90%, Timeliness 60%",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Tracking weekly counts of 'acute watery diarrhoea' or 'acute febrile illness' in real time before specific pathogen identification exemplifies which surveillance approach?",
+      "rationale": "Syndromic surveillance detects unusual clusters of clinical symptom complexes early so public health teams can investigate before lab results return.",
+      "choices": [
+        {
+          "text": "Post-mortem audit only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Syndromic surveillance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Genetic sequencing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital accreditation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-123": [
+    {
+      "text": "Under Ghana Standard Treatment Guidelines, what is the first-line treatment class for confirmed UNCOMPLICATED Plasmodium falciparum malaria?",
+      "rationale": "Artemisinin-based combination therapy (ACT, such as artemether-lumefantrine or artesunate-amodiaquine) clears parasites rapidly while curbing resistance.",
+      "choices": [
+        {
+          "text": "Artemisinin-based combination therapy (ACT)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral chloroquine monotherapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral amoxicillin alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin C tablets",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the preferred emergency first-line medicine for SEVERE malaria presenting with coma, convulsions, or prostration?",
+      "rationale": "Parenteral (IV or IM) artesunate significantly reduces mortality compared with quinine in both children and adults with severe malaria.",
+      "choices": [
+        {
+          "text": "Oral artemether-lumefantrine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral paracetamol alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV or IM artesunate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral SP (sulfadoxine-pyrimethamine)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient presenting with a persistent cough lasting HOW LONG (with or without night sweats and weight loss) warrants screening for presumptive pulmonary tuberculosis?",
+      "rationale": "Ghana's NTP screens anyone with a cough lasting 2 weeks or more (or any cough in PLHIV) using GeneXpert/sputum microscopy.",
+      "choices": [
+        {
+          "text": "12 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2 weeks or more",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the recommended oral treatment combination for a 2-year-old with acute watery diarrhoea and mild/some dehydration?",
+      "rationale": "Low-osmolarity ORS replaces fluids and electrolytes, while zinc supplementation shortens diarrhoea duration and cuts future episode recurrence.",
+      "choices": [
+        {
+          "text": "Routine broad-spectrum antibiotic syrup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low-osmolarity ORS plus zinc",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Loperamide anti-motility drops",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain sugary soda",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which classic clinical triad strongly warrants urgent hospital referral for suspected acute bacterial meningitis?",
+      "rationale": "Fever, neck stiffness/severe headache, and altered mental status (or photophobia/convulsions) indicate meningeal inflammation requiring immediate LP/IV antibiotics.",
+      "choices": [
+        {
+          "text": "Fever, neck stiffness/severe headache, and altered consciousness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Itchy skin rash, sneezing, and watery eyes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Constipation, mild hunger, and dry nails",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Knee stiffness only with normal temperature",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During community outreach, which IMNCI general danger sign in a febrile 9-month-old requires IMMEDIATE referral to a district hospital?",
+      "rationale": "General danger signs—inability to drink/breastfeed, vomiting everything, convulsions, or lethargy/unconsciousness—signal life-threatening systemic illness.",
+      "choices": [
+        {
+          "text": "Mild runny nose while playfully drinking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single episode of soft stool",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inability to breastfeed/drink, convulsions, or lethargy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low-grade fever of 37.6°C responding to paracetamol",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which quick physical examination sign at a primary health clinic best raises suspicion of severe anaemia?",
+      "rationale": "Marked palmar pallor (alongside pale conjunctivae, tongue, or nailbeds) correlates strongly with low haemoglobin requiring urgent lab confirmation.",
+      "choices": [
+        {
+          "text": "Enlarged cervical thyroid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sunken ankle joints",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Jaundiced teeth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Marked palmar and conjunctival pallor",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In standard adult screening, which repeated resting clinic blood pressure reading defines hypertension?",
+      "rationale": "Consistent resting office measurements at or above 140/90 mmHg (verified on separate occasions or with home monitoring) meet the standard hypertension threshold.",
+      "choices": [
+        {
+          "text": "115/75 mmHg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "140/90 mmHg or higher",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "120/80 mmHg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100/60 mmHg",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which classic symptom triad points toward newly presenting diabetes mellitus?",
+      "rationale": "Osmotic diuresis from hyperglycaemia causes frequent urination (polyuria), intense thirst (polydipsia), and catabolic weight loss despite hunger.",
+      "choices": [
+        {
+          "text": "Polyuria, polydipsia, and unexplained weight loss",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Joint redness, earache, and blurred colour vision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Constipation, bradycardia, and cold intolerance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Night sweats, haemoptysis, and chest pain",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient in a health centre suddenly develops facial swelling, stridor, and hypotension minutes after an injection. What is the single most urgent life-saving intervention?",
+      "rationale": "Intramuscular adrenaline (epinephrine) into the mid-outer thigh immediately reverses bronchospasm, airway oedema, and distributive shock in anaphylaxis.",
+      "choices": [
+        {
+          "text": "Give oral water and observe for 2 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Apply calamine lotion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Administer IM adrenaline urgently while securing airway/ABC and arranging referral",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Record the reaction on next month's spreadsheet",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-124": [
+    {
+      "text": "When examining Giemsa-stained malaria blood smears, why do technicians prepare BOTH a thick film and a thin film on the slide?",
+      "rationale": "The lysed, concentrated thick film detects low parasitaemia and counts density, whereas the fixed thin film preserves RBC morphology for exact Plasmodium species identification.",
+      "choices": [
+        {
+          "text": "Thick film detects ABO group; thin film detects glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thin film is for TB bacilli; thick film is for urinalysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both films serve identical redundant roles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thick film maximizes detection/parasite density; thin film enables species ID",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the exact sequence of reagents in a standard Gram stain?",
+      "rationale": "Crystal violet (primary stain) -> Gram's iodine (mordant) -> alcohol/acetone (decolourizer) -> safranin (counterstain).",
+      "choices": [
+        {
+          "text": "Safranin -> Iodine -> Alcohol -> Crystal violet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Crystal violet -> Iodine -> Alcohol/acetone -> Safranin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Iodine -> Crystal violet -> Safranin -> Alcohol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Methylene blue -> Carbol fuchsin -> Acid-alcohol",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under oil-immersion microscopy after proper Gram staining, what colour do Gram-NEGATIVE bacteria appear?",
+      "rationale": "Gram-negative bacteria lose the crystal violet-iodine complex during decolourization because of their thin peptidoglycan layer and take up the pink/red safranin counterstain.",
+      "choices": [
+        {
+          "text": "Pink or red",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Deep purple or blue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bright fluorescent green",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Black",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a Ziehl-Neelsen (acid-fast) sputum smear for Mycobacterium tuberculosis, how do positive acid-fast bacilli appear?",
+      "rationale": "Waxy mycolic acids retain red carbol fuchsin despite acid-alcohol decolourization, standing out sharply against the blue methylene blue background.",
+      "choices": [
+        {
+          "text": "Purple cocci on yellow background",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Green spores on pink background",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Red/pink slender rods on a blue background",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear unstained ghosts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the standard gravity-displacement steam autoclave settings used to sterilize reusable laboratory glassware and infectious waste?",
+      "rationale": "Saturated steam under pressure at 121°C (15 psi) for at least 15-20 minutes reliably destroys vegetative bacteria, viruses, and resistant endospores.",
+      "choices": [
+        {
+          "text": "60°C at 0 psi for 5 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100°C boiling water for 2 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "37°C incubator for 24 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "121°C at 15 psi for 15-20 minutes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must infectious surveillance specimens (such as suspected cholera or VHF swabs) be shipped inside a triple-packaging system?",
+      "rationale": "A leak-proof primary receptacle, absorbent secondary container, and sturdy outer box prevent spills and protect couriers and handlers during transit.",
+      "choices": [
+        {
+          "text": "To keep specimens warm at 45°C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To prevent leakage and exposure of couriers/handlers during transport",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To eliminate the need for request forms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To allow direct X-ray imaging of bacteria",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which target antigen is detected specifically by most Plasmodium falciparum malaria Rapid Diagnostic Tests (RDTs)?",
+      "rationale": "HRP2 (Histidine-Rich Protein 2) is produced specifically by P. falciparum, whereas pan-pLDH/aldolase detects multiple Plasmodium species.",
+      "choices": [
+        {
+          "text": "HRP2 (Histidine-Rich Protein 2)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatitis B surface antigen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Haemoglobin S",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rheumatoid factor",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Diluting standard 5% household sodium hypochlorite (bleach) 1:10 with water prepares what approximate concentration for disinfecting a fresh blood spill?",
+      "rationale": "1 part 5% bleach to 9 parts water yields roughly 0.5% available chlorine (~5,000 ppm), sufficient to inactivate bloodborne pathogens after organic matter containment.",
+      "choices": [
+        {
+          "text": "0.005% chlorine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "50% chlorine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.5% available chlorine (~5,000 ppm)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "5.0% chlorine",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the main advantage of examining a fresh direct normal-saline wet mount of liquid stool promptly?",
+      "rationale": "Direct warm saline preserves live motility of protozoan trophozoites (e.g., Entamoeba histolytica, Giardia) and Strongyloides larvae alongside helminth eggs.",
+      "choices": [
+        {
+          "text": "Measures blood glucose directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stains Mycobacterium species permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces bacterial antibiotic sensitivity discs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Detects motile protozoan trophozoites, larvae, and helminth eggs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is immersion oil applied between a stained slide and the 100× microscope objective lens?",
+      "rationale": "Immersion oil matches the refractive index of glass, stopping light rays from bending outward and preserving high resolution and brightness.",
+      "choices": [
+        {
+          "text": "It dissolves excess bacterial capsules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It prevents light refraction away from the lens to maintain sharp resolution",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It sterilizes the eyepiece automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It converts brightfield to electron microscopy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-126": [
+    {
+      "text": "Which covalent bond links the carboxyl group of one amino acid to the amino group of the next to build a polypeptide chain?",
+      "rationale": "Condensation (dehydration synthesis) joins amino acids via planar amide bonds known as peptide bonds.",
+      "choices": [
+        {
+          "text": "Glycosidic bond",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phosphodiester bond",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peptide bond",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hydrogen bond",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which branched polysaccharide serves as the primary storage form of glucose in human liver and skeletal muscle?",
+      "rationale": "Glycogen stores excess glucose rapidly in animals, whereas starch fulfills the analogous storage role in plants.",
+      "choices": [
+        {
+          "text": "Glycogen",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cellulose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chitin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lactose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four vitamins are classified as FAT-soluble and therefore require dietary lipid and bile salts for efficient absorption?",
+      "rationale": "Vitamins A, D, E, and K are lipid-soluble and stored in body tissues/liver, whereas B-complex and C are water-soluble.",
+      "choices": [
+        {
+          "text": "B1, B6, B12, C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A, B12, C, D",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "C, E, K, Folate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A, D, E, K",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which two monosaccharides combine to form the milk disaccharide lactose?",
+      "rationale": "Lactose consists of glucose linked to galactose by a beta-1,4-glycosidic bond; lactase deficiency causes lactose intolerance.",
+      "choices": [
+        {
+          "text": "Glucose + fructose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glucose + galactose",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Glucose + glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fructose + galactose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A reversible enzyme inhibitor mimics the substrate and competes directly for the ACTIVE site. How can its effect be overcome?",
+      "rationale": "Competitive inhibition increases apparent Km without altering Vmax, so flooding the system with high substrate concentration outcompetes the inhibitor.",
+      "choices": [
+        {
+          "text": "Lowering the temperature to 0°C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adding more inhibitor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increasing substrate concentration substantially",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Boiling the enzyme solution",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which class of amphipathic lipid spontaneously forms the double-layered matrix (bilayer) of biological cell membranes?",
+      "rationale": "Phospholipids contain hydrophilic phosphate heads facing water and hydrophobic fatty acid tails tucked inward to build the plasma membrane.",
+      "choices": [
+        {
+          "text": "Phospholipids",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Triglycerides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Waxes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monosaccharides",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which nitrogenous base is found in RNA molecules in place of the thymine (T) present in DNA?",
+      "rationale": "RNA uses uracil (U) paired with adenine (A), along with ribose sugar instead of deoxyribose.",
+      "choices": [
+        {
+          "text": "Cytosine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guanine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adenine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uracil",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which extracellular buffer system plays the dominant role in stabilizing human blood pH alongside the lungs and kidneys?",
+      "rationale": "The carbonic acid/bicarbonate (H2CO3 / HCO3-) buffer operates dynamically because CO2 is vented by lungs and HCO3- is regulated by kidneys.",
+      "choices": [
+        {
+          "text": "Hydrochloric acid buffer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carbonic acid / bicarbonate buffer system",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acetone buffer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glucose-fructose buffer",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which nucleotide serves as the universal immediate energy-transfer currency powering cellular transport, muscle contraction, and biosynthesis?",
+      "rationale": "Hydrolysis of the high-energy phosphoanhydride bonds in adenosine triphosphate (ATP) releases usable energy directly for metabolic work.",
+      "choices": [
+        {
+          "text": "DNA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glycogen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ATP (adenosine triphosphate)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cholesterol",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When high heat or extreme pH unfolds a protein's 3D secondary/tertiary shape and destroys enzyme activity without breaking peptide bonds, what occurred?",
+      "rationale": "Denaturation disrupts weak hydrogen, ionic, and hydrophobic interactions maintaining native conformation while leaving primary amino acid sequence intact.",
+      "choices": [
+        {
+          "text": "Denaturation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hydrolysis of peptide bonds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transcription",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Polymerization",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-214": [
+    {
+      "text": "Which three interacting components make up the classic epidemiologic triad of disease causation?",
+      "rationale": "Disease occurs when a capable Agent interacts with a susceptible Host inside a permissive Environment.",
+      "choices": [
+        {
+          "text": "Virus, clinic, and insurance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Agent, host, and environment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Age, sex, and occupation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital, pharmacy, and lab",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which term describes the permanent worldwide reduction to ZERO incidence of an infection caused by a specific agent, so ongoing control measures are no longer needed?",
+      "rationale": "Eradication achieves permanent global zero (e.g., smallpox declared eradicated in 1980), unlike elimination, which removes disease locally while requiring vigilance.",
+      "choices": [
+        {
+          "text": "Disease control",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Regional elimination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Endemic equilibrium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eradication",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "If an infectious disease has a basic reproduction number R0 = 4, what minimum proportion of the population must be immune to reach the herd immunity threshold?",
+      "rationale": "Herd immunity threshold HIT = 1 - (1 / R0) = 1 - (1 / 4) = 0.75 = 75%.",
+      "choices": [
+        {
+          "text": "75%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "25%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "50%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "80%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Restricting the movement of HEALTHY people who were recently exposed to an infectious case for the duration of the incubation period is called what?",
+      "rationale": "Quarantine separates exposed healthy contacts to monitor for symptom onset, whereas isolation separates individuals who are already sick/infectious.",
+      "choices": [
+        {
+          "text": "Isolation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Surveillance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quarantine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eradication",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Vaccinating healthy infants against measles and yellow fever through Ghana's EPI represents which level of disease prevention?",
+      "rationale": "Primary prevention stops disease before biological onset among susceptible individuals via vaccination, vector control, or health promotion.",
+      "choices": [
+        {
+          "text": "Primordial prevention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary prevention",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Secondary prevention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tertiary prevention",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Screening apparently healthy women with VIA or Pap smear to detect early precancerous cervical lesions exemplifies which level of prevention?",
+      "rationale": "Secondary prevention focuses on early detection and prompt treatment during the subclinical/early stage to halt progression.",
+      "choices": [
+        {
+          "text": "Primordial prevention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary prevention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quaternary prevention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secondary prevention",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the iceberg phenomenon of tuberculosis or HIV, what is the crucial implication for disease-control programmes?",
+      "rationale": "Most infected individuals remain asymptomatic or undiagnosed below the 'waterline' yet quietly sustain ongoing community transmission if programmes treat only clinic cases.",
+      "choices": [
+        {
+          "text": "Subclinical/undiagnosed cases below the waterline keep transmission alive if missed",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only hospitalized severe patients transmit disease",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screening programmes are unnecessary",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Symptomatic cases never seek care",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a district receives reports of unusually high diarrhoea cases in a village, what should the outbreak team do FIRST among investigative steps?",
+      "rationale": "Confirming the diagnosis (clinical/lab check) and verifying that an outbreak truly exceeds baseline expected levels prevents chasing false alarms or reporting artefacts.",
+      "choices": [
+        {
+          "text": "Close every school permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publish the final scientific paper immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prepare, verify the diagnosis, and confirm the existence of an outbreak",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stop collecting case data after day one",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An inanimate contaminated object—such as a doorknob, shared cup, or uncleaned stethoscope—that indirectly transmits pathogens is called a:",
+      "rationale": "Fomites carry viable microbes passively between hosts without serving as a living biological vector or reservoir.",
+      "choices": [
+        {
+          "text": "Mechanical vector",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Natural reservoir",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carrier",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fomite",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does ELIMINATION of a disease differ from ERADICATION?",
+      "rationale": "Elimination reduces local incidence to zero within a defined geographic region/country while requiring continued surveillance against re-introduction; eradication is permanent global zero.",
+      "choices": [
+        {
+          "text": "Elimination applies only to chronic NCDs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elimination is zero incidence in a defined area (vigilance still needed); eradication is global zero",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Elimination destroys pathogen stocks in high-security labs (extinction)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "There is no practical difference",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-218": [
+    {
+      "text": "What is the standard refrigerator cold-chain temperature range required for storing most routine EPI vaccines (like pentavalent and measles-rubella) at a health centre?",
+      "rationale": "Routine cold-chain storage stays strictly between +2°C and +8°C to preserve vaccine potency and avoid freezing freeze-sensitive adjuvants or overheating live strains.",
+      "choices": [
+        {
+          "text": "-20°C to -10°C for all vaccines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "+15°C to +25°C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "+2°C to +8°C",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "+30°C to +37°C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which antimalarial regimen is used in Ghana for Intermittent Preventive Treatment in pregnancy (IPTp) during scheduled ANC visits?",
+      "rationale": "Sulfadoxine-pyrimethamine (SP) is administered as directly observed therapy from the second trimester onward to reduce maternal anaemia and low birthweight.",
+      "choices": [
+        {
+          "text": "Sulfadoxine-pyrimethamine (SP)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Primaquine daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral quinine prophylaxis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intravenous artesunate monthly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which first-line anti-tuberculosis drug harmlessly turns urine, sweat, and tears red-orange—a vital counselling point to prevent premature stopping of therapy?",
+      "rationale": "Rifampicin produces benign orange-red discoloration of body fluids and strongly induces hepatic CYP450 enzymes.",
+      "choices": [
+        {
+          "text": "Isoniazid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pyrazinamide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ethambutol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rifampicin",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which vitamin supplement is routinely co-prescribed with isoniazid (INH) to prevent drug-induced peripheral neuropathy?",
+      "rationale": "Isoniazid interferes with vitamin B6 (pyridoxine) metabolism; supplementation prevents tingling/numbness in hands and feet in high-risk patients.",
+      "choices": [
+        {
+          "text": "Vitamin C (ascorbic acid)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin B6 (pyridoxine)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin D",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin K",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which broad-spectrum oral anthelmintic is widely used in Ghana's school-based mass drug administration (MDA) campaigns against soil-transmitted helminths?",
+      "rationale": "Single-dose albendazole (or mebendazole) effectively targets intestinal roundworm, hookworm, and whipworm across endemic communities.",
+      "choices": [
+        {
+          "text": "Ciprofloxacin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Metformin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Albendazole",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Atropine",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which drug is the established drug of choice for mass treatment and control of both urinary and intestinal schistosomiasis?",
+      "rationale": "Praziquantel is effective against all human Schistosoma species (S. haematobium and S. mansoni) in single-day weight/height-dosed campaigns.",
+      "choices": [
+        {
+          "text": "Praziquantel",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fluconazole",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acyclovir",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Metronidazole",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a darkened inner square on a Vaccine Vial Monitor (VVM) indicate before an outreach immunization session?",
+      "rationale": "VVMs track cumulative heat exposure over time; when the inner square matches or darkens past the outer circle, the vial must NOT be used.",
+      "choices": [
+        {
+          "text": "The vial is extra potent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The vial expired strictly because of freezing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The vial contains double doses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The vial has accumulated damaging heat exposure and must be discarded",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In pharmacovigilance for immunization campaigns, what does the acronym AEFI stand for?",
+      "rationale": "An Adverse Event Following Immunization is any untoward medical occurrence following vaccination—whether causally linked to the vaccine or coincidental—requiring tracking and investigation.",
+      "choices": [
+        {
+          "text": "Acute Epidemic Fever Indicator",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adverse Event Following Immunization",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Active Eradication Field Index",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antigen Efficacy Feedback Interval",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are live-attenuated vaccines (such as measles-rubella or yellow fever) generally avoided in severely immunocompromised patients?",
+      "rationale": "Because live-attenuated organisms retain weak replication capacity, severely impaired host immunity cannot safely check dissemination.",
+      "choices": [
+        {
+          "text": "They contain toxic heavy metals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They require intravenous infusion only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They contain weakened living organisms that can replicate unchecked without host immunity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They neutralize serum antibodies permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which community behaviour MOST strongly accelerates antimicrobial resistance (AMR) in bacterial pathogens?",
+      "rationale": "Unnecessary prescriptions, self-medication for viral colds, and stopping antibiotic courses early leave partially resistant bacteria alive to multiply.",
+      "choices": [
+        {
+          "text": "Overuse, self-medication, and failing to complete prescribed antibiotic courses",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Handwashing with soap and water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Finishing full prescribed doses as directed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirming malaria with RDT before prescribing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-219": [
+    {
+      "text": "Which antimicrobial enzyme found naturally in tears, saliva, and nasal secretions breaks down bacterial peptidoglycan cell walls?",
+      "rationale": "Lysozyme provides immediate innate chemical protection at mucosal surfaces, especially against Gram-positive bacteria.",
+      "choices": [
+        {
+          "text": "Lysozyme",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Insulin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Haemoglobin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Amylase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which white blood cell count typically rises sharply during helminth (worm) infections and allergic reactions?",
+      "rationale": "Eosinophils release toxic basic proteins (e.g., major basic protein) capable of damaging large multicellular parasites too big to phagocytose.",
+      "choices": [
+        {
+          "text": "Neutrophil",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Platelet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eosinophil",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reticulocyte",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which phagocytic leukocyte is the FIRST responder arriving in largest numbers during acute pyogenic bacterial infection?",
+      "rationale": "Neutrophils (PMNs) make up the bulk of circulating WBCs, migrate rapidly along chemotactic gradients, and form pus as they kill bacteria.",
+      "choices": [
+        {
+          "text": "Basophil",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Memory B cell",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Erythrocyte",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neutrophil",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do Natural Killer (NK) cells recognize and destroy certain virus-infected or tumour cells without prior antigen sensitization?",
+      "rationale": "NK cells detect 'missing self'—host cells that have downregulated MHC Class I expression—and induce target cell apoptosis via perforin and granzymes.",
+      "choices": [
+        {
+          "text": "By secreting pentameric IgM",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "By killing cells that downregulate or lose MHC Class I surface expression",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "By presenting lipids inside erythrocytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "By phagocytosing whole worms",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a small chemical molecule (like a drug metabolite) that cannot trigger an immune response alone until covalently attached to a larger carrier protein?",
+      "rationale": "A hapten is antigenic (can bind antibodies) yet non-immunogenic alone until conjugated to a macromolecular carrier.",
+      "choices": [
+        {
+          "text": "Hapten",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Complement factor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cytokine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adjuvant",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An activated B lymphocyte differentiates into which specialized effector cell dedicated to secreting massive quantities of soluble antibodies?",
+      "rationale": "Plasma cells expand rough endoplasmic reticulum to synthesize and secrete thousands of antigen-specific immunoglobulins per second.",
+      "choices": [
+        {
+          "text": "CD8+ cytotoxic T cell",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mast cell",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plasma cell",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Monocyte",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which surface glycoprotein defines HELPER T lymphocytes that coordinate B-cell antibody switching and macrophage activation?",
+      "rationale": "CD4+ helper T cells recognize antigens on MHC Class II and orchestrate immune responses via cytokines; HIV selectively depletes CD4+ cells.",
+      "choices": [
+        {
+          "text": "CD8+",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CD19",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CD56",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CD4+",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Compared with the primary immune response, how does the secondary (memory/booster) antibody response differ?",
+      "rationale": "Pre-existing memory B and T cells respond much faster (shorter lag), reach far higher antibody titres, and shift rapidly to high-affinity IgG.",
+      "choices": [
+        {
+          "text": "Slower onset and pure IgM output",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Faster onset, higher magnitude, and predominantly IgG due to memory cells",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Identical lag period and weaker protection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Completely blocks T-cell participation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which innate antiviral signalling proteins are secreted by virus-infected cells to induce an antiviral state in neighbouring healthy cells?",
+      "rationale": "Type I interferons (IFN-alpha and IFN-beta) interfere with viral replication and upregulate MHC Class I presentation on surrounding cells.",
+      "choices": [
+        {
+          "text": "Type I interferons (IFN-alpha / IFN-beta)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Histamine granules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bilirubin pigments",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fibrin monomers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Recovering from natural measles infection and gaining durable lifelong protection against reinfection illustrates which type of immunity?",
+      "rationale": "The host's own immune system actively built memory cells following natural infection—known as naturally acquired active immunity.",
+      "choices": [
+        {
+          "text": "Artificially acquired passive immunity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Naturally acquired passive immunity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Naturally acquired active immunity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Artificially acquired active immunity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
