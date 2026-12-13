@@ -477,7 +477,7 @@ export default function LandingPage() {
                                         <span className="text-xl font-semibold text-gray-500">GHS</span>
                                         <span className="text-5xl font-black text-gray-900 tracking-tighter">80</span>
                                     </div>
-                                    <p className="mt-2 text-sm font-medium text-gray-500">One-time payment · 4 full months · No auto-renewal</p>
+                                    <p className="mt-2 text-sm font-medium text-gray-500">From GHS 12 (7-day) · GHS 30 (30-day) · GHS 80 (120-day) · No auto-renewal</p>
                                 </div>
 
                                 <ul className="mt-6 space-y-3.5">

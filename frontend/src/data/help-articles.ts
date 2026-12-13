@@ -117,13 +117,13 @@ Creating your account takes about 2 minutes.
 
 ## Steps
 
-1. Open nursifygh.com and click "Create an account" in the top-right corner.
+1. Open nursifygh.vercel.app and click "Create an account" in the top-right corner.
 2. Fill in the form:
    - Email address - use one you check often (e.g., a Gmail account).
    - Full name - your name as it appears on your student ID.
    - Phone number - a Ghanaian number (e.g., 0244123456).
    - Nursing program - pick your track: General Nursing (RGN), Midwifery (RM), Psychiatric Nursing (RPN), or Community Health Nursing (CHN).
-   - Academic level - Level 100, 200, or 300.
+   - Academic level - Level 100 to 600 (depending on your programme).
    - Institution - the name of your nursing college.
    - Password - at least 8 characters. Use a mix of letters, numbers, and symbols.
 3. Click "Create account".
@@ -133,7 +133,7 @@ You'll be redirected to your dashboard immediately.
 ## What happens next?
 
 - You can browse the platform and see your curriculum courses.
-- Content access requires a semester pass. Subscribe with GHS 30 to unlock all courses, quizzes, and care plans for 120 days.
+- Content access requires a semester pass. Subscribe from GHS 12 (7-day Sprint), GHS 30 (30-day Monthly), or GHS 80 (120-day Semester Pass) to unlock all courses, quizzes, AI tools, and practical labs.
 
 ## Questions?
 
@@ -179,7 +179,7 @@ Yes. Email [syntradigitalsolutions88@gmail.com](mailto:syntradigitalsolutions88@
     {
         slug: "which-level",
         title: "I chose the wrong level - can I change it?",
-        summary: "Level 100, 200, or 300 - how to fix your choice.",
+        summary: "Level 100 to 600 (depending on your programme) - how to fix your choice.",
         category: "getting-started",
         content: `# I chose the wrong level
 
@@ -206,17 +206,17 @@ If you're a university student (BSc Nursing/Midwifery), our content is currently
     {
         slug: "how-to-subscribe",
         title: "How to subscribe with Mobile Money",
-        summary: "Pay GHS 30 with MTN MoMo, Vodafone Cash, or AirtelTigo Money.",
+        summary: "Pay from GHS 12 (7-day), GHS 30 (30-day), or GHS 80 (120-day) with MTN MoMo, Telecel Cash, or AT Money.",
         category: "subscription",
         content: `# How to subscribe with Mobile Money
 
-A semester pass costs GHS 30 and gives you 120 days of full access to all courses, quizzes, and care plans.
+Passes start at GHS 12 (7 days), GHS 30 (30 days), and GHS 80 (120-day Semester Pass) for full access to all courses, quizzes, AI tools, and labs.
 
 ## Steps
 
 1. Log in and click the "Subscribe" button on your dashboard (or sidebar).
-2. The subscription page shows the price (GHS 30) and duration (120 days).
-3. Click "Pay GHS 30 with Paystack".
+2. The subscription page shows all three passes: GHS 12 (7 days), GHS 30 (30 days), and GHS 80 (120 days).
+3. Select your pass (GHS 12, GHS 30, or GHS 80) and complete payment.
 4. You'll be redirected to Paystack's secure checkout - this is where you complete the payment.
 5. Select your Mobile Money provider:
    - MTN MoMo - most common
@@ -303,7 +303,7 @@ Yes. NursifyGH never handles or stores your card number, MoMo PIN, or bank detai
 
 We store only:
 - Your reference number (e.g., \`NSGH-xxxxx\`) - used to match the payment to your account.
-- The amount (GHS 30).
+- The amount (GHS 12, GHS 30, or GHS 80 depending on your selected pass).
 - The date and status (success/failed).
 
 We never store:
@@ -328,11 +328,11 @@ If your dashboard shows no courses, check these in order:
 
 ## 1. Is your subscription active?
 
-Courses are behind a GHS 30 semester pass. Without an active subscription, you'll see a paywall:
+Full course access is included in our paid passes (from GHS 12). Without an active subscription, you'll see a paywall:
 
 > "Subscription required - You need an active semester pass to access courses and quizzes."
 
-Fix: click "Subscribe" and complete the GHS 30 payment.
+Fix: click "Subscribe" and complete your pass payment (GHS 12, GHS 30, or GHS 80).
 
 ## 2. Is your level correct?
 
@@ -483,7 +483,7 @@ Each intervention has 2 required fields:
 ## Sharing with your clinical instructor
 
 1. From the plan detail page, click "Share".
-2. You'll get a link like \`https://nursifygh.com/shared/abc123\`.
+2. You'll get a link like \`https://nursifygh.vercel.app/shared/abc123\`.
 3. Copy the link and send it to your instructor via WhatsApp.
 4. They open it - no account needed - and see your plan read-only.
 

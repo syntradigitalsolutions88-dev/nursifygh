@@ -136,7 +136,7 @@ export default function ClinicalDiagramsAtlas({ selectedProgram = "ALL" }: Props
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 className="text-lg font-bold text-on-surface">
-                        Clinical &amp; Anatomical Diagram Atlas (All 6 NMC Programmes)
+                        Clinical &amp; Anatomical Diagram Atlas (All 13 Health Programmes)
                     </h2>
                     <p className="text-sm text-on-surface-muted">
                         Click numbered callout pins on any diagram to inspect exam landmarks and nursing care notes.
@@ -171,7 +171,7 @@ export default function ClinicalDiagramsAtlas({ selectedProgram = "ALL" }: Props
                                 : "border border-border bg-white text-on-surface hover:bg-surface-subtle"
                         }`}
                     >
-                        {code === "ALL" ? "All 6 Programmes" : code}
+                        {code === "ALL" ? "All Programmes" : code}
                     </button>
                 ))}
             </div>

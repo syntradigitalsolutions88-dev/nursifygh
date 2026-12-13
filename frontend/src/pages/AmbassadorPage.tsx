@@ -214,7 +214,7 @@ export default function AmbassadorPage() {
                             </div>
                             <div className="rounded-2xl border border-sky-200 bg-sky-50/60 p-4">
                                 <div className="text-[11px] font-extrabold uppercase tracking-wider text-sky-800">Step 2 · Share With Classmates</div>
-                                <h3 className="mt-1 font-bold text-slate-900 text-sm sm:text-base">Reach Levels 100-400 Across All 6 Tracks</h3>
+                                <h3 className="mt-1 font-bold text-slate-900 text-sm sm:text-base">Reach Levels 100–600 Across All 13 Programmes</h3>
                                 <p className="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
                                     Invite friends in RGN, RM, RPN, CHN, NAC, and NAP to practice quizzes, OSCEs, care plans, and AI Tutor study tools.
                                 </p>
@@ -439,7 +439,7 @@ export default function AmbassadorPage() {
 
                                 <div className="pt-3.5 border-t border-white/15">
                                     <p className="text-[11px] font-bold text-teal-200 uppercase tracking-wider mb-1.5">
-                                        Unique Registration Link (Levels 100, 200, 300 &amp; 400)
+                                        Unique Registration Link (Levels 100–600 (N&amp;MC, AHPC &amp; MDC))
                                     </p>
                                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                                         <input

@@ -12,7 +12,7 @@ import {
 const PLATFORM_FEATURES = [
     {
         title: "1. Courses & 19,789+ Past Questions",
-        badge: "All 6 Cadres",
+        badge: "13 Programmes (N&MC · AHPC · MDC)",
         desc: "Select your programme (RGN, RM, RPN, CHN, NAC, NAP) and level to practice topic-by-topic MCQs with full clinical rationales.",
         to: "/courses",
         img: "/images/features/courses.svg",
