@@ -516,7 +516,7 @@ export default function SubscribePage() {
                         </div>
                     </div>
                         {user.subscription_expires_at && new Date(user.subscription_expires_at).getTime() > Date.now() && (
-                            <div className="rounded-xl bg-teal-50 border border-teal-200 px-3.5 py-2 text-xs text-teal-900">
+                            <div className="rounded-xl bg-teal-50 border border-teal-200 px-4 py-2.5 text-sm text-teal-900">
                                 <strong>Stacking active:</strong> extends access to{" "}
                                 <strong>
                                     {newExpiryDate.toLocaleDateString("en-GB", {
@@ -549,7 +549,7 @@ export default function SubscribePage() {
                                     <div className="space-y-3">
                                         <div className="flex items-center justify-between gap-2">
                                             <span
-                                                className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${
+                                                className={`rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide ${
                                                     plan.highlight
                                                         ? "bg-amber-400 text-slate-950"
                                                         : "bg-slate-100 text-slate-700"
@@ -567,12 +567,12 @@ export default function SubscribePage() {
                                         </div>
 
                                         <div>
-                                            <p className="text-sm font-extrabold text-slate-900">{plan.shortName}</p>
+                                            <p className="text-base font-extrabold text-slate-900">{plan.shortName}</p>
                                             <div className="mt-1 flex items-baseline gap-1.5">
-                                                <span className="text-3xl font-black text-slate-950">
+                                                <span className="text-4xl font-black text-slate-950 tracking-tight">
                                                     GHS {plan.priceGhs}
                                                 </span>
-                                                <span className="text-xs font-semibold text-slate-500">
+                                                <span className="text-sm font-semibold text-slate-500">
                                                     / {plan.durationDays} days
                                                 </span>
                                             </div>
