@@ -1,0 +1,3146 @@
+{
+  "MLS-113": [
+    {
+      "text": "Which cellular organelle houses the majority of a eukaryotic cell's DNA and directs gene transcription?",
+      "rationale": "The nucleus encloses chromatin within the nuclear envelope, separating transcription from cytoplasmic translation.",
+      "choices": [
+        {
+          "text": "Nucleus",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Peroxisome",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Golgi apparatus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Smooth endoplasmic reticulum",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During which phase of the eukaryotic cell cycle does chromosomal DNA replication occur?",
+      "rationale": "In S (Synthesis) phase, each chromosome is accurately duplicated into two sister chromatids before mitosis begins.",
+      "choices": [
+        {
+          "text": "G1 phase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "S phase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "M phase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "G0 resting phase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which organelle modifies, sorts, and packages newly synthesized proteins into secretory vesicles?",
+      "rationale": "The Golgi apparatus receives vesicles from the rough ER, adds glycosylation tags, and dispatches proteins to lysosomes, membranes, or secretion.",
+      "choices": [
+        {
+          "text": "Lysosome",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Centriole",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Golgi apparatus",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nucleolus",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Sickle cell disease (HbSS), highly prevalent in Ghana, follows which classic Mendelian inheritance pattern?",
+      "rationale": "Affected individuals inherit one mutated beta-globin allele (HbS) from each carrier parent (HbAS), demonstrating autosomal recessive inheritance.",
+      "choices": [
+        {
+          "text": "X-linked dominant",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Y-linked holandric",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mitochondrial maternal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Autosomal recessive",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "If two healthy sickle-cell trait carriers (HbAS × HbAS) have a child, what is the theoretical probability of the child having sickle cell disease (HbSS)?",
+      "rationale": "Punnett square outcomes yield 25% HbAA, 50% HbAS (carrier), and 25% HbSS (affected) for each independent pregnancy.",
+      "choices": [
+        {
+          "text": "25%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "50%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "75%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which organelle contains hydrolytic enzymes active at acidic pH to degrade worn-out organelles and engulfed pathogens?",
+      "rationale": "Lysosomes maintain an acidic lumen (~pH 4.5–5.0) containing acid hydrolases that digest cellular debris safely.",
+      "choices": [
+        {
+          "text": "Ribosome",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lysosome",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mitochondrial matrix",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Microfilament",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which genetic mutation changes a single nucleotide base so that a codon now signals a premature STOP codon?",
+      "rationale": "A nonsense mutation truncates polypeptide synthesis prematurely, often triggering nonsense-mediated mRNA decay.",
+      "choices": [
+        {
+          "text": "Silent mutation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Missense mutation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nonsense mutation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Frameshift insertion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which chromosomal abnormality causes Down syndrome?",
+      "rationale": "Trisomy 21 (three copies of chromosome 21, usually from meiotic nondisjunction) accounts for ~95% of Down syndrome cases.",
+      "choices": [
+        {
+          "text": "Monosomy X (45,X)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trisomy 18",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Klinefelter syndrome (47,XXY)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trisomy 21 (47,XX,+21 or 47,XY,+21)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How many chromosomes are present in a normal human haploid gamete (sperm or ovum)?",
+      "rationale": "Meiosis halves the diploid somatic count (46) to 23 unpaired chromosomes so fertilization restores 46.",
+      "choices": [
+        {
+          "text": "23",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "46",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "44",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "92",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Where does oxidative phosphorylation (electron transport chain and bulk ATP generation) take place inside eukaryotic cells?",
+      "rationale": "Protein complexes embedded in the inner mitochondrial membrane pump protons to drive ATP synthase.",
+      "choices": [
+        {
+          "text": "Cytosol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inner mitochondrial membrane",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nuclear pore",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rough ER lumen",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-114": [
+    {
+      "text": "Which subatomic particle determines an element's atomic number and chemical identity?",
+      "rationale": "The number of protons inside the nucleus defines the atomic number (Z) and element position on the periodic table.",
+      "choices": [
+        {
+          "text": "Neutron",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proton",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Electron",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Photon",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the pH of a neutral aqueous solution at 25°C where [H+] = 1.0 × 10^-7 mol/L?",
+      "rationale": "pH = -log10[H+] = -log10(1.0 × 10^-7) = 7.0.",
+      "choices": [
+        {
+          "text": "1.0",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5.0",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "7.0",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "14.0",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to the Henderson-Hasselbalch equation, when a buffer's conjugate base concentration [A-] equals its weak acid concentration [HA], what does pH equal?",
+      "rationale": "Since log10(1) = 0, pH = pKa + log10([A-]/[HA]) simplifies directly to pH = pKa (point of maximal buffering capacity).",
+      "choices": [
+        {
+          "text": "Zero",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "14.0",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2 × pKa",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "pKa",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How many moles of NaCl (molar mass = 58.5 g/mol) are present in 117 g of solid NaCl?",
+      "rationale": "Moles = mass / molar mass = 117 g / 58.5 g/mol = 2.0 moles.",
+      "choices": [
+        {
+          "text": "2.0 mol",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "0.5 mol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1.0 mol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4.0 mol",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bond forms when one atom transfers an electron completely to another, creating oppositely charged ions held by electrostatic attraction?",
+      "rationale": "Ionic bonds (e.g., Na+ and Cl-) arise from full electron transfer between metals and non-metals.",
+      "choices": [
+        {
+          "text": "Non-polar covalent bond",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ionic bond",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hydrogen bond",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Van der Waals interaction",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which chemical property of water allows it to stabilize human body temperature despite fluctuating ambient heat?",
+      "rationale": "Extensive hydrogen bonding gives water a high specific heat capacity, absorbing large energy inputs with minimal temperature change.",
+      "choices": [
+        {
+          "text": "Low surface tension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-polar molecular geometry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High specific heat capacity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High flammability",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In biological redox reactions, what does OXIDATION represent?",
+      "rationale": "Remember OIL RIG: Oxidation Is Loss of electrons (or gain of oxygen/loss of hydrogen).",
+      "choices": [
+        {
+          "text": "Gain of electrons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gain of hydrogen atoms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero change in charge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Loss of electrons",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which macromolecule class serves as the primary structural framework of enzymes, antibodies, and haemoglobin?",
+      "rationale": "Proteins built from 20 standard amino acids folded into specific 3D conformations perform catalysis, immunity, and transport.",
+      "choices": [
+        {
+          "text": "Proteins",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Steroids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Waxes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple sugars",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "To prepare 500 mL of 0.1 M NaOH from a 1.0 M NaOH stock solution (C1V1 = C2V2), what volume of stock solution is required?",
+      "rationale": "V1 = (C2 × V2) / C1 = (0.1 × 500) / 1.0 = 50 mL stock diluted up to 500 mL total with distilled water.",
+      "choices": [
+        {
+          "text": "5 mL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "50 mL",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "100 mL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "250 mL",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which class of amino acid carries a positively charged side chain at physiological blood pH (7.4)?",
+      "rationale": "Basic amino acids (lysine, arginine, and partially histidine) contain protonated amino/guanidino side chains at pH 7.4.",
+      "choices": [
+        {
+          "text": "Acidic amino acids (Asp, Glu)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aliphatic non-polar (Leu, Val)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Basic amino acids (Lys, Arg)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Aromatic non-polar (Phe, Trp)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-115": [
+    {
+      "text": "Which SI base unit measures thermodynamic temperature in laboratory science?",
+      "rationale": "The Kelvin (K) is the SI base unit of temperature (K = °C + 273.15).",
+      "choices": [
+        {
+          "text": "Degree Fahrenheit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calorie",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Joule",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kelvin (K)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ohm's Law (V = I × R), what current flows through a 10 Ω resistor connected across a 5 V power supply?",
+      "rationale": "I = V / R = 5 V / 10 Ω = 0.5 amperes (A).",
+      "choices": [
+        {
+          "text": "0.5 A",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "2.0 A",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "15.0 A",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "50.0 A",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to Poiseuille's law for laminar blood flow, if an arteriole's radius is cut in HALF, how does resistance to blood flow change?",
+      "rationale": "Resistance is inversely proportional to the fourth power of radius (R ∝ 1/r⁴); halving r increases resistance by 2⁴ = 16-fold.",
+      "choices": [
+        {
+          "text": "Increases 2-fold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases 16-fold",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Decreases 4-fold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Remains unchanged",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the relationship between wavelength (λ), frequency (f), and speed of light (c) for electromagnetic radiation?",
+      "rationale": "c = f × λ, so shorter wavelengths (like UV or X-rays) correspond to higher frequencies and higher photon energies.",
+      "choices": [
+        {
+          "text": "c = f / λ",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "c = f + λ",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "c = f × λ",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "f = c × λ",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which physical force separates denser red blood cells from lighter plasma inside a spinning benchtop centrifuge?",
+      "rationale": "Rapid rotation generates high Relative Centrifugal Force (RCF = 1.118 × 10^-5 × r × rpm²), accelerating sedimentation by density difference.",
+      "choices": [
+        {
+          "text": "Surface tension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Electrostatic repulsion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Magnetic levitation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relative Centrifugal Force (RCF)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Beer-Lambert Law (A = ε × c × l), absorbance (A) measured by a spectrophotometer is directly proportional to:",
+      "rationale": "Absorbance increases linearly with analyte concentration (c) and cuvette optical path length (l) at constant molar absorptivity (ε).",
+      "choices": [
+        {
+          "text": "Analyte concentration and path length",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Percent transmittance directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Square root of temperature",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inverse of cuvette width",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which region of the electromagnetic spectrum is used by standard visible-light brightfield microscopes?",
+      "rationale": "Visible light spans roughly 400 nm (violet) to 700 nm (red).",
+      "choices": [
+        {
+          "text": "1 to 10 nm (X-rays)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "400 to 700 nm (visible light)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1 to 10 cm (microwaves)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100 to 1,000 m (radio waves)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In fluid statics, why does arterial blood pressure read slightly higher at the ankle than at the heart when standing upright?",
+      "rationale": "Hydrostatic pressure (ρ × g × h) adds to arterial pressure below heart level due to the weight of the vertical blood column.",
+      "choices": [
+        {
+          "text": "Lower blood viscosity in feet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absence of veins below the knee",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hydrostatic pressure from the vertical blood column (ρgh)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reduced atmospheric pressure at floor level",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What physical phenomenon explains the bending of light rays as they pass from air into a glass microscope slide?",
+      "rationale": "Refraction occurs because light travels at different speeds across media with different refractive indices.",
+      "choices": [
+        {
+          "text": "Polarization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Radioactive decay",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fluorescence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refraction",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "If a clinical device consumes 240 W on a 240 V mains line, what fuse rating is safest just above normal operating current?",
+      "rationale": "I = P / V = 240 W / 240 V = 1.0 A; a 2 A or 3 A fuse allows normal current safely while blowing promptly on overload.",
+      "choices": [
+        {
+          "text": "0.2 A",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "30 A",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100 A",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2 A or 3 A",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-116": [
+    {
+      "text": "Which exact sequence ranks taxonomic hierarchy from BROADEST to MOST specific?",
+      "rationale": "Domain -> Kingdom -> Phylum -> Class -> Order -> Family -> Genus -> Species.",
+      "choices": [
+        {
+          "text": "Domain -> Kingdom -> Phylum -> Class -> Order -> Family -> Genus -> Species",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Species -> Genus -> Family -> Order -> Class -> Phylum -> Kingdom",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kingdom -> Domain -> Order -> Class -> Phylum -> Species -> Genus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phylum -> Kingdom -> Family -> Order -> Genus -> Species",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under binomial nomenclature rules, how is the malaria parasite species name written properly in print?",
+      "rationale": "Genus is capitalized, species epithet is lowercase, and both words are italicized (e.g., Plasmodium falciparum).",
+      "choices": [
+        {
+          "text": "plasmodium Falciparum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plasmodium falciparum (italicized)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "PLASMODIUM FALCIPARUM",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plasmodium.Falciparum",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which fundamental cellular feature distinguishes PROKARYOTES (Bacteria, Archaea) from EUKARYOTES (Fungi, Protozoa, Animals)?",
+      "rationale": "Prokaryotes lack a membrane-bound nucleus and membrane-bound organelles (like mitochondria and Golgi).",
+      "choices": [
+        {
+          "text": "Presence of plasma membranes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Presence of DNA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absence of a membrane-bound nucleus and organelles",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Presence of ribosomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which structural polysaccharide reinforces the cell walls of TRUE FUNGI such as Candida and Aspergillus?",
+      "rationale": "Fungal walls contain chitin (and glucans), distinguishing them from plant cellulose and bacterial peptidoglycan.",
+      "choices": [
+        {
+          "text": "Peptidoglycan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cellulose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glycogen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chitin",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which phylum contains segmented parasitic flatworms (tapeworms/Taenia) and flukes (Schistosoma)?",
+      "rationale": "Platyhelminthes are dorsoventrally flattened acoelomate worms including cestodes (tapeworms) and trematodes (flukes).",
+      "choices": [
+        {
+          "text": "Platyhelminthes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nematoda",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arthropoda",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chordata",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Roundworms such as Ascaris lumbricoides and hookworms belong to which biological phylum?",
+      "rationale": "Nematodes are unsegmented cylindrical worms with a complete digestive tract and pseudocoelom.",
+      "choices": [
+        {
+          "text": "Annelida",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nematoda",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mollusca",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cnidaria",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which key invertebrate feature defines ARTHROPODS (mosquitoes, ticks, fleas, houseflies) serving as medical vectors?",
+      "rationale": "Arthropods possess jointed appendages, segmented bodies, and a chitinous exoskeleton.",
+      "choices": [
+        {
+          "text": "Internal bony vertebrae",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absence of legs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Jointed appendages and a chitinous exoskeleton",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Photosynthetic chloroplasts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are viruses excluded from the three cellular domains of life (Bacteria, Archaea, Eukarya)?",
+      "rationale": "Viruses are acellular obligate intracellular parasites lacking metabolic machinery, ribosomes, and independent replication outside host cells.",
+      "choices": [
+        {
+          "text": "They possess double nuclei",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They produce oxygen by photosynthesis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They are larger than red blood cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They are acellular obligate intracellular parasites lacking independent metabolism",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which freshwater invertebrate phylum includes Bulinus and Biomphalaria snails acting as intermediate hosts for Schistosoma in Ghana?",
+      "rationale": "Aquatic snails belong to phylum Mollusca (class Gastropoda).",
+      "choices": [
+        {
+          "text": "Mollusca",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Echinodermata",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Porifera",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arthropoda",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which protozoon moves using hair-like cilia and can cause rare intestinal dysentery?",
+      "rationale": "Balantidium coli is the only known ciliated protozoan parasite of humans.",
+      "choices": [
+        {
+          "text": "Plasmodium falciparum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Balantidium coli",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Entamoeba histolytica",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giardia lamblia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-117": [
+    {
+      "text": "Solve the linear equation 3x - 7 = 14 for x.",
+      "rationale": "Add 7 to both sides (3x = 21), then divide by 3 to obtain x = 7.",
+      "choices": [
+        {
+          "text": "5",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "7",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "9",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the exact value of log10(1000)?",
+      "rationale": "Because 10³ = 1000, the base-10 logarithm of 1000 equals 3.",
+      "choices": [
+        {
+          "text": "1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Simplify the exponent expression (a^3 × a^4) / a^2.",
+      "rationale": "Add exponents in multiplication (3 + 4 = 7) and subtract in division (7 - 2 = 5), giving a^5.",
+      "choices": [
+        {
+          "text": "a^5",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "a^6",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "a^10",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "a^14",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a standard linear calibration curve y = 2x + 3, what is the slope (gradient) and y-intercept?",
+      "rationale": "In y = mx + c, m = 2 is the slope and c = 3 is the y-intercept.",
+      "choices": [
+        {
+          "text": "Slope = 3, y-intercept = 2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slope = 2, y-intercept = 3",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Slope = 5, y-intercept = 0",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slope = 2, y-intercept = -3",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Express the number 0.00045 in proper scientific notation.",
+      "rationale": "Moving the decimal point 4 places to the right gives 4.5 × 10^-4.",
+      "choices": [
+        {
+          "text": "4.5 × 10^4",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "45 × 10^-4",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4.5 × 10^-4",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "0.45 × 10^-3",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How many microlitres (µL) are equal to 2.5 millilitres (mL)?",
+      "rationale": "1 mL = 1,000 µL, so 2.5 mL × 1,000 = 2,500 µL.",
+      "choices": [
+        {
+          "text": "25 µL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "250 µL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "25,000 µL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2,500 µL",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Find the positive root of the quadratic equation x^2 - 5x + 6 = 0.",
+      "rationale": "Factoring yields (x - 2)(x - 3) = 0, so the roots are x = 2 and x = 3.",
+      "choices": [
+        {
+          "text": "x = 2 and x = 3",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "x = -2 and x = -3",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "x = 1 and x = 6",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "x = 0 and x = 5",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "If a stock solution is diluted 1:20 (1 part serum + 19 parts saline) and again 1:5 in series, what is the FINAL total dilution factor?",
+      "rationale": "Serial dilution factors multiply: 1/20 × 1/5 = 1/100 (a 1:100 final dilution).",
+      "choices": [
+        {
+          "text": "1:25",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1:100",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1:50",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1:15",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the derivative of f(x) = 4x^3 with respect to x?",
+      "rationale": "By the power rule d/dx(ax^n) = nax^(n-1), d/dx(4x^3) = 12x^2.",
+      "choices": [
+        {
+          "text": "4x^2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "12x",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "12x^2",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "x^4",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A reagent bottle specifies storing at 20% w/v glucose. How many grams of glucose are in 250 mL of this solution?",
+      "rationale": "20% w/v = 20 g per 100 mL. For 250 mL: 20 × 2.5 = 50 g.",
+      "choices": [
+        {
+          "text": "20 g",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "25 g",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "75 g",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "50 g",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-123": [
+    {
+      "text": "Which metabolic pathway converts one molecule of glucose (6C) into TWO molecules of pyruvate (3C) in the cytosol?",
+      "rationale": "Glycolysis (Embden-Meyerhof pathway) runs anaerobically or aerobically in the cytosol, yielding a net 2 ATP and 2 NADH per glucose.",
+      "choices": [
+        {
+          "text": "Glycolysis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Beta-oxidation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urea cycle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gluconeogenesis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which rate-limiting enzyme commits glucose-6-phosphate directly into the glycolytic pathway?",
+      "rationale": "Phosphofructokinase-1 (PFK-1) is allosterically activated by AMP/fructose-2,6-bisphosphate and inhibited by ATP/citrate.",
+      "choices": [
+        {
+          "text": "Lactate dehydrogenase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phosphofructokinase-1 (PFK-1)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Carbonic anhydrase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pepsin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In which cellular compartment does the citric acid (Krebs) cycle take place in eukaryotes?",
+      "rationale": "All Krebs cycle enzymes (except membrane-bound succinate dehydrogenase) reside in the mitochondrial matrix.",
+      "choices": [
+        {
+          "text": "Cytosol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lysosome",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mitochondrial matrix",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nucleus",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pathway provides the main source of NADPH for reductive biosynthesis and protecting red blood cells against oxidative stress (hemolysis)?",
+      "rationale": "The pentose phosphate pathway (via G6PD) produces NADPH and ribose-5-phosphate; G6PD deficiency causes acute drug/fava-induced haemolysis.",
+      "choices": [
+        {
+          "text": "Urea cycle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ketogenesis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Beta-oxidation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pentose phosphate pathway (HMP shunt)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During vigorous sprint exercise when skeletal muscle oxygen drops, pyruvate is reduced to lactate primarily to regenerate which coenzyme?",
+      "rationale": "Lactate dehydrogenase converts pyruvate + NADH -> lactate + NAD+, regenerating NAD+ so glycolysis can keep producing ATP.",
+      "choices": [
+        {
+          "text": "NAD+",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "FAD",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coenzyme A",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Biotin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which organ houses the COMPLETE urea cycle responsible for converting toxic ammonia into water-soluble urea for renal excretion?",
+      "rationale": "Hepatocytes synthesize urea via the urea cycle spanning mitochondria and cytosol.",
+      "choices": [
+        {
+          "text": "Spleen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Liver",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adrenal medulla",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skeletal muscle",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In prolonged fasting, hepatic mitochondria convert excess acetyl-CoA from fatty acid oxidation into which water-soluble alternative fuels for the brain?",
+      "rationale": "Ketone bodies (acetoacetate, beta-hydroxybutyrate, acetone) cross the blood-brain barrier during starvation.",
+      "choices": [
+        {
+          "text": "Cholesterol esters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triglycerides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ketone bodies",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bile salts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which coenzyme derived from Vitamin B1 (thiamine) is required by pyruvate dehydrogenase?",
+      "rationale": "Thiamine pyrophosphate (TPP) catalyses oxidative decarboxylation of alpha-keto acids.",
+      "choices": [
+        {
+          "text": "Biotin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pyridoxal phosphate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cobalamin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thiamine pyrophosphate (TPP)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What happens to the apparent Km and Vmax of an enzyme in the presence of a purely NON-COMPETITIVE inhibitor?",
+      "rationale": "Non-competitive inhibitors bind an allosteric site separate from the active site, lowering Vmax while leaving substrate affinity (Km) unchanged.",
+      "choices": [
+        {
+          "text": "Km unchanged, Vmax decreased",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Km increased, Vmax unchanged",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Km decreased, Vmax increased",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both Km and Vmax doubled",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Where does beta-oxidation of long-chain fatty acids into acetyl-CoA primarily occur?",
+      "rationale": "After transport via the carnitine shuttle, fatty acyl-CoA undergoes repeated 2-carbon cleavage inside the mitochondrial matrix.",
+      "choices": [
+        {
+          "text": "Nucleus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mitochondrial matrix",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Golgi lumen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plasma membrane",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-124": [
+    {
+      "text": "Which functional group (-OH) attached directly to a saturated carbon defines alcohols such as ethanol?",
+      "rationale": "The hydroxyl group (-OH) confers polarity and hydrogen-bonding capacity to alcohols.",
+      "choices": [
+        {
+          "text": "Carbonyl (-CO-)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carboxyl (-COOH)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hydroxyl (-OH)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Amino (-NH2)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does an ALDEHYDE differ structurally from a KETONE?",
+      "rationale": "Aldehydes place the carbonyl group (C=O) at a terminal carbon bonded to at least one hydrogen, whereas ketones sit on an internal carbon between two carbon groups.",
+      "choices": [
+        {
+          "text": "Ketones contain nitrogen atoms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aldehydes lack double bonds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ketones are always gaseous",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aldehydes have a terminal carbonyl (-CHO); ketones have an internal carbonyl (-CO-)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which chemical reaction between a carboxylic acid and an alcohol produces an ESTER plus water?",
+      "rationale": "Condensation (esterification) joins -COOH and -OH with acid catalysis to form an ester linkage (-COO-).",
+      "choices": [
+        {
+          "text": "Esterification",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Saponification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hydrogenation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Decarboxylation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the proper IUPAC name for CH3-CH2-CH2-CH3?",
+      "rationale": "A straight-chain 4-carbon saturated alkane carries the prefix 'but-' and suffix '-ane' -> butane.",
+      "choices": [
+        {
+          "text": "Propane",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Butane",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pentane",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Butene",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What structural feature makes benzene (C6H6) aromatic and resistant to simple addition reactions?",
+      "rationale": "Six delocalized pi electrons shared evenly across a planar conjugated ring grant exceptional resonance stability.",
+      "choices": [
+        {
+          "text": "Presence of a triple bond",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ionic sodium bridges",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Planar ring with delocalized conjugated pi electrons",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Absence of hydrogen atoms",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Two organic molecules share the exact same molecular formula and atom connectivity yet are non-superimposable mirror images of each other. What are they?",
+      "rationale": "Enantiomers differ only in 3D configuration around chiral centres, often producing markedly different biological/drug activity.",
+      "choices": [
+        {
+          "text": "Structural isomers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Polymer homologs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isotopes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enantiomers (optical isomers)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which laboratory qualitative test produces a brick-red precipitate when heated with reducing sugars like glucose?",
+      "rationale": "Benedict's (or Fehling's) test reduces blue Cu²⁺ ions to insoluble brick-red Cu₂O in the presence of free aldehyde/ketone groups.",
+      "choices": [
+        {
+          "text": "Benedict's test",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Biuret test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iodine starch test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sudan III lipid test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which qualitative reagent turns violet/purple when reacting with peptide bonds in proteins?",
+      "rationale": "The Biuret reagent contains alkaline CuSO4 that complexes with peptide nitrogens (two or more peptide bonds) to yield purple colour.",
+      "choices": [
+        {
+          "text": "Benedict's reagent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Biuret reagent",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ninhydrin spray",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Silver nitrate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Gentle oxidation of a PRIMARY alcohol (like ethanol) first forms which organic product before further oxidation to a carboxylic acid?",
+      "rationale": "Primary alcohol -> Aldehyde (ethanal) -> Carboxylic acid (ethanoic acid).",
+      "choices": [
+        {
+          "text": "Ketone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ether",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aldehyde",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Alkane",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which safety practice is mandatory when dispensing volatile, flammable organic solvents like acetone or diethyl ether?",
+      "rationale": "Solvent vapours are heavy, toxic, and easily ignited; always work inside a certified fume hood well away from open flames or sparks.",
+      "choices": [
+        {
+          "text": "Heat directly over an open Bunsen flame",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Store inside domestic kitchen fridges",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mix directly with strong nitric acid in open trays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Handle inside a functioning fume hood far from ignition sources",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-125": [
+    {
+      "text": "Which SI unit measures absorbed ionizing radiation dose in biological tissue?",
+      "rationale": "1 Gray (Gy) equals 1 joule of energy absorbed per kilogram of tissue; Sievert (Sv) adjusts for biological weighting/equivalent dose.",
+      "choices": [
+        {
+          "text": "Gray (Gy)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tesla (T)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hertz (Hz)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Watt (W)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In radiation protection for laboratory and imaging staff, what does the safety principle ALARA stand for?",
+      "rationale": "As Low As Reasonably Achievable minimizes exposure via Time (minimize), Distance (maximize), and Shielding (lead/concrete).",
+      "choices": [
+        {
+          "text": "Always Limit All Radioactivity Abroad",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "As Low As Reasonably Achievable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Annual Lab Accreditation Review Act",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Automated Linear Absorption Ratio",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to the inverse square law, if you DOUBLE your distance from a point radiation source, the radiation intensity drops to what fraction?",
+      "rationale": "Intensity ∝ 1/d²; doubling distance (d = 2) reduces intensity to 1/2² = 1/4 (25%) of the original value.",
+      "choices": [
+        {
+          "text": "One-half (50%)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One-eighth (12.5%)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One-quarter (25%)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Remains constant",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which medical diagnostic imaging modality relies on high-frequency non-ionizing sound waves (>20 kHz) reflected across tissue boundaries?",
+      "rationale": "Medical ultrasonography uses piezoelectric transducers emitting MHz sound pulses—safe with zero ionizing radiation.",
+      "choices": [
+        {
+          "text": "CT scan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain chest X-ray",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PET scan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ultrasound (ultrasonography)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In an electric circuit containing a sensitive clinical analyser, what safety function does a proper earth/ground wire provide?",
+      "rationale": "Earthing directs dangerous fault leakage currents safely to ground, tripping breakers and shielding operators from electrocution.",
+      "choices": [
+        {
+          "text": "Provides a safe low-resistance path for fault current to prevent electric shock",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Doubles supply voltage to heaters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stores backup battery power",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces reagent cooling",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A radioactive isotope has a half-life of 6 hours. Starting with 80 MBq, how much activity remains after 18 hours?",
+      "rationale": "18 hours = 3 half-lives: 80 -> 40 -> 20 -> 10 MBq.",
+      "choices": [
+        {
+          "text": "40 MBq",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10 MBq",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "20 MBq",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5 MBq",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which membrane transport phenomenon describes water diffusing across a semi-permeable membrane from higher water potential (dilute) to lower water potential (concentrated)?",
+      "rationale": "Osmosis drives red blood cell swelling (haemolysis) in hypotonic solutions and shrinkage (crenation) in hypertonic solutions.",
+      "choices": [
+        {
+          "text": "Active exocytosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Filtration only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Osmosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Diffraction",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What happens to normal human red blood cells placed into a strongly HYPERTONIC saline solution (e.g., 5% NaCl)?",
+      "rationale": "Water rushes outward down its gradient into the hypertonic medium, causing cells to shrivel (crenation).",
+      "choices": [
+        {
+          "text": "They swell and burst (haemolysis)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They divide rapidly by mitosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They stay unchanged forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They lose water and shrink (crenation)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which optical property limits the smallest distance between two separate points that a light microscope can distinguish clearly?",
+      "rationale": "Resolving power (d = 0.61λ / NA) depends on wavelength and numerical aperture of the objective lens—not empty magnification.",
+      "choices": [
+        {
+          "text": "Resolving power (numerical aperture & wavelength)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eyepiece plastic colour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total empty magnification only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Height of the laboratory stool",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which personal monitoring badge is worn routinely by diagnostic staff handling radioisotopes or X-rays to track cumulative exposure?",
+      "rationale": "Thermoluminescent dosimeters (TLDs) or film badges quantify cumulative occupational radiation dose periodically.",
+      "choices": [
+        {
+          "text": "Barometer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dosimeter (TLD / film badge)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hygrometer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glucometer",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-126": [
+    {
+      "text": "During which stage of mitosis do sister chromatids line up symmetrically along the equatorial plate of the cell?",
+      "rationale": "Metaphase alignment ensures balanced spindle attachment before chromatids separate cleanly in anaphase.",
+      "choices": [
+        {
+          "text": "Prophase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anaphase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Metaphase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Telophase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In diagnostic exfoliative cytology, which classic staining method is standard for screening cervical Pap smears?",
+      "rationale": "The Papanicolaou (Pap) stain highlights nuclear chromatin crispness alongside cytoplasmic keratinization and maturity.",
+      "choices": [
+        {
+          "text": "Ziehl-Neelsen stain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gram stain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "India ink",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Papanicolaou (Pap) stain",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which process produces genetic variation by exchanging corresponding DNA segments between homologous chromosomes during Prophase I of meiosis?",
+      "rationale": "Crossing over (recombination) at chiasmata shuffles maternal and paternal alleles across gametes.",
+      "choices": [
+        {
+          "text": "Crossing over (recombination)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Binary fission",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Translation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Apoptosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must freshly collected cervical Pap smears be fixed immediately in 95% ethanol (or spray fixative) before drying?",
+      "rationale": "Air-drying artefact swells nuclei and blurs chromatin detail, making accurate cytologic grading impossible.",
+      "choices": [
+        {
+          "text": "To dissolve all epithelial cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To prevent air-drying artefact and preserve crisp nuclear chromatin morphology",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To sterilize DNA permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To increase background red blood cells",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cytogenetic karyotype represents a classic Turner syndrome female?",
+      "rationale": "Loss of one X chromosome produces monosomy X (45,X) with short stature and gonadal dysgenesis.",
+      "choices": [
+        {
+          "text": "47,XXY",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "46,XY",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "45,X",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "47,XXX",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key difference between APOPTOSIS and NECROSIS?",
+      "rationale": "Apoptosis is orderly, energy-dependent programmed cell death without inflammatory spillage, whereas necrosis follows acute injury causing swelling, lysis, and inflammation.",
+      "choices": [
+        {
+          "text": "Necrosis is cleanly programmed and non-inflammatory",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Apoptosis only occurs in bacteria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both occur exclusively during mitosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Apoptosis is controlled programmed cell death without inflammation; necrosis causes lysis and inflammation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In diagnostic G-banding karyotyping, which chemical arrests dividing leukocytes in METAPHASE so chromosomes appear maximally condensed?",
+      "rationale": "Colcemid (or colchicine) disrupts microtubule spindle polymerization, freezing cells neatly at metaphase.",
+      "choices": [
+        {
+          "text": "Colcemid / colchicine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Formalin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sodium fluoride",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ethidium bromide",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which nuclear feature on a cytological smear strongly warns of malignant dysplasia?",
+      "rationale": "High nuclear-to-cytoplasmic (N:C) ratio, hyperchromasia, irregular nuclear borders, and coarse chromatin clumping indicate malignancy.",
+      "choices": [
+        {
+          "text": "Tiny uniform pyknotic nuclei with abundant cytoplasm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High N:C ratio, hyperchromasia, and irregular nuclear contours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Absence of any nuclei",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Purely flat eosinophilic squames",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which X-linked recessive bleeding disorder results from Factor VIII deficiency?",
+      "rationale": "Haemophilia A follows X-linked recessive inheritance, affecting males predominantly while females are usually carriers.",
+      "choices": [
+        {
+          "text": "Sickle cell anaemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Beta-thalassaemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Haemophilia A",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Huntington's disease",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which nucleic acid hybridization technique uses fluorescent DNA probes to pinpoint specific chromosomal deletions or translocations inside interphase nuclei?",
+      "rationale": "FISH (Fluorescence In Situ Hybridization) detects targeted microdeletions, amplifications (like HER2), and BCR-ABL rearrangements rapidly.",
+      "choices": [
+        {
+          "text": "ELISA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Western blot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gram stain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "FISH (Fluorescence In Situ Hybridization)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-224": [
+    {
+      "text": "Which selective and differential agar isolates Gram-negative enteric bacilli while separating lactose fermenters (pink) from non-fermenters (colourless)?",
+      "rationale": "MacConkey agar inhibits Gram-positives via bile salts and crystal violet, turning lactose-fermenting colonies like E. coli bright pink.",
+      "choices": [
+        {
+          "text": "MacConkey agar",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Plain nutrient agar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chocolate agar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sabouraud dextrose agar",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which classic biochemical bench test distinguishes Staphylococcus aureus (positive) from coagulase-negative staphylococci?",
+      "rationale": "S. aureus produces coagulase enzyme that clots plasma (slide/tube test), whereas S. epidermidis is coagulase-negative.",
+      "choices": [
+        {
+          "text": "Oxidase test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coagulase test",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Indole test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Optochin sensitivity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which media plate is specifically enriched to isolate fastidious Haemophilus influenzae and Neisseria gonorrhoeae?",
+      "rationale": "Chocolate agar contains lysed red blood cells supplying free haemin (X factor) and NAD (V factor) required for growth.",
+      "choices": [
+        {
+          "text": "MacConkey agar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lowenstein-Jensen slant",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chocolate agar",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simmons citrate agar",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During bacterial antibiotic susceptibility testing (Kirby-Bauer disc diffusion), which standardized agar medium is mandatory?",
+      "rationale": "Mueller-Hinton agar maintains controlled pH, thickness (4 mm), and low thymidine content so inhibition zone diameters match CLSI/EUCAST breakpoints.",
+      "choices": [
+        {
+          "text": "Blood agar only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "TCBS agar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CLED agar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mueller-Hinton agar",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which phase of a bacterial growth curve in closed batch culture shows the most rapid exponential binary fission?",
+      "rationale": "During the log (exponential) phase, bacteria divide at their constant maximal rate and are most susceptible to cell-wall-active beta-lactam antibiotics.",
+      "choices": [
+        {
+          "text": "Log (exponential) phase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lag phase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stationary phase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Death/decline phase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What colour change confirms a POSITIVE oxidase test used to screen Pseudomonas aeruginosa and Neisseria species?",
+      "rationale": "Cytochrome c oxidase oxidizes the reagent rapidly to a deep purple/dark blue compound within 10–30 seconds.",
+      "choices": [
+        {
+          "text": "Yellow gas bubbles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deep purple / dark blue",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear ring",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Green precipitate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which selective agar turns Vibrio cholerae colonies bright yellow due to sucrose fermentation?",
+      "rationale": "TCBS (Thiosulfate-Citrate-Bile Salts-Sucrose) agar isolates Vibrio species cleanly from stool specimens during cholera outbreaks.",
+      "choices": [
+        {
+          "text": "XLD agar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blood agar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "TCBS agar",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mannitol salt agar",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do routine microbiology labs use CLED (Cystine-Lactose-Electrolyte-Deficient) agar for quantitative urine cultures?",
+      "rationale": "CLED supports both Gram-positive and Gram-negative uropathogens while preventing Proteus species from swarming across the plate.",
+      "choices": [
+        {
+          "text": "It kills all E. coli instantly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It detects malaria parasites",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It stains mycobacteria red",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It prevents Proteus swarming while differentiating lactose fermenters",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bacterial structure makes Bacillus and Clostridium endospores extraordinarily resistant to boiling and disinfectants?",
+      "rationale": "Dense keratin-like spore coats, dehydrated cortex, and calcium dipicolinate protect DNA against heat, desiccation, and chemicals.",
+      "choices": [
+        {
+          "text": "Endospore coat and calcium dipicolinate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Thin periplasmic flagellum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single lipid vesicle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Loose pili",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which enzyme allows bacteria like Staphylococcus to break down hydrogen peroxide (H2O2) into water and oxygen bubbles?",
+      "rationale": "Catalase differentiates staphylococci (catalase-positive, bubbling) from streptococci (catalase-negative).",
+      "choices": [
+        {
+          "text": "Urease",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Catalase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Amylase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DNase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-225": [
+    {
+      "text": "Which epithelial tissue lines the air sacs (alveoli) of the lungs to allow rapid passive diffusion of O2 and CO2?",
+      "rationale": "Simple squamous epithelium provides the ultra-thin single-cell barrier required for rapid alveolar gas exchange.",
+      "choices": [
+        {
+          "text": "Stratified squamous keratinized",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pseudostratified ciliated columnar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple squamous epithelium",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Transitional epithelium",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which specialized epithelium stretches dynamically to line the urinary bladder and ureters?",
+      "rationale": "Transitional epithelium (urothelium) flattens its dome-shaped umbrella cells as the bladder fills without rupturing.",
+      "choices": [
+        {
+          "text": "Simple cuboidal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple columnar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hyaline cartilage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transitional epithelium (urothelium)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which microscopic structural unit organizes compact bone around central Haversian canals containing blood vessels?",
+      "rationale": "Concentric lamellae surrounding a central canal form the osteon (Haversian system).",
+      "choices": [
+        {
+          "text": "Osteon (Haversian system)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nephron",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lobule",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sarcomere",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which unique structural feature distinguishes cardiac muscle fibres from skeletal muscle under light microscopy?",
+      "rationale": "Cardiac myocytes are branched, mononucleated, and joined end-to-end by dark-staining intercalated discs containing gap junctions and desmosomes.",
+      "choices": [
+        {
+          "text": "Multinucleated peripheral nuclei",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intercalated discs joining branched myocytes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Complete absence of striations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Voluntary somatic motor plates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the classic functional histological unit of the liver centred around a terminal hepatic venule (central vein)?",
+      "rationale": "Hepatocyte plates radiate outward inside hexagonal hepatic lobules bounded at corners by portal triads (bile duct, portal vein, hepatic artery).",
+      "choices": [
+        {
+          "text": "Renal corpuscle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alveolar duct",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Classic hepatic lobule",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Synaptic cleft",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which epidermal cell synthesizes melanin pigment to protect underlying DNA against ultraviolet radiation?",
+      "rationale": "Melanocytes located in the stratum basale transfer melanosomes to surrounding keratinocytes.",
+      "choices": [
+        {
+          "text": "Langerhans cell",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fibroblast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Merkel cell",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Melanocyte",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which connective tissue cell produces collagen fibres and extracellular ground substance during wound healing?",
+      "rationale": "Fibroblasts synthesize procollagen, elastin, and proteoglycans to rebuild extracellular matrix.",
+      "choices": [
+        {
+          "text": "Fibroblast",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Osteoclast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Erythrocyte",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Purkinje neuron",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the GI tract histology, which layer contains Meissner's submucosal nerve plexus controlling local glandular secretion?",
+      "rationale": "The submucosa lies immediately deep to the mucosa and houses larger blood vessels, lymphatics, and Meissner's plexus.",
+      "choices": [
+        {
+          "text": "Serosa",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Submucosa",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adventitia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Epidermis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which routine histological stain pairs a basic dye (blue/purple nuclei) with an acidic dye (pink cytoplasm/collagen)?",
+      "rationale": "Haematoxylin & Eosin (H&E) is the universal backbone stain of diagnostic histopathology.",
+      "choices": [
+        {
+          "text": "Gram stain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wright-Giemsa",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Haematoxylin & Eosin (H&E)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ziehl-Neelsen",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which immune organ displays distinct splenic white pulp (lymphoid sheaths) surrounding central arterioles and blood-filtering red pulp?",
+      "rationale": "The spleen combines immune surveillance in white pulp with removal of senescent RBCs inside red pulp sinusoids.",
+      "choices": [
+        {
+          "text": "Thymus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lymph node",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bone marrow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spleen",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-226": [
+    {
+      "text": "Which blood gas/electrolyte calculation helps differentiate high-anion-gap from normal-anion-gap metabolic acidosis?",
+      "rationale": "Anion Gap = [Na+] - ([Cl-] + [HCO3-]); normal is roughly 8–12 mmol/L (unmeasured anions like lactate or ketones elevate it).",
+      "choices": [
+        {
+          "text": "Na+ - (Cl- + HCO3-)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Na+ + K+ + Cl-",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ca2+ × PO4-",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glucose / BUN",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which serum protein is measured in plasma electrophoresis to detect monoclonal spikes ('M-band') in multiple myeloma?",
+      "rationale": "Abnormal clonal plasma cells overproduce identical immunoglobulins visible as a sharp narrow peak in the gamma-globulin region.",
+      "choices": [
+        {
+          "text": "Albumin only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gamma globulin (monoclonal M-protein)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Haemoglobin A1c",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prealbumin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which acute-phase inflammatory protein synthesized by the liver rises sharply within hours of infection or tissue necrosis?",
+      "rationale": "C-reactive protein (CRP) increases rapidly during inflammation and drops quickly once infection resolves.",
+      "choices": [
+        {
+          "text": "Transferrin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alpha-fetoprotein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "C-reactive protein (CRP)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Myoglobin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which specific serum enzyme rises markedly alongside abdominal pain radiating to the back in acute pancreatitis?",
+      "rationale": "Serum lipase stays elevated longer and offers higher specificity for acute pancreatitis than amylase alone.",
+      "choices": [
+        {
+          "text": "Alanine aminotransferase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alkaline phosphatase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acid phosphatase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum lipase (and amylase)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which endocrine tumour marker is used primarily to monitor response to treatment in hepatocellular carcinoma and germ-cell tumours?",
+      "rationale": "Alpha-fetoprotein (AFP) is normally high only in fetal life; marked adult elevation points toward HCC or non-seminomatous germ-cell tumours.",
+      "choices": [
+        {
+          "text": "Alpha-fetoprotein (AFP)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "PSA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CA-125",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calcitonin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is serum calcium corrected mathematically against low serum ALBUMIN when interpreting hyper- or hypocalcaemia?",
+      "rationale": "Roughly 40% of total serum calcium circulates bound to albumin; low albumin falsely depresses total calcium even when active ionized calcium is normal.",
+      "choices": [
+        {
+          "text": "Because albumin destroys calcium ions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because ~40% of total calcium binds albumin, altering total reading without changing active ionized Ca2+",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Because calcium cannot be measured directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because low albumin lowers urine pH",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which classic laboratory ratio suggests alcoholic liver injury when elevated above 2:1?",
+      "rationale": "AST:ALT ratio > 2:1 (alongside elevated GGT and MCV) classically supports alcoholic hepatitis.",
+      "choices": [
+        {
+          "text": "ALT:AST > 2:1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "BUN:Creatinine < 1:1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "AST:ALT > 2:1",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "ALP:GGT > 5:1",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which biochemical marker released by ventricular myocytes confirms heart failure severity when ruling out cardiac vs pulmonary dyspnoea?",
+      "rationale": "BNP and NT-proBNP respond directly to myocardial wall stretch from volume overload.",
+      "choices": [
+        {
+          "text": "Serum ferritin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lactate dehydrogenase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Homocysteine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "BNP / NT-proBNP",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Oral Glucose Tolerance Test (OGTT, 75 g load), which 2-hour plasma glucose value meets WHO diagnostic criteria for diabetes mellitus?",
+      "rationale": "2-hour post-load venous plasma glucose ≥ 11.1 mmol/L (≥ 200 mg/dL) confirms diabetes mellitus.",
+      "choices": [
+        {
+          "text": "≥ 11.1 mmol/L",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "≥ 5.5 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "≥ 7.0 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "≥ 8.2 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which trace mineral deficiency causes microcytic hypochromic anaemia alongside depleted serum ferritin?",
+      "rationale": "Low serum ferritin confirms exhausted iron stores—the most specific first-line marker of iron-deficiency anaemia.",
+      "choices": [
+        {
+          "text": "Copper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iron",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Zinc",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Selenium",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
