@@ -1,0 +1,2884 @@
+{
+  "NUT-327": [
+    {
+      "text": "Which core competency is emphasized in Ethics & Law in Dietetics Practice (NUT-327) for nutrition and dietetics practitioners?",
+      "rationale": "Competency in Ethics & Law in Dietetics Practice centers on accurate assessment, safe clinical/community reasoning, and context-aware application.",
+      "choices": [
+        {
+          "text": "Accurate assessment, safe clinical/community reasoning, and context-aware application",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Memorizing isolated terms without understanding practical impact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient or community constraints during planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping verification of data or dietary details",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does evidence-informed decision-making apply within Ethics & Law in Dietetics Practice (NUT-327)?",
+      "rationale": "Combining sound scientific guidance with local clinical realities and individual preferences supports safer, more effective care.",
+      "choices": [
+        {
+          "text": "Following unverified claims without checking safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combining sound scientific evidence with local context and individual needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one-size-fits-all plans across every case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dismissing practical affordability and access limits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a situation in Ethics & Law in Dietetics Practice (NUT-327), what should be checked first?",
+      "rationale": "Checking immediate safety risks, nutritional vulnerability, and data reliability first prevents errors and sets sound priorities.",
+      "choices": [
+        {
+          "text": "Unverified assumptions that contradict clear findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complex changes before baseline needs are understood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate safety risks, vulnerability, and data reliability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Optional shortcuts that bypass safety checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes data or assessment interpretation reliable in Ethics & Law in Dietetics Practice (NUT-327)?",
+      "rationale": "Checking consistency across sources, recognizing limitations, and interpreting findings in context prevents overreach or error.",
+      "choices": [
+        {
+          "text": "Treating a single noisy metric as absolute proof",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding missing or questionable measurements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring trend direction over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-checking sources, recognizing limitations, and reading in context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with other health and support staff strengthen outcomes in Ethics & Law in Dietetics Practice (NUT-327)?",
+      "rationale": "Clear communication and shared goals across clinical, nursing, diagnostic, records, and community staff align care safely.",
+      "choices": [
+        {
+          "text": "Clear communication and shared goals across care and support staff",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working at cross-purposes with contradictory advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping key nutrition findings hidden from the care team",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied roles never affect patient recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is thorough record-keeping important in practice areas covered by Ethics & Law in Dietetics Practice (NUT-327)?",
+      "rationale": "Accurate records preserve continuity across visits, support audit and quality improvement, and uphold professional accountability.",
+      "choices": [
+        {
+          "text": "Relying solely on memory for complex care plans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserving continuity, supporting quality review, and upholding accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving notes vague or unverified after encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as an afterthought",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should follow-up and review be handled in Ethics & Law in Dietetics Practice (NUT-327)?",
+      "rationale": "Re-assessing outcomes, listening to real-world barriers, and refining plans iteratively helps sustain meaningful progress.",
+      "choices": [
+        {
+          "text": "Never checking whether initial steps worked",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abandoning follow-up when early progress is gradual",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing outcomes, addressing real barriers, and refining iteratively",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple variables blindly without review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which approach helps sustain practical habits from Ethics & Law in Dietetics Practice (NUT-327) over time?",
+      "rationale": "Realistic step-by-step adjustments, clear explanations, and supportive routines fit everyday life better than drastic short-term swings.",
+      "choices": [
+        {
+          "text": "Extreme short-term rules that break down quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vague instructions with no clear action steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking household routines and resources",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic step-by-step adjustments, clear explanations, and supportive routines",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What ethical standard guides professionals applying Ethics & Law in Dietetics Practice (NUT-327)?",
+      "rationale": "Respecting confidentiality, practising within scope and supervision, and acting in clients' best interests protects trust and safety.",
+      "choices": [
+        {
+          "text": "Confidentiality, practising within scope/supervision, and client welfare",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond competence without guidance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disclosing private details casually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prioritizing convenience over patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can client or community education in Ethics & Law in Dietetics Practice (NUT-327) be made easier to apply?",
+      "rationale": "Using everyday language, confirming understanding, and focusing on concrete practical actions helps people act confidently.",
+      "choices": [
+        {
+          "text": "Overloading listeners with dense jargon all at once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Everyday language, confirmed understanding, and concrete practical actions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving unprioritized lists without clear next steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming explanation alone equals understanding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-328": [
+    {
+      "text": "Which core competency is emphasized in Clinical Practice IV (NUT-328) for nutrition and dietetics practitioners?",
+      "rationale": "Competency in Clinical Practice IV centers on accurate assessment, safe clinical/community reasoning, and context-aware application.",
+      "choices": [
+        {
+          "text": "Memorizing isolated terms without understanding practical impact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient or community constraints during planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accurate assessment, safe clinical/community reasoning, and context-aware application",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping verification of data or dietary details",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does evidence-informed decision-making apply within Clinical Practice IV (NUT-328)?",
+      "rationale": "Combining sound scientific guidance with local clinical realities and individual preferences supports safer, more effective care.",
+      "choices": [
+        {
+          "text": "Following unverified claims without checking safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one-size-fits-all plans across every case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dismissing practical affordability and access limits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combining sound scientific evidence with local context and individual needs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a situation in Clinical Practice IV (NUT-328), what should be checked first?",
+      "rationale": "Checking immediate safety risks, nutritional vulnerability, and data reliability first prevents errors and sets sound priorities.",
+      "choices": [
+        {
+          "text": "Immediate safety risks, vulnerability, and data reliability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unverified assumptions that contradict clear findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complex changes before baseline needs are understood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Optional shortcuts that bypass safety checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes data or assessment interpretation reliable in Clinical Practice IV (NUT-328)?",
+      "rationale": "Checking consistency across sources, recognizing limitations, and interpreting findings in context prevents overreach or error.",
+      "choices": [
+        {
+          "text": "Treating a single noisy metric as absolute proof",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-checking sources, recognizing limitations, and reading in context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding missing or questionable measurements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring trend direction over time",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with other health and support staff strengthen outcomes in Clinical Practice IV (NUT-328)?",
+      "rationale": "Clear communication and shared goals across clinical, nursing, diagnostic, records, and community staff align care safely.",
+      "choices": [
+        {
+          "text": "Working at cross-purposes with contradictory advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping key nutrition findings hidden from the care team",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear communication and shared goals across care and support staff",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied roles never affect patient recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is thorough record-keeping important in practice areas covered by Clinical Practice IV (NUT-328)?",
+      "rationale": "Accurate records preserve continuity across visits, support audit and quality improvement, and uphold professional accountability.",
+      "choices": [
+        {
+          "text": "Relying solely on memory for complex care plans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving notes vague or unverified after encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as an afterthought",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserving continuity, supporting quality review, and upholding accountability",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should follow-up and review be handled in Clinical Practice IV (NUT-328)?",
+      "rationale": "Re-assessing outcomes, listening to real-world barriers, and refining plans iteratively helps sustain meaningful progress.",
+      "choices": [
+        {
+          "text": "Re-assessing outcomes, addressing real barriers, and refining iteratively",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never checking whether initial steps worked",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abandoning follow-up when early progress is gradual",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple variables blindly without review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which approach helps sustain practical habits from Clinical Practice IV (NUT-328) over time?",
+      "rationale": "Realistic step-by-step adjustments, clear explanations, and supportive routines fit everyday life better than drastic short-term swings.",
+      "choices": [
+        {
+          "text": "Extreme short-term rules that break down quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic step-by-step adjustments, clear explanations, and supportive routines",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vague instructions with no clear action steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking household routines and resources",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What ethical standard guides professionals applying Clinical Practice IV (NUT-328)?",
+      "rationale": "Respecting confidentiality, practising within scope and supervision, and acting in clients' best interests protects trust and safety.",
+      "choices": [
+        {
+          "text": "Acting beyond competence without guidance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disclosing private details casually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality, practising within scope/supervision, and client welfare",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prioritizing convenience over patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can client or community education in Clinical Practice IV (NUT-328) be made easier to apply?",
+      "rationale": "Using everyday language, confirming understanding, and focusing on concrete practical actions helps people act confidently.",
+      "choices": [
+        {
+          "text": "Overloading listeners with dense jargon all at once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving unprioritized lists without clear next steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming explanation alone equals understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Everyday language, confirmed understanding, and concrete practical actions",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-415": [
+    {
+      "text": "Which core competency is emphasized in Diet and Disease III & IV (NUT-415) for nutrition and dietetics practitioners?",
+      "rationale": "Competency in Diet and Disease III & IV centers on accurate assessment, safe clinical/community reasoning, and context-aware application.",
+      "choices": [
+        {
+          "text": "Accurate assessment, safe clinical/community reasoning, and context-aware application",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Memorizing isolated terms without understanding practical impact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient or community constraints during planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping verification of data or dietary details",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does evidence-informed decision-making apply within Diet and Disease III & IV (NUT-415)?",
+      "rationale": "Combining sound scientific guidance with local clinical realities and individual preferences supports safer, more effective care.",
+      "choices": [
+        {
+          "text": "Following unverified claims without checking safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combining sound scientific evidence with local context and individual needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one-size-fits-all plans across every case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dismissing practical affordability and access limits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a situation in Diet and Disease III & IV (NUT-415), what should be checked first?",
+      "rationale": "Checking immediate safety risks, nutritional vulnerability, and data reliability first prevents errors and sets sound priorities.",
+      "choices": [
+        {
+          "text": "Unverified assumptions that contradict clear findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complex changes before baseline needs are understood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate safety risks, vulnerability, and data reliability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Optional shortcuts that bypass safety checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes data or assessment interpretation reliable in Diet and Disease III & IV (NUT-415)?",
+      "rationale": "Checking consistency across sources, recognizing limitations, and interpreting findings in context prevents overreach or error.",
+      "choices": [
+        {
+          "text": "Treating a single noisy metric as absolute proof",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding missing or questionable measurements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring trend direction over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-checking sources, recognizing limitations, and reading in context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with other health and support staff strengthen outcomes in Diet and Disease III & IV (NUT-415)?",
+      "rationale": "Clear communication and shared goals across clinical, nursing, diagnostic, records, and community staff align care safely.",
+      "choices": [
+        {
+          "text": "Clear communication and shared goals across care and support staff",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working at cross-purposes with contradictory advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping key nutrition findings hidden from the care team",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied roles never affect patient recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is thorough record-keeping important in practice areas covered by Diet and Disease III & IV (NUT-415)?",
+      "rationale": "Accurate records preserve continuity across visits, support audit and quality improvement, and uphold professional accountability.",
+      "choices": [
+        {
+          "text": "Relying solely on memory for complex care plans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserving continuity, supporting quality review, and upholding accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving notes vague or unverified after encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as an afterthought",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should follow-up and review be handled in Diet and Disease III & IV (NUT-415)?",
+      "rationale": "Re-assessing outcomes, listening to real-world barriers, and refining plans iteratively helps sustain meaningful progress.",
+      "choices": [
+        {
+          "text": "Never checking whether initial steps worked",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abandoning follow-up when early progress is gradual",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing outcomes, addressing real barriers, and refining iteratively",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple variables blindly without review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which approach helps sustain practical habits from Diet and Disease III & IV (NUT-415) over time?",
+      "rationale": "Realistic step-by-step adjustments, clear explanations, and supportive routines fit everyday life better than drastic short-term swings.",
+      "choices": [
+        {
+          "text": "Extreme short-term rules that break down quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vague instructions with no clear action steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking household routines and resources",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic step-by-step adjustments, clear explanations, and supportive routines",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What ethical standard guides professionals applying Diet and Disease III & IV (NUT-415)?",
+      "rationale": "Respecting confidentiality, practising within scope and supervision, and acting in clients' best interests protects trust and safety.",
+      "choices": [
+        {
+          "text": "Confidentiality, practising within scope/supervision, and client welfare",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond competence without guidance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disclosing private details casually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prioritizing convenience over patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can client or community education in Diet and Disease III & IV (NUT-415) be made easier to apply?",
+      "rationale": "Using everyday language, confirming understanding, and focusing on concrete practical actions helps people act confidently.",
+      "choices": [
+        {
+          "text": "Overloading listeners with dense jargon all at once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Everyday language, confirmed understanding, and concrete practical actions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving unprioritized lists without clear next steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming explanation alone equals understanding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-416": [
+    {
+      "text": "Which core competency is emphasized in Therapeutic Diet Formulations (NUT-416) for nutrition and dietetics practitioners?",
+      "rationale": "Competency in Therapeutic Diet Formulations centers on accurate assessment, safe clinical/community reasoning, and context-aware application.",
+      "choices": [
+        {
+          "text": "Memorizing isolated terms without understanding practical impact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient or community constraints during planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accurate assessment, safe clinical/community reasoning, and context-aware application",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping verification of data or dietary details",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does evidence-informed decision-making apply within Therapeutic Diet Formulations (NUT-416)?",
+      "rationale": "Combining sound scientific guidance with local clinical realities and individual preferences supports safer, more effective care.",
+      "choices": [
+        {
+          "text": "Following unverified claims without checking safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one-size-fits-all plans across every case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dismissing practical affordability and access limits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combining sound scientific evidence with local context and individual needs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a situation in Therapeutic Diet Formulations (NUT-416), what should be checked first?",
+      "rationale": "Checking immediate safety risks, nutritional vulnerability, and data reliability first prevents errors and sets sound priorities.",
+      "choices": [
+        {
+          "text": "Immediate safety risks, vulnerability, and data reliability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unverified assumptions that contradict clear findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complex changes before baseline needs are understood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Optional shortcuts that bypass safety checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes data or assessment interpretation reliable in Therapeutic Diet Formulations (NUT-416)?",
+      "rationale": "Checking consistency across sources, recognizing limitations, and interpreting findings in context prevents overreach or error.",
+      "choices": [
+        {
+          "text": "Treating a single noisy metric as absolute proof",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-checking sources, recognizing limitations, and reading in context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding missing or questionable measurements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring trend direction over time",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with other health and support staff strengthen outcomes in Therapeutic Diet Formulations (NUT-416)?",
+      "rationale": "Clear communication and shared goals across clinical, nursing, diagnostic, records, and community staff align care safely.",
+      "choices": [
+        {
+          "text": "Working at cross-purposes with contradictory advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping key nutrition findings hidden from the care team",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear communication and shared goals across care and support staff",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied roles never affect patient recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is thorough record-keeping important in practice areas covered by Therapeutic Diet Formulations (NUT-416)?",
+      "rationale": "Accurate records preserve continuity across visits, support audit and quality improvement, and uphold professional accountability.",
+      "choices": [
+        {
+          "text": "Relying solely on memory for complex care plans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving notes vague or unverified after encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as an afterthought",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserving continuity, supporting quality review, and upholding accountability",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should follow-up and review be handled in Therapeutic Diet Formulations (NUT-416)?",
+      "rationale": "Re-assessing outcomes, listening to real-world barriers, and refining plans iteratively helps sustain meaningful progress.",
+      "choices": [
+        {
+          "text": "Re-assessing outcomes, addressing real barriers, and refining iteratively",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never checking whether initial steps worked",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abandoning follow-up when early progress is gradual",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple variables blindly without review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which approach helps sustain practical habits from Therapeutic Diet Formulations (NUT-416) over time?",
+      "rationale": "Realistic step-by-step adjustments, clear explanations, and supportive routines fit everyday life better than drastic short-term swings.",
+      "choices": [
+        {
+          "text": "Extreme short-term rules that break down quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic step-by-step adjustments, clear explanations, and supportive routines",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vague instructions with no clear action steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking household routines and resources",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What ethical standard guides professionals applying Therapeutic Diet Formulations (NUT-416)?",
+      "rationale": "Respecting confidentiality, practising within scope and supervision, and acting in clients' best interests protects trust and safety.",
+      "choices": [
+        {
+          "text": "Acting beyond competence without guidance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disclosing private details casually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality, practising within scope/supervision, and client welfare",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prioritizing convenience over patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can client or community education in Therapeutic Diet Formulations (NUT-416) be made easier to apply?",
+      "rationale": "Using everyday language, confirming understanding, and focusing on concrete practical actions helps people act confidently.",
+      "choices": [
+        {
+          "text": "Overloading listeners with dense jargon all at once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving unprioritized lists without clear next steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming explanation alone equals understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Everyday language, confirmed understanding, and concrete practical actions",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-417": [
+    {
+      "text": "Which core competency is emphasized in Nutritional Epidemiology (NUT-417) for nutrition and dietetics practitioners?",
+      "rationale": "Competency in Nutritional Epidemiology centers on accurate assessment, safe clinical/community reasoning, and context-aware application.",
+      "choices": [
+        {
+          "text": "Accurate assessment, safe clinical/community reasoning, and context-aware application",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Memorizing isolated terms without understanding practical impact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient or community constraints during planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping verification of data or dietary details",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does evidence-informed decision-making apply within Nutritional Epidemiology (NUT-417)?",
+      "rationale": "Combining sound scientific guidance with local clinical realities and individual preferences supports safer, more effective care.",
+      "choices": [
+        {
+          "text": "Following unverified claims without checking safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combining sound scientific evidence with local context and individual needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one-size-fits-all plans across every case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dismissing practical affordability and access limits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a situation in Nutritional Epidemiology (NUT-417), what should be checked first?",
+      "rationale": "Checking immediate safety risks, nutritional vulnerability, and data reliability first prevents errors and sets sound priorities.",
+      "choices": [
+        {
+          "text": "Unverified assumptions that contradict clear findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complex changes before baseline needs are understood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate safety risks, vulnerability, and data reliability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Optional shortcuts that bypass safety checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes data or assessment interpretation reliable in Nutritional Epidemiology (NUT-417)?",
+      "rationale": "Checking consistency across sources, recognizing limitations, and interpreting findings in context prevents overreach or error.",
+      "choices": [
+        {
+          "text": "Treating a single noisy metric as absolute proof",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding missing or questionable measurements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring trend direction over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-checking sources, recognizing limitations, and reading in context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with other health and support staff strengthen outcomes in Nutritional Epidemiology (NUT-417)?",
+      "rationale": "Clear communication and shared goals across clinical, nursing, diagnostic, records, and community staff align care safely.",
+      "choices": [
+        {
+          "text": "Clear communication and shared goals across care and support staff",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working at cross-purposes with contradictory advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping key nutrition findings hidden from the care team",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied roles never affect patient recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is thorough record-keeping important in practice areas covered by Nutritional Epidemiology (NUT-417)?",
+      "rationale": "Accurate records preserve continuity across visits, support audit and quality improvement, and uphold professional accountability.",
+      "choices": [
+        {
+          "text": "Relying solely on memory for complex care plans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserving continuity, supporting quality review, and upholding accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving notes vague or unverified after encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as an afterthought",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should follow-up and review be handled in Nutritional Epidemiology (NUT-417)?",
+      "rationale": "Re-assessing outcomes, listening to real-world barriers, and refining plans iteratively helps sustain meaningful progress.",
+      "choices": [
+        {
+          "text": "Never checking whether initial steps worked",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abandoning follow-up when early progress is gradual",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing outcomes, addressing real barriers, and refining iteratively",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple variables blindly without review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which approach helps sustain practical habits from Nutritional Epidemiology (NUT-417) over time?",
+      "rationale": "Realistic step-by-step adjustments, clear explanations, and supportive routines fit everyday life better than drastic short-term swings.",
+      "choices": [
+        {
+          "text": "Extreme short-term rules that break down quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vague instructions with no clear action steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking household routines and resources",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic step-by-step adjustments, clear explanations, and supportive routines",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What ethical standard guides professionals applying Nutritional Epidemiology (NUT-417)?",
+      "rationale": "Respecting confidentiality, practising within scope and supervision, and acting in clients' best interests protects trust and safety.",
+      "choices": [
+        {
+          "text": "Confidentiality, practising within scope/supervision, and client welfare",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond competence without guidance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disclosing private details casually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prioritizing convenience over patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can client or community education in Nutritional Epidemiology (NUT-417) be made easier to apply?",
+      "rationale": "Using everyday language, confirming understanding, and focusing on concrete practical actions helps people act confidently.",
+      "choices": [
+        {
+          "text": "Overloading listeners with dense jargon all at once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Everyday language, confirmed understanding, and concrete practical actions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving unprioritized lists without clear next steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming explanation alone equals understanding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-418": [
+    {
+      "text": "Which core competency is emphasized in Nutrition & Genetics (Nutrigenomics) (NUT-418) for nutrition and dietetics practitioners?",
+      "rationale": "Competency in Nutrition & Genetics (Nutrigenomics) centers on accurate assessment, safe clinical/community reasoning, and context-aware application.",
+      "choices": [
+        {
+          "text": "Memorizing isolated terms without understanding practical impact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient or community constraints during planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accurate assessment, safe clinical/community reasoning, and context-aware application",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping verification of data or dietary details",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does evidence-informed decision-making apply within Nutrition & Genetics (Nutrigenomics) (NUT-418)?",
+      "rationale": "Combining sound scientific guidance with local clinical realities and individual preferences supports safer, more effective care.",
+      "choices": [
+        {
+          "text": "Following unverified claims without checking safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one-size-fits-all plans across every case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dismissing practical affordability and access limits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combining sound scientific evidence with local context and individual needs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a situation in Nutrition & Genetics (Nutrigenomics) (NUT-418), what should be checked first?",
+      "rationale": "Checking immediate safety risks, nutritional vulnerability, and data reliability first prevents errors and sets sound priorities.",
+      "choices": [
+        {
+          "text": "Immediate safety risks, vulnerability, and data reliability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unverified assumptions that contradict clear findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complex changes before baseline needs are understood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Optional shortcuts that bypass safety checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes data or assessment interpretation reliable in Nutrition & Genetics (Nutrigenomics) (NUT-418)?",
+      "rationale": "Checking consistency across sources, recognizing limitations, and interpreting findings in context prevents overreach or error.",
+      "choices": [
+        {
+          "text": "Treating a single noisy metric as absolute proof",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-checking sources, recognizing limitations, and reading in context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding missing or questionable measurements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring trend direction over time",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with other health and support staff strengthen outcomes in Nutrition & Genetics (Nutrigenomics) (NUT-418)?",
+      "rationale": "Clear communication and shared goals across clinical, nursing, diagnostic, records, and community staff align care safely.",
+      "choices": [
+        {
+          "text": "Working at cross-purposes with contradictory advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping key nutrition findings hidden from the care team",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear communication and shared goals across care and support staff",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied roles never affect patient recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is thorough record-keeping important in practice areas covered by Nutrition & Genetics (Nutrigenomics) (NUT-418)?",
+      "rationale": "Accurate records preserve continuity across visits, support audit and quality improvement, and uphold professional accountability.",
+      "choices": [
+        {
+          "text": "Relying solely on memory for complex care plans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving notes vague or unverified after encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as an afterthought",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserving continuity, supporting quality review, and upholding accountability",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should follow-up and review be handled in Nutrition & Genetics (Nutrigenomics) (NUT-418)?",
+      "rationale": "Re-assessing outcomes, listening to real-world barriers, and refining plans iteratively helps sustain meaningful progress.",
+      "choices": [
+        {
+          "text": "Re-assessing outcomes, addressing real barriers, and refining iteratively",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never checking whether initial steps worked",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abandoning follow-up when early progress is gradual",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple variables blindly without review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which approach helps sustain practical habits from Nutrition & Genetics (Nutrigenomics) (NUT-418) over time?",
+      "rationale": "Realistic step-by-step adjustments, clear explanations, and supportive routines fit everyday life better than drastic short-term swings.",
+      "choices": [
+        {
+          "text": "Extreme short-term rules that break down quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic step-by-step adjustments, clear explanations, and supportive routines",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vague instructions with no clear action steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking household routines and resources",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What ethical standard guides professionals applying Nutrition & Genetics (Nutrigenomics) (NUT-418)?",
+      "rationale": "Respecting confidentiality, practising within scope and supervision, and acting in clients' best interests protects trust and safety.",
+      "choices": [
+        {
+          "text": "Acting beyond competence without guidance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disclosing private details casually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality, practising within scope/supervision, and client welfare",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prioritizing convenience over patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can client or community education in Nutrition & Genetics (Nutrigenomics) (NUT-418) be made easier to apply?",
+      "rationale": "Using everyday language, confirming understanding, and focusing on concrete practical actions helps people act confidently.",
+      "choices": [
+        {
+          "text": "Overloading listeners with dense jargon all at once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving unprioritized lists without clear next steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming explanation alone equals understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Everyday language, confirmed understanding, and concrete practical actions",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-419": [
+    {
+      "text": "Which core competency is emphasized in Food Systems Management (NUT-419) for nutrition and dietetics practitioners?",
+      "rationale": "Competency in Food Systems Management centers on accurate assessment, safe clinical/community reasoning, and context-aware application.",
+      "choices": [
+        {
+          "text": "Accurate assessment, safe clinical/community reasoning, and context-aware application",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Memorizing isolated terms without understanding practical impact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient or community constraints during planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping verification of data or dietary details",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does evidence-informed decision-making apply within Food Systems Management (NUT-419)?",
+      "rationale": "Combining sound scientific guidance with local clinical realities and individual preferences supports safer, more effective care.",
+      "choices": [
+        {
+          "text": "Following unverified claims without checking safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combining sound scientific evidence with local context and individual needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one-size-fits-all plans across every case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dismissing practical affordability and access limits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a situation in Food Systems Management (NUT-419), what should be checked first?",
+      "rationale": "Checking immediate safety risks, nutritional vulnerability, and data reliability first prevents errors and sets sound priorities.",
+      "choices": [
+        {
+          "text": "Unverified assumptions that contradict clear findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complex changes before baseline needs are understood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate safety risks, vulnerability, and data reliability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Optional shortcuts that bypass safety checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes data or assessment interpretation reliable in Food Systems Management (NUT-419)?",
+      "rationale": "Checking consistency across sources, recognizing limitations, and interpreting findings in context prevents overreach or error.",
+      "choices": [
+        {
+          "text": "Treating a single noisy metric as absolute proof",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding missing or questionable measurements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring trend direction over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-checking sources, recognizing limitations, and reading in context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with other health and support staff strengthen outcomes in Food Systems Management (NUT-419)?",
+      "rationale": "Clear communication and shared goals across clinical, nursing, diagnostic, records, and community staff align care safely.",
+      "choices": [
+        {
+          "text": "Clear communication and shared goals across care and support staff",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working at cross-purposes with contradictory advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping key nutrition findings hidden from the care team",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied roles never affect patient recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is thorough record-keeping important in practice areas covered by Food Systems Management (NUT-419)?",
+      "rationale": "Accurate records preserve continuity across visits, support audit and quality improvement, and uphold professional accountability.",
+      "choices": [
+        {
+          "text": "Relying solely on memory for complex care plans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserving continuity, supporting quality review, and upholding accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving notes vague or unverified after encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as an afterthought",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should follow-up and review be handled in Food Systems Management (NUT-419)?",
+      "rationale": "Re-assessing outcomes, listening to real-world barriers, and refining plans iteratively helps sustain meaningful progress.",
+      "choices": [
+        {
+          "text": "Never checking whether initial steps worked",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abandoning follow-up when early progress is gradual",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing outcomes, addressing real barriers, and refining iteratively",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple variables blindly without review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which approach helps sustain practical habits from Food Systems Management (NUT-419) over time?",
+      "rationale": "Realistic step-by-step adjustments, clear explanations, and supportive routines fit everyday life better than drastic short-term swings.",
+      "choices": [
+        {
+          "text": "Extreme short-term rules that break down quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vague instructions with no clear action steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking household routines and resources",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic step-by-step adjustments, clear explanations, and supportive routines",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What ethical standard guides professionals applying Food Systems Management (NUT-419)?",
+      "rationale": "Respecting confidentiality, practising within scope and supervision, and acting in clients' best interests protects trust and safety.",
+      "choices": [
+        {
+          "text": "Confidentiality, practising within scope/supervision, and client welfare",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond competence without guidance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disclosing private details casually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prioritizing convenience over patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can client or community education in Food Systems Management (NUT-419) be made easier to apply?",
+      "rationale": "Using everyday language, confirming understanding, and focusing on concrete practical actions helps people act confidently.",
+      "choices": [
+        {
+          "text": "Overloading listeners with dense jargon all at once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Everyday language, confirmed understanding, and concrete practical actions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving unprioritized lists without clear next steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming explanation alone equals understanding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-425": [
+    {
+      "text": "Which core competency is emphasized in Community Nutrition II (NUT-425) for nutrition and dietetics practitioners?",
+      "rationale": "Competency in Community Nutrition II centers on accurate assessment, safe clinical/community reasoning, and context-aware application.",
+      "choices": [
+        {
+          "text": "Memorizing isolated terms without understanding practical impact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient or community constraints during planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accurate assessment, safe clinical/community reasoning, and context-aware application",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping verification of data or dietary details",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does evidence-informed decision-making apply within Community Nutrition II (NUT-425)?",
+      "rationale": "Combining sound scientific guidance with local clinical realities and individual preferences supports safer, more effective care.",
+      "choices": [
+        {
+          "text": "Following unverified claims without checking safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one-size-fits-all plans across every case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dismissing practical affordability and access limits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combining sound scientific evidence with local context and individual needs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a situation in Community Nutrition II (NUT-425), what should be checked first?",
+      "rationale": "Checking immediate safety risks, nutritional vulnerability, and data reliability first prevents errors and sets sound priorities.",
+      "choices": [
+        {
+          "text": "Immediate safety risks, vulnerability, and data reliability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unverified assumptions that contradict clear findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complex changes before baseline needs are understood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Optional shortcuts that bypass safety checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes data or assessment interpretation reliable in Community Nutrition II (NUT-425)?",
+      "rationale": "Checking consistency across sources, recognizing limitations, and interpreting findings in context prevents overreach or error.",
+      "choices": [
+        {
+          "text": "Treating a single noisy metric as absolute proof",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-checking sources, recognizing limitations, and reading in context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding missing or questionable measurements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring trend direction over time",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with other health and support staff strengthen outcomes in Community Nutrition II (NUT-425)?",
+      "rationale": "Clear communication and shared goals across clinical, nursing, diagnostic, records, and community staff align care safely.",
+      "choices": [
+        {
+          "text": "Working at cross-purposes with contradictory advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping key nutrition findings hidden from the care team",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear communication and shared goals across care and support staff",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied roles never affect patient recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is thorough record-keeping important in practice areas covered by Community Nutrition II (NUT-425)?",
+      "rationale": "Accurate records preserve continuity across visits, support audit and quality improvement, and uphold professional accountability.",
+      "choices": [
+        {
+          "text": "Relying solely on memory for complex care plans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving notes vague or unverified after encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as an afterthought",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserving continuity, supporting quality review, and upholding accountability",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should follow-up and review be handled in Community Nutrition II (NUT-425)?",
+      "rationale": "Re-assessing outcomes, listening to real-world barriers, and refining plans iteratively helps sustain meaningful progress.",
+      "choices": [
+        {
+          "text": "Re-assessing outcomes, addressing real barriers, and refining iteratively",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never checking whether initial steps worked",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abandoning follow-up when early progress is gradual",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple variables blindly without review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which approach helps sustain practical habits from Community Nutrition II (NUT-425) over time?",
+      "rationale": "Realistic step-by-step adjustments, clear explanations, and supportive routines fit everyday life better than drastic short-term swings.",
+      "choices": [
+        {
+          "text": "Extreme short-term rules that break down quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic step-by-step adjustments, clear explanations, and supportive routines",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vague instructions with no clear action steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking household routines and resources",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What ethical standard guides professionals applying Community Nutrition II (NUT-425)?",
+      "rationale": "Respecting confidentiality, practising within scope and supervision, and acting in clients' best interests protects trust and safety.",
+      "choices": [
+        {
+          "text": "Acting beyond competence without guidance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disclosing private details casually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality, practising within scope/supervision, and client welfare",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prioritizing convenience over patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can client or community education in Community Nutrition II (NUT-425) be made easier to apply?",
+      "rationale": "Using everyday language, confirming understanding, and focusing on concrete practical actions helps people act confidently.",
+      "choices": [
+        {
+          "text": "Overloading listeners with dense jargon all at once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving unprioritized lists without clear next steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming explanation alone equals understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Everyday language, confirmed understanding, and concrete practical actions",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-426": [
+    {
+      "text": "Which core competency is emphasized in Applied Health Services Management (Nutrition) (NUT-426) for nutrition and dietetics practitioners?",
+      "rationale": "Competency in Applied Health Services Management (Nutrition) centers on accurate assessment, safe clinical/community reasoning, and context-aware application.",
+      "choices": [
+        {
+          "text": "Accurate assessment, safe clinical/community reasoning, and context-aware application",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Memorizing isolated terms without understanding practical impact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient or community constraints during planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping verification of data or dietary details",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does evidence-informed decision-making apply within Applied Health Services Management (Nutrition) (NUT-426)?",
+      "rationale": "Combining sound scientific guidance with local clinical realities and individual preferences supports safer, more effective care.",
+      "choices": [
+        {
+          "text": "Following unverified claims without checking safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combining sound scientific evidence with local context and individual needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one-size-fits-all plans across every case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dismissing practical affordability and access limits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a situation in Applied Health Services Management (Nutrition) (NUT-426), what should be checked first?",
+      "rationale": "Checking immediate safety risks, nutritional vulnerability, and data reliability first prevents errors and sets sound priorities.",
+      "choices": [
+        {
+          "text": "Unverified assumptions that contradict clear findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complex changes before baseline needs are understood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate safety risks, vulnerability, and data reliability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Optional shortcuts that bypass safety checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes data or assessment interpretation reliable in Applied Health Services Management (Nutrition) (NUT-426)?",
+      "rationale": "Checking consistency across sources, recognizing limitations, and interpreting findings in context prevents overreach or error.",
+      "choices": [
+        {
+          "text": "Treating a single noisy metric as absolute proof",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding missing or questionable measurements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring trend direction over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-checking sources, recognizing limitations, and reading in context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with other health and support staff strengthen outcomes in Applied Health Services Management (Nutrition) (NUT-426)?",
+      "rationale": "Clear communication and shared goals across clinical, nursing, diagnostic, records, and community staff align care safely.",
+      "choices": [
+        {
+          "text": "Clear communication and shared goals across care and support staff",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working at cross-purposes with contradictory advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping key nutrition findings hidden from the care team",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied roles never affect patient recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is thorough record-keeping important in practice areas covered by Applied Health Services Management (Nutrition) (NUT-426)?",
+      "rationale": "Accurate records preserve continuity across visits, support audit and quality improvement, and uphold professional accountability.",
+      "choices": [
+        {
+          "text": "Relying solely on memory for complex care plans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserving continuity, supporting quality review, and upholding accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving notes vague or unverified after encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as an afterthought",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should follow-up and review be handled in Applied Health Services Management (Nutrition) (NUT-426)?",
+      "rationale": "Re-assessing outcomes, listening to real-world barriers, and refining plans iteratively helps sustain meaningful progress.",
+      "choices": [
+        {
+          "text": "Never checking whether initial steps worked",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abandoning follow-up when early progress is gradual",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing outcomes, addressing real barriers, and refining iteratively",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple variables blindly without review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which approach helps sustain practical habits from Applied Health Services Management (Nutrition) (NUT-426) over time?",
+      "rationale": "Realistic step-by-step adjustments, clear explanations, and supportive routines fit everyday life better than drastic short-term swings.",
+      "choices": [
+        {
+          "text": "Extreme short-term rules that break down quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vague instructions with no clear action steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking household routines and resources",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic step-by-step adjustments, clear explanations, and supportive routines",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What ethical standard guides professionals applying Applied Health Services Management (Nutrition) (NUT-426)?",
+      "rationale": "Respecting confidentiality, practising within scope and supervision, and acting in clients' best interests protects trust and safety.",
+      "choices": [
+        {
+          "text": "Confidentiality, practising within scope/supervision, and client welfare",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond competence without guidance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disclosing private details casually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prioritizing convenience over patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can client or community education in Applied Health Services Management (Nutrition) (NUT-426) be made easier to apply?",
+      "rationale": "Using everyday language, confirming understanding, and focusing on concrete practical actions helps people act confidently.",
+      "choices": [
+        {
+          "text": "Overloading listeners with dense jargon all at once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Everyday language, confirmed understanding, and concrete practical actions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving unprioritized lists without clear next steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming explanation alone equals understanding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-427": [
+    {
+      "text": "Which core competency is emphasized in Special Topics in Nutrition & Dietetics (NUT-427) for nutrition and dietetics practitioners?",
+      "rationale": "Competency in Special Topics in Nutrition & Dietetics centers on accurate assessment, safe clinical/community reasoning, and context-aware application.",
+      "choices": [
+        {
+          "text": "Memorizing isolated terms without understanding practical impact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient or community constraints during planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accurate assessment, safe clinical/community reasoning, and context-aware application",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping verification of data or dietary details",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does evidence-informed decision-making apply within Special Topics in Nutrition & Dietetics (NUT-427)?",
+      "rationale": "Combining sound scientific guidance with local clinical realities and individual preferences supports safer, more effective care.",
+      "choices": [
+        {
+          "text": "Following unverified claims without checking safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one-size-fits-all plans across every case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dismissing practical affordability and access limits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combining sound scientific evidence with local context and individual needs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a situation in Special Topics in Nutrition & Dietetics (NUT-427), what should be checked first?",
+      "rationale": "Checking immediate safety risks, nutritional vulnerability, and data reliability first prevents errors and sets sound priorities.",
+      "choices": [
+        {
+          "text": "Immediate safety risks, vulnerability, and data reliability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unverified assumptions that contradict clear findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complex changes before baseline needs are understood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Optional shortcuts that bypass safety checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes data or assessment interpretation reliable in Special Topics in Nutrition & Dietetics (NUT-427)?",
+      "rationale": "Checking consistency across sources, recognizing limitations, and interpreting findings in context prevents overreach or error.",
+      "choices": [
+        {
+          "text": "Treating a single noisy metric as absolute proof",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-checking sources, recognizing limitations, and reading in context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding missing or questionable measurements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring trend direction over time",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with other health and support staff strengthen outcomes in Special Topics in Nutrition & Dietetics (NUT-427)?",
+      "rationale": "Clear communication and shared goals across clinical, nursing, diagnostic, records, and community staff align care safely.",
+      "choices": [
+        {
+          "text": "Working at cross-purposes with contradictory advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping key nutrition findings hidden from the care team",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear communication and shared goals across care and support staff",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied roles never affect patient recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is thorough record-keeping important in practice areas covered by Special Topics in Nutrition & Dietetics (NUT-427)?",
+      "rationale": "Accurate records preserve continuity across visits, support audit and quality improvement, and uphold professional accountability.",
+      "choices": [
+        {
+          "text": "Relying solely on memory for complex care plans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving notes vague or unverified after encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as an afterthought",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserving continuity, supporting quality review, and upholding accountability",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should follow-up and review be handled in Special Topics in Nutrition & Dietetics (NUT-427)?",
+      "rationale": "Re-assessing outcomes, listening to real-world barriers, and refining plans iteratively helps sustain meaningful progress.",
+      "choices": [
+        {
+          "text": "Re-assessing outcomes, addressing real barriers, and refining iteratively",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never checking whether initial steps worked",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abandoning follow-up when early progress is gradual",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple variables blindly without review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which approach helps sustain practical habits from Special Topics in Nutrition & Dietetics (NUT-427) over time?",
+      "rationale": "Realistic step-by-step adjustments, clear explanations, and supportive routines fit everyday life better than drastic short-term swings.",
+      "choices": [
+        {
+          "text": "Extreme short-term rules that break down quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic step-by-step adjustments, clear explanations, and supportive routines",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vague instructions with no clear action steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking household routines and resources",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What ethical standard guides professionals applying Special Topics in Nutrition & Dietetics (NUT-427)?",
+      "rationale": "Respecting confidentiality, practising within scope and supervision, and acting in clients' best interests protects trust and safety.",
+      "choices": [
+        {
+          "text": "Acting beyond competence without guidance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disclosing private details casually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality, practising within scope/supervision, and client welfare",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prioritizing convenience over patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can client or community education in Special Topics in Nutrition & Dietetics (NUT-427) be made easier to apply?",
+      "rationale": "Using everyday language, confirming understanding, and focusing on concrete practical actions helps people act confidently.",
+      "choices": [
+        {
+          "text": "Overloading listeners with dense jargon all at once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving unprioritized lists without clear next steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming explanation alone equals understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Everyday language, confirmed understanding, and concrete practical actions",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-428": [
+    {
+      "text": "Which core competency is emphasized in Dietetic Clinical Practicum / Attachment (NUT-428) for nutrition and dietetics practitioners?",
+      "rationale": "Competency in Dietetic Clinical Practicum / Attachment centers on accurate assessment, safe clinical/community reasoning, and context-aware application.",
+      "choices": [
+        {
+          "text": "Accurate assessment, safe clinical/community reasoning, and context-aware application",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Memorizing isolated terms without understanding practical impact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient or community constraints during planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping verification of data or dietary details",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does evidence-informed decision-making apply within Dietetic Clinical Practicum / Attachment (NUT-428)?",
+      "rationale": "Combining sound scientific guidance with local clinical realities and individual preferences supports safer, more effective care.",
+      "choices": [
+        {
+          "text": "Following unverified claims without checking safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combining sound scientific evidence with local context and individual needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one-size-fits-all plans across every case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dismissing practical affordability and access limits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a situation in Dietetic Clinical Practicum / Attachment (NUT-428), what should be checked first?",
+      "rationale": "Checking immediate safety risks, nutritional vulnerability, and data reliability first prevents errors and sets sound priorities.",
+      "choices": [
+        {
+          "text": "Unverified assumptions that contradict clear findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complex changes before baseline needs are understood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate safety risks, vulnerability, and data reliability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Optional shortcuts that bypass safety checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes data or assessment interpretation reliable in Dietetic Clinical Practicum / Attachment (NUT-428)?",
+      "rationale": "Checking consistency across sources, recognizing limitations, and interpreting findings in context prevents overreach or error.",
+      "choices": [
+        {
+          "text": "Treating a single noisy metric as absolute proof",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding missing or questionable measurements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring trend direction over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-checking sources, recognizing limitations, and reading in context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does teamwork with other health and support staff strengthen outcomes in Dietetic Clinical Practicum / Attachment (NUT-428)?",
+      "rationale": "Clear communication and shared goals across clinical, nursing, diagnostic, records, and community staff align care safely.",
+      "choices": [
+        {
+          "text": "Clear communication and shared goals across care and support staff",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working at cross-purposes with contradictory advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping key nutrition findings hidden from the care team",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming allied roles never affect patient recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is thorough record-keeping important in practice areas covered by Dietetic Clinical Practicum / Attachment (NUT-428)?",
+      "rationale": "Accurate records preserve continuity across visits, support audit and quality improvement, and uphold professional accountability.",
+      "choices": [
+        {
+          "text": "Relying solely on memory for complex care plans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserving continuity, supporting quality review, and upholding accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving notes vague or unverified after encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating documentation as an afterthought",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should follow-up and review be handled in Dietetic Clinical Practicum / Attachment (NUT-428)?",
+      "rationale": "Re-assessing outcomes, listening to real-world barriers, and refining plans iteratively helps sustain meaningful progress.",
+      "choices": [
+        {
+          "text": "Never checking whether initial steps worked",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abandoning follow-up when early progress is gradual",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing outcomes, addressing real barriers, and refining iteratively",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple variables blindly without review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which approach helps sustain practical habits from Dietetic Clinical Practicum / Attachment (NUT-428) over time?",
+      "rationale": "Realistic step-by-step adjustments, clear explanations, and supportive routines fit everyday life better than drastic short-term swings.",
+      "choices": [
+        {
+          "text": "Extreme short-term rules that break down quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vague instructions with no clear action steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking household routines and resources",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic step-by-step adjustments, clear explanations, and supportive routines",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What ethical standard guides professionals applying Dietetic Clinical Practicum / Attachment (NUT-428)?",
+      "rationale": "Respecting confidentiality, practising within scope and supervision, and acting in clients' best interests protects trust and safety.",
+      "choices": [
+        {
+          "text": "Confidentiality, practising within scope/supervision, and client welfare",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond competence without guidance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disclosing private details casually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prioritizing convenience over patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can client or community education in Dietetic Clinical Practicum / Attachment (NUT-428) be made easier to apply?",
+      "rationale": "Using everyday language, confirming understanding, and focusing on concrete practical actions helps people act confidently.",
+      "choices": [
+        {
+          "text": "Overloading listeners with dense jargon all at once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Everyday language, confirmed understanding, and concrete practical actions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving unprioritized lists without clear next steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming explanation alone equals understanding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
