@@ -1,0 +1,1312 @@
+{
+  "HIM-419": [
+    {
+      "text": "During an HIM clinical internship at a hospital records department, what is the primary value of rotating across registration, filing/retrieval, coding/reporting, and archive units?",
+      "rationale": "Rotating across core units builds end-to-end practical understanding of how patient data flows from intake through coding, quality checks, and reporting.",
+      "choices": [
+        {
+          "text": "Building practical end-to-end grasp of workflows from intake to reporting and archiving",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding responsibility in every unit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping preceptor guidance completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Taking patient charts home for study",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should an HIM intern do when asked to perform a task or sign off a report outside their authorized competence or scope?",
+      "rationale": "Interns must work under supervision, ask clarifying questions, and escalate requests exceeding their training or authority to their preceptor/supervisor.",
+      "choices": [
+        {
+          "text": "Guess and sign off without supervision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Consult and escalate to the supervising officer/preceptor within authorized scope",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore the request silently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alter prior figures to make them fit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is maintaining a structured 'internship logbook' (recording dates, units, duties observed/performed, and reflections) important?",
+      "rationale": "A structured logbook documents learning progression, verifies exposure across required competencies, and supports reflective growth and assessment.",
+      "choices": [
+        {
+          "text": "Documenting learning progression, competency exposure, and reflective growth",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inventing fake hours at the end of the term",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copying patient names/IDs into personal notebooks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing practical attendance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a returning patient presents without a physical folder during internship clinic hours, what is the safest first step?",
+      "rationale": "Search the Master Patient Index/registry thoroughly using name, DOB, sex, and contact/ID details before issuing a new number to prevent duplicate records.",
+      "choices": [
+        {
+          "text": "Issue a brand-new folder immediately without searching MPI/index",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Turn the patient away without checking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Search MPI/index using multiple identifiers first to avoid duplicate records",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Guess a folder number from memory",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should an HIM intern handle overheard clinical or personal details about a familiar community member during practicum?",
+      "rationale": "Maintain strict professional confidentiality—never discuss, gossip about, or share patient details outside authorized care/workflow duties.",
+      "choices": [
+        {
+          "text": "Share updates with friends or family who ask",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post subtle hints on social media",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keep all patient information strictly confidential within authorized duties",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Look up their chart out of curiosity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does cross-checking daily outpatient/inpatient tallies against source registers matter before submitting routine returns?",
+      "rationale": "Reconciling source registers with summary tallies catches omission errors, double counts, or transcription mistakes before data reaches management or DHIMS2.",
+      "choices": [
+        {
+          "text": "Reconciling tallies against source registers catches counting and transcription errors early",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Summary totals never need checking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Source registers are decorative only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Errors fix themselves automatically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What professional habit helps an intern adapt smoothly to a busy hospital records office?",
+      "rationale": "Punctuality, active listening, following SOPs, asking constructive questions, and keeping work areas tidy support reliable team performance.",
+      "choices": [
+        {
+          "text": "Punctuality, SOP adherence, constructive questions, and neat workspace habits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Arriving late and leaving desks cluttered with loose charts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arguing with patients at the counter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring preceptor feedback",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'turnaround time' (such as how fast a requested folder reaches a clinic or ward) tracked during placement?",
+      "rationale": "Tracking retrieval and filing turnaround reveals bottlenecks—like peak-hour staffing gaps or shelf congestion—that delay care.",
+      "choices": [
+        {
+          "text": "Identifying retrieval/filing bottlenecks that delay clinical workflows",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rushing blindly and misfiling folders everywhere",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measuring staff walking speed on a stopwatch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing quality checks with speed alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a constructive way for an intern to propose a small workflow improvement noticed during placement?",
+      "rationale": "Observe the full workflow first, share concrete facts/examples respectfully with the supervisor/preceptor, and suggest a practical, low-risk adjustment.",
+      "choices": [
+        {
+          "text": "Share concrete observations respectfully with the supervisor and propose a practical step",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Change filing rules across the unit on your own without approval",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complain publicly to patients in the queue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refuse standard duties",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At the end of an internship rotation, what makes a final handover and reflection valuable?",
+      "rationale": "Leaving pending tasks/notes clearly handed over and summarizing key lessons and skill gaps prepares you for final assessment and future practice.",
+      "choices": [
+        {
+          "text": "Clear task handover, honest skill reflection, and documenting lessons learned",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vanishing without saying goodbye or handing over open items",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting personal logbook notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Claiming mastery of every advanced topic without review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-425": [
+    {
+      "text": "What is a core difference between 'management' and 'leadership' in healthcare technology teams?",
+      "rationale": "Management focuses heavily on planning, organizing resources, processes, and control for reliable execution, whereas leadership focuses strongly on vision, alignment, motivation, and navigating change.",
+      "choices": [
+        {
+          "text": "Management emphasizes processes/resources/execution; leadership emphasizes vision, alignment, and change",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaders never plan or organize anything",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Managers never communicate with people",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They are identical in every context",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is aligning health IT investments with clinical and operational priorities essential for healthcare leaders?",
+      "rationale": "Technology only creates value when it supports real care delivery, data quality, safety, and staff workflows—not technology for its own sake.",
+      "choices": [
+        {
+          "text": "Technology adds value when aligned with clinical care, safety, data quality, and workflows",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Buying expensive hardware automatically fixes bad workflows",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinicians should never be consulted on health IT",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Operational cost never matters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'vendor management / Service Level Agreement (SLA) oversight' help a health IT leader monitor?",
+      "rationale": "SLAs set expectations around uptime, support response/resolution times, maintenance, and accountability when external vendors support systems.",
+      "choices": [
+        {
+          "text": "Clarifying uptime targets, support response times, maintenance, and vendor accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Signing contracts without reading terms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring system outages for weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating internal ownership",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should technology leaders budget for 'total cost of ownership (TCO)' rather than purchase price alone?",
+      "rationale": "Ongoing costs—training, maintenance, power/backups, hosting/licensing, upgrades, and support—often match or exceed initial acquisition cost.",
+      "choices": [
+        {
+          "text": "Ongoing maintenance, training, licensing/hosting, and support shape true long-term cost",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Software runs forever for free after day one",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Training costs zero time or money",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hardware never needs repair or replacement",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can a health IT leader foster strong collaboration between clinical staff and technical/data teams?",
+      "rationale": "Building shared vocabulary, empathy for each other's pressures, joint problem-solving, and clear feedback loops bridges clinical and technical gaps.",
+      "choices": [
+        {
+          "text": "Encouraging shared understanding, joint problem-solving, and clear feedback loops",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Isolating IT in a locked room away from users",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming clinicians for every usability flaw",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring frontline friction",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'succession planning' and cross-training in a small health information or IT team?",
+      "rationale": "Cross-training and documentation ensure critical workflows—like backups, reports, or system checks—do not stall when one person is away or leaves.",
+      "choices": [
+        {
+          "text": "Cross-training and documenting key roles so critical tasks continue during absences/turnover",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping every process secret in one person's head",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refusing to write SOPs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiring only temporary staff for one day",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'data-informed decision-making' stronger than relying on intuition alone for service leadership?",
+      "rationale": "Combining verified metrics and trend evidence with local clinical/operational context leads to clearer priorities and measurable evaluation.",
+      "choices": [
+        {
+          "text": "Verified metrics paired with local context support clearer priorities and progress tracking",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Raw numbers without context always tell the full truth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intuition is illegal in management",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Data collection replaces leadership judgement",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'ethical leadership' in healthcare technology require when handling sensitive patient data?",
+      "rationale": "Protecting patient privacy, enforcing access/security controls, being transparent about data use, and acting in patients' best interests.",
+      "choices": [
+        {
+          "text": "Protecting privacy, enforcing safeguards, maintaining transparency, and prioritizing patient welfare",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exposing identifiable data for convenience",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bypassing safeguards when convenient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating patient data as personal property",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a leader handle 'resistance to change' effectively during a digital health transition?",
+      "rationale": "Listen to specific concerns, involve frontline champions early, communicate clear reasons and training support, and address practical workflow pain points.",
+      "choices": [
+        {
+          "text": "Listen to concerns, engage frontline champions, train thoroughly, and fix workflow friction",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dismiss staff worries as stubbornness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Provide zero explanation or support",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Force abrupt changes without testing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What key metric helps evaluate whether a health IT rollout is actually succeeding after go-live?",
+      "rationale": "Sustained adoption, workflow turnaround/efficiency, data quality/completeness, system reliability, and user/patient experience indicate real value.",
+      "choices": [
+        {
+          "text": "Sustained adoption, data quality, workflow efficiency, reliability, and user experience",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Number of cables purchased alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "How loud the server fan is",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whether nobody uses the system after week one",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-426": [
+    {
+      "text": "In an academic or professional HIM seminar, what makes a 'problem statement' strong for a capstone or case study?",
+      "rationale": "A strong problem statement clearly defines the specific operational or data issue, its scope/setting, why it matters, and what gap needs investigation or improvement.",
+      "choices": [
+        {
+          "text": "Clearly defining the specific problem, setting, impact, and gap to address",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Being vague with no setting, scope, or clear focus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Listing random buzzwords without evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping why the problem matters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'ethics approval / institutional permission' required before collecting or analyzing patient/facility data for a study?",
+      "rationale": "Ethical review and institutional permission protect participant/patient rights, privacy, consent, and responsible data handling.",
+      "choices": [
+        {
+          "text": "Protecting participant rights, privacy, consent, and responsible data handling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Slowing students down for fun",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing secret scraping of private hospital files",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing data cleaning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of a 'literature review' in a seminar or research proposal?",
+      "rationale": "Synthesizing prior studies and standards shows what is already known, identifies gaps or local context needs, and grounds your approach.",
+      "choices": [
+        {
+          "text": "Synthesizing existing evidence/standards to identify gaps and frame the study",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Copying someone else's paper word-for-word as your own",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring prior research completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Listing unrelated quotes randomly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When presenting data findings in a seminar, why is 'honest reporting of limitations' important?",
+      "rationale": "Stating data gaps, sample limits, or context constraints shows scientific integrity and helps audiences interpret findings accurately without overclaiming.",
+      "choices": [
+        {
+          "text": "Demonstrating scientific honesty and helping audiences interpret findings accurately",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proving your work is worthless",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding missing values to look neat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exaggerating causation from small/biased data",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a 'seminar presentation slide/visual' effective for peers and examiners?",
+      "rationale": "Clear hierarchy, concise key points rather than walls of tiny text, legible charts/labels, and speaking to the core takeaway rather than reading slides verbatim.",
+      "choices": [
+        {
+          "text": "Clear structure, concise takeaways, legible visuals, and engaging delivery",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pasting 250 words of tiny text on every slide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using unreadable clashing colours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reading tiny paragraphs word-for-word with back turned",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'proper citation and referencing' essential in seminar papers and academic reports?",
+      "rationale": "Citing sources gives credit to original authors, lets readers verify claims, and avoids plagiarism.",
+      "choices": [
+        {
+          "text": "Crediting sources, enabling verification, and avoiding plagiarism",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making reference lists artificially long with fake sources",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing your own analysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only needed in fiction",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a presenter handle a tough question during seminar Q&A when they do not know the exact answer?",
+      "rationale": "Acknowledge what you know and don't know directly, avoid fabricating facts, and offer to check or follow up accurately.",
+      "choices": [
+        {
+          "text": "Be honest about limits, avoid guessing/fabricating, and follow up accurately if needed",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Invent a confident-sounding fake statistic on the spot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Insult the questioner",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Walk off stage",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes 'actionable recommendations' at the end of a health information seminar report?",
+      "rationale": "Good recommendations tie directly to findings, name who/what setting they apply to, and propose concrete, realistic steps rather than vague wishes.",
+      "choices": [
+        {
+          "text": "Connecting directly to findings with concrete, realistic steps for relevant stakeholders",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Saying 'do better' with zero concrete steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recommending impossible budgets with no link to data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring study findings completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'operational definition of variables' helpful before collecting seminar or project data?",
+      "rationale": "Defining exact criteria, units, and timeframes (e.g., how 'timely retrieval' or 'complete folder' is measured) keeps collection consistent across observers.",
+      "choices": [
+        {
+          "text": "Ensuring consistent, unambiguous measurement across data collectors and time",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing variable meanings mid-collection silently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Making questionnaires confusing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding data definitions altogether",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a key benefit of 'peer review and critique' during seminar preparation?",
+      "rationale": "Fresh eyes catch unclear wording, logical leaps, chart confusion, or blind spots before final presentation or submission.",
+      "choices": [
+        {
+          "text": "Catching blind spots, unclear arguments, and presentation issues early",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making every presentation identical",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating individual effort",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing faculty guidance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-427": [
+    {
+      "text": "In Tuckman's classic group development stages, what characterizes the 'STORMING' stage?",
+      "rationale": "During storming, differing working styles, roles, priorities, or opinions surface and can create friction before norms and trust solidify in norming.",
+      "choices": [
+        {
+          "text": "Differing ideas, roles, or working styles surface, creating friction to work through",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Instant effortless agreement with zero discussion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Final project disbandment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete silence from all members",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What characterizes the 'PERFORMING' stage of a mature team?",
+      "rationale": "In performing, members collaborate smoothly, trust one another's strengths, resolve issues constructively, and execute goals effectively.",
+      "choices": [
+        {
+          "text": "Collaborative execution, trust, shared ownership, and constructive problem-solving",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total confusion over who is on the team",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Constant hostility and zero deliverables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One person doing everything in secret",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'social loafing' in group work, and how can team leads reduce it?",
+      "rationale": "Social loafing happens when someone puts in less effort in a group than alone; clear tasks, shared accountability, milestones, and check-ins reduce it.",
+      "choices": [
+        {
+          "text": "Reduced individual effort in a group; mitigated by clear tasks, milestones, and accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working overtime every single night",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Helping teammates finish on time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Taking detailed meeting notes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'active listening' essential in team meetings and conflict resolution?",
+      "rationale": "Active listening—paying full attention, clarifying without interrupting prematurely, and summarizing understanding—reduces miscommunication and builds trust.",
+      "choices": [
+        {
+          "text": "Attending carefully, clarifying meaning, and checking understanding reduces friction",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Planning your rebuttal before hearing the full point",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking your phone throughout the discussion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming intent without asking",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'groupthink' and why can it harm decision quality in a team?",
+      "rationale": "Groupthink occurs when desire for conformity or harmony suppresses dissent and critical evaluation—leading to flawed or unexamined decisions.",
+      "choices": [
+        {
+          "text": "Pressuring for conformity over critical evaluation, risking flawed decisions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Welcoming respectful diverse viewpoints and stress-testing ideas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping clear records of team choices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking assumptions against evidence",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which approach best helps a team handle a missed teammate deadline constructively?",
+      "rationale": "Check in promptly and privately to understand blockers, adjust priorities/support fairly if needed, and keep the shared goal visible without public shaming.",
+      "choices": [
+        {
+          "text": "Check in promptly to uncover blockers, rebalance fairly if needed, and stay goal-focused",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Publicly humiliate the teammate in front of everyone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pretend the deadline wasn't missed until launch fails",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quit the team immediately over one delay",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are 'team norms / ground rules' (such as meeting punctuality, response windows, and respect) helpful early on?",
+      "rationale": "Shared ground rules set clear mutual expectations up front so members know how work, communication, and disagreements will be handled.",
+      "choices": [
+        {
+          "text": "Setting clear mutual expectations on communication, timelines, and respect early",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making rules unpredictable every hour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encouraging personal attacks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing actual work",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'transformational leadership' typically emphasize?",
+      "rationale": "Inspiring shared purpose, encouraging growth and innovation, setting high standards, and supporting team members toward meaningful goals.",
+      "choices": [
+        {
+          "text": "Inspiring shared purpose, supporting member growth, and driving positive change",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Micromanaging every keystroke with zero trust",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding any vision or direction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying solely on threats",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'recognizing contributions' important for sustaining team cohesion?",
+      "rationale": "Timely, specific recognition reinforces valued behaviours, builds morale, and makes effort visible across the team.",
+      "choices": [
+        {
+          "text": "Specific, timely recognition reinforces positive effort, morale, and cohesion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Taking sole credit for everyone else's work",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring hard work completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving fake praise for sloppy work",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'collaborative conflict resolution' ('win-win' problem-solving)?",
+      "rationale": "Focusing on underlying interests and shared goals to find a solution that addresses core needs rather than treating conflict as pure win-lose combat.",
+      "choices": [
+        {
+          "text": "Focusing on underlying needs and shared goals to reach a constructive solution",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing one side to surrender without listening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Letting resentment fester silently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Escalating petty insults",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-428": [
+    {
+      "text": "What is a key habit for effective 'time management' during demanding coursework, practicum, and project deadlines?",
+      "rationale": "Breaking larger tasks into concrete steps, prioritizing high-impact/urgent items realistically, and protecting focused work blocks beats last-minute cramming.",
+      "choices": [
+        {
+          "text": "Prioritizing key tasks, breaking big work into steps, and planning realistic blocks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving every assignment until the night before with zero plan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Multitasking across five distracting tabs continuously",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Saying yes to every commitment regardless of capacity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'continuous learning' important after graduation in health information and technology?",
+      "rationale": "Clinical coding updates, health IT tools, data standards, and regulatory expectations evolve continuously—lifelong learning keeps practitioners effective and adaptable.",
+      "choices": [
+        {
+          "text": "Standards, systems, and health practices evolve—keeping skills relevant and adaptable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nothing in healthcare or tech ever changes after school",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Learning stops automatically at graduation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only outdated methods ever matter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What characterizes 'professionalism' in daily health information practice?",
+      "rationale": "Reliability, integrity, confidentiality, accountability for mistakes, respectful communication, and commitment to quality and patient/data safety.",
+      "choices": [
+        {
+          "text": "Integrity, reliability, confidentiality, accountability, and respectful communication",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cutting corners whenever nobody is watching",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming others for your own errors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating rules as optional",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'self-reflection' support personal and career development?",
+      "rationale": "Reviewing what worked, where mistakes or bottlenecks occurred, and what skills need strengthening helps turn experience into deliberate growth.",
+      "choices": [
+        {
+          "text": "Examining experiences, strengths, and gaps to guide deliberate improvement",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Obsessing over past mistakes without learning anything",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pretending you never have room to improve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring feedback completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is setting 'clear boundaries' around workload and rest helpful for sustainable performance?",
+      "rationale": "Sustainable energy, sleep, and recovery prevent chronic exhaustion and error-prone work over months and years.",
+      "choices": [
+        {
+          "text": "Sustaining focus, wellbeing, and steady performance without chronic burnout",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working 24 hours a day with zero rest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abandoning all commitments suddenly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring exhaustion until collapsing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a 'portfolio or work sample' useful when applying for roles or opportunities in HIM/health tech?",
+      "rationale": "Demonstrating real, concrete outputs—such as clean data summaries, SOPs, workflows, or projects—with clear explanation of your role and impact.",
+      "choices": [
+        {
+          "text": "Showcasing concrete outputs and clear explanations of your role and impact",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Including confidential patient data or private credentials",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Making exaggerated claims without evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Submitting unorganized raw dumps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should you respond professionally to 'constructive feedback' from a supervisor, mentor, or peer?",
+      "rationale": "Listen openly without immediate defensiveness, ask clarifying questions to understand the specific example, and apply useful adjustments.",
+      "choices": [
+        {
+          "text": "Listen openly, ask clarifying questions, and apply helpful adjustments",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Become defensive or argumentative immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Take every critique as a permanent personal attack",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore feedback and repeat the same mistake",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'mentorship and networking' matter in early career development?",
+      "rationale": "Mentors and peers share practical perspective, career guidance, learning resources, and opportunities across the health and tech community.",
+      "choices": [
+        {
+          "text": "Offering guidance, practical perspective, shared learning, and career connections",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing hard work and competence completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only useful during a single exam week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires burning bridges",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'adaptability' in a fast-changing healthcare and digital environment?",
+      "rationale": "Staying calm, learning new tools/workflows, and adjusting thoughtfully when priorities, software, or conditions shift.",
+      "choices": [
+        {
+          "text": "Learning new workflows/tools and adjusting thoughtfully when conditions shift",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Panicking whenever a button moves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refusing any new skill ever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acting impulsively without thinking",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a healthy way to measure 'personal growth' over a semester or training period?",
+      "rationale": "Tracking concrete skills gained, quality/reliability improvements, habits built, and problems solved—rather than comparing yourself endlessly to everyone else.",
+      "choices": [
+        {
+          "text": "Tracking concrete skills, habits, quality, and problems solved over time",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measuring worth solely by momentary stress levels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring every milestone achieved",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying purely on luck",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
