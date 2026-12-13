@@ -40,7 +40,9 @@ from .views import (
     CourseDetailView,
     CourseEnrollmentRequestListView,
     CourseEnrollmentRequestReviewView,
+    ApplySchoolCoursePresetView,
     CourseEnrollmentView,
+    SchoolCoursePresetView,
     CourseEnrollmentView,
     CourseListView,
     CourseQuestionsSmartView,
@@ -63,6 +65,8 @@ urlpatterns = [
     path("courses/", CourseListView.as_view(), name="course-list"),
     path("courses/search/", CourseCatalogSearchView.as_view(), name="course-catalog-search"),
     path("courses/<uuid:course_id>/enroll/", CourseEnrollmentView.as_view(), name="course-enroll"),
+    path("school-course-preset/", SchoolCoursePresetView.as_view(), name="school-course-preset"),
+    path("school-course-preset/apply/", ApplySchoolCoursePresetView.as_view(), name="school-course-preset-apply"),
     path("courses/<uuid:id>/", CourseDetailView.as_view(), name="course-detail"),
 
     # Smart question fetcher (unseen-first priority)

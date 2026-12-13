@@ -250,3 +250,15 @@ class CourseEnrollmentRequestAdmin(admin.ModelAdmin):
             reviewed_by=request.user,
             reviewed_at=timezone.now(),
         )
+
+
+try:
+    from .models import StudentHiddenCourse as _StudentHiddenCourse
+
+    @admin.register(_StudentHiddenCourse)
+    class StudentHiddenCourseAdmin(admin.ModelAdmin):
+        list_display = ("user", "course", "created_at")
+        search_fields = ("user__email", "course__code", "course__title")
+        autocomplete_fields = ("user", "course")
+except Exception:
+    pass

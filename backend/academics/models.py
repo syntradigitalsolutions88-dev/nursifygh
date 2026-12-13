@@ -942,3 +942,31 @@ class CourseEnrollmentRequest(models.Model):
 
     def __str__(self) -> str:
         return f"{self.user_id} -> {self.course.code} [{self.status}]"
+
+
+class StudentHiddenCourse(models.Model):
+    """Default curriculum courses hidden by a student whose school teaches them at another level."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="hidden_courses",
+    )
+    course = models.ForeignKey(
+        Course,
+        on_delete=models.CASCADE,
+        related_name="hidden_by_students",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "course"],
+                name="uniq_student_hidden_course",
+            )
+        ]
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"hidden:{self.user_id} -> {self.course.code}"

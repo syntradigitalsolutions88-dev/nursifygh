@@ -18,7 +18,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from accounts.permissions import IsSubscribed
-from .models import Choice, Course, Question, QuizAnswer, QuizAttempt, StudentCourseEnrollment, CourseEnrollmentRequest
+from .models import Choice, Course, Question, QuizAnswer, QuizAttempt, StudentCourseEnrollment, StudentHiddenCourse, CourseEnrollmentRequest
 from .serializers import (
     CourseDetailSerializer,
     CourseListSerializer,
@@ -66,9 +66,13 @@ def _allied_mapped_course_ids(user):
     return ids
 
 
-def _allied_course_payloads(user, category=None, semester=None):
-    """Build CourseListSerializer-compatible payloads combining direct track courses and
-    shared N&M / Wave 1 courses mapped via InstitutionCourseMap without duplicating MCQs."""
+def _allied_course_payloads(user, category=None, semester=None, include_hidden=False):
+    """Build CourseListSerializer-compatible payloads combining direct track courses,
+    shared courses mapped via InstitutionCourseMap, and student-added extra courses,
+    while respecting courses hidden by the student."""
+    hidden_ids = set() if include_hidden else _hidden_course_ids(user)
+    enrolled_ids = _enrolled_course_ids(user)
+
     direct_qs = (
         Course.objects.filter(
             level=user.level,
@@ -87,17 +91,25 @@ def _allied_course_payloads(user, category=None, semester=None):
     )
     seen_course_ids = set()
     seen_codes = set()
+    visible_direct = []
     for c in direct_qs:
         seen_course_ids.add(c.id)
         seen_codes.add((c.semester, c.code.upper()))
+        if c.id in hidden_ids:
+            continue
+        if category and c.category != category:
+            continue
+        if semester and c.semester != semester:
+            continue
+        visible_direct.append(c)
 
-    filtered_direct = direct_qs
-    if category:
-        filtered_direct = filtered_direct.filter(category=category)
-    if semester:
-        filtered_direct = filtered_direct.filter(semester=semester)
-
-    items = list(CourseListSerializer(filtered_direct, many=True).data)
+    items = list(CourseListSerializer(visible_direct, many=True).data)
+    for item in items:
+        cid = item["id"]
+        item["is_default"] = True
+        item["is_extra"] = False
+        item["is_hidden"] = any(str(h) == str(cid) for h in hidden_ids)
+        item["is_same_program"] = True
 
     maps = _allied_course_maps_for_user(user)
     candidate_maps = []
@@ -116,12 +128,37 @@ def _allied_course_payloads(user, category=None, semester=None):
                 break
         if bc is None or bc.id in seen_course_ids:
             continue
+        if bc.id in hidden_ids:
+            seen_course_ids.add(bc.id)
+            continue
         if category and bc.category != category:
             continue
         seen_course_ids.add(bc.id)
         seen_codes.add(code_key)
         bc_ids.add(bc.id)
         candidate_maps.append((icm, bc))
+
+    # Extra courses explicitly added/enrolled by this Allied Health student
+    extra_ids = [cid for cid in enrolled_ids if cid not in seen_course_ids]
+    extra_courses = []
+    if extra_ids:
+        extra_qs = (
+            Course.objects.filter(id__in=extra_ids, is_published=True)
+            .exclude(category="N&MC Focus")
+            .annotate(
+                _question_count=Count(
+                    "questions",
+                    filter=Q(questions__review_status="APPROVED", questions__is_published=True),
+                    distinct=True,
+                )
+            )
+            .order_by("level", "semester", "code")
+        )
+        if category:
+            extra_qs = extra_qs.filter(category=category)
+        if semester:
+            extra_qs = extra_qs.filter(semester=semester)
+        extra_courses = list(extra_qs)
 
     q_counts = {}
     if bc_ids:
@@ -152,9 +189,22 @@ def _allied_course_payloads(user, category=None, semester=None):
             "semester": icm.semester,
             "semester_display": "First Semester" if icm.semester == "S1" else "Second Semester",
             "question_count": q_counts.get(bc.id, 0),
+            "is_default": True,
+            "is_extra": False,
+            "is_hidden": False,
+            "is_same_program": True,
         })
 
-    items.sort(key=lambda x: (x["semester"], x["code"]))
+    if extra_courses:
+        extra_data = list(CourseListSerializer(extra_courses, many=True).data)
+        for item in extra_data:
+            item["is_default"] = False
+            item["is_extra"] = True
+            item["is_hidden"] = False
+            item["is_same_program"] = (item.get("program") == user.program)
+            items.append(item)
+
+    items.sort(key=lambda x: (x["semester"], 1 if x.get("is_extra") else 0, x["code"]))
     return items
 
 
@@ -168,17 +218,26 @@ class CourseListView(generics.ListAPIView):
         if user.is_superuser:
             qs = Course.objects.filter(is_published=True)
         elif getattr(user, "is_allied_health", False):
-            mapped_ids = _allied_mapped_course_ids(user) | _enrolled_course_ids(user)
-            qs = Course.objects.filter(
-                Q(level=user.level, program=user.program) | Q(id__in=_enrolled_course_ids(user)) | Q(id__in=mapped_ids),
-                is_published=True,
-            ).exclude(category="N&MC Focus")
+            hidden_ids = _hidden_course_ids(user)
+            mapped_ids = _allied_mapped_course_ids(user)
+            enrolled_ids = _enrolled_course_ids(user)
+            qs = (
+                Course.objects.filter(
+                    Q(level=user.level, program=user.program) | Q(id__in=enrolled_ids) | Q(id__in=mapped_ids),
+                    is_published=True,
+                )
+                .exclude(category="N&MC Focus")
+                .exclude(id__in=hidden_ids)
+            )
         else:
+            hidden_ids = _hidden_course_ids(user)
+            enrolled_ids = _enrolled_course_ids(user)
             qs = Course.objects.filter(
-                Q(level=user.level, program=user.program) | Q(id__in=_enrolled_course_ids(user))
+                Q(level=user.level, program=user.program)
+                | Q(id__in=enrolled_ids)
                 | Q(category="N&MC Focus"),
                 is_published=True,
-            )
+            ).exclude(id__in=hidden_ids)
             
         qs = (
             qs.annotate(
@@ -201,11 +260,32 @@ class CourseListView(generics.ListAPIView):
 
     def list(self, request, *args, **kwargs):
         user = request.user
+        include_hidden = request.query_params.get("include_hidden") == "1"
         if not user.is_superuser and getattr(user, "is_allied_health", False):
             category = request.query_params.get("category")
             semester = request.query_params.get("semester")
-            return Response(_allied_course_payloads(user, category=category, semester=semester))
-        return super().list(request, *args, **kwargs)
+            return Response(
+                _allied_course_payloads(
+                    user,
+                    category=category,
+                    semester=semester,
+                    include_hidden=include_hidden,
+                )
+            )
+        response = super().list(request, *args, **kwargs)
+        if isinstance(response.data, list):
+            enrolled_ids = {str(cid) for cid in _enrolled_course_ids(user)}
+            for item in response.data:
+                cid = str(item.get("id"))
+                is_default = (
+                    item.get("program") == user.program
+                    and int(item.get("level") or 0) == int(user.level or 0)
+                ) or item.get("category") == "N&MC Focus"
+                item["is_default"] = is_default
+                item["is_extra"] = (cid in enrolled_ids) and not is_default
+                item["is_hidden"] = False
+                item["is_same_program"] = (item.get("program") == user.program)
+        return response
 
 
 class CourseDetailView(generics.RetrieveAPIView):
@@ -917,10 +997,31 @@ def _enrolled_course_ids(user):
     )
 
 
+def _hidden_course_ids(user):
+    if not user or not getattr(user, "is_authenticated", False):
+        return set()
+    return set(
+        StudentHiddenCourse.objects.filter(user=user).values_list("course_id", flat=True)
+    )
+
+
+def _default_course_ids_for_user(user):
+    ids = set(
+        Course.objects.filter(
+            program=user.program,
+            level=user.level,
+            is_published=True,
+        ).values_list("id", flat=True)
+    )
+    if getattr(user, "is_allied_health", False):
+        ids |= _allied_mapped_course_ids(user)
+    return ids
+
+
 from rest_framework.permissions import IsAuthenticated
 
-
-MAX_EXTRA_COURSES_PER_STUDENT = 5
+MAX_SAME_PROGRAM_EXTRAS = 12
+MAX_EXTRA_COURSES_PER_STUDENT = 5  # cross-program approval cap
 
 
 def _request_status_map(user):
@@ -934,34 +1035,110 @@ def _request_status_map(user):
     }
 
 
+def _matching_school_peers(user):
+    """Find other students in the same institution + program + level."""
+    User = get_user_model()
+    inst_ref_id = getattr(user, "institution_ref_id", None)
+    inst_name = (getattr(user, "institution", "") or "").strip()
+    if not inst_ref_id and not inst_name:
+        return User.objects.none(), ""
+
+    qs = User.objects.filter(program=user.program, level=user.level).exclude(id=user.id)
+    if inst_ref_id:
+        qs = qs.filter(institution_ref_id=inst_ref_id)
+        label = getattr(getattr(user, "institution_ref", None), "name", "") or inst_name
+    else:
+        qs = qs.filter(institution__iexact=inst_name)
+        label = inst_name
+    return qs, label
+
+
 class CourseCatalogSearchView(APIView):
-    """Search-only catalog lookup. Returns [] unless q has at least 2 characters."""
+    """Search-only catalog lookup (returns [] unless q>=2 chars OR explicit same-program browse_level)."""
 
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
+        user = request.user
         q = (request.query_params.get("q") or "").strip()
-        if len(q) < 2:
+        browse_level = (request.query_params.get("browse_level") or "").strip()
+
+        base_qs = Course.objects.filter(is_published=True).annotate(
+            _question_count=Count(
+                "questions",
+                filter=Q(questions__review_status="APPROVED", questions__is_published=True),
+                distinct=True,
+            )
+        )
+        if getattr(user, "is_allied_health", False):
+            base_qs = base_qs.exclude(category="N&MC Focus")
+
+        if browse_level in {"100", "200", "300", "400"}:
+            matches = list(
+                base_qs.filter(program=user.program, level=int(browse_level))
+                .order_by("semester", "code")[:40]
+            )
+        elif len(q) >= 2:
+            from .models import InstitutionCourseMap
+
+            icm_backing_ids = set()
+            for icm in InstitutionCourseMap.objects.filter(
+                program=user.program,
+                is_published=True,
+            ).filter(
+                Q(local_code__icontains=q) | Q(local_title__icontains=q)
+            ).prefetch_related("topics"):
+                for t in icm.topics.all():
+                    if t.backing_course_id:
+                        icm_backing_ids.add(t.backing_course_id)
+
+            raw_matches = list(
+                base_qs.filter(
+                    Q(code__icontains=q) | Q(title__icontains=q) | Q(id__in=icm_backing_ids)
+                )
+            )
+            user_lvl = int(getattr(user, "level", 100) or 100)
+            raw_matches.sort(
+                key=lambda c: (
+                    0 if c.program == user.program else 1,
+                    abs(int(c.level or 100) - user_lvl),
+                    int(c.level or 100),
+                    c.semester,
+                    c.code,
+                )
+            )
+            matches = raw_matches[:30]
+        else:
             return Response({"results": [], "query": q})
 
-        matches = (
-            Course.objects.filter(is_published=True)
-            .filter(Q(code__icontains=q) | Q(title__icontains=q))
-            .order_by("level", "semester", "code")[:25]
-        )
-        enrolled_ids = {str(cid) for cid in _enrolled_course_ids(request.user)}
-        req_map = _request_status_map(request.user)
+        enrolled_ids = {str(cid) for cid in _enrolled_course_ids(user)}
+        hidden_ids = {str(cid) for cid in _hidden_course_ids(user)}
+        default_ids = {str(cid) for cid in _default_course_ids_for_user(user)}
+        req_map = _request_status_map(user)
+
         payload = CourseListSerializer(matches, many=True).data
         for item in payload:
             cid = str(item["id"])
-            is_added = cid in enrolled_ids
+            is_same_program = (item.get("program") == user.program)
+            is_hidden = cid in hidden_ids
+            is_default = cid in default_ids
+            is_added = ((cid in enrolled_ids) or is_default) and not is_hidden
+            item["same_program"] = is_same_program
+            item["is_default"] = is_default
+            item["is_hidden"] = is_hidden
             item["is_added"] = is_added
-            item["request_status"] = "APPROVED" if is_added else req_map.get(cid)
-        return Response({"results": payload, "query": q})
+            item["instant_add"] = (is_same_program or is_hidden or bool(user.is_staff or user.is_superuser)) and not is_added
+            item["request_status"] = "APPROVED" if (cid in enrolled_ids) else req_map.get(cid)
+        return Response({"results": payload, "query": q, "browse_level": browse_level or None})
 
 
 class CourseEnrollmentView(APIView):
-    """Requires prior approval before enrolling; POST submits/checks a permission request."""
+    """Two-tier course management:
+    - Same-program courses (any level): instant add/unhide (cap 12 extras) so Allied Health &
+      Nursing students can match their own school's exact semester schedule with zero waiting.
+    - Cross-program courses: still require staff/admin approval via CourseEnrollmentRequest.
+    - DELETE removes an extra course OR hides a default course from the student's shelf.
+    """
 
     permission_classes = [IsAuthenticated]
 
@@ -971,6 +1148,28 @@ class CourseEnrollmentView(APIView):
         except Course.DoesNotExist:
             return Response({"error": "Course not found."}, status=status.HTTP_404_NOT_FOUND)
 
+        if getattr(request.user, "is_allied_health", False) and course.category == "N&MC Focus":
+            return Response({"error": "This course is reserved for N&MC tracks."}, status=status.HTTP_403_FORBIDDEN)
+
+        # 1. If the student simply hid this default/previously enrolled course, unhide instantly
+        deleted_hidden, _ = StudentHiddenCourse.objects.filter(user=request.user, course=course).delete()
+        if deleted_hidden:
+            return Response(
+                {
+                    "course_id": str(course.id),
+                    "code": course.code,
+                    "title": course.title,
+                    "is_added": True,
+                    "is_hidden": False,
+                    "instant": True,
+                    "same_program": (course.program == request.user.program),
+                    "request_status": CourseEnrollmentRequest.Status.APPROVED,
+                    "message": f"{course.code} restored to your courses.",
+                },
+                status=status.HTTP_200_OK,
+            )
+
+        # 2. Already enrolled
         if StudentCourseEnrollment.objects.filter(user=request.user, course=course).exists():
             return Response(
                 {
@@ -978,11 +1177,47 @@ class CourseEnrollmentView(APIView):
                     "code": course.code,
                     "title": course.title,
                     "is_added": True,
+                    "instant": True,
+                    "same_program": (course.program == request.user.program),
                     "request_status": CourseEnrollmentRequest.Status.APPROVED,
                 },
                 status=status.HTTP_200_OK,
             )
 
+        # 3. Same-program (any level) or staff -> INSTANT self-serve add!
+        same_program = (course.program == request.user.program)
+        if same_program or request.user.is_staff or request.user.is_superuser:
+            same_extra_count = StudentCourseEnrollment.objects.filter(
+                user=request.user,
+                course__program=request.user.program,
+            ).count()
+            if same_program and same_extra_count >= MAX_SAME_PROGRAM_EXTRAS and not (request.user.is_staff or request.user.is_superuser):
+                return Response(
+                    {"error": f"Shelf limit reached: remove an extra {request.user.program} course before adding more (max {MAX_SAME_PROGRAM_EXTRAS})."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+            StudentCourseEnrollment.objects.get_or_create(user=request.user, course=course)
+            # Clear/approve any stale request row for this same course
+            CourseEnrollmentRequest.objects.filter(user=request.user, course=course).update(
+                status=CourseEnrollmentRequest.Status.APPROVED,
+                reviewed_at=timezone.now(),
+            )
+            return Response(
+                {
+                    "course_id": str(course.id),
+                    "code": course.code,
+                    "title": course.title,
+                    "is_added": True,
+                    "instant": True,
+                    "same_program": same_program,
+                    "request_status": CourseEnrollmentRequest.Status.APPROVED,
+                    "message": f"{course.code} added instantly to your {request.user.program} course list.",
+                },
+                status=status.HTTP_200_OK,
+            )
+
+        # 4. Cross-program -> keep admin approval permission request
         existing_req = CourseEnrollmentRequest.objects.filter(user=request.user, course=course).first()
         if existing_req:
             if existing_req.status == CourseEnrollmentRequest.Status.APPROVED:
@@ -991,6 +1226,7 @@ class CourseEnrollmentView(APIView):
                     {
                         "course_id": str(course.id),
                         "is_added": True,
+                        "same_program": False,
                         "request_status": CourseEnrollmentRequest.Status.APPROVED,
                     },
                     status=status.HTTP_200_OK,
@@ -999,20 +1235,28 @@ class CourseEnrollmentView(APIView):
                 {
                     "course_id": str(course.id),
                     "is_added": False,
+                    "same_program": False,
                     "request_status": existing_req.status,
-                    "message": "Permission request already submitted for this course.",
+                    "message": "Permission request already submitted for this cross-program course.",
                 },
                 status=status.HTTP_200_OK,
             )
 
-        active_extra_count = StudentCourseEnrollment.objects.filter(user=request.user).count() + CourseEnrollmentRequest.objects.filter(
-            user=request.user,
-            status=CourseEnrollmentRequest.Status.PENDING,
-        ).count()
-        if active_extra_count >= MAX_EXTRA_COURSES_PER_STUDENT:
+        cross_active_count = (
+            StudentCourseEnrollment.objects.filter(user=request.user)
+            .exclude(course__program=request.user.program)
+            .count()
+            + CourseEnrollmentRequest.objects.filter(
+                user=request.user,
+                status=CourseEnrollmentRequest.Status.PENDING,
+            )
+            .exclude(course__program=request.user.program)
+            .count()
+        )
+        if cross_active_count >= MAX_EXTRA_COURSES_PER_STUDENT:
             return Response(
                 {
-                    "error": f"Limit reached: you can have at most {MAX_EXTRA_COURSES_PER_STUDENT} extra/pending course permissions."
+                    "error": f"Limit reached: you can have at most {MAX_EXTRA_COURSES_PER_STUDENT} cross-program course requests."
                 },
                 status=status.HTTP_400_BAD_REQUEST,
             )
@@ -1030,20 +1274,215 @@ class CourseEnrollmentView(APIView):
                 "code": course.code,
                 "title": course.title,
                 "is_added": False,
+                "instant": False,
+                "same_program": False,
                 "request_status": req_obj.status,
-                "message": "Permission requested. Await approval before the course is added.",
+                "message": "Cross-program course: permission requested. Await admin approval.",
             },
             status=status.HTTP_201_CREATED,
         )
 
     def delete(self, request, course_id):
-        StudentCourseEnrollment.objects.filter(user=request.user, course_id=course_id).delete()
+        try:
+            course = Course.objects.get(id=course_id)
+        except Course.DoesNotExist:
+            return Response({"error": "Course not found."}, status=status.HTTP_404_NOT_FOUND)
+
+        removed_enr, _ = StudentCourseEnrollment.objects.filter(user=request.user, course=course).delete()
         CourseEnrollmentRequest.objects.filter(
             user=request.user,
-            course_id=course_id,
+            course=course,
             status=CourseEnrollmentRequest.Status.PENDING,
         ).delete()
-        return Response({"course_id": str(course_id), "is_added": False}, status=status.HTTP_200_OK)
+
+        default_ids = _default_course_ids_for_user(request.user)
+        is_hidden = False
+        if course.id in default_ids:
+            StudentHiddenCourse.objects.get_or_create(user=request.user, course=course)
+            is_hidden = True
+            msg = f"{course.code} hidden from your list. Restore anytime under Hidden Courses."
+        elif removed_enr:
+            msg = f"{course.code} removed from your list."
+        else:
+            msg = f"{course.code} updated."
+
+        return Response(
+            {
+                "course_id": str(course.id),
+                "is_added": False,
+                "is_hidden": is_hidden,
+                "message": msg,
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+class SchoolCoursePresetView(APIView):
+    """Returns hidden courses for the current user AND crowdsourced course adjustments
+    from classmates sharing the same (institution, program, level)."""
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        user = request.user
+        hidden_qs = (
+            Course.objects.filter(id__in=_hidden_course_ids(user), is_published=True)
+            .annotate(
+                _question_count=Count(
+                    "questions",
+                    filter=Q(questions__review_status="APPROVED", questions__is_published=True),
+                    distinct=True,
+                )
+            )
+            .order_by("level", "semester", "code")
+        )
+        hidden_courses = list(CourseListSerializer(hidden_qs, many=True).data)
+
+        peers_qs, inst_label = _matching_school_peers(user)
+        peer_ids = list(peers_qs.values_list("id", flat=True))
+        if not peer_ids:
+            return Response({
+                "has_institution": bool(inst_label),
+                "institution_label": inst_label,
+                "customizing_peer_count": 0,
+                "suggested_adds": [],
+                "suggested_hides": [],
+                "hidden_courses": hidden_courses,
+            })
+
+        customizing_user_ids = set(
+            StudentCourseEnrollment.objects.filter(user_id__in=peer_ids, course__program=user.program)
+            .values_list("user_id", flat=True)
+        ) | set(
+            StudentHiddenCourse.objects.filter(user_id__in=peer_ids)
+            .values_list("user_id", flat=True)
+        )
+
+        my_enrolled = _enrolled_course_ids(user)
+        my_hidden = _hidden_course_ids(user)
+        my_defaults = _default_course_ids_for_user(user)
+
+        add_rows = (
+            StudentCourseEnrollment.objects.filter(user_id__in=peer_ids, course__program=user.program, course__is_published=True)
+            .values("course_id")
+            .annotate(cnt=Count("user_id", distinct=True))
+            .order_by("-cnt")[:10]
+        )
+        hide_rows = (
+            StudentHiddenCourse.objects.filter(user_id__in=peer_ids, course_id__in=my_defaults, course__is_published=True)
+            .values("course_id")
+            .annotate(cnt=Count("user_id", distinct=True))
+            .order_by("-cnt")[:10]
+        )
+
+        suggested_add_ids = [r["course_id"] for r in add_rows if r["course_id"] not in my_enrolled and r["course_id"] not in my_defaults]
+        add_cnt_map = {str(r["course_id"]): r["cnt"] for r in add_rows}
+        suggested_add_objs = (
+            Course.objects.filter(id__in=suggested_add_ids)
+            .annotate(
+                _question_count=Count(
+                    "questions",
+                    filter=Q(questions__review_status="APPROVED", questions__is_published=True),
+                    distinct=True,
+                )
+            )
+            .order_by("level", "semester", "code")
+        )
+        suggested_adds = []
+        for item in CourseListSerializer(suggested_add_objs, many=True).data:
+            item["peer_count"] = add_cnt_map.get(str(item["id"]), 0)
+            suggested_adds.append(item)
+
+        suggested_hide_ids = [r["course_id"] for r in hide_rows if r["course_id"] not in my_hidden]
+        hide_cnt_map = {str(r["course_id"]): r["cnt"] for r in hide_rows}
+        suggested_hide_objs = (
+            Course.objects.filter(id__in=suggested_hide_ids)
+            .annotate(
+                _question_count=Count(
+                    "questions",
+                    filter=Q(questions__review_status="APPROVED", questions__is_published=True),
+                    distinct=True,
+                )
+            )
+            .order_by("level", "semester", "code")
+        )
+        suggested_hides = []
+        for item in CourseListSerializer(suggested_hide_objs, many=True).data:
+            item["peer_count"] = hide_cnt_map.get(str(item["id"]), 0)
+            suggested_hides.append(item)
+
+        return Response({
+            "has_institution": bool(inst_label),
+            "institution_label": inst_label,
+            "customizing_peer_count": len(customizing_user_ids),
+            "suggested_adds": suggested_adds,
+            "suggested_hides": suggested_hides,
+            "hidden_courses": hidden_courses,
+        })
+
+
+class ApplySchoolCoursePresetView(APIView):
+    """One-click sync applying classmates' same-program course adds/hides for the student's school."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        user = request.user
+        peers_qs, inst_label = _matching_school_peers(user)
+        peer_ids = list(peers_qs.values_list("id", flat=True))
+        if not peer_ids:
+            return Response({"error": "No classmate preset available yet for your school."}, status=status.HTTP_400_BAD_REQUEST)
+
+        my_defaults = _default_course_ids_for_user(user)
+        existing_same = StudentCourseEnrollment.objects.filter(user=user, course__program=user.program).count()
+        room = max(0, MAX_SAME_PROGRAM_EXTRAS - existing_same)
+
+        added = 0
+        add_candidates = (
+            StudentCourseEnrollment.objects.filter(
+                user_id__in=peer_ids,
+                course__program=user.program,
+                course__is_published=True,
+            )
+            .values("course_id")
+            .annotate(cnt=Count("user_id", distinct=True))
+            .order_by("-cnt")
+        )
+        for row in add_candidates:
+            cid = row["course_id"]
+            if cid in my_defaults:
+                continue
+            StudentHiddenCourse.objects.filter(user=user, course_id=cid).delete()
+            if StudentCourseEnrollment.objects.filter(user=user, course_id=cid).exists():
+                continue
+            if room <= 0:
+                break
+            StudentCourseEnrollment.objects.create(user=user, course_id=cid)
+            room -= 1
+            added += 1
+
+        hidden = 0
+        hide_candidates = (
+            StudentHiddenCourse.objects.filter(
+                user_id__in=peer_ids,
+                course_id__in=my_defaults,
+                course__is_published=True,
+            )
+            .values("course_id")
+            .annotate(cnt=Count("user_id", distinct=True))
+            .order_by("-cnt")
+        )
+        for row in hide_candidates:
+            _, created = StudentHiddenCourse.objects.get_or_create(user=user, course_id=row["course_id"])
+            if created:
+                hidden += 1
+
+        return Response({
+            "institution_label": inst_label,
+            "added_count": added,
+            "hidden_count": hidden,
+            "message": f"Applied {inst_label} preset: +{added} course(s) added, {hidden} hidden.",
+        })
 
 
 class CourseEnrollmentRequestListView(APIView):

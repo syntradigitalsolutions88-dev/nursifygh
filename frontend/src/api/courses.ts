@@ -138,12 +138,30 @@ export async function getQuizQuestions(courseId: string): Promise<any[]> {
     return (course as any).questions ?? []
 }
 
-
 export type CoursePermissionStatus = "PENDING" | "APPROVED" | "REJECTED" | null
 
-export interface CatalogSearchCourse extends Course {
+export interface CourseWithMeta extends Course {
+    is_default?: boolean
+    is_extra?: boolean
+    is_hidden?: boolean
+    is_same_program?: boolean
+    peer_count?: number
+}
+
+export interface CatalogSearchCourse extends CourseWithMeta {
     is_added?: boolean
+    same_program?: boolean
+    instant_add?: boolean
     request_status?: CoursePermissionStatus
+}
+
+export interface SchoolCoursePreset {
+    has_institution: boolean
+    institution_label: string
+    customizing_peer_count: number
+    suggested_adds: CourseWithMeta[]
+    suggested_hides: CourseWithMeta[]
+    hidden_courses: CourseWithMeta[]
 }
 
 export async function searchCourses(q: string): Promise<CatalogSearchCourse[]> {
@@ -155,14 +173,46 @@ export async function searchCourses(q: string): Promise<CatalogSearchCourse[]> {
     return data.results ?? []
 }
 
+export async function browseMyProgramLevel(level: string): Promise<CatalogSearchCourse[]> {
+    const { data } = await api.get<{ results: CatalogSearchCourse[] }>(
+        `/academics/courses/search/?browse_level=${encodeURIComponent(level)}`,
+    )
+    return data.results ?? []
+}
+
 export async function requestCoursePermission(
     courseId: string,
     reason = "",
-): Promise<{ is_added: boolean; request_status: CoursePermissionStatus; message?: string }> {
+): Promise<{
+    is_added: boolean
+    is_hidden?: boolean
+    instant?: boolean
+    same_program?: boolean
+    request_status: CoursePermissionStatus
+    message?: string
+}> {
     const { data } = await api.post(`/academics/courses/${courseId}/enroll/`, { reason })
     return data
 }
 
-export async function removeCourseFromMyCourses(courseId: string): Promise<void> {
-    await api.delete(`/academics/courses/${courseId}/enroll/`)
+export async function removeCourseFromMyCourses(
+    courseId: string,
+): Promise<{ course_id: string; is_added: boolean; is_hidden?: boolean; message?: string }> {
+    const { data } = await api.delete(`/academics/courses/${courseId}/enroll/`)
+    return data
+}
+
+export async function getSchoolCoursePreset(): Promise<SchoolCoursePreset> {
+    const { data } = await api.get<SchoolCoursePreset>("/academics/school-course-preset/")
+    return data
+}
+
+export async function applySchoolCoursePreset(): Promise<{
+    institution_label: string
+    added_count: number
+    hidden_count: number
+    message: string
+}> {
+    const { data } = await api.post("/academics/school-course-preset/apply/")
+    return data
 }

@@ -2,7 +2,17 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
-import { getSmartQuizQuestions, listCourses, requestCoursePermission, searchCourses } from "../api/courses"
+import {
+  applySchoolCoursePreset,
+  browseMyProgramLevel,
+  getSchoolCoursePreset,
+  getSmartQuizQuestions,
+  listCourses,
+  removeCourseFromMyCourses,
+  requestCoursePermission,
+  searchCourses,
+  type CourseWithMeta,
+} from "../api/courses"
 import { listOfflinePacks, saveOfflineCoursePack } from "../utils/offlineExamPack"
 import { useAuth } from "../contexts/AuthContext"
 import AppShell from "../components/shell/AppShell"
@@ -17,6 +27,8 @@ export default function CoursesPage() {
   const [search, setSearch] = useState("")
   const [catalogQuery, setCatalogQuery] = useState("")
   const [requestNotice, setRequestNotice] = useState<{ type: "ok" | "err"; text: string } | null>(null)
+  const [browseLevel, setBrowseLevel] = useState<string>("")
+  const [showHidden, setShowHidden] = useState(false)
   const queryClient = useQueryClient()
 
   const { data: courses, isLoading, error } = useQuery({
@@ -25,24 +37,65 @@ export default function CoursesPage() {
     enabled: !!user,
   })
 
-  const { data: catalogResults = [], isFetching: isSearchingCatalog } = useQuery({
-    queryKey: ["course-catalog-search", catalogQuery.trim()],
-    queryFn: () => searchCourses(catalogQuery),
-    enabled: !!user && catalogQuery.trim().length >= 2,
+  const { data: schoolPreset } = useQuery({
+    queryKey: ["school-course-preset"],
+    queryFn: getSchoolCoursePreset,
+    enabled: !!user,
   })
 
+  const { data: catalogResults = [], isFetching: isSearchingCatalog } = useQuery({
+    queryKey: ["course-catalog-search", catalogQuery.trim(), browseLevel],
+    queryFn: () =>
+      catalogQuery.trim().length >= 2
+        ? searchCourses(catalogQuery)
+        : browseMyProgramLevel(browseLevel),
+    enabled: !!user && (catalogQuery.trim().length >= 2 || Boolean(browseLevel)),
+  })
+
+  const refreshCourseState = async () => {
+    await queryClient.invalidateQueries({ queryKey: ["courses"] })
+    await queryClient.invalidateQueries({ queryKey: ["course-catalog-search"] })
+    await queryClient.invalidateQueries({ queryKey: ["school-course-preset"] })
+  }
+
   const requestPermissionMutation = useMutation({
-    mutationFn: (courseId: string) => requestCoursePermission(courseId, "Student requested course permission"),
+    mutationFn: (courseId: string) => requestCoursePermission(courseId, "Student matched school curriculum"),
     onSuccess: async (data) => {
       setRequestNotice({
         type: "ok",
-        text: data?.message || "Permission request sent. Waiting for admin approval.",
+        text: data?.message || (data?.is_added ? "Course added to your list." : "Permission request sent for cross-program course."),
       })
-      await queryClient.invalidateQueries({ queryKey: ["courses"] })
-      await queryClient.invalidateQueries({ queryKey: ["course-catalog-search"] })
+      await refreshCourseState()
     },
     onError: (err: any) => {
-      const msg = err?.response?.data?.error || "Could not submit permission request."
+      const msg = err?.response?.data?.error || "Could not update course."
+      setRequestNotice({ type: "err", text: msg })
+    },
+  })
+
+  const removeOrHideMutation = useMutation({
+    mutationFn: (courseId: string) => removeCourseFromMyCourses(courseId),
+    onSuccess: async (data) => {
+      setRequestNotice({
+        type: "ok",
+        text: data?.message || "Course list updated.",
+      })
+      await refreshCourseState()
+    },
+    onError: (err: any) => {
+      const msg = err?.response?.data?.error || "Could not remove course."
+      setRequestNotice({ type: "err", text: msg })
+    },
+  })
+
+  const applyPresetMutation = useMutation({
+    mutationFn: () => applySchoolCoursePreset(),
+    onSuccess: async (data) => {
+      setRequestNotice({ type: "ok", text: data.message })
+      await refreshCourseState()
+    },
+    onError: (err: any) => {
+      const msg = err?.response?.data?.error || "Could not apply school preset."
       setRequestNotice({ type: "err", text: msg })
     },
   })
@@ -141,22 +194,79 @@ export default function CoursesPage() {
 
         {!isLoading && !isAlliedHealth && <NmcFocusHub courses={courses ?? []} />}
 
-                            <div className="rounded-2xl border-2 border-brand-200 bg-gradient-to-br from-brand-50/80 via-white to-amber-50/40 p-4 sm:p-5 shadow-xs space-y-3">
+                                      <div className="rounded-2xl border-2 border-brand-200 bg-gradient-to-br from-brand-50/80 via-white to-teal-50/40 p-4 sm:p-5 shadow-xs space-y-3.5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-brand-700 px-2.5 py-0.5 text-[11px] font-bold text-white">
-                  <span>Course Finder &amp; Access Request</span>
+                  <span>Customize My Courses</span>
                 </div>
                 <h2 className="mt-1.5 text-base font-extrabold text-on-surface">
-                  Don&apos;t see your course in {user.level_display}? Search &amp; request permission
+                  Different course list at your school? Adjust {user.level_display} in seconds
                 </h2>
                 <p className="text-xs text-on-surface-muted">
-                  Type at least 2 characters of a course code or title to search across courses. Extra courses require admin approval before they are added.
+                  Add any <strong>{user.program}</strong> course from another level <strong>instantly</strong> (no waiting), or hide courses your school teaches next year. Only cross-program courses need approval.
                 </p>
               </div>
-              <span className="self-start sm:self-center shrink-0 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-900">
-                Max 5 extra/pending requests
+              {schoolPreset && schoolPreset.hidden_courses.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setShowHidden((v) => !v)}
+                  className="self-start sm:self-center shrink-0 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:border-brand-500 hover:text-brand-700"
+                >
+                  {showHidden ? "Close" : "Hidden Courses"} ({schoolPreset.hidden_courses.length})
+                </button>
+              )}
+            </div>
+
+            {schoolPreset &&
+              schoolPreset.customizing_peer_count > 0 &&
+              (schoolPreset.suggested_adds.length > 0 || schoolPreset.suggested_hides.length > 0) && (
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-teal-300 bg-teal-50/90 p-3.5">
+                  <div className="min-w-0">
+                    <p className="text-xs font-extrabold text-teal-900">
+                      School Match: {schoolPreset.institution_label}
+                    </p>
+                    <p className="text-xs text-teal-800 mt-0.5">
+                      {schoolPreset.customizing_peer_count} classmate{schoolPreset.customizing_peer_count === 1 ? "" : "s"} in {user.program} {user.level_display} adjusted this list
+                      {schoolPreset.suggested_adds.length > 0 ? ` (+${schoolPreset.suggested_adds.length} added` : " ("}
+                      {schoolPreset.suggested_adds.length > 0 && schoolPreset.suggested_hides.length > 0 ? ", " : ""}
+                      {schoolPreset.suggested_hides.length > 0 ? `${schoolPreset.suggested_hides.length} hidden)` : ")"}.
+                    </p>
+                  </div>
+                  <Button
+                    size="sm"
+                    disabled={applyPresetMutation.isPending}
+                    onClick={() => applyPresetMutation.mutate()}
+                  >
+                    {applyPresetMutation.isPending ? "Applying..." : "Apply School List"}
+                  </Button>
+                </div>
+              )}
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-bold text-on-surface-muted mr-1">
+                Quick-add {user.program} courses from:
               </span>
+              {["100", "200", "300", "400"]
+                .filter((lvl) => lvl !== String(user.level))
+                .map((lvl) => (
+                  <button
+                    key={lvl}
+                    type="button"
+                    onClick={() => {
+                      setCatalogQuery("")
+                      setBrowseLevel((cur) => (cur === lvl ? "" : lvl))
+                      if (requestNotice) setRequestNotice(null)
+                    }}
+                    className={`rounded-full px-3 py-1 text-xs font-bold border transition ${
+                      browseLevel === lvl
+                        ? "bg-brand-700 text-white border-brand-700"
+                        : "bg-white text-on-surface border-border hover:border-brand-400"
+                    }`}
+                  >
+                    Level {lvl}
+                  </button>
+                ))}
             </div>
 
             <div className="flex flex-col sm:flex-row gap-2 max-w-xl">
@@ -164,16 +274,21 @@ export default function CoursesPage() {
                 type="text"
                 value={catalogQuery}
                 onChange={(e) => {
-                  setCatalogQuery(e.target.value)
+                  const val = e.target.value
+                  setCatalogQuery(val)
+                  if (val.trim().length > 0 && browseLevel) setBrowseLevel("")
                   if (requestNotice) setRequestNotice(null)
                 }}
-                placeholder="Type code or title (e.g., BIO, Epidemiology, Pharmacology)..."
+                placeholder="Search any code or title (e.g., Haematology, BIO, Med Term)..."
                 className="flex-1 rounded-xl border border-brand-300 bg-white px-3.5 py-2.5 text-sm font-medium text-on-surface focus:border-brand-600 focus:outline-none"
               />
-              {catalogQuery.trim().length > 0 && (
+              {(catalogQuery.trim().length > 0 || browseLevel) && (
                 <button
                   type="button"
-                  onClick={() => setCatalogQuery("")}
+                  onClick={() => {
+                    setCatalogQuery("")
+                    setBrowseLevel("")
+                  }}
                   className="rounded-xl border border-border bg-white px-3 py-2 text-xs font-bold text-on-surface-muted hover:text-on-surface"
                 >
                   Clear
@@ -193,39 +308,76 @@ export default function CoursesPage() {
               </div>
             )}
 
-            {catalogQuery.trim().length >= 2 && (
+            {showHidden && schoolPreset && schoolPreset.hidden_courses.length > 0 && (
+              <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2">
+                <p className="text-xs font-bold text-slate-700">Hidden default courses (restore anytime):</p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {schoolPreset.hidden_courses.map((hc) => (
+                    <div key={hc.id} className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2">
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-slate-800">{hc.code}</p>
+                        <p className="text-xs text-slate-600 truncate">{hc.title}</p>
+                      </div>
+                      <Button
+                        size="sm"
+                        disabled={requestPermissionMutation.isPending}
+                        onClick={() => requestPermissionMutation.mutate(String(hc.id))}
+                      >
+                        Restore
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {(catalogQuery.trim().length >= 2 || Boolean(browseLevel)) && (
               <div className="space-y-2 pt-1">
                 {isSearchingCatalog ? (
-                  <p className="text-xs font-medium text-on-surface-muted">Searching catalog...</p>
+                  <p className="text-xs font-medium text-on-surface-muted">Loading courses...</p>
                 ) : catalogResults.length === 0 ? (
                   <p className="text-xs text-on-surface-muted">
-                    No published courses matched &ldquo;{catalogQuery.trim()}&rdquo;.
+                    {browseLevel
+                      ? `No published ${user.program} Level ${browseLevel} courses found.`
+                      : `No published courses matched "${catalogQuery.trim()}".`}
                   </p>
                 ) : (
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     {catalogResults.map((item) => {
-                      const isAdded = allCourses.some((c) => String(c.id) === String(item.id)) || Boolean(item.is_added)
+                      const isAdded = Boolean(item.is_added) || allCourses.some((c) => String(c.id) === String(item.id))
+                      const isInstant = Boolean(item.instant_add || item.same_program || item.is_hidden)
                       return (
                         <div
                           key={item.id}
                           className="flex items-center justify-between gap-3 rounded-xl border border-border bg-white p-3.5 shadow-2xs"
                         >
                           <div className="min-w-0">
-                            <p className="text-xs font-extrabold text-brand-700">{item.code}</p>
-                            <p className="text-sm font-bold text-on-surface truncate">{item.title}</p>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <p className="text-xs font-extrabold text-brand-700">{item.code}</p>
+                              {item.same_program ? (
+                                <span className="rounded bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                                  Instant Add
+                                </span>
+                              ) : (
+                                <span className="rounded bg-slate-100 border border-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">
+                                  Cross-program
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-sm font-bold text-on-surface truncate mt-0.5">{item.title}</p>
                             <p className="text-[11px] text-on-surface-muted">
                               {item.program_display} · {item.level_display} · {item.question_count} Qs
                             </p>
                           </div>
-                          {isAdded || item.request_status === "APPROVED" ? (
+                          {isAdded ? (
                             <span className="shrink-0 rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-bold text-emerald-700">
-                              Permitted &amp; Added
+                              In Your List
                             </span>
                           ) : item.request_status === "PENDING" ? (
                             <span className="shrink-0 rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-bold text-amber-800">
-                              Pending Permission
+                              Pending
                             </span>
-                          ) : item.request_status === "REJECTED" ? (
+                          ) : item.request_status === "REJECTED" && !isInstant ? (
                             <span className="shrink-0 rounded-lg bg-red-50 border border-red-200 px-2.5 py-1 text-xs font-bold text-red-700">
                               Not Permitted
                             </span>
@@ -235,7 +387,7 @@ export default function CoursesPage() {
                               disabled={requestPermissionMutation.isPending}
                               onClick={() => requestPermissionMutation.mutate(String(item.id))}
                             >
-                              Request Permission
+                              {item.is_hidden ? "Restore" : isInstant ? "+ Add" : "Request"}
                             </Button>
                           )}
                         </div>
@@ -313,8 +465,10 @@ export default function CoursesPage() {
                       {group.courses.map((course) => (
                         <CourseCard
                           key={course.id}
-                          course={course}
+                          course={course as CourseWithMeta}
                           isAdmin={Boolean((user as { is_superuser?: boolean }).is_superuser)}
+                          onRemoveOrHide={(cid) => removeOrHideMutation.mutate(cid)}
+                          isRemoving={removeOrHideMutation.isPending}
                         />
                       ))}
                     </div>
@@ -351,7 +505,17 @@ function StatCard({
   )
 }
 
-function CourseCard({ course, isAdmin }: { course: Course; isAdmin?: boolean }) {
+function CourseCard({
+  course,
+  isAdmin,
+  onRemoveOrHide,
+  isRemoving,
+}: {
+  course: CourseWithMeta
+  isAdmin?: boolean
+  onRemoveOrHide?: (courseId: string) => void
+  isRemoving?: boolean
+}) {
   const [downloadingId, setDownloadingId] = useState<string | null>(null)
   const [savedIds, setSavedIds] = useState<Record<string, number>>(() => Object.fromEntries(listOfflinePacks().map((p) => [p.courseId, p.questionCount])))
 
@@ -362,12 +526,21 @@ function CourseCard({ course, isAdmin }: { course: Course; isAdmin?: boolean }) 
       : "border-dashed border-border bg-surface-subtle/50 cursor-default"
   }`
 
+  const isExtra = Boolean(course.is_extra)
+  const canAdjust = Boolean(onRemoveOrHide) && course.category !== "N&MC Focus"
+
   const inner = (
     <>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className={`text-xs font-bold tracking-wide ${hasContent ? "text-brand-600" : "text-on-surface-muted"}`}>
-          {course.code}
-        </span>
+      <div className="flex items-start justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className={`text-xs font-bold tracking-wide ${hasContent ? "text-brand-600" : "text-on-surface-muted"}`}>
+            {course.code}
+          </span>
+          {isExtra && (
+            <span className="inline-flex items-center rounded-full bg-teal-50 border border-teal-200 px-2 py-0.5 text-[10px] font-bold text-teal-800">
+              Added · {course.level_display}
+            </span>
+          )}
         {hasContent ? (
           <span className="inline-flex items-center rounded-full bg-brand-50 border border-brand-200 px-2.5 py-0.5 text-xs font-bold text-brand-700">
             {course.question_count} Questions
@@ -376,6 +549,22 @@ function CourseCard({ course, isAdmin }: { course: Course; isAdmin?: boolean }) 
           <span className="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-700">
             Soon
           </span>
+        )}
+        </div>
+        {canAdjust && (
+          <button
+            type="button"
+            disabled={isRemoving}
+            title={isExtra ? "Remove this added course" : "Hide if your school teaches this in another level"}
+            onClick={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              onRemoveOrHide?.(String(course.id))
+            }}
+            className="shrink-0 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-bold text-slate-500 hover:border-red-300 hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
+          >
+            {isExtra ? "Remove" : "Hide"}
+          </button>
         )}
       </div>
 
