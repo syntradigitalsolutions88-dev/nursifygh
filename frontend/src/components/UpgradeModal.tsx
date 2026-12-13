@@ -109,10 +109,10 @@ export default function UpgradeModal() {
                 <div className="bg-gradient-to-r from-slate-950 via-teal-950 to-emerald-950 px-5 py-4 sm:px-6 sm:py-5 text-white flex items-start justify-between gap-3">
                     <div>
                         <span className="inline-flex items-center rounded-full bg-amber-400/20 border border-amber-300/40 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-200">
-                            NursifyGH Pro • Instant MoMo &amp; Card Activation
+                            NursifyGH Pro • 13 Programmes (N&amp;MC · AHPC · MDC)
                         </span>
                         <h2 className="mt-1.5 text-lg sm:text-2xl font-black tracking-tight">
-                            Choose Your Study &amp; Assignment Pass
+                            One Pass for Nursing, Midwifery, Allied Health &amp; PA
                         </h2>
                         <p className="mt-0.5 text-xs sm:text-sm text-teal-100/90">
                             {reason ||
@@ -129,6 +129,22 @@ export default function UpgradeModal() {
                 </div>
 
                 <div className="p-4 sm:p-6 space-y-5">
+                    {/* 3-Track Quick Strip */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div className="rounded-xl border border-teal-200/80 bg-teal-50/60 px-3 py-2.5">
+                            <p className="text-[11px] font-extrabold uppercase tracking-wider text-teal-800">N&amp;MC · 6 Programmes</p>
+                            <p className="mt-0.5 text-xs font-semibold text-slate-800">RGN · RM · RPN · CHN · NAC · NAP</p>
+                        </div>
+                        <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/60 px-3 py-2.5">
+                            <p className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-800">AHPC · 6 Programmes</p>
+                            <p className="mt-0.5 text-xs font-semibold text-slate-800">HIM · DCE · HP · NUT · MLS · CMH</p>
+                        </div>
+                        <div className="rounded-xl border border-amber-200/80 bg-amber-50/60 px-3 py-2.5">
+                            <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">MDC · PA Track</p>
+                            <p className="mt-0.5 text-xs font-semibold text-slate-800">Physician Assistant (Levels 100–600)</p>
+                        </div>
+                    </div>
+
                     {/* 3 Tier Cards */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                         {PLAN_OPTIONS.map((plan) => {
@@ -149,7 +165,7 @@ export default function UpgradeModal() {
                                     <div className="space-y-2">
                                         <div className="flex items-center justify-between gap-1.5">
                                             <span
-                                                className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${
+                                                className={`rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide ${
                                                     plan.highlight
                                                         ? "bg-amber-400 text-slate-950"
                                                         : "bg-slate-100 text-slate-700"
@@ -167,18 +183,18 @@ export default function UpgradeModal() {
                                         </div>
 
                                         <div>
-                                            <p className="text-sm font-extrabold text-slate-900">{plan.shortName}</p>
+                                            <p className="text-base font-extrabold text-slate-900">{plan.shortName}</p>
                                             <div className="mt-1 flex items-baseline gap-1">
-                                                <span className="text-2xl font-black text-slate-950">
+                                                <span className="text-3xl font-black text-slate-950 tracking-tight">
                                                     GHS {plan.priceGhs}
                                                 </span>
-                                                <span className="text-xs font-semibold text-slate-500">
+                                                <span className="text-sm font-semibold text-slate-500">
                                                     / {plan.durationDays} days
                                                 </span>
                                             </div>
                                         </div>
 
-                                        <ul className="space-y-1.5 pt-1 text-xs text-slate-700">
+                                        <ul className="space-y-1.5 pt-1 text-xs sm:text-[13px] text-slate-700">
                                             {plan.perks.map((perk, idx) => (
                                                 <li key={idx} className="flex items-start gap-1.5">
                                                     <span className="text-emerald-600 font-black mt-0.5">✓</span>
@@ -189,7 +205,7 @@ export default function UpgradeModal() {
                                     </div>
 
                                     <div
-                                        className={`rounded-lg py-1.5 text-center text-xs font-extrabold ${
+                                        className={`rounded-lg py-2 text-center text-xs sm:text-sm font-extrabold ${
                                             selected
                                                 ? "bg-teal-700 text-white"
                                                 : "bg-slate-100 text-slate-700"
@@ -238,10 +254,10 @@ export default function UpgradeModal() {
                     {/* Bless-a-Friend Gift Code Box */}
                     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <div>
-                            <p className="text-xs font-extrabold text-slate-900">
+                            <p className="text-xs sm:text-sm font-extrabold text-slate-900">
                                 Have a &ldquo;Bless-a-Friend&rdquo; Gift Code?
                             </p>
-                            <p className="text-[11px] text-slate-600">
+                            <p className="text-xs text-slate-600">
                                 Enter a classmate&apos;s <span className="font-mono font-bold">BLESS-XXXXXX</span> code to unlock 7 free days.
                             </p>
                         </div>
