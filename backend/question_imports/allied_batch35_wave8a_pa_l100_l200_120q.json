@@ -1,0 +1,3146 @@
+{
+  "PA-112": [
+    {
+      "text": "In anatomical position, which directional term describes a structure located CLOSER to the midline of the body?",
+      "rationale": "Medial means closer to the median/midline plane, whereas lateral means further away from the midline.",
+      "choices": [
+        {
+          "text": "Medial",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lateral",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plantar",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which anatomical plane divides the body into ANTERIOR (ventral) and POSTERIOR (dorsal) portions?",
+      "rationale": "A coronal (frontal) plane runs vertically from side to side, separating front (anterior) from back (posterior).",
+      "choices": [
+        {
+          "text": "Sagittal plane",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coronal (frontal) plane",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Transverse plane",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Midsagittal plane only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which structure forms the primary anatomical landmark for locating the APEX of the heart on the anterior chest wall?",
+      "rationale": "The cardiac apex typically lies near the left fifth intercostal space around the midclavicular line in adults.",
+      "choices": [
+        {
+          "text": "Right 2nd sternal border",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Left 5th intercostal space near the midclavicular line",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Umbilicus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Suprasternal notch alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which nerve innervates the DIAPHRAGM and arises primarily from cervical spinal roots C3–C5 ('C3, 4, 5 keeps the diaphragm alive')?",
+      "rationale": "The phrenic nerve originates from C3–C5 nerve roots and supplies motor innervation to the diaphragm.",
+      "choices": [
+        {
+          "text": "Sciatic nerve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Femoral nerve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phrenic nerve (C3–C5)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ulnar nerve",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In clinical surface anatomy of the upper limb, what is the 'anatomical snuffbox' bounded by?",
+      "rationale": "The anatomical snuffbox on the dorsolateral radial wrist/hand is bordered medially by extensor pollicis longus and laterally by abductor pollicis longus and extensor pollicis brevis tendons—overlying the scaphoid bone and radial artery.",
+      "choices": [
+        {
+          "text": "Tendons of EPL medially and APL/EPB laterally, overlying the scaphoid",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Achilles tendon and calcaneus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inguinal ligament and sartorius",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clavicle and first rib",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which anatomical quadrant of the abdomen contains the LIVER (mostly) and GALLBLADDER?",
+      "rationale": "The right upper quadrant (RUQ) houses most of the liver and the gallbladder.",
+      "choices": [
+        {
+          "text": "Left lower quadrant (LLQ)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Right upper quadrant (RUQ)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Left upper quadrant (LUQ) only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Suprapubic region only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bones articulate at the KNEE joint's primary weight-bearing tibiofemoral articulation?",
+      "rationale": "The distal femur articulates with the proximal tibia (with the patella anteriorly at the patellofemoral articulation).",
+      "choices": [
+        {
+          "text": "Humerus and radius",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clavicle and scapula",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distal femur and proximal tibia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Talus and calcaneus only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which serous membrane layer directly covers the surface of an internal organ such as the heart or lung?",
+      "rationale": "The visceral layer clings directly to the organ surface, while the parietal layer lines the cavity wall.",
+      "choices": [
+        {
+          "text": "Visceral layer",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Parietal layer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Periosteum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Epidermis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the posterior abdominal wall, which structure lies retroperitoneally?",
+      "rationale": "The kidneys, suprarenal glands, abdominal aorta/IVC, ureters, and most of the duodenum and pancreas are retroperitoneal.",
+      "choices": [
+        {
+          "text": "Transverse colon mesentery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kidneys and abdominal aorta",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Spleen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sigmoid colon loop",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is knowing exact anatomical relationships around the 'femoral triangle' important during clinical procedures?",
+      "rationale": "From lateral to medial ('NAVL' in the sheath/triangle context: femoral nerve lateral to the sheath, then femoral artery, femoral vein, empty space/lymphatics), accurate orientation prevents accidental arterial/nerve injury or misplacement.",
+      "choices": [
+        {
+          "text": "Femoral nerve lies lateral to the femoral artery and vein, guiding safe access and avoiding injury",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "No major vessels or nerves exist in the groin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Femoral vein is part of the cranial cavity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anatomy never varies clinically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-113": [
+    {
+      "text": "What is 'homeostasis' in human physiology?",
+      "rationale": "Homeostasis is the dynamic maintenance of relatively stable internal physiological conditions (such as temperature, pH, osmolarity, and blood glucose) despite external or metabolic changes.",
+      "choices": [
+        {
+          "text": "Dynamic regulation keeping internal physiological variables within healthy ranges",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping body temperature permanently at 20°C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stopping all cellular reactions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating negative feedback",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a typical 'negative feedback' loop respond when blood glucose rises after a carbohydrate meal?",
+      "rationale": "Rising blood glucose stimulates insulin release, promoting cellular glucose uptake/storage so blood glucose falls back toward baseline—opposing/dampening the initial rise.",
+      "choices": [
+        {
+          "text": "It pushes blood glucose even higher indefinitely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It acts to lower elevated blood glucose back toward baseline",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It stops kidney filtration completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It requires zero receptors or effectors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'osmosis' across a semipermeable cell membrane?",
+      "rationale": "Osmosis is net movement of water molecules across a selectively permeable membrane from a region of lower solute concentration (higher water potential) to higher solute concentration.",
+      "choices": [
+        {
+          "text": "Active pumping of glucose against gradient using ATP",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Net movement of water across a semipermeable membrane toward higher solute concentration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Movement of large proteins through intact lipid bilayers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Freezing of intracellular fluid",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ion is typically the predominant cation in EXTRACELLULAR fluid (ECF), while potassium (K+) is predominantly INTRACELLULAR?",
+      "rationale": "Sodium (Na+) is the primary extracellular cation, whereas potassium (K+) is concentrated inside cells—maintained actively by the Na+/K+-ATPase pump.",
+      "choices": [
+        {
+          "text": "Calcium (Ca2+)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Magnesium (Mg2+)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sodium (Na+)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bicarbonate (HCO3-)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the cardiac cycle, what occurs during ventricular SYSTOLE?",
+      "rationale": "Ventricular contraction raises intraventricular pressure above atrial pressure (closing AV valves -> S1) and above aortic/pulmonary pressure (opening semilunar valves to eject blood).",
+      "choices": [
+        {
+          "text": "Ventricles contract and eject blood into the aorta and pulmonary trunk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Atria contract while ventricles remain completely empty",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All four heart valves stay closed for 10 seconds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blood flows backward from aorta into left atrium",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What primarily drives gas exchange (oxygen diffusion into blood and carbon dioxide diffusion into alveoli) across the alveolar-capillary membrane?",
+      "rationale": "Passive diffusion down partial pressure gradients across a thin, large-surface-area alveolar-capillary barrier.",
+      "choices": [
+        {
+          "text": "Active ATP pumps on every red cell",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Partial pressure gradients across a thin, high-surface-area membrane",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sound waves in the trachea",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High stomach acid",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Cardiac Output (CO)' equal to in cardiovascular physiology?",
+      "rationale": "CO = Heart Rate (HR, beats/min) × Stroke Volume (SV, mL/beat).",
+      "choices": [
+        {
+          "text": "Heart Rate × Stroke Volume",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Systolic BP + Diastolic BP",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Respiratory Rate × Tidal Volume",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Haemoglobin × Hematocrit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which structure in the heart normally acts as the primary physiological 'pacemaker' due to its fastest spontaneous depolarization rate?",
+      "rationale": "The sinoatrial (SA) node in the right atrium normally sets the sinus rhythm because it depolarizes fastest.",
+      "choices": [
+        {
+          "text": "Purkinje fibres in the septum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sinoatrial (SA) node",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mitral valve chordae",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coronary sinus",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the autonomic nervous system typically influence heart rate via the SA node?",
+      "rationale": "Parasympathetic input (via the vagus nerve / acetylcholine) slows heart rate, whereas sympathetic input (via norepinephrine/beta-1 receptors) increases heart rate and contractility.",
+      "choices": [
+        {
+          "text": "Parasympathetic slows HR; sympathetic increases HR",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both branches always speed HR to 220 bpm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neither branch innervates the heart",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sympathetic input stops all impulses permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'tidal volume' represent in respiratory physiology?",
+      "rationale": "Tidal volume is the volume of air moved into or out of the lungs during a single normal quiet breath.",
+      "choices": [
+        {
+          "text": "Air moved in or out during one normal quiet breath",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Air left in lungs after maximal forced expiration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total blood volume in the body",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Air trapped in a closed bottle",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-114": [
+    {
+      "text": "Why is hand hygiene (alcohol-based hand rub when hands aren't visibly soiled, or soap and water) the single most important routine barrier against healthcare-associated infections?",
+      "rationale": "Hands frequently transfer microorganisms between patients, surfaces, and care procedures—consistent hand hygiene breaks that transmission chain cleanly.",
+      "choices": [
+        {
+          "text": "Hands commonly transmit pathogens between patients and surfaces; hygiene breaks transmission",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Soap and water replace sterile surgical gloves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hand hygiene is only needed once a month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Microbes never survive on skin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When positioning a patient in FOWLER'S position (semi-upright/upright sitting angle), what clinical benefit is commonly supported?",
+      "rationale": "Fowler's/semi-Fowler's positioning aids lung expansion/breathing comfort and reduces aspiration risk during feeding/oral intake compared with lying flat.",
+      "choices": [
+        {
+          "text": "Supporting breathing comfort/lung expansion and reducing aspiration risk during intake",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing the head lower than the feet during meals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating need for vital sign checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Causing instant bone healing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which sequence reflects safe sharps handling after using a needle or lancet?",
+      "rationale": "Dispose immediately at point of use into a puncture-resistant sharps container without recapping two-handed, bending, or overfilling.",
+      "choices": [
+        {
+          "text": "Recap two-handed with both palms and carry across the room",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Place immediately into a puncture-resistant sharps container without risky recapping",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leave loose needles on bedside trays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flush sharps down ward sinks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should pressure-injury prevention (turning/repositioning, skin inspection, pressure relief, moisture/nutrition support) start early in immobile patients?",
+      "rationale": "Sustained pressure, shear, friction, and moisture rapidly compromise skin/tissue perfusion over bony prominences—prevention is far easier than healing deep ulcers.",
+      "choices": [
+        {
+          "text": "Relieving pressure/shear and checking skin early prevents tissue breakdown over bony areas",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Immobile patients never develop skin breakdown",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rubbing reddened skin vigorously cures pressure injury",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Turning only matters after 6 months",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When measuring a patient's radial pulse, what should you assess beyond just rate (beats per minute)?",
+      "rationale": "Assess rate, rhythm (regular vs irregular), and volume/strength (full/bounding vs weak/thready), and compare with clinical presentation.",
+      "choices": [
+        {
+          "text": "Only the last digit of the count",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rate, rhythm, and strength/volume",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blood glucose level",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pupil colour",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common cause of an artificially HIGH blood pressure reading when using a manual cuff?",
+      "rationale": "Using a cuff that is too narrow/small for the arm, holding the arm below heart level, or measuring right after exertion/caffeine/anxiety can falsely elevate readings.",
+      "choices": [
+        {
+          "text": "Cuff too small for the arm or arm unsupported below heart level",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using a cuff that is way too huge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Resting quietly for 5 minutes beforehand",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deflating the cuff at 50 mmHg/sec",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'intake and output (I&O)' monitoring important in acutely ill, dehydrated, or renal/cardiac patients?",
+      "rationale": "Comparing fluid intake against urine and other losses helps evaluate hydration, fluid balance, and renal perfusion.",
+      "choices": [
+        {
+          "text": "Evaluating fluid balance, hydration status, and urine output trends",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Counting how many visitors enter the room",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing blood pressure checks completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "I&O never applies on medical wards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should you do if you notice a patient's respiratory rate rising markedly with new shortness of breath or low oxygen saturation?",
+      "rationale": "Assess airway/breathing/circulation promptly, sit the patient upright if safe/tolerated, apply supplemental oxygen if ordered/indicated, and alert the clinician/team immediately.",
+      "choices": [
+        {
+          "text": "Assess ABCs promptly, position appropriately, support oxygenation per protocol, and escalate immediately",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Walk away and check again tomorrow afternoon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lie the patient flat with heavy blankets over the face",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore breathing changes until discharge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'dignity and privacy' important during basic bedside care such as bathing, toileting, or physical exams?",
+      "rationale": "Screening/draping properly, explaining steps respectfully, and avoiding unnecessary exposure protect patient comfort, trust, and human rights.",
+      "choices": [
+        {
+          "text": "Respecting privacy, draping, and clear explanations protects trust, comfort, and dignity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving doors wide open during intimate care is standard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Privacy never matters in public wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dignity only applies to paying guests",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'safe body mechanics' (bending knees/hips, keeping load close, avoiding twisting while lifting) vital for health workers?",
+      "rationale": "Proper ergonomics and team assistance reduce lumbar spine strain and musculoskeletal injury during patient transfers or lifting.",
+      "choices": [
+        {
+          "text": "Protecting staff backs and joints from lifting and twisting injuries",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Twisting the spine while holding a heavy patient strengthens discs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lifting with straight knees and rounded back prevents injury",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ergonomics only matters for desk typists",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-115": [
+    {
+      "text": "In healthcare ethics, what does 'beneficence' require of a clinician or physician assistant?",
+      "rationale": "Beneficence requires acting in the patient's best medical/health interest and taking positive steps to promote wellbeing.",
+      "choices": [
+        {
+          "text": "Acting in the patient's best interest to promote health and wellbeing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Deliberately harming patients for convenience",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient preferences completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing private records publicly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'non-maleficence' ('first, do no harm') emphasize in clinical decision-making?",
+      "rationale": "Weighing potential risks, side effects, and burdens against expected benefits so interventions do not cause avoidable harm.",
+      "choices": [
+        {
+          "text": "Avoiding avoidable harm and weighing risks/burdens against potential benefits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Performing risky procedures without indication",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring drug side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Practising without supervision when unsure",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the core elements required for valid 'informed consent' from a competent adult patient?",
+      "rationale": "Adequate disclosure of nature, purpose, material risks/benefits, and alternatives; comprehension/capacity; and voluntary agreement free of coercion.",
+      "choices": [
+        {
+          "text": "Clear disclosure of risks/benefits/alternatives, understanding/capacity, and voluntary choice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A signature forced under threat without explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Consent given by a toddler for major surgery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding all possible complications",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'patient autonomy' mean in clinical ethics?",
+      "rationale": "Respecting a capacitated patient's right to make informed decisions about their own body and care—including the right to ask questions or refuse treatment.",
+      "choices": [
+        {
+          "text": "Respecting a capacitated patient's right to make informed choices about their care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing treatment against a capacitated adult's refusal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deciding everything secretly without telling the patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating patients like children permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When can 'confidentiality' legitimately be overridden or breached in clinical and public health practice?",
+      "rationale": "When required or permitted by law/regulation (such as statutory notifiable disease reporting, court orders, or serious imminent risk of harm to self or others), following legal/institutional protocols.",
+      "choices": [
+        {
+          "text": "When legally mandated or necessary to prevent serious imminent harm per protocol",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Whenever a neighbour or friend asks out of curiosity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "For entertaining stories on social media",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality has zero legal or ethical weight",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In medical law and ethics, what is 'negligence' generally characterized by?",
+      "rationale": "Duty of care owed to the patient, breach of the expected standard of care, resulting harm/damages, and causation linking the breach to the harm.",
+      "choices": [
+        {
+          "text": "Duty of care, breach of standard of care, causation, and resulting harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every bad outcome regardless of care quality",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Following standard clinical guidelines carefully",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Asking a senior colleague for advice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'justice' in healthcare ethics emphasize?",
+      "rationale": "Fair, equitable distribution of healthcare resources, access, and burdens without unjust discrimination based on status, background, or ability to pay.",
+      "choices": [
+        {
+          "text": "Fair, equitable care and resource distribution without unjust discrimination",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving care only to favourite friends",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Denying emergency triage based on appearance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Justice has no link to equity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is recognizing your own 'limits of competence' vital for a Physician Assistant student or practitioner?",
+      "rationale": "Seeking timely supervision or referral when a presentation or procedure exceeds your training or scope protects patients from preventable error.",
+      "choices": [
+        {
+          "text": "Seeking timely supervision or referral protects patients from errors beyond training",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Admitting uncertainty is a sign of weakness to hide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Students should perform unfamiliar invasive procedures alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scope limits never apply in clinics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does honest communication after an unexpected clinical error or adverse event support ethical practice?",
+      "rationale": "Prompt reporting, transparent communication per institutional policy, supporting the patient, and conducting system review uphold integrity and safety.",
+      "choices": [
+        {
+          "text": "Prompt reporting, honest communication per policy, and learning from system gaps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Falsifying charts or destroying evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming a junior intern unfairly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding mistakes forever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is understanding the 'history of medicine and healthcare delivery' useful for modern practitioners?",
+      "rationale": "It shows how clinical standards, ethics, public health, and professions evolved—helping practitioners appreciate current safeguards and adapt thoughtfully.",
+      "choices": [
+        {
+          "text": "Contextualizing how medical standards, ethics, and health systems evolved",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing modern evidence with 16th-century bloodletting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "History has zero relevance to clinical judgment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Modern guidelines never change",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-116": [
+    {
+      "text": "In medical sociology, what are 'social determinants of health (SDOH)'?",
+      "rationale": "Non-medical social, economic, and environmental conditions—such as income, education, housing, water/sanitation, transport, food access, and working conditions—that strongly shape health outcomes.",
+      "choices": [
+        {
+          "text": "Social, economic, and environmental conditions shaping health and illness risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Genetic mutations alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital paint colours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stethoscope tubing length",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'illness behaviour' in medical sociology?",
+      "rationale": "How individuals perceive, interpret, evaluate, and act upon physical symptoms—including whether, when, and where they seek care or self-treat.",
+      "choices": [
+        {
+          "text": "How people notice, interpret, and respond to symptoms and care-seeking",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Microscopic bacterial cell division",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Atmospheric pressure changes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A blood bank refrigeration log",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can 'stigma' affect patients with conditions such as mental illness, HIV, epilepsy, or tuberculosis?",
+      "rationale": "Stigma can cause shame, fear of discrimination, delayed care-seeking, hiding symptoms, or poor treatment adherence.",
+      "choices": [
+        {
+          "text": "It can delay care-seeking, cause secrecy/isolation, and impair adherence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stigma always speeds up early clinic visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social attitudes never affect illness experience",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stigma only exists in fiction",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key difference between 'disease' and 'illness' in medical sociology?",
+      "rationale": "Disease generally refers to an objective pathological/biological abnormality or diagnosis, whereas illness refers to the person's subjective lived experience, meaning, and impact of feeling unwell.",
+      "choices": [
+        {
+          "text": "Disease is biological/pathological dysfunction; illness is the lived human experience of being unwell",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They mean the exact same thing in every context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Illness only exists on lab slides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disease never involves physical tissue",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do 'health beliefs, traditional healers, and pluralistic care-seeking' matter when taking a history in Ghana?",
+      "rationale": "Patients often consult herbalists, spiritual/faith leaders, pharmacies, and clinics—asking non-judgmentally helps understand full remedies used and avoid unsafe combinations or delays.",
+      "choices": [
+        {
+          "text": "Patients may use multiple remedies/providers; non-judgmental inquiry clarifies risks and care paths",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patients in Ghana never use herbal or over-the-counter remedies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Judging patients forces honest disclosure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Care-seeking never involves family or cost",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'sick role' concept described by Talcott Parsons?",
+      "rationale": "A sociological framework describing expectations and norms around being sick—such as temporary exemption from usual roles paired with seeking appropriate help and working toward recovery.",
+      "choices": [
+        {
+          "text": "Social expectations around being ill, seeking care, and recovering",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A surgical instrument tray",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A hospital payroll grade",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A laboratory centrifuge speed",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can 'transport cost, distance, and clinic wait times' act as barriers to care?",
+      "rationale": "Even when care is clinically needed, high fares, long travel, lost wages, or long queues can delay follow-ups, antenatal visits, or chronic refills.",
+      "choices": [
+        {
+          "text": "Travel cost, distance, lost work time, and queues can delay timely care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cost and distance never affect clinic attendance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rural patients always live inside hospital compounds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Appointment timing never matters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'health literacy' affect how patients follow discharge or medication instructions?",
+      "rationale": "If instructions assume unfamiliar medical terms or complex schedules without plain checking, patients may misunderstand doses, warning signs, or follow-up dates.",
+      "choices": [
+        {
+          "text": "Misunderstood instructions can cause dosing errors or missed warning signs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Health literacy has zero effect on adherence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language confuses literate patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Teach-back is always harmful",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can 'family and household structure' influence a patient's recovery and self-care?",
+      "rationale": "Family members often prepare meals, accompany patients, manage funds, or remind about medications—or conversely face caregiver strain or conflicting advice.",
+      "choices": [
+        {
+          "text": "Family can support care, meals, and adherence or experience caregiver strain",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patients live in total isolation from family",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Household roles never affect chronic care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Caregiver stress never exists",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'cultural humility' valuable in clinical encounters?",
+      "rationale": "Approaching patients with lifelong openness, self-reflection, and respect for their lived culture rather than assuming stereotypes builds stronger rapport and safer care.",
+      "choices": [
+        {
+          "text": "Ongoing openness, self-reflection, and respect builds trust without stereotyping",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming stereotypes about every patient is always accurate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Culture never shapes health communication",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Humility means ignoring clinical safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-122": [
+    {
+      "text": "In intermediary metabolism, which pathway breaks down glucose in the cytosol to pyruvate, yielding a small net gain of ATP and NADH?",
+      "rationale": "Glycolysis converts one 6-carbon glucose molecule into two 3-carbon pyruvate molecules in the cytosol, generating net ATP and NADH.",
+      "choices": [
+        {
+          "text": "Glycolysis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Beta-oxidation of fatty acids in peroxisomes only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urea synthesis in kidneys only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DNA replication",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Where does the 'citric acid cycle' (Krebs cycle) take place in eukaryotic cells?",
+      "rationale": "The citric acid cycle operates in the mitochondrial matrix, oxidizing acetyl-CoA groups to CO2 while generating NADH, FADH2, and GTP/ATP.",
+      "choices": [
+        {
+          "text": "Mitochondrial matrix",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Smooth endoplasmic reticulum lumen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cell nucleus nucleolus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plasma membrane outer surface",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary physiological role of the 'urea cycle' in humans?",
+      "rationale": "Converting toxic ammonia (NH3/NH4+) into less toxic, water-soluble urea primarily in the liver for excretion by the kidneys.",
+      "choices": [
+        {
+          "text": "Detoxifying ammonia into urea for excretion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Synthesizing table salt from chlorine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Breaking down oxygen into nitrogen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Storing glycogen in fingernails",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hormone primarily lowers elevated blood glucose after feeding by promoting glucose uptake and glycogen/lipid storage?",
+      "rationale": "Insulin (secreted by pancreatic beta cells) lowers blood glucose by promoting cellular glucose uptake (e.g., via GLUT4 in muscle/adipose) and anabolic storage.",
+      "choices": [
+        {
+          "text": "Insulin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Glucagon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Epinephrine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cortisol",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are 'ketone bodies' (acetoacetate, beta-hydroxybutyrate, acetone) primarily formed from during prolonged fasting or uncontrolled diabetes?",
+      "rationale": "Excessive acetyl-CoA from fatty acid oxidation—when oxaloacetate/carbohydrate availability is low—is diverted in the liver toward ketone body synthesis.",
+      "choices": [
+        {
+          "text": "Acetyl-CoA from fatty acid breakdown when carbohydrate/oxaloacetate availability is low",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pure cellulose fibre",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calcium carbonate crystals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Atmospheric carbon monoxide",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does an 'enzyme' do to the activation energy of a biochemical reaction?",
+      "rationale": "Enzymes lower activation energy to speed up reaction rates without being consumed—without altering the thermodynamic equilibrium position of the reaction.",
+      "choices": [
+        {
+          "text": "Lowers activation energy to accelerate the reaction without being consumed",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Raises activation energy so reactions stop forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changes equilibrium into perpetual energy creation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enzymes are permanently destroyed every single reaction",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'gluconeogenesis'?",
+      "rationale": "Synthesis of new glucose from non-carbohydrate precursors (such as lactate, glycerol, and glucogenic amino acids), occurring mainly in the liver (and to a lesser extent kidney cortex) during fasting.",
+      "choices": [
+        {
+          "text": "Synthesizing glucose from non-carbohydrate precursors like lactate, glycerol, or amino acids",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Breaking down glycogen into glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converting glucose into carbon dioxide and water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Storing fat inside red blood cells",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cofactor/vitamin is required by pyruvate dehydrogenase, alpha-ketoglutarate dehydrogenase, and transketolase?",
+      "rationale": "Thiamine pyrophosphate (TPP, derived from Vitamin B1 / thiamine) is a key coenzyme for decarboxylation and transketolase reactions.",
+      "choices": [
+        {
+          "text": "Thiamine (Vitamin B1, as TPP)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin K",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin D",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sodium chloride",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In acid-base biochemistry, what is the primary extracellular blood buffer system?",
+      "rationale": "The bicarbonate–carbonic acid buffer system (HCO3- / H2CO3 / CO2), working closely with respiratory CO2 control and renal HCO3- / H+ handling.",
+      "choices": [
+        {
+          "text": "Bicarbonate–carbonic acid buffer system (HCO3- / H2CO3)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pure hydrochloric acid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sodium hydroxide solution",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calcium oxalate crystals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'beta-oxidation' of fatty acids accomplish?",
+      "rationale": "Sequential two-carbon cleavage of fatty acyl-CoA chains in mitochondria, yielding acetyl-CoA, NADH, and FADH2.",
+      "choices": [
+        {
+          "text": "Sequential two-carbon breakdown of fatty acids producing acetyl-CoA, NADH, and FADH2",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Synthesizing DNA strands",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Filtering urine in Bowman's capsule",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Digestion of starch in the mouth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-123": [
+    {
+      "text": "Which cranial nerve carries primary parasympathetics to thoracic and most abdominal viscera?",
+      "rationale": "The vagus nerve (CN X) provides widespread parasympathetic innervation throughout the thorax and abdomen down to the splenic flexure of the colon.",
+      "choices": [
+        {
+          "text": "Vagus nerve (CN X)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Optic nerve (CN II)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Olfactory nerve (CN I)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trochlear nerve (CN IV)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Where does the 'trachea' typically bifurcate into left and right main bronchi in adults?",
+      "rationale": "At the carina around the level of the sternal angle (angle of Louis) / T4–T5 vertebral level.",
+      "choices": [
+        {
+          "text": "Around the sternal angle / T4–T5 level (at the carina)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "At the level of the lumbar L3 vertebra",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inside the right atrium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At the hyoid bone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is the 'right main bronchus' more vertical, wider, and shorter than the left main bronchus clinically?",
+      "rationale": "Aspirated foreign bodies or secretions travel more readily down the wider, more vertical right main bronchus (and often toward the right lower lobe).",
+      "choices": [
+        {
+          "text": "Aspirated material more commonly enters the wider, more vertical right main bronchus",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The left bronchus is twice as wide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Air never enters the right lung",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bronchi are made of bone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which structure separates the 'thoracic cavity' from the 'abdominal cavity'?",
+      "rationale": "The musculotendinous diaphragm separates the thoracic cavity above from the abdominal cavity below.",
+      "choices": [
+        {
+          "text": "Diaphragm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inguinal canal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Obturator foramen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carotid sheath",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which spinal nerve roots form the 'brachial plexus' supplying upper limb motor and sensory pathways?",
+      "rationale": "Ventral rami of C5–T1 form the brachial plexus.",
+      "choices": [
+        {
+          "text": "C5–T1",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "L1–L4 only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "S2–S4 only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "T6–T10 only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the 'circle of Willis' at the base of the brain, which arteries anastomose to help maintain collateral cerebral perfusion?",
+      "rationale": "Communications between the internal carotid circulation (anterior/middle cerebral branches) and vertebrobasilar circulation (posterior cerebral arteries) via anterior and posterior communicating arteries.",
+      "choices": [
+        {
+          "text": "Internal carotid and vertebrobasilar arterial branches via communicating arteries",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Renal and ovarian arteries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Radial and ulnar arteries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coronary and pulmonary veins",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which anatomical structure houses the 'spinal cord' inside the vertebral column?",
+      "rationale": "The vertebral (spinal) canal formed by stacked vertebral foramina.",
+      "choices": [
+        {
+          "text": "Vertebral (spinal) canal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Paranasal sinus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mediastinal pleural sac",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pelvic inlet ring alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which sphincter regulates chyme passage from the stomach into the duodenum?",
+      "rationale": "The pyloric sphincter controls gastric emptying into the duodenal bulb.",
+      "choices": [
+        {
+          "text": "Pyloric sphincter",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Anal sphincter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urethral sphincter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cricopharyngeal muscle at the hip",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is knowing the anatomical location of the 'appendix' at McBurney's point clinically useful?",
+      "rationale": "McBurney's point (roughly one-third the distance along a line from the anterior superior iliac spine to the umbilicus in the right lower quadrant) helps localize right iliac fossa tenderness in suspected appendicitis—while keeping in mind anatomical variations.",
+      "choices": [
+        {
+          "text": "It helps localize right lower quadrant tenderness in suspected appendicitis (with anatomical variation)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The appendix is normally inside the skull",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "McBurney's point measures lung capacity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abdominal pain never varies by location",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which chamber of the heart receives oxygenated blood returning from the lungs via pulmonary veins?",
+      "rationale": "The left atrium receives oxygenated blood from the four pulmonary veins and passes it through the mitral (bicuspid) valve into the left ventricle.",
+      "choices": [
+        {
+          "text": "Left atrium",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Right atrium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Right ventricle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coronary sinus",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-124": [
+    {
+      "text": "What is the functional filtration unit of the kidney?",
+      "rationale": "The nephron (comprising the renal corpuscle—glomerulus and Bowman's capsule—and renal tubule system) filters blood and modifies filtrate into urine.",
+      "choices": [
+        {
+          "text": "Nephron",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Alveolus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sarcomere",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Islet of Langerhans",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Antidiuretic Hormone (ADH / vasopressin)' act on the distal nephron and collecting duct?",
+      "rationale": "ADH increases water permeability by promoting aquaporin-2 water channel insertion in collecting duct principal cells, concentrating urine and conserving body water.",
+      "choices": [
+        {
+          "text": "Increasing collecting duct water permeability to conserve body water",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blocking all water reabsorption completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secreting gastric acid in the stomach",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stopping heart contraction",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hormone from the thyroid gland regulates basal metabolic rate and growth/development?",
+      "rationale": "Thyroid hormones (T4/thyroxine and more active T3/triiodothyronine) regulate metabolic rate, thermogenesis, and normal growth/neurodevelopment.",
+      "choices": [
+        {
+          "text": "Thyroid hormones (T4 and T3)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Melatonin from the pineal gland",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calcitonin from the pancreas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gastrin from the spleen",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Parathyroid Hormone (PTH)' act to raise low serum calcium?",
+      "rationale": "PTH increases bone resorption/calcium release, enhances renal calcium reabsorption, and stimulates calcitriol (active vitamin D) synthesis to increase intestinal calcium absorption.",
+      "choices": [
+        {
+          "text": "Increasing bone calcium release, renal Ca2+ reabsorption, and calcitriol activation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lowering blood calcium to zero immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroying all parathyroid cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stimulating insulin release only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'Glomerular Filtration Rate (GFR)' primarily measure?",
+      "rationale": "GFR is the volume of fluid filtered from glomerular capillaries into Bowman's capsule per unit time (typically ~90–120+ mL/min/1.73 m² in healthy young adults).",
+      "choices": [
+        {
+          "text": "Volume of filtrate formed by the glomeruli per unit time",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Number of red blood cells in a drop of sweat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speed of nerve conduction in the leg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Amount of bile stored in the gallbladder",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the 'renin–angiotensin–aldosterone system (RAAS)', what does 'aldosterone' promote in the distal nephron?",
+      "rationale": "Aldosterone promotes sodium (and accompanying water) reabsorption and potassium (and H+) secretion in the late distal tubule and collecting duct, supporting blood pressure/volume.",
+      "choices": [
+        {
+          "text": "Sodium reabsorption and potassium/H+ secretion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate loss of all body sodium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stopping renin release from juxtaglomerular cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lowering blood pressure by dilating every vein",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of 'erythropoietin (EPO)', released largely by renal peritubular cells in response to hypoxia?",
+      "rationale": "EPO stimulates red blood cell production (erythropoiesis) in bone marrow to increase oxygen-carrying capacity.",
+      "choices": [
+        {
+          "text": "Stimulating bone marrow red blood cell production (erythropoiesis)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Breaking down platelets into fibrin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Digestion of dietary starch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secreting stomach pepsinogen",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In neurophysiology, what is the 'resting membrane potential' of a typical neuron primarily maintained by?",
+      "rationale": "Selective permeability to K+ (leak channels) and the Na+/K+-ATPase pump maintaining high intracellular K+ and low intracellular Na+, keeping the inside negative relative to outside.",
+      "choices": [
+        {
+          "text": "Differential ion gradients (Na+/K+ pump) and selective K+ permeability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Equal concentrations of every ion inside and out",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absence of membrane channels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Continuous ATP hydrolysis inside the axon terminal only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What triggers 'depolarization' during a neuronal or skeletal muscle action potential?",
+      "rationale": "Rapid opening of voltage-gated Na+ channels allowing Na+ influx down its electrochemical gradient into the cell.",
+      "choices": [
+        {
+          "text": "Rapid influx of Na+ into the cell through voltage-gated sodium channels",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Opening of calcium-binding doors on fingernails",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete absence of electrical charge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Closing all ion channels permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'cortisol' help the body respond to physiological stress?",
+      "rationale": "Cortisol supports glucose availability (gluconeogenesis/anti-insulin effects), vascular responsiveness, and modulation of immune/inflammatory responses.",
+      "choices": [
+        {
+          "text": "Supporting glucose mobilization, vascular tone, and stress/immune modulation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lowering blood glucose to hypoglycaemic coma in every meal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secreting digestive lipase in the mouth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cortisol is a bone matrix protein",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-125": [
+    {
+      "text": "Why is 'sterile technique' (aseptic technique) essential when inserting a urinary catheter or dressing a sterile wound?",
+      "rationale": "Preventing introduction of microorganisms into sterile body sites or wounds reduces risk of catheter-associated UTI or wound infection.",
+      "choices": [
+        {
+          "text": "Preventing microbe entry into sterile sites/wounds to reduce infection risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making gloves reusable across five patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing hand hygiene with air-drying",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sterile technique only matters on Fridays",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When administering medications, what does verifying the 'rights' of medication administration help prevent?",
+      "rationale": "Checking right patient, right drug, right dose, right route, right time/frequency, and proper documentation reduces preventable medication errors.",
+      "choices": [
+        {
+          "text": "Wrong-patient, wrong-drug, wrong-dose, or wrong-route errors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "All natural disease progression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Need for patient allergies check",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Need for accurate chart notes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should you do if a patient becomes dizzy or lightheaded when sitting up or standing from bed ('orthostatic' symptoms)?",
+      "rationale": "Support/lower the patient safely back to a seated or lying position, check vital signs/blood pressure, assess safety, and notify the clinician/team.",
+      "choices": [
+        {
+          "text": "Support them safely down/seated, check vitals, prevent falls, and report promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Force them to walk across the corridor immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leave them standing unsupported",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore dizziness because it never leads to falls",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is keeping a 'closed urinary drainage system' (and keeping the bag below bladder level without touching the floor) important?",
+      "rationale": "Maintaining a closed sterile circuit and preventing urine backflow or floor contamination lowers catheter-associated urinary tract infection risk.",
+      "choices": [
+        {
+          "text": "Lowering catheter-associated UTI risk by preventing contamination and backflow",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Raising the bag above the patient's chest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dragging the drainage bag on the ward floor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disconnecting tubing every ten minutes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should 'intravenous (IV) cannula sites' be monitored during ongoing infusion therapy?",
+      "rationale": "Inspect regularly for redness, swelling, warmth, pain/tenderness, leakage/infiltration, patency, and dressing integrity—escalating complications early.",
+      "choices": [
+        {
+          "text": "Checking periodically for redness, swelling, pain, leakage, patency, and dressing status",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Covering the site with opaque tape and ignoring it for a week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV sites never infiltrate or get infected",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only checking after discharge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'pain assessment' (location, character, severity, onset, aggravating/relieving factors, and impact) valuable in bedside care?",
+      "rationale": "Structured pain assessment guides safe analgesia/comfort measures, tracks treatment response, and flags potential deterioration or complications.",
+      "choices": [
+        {
+          "text": "Guiding safe comfort measures, tracking response, and spotting complications",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pain is always imaginary unless a bone is broken",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Asking about pain never changes care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pain scores replace vital signs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'oral hygiene' important in hospitalized or critically ill patients?",
+      "rationale": "Regular oral care supports patient comfort, mucosal health, and reduces oral bacterial burden (which is especially important in patients at risk of aspiration).",
+      "choices": [
+        {
+          "text": "Supporting comfort, oral mucosa health, and lowering oral bacterial load",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral care causes tooth decay",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sick patients never have dry mouths",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral hygiene has zero relevance on wards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a key safety step before starting 'enteral feeding' (via nasogastric/feeding tube)?",
+      "rationale": "Verify tube placement/patency per institutional protocol, check head-of-bed elevation/aspiration precautions, and confirm the right feed/order for the right patient.",
+      "choices": [
+        {
+          "text": "Verifying placement/order/patient identity and maintaining aspiration precautions per protocol",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pushing feed blindly when the tube is known to be displaced",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lying the patient completely flat during feeding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping patient identity checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'clear bedside handover' at shift change essential for safe patient care?",
+      "rationale": "Sharing current status, pending tests/orders, allergies, lines/drains, and immediate risks prevents missed care across shifts.",
+      "choices": [
+        {
+          "text": "Preventing missed care, delays, or errors across shift transitions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Whispering two words and walking out",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding abnormal vitals from the incoming team",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Handover is optional on busy shifts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of 'isolation / transmission-based precautions' alongside standard precautions?",
+      "rationale": "Adding contact, droplet, or airborne precautions when pathogens spread by specific routes helps protect other patients, visitors, and healthcare workers.",
+      "choices": [
+        {
+          "text": "Adding targeted barriers for specific transmission routes (contact, droplet, airborne)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating every infectious patient with zero precautions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolating patients in a locked cupboard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Precautions replace handwashing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-126": [
+    {
+      "text": "In Community-Based Education and Service (COBES), what is a core goal of learning directly in communities and rural/district settings?",
+      "rationale": "COBES connects classroom theory with real-world community health determinants, local service delivery, teamwork, and practical problem-solving.",
+      "choices": [
+        {
+          "text": "Connecting theory with real community health determinants, services, and practical teamwork",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding communities and staying only in libraries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conducting unapproved clinical experiments on villagers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing classroom study completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before conducting a community health survey or home/outreach visit during COBES, what should a student team secure first?",
+      "rationale": "Appropriate institutional clearance, local health authority/community leadership engagement, ethics/privacy safeguards, and informed consent/respect.",
+      "choices": [
+        {
+          "text": "Proper permissions, community engagement, privacy safeguards, and informed consent",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Barging into private homes unannounced without permission",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Collecting private health details with zero consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring local leaders and health staff",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'community health needs assessment' designed to identify?",
+      "rationale": "Local health priorities, environmental/social risks, service gaps, vulnerable groups, and community strengths/resources to inform targeted action.",
+      "choices": [
+        {
+          "text": "Local health priorities, risk factors, service gaps, and community strengths",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "National stock exchange tickers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Video game high scores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Car paint colours in Accra",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'respecting local customs, language, and community norms' vital during COBES outreach?",
+      "rationale": "Respectful engagement and clear local-language communication build trust, improve participation, and make health messages more relevant and sustainable.",
+      "choices": [
+        {
+          "text": "Building trust, clear communication, and practical relevance with community members",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lecturing villagers in dense medical jargon with condescension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring local language barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disrespecting community elders",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'health promotion' compared with treating established disease alone?",
+      "rationale": "Health promotion empowers individuals and communities to increase control over and improve their health through education, supportive environments, and preventive action.",
+      "choices": [
+        {
+          "text": "Empowering people and communities toward healthier habits, prevention, and supportive environments",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Waiting until severe complications occur before talking about prevention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distributing false rumours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring sanitation and nutrition",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'working alongside CHPS/community health workers' valuable during a COBES placement?",
+      "rationale": "Community health workers know local household dynamics, outreach schedules, and practical barriers—helping students learn grounded community care.",
+      "choices": [
+        {
+          "text": "They share practical local context, outreach experience, and community rapport",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Community workers never interact with households",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Students know every local village better on day one",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Collaboration slows down learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should students handle 'confidentiality' when gathering community or household information during COBES?",
+      "rationale": "Keep personal responses private, avoid gossiping about community members, store notes safely, and report only aggregated/authorized findings.",
+      "choices": [
+        {
+          "text": "Protect personal information, avoid community gossip, and share only authorized findings",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Discuss identifiable villagers' illnesses at market stalls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leave survey sheets lying in open public places",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality only applies inside a hospital",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'giving back / sharing practical findings' with the host community or health team after a COBES project good practice?",
+      "rationale": "Sharing clear, respectful summaries and practical recommendations closes the loop with partners and supports realistic follow-up.",
+      "choices": [
+        {
+          "text": "Closing the loop with partners through clear, respectful takeaways and practical next steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Disappearing without sharing any summary or thanks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Making unrealistic promises you cannot keep",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring host feedback",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In community health outreach, why is 'two-way dialogue' (asking questions and listening) more effective than a one-way lecture?",
+      "rationale": "Listening reveals misconceptions, cost/access barriers, and local priorities so education addresses real obstacles rather than assumptions.",
+      "choices": [
+        {
+          "text": "Listening uncovers real barriers, beliefs, and questions so guidance fits better",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Talking non-stop for two hours guarantees behaviour change",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Community members have zero relevant experience",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Questions waste time",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a 'COBES field report' credible and useful?",
+      "rationale": "Accurate methods/observations, clear distinction between evidence and opinion, honest limitations, and practical recommendations.",
+      "choices": [
+        {
+          "text": "Accurate observations, honest limitations, clear analysis, and practical recommendations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fabricating survey numbers to look neat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copying another group's report",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping conclusions completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-214": [
+    {
+      "text": "Which stain differentiates bacteria into GRAM-POSITIVE (purple/violet) and GRAM-NEGATIVE (pink/red) based on cell wall structure?",
+      "rationale": "The Gram stain distinguishes thick peptidoglycan cell walls of Gram-positive bacteria (retaining crystal violet-iodine) from thinner peptidoglycan with an outer membrane in Gram-negative bacteria.",
+      "choices": [
+        {
+          "text": "Gram stain",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ziehl-Neelsen stain alone for all bacteria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "India ink capsule stain only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Papanicolaou stain",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which stain is classically used to detect 'acid-fast bacilli' such as Mycobacterium tuberculosis?",
+      "rationale": "Acid-fast staining (such as Ziehl-Neelsen or auramine-rhodamine) detects mycolic-acid-rich mycobacterial cell walls that resist acid-alcohol decolorization.",
+      "choices": [
+        {
+          "text": "Acid-fast stain (e.g., Ziehl-Neelsen)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wright-Giemsa blood film stain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sudan lipid stain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iodine starch test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is collecting microbiology specimens (such as blood culture, urine, or wound swabs) BEFORE starting antibiotics—when clinically safe and feasible—important?",
+      "rationale": "Prior antibiotic exposure can suppress or sterilize bacterial growth in culture, causing false-negative culture results and missed targeted susceptibilities.",
+      "choices": [
+        {
+          "text": "Antibiotics can suppress growth and cause false-negative cultures or missed susceptibilities",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Antibiotics make bacteria grow ten times faster on agar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Timing never affects culture yield",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Swabs never need labelling",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key difference between 'bactericidal' and 'bacteriostatic' antimicrobial action?",
+      "rationale": "Bactericidal agents directly kill bacteria, whereas bacteriostatic agents inhibit bacterial growth/reproduction so host defenses and clearance can resolve infection (though overlap exists in vivo).",
+      "choices": [
+        {
+          "text": "Bactericidal kills bacteria directly; bacteriostatic inhibits bacterial growth/multiplication",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bacteriostatic destroys human red blood cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They mean the exact same thing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bactericidal only treats viral colds",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'antimicrobial resistance (AMR)' develop and spread when antibiotics are overused or misused?",
+      "rationale": "Selective pressure from unnecessary, incomplete, or inappropriate antibiotic use kills susceptible bacteria while allowing resistant strains to survive and proliferate.",
+      "choices": [
+        {
+          "text": "Selective pressure favours resistant bacteria when antibiotics are misused or overused",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Antibiotics make bacteria immortal in boiling acid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Resistance never spreads between bacteria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribing antibiotics for viral colds cures bacteria faster",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which structure allows certain bacteria (such as Bacillus and Clostridium species) to survive harsh heat, drying, or disinfectants?",
+      "rationale": "Bacterial endospores are highly resistant dormant structures that withstand harsh environmental stress until favourable conditions return.",
+      "choices": [
+        {
+          "text": "Bacterial endospore",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Flagellar hook alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ribosomal subunit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cellulose capsule",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key difference between 'sterilization' and 'disinfection' in infection control?",
+      "rationale": "Sterilization eliminates all microbial life including bacterial spores, whereas disinfection reduces or eliminates many pathogenic microorganisms on inanimate surfaces without necessarily killing all spores.",
+      "choices": [
+        {
+          "text": "Sterilization destroys all microbes including spores; disinfection reduces pathogens on surfaces",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Disinfection is stronger than autoclaving spores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sterilization only wipes dust with a dry cloth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They are identical processes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are 'viruses' unable to replicate independently outside a living host cell?",
+      "rationale": "Viruses lack their own cellular protein-synthesis and energy machinery and rely on hijacking host cellular machinery to replicate.",
+      "choices": [
+        {
+          "text": "They depend on host cell machinery to replicate and assemble new virions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Viruses divide by binary fission in plain water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Viruses are large multicellular insects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Viruses have full mitochondria of their own",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a 'culture and sensitivity (C&S)' report help a clinician do?",
+      "rationale": "Identify the specific organism isolated and test which antimicrobials inhibit/kill it—guiding targeted, effective therapy and stewardship.",
+      "choices": [
+        {
+          "text": "Identify the pathogen and guide targeted antimicrobial selection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measure patient blood pressure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replace physical examination completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Predict weather patterns",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'clean-catch midstream urine technique' helpful when collecting a urine sample for culture?",
+      "rationale": "Reducing contamination from skin/periurethral flora improves accuracy so true urinary tract pathogens aren't confused with incidental contaminants.",
+      "choices": [
+        {
+          "text": "Reducing skin/periurethral contamination for more accurate culture interpretation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making urine sterile inside the bladder without treatment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing diagnostic judgment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contaminants never occur in urine samples",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-215": [
+    {
+      "text": "In structured clinical history-taking, what does 'OPQRST' or 'SOCRATES' help explore systematically?",
+      "rationale": "Characterizing a symptom systematically—onset, location/site, character/quality, radiation, associated symptoms, timing/course, exacerbating/relieving factors, and severity.",
+      "choices": [
+        {
+          "text": "Characterizing a presenting symptom systematically (onset, site, character, timing, triggers, severity)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ordering CT scans before asking the chief complaint",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping past medical history",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Examining only the left ear",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is asking open-ended questions early in a clinical consultation valuable?",
+      "rationale": "Open-ended prompts ('What brought you in today, and how has it been affecting you?') let patients share their own story and priorities before narrowing to targeted questions.",
+      "choices": [
+        {
+          "text": "Encouraging patients to describe concerns in their own words before focused questioning",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing a 'yes or no' answer before hearing the problem",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Interrupting every sentence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding listening completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the four classic physical examination pillars in general examination?",
+      "rationale": "Inspection (visual observation), palpation (touch/feel), percussion (tapping to assess underlying density/resonance), and auscultation (listening with a stethoscope)—adapted appropriately to the body region/exam.",
+      "choices": [
+        {
+          "text": "Inspection, palpation, percussion, and auscultation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "X-ray, MRI, CT, and biopsy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Signing, stamping, filing, and archiving",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guessing, ignoring, rushing, and discharging",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When examining the ABDOMEN, why is 'auscultation' typically performed BEFORE 'palpation and percussion'?",
+      "rationale": "Palpating or percussing the abdomen first can stimulate or alter bowel sounds—listening first avoids artifactual changes to bowel motility sounds.",
+      "choices": [
+        {
+          "text": "Palpation/percussion can alter bowel sounds if done before listening",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stethoscopes cannot hear through clothes or skin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bowel sounds only happen after eating ice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Order of abdominal exam never matters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'rebound tenderness' or 'guarding' on abdominal palpation often alert a clinician to consider?",
+      "rationale": "Involuntary guarding or rebound tenderness can point toward peritoneal irritation/inflammation—warranting careful, prompt clinical assessment and surgical/senior evaluation as indicated.",
+      "choices": [
+        {
+          "text": "Possible peritoneal irritation/inflammation requiring careful evaluation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normal relaxed abdominal wall with zero tenderness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Healthy fingernails",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A normal chest X-ray",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must clinicians always ask about 'drug allergies and previous adverse reactions' during history-taking?",
+      "rationale": "Preventing repeat exposure to a known allergen or serious adverse reaction avoids potentially severe or life-threatening harm.",
+      "choices": [
+        {
+          "text": "Preventing dangerous repeat reactions or allergies to medications",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allergies never recur once recorded",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medication lists never affect safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reactions only happen in animals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'cyanosis' when observed clinically?",
+      "rationale": "Bluish or purplish discoloration of skin or mucous membranes—typically noticeable when absolute concentration of deoxygenated haemoglobin is elevated (around ≥5 g/dL in capillary blood), though influenced by lighting, anaemia, and skin pigmentation.",
+      "choices": [
+        {
+          "text": "Bluish/purplish discoloration associated with increased deoxygenated haemoglobin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bright yellow skin from bilirubin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal pink nail beds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive sweating on palms",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'social, occupational, and travel/exposure history' useful during clinical clerking?",
+      "rationale": "Living conditions, occupation, smoking/alcohol/substance use, sexual/reproductive history, and recent travel or endemic exposures provide vital diagnostic and risk clues.",
+      "choices": [
+        {
+          "text": "Living, work, lifestyle, and exposure/travel context can reveal key risks and causes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Social context never affects health or diagnosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Travel history is irrelevant to infectious disease",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clerking only needs age and name",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'jaundice (icterus)' on sclera or skin typically reflect?",
+      "rationale": "Yellowish discoloration of sclera/skin/mucous membranes due to elevated serum bilirubin (hyperbilirubinaemia).",
+      "choices": [
+        {
+          "text": "Yellowish discoloration from elevated serum bilirubin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low blood sugar alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dehydration of hair tips",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High vitamin C intake alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should clinical examination findings always be interpreted alongside the patient's history and vital signs?",
+      "rationale": "History, vitals, physical exam, and targeted investigations fit together like puzzle pieces—no single finding diagnoses every condition in isolation.",
+      "choices": [
+        {
+          "text": "Combining history, vitals, physical signs, and tests gives accurate clinical reasoning",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "One isolated sign always proves the exact diagnosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vital signs don't matter during clerking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "History can be skipped if a patient looks calm",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
