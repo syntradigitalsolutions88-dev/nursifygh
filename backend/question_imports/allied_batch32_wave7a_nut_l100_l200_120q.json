@@ -1,0 +1,3146 @@
+{
+  "NUT-113": [
+    {
+      "text": "In nutrition and dietetics, what do 'food taboos' or cultural food restrictions primarily represent?",
+      "rationale": "Cultural, religious, or social norms often restrict specific foods during pregnancy, postpartum, illness, or life stages—shaping local dietary intake and nutritional risk.",
+      "choices": [
+        {
+          "text": "Socially or culturally governed restrictions on specific foods in particular groups or states",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Biological allergies present in every human",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Government price controls on salt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refrigerator temperature settings",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a dietitian or nutritionist assess a patient's household food culture before advising dietary changes?",
+      "rationale": "Recommendations that respect familiar staples, affordability, cooking customs, and family roles are far more practical and sustainable than generic outside advice.",
+      "choices": [
+        {
+          "text": "Ignoring local staples makes plans easier to follow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Respecting familiar foods, cost, and customs improves practical adherence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cultural habits never influence meal choices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only imported foods have nutrients",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can traditional staple meals (such as cereal/legume porridges or stews) be improved nutritionally without abandoning cultural familiarity?",
+      "rationale": "Adding nutrient-dense local ingredients—like legumes, groundnuts, dark leafy greens, fish/eggs, or fortified oil—boosts protein, iron, and micronutrients within familiar dishes.",
+      "choices": [
+        {
+          "text": "Forbidding every local dish permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serving plain water instead of meals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enriching familiar dishes with affordable local legumes, greens, and animal/plant proteins",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing all vegetables with sugar",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'food security' in community and public nutrition?",
+      "rationale": "Food security exists when all people at all times have physical, social, and economic access to sufficient, safe, and nutritious food for an active, healthy life.",
+      "choices": [
+        {
+          "text": "Having any single snack once a week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Storing grain in a locked room without eating it",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Owning a large farm with zero harvest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Consistent physical, social, and economic access to sufficient, safe, nutritious food",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can restrictive maternal food taboos during pregnancy or lactation increase nutritional vulnerability?",
+      "rationale": "Avoiding protein-rich or micronutrient-dense foods (like eggs, fish, meat, or legumes) during higher-demand periods can worsen anaemia or inadequate weight gain.",
+      "choices": [
+        {
+          "text": "Restricting nutrient-dense foods during high demand can worsen deficiencies like anaemia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Taboos automatically supply extra iron and folate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pregnant women need zero extra nutrients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Micronutrients are synthesized from air alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'commensality' (eating together as a household or community) influence in nutrition?",
+      "rationale": "Shared family meals shape portion norms, child feeding interactions, food variety, and social support around eating.",
+      "choices": [
+        {
+          "text": "Screen brightness on phones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Meal patterns, child feeding dynamics, food variety, and social eating norms",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Soil pH in laboratories",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blood type genetics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'seasonal availability and market pricing' crucial when counselling families on healthy diets?",
+      "rationale": "Produce prices and availability fluctuate across dry and rainy seasons; practical guidance adapts to what is affordable and accessible locally right then.",
+      "choices": [
+        {
+          "text": "Ignoring seasonal prices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming every fruit costs the same year-round",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adapting diet advice to what is locally available and affordable across seasons",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribing expensive items families cannot obtain",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a '24-hour dietary recall', why is asking about cooking oils, sauces, soups, and snacks important?",
+      "rationale": "Condiments, oils, soups, and between-meal snacks often contribute substantial energy, fat, sodium, or micronutrients that get missed if only main staples are asked.",
+      "choices": [
+        {
+          "text": "Staples are the only thing people ever eat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oils never add energy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Snacks do not count in diet assessment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oils, soups/stews, and snacks contribute major energy, fat, and micronutrient intakes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What role does 'food hygiene and safe preparation' play alongside cultural food practices?",
+      "rationale": "Clean water, handwashing, safe food storage, and thorough cooking prevent foodborne illness and enteropathy that impair nutrient absorption.",
+      "choices": [
+        {
+          "text": "Preventing foodborne illness and gut infections that impair nutrient absorption",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing washing hands with dirty cloths",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving cooked food uncovered at room temperature for days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hygiene has no link to nutrition",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a nutritionist approach a cultural belief that conflicts with safe infant feeding?",
+      "rationale": "Engage respectfully, listen to the underlying concern, explain risks/benefits clearly in plain terms, and partner on safe, culturally acceptable alternatives.",
+      "choices": [
+        {
+          "text": "Mock the family's elders publicly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Engage respectfully, clarify risks clearly, and co-design safe practical alternatives",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Walk out immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give contradictory instructions without explanation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-114": [
+    {
+      "text": "In probability, what is the range of possible values for the probability P(A) of any event A?",
+      "rationale": "Every probability lies between 0 (impossible event) and 1 (certain event), inclusive: 0 ≤ P(A) ≤ 1.",
+      "choices": [
+        {
+          "text": "Between 0 and 1 (inclusive)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Between -10 and +10",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Always greater than 1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Any negative number",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "If two events A and B are MUTUALLY EXCLUSIVE (disjoint), what is P(A and B)?",
+      "rationale": "Mutually exclusive events cannot happen simultaneously in a single trial, so their intersection probability P(A ∩ B) is 0.",
+      "choices": [
+        {
+          "text": "1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "P(A) + P(B)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "P(A) × P(B)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "For a normal (Gaussian) distribution that is symmetric and bell-shaped, how do the mean, median, and mode compare?",
+      "rationale": "In an ideal symmetric normal distribution, the mean, median, and mode coincide at the centre.",
+      "choices": [
+        {
+          "text": "Mean is always 100 times the median",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mean, median, and mode are equal at the centre",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mode is always negative",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Median never exists",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a right-skewed (positively skewed) distribution of dietary intake or income, what is the typical order from smallest to largest?",
+      "rationale": "A long tail to the right pulls the mean above the median (and typically mode < median < mean).",
+      "choices": [
+        {
+          "text": "Mean < Median < Mode",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All three are always identical",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Median is always 0",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mode < Median < Mean (mean is pulled toward the right tail)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a p-value of 0.02 indicate in a standard hypothesis test at significance level α = 0.05?",
+      "rationale": "Since p = 0.02 < 0.05, the observed data are sufficiently unlikely under the null hypothesis to reject H0 at the 5% significance level (it does NOT prove clinical importance or that H0 is impossible).",
+      "choices": [
+        {
+          "text": "Evidence is strong enough at α = 0.05 to reject the null hypothesis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The null hypothesis is proven true with 98% certainty",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A mistake happened during data entry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The sample size must be zero",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a Type I error (α error) in hypothesis testing?",
+      "rationale": "A Type I error occurs when you reject a true null hypothesis (a false positive finding of an effect/difference).",
+      "choices": [
+        {
+          "text": "Failing to detect a real difference",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rejecting a true null hypothesis (false positive)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Calculating a mean correctly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using a bar chart",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a Type II error (β error) in hypothesis testing?",
+      "rationale": "A Type II error occurs when you fail to reject a false null hypothesis (missing a true difference/effect—a false negative).",
+      "choices": [
+        {
+          "text": "Rejecting a true null hypothesis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drawing a scatter plot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Failing to reject a false null hypothesis (missing a true effect)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Doubling the standard deviation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which measure describes how tightly the SAMPLE MEAN estimates the population mean as sample size n increases?",
+      "rationale": "The Standard Error of the Mean (SEM = SD / √n) shrinks as sample size n grows, giving a narrower confidence interval around the mean.",
+      "choices": [
+        {
+          "text": "Standard Error of the Mean (SEM = SD / √n)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Maximum observation minus 100",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Number of survey pages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alphabetical order of names",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is reporting a '95% confidence interval' alongside a point estimate more informative than a single number alone?",
+      "rationale": "A confidence interval conveys the range of plausible values and precision of the estimate rather than pretending a sample statistic has zero uncertainty.",
+      "choices": [
+        {
+          "text": "It shows precision and a plausible range of values rather than point precision alone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It proves 95% of patients were cured",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates sampling variability completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces checking data quality",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "If a screening test has high SENSITIVITY, what does that mean when a patient tests NEGATIVE?",
+      "rationale": "High sensitivity means few false negatives (SnOUT: high Sensitivity helps rule OUT disease when negative).",
+      "choices": [
+        {
+          "text": "A negative result makes disease less likely (fewer false negatives)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every negative test is definitely wrong",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specificity equals 0%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The test cannot detect positive cases",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-115": [
+    {
+      "text": "What is the 'first 1,000 days' window in human growth and development?",
+      "rationale": "The first 1,000 days span from conception through a child's second birthday (~24 months)—a critical window for rapid brain, physical, and metabolic development.",
+      "choices": [
+        {
+          "text": "From conception through a child's second birthday (about 24 months)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "From age 40 to age 43",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The last three years of life",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One school term only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key difference between 'growth' and 'development' in human development?",
+      "rationale": "Growth refers primarily to quantitative physical increases in size, mass, and dimensions, whereas development refers to progressive functional, motor, cognitive, and psychosocial maturation.",
+      "choices": [
+        {
+          "text": "Growth is quantitative size/mass increase; development is functional/maturational progression",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Development only means getting taller",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Growth stops at birth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They mean the exact same thing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are WHO growth charts or reference standards plotted against AGE and SEX?",
+      "rationale": "Expected height/length, weight, and head circumference trajectories differ by sex and age—comparing a child against appropriate age/sex norms is essential for accurate interpretation.",
+      "choices": [
+        {
+          "text": "Normal size and growth rates vary by age and sex",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sex never affects growth trajectories",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Age only matters after adulthood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Charts are decorative only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In child growth assessment, what does 'stunting' (low length/height-for-age) typically reflect?",
+      "rationale": "Stunting reflects chronic or recurrent undernutrition and/or repeated illness/adverse conditions over time rather than just a single recent meal.",
+      "choices": [
+        {
+          "text": "Chronic or recurrent undernutrition/illness over time",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excess height from drinking extra water for one hour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A typo in age alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal adult height",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'wasting' (low weight-for-length/height or low MUAC) in a young child primarily indicate?",
+      "rationale": "Wasting reflects acute recent weight loss or failure to gain weight—often linked to recent illness, inadequate intake, or food shortage—requiring prompt attention.",
+      "choices": [
+        {
+          "text": "Acute recent weight loss or inadequate weight gain requiring prompt attention",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Permanent bone lengthening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excess muscle mass",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete immunity to infection",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'exclusive breastfeeding' recommended for infants during the first 6 months of life?",
+      "rationale": "Breast milk provides complete hydration and nutrition for the first ~6 months while supporting immune protection and maternal-infant bonding.",
+      "choices": [
+        {
+          "text": "Provides complete nutrition/hydration and immune support for ~6 months",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Breast milk contains zero nutrients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Infants need solid meat at two weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water should replace breast milk on day one",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Around what age are safe, nutrient-dense complementary foods typically introduced alongside continued breastfeeding?",
+      "rationale": "Around 6 months of age, when an infant's energy and micronutrient needs outpace breast milk alone and developmental readiness emerges.",
+      "choices": [
+        {
+          "text": "Around 6 months of age alongside continued breastfeeding",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "At 3 days after birth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At 5 years of age",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only after weaning stops completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a single weight measurement less informative than a 'growth trend' across multiple visits?",
+      "rationale": "Plotting multiple points over time shows whether a child is tracking along a healthy curve, faltering, or recovering.",
+      "choices": [
+        {
+          "text": "Serial measurements show trajectory—whether growth is steady, faltering, or recovering",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "One weighing predicts lifelong IQ with 100% accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scales never need zeroing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trends never matter in pediatrics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'responsive feeding' important during infancy and early childhood?",
+      "rationale": "Observing and responding promptly to hunger and fullness cues—with patient encouragement rather than force-feeding—supports healthy appetite regulation and safety.",
+      "choices": [
+        {
+          "text": "Responding to hunger/fullness cues patiently supports healthy intake and safety",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing a child to eat until vomiting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring a child completely during meals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving whole hard nuts to toddlers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which factor directly affects both physical growth and neurodevelopment in early life?",
+      "rationale": "Adequate nutrition, stimulation/play, responsive caregiving, safe sanitation, and timely healthcare all interact to shape early development.",
+      "choices": [
+        {
+          "text": "Nutrition, responsive caregiving, early stimulation, sanitation, and healthcare",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Screen time alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shoe colour alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absence of sleep",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-123": [
+    {
+      "text": "What is the primary purpose of 'Dietary Reference Intakes' (such as RDA, AI, and UL) in nutrition practice?",
+      "rationale": "Reference values guide nutrient planning and assessment for individuals and groups while defining safe upper limits to avoid toxicity.",
+      "choices": [
+        {
+          "text": "Guiding nutrient planning/assessment and setting safe upper limits against excess",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Setting legal prices for tomatoes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing clinical diagnosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measuring kitchen sink depth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In dietary reference standards, what does a 'Tolerable Upper Intake Level (UL)' represent?",
+      "rationale": "The UL is the maximum daily intake unlikely to cause adverse health effects in almost all people in a life-stage group—exceeding it raises toxicity risk.",
+      "choices": [
+        {
+          "text": "Maximum daily intake unlikely to cause adverse effects; higher risks toxicity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The minimum intake needed to survive one hour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A mandatory target everyone must exceed daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero nutrients",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do 'Food-Based Dietary Guidelines (FBDGs)' translate nutrient numbers into everyday foods and meals?",
+      "rationale": "People eat foods and meals rather than isolated grams of nutrients; FBDGs give practical food-group guidance tailored to local diets and health goals.",
+      "choices": [
+        {
+          "text": "People eat foods/meals, so practical food-group guidance is easier to apply",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nutrients do not exist in food",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guidelines never adapt to local diets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food groups are identical to chemistry equations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a key role of 'standard dietetic care guidelines' when managing patients with chronic conditions like diabetes or hypertension?",
+      "rationale": "Evidence-based guidelines provide structured, safe starting points that dietitians individualize to clinical status, medications, culture, and preferences.",
+      "choices": [
+        {
+          "text": "Providing evidence-based starting points tailored to the individual patient",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one rigid sheet with zero clinical judgment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring blood pressure or glucose results",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing medical treatment with guesswork",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Nutrition Care Process (NCP), which four sequential steps structure dietetic practice?",
+      "rationale": "Nutrition Assessment -> Nutrition Diagnosis -> Nutrition Intervention -> Nutrition Monitoring and Evaluation.",
+      "choices": [
+        {
+          "text": "Assessment -> Diagnosis -> Intervention -> Monitoring and Evaluation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cooking -> Eating -> Sleeping -> Billing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guessing -> Prescribing -> Vanishing -> Blaming",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weighing -> Printing -> Filing -> Closing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Nutrition Care Process, what is a 'PES statement' used to write?",
+      "rationale": "A clear PES statement links Problem (nutrition diagnosis), Etiology (root cause/contributor), and Signs/Symptoms (measurable indicators).",
+      "choices": [
+        {
+          "text": "Problem, Etiology, and Signs/Symptoms of a nutrition diagnosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patient, Elevator, Staircase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Price, Expiry, Size",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pulse, Eye, Skin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'serving size vs portion size' important to clarify when reading food labels or guidelines?",
+      "rationale": "Serving size is a reference amount on a label/guideline, whereas portion size is the actual amount a person eats or serves at one sitting—often larger.",
+      "choices": [
+        {
+          "text": "Serving size is a standard reference; portion size is what someone actually eats",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They always equal the exact same weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Portion size never affects energy intake",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Labels never list serving amounts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'documentation in the patient record' essential after a dietetic consultation?",
+      "rationale": "Documenting assessment findings, nutrition diagnosis, care plan, education provided, and follow-up plan supports continuity of care and accountability.",
+      "choices": [
+        {
+          "text": "Supporting care continuity, team communication, and professional accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding recommendations from the care team",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing talking with the patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping follow-up plans",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'evidence-based practice' in nutrition and dietetics combine?",
+      "rationale": "Combining the best available scientific evidence with clinical expertise and the patient's values, preferences, and practical context.",
+      "choices": [
+        {
+          "text": "Best available evidence, practitioner judgment, and patient values/context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Following unverified social media trends blindly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring research completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using one anecdote as universal law",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should nutrition guidelines emphasize 'dietary diversity' across food groups?",
+      "rationale": "Eating varied foods across staples, legumes/animal foods, vegetables, fruits, and healthy fats makes meeting macro- and micronutrient needs much more reliable.",
+      "choices": [
+        {
+          "text": "Variety across food groups helps meet broad macro- and micronutrient needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eating one single food every meal meets all needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diversity reduces nutrient absorption to zero",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vegetables contain no useful nutrients",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-124": [
+    {
+      "text": "What is a core ethical principle guiding nutrition and dietetics professionals when working with patients?",
+      "rationale": "Respecting autonomy, acting in the patient's best interest (beneficence), avoiding harm (non-maleficence), treating people fairly (justice), and maintaining confidentiality.",
+      "choices": [
+        {
+          "text": "Beneficence, non-maleficence, autonomy, justice, and confidentiality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Selling patient details to marketers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving unsafe crash diets for quick fame",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring patient consent",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'scope of practice' mean for a nutrition/dietetics student or practitioner?",
+      "rationale": "Practising within your training, competence, legal/regulatory boundaries, and supervision—and referring when a case requires another specialist.",
+      "choices": [
+        {
+          "text": "Working within training, competence, and legal/supervisory limits and referring appropriately",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnosing complex diseases or prescribing drugs outside authority",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pretending to know everything to avoid asking help",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring safety limits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'active listening and empathetic interviewing' vital during a nutrition consultation?",
+      "rationale": "Patients share honest habits, barriers, and concerns when heard without judgment—leading to realistic plans rather than unrealistic lectures.",
+      "choices": [
+        {
+          "text": "Non-judgmental listening uncovers real barriers and builds realistic plans",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Interrupting and lecturing builds strong trust",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Judging patients' bodies or habits improves adherence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Asking zero questions saves time",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'conflict of interest' in nutrition practice?",
+      "rationale": "A situation where personal, financial, or promotional interests could compromise—or reasonably appear to compromise—objective professional judgment.",
+      "choices": [
+        {
+          "text": "Personal or financial interests that could bias objective professional judgment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Disagreeing politely in a team meeting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Washing hands before clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking food expiry dates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should nutrition professionals avoid promoting 'miracle cures' or unsubstantiated supplement claims?",
+      "rationale": "Unproven claims can waste limited household money, delay effective care, cause side effects or interactions, and erode public trust.",
+      "choices": [
+        {
+          "text": "They can waste money, delay effective care, cause harm, and erode trust",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unproven claims are always harmless and cheap",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Evidence never matters in health advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supplement side effects never occur",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'interprofessional collaboration' benefit hospitalized or clinic patients?",
+      "rationale": "Coordinating with doctors, nurses, pharmacists, lab/records staff, and social/community teams aligns nutrition care with overall treatment and discharge plans.",
+      "choices": [
+        {
+          "text": "Aligning nutrition care with medical, nursing, pharmacy, and discharge plans",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working in total isolation from everyone else",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving conflicting instructions without talking to the team",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring medication interactions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'informed consent' when conducting a nutrition assessment or intervention?",
+      "rationale": "Explaining what will be done, why, any risks/alternatives, and answering questions so the patient can agree voluntarily.",
+      "choices": [
+        {
+          "text": "Explaining purpose, steps, risks/alternatives clearly so agreement is voluntary",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Performing procedures secretly without telling the patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing agreement through intimidation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping explanations because patients won't understand",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'clear, jargon-free communication' important when counselling clients?",
+      "rationale": "Plain language tailored to the client's literacy and context helps them understand 'why' and 'how' to apply changes safely at home.",
+      "choices": [
+        {
+          "text": "Plain language helps clients understand and apply advice safely at home",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Heavy technical jargon guarantees better compliance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speaking faster helps people remember more",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Written sheets never need plain explanation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'accountability' in professional practice?",
+      "rationale": "Owning your actions, following protocols, documenting accurately, admitting and reporting mistakes promptly, and learning from them.",
+      "choices": [
+        {
+          "text": "Owning your actions, following standards, and addressing mistakes honestly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming others whenever anything goes wrong",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding errors to protect ego",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating SOPs as optional",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'continuing education' vital after entering nutrition and dietetics practice?",
+      "rationale": "Nutrition science, clinical guidelines, and public health programmes evolve continuously—ongoing learning keeps practice safe and up to date.",
+      "choices": [
+        {
+          "text": "Guidelines and nutrition evidence evolve—keeping practice safe and current",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Everything taught in school stays unchanged for 50 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "New research is never published",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Practitioners never need updates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-125": [
+    {
+      "text": "Why is 'anthropometry' (such as weight, height/length, BMI, or MUAC) foundational in clinical nutrition practice?",
+      "rationale": "Anthropometry provides accessible, non-invasive physical measurements to screen nutritional status, track growth/weight trends, and monitor response to nutrition care.",
+      "choices": [
+        {
+          "text": "Providing accessible physical measurements to screen status and track trends",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing blood tests and clinical history completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnosing every infection by weight alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measuring hospital room size",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is an essential pre-measurement check before weighing a patient on a mechanical or digital scale?",
+      "rationale": "Ensure the scale sits on a hard, level surface, is zeroed/calibrated properly, and the patient wears light clothing with heavy items/shoes removed as appropriate.",
+      "choices": [
+        {
+          "text": "Level surface, proper zeroing/calibration, and consistent light clothing/footwear",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Placing the scale on thick uneven carpet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring a scale reading +4 kg when empty",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weighing with heavy boots and a backpack on",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In clinical nutrition screening, why is 'unintentional weight loss' (e.g., greater than 5% in 1–3 months or greater than 10% in 6 months) clinically significant?",
+      "rationale": "Substantial unintentional weight loss often signals underlying illness, malabsorption, poor intake, or catabolic stress requiring timely nutrition and medical evaluation.",
+      "choices": [
+        {
+          "text": "It often signals underlying illness, poor intake, or catabolic stress needing evaluation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Losing 10% of body weight unintentionally is always healthy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weight changes never reflect health status",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only weight gain ever matters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must dietitians review 'biochemical and clinical data' alongside dietary history rather than relying on a single clue?",
+      "rationale": "Each assessment domain (ABCD: Anthropometric, Biochemical, Clinical, Dietary) has strengths and limitations—combining them gives a fuller, safer clinical picture.",
+      "choices": [
+        {
+          "text": "Combining ABCD findings reduces blind spots from any single source alone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A 24-hour recall alone always proves a lab deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinical signs never correlate with intake or illness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Biochemistry is always completely unaffected by inflammation or hydration",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'edema' (fluid retention) mean when interpreting body weight in a hospitalized patient?",
+      "rationale": "Accumulated interstitial fluid increases weight without adding lean or fat tissue—and can mask muscle wasting or skew dry-weight interpretation.",
+      "choices": [
+        {
+          "text": "Fluid retention can raise weight without reflecting true tissue gain or mask wasting",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Edema means instant fat gain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fluid has zero weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Edema makes scales read zero",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is checking 'allergies, food intolerances, and swallowing ability (dysphagia)' vital early in clinical practice?",
+      "rationale": "Serving an allergen or unsafe texture/consistency can cause severe harm—such as allergic reaction or aspiration—immediately.",
+      "choices": [
+        {
+          "text": "Preventing immediate harm such as allergic reactions or aspiration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allergies disappear during hospital stays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Swallowing difficulty never affects meal safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diet orders never interact with safety risks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'malnutrition risk screening' (e.g., on admission) designed to do?",
+      "rationale": "Quickly identify patients at risk of malnutrition early so those who need full nutrition assessment and support receive timely attention.",
+      "choices": [
+        {
+          "text": "Identify at-risk patients early for fuller assessment and timely support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delay care until severe depletion occurs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replace full dietetic care for every high-risk patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Count empty meal trays only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a student or clinician verify 'patient identity' before delivering a therapeutic meal or education session?",
+      "rationale": "Confirming the right patient prevents wrong-diet or wrong-care errors—especially when patients share similar names or wards.",
+      "choices": [
+        {
+          "text": "Preventing wrong-patient diet or counselling errors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patient names never repeat on wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identity checks only matter at discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wrong diets never cause harm",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'infection control and hand hygiene' essential during ward nutrition visits and feeding support?",
+      "rationale": "Preventing cross-contamination protects vulnerable patients and staff from healthcare-associated infections.",
+      "choices": [
+        {
+          "text": "Preventing transmission of infections to and from vulnerable patients",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Handwashing damages stethoscopes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Infection control only applies in surgery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clean hands never matter on wards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a 'follow-up plan' effective after a clinical nutrition visit?",
+      "rationale": "Clear, realistic short-term goals, a defined follow-up timeframe, and specific markers to track progress or barriers.",
+      "choices": [
+        {
+          "text": "Realistic short-term goals, a clear follow-up timing, and concrete progress checks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Telling the patient 'good luck' with no plan or return window",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Setting ten drastic changes at once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring whether the plan worked",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-213": [
+    {
+      "text": "Which three macronutrients provide metabolizable dietary energy?",
+      "rationale": "Carbohydrates (~4 kcal/g), proteins (~4 kcal/g), and fats/lipids (~9 kcal/g) provide energy (alongside alcohol at ~7 kcal/g when present).",
+      "choices": [
+        {
+          "text": "Carbohydrates, proteins, and fats/lipids",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamins, water, and iron",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sodium, potassium, and zinc",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fibre, oxygen, and calcium",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key chemical difference between 'saturated' and 'unsaturated' fatty acids?",
+      "rationale": "Saturated fatty acids have only single carbon-carbon bonds along the hydrocarbon chain, whereas unsaturated fatty acids contain one or more double bonds.",
+      "choices": [
+        {
+          "text": "Saturated have only C–C single bonds; unsaturated have one or more C=C double bonds",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unsaturated fats contain zero carbon atoms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Saturated fats are always liquid sugars",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double bonds only exist in water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'Maillard reaction' in food chemistry?",
+      "rationale": "A non-enzymatic browning reaction between reducing sugars and amino groups (from proteins/amino acids) at elevated heat, creating flavour compounds and brown colour (e.g., baked crust, roasted foods).",
+      "choices": [
+        {
+          "text": "Heat-driven browning reaction between reducing sugars and amino compounds",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Freezing water into ice crystals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dissolving table salt in cold water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bleaching chlorophyll with sunlight",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'enzymatic browning' in cut fruits and vegetables (such as apples, bananas, or yam/plantain slices)?",
+      "rationale": "Polyphenol oxidase enzymes react with phenolic compounds in the presence of oxygen when cell membranes are damaged, turning cut surfaces brown.",
+      "choices": [
+        {
+          "text": "Oxidation of phenolics catalysed by enzymes (like polyphenol oxidase) on cut surfaces",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adding too much sugar to tea",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cooling food in a freezer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boiling rice in water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'lipid oxidation' (rancidity) occur in oils and fatty foods?",
+      "rationale": "Unsaturated fatty acids react with oxygen—accelerated by heat, light, and trace metals—forming peroxides and aldehydes that cause off-odours, off-flavours, and nutrient loss.",
+      "choices": [
+        {
+          "text": "Reaction of unsaturated fats with oxygen (accelerated by heat/light) causing off-flavours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lipids turning into pure table salt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adding water to pure oil",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rancidity only happens in pure sugar",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'starch gelatinization' during cooking?",
+      "rationale": "When heated in water, starch granules absorb water, swell, lose crystalline order, and thicken the mixture into a paste or gel.",
+      "choices": [
+        {
+          "text": "Starch granules absorbing water, swelling, and thickening when heated with liquid",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Starch turning into stone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Evaporating all water from raw flour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Freezing starch into sugar",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'protein denaturation' in food preparation (such as cooking an egg or marinating with acid)?",
+      "rationale": "Heat, acid, salt, or mechanical agitation disrupts weak bonds holding a protein's folded 3D shape—altering texture, solubility, and digestibility without breaking peptide bonds.",
+      "choices": [
+        {
+          "text": "Unfolding/altering a protein's 3D structure (e.g., via heat or acid) without breaking peptide bonds",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Turning protein into pure fat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroying all amino acids into carbon dioxide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Denaturation never changes texture",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is an 'emulsion' in food chemistry, and why is an emulsifier (like lecithin in egg yolk) helpful?",
+      "rationale": "An emulsion disperses one immiscible liquid in another (like oil droplets in water); emulsifiers stabilize the interface so oil and water resist separating.",
+      "choices": [
+        {
+          "text": "Dispersion of immiscible liquids (like oil/water) stabilized by an emulsifier",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A solid metal spoon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A mixture of two identical gases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pure distilled water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can excessive cooking in large amounts of water affect water-soluble vitamins (such as Vitamin C and B vitamins)?",
+      "rationale": "Water-soluble vitamins can leach into cooking water and degrade with prolonged heat and exposure—so steaming, shorter cooking times, or reusing cooking liquids helps preserve them.",
+      "choices": [
+        {
+          "text": "They can leach into cooking water and degrade with prolonged heat",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Boiling always triples Vitamin C content",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water-soluble vitamins never dissolve in water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cooking has zero effect on vitamins",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'water activity (aw)' measure in food preservation?",
+      "rationale": "Water activity measures free/unbound water available for microbial growth and chemical reactions—lowering aw (via drying, salting, or sugaring) slows spoilage.",
+      "choices": [
+        {
+          "text": "Availability of free water supporting microbial growth and spoilage reactions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total weight of a packaging box",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Colour of a label",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calories in a teaspoon of salt",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-214": [
+    {
+      "text": "What is the foundational principle of balanced 'meal planning' across daily meals?",
+      "rationale": "Combining appropriate energy and macronutrients (carbohydrates/staples, proteins/legumes/animal foods, healthy fats) with vegetables, fruits, and safe fluids tailored to the person's needs.",
+      "choices": [
+        {
+          "text": "Combining energy, protein, healthy fats, vegetables/fruits, and fluids to fit individual needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eating only refined sugar and oil all day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping all vegetables permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using identical calorie targets for infants and heavy-labour adults",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'cereal + legume pairing' (such as rice/maize with beans/cowpeas/groundnuts) nutritionally helpful in plant-forward meals?",
+      "rationale": "Cereals and legumes have complementary amino acid profiles (where one is relatively lower in an essential amino acid like lysine or methionine that the other supplies), improving overall protein quality.",
+      "choices": [
+        {
+          "text": "Complementary amino acid profiles improve overall dietary protein quality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Beans and grains cancel out all calories",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pairing makes water boil faster",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Amino acids do not exist in legumes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When planning a meal for a patient with 'uncomplicated hypertension', which dietary habit is typically emphasized?",
+      "rationale": "Moderating excess sodium/salted seasonings, increasing potassium-rich vegetables/fruits and whole/unrefined foods, and supporting balanced weight/healthy fats.",
+      "choices": [
+        {
+          "text": "Limiting excess sodium while emphasizing vegetables, fruits, and balanced meals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adding extra table salt and processed salty snacks to every meal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating all fluids completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eating only deep-fried foods",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In meal planning for a person managing 'type 2 diabetes', why is meal consistency and pairing refined carbs with fibre/protein/healthy fat helpful?",
+      "rationale": "Balanced meals with fibre, protein, and healthy fats slow post-meal glucose spikes and support steadier glycaemic control alongside medical care and portion awareness.",
+      "choices": [
+        {
+          "text": "Fibre, protein, and healthy fat help moderate post-meal blood glucose excursions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Large sugary drinks alone stabilize blood sugar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carbohydrates must be completely eliminated in every case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Timing never matters with insulin or glucose-lowering therapy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'menu variety / rotation' across days or weeks designed to achieve?",
+      "rationale": "Rotating dishes and ingredients prevents menu boredom, broadens micronutrient coverage, and adapts better to seasonal food availability.",
+      "choices": [
+        {
+          "text": "Preventing boredom, broadening nutrients, and adapting to seasonal availability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Serving the exact same dish 21 times a week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increasing food waste intentionally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Making recipes impossible to cook",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should 'budget and household cooking feasibility' be checked before finalizing a meal plan?",
+      "rationale": "A meal plan only works if the household can afford the ingredients, access them locally, and prepare them with available fuel, equipment, and time.",
+      "choices": [
+        {
+          "text": "A plan is only realistic if cost, availability, fuel, time, and skills fit the household",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cost never affects whether a family buys food",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fuel and cooking time are infinite",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Meal plans never need tailoring",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'iron absorption' aided when non-haem (plant) iron foods are eaten with a source of Vitamin C?",
+      "rationale": "Vitamin C (ascorbic acid) helps keep iron in its more absorbable ferrous state and reduces inhibitory effects of phytates in plant meals.",
+      "choices": [
+        {
+          "text": "Vitamin C enhances absorption of non-haem iron from plant foods",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin C turns iron into plastic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plant iron cannot be absorbed even with Vitamin C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tea/coffee immediately before iron meals boosts iron absorption",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'energy density' in meal planning?",
+      "rationale": "Energy density is the amount of energy (kcal) per unit weight or volume of food (kcal/g)—high-fat/low-water foods are energy-dense, while water/fibre-rich vegetables/fruits are lower in energy density.",
+      "choices": [
+        {
+          "text": "Energy (calories) per unit weight or volume of food",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Weight of a plate in kilograms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Number of spoons on a table",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Time needed to chew once",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'dietary fibre' support digestive health and cardiometabolic nutrition?",
+      "rationale": "Fibre adds stool bulk/promotes regular bowel habits, feeds beneficial gut microbes, and supports satiety and healthier blood glucose/lipid responses.",
+      "choices": [
+        {
+          "text": "Supporting bowel regularity, gut microbiota, satiety, and glucose/lipid control",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fibre causes instant dehydration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fibre is a synthetic plastic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fibre has zero health benefits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'hydration planning' important across age groups and warm climates?",
+      "rationale": "Adequate fluid intake supports temperature regulation, circulation, kidney function, and physical/cognitive performance—especially in hot weather, illness, or physical exertion.",
+      "choices": [
+        {
+          "text": "Supporting thermoregulation, circulation, kidney function, and daily performance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Humans never lose water through sweat or breath",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thirst only happens once a month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fluids only matter in sub-zero weather",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-215": [
+    {
+      "text": "How does 'protein-energy malnutrition (PEM)' affect immune competence?",
+      "rationale": "Inadequate protein and energy impairs lymphocyte function, antibody production, mucosal barriers, and complement/phagocytic defenses—increasing susceptibility to severe infections.",
+      "choices": [
+        {
+          "text": "It impairs immune cells, barriers, and defences, increasing infection risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Severe malnutrition boosts immunity above normal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nutrition has zero relationship with infection risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Malnutrition only affects fingernails",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which micronutrients play well-recognized roles in supporting normal immune cell function and mucosal integrity?",
+      "rationale": "Vitamins A, C, D, and E along with zinc, iron, and folate support epithelial barrier integrity and innate/adaptive immune responses (though excess megadoses can harm).",
+      "choices": [
+        {
+          "text": "Vitamins A, C, D, and zinc (within safe recommended levels)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lead, mercury, and arsenic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pure table sugar alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "None of these affect immunity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'infection–malnutrition cycle' in public and clinical nutrition?",
+      "rationale": "Infection reduces appetite, increases nutrient losses/metabolic demand, and impairs absorption—worsening malnutrition, which in turn makes future infections more frequent and severe.",
+      "choices": [
+        {
+          "text": "Infection worsens intake/losses/malnutrition, and malnutrition increases infection risk/severity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Malnutrition prevents all infections automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Infections never affect appetite or nutrients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The cycle only occurs in plants",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'food allergy' (immunologically mediated adverse food reaction) compared with a 'food intolerance'?",
+      "rationale": "A food allergy involves an immune system response (such as IgE-mediated reactions) to specific food proteins and can trigger severe/anaphylactic reactions even to tiny amounts, whereas intolerances (like lactose intolerance) do not involve that allergic immune pathway.",
+      "choices": [
+        {
+          "text": "Allergy involves an immune response (risking severe reactions); intolerance lacks that allergic immune mechanism",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Food allergies never cause serious reactions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lactose intolerance is an IgE anaphylactic allergy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They are identical in mechanism and risk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'celiac disease' (coeliac disease) in nutritional immunology?",
+      "rationale": "An immune-mediated small-intestinal enteropathy triggered by dietary gluten in genetically susceptible individuals, damaging villi and causing nutrient malabsorption.",
+      "choices": [
+        {
+          "text": "Immune-mediated small-bowel villous damage triggered by dietary gluten causing malabsorption",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A fungal infection of the toenail",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A vitamin C overdose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A bone fracture from jumping",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'colostrum' (the first yellowish milk produced after birth) nutritionally and immunologically valuable for newborns?",
+      "rationale": "Colostrum is rich in secretory IgA, lactoferrin, leukocytes, and growth/immune factors alongside concentrated nutrients—helping protect the newborn gut early.",
+      "choices": [
+        {
+          "text": "Rich in protective immune factors (like secretory IgA) and concentrated early nutrients",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Colostrum is pure water with zero immune factors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Colostrum is poisonous to newborns",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Colostrum only appears at age 10",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'gut microbiota' interact with host immunity and nutrition?",
+      "rationale": "Commensal gut microbes help train/modulate mucosal immunity, compete against pathogens, and ferment certain fibres into short-chain fatty acids.",
+      "choices": [
+        {
+          "text": "Supporting mucosal immunity, pathogen competition, and fibre fermentation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Gut microbes have zero interaction with the host",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every microbe in the gut is harmful",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antibiotics never affect gut ecology",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can 'unsupervised megadose supplementation' of micronutrients be risky for immune health?",
+      "rationale": "Excessive doses of certain nutrients (such as zinc or fat-soluble vitamins) can cause toxicity, impair other nutrients (e.g., high zinc impairing copper), or harm rather than boost immunity.",
+      "choices": [
+        {
+          "text": "Excessive doses can cause toxicity, nutrient imbalances, or adverse effects",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "More supplement is always infinitely better",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamins and minerals have zero upper limits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Megadoses never cause side effects",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'anaphylaxis' in the context of severe food allergy?",
+      "rationale": "A rapid, potentially life-threatening systemic allergic reaction requiring immediate emergency medical care (including epinephrine/adrenaline).",
+      "choices": [
+        {
+          "text": "Rapid, potentially life-threatening systemic allergic reaction needing urgent emergency care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A mild headache after sleeping late",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal hunger before lunch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A minor bruise",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'adequate nutritional support' important during chronic inflammatory or infectious illness?",
+      "rationale": "Supporting energy, protein, hydration, and micronutrient status helps preserve lean tissue, support recovery, and tolerate medical treatment better.",
+      "choices": [
+        {
+          "text": "Helping preserve lean mass, support recovery, and tolerate care better",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Starving a sick patient always speeds healing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nutrition never affects recovery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only IV fluids ever supply protein",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-216": [
+    {
+      "text": "What is a 'food–drug interaction' in clinical dietetics and pharmacology?",
+      "rationale": "An interaction where food, nutrients, or supplements alter how a medication is absorbed, distributed, metabolized, or excreted—or where a drug affects nutrient status or appetite.",
+      "choices": [
+        {
+          "text": "Food/nutrients altering drug handling/effect, or drugs affecting nutrition/appetite",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mixing pills into paint",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A drug losing its printed expiry date",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food and drugs never interact",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do some medications cause 'nausea, dry mouth, altered taste, or reduced appetite' as side effects?",
+      "rationale": "Many drugs irritate GI mucosa, affect central appetite/taste pathways, or dry saliva—directly reducing food intake and risking weight loss if unmanaged.",
+      "choices": [
+        {
+          "text": "Drug effects on GI mucosa, taste/smell, or appetite centres can lower intake",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Medications never cause GI or appetite side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dry mouth always increases appetite",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Side effects only happen in textbooks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is checking 'timing with meals' important when counselling patients on prescribed medications?",
+      "rationale": "Some medications absorb better with food or need food to reduce stomach irritation, whereas others absorb best on an empty stomach—so checking guidance/pharmacist instructions prevents reduced efficacy or GI upset.",
+      "choices": [
+        {
+          "text": "Meal timing can affect drug absorption, effectiveness, and stomach comfort",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Meal timing never affects any drug",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every tablet must be crushed into soup without asking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pharmacists never know about timing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can prolonged use of certain 'diuretics' affect electrolyte/nutrition status if unmonitored?",
+      "rationale": "Certain diuretics increase urinary loss of electrolytes (such as potassium or magnesium), making monitoring and appropriate dietary/clinical management important.",
+      "choices": [
+        {
+          "text": "Increasing urinary loss of electrolytes such as potassium depending on drug class",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Diuretics turn water into solid iron",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Electrolytes never change with diuretics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diuretics only affect hair colour",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a dietitian ask about 'herbal remedies and over-the-counter supplements' during a nutrition consult?",
+      "rationale": "Herbal products and supplements can interact with prescribed drugs or affect liver/kidney/GI function—surfacing them helps avoid hidden risks.",
+      "choices": [
+        {
+          "text": "Herbals/supplements can interact with drugs or affect organ/GI tolerance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Herbal products never interact with anything",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supplements have zero active ingredients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only prescription tablets matter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'diarrhoea or malabsorption' from medications or treatments likely to affect over time?",
+      "rationale": "Persistent diarrhoea or malabsorption increases fluid, electrolyte, and nutrient losses—requiring hydration, nutrient repletion, and clinical review.",
+      "choices": [
+        {
+          "text": "Fluid, electrolyte, and nutrient depletion requiring monitoring and support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Instant weight gain of 20 kg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete immunity to dehydration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero effect on hydration",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'adherence' (taking prescribed therapy safely as directed) relevant when counselling patients on diet?",
+      "rationale": "Diet works alongside—not in place of—prescribed therapy; supporting safe adherence and realistic lifestyle habits helps achieve clinical goals.",
+      "choices": [
+        {
+          "text": "Diet supports overall care alongside prescribed therapy rather than replacing it",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patients should stop prescribed drugs on their own based on diet advice alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medication has zero role in chronic disease",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dietitians write prescription controlled drugs independently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'bioavailability' in basic pharmacology and nutrition?",
+      "rationale": "Bioavailability is the fraction/rate of an administered dose (drug or nutrient) that reaches systemic circulation intact to exert its effect.",
+      "choices": [
+        {
+          "text": "Proportion/rate of an ingested/administered substance reaching systemic circulation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shelf life of a cardboard box",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Price of a tablet in cedis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Colour of a pill coating",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'constipation' common with certain medications (such as opioids or some iron/calcium supplements), and how does nutrition help?",
+      "rationale": "Medications can slow gut motility or harden stools; adequate fluids, dietary fibre (as appropriate), and physical activity as tolerated help ease constipation.",
+      "choices": [
+        {
+          "text": "Adequate fluids, appropriate fibre, and tolerated activity help support bowel motility",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Drinking zero water cures constipation fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Constipation never occurs with medications",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removing all fibre helps every case",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When unsure about a specific drug–nutrient or food–drug interaction, who is the right team member to consult?",
+      "rationale": "Collaborating with the prescribing clinician and clinical pharmacist ensures safe, accurate guidance tailored to the patient's exact regimen.",
+      "choices": [
+        {
+          "text": "The prescribing clinician and pharmacist",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A random bystander on the street",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guessing without checking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring the medication list",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-217": [
+    {
+      "text": "In quantity food production, why is 'standardized recipe scaling' essential when cooking for large groups or hospital wards?",
+      "rationale": "Standardized recipes with accurate yield and ingredient scaling maintain consistent portion sizes, nutrition profiles, food cost control, and predictable batch quantities.",
+      "choices": [
+        {
+          "text": "Maintaining consistent portion sizes, nutrition, cost control, and batch yields",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Running out of food halfway through lunch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cooking ten times too much food every day with zero cost tracking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guessing amounts randomly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'temperature danger zone' concept in food safety during quantity food preparation and service?",
+      "rationale": "Keeping perishable foods out of unsafe warm temperature ranges—cooking thoroughly to safe temperatures, holding hot foods hot, chilling/refrigerating promptly, and minimizing time in risky temperatures—limits bacterial growth and toxin formation.",
+      "choices": [
+        {
+          "text": "Controlling time and temperature (cooking thoroughly, holding hot/cold safely, avoiding prolonged warm holding)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving cooked stews in warm pots all afternoon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thawing frozen meat on a warm counter for 18 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Temperature never affects food bacteria",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'cross-contamination' in a commercial or institutional kitchen?",
+      "rationale": "Transfer of harmful microorganisms or allergens from raw/contaminated foods, hands, utensils, or surfaces to ready-to-eat or clean foods.",
+      "choices": [
+        {
+          "text": "Transfer of pathogens or allergens from contaminated sources/surfaces to safe foods",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using clean separate cutting boards for raw meat and ready-to-eat salad",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Washing hands thoroughly before handling food",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Storing raw fish below ready-to-eat items in covered containers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'portion control' (using standardized ladles, scoops, or weights) important in quantity food service?",
+      "rationale": "Standardized portion tools keep serving sizes consistent across staff and shifts—protecting food budgets, preventing shortages, and aligning actual intake with planned nutrition.",
+      "choices": [
+        {
+          "text": "Keeping servings consistent for budget control, stock sufficiency, and nutrition alignment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making some plates huge and others tiny randomly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Throwing away half of every batch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Portion size never affects cost",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In food purchasing and receiving, why should staff inspect deliveries BEFORE signing off or storing goods?",
+      "rationale": "Checking quantities, quality/freshness, packaging integrity, temperature, and expiry dates catches damaged, short-weighted, or expired items before they enter kitchen stock.",
+      "choices": [
+        {
+          "text": "Catching damaged, short-weighted, temperature-abused, or expired goods before storage",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Signing invoices blindly in the dark",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accepting torn, spoiled bags without checking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Receiving checks waste time",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'FIFO' (First In, First Out) or 'FEFO' (First Expired, First Out) achieve in food storerooms?",
+      "rationale": "Using older or sooner-expiring stock first reduces spoilage, waste, and accidental use of expired ingredients.",
+      "choices": [
+        {
+          "text": "Reducing spoilage, waste, and accidental use of expired stock",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Burying older bags at the back until they rot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mixing new and old stock with no dates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increasing storeroom mould",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'cleaning vs sanitizing' an important distinction in food service sanitation?",
+      "rationale": "Cleaning removes visible soil, grease, and food debris with detergent/water; sanitizing reduces remaining microorganisms on clean surfaces to safe levels.",
+      "choices": [
+        {
+          "text": "Cleaning removes visible soil/debris; sanitizing lowers microbes on clean surfaces",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They are identical steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sanitizing over thick grease works better than cleaning first",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kitchen surfaces never need cleaning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a key operational step in 'waste reduction' during quantity food production?",
+      "rationale": "Accurate demand/portion forecasting, proper storage, trim/batch planning, and separating food/general waste properly reduce avoidable waste and cost.",
+      "choices": [
+        {
+          "text": "Accurate forecasting, proper storage, careful prep, and good waste separation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cooking triple the needed batch every day with no plan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving dry goods open to pests",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring waste completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must kitchen staff who have 'diarrhoea, vomiting, or infected skin lesions' follow exclusion/reporting rules?",
+      "rationale": "Ill food handlers can contaminate food or surfaces with pathogens, risking foodborne illness outbreaks among staff, patients, or customers.",
+      "choices": [
+        {
+          "text": "Preventing foodborne pathogen transmission to food and diners",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Illness makes food safer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food handlers never transmit microbes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reporting illness is optional during outbreaks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'as-purchased (AP) vs edible portion (EP)' weight account for in recipe costing and ordering?",
+      "rationale": "Raw purchased foods often lose weight from peeling, trimming, bones, seeds, or cooking shrinkage—EP weight reflects what is actually eaten/used.",
+      "choices": [
+        {
+          "text": "Weight changes from trimming, peeling, refuse, or prep yield before serving",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Peels and bones always weigh zero",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "AP and EP weights are always identical",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recipe cost ignores ingredient waste",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-218": [
+    {
+      "text": "During 'adolescence', why do energy, protein, calcium, and iron needs increase relative to middle childhood?",
+      "rationale": "Adolescence brings rapid physical growth (growth spurt), hormonal/pubertal changes, increased lean/bone mass accretion, and menstrual iron losses in girls.",
+      "choices": [
+        {
+          "text": "Rapid growth spurt, bone/muscle accretion, and menstrual iron needs support higher demands",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adolescents stop growing completely at age 11",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calcium is not needed during bone growth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adolescent nutrition never affects adult health",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'folate' (folic acid) merit special attention before and during early pregnancy?",
+      "rationale": "Adequate folate status around conception and early gestation supports rapid cell division and helps reduce the risk of neural tube defects.",
+      "choices": [
+        {
+          "text": "Supporting early cell division and helping reduce neural tube defect risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Folate only affects hair colour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pregnancy never changes nutrient needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Folate is harmful in early pregnancy at recommended levels",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In 'older adults' (geriatric nutrition), which physiological changes commonly affect eating and nutritional status?",
+      "rationale": "Reduced appetite/taste/smell, dental/chewing issues, lower thirst cues, sarcopenia (age-related muscle loss), altered GI motility, and chronic conditions/medications.",
+      "choices": [
+        {
+          "text": "Appetite/taste shifts, dental/chewing changes, lower thirst, muscle loss, and medications",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Older adults never lose muscle mass or dental function",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medications never affect appetite in older adults",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hydration needs vanish with age",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'sarcopenia' in older adulthood, and which dietary habits help support muscle maintenance alongside exercise?",
+      "rationale": "Sarcopenia is age-related loss of skeletal muscle mass and strength; adequate distributed protein intake and resistance/physical activity as safe help support muscle maintenance.",
+      "choices": [
+        {
+          "text": "Age-related muscle mass/strength loss; supported by adequate protein and physical activity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive height growth in old age",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A type of tooth cavity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protein has no role in muscle maintenance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should 'empty-calorie / nutrient-poor foods' be limited when an older adult or child has a small appetite?",
+      "rationale": "When appetite or stomach capacity is limited, every bite/sip counts—prioritizing nutrient-dense foods helps meet protein and micronutrient needs without crowding out nutrition.",
+      "choices": [
+        {
+          "text": "Small appetites need nutrient-dense foods so limited intake still supplies key nutrients",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sugary sodas supply high protein and iron",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nutrient density never matters when intake is small",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Appetite never limits intake",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During 'lactation', why does maternal fluid and energy/nutrient support matter?",
+      "rationale": "Producing breast milk requires additional energy and nutrients (and adequate fluids to support maternal comfort and hydration), while severe maternal depletion harms maternal health.",
+      "choices": [
+        {
+          "text": "Milk production adds energy/nutrient demands and requires maternal hydration and support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lactation requires zero extra energy or care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maternal health is irrelevant during breastfeeding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Breast milk is made without nutrients",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common nutrition challenge in 'adolescents' that dietitians and educators address?",
+      "rationale": "Irregular meals, skipping breakfast, ultra-processed snacks/sugary drinks, body-image pressures, and peer/school food environments.",
+      "choices": [
+        {
+          "text": "Skipped meals, sugary/processed snacks, body-image pressures, and school/home food habits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adolescents never eat snacks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food environment never affects teenagers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adolescents have identical needs to newborns",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'bone mineral accrual' during childhood and adolescence important for later life?",
+      "rationale": "Building strong peak bone mass during growth years—supported by calcium, vitamin D, physical activity, and balanced nutrition—helps protect bone strength later in life.",
+      "choices": [
+        {
+          "text": "Building peak bone mass in growth years helps support bone health later in life",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bones stop forming calcium after age 2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Physical activity weakens healthy bones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bone health only matters at age 90",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'dehydration' often present differently in older adults compared with younger adults?",
+      "rationale": "Older adults may have blunted thirst signals and subtle signs (like confusion, weakness, or dizziness) rather than classic strong thirst alone.",
+      "choices": [
+        {
+          "text": "Thirst cues can be blunted, and signs may include confusion, weakness, or dizziness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Older adults always feel extreme thirst immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dehydration never causes confusion or weakness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Older adults never get dehydrated",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should nutrition counselling across the 'lifespan' adapt goals to the person's stage of life?",
+      "rationale": "Growth, pregnancy/lactation, working adulthood, and older age each carry distinct physiological priorities, vulnerabilities, and practical realities.",
+      "choices": [
+        {
+          "text": "Each life stage has distinct physiological priorities, risks, and practical realities",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A 75-year-old and a 7-year-old have identical needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Life stage never changes nutrition advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only adults ever need nutrition guidance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
