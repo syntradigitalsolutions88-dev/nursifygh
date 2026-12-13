@@ -1,0 +1,3146 @@
+{
+  "NUT-223": [
+    {
+      "text": "In Food Microbiology & Safety (NUT-223), which principle best guides safe nutrition practice?",
+      "rationale": "Safe practice in Food Microbiology & Safety relies on accurate assessment, evidence-based reasoning, and tailoring guidance to individual needs.",
+      "choices": [
+        {
+          "text": "Evidence-based assessment tailored to individual clinical and household needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one rigid rule regardless of clinical or social context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on unverified claims without checking evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping follow-up after initial advice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is individualized clinical and household context essential when applying concepts from Food Microbiology & Safety (NUT-223)?",
+      "rationale": "Real-world feasibility, affordability, culture, and health status determine whether nutrition guidance works safely in practice.",
+      "choices": [
+        {
+          "text": "Household context never affects practical dietary outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Real-world feasibility, affordability, culture, and health status shape safe adherence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cost and food access are identical across all settings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individualized plans ignore patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reviewing a patient or community case in Food Microbiology & Safety (NUT-223), which step should take priority first?",
+      "rationale": "Identifying immediate safety risks, nutritional vulnerability, or data gaps first prevents harm and focuses care where it is needed most.",
+      "choices": [
+        {
+          "text": "Ignoring incomplete or conflicting information without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigning complex changes before checking baseline tolerance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identifying immediate safety risks, vulnerability, and key data gaps first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating every patient identically regardless of risk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common pitfall when interpreting findings in Food Microbiology & Safety (NUT-223)?",
+      "rationale": "Relying on a single isolated observation without cross-checking context, trends, or limitations can lead to misinterpretation.",
+      "choices": [
+        {
+          "text": "Cross-checking multiple sources reduces misinterpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context helps distinguish real change from measurement error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documenting limitations improves clarity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on one isolated finding without checking context or limitations",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective interprofessional collaboration support outcomes in Food Microbiology & Safety (NUT-223)?",
+      "rationale": "Coordinating with clinical, nursing, laboratory, records, and community teams keeps nutrition plans aligned with overall care and safe follow-up.",
+      "choices": [
+        {
+          "text": "Coordinating nutrition plans with the wider care and support team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working in total isolation with conflicting instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding relevant nutrition observations from care teammates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming other disciplines never influence nutritional status",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate documentation important in workflows related to Food Microbiology & Safety (NUT-223)?",
+      "rationale": "Clear documentation supports continuity of care, quality review, accountability, and safe handoffs across visits and providers.",
+      "choices": [
+        {
+          "text": "Accurate records help teams track progress over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supporting care continuity, safe handoffs, and accountability across visits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear notes reduce miscommunication between shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documentation underpins quality audit and review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should progress and effectiveness be evaluated over time in Food Microbiology & Safety (NUT-223)?",
+      "rationale": "Tracking relevant indicators alongside practical barriers lets practitioners adjust plans early when goals are not met.",
+      "choices": [
+        {
+          "text": "Never reviewing whether a plan worked after the first visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming the patient without exploring real barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracking relevant indicators and practical barriers over time to adjust care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing everything at once without tracking what helps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice best strengthens long-term sustainability in Food Microbiology & Safety (NUT-223)?",
+      "rationale": "Building realistic habits, clear communication, and ongoing support helps changes last beyond short-term effort.",
+      "choices": [
+        {
+          "text": "Sudden extreme restrictions are rarely sustainable long-term",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear 'why' and 'how' guidance supports everyday choices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reviewing barriers helps keep plans realistic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic habits, clear communication, and ongoing practical support",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethical and safety boundaries be handled in practice areas covered by Food Microbiology & Safety (NUT-223)?",
+      "rationale": "Practising within competence and supervision, protecting confidentiality, and escalating uncertainty or risk safeguards patients and teams.",
+      "choices": [
+        {
+          "text": "Practising within scope, protecting confidentiality, and escalating risks promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting outside training when unsure to avoid asking for help",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually when convenient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating safety checklists as optional formalities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes educational counselling most effective when applying Food Microbiology & Safety (NUT-223) with clients or families?",
+      "rationale": "Using plain language, checking understanding, and focusing on practical next steps helps clients apply guidance safely at home.",
+      "choices": [
+        {
+          "text": "Using dense technical jargon without explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, checking understanding, and practical home-ready steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving overwhelming instructions with zero priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming clients automatically recall every detail after one mention",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-224": [
+    {
+      "text": "In Food Analysis & Product Development (NUT-224), which principle best guides safe nutrition practice?",
+      "rationale": "Safe practice in Food Analysis & Product Development relies on accurate assessment, evidence-based reasoning, and tailoring guidance to individual needs.",
+      "choices": [
+        {
+          "text": "Applying one rigid rule regardless of clinical or social context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on unverified claims without checking evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Evidence-based assessment tailored to individual clinical and household needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping follow-up after initial advice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is individualized clinical and household context essential when applying concepts from Food Analysis & Product Development (NUT-224)?",
+      "rationale": "Real-world feasibility, affordability, culture, and health status determine whether nutrition guidance works safely in practice.",
+      "choices": [
+        {
+          "text": "Household context never affects practical dietary outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cost and food access are identical across all settings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individualized plans ignore patient safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Real-world feasibility, affordability, culture, and health status shape safe adherence",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reviewing a patient or community case in Food Analysis & Product Development (NUT-224), which step should take priority first?",
+      "rationale": "Identifying immediate safety risks, nutritional vulnerability, or data gaps first prevents harm and focuses care where it is needed most.",
+      "choices": [
+        {
+          "text": "Identifying immediate safety risks, vulnerability, and key data gaps first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring incomplete or conflicting information without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigning complex changes before checking baseline tolerance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating every patient identically regardless of risk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common pitfall when interpreting findings in Food Analysis & Product Development (NUT-224)?",
+      "rationale": "Relying on a single isolated observation without cross-checking context, trends, or limitations can lead to misinterpretation.",
+      "choices": [
+        {
+          "text": "Cross-checking multiple sources reduces misinterpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on one isolated finding without checking context or limitations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Context helps distinguish real change from measurement error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documenting limitations improves clarity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective interprofessional collaboration support outcomes in Food Analysis & Product Development (NUT-224)?",
+      "rationale": "Coordinating with clinical, nursing, laboratory, records, and community teams keeps nutrition plans aligned with overall care and safe follow-up.",
+      "choices": [
+        {
+          "text": "Working in total isolation with conflicting instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding relevant nutrition observations from care teammates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coordinating nutrition plans with the wider care and support team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming other disciplines never influence nutritional status",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate documentation important in workflows related to Food Analysis & Product Development (NUT-224)?",
+      "rationale": "Clear documentation supports continuity of care, quality review, accountability, and safe handoffs across visits and providers.",
+      "choices": [
+        {
+          "text": "Accurate records help teams track progress over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear notes reduce miscommunication between shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documentation underpins quality audit and review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supporting care continuity, safe handoffs, and accountability across visits",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should progress and effectiveness be evaluated over time in Food Analysis & Product Development (NUT-224)?",
+      "rationale": "Tracking relevant indicators alongside practical barriers lets practitioners adjust plans early when goals are not met.",
+      "choices": [
+        {
+          "text": "Tracking relevant indicators and practical barriers over time to adjust care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never reviewing whether a plan worked after the first visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming the patient without exploring real barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing everything at once without tracking what helps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice best strengthens long-term sustainability in Food Analysis & Product Development (NUT-224)?",
+      "rationale": "Building realistic habits, clear communication, and ongoing support helps changes last beyond short-term effort.",
+      "choices": [
+        {
+          "text": "Sudden extreme restrictions are rarely sustainable long-term",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic habits, clear communication, and ongoing practical support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear 'why' and 'how' guidance supports everyday choices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reviewing barriers helps keep plans realistic",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethical and safety boundaries be handled in practice areas covered by Food Analysis & Product Development (NUT-224)?",
+      "rationale": "Practising within competence and supervision, protecting confidentiality, and escalating uncertainty or risk safeguards patients and teams.",
+      "choices": [
+        {
+          "text": "Acting outside training when unsure to avoid asking for help",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually when convenient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Practising within scope, protecting confidentiality, and escalating risks promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating safety checklists as optional formalities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes educational counselling most effective when applying Food Analysis & Product Development (NUT-224) with clients or families?",
+      "rationale": "Using plain language, checking understanding, and focusing on practical next steps helps clients apply guidance safely at home.",
+      "choices": [
+        {
+          "text": "Using dense technical jargon without explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving overwhelming instructions with zero priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming clients automatically recall every detail after one mention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, checking understanding, and practical home-ready steps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-225": [
+    {
+      "text": "In Clinical Reasoning & Decision Making in Dietetics (NUT-225), which principle best guides safe nutrition practice?",
+      "rationale": "Safe practice in Clinical Reasoning & Decision Making in Dietetics relies on accurate assessment, evidence-based reasoning, and tailoring guidance to individual needs.",
+      "choices": [
+        {
+          "text": "Evidence-based assessment tailored to individual clinical and household needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one rigid rule regardless of clinical or social context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on unverified claims without checking evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping follow-up after initial advice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is individualized clinical and household context essential when applying concepts from Clinical Reasoning & Decision Making in Dietetics (NUT-225)?",
+      "rationale": "Real-world feasibility, affordability, culture, and health status determine whether nutrition guidance works safely in practice.",
+      "choices": [
+        {
+          "text": "Household context never affects practical dietary outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Real-world feasibility, affordability, culture, and health status shape safe adherence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cost and food access are identical across all settings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individualized plans ignore patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reviewing a patient or community case in Clinical Reasoning & Decision Making in Dietetics (NUT-225), which step should take priority first?",
+      "rationale": "Identifying immediate safety risks, nutritional vulnerability, or data gaps first prevents harm and focuses care where it is needed most.",
+      "choices": [
+        {
+          "text": "Ignoring incomplete or conflicting information without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigning complex changes before checking baseline tolerance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identifying immediate safety risks, vulnerability, and key data gaps first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating every patient identically regardless of risk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common pitfall when interpreting findings in Clinical Reasoning & Decision Making in Dietetics (NUT-225)?",
+      "rationale": "Relying on a single isolated observation without cross-checking context, trends, or limitations can lead to misinterpretation.",
+      "choices": [
+        {
+          "text": "Cross-checking multiple sources reduces misinterpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context helps distinguish real change from measurement error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documenting limitations improves clarity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on one isolated finding without checking context or limitations",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective interprofessional collaboration support outcomes in Clinical Reasoning & Decision Making in Dietetics (NUT-225)?",
+      "rationale": "Coordinating with clinical, nursing, laboratory, records, and community teams keeps nutrition plans aligned with overall care and safe follow-up.",
+      "choices": [
+        {
+          "text": "Coordinating nutrition plans with the wider care and support team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working in total isolation with conflicting instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding relevant nutrition observations from care teammates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming other disciplines never influence nutritional status",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate documentation important in workflows related to Clinical Reasoning & Decision Making in Dietetics (NUT-225)?",
+      "rationale": "Clear documentation supports continuity of care, quality review, accountability, and safe handoffs across visits and providers.",
+      "choices": [
+        {
+          "text": "Accurate records help teams track progress over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supporting care continuity, safe handoffs, and accountability across visits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear notes reduce miscommunication between shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documentation underpins quality audit and review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should progress and effectiveness be evaluated over time in Clinical Reasoning & Decision Making in Dietetics (NUT-225)?",
+      "rationale": "Tracking relevant indicators alongside practical barriers lets practitioners adjust plans early when goals are not met.",
+      "choices": [
+        {
+          "text": "Never reviewing whether a plan worked after the first visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming the patient without exploring real barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracking relevant indicators and practical barriers over time to adjust care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing everything at once without tracking what helps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice best strengthens long-term sustainability in Clinical Reasoning & Decision Making in Dietetics (NUT-225)?",
+      "rationale": "Building realistic habits, clear communication, and ongoing support helps changes last beyond short-term effort.",
+      "choices": [
+        {
+          "text": "Sudden extreme restrictions are rarely sustainable long-term",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear 'why' and 'how' guidance supports everyday choices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reviewing barriers helps keep plans realistic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic habits, clear communication, and ongoing practical support",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethical and safety boundaries be handled in practice areas covered by Clinical Reasoning & Decision Making in Dietetics (NUT-225)?",
+      "rationale": "Practising within competence and supervision, protecting confidentiality, and escalating uncertainty or risk safeguards patients and teams.",
+      "choices": [
+        {
+          "text": "Practising within scope, protecting confidentiality, and escalating risks promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting outside training when unsure to avoid asking for help",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually when convenient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating safety checklists as optional formalities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes educational counselling most effective when applying Clinical Reasoning & Decision Making in Dietetics (NUT-225) with clients or families?",
+      "rationale": "Using plain language, checking understanding, and focusing on practical next steps helps clients apply guidance safely at home.",
+      "choices": [
+        {
+          "text": "Using dense technical jargon without explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, checking understanding, and practical home-ready steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving overwhelming instructions with zero priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming clients automatically recall every detail after one mention",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-226": [
+    {
+      "text": "In General Pathology (Nutrition Focus) (NUT-226), which principle best guides safe nutrition practice?",
+      "rationale": "Safe practice in General Pathology (Nutrition Focus) relies on accurate assessment, evidence-based reasoning, and tailoring guidance to individual needs.",
+      "choices": [
+        {
+          "text": "Applying one rigid rule regardless of clinical or social context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on unverified claims without checking evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Evidence-based assessment tailored to individual clinical and household needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping follow-up after initial advice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is individualized clinical and household context essential when applying concepts from General Pathology (Nutrition Focus) (NUT-226)?",
+      "rationale": "Real-world feasibility, affordability, culture, and health status determine whether nutrition guidance works safely in practice.",
+      "choices": [
+        {
+          "text": "Household context never affects practical dietary outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cost and food access are identical across all settings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individualized plans ignore patient safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Real-world feasibility, affordability, culture, and health status shape safe adherence",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reviewing a patient or community case in General Pathology (Nutrition Focus) (NUT-226), which step should take priority first?",
+      "rationale": "Identifying immediate safety risks, nutritional vulnerability, or data gaps first prevents harm and focuses care where it is needed most.",
+      "choices": [
+        {
+          "text": "Identifying immediate safety risks, vulnerability, and key data gaps first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring incomplete or conflicting information without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigning complex changes before checking baseline tolerance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating every patient identically regardless of risk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common pitfall when interpreting findings in General Pathology (Nutrition Focus) (NUT-226)?",
+      "rationale": "Relying on a single isolated observation without cross-checking context, trends, or limitations can lead to misinterpretation.",
+      "choices": [
+        {
+          "text": "Cross-checking multiple sources reduces misinterpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on one isolated finding without checking context or limitations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Context helps distinguish real change from measurement error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documenting limitations improves clarity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective interprofessional collaboration support outcomes in General Pathology (Nutrition Focus) (NUT-226)?",
+      "rationale": "Coordinating with clinical, nursing, laboratory, records, and community teams keeps nutrition plans aligned with overall care and safe follow-up.",
+      "choices": [
+        {
+          "text": "Working in total isolation with conflicting instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding relevant nutrition observations from care teammates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coordinating nutrition plans with the wider care and support team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming other disciplines never influence nutritional status",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate documentation important in workflows related to General Pathology (Nutrition Focus) (NUT-226)?",
+      "rationale": "Clear documentation supports continuity of care, quality review, accountability, and safe handoffs across visits and providers.",
+      "choices": [
+        {
+          "text": "Accurate records help teams track progress over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear notes reduce miscommunication between shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documentation underpins quality audit and review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supporting care continuity, safe handoffs, and accountability across visits",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should progress and effectiveness be evaluated over time in General Pathology (Nutrition Focus) (NUT-226)?",
+      "rationale": "Tracking relevant indicators alongside practical barriers lets practitioners adjust plans early when goals are not met.",
+      "choices": [
+        {
+          "text": "Tracking relevant indicators and practical barriers over time to adjust care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never reviewing whether a plan worked after the first visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming the patient without exploring real barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing everything at once without tracking what helps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice best strengthens long-term sustainability in General Pathology (Nutrition Focus) (NUT-226)?",
+      "rationale": "Building realistic habits, clear communication, and ongoing support helps changes last beyond short-term effort.",
+      "choices": [
+        {
+          "text": "Sudden extreme restrictions are rarely sustainable long-term",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic habits, clear communication, and ongoing practical support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear 'why' and 'how' guidance supports everyday choices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reviewing barriers helps keep plans realistic",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethical and safety boundaries be handled in practice areas covered by General Pathology (Nutrition Focus) (NUT-226)?",
+      "rationale": "Practising within competence and supervision, protecting confidentiality, and escalating uncertainty or risk safeguards patients and teams.",
+      "choices": [
+        {
+          "text": "Acting outside training when unsure to avoid asking for help",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually when convenient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Practising within scope, protecting confidentiality, and escalating risks promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating safety checklists as optional formalities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes educational counselling most effective when applying General Pathology (Nutrition Focus) (NUT-226) with clients or families?",
+      "rationale": "Using plain language, checking understanding, and focusing on practical next steps helps clients apply guidance safely at home.",
+      "choices": [
+        {
+          "text": "Using dense technical jargon without explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving overwhelming instructions with zero priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming clients automatically recall every detail after one mention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, checking understanding, and practical home-ready steps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-227": [
+    {
+      "text": "In Clinical Practice II (NUT-227), which principle best guides safe nutrition practice?",
+      "rationale": "Safe practice in Clinical Practice II relies on accurate assessment, evidence-based reasoning, and tailoring guidance to individual needs.",
+      "choices": [
+        {
+          "text": "Evidence-based assessment tailored to individual clinical and household needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one rigid rule regardless of clinical or social context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on unverified claims without checking evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping follow-up after initial advice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is individualized clinical and household context essential when applying concepts from Clinical Practice II (NUT-227)?",
+      "rationale": "Real-world feasibility, affordability, culture, and health status determine whether nutrition guidance works safely in practice.",
+      "choices": [
+        {
+          "text": "Household context never affects practical dietary outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Real-world feasibility, affordability, culture, and health status shape safe adherence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cost and food access are identical across all settings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individualized plans ignore patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reviewing a patient or community case in Clinical Practice II (NUT-227), which step should take priority first?",
+      "rationale": "Identifying immediate safety risks, nutritional vulnerability, or data gaps first prevents harm and focuses care where it is needed most.",
+      "choices": [
+        {
+          "text": "Ignoring incomplete or conflicting information without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigning complex changes before checking baseline tolerance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identifying immediate safety risks, vulnerability, and key data gaps first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating every patient identically regardless of risk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common pitfall when interpreting findings in Clinical Practice II (NUT-227)?",
+      "rationale": "Relying on a single isolated observation without cross-checking context, trends, or limitations can lead to misinterpretation.",
+      "choices": [
+        {
+          "text": "Cross-checking multiple sources reduces misinterpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context helps distinguish real change from measurement error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documenting limitations improves clarity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on one isolated finding without checking context or limitations",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective interprofessional collaboration support outcomes in Clinical Practice II (NUT-227)?",
+      "rationale": "Coordinating with clinical, nursing, laboratory, records, and community teams keeps nutrition plans aligned with overall care and safe follow-up.",
+      "choices": [
+        {
+          "text": "Coordinating nutrition plans with the wider care and support team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working in total isolation with conflicting instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding relevant nutrition observations from care teammates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming other disciplines never influence nutritional status",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate documentation important in workflows related to Clinical Practice II (NUT-227)?",
+      "rationale": "Clear documentation supports continuity of care, quality review, accountability, and safe handoffs across visits and providers.",
+      "choices": [
+        {
+          "text": "Accurate records help teams track progress over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supporting care continuity, safe handoffs, and accountability across visits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear notes reduce miscommunication between shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documentation underpins quality audit and review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should progress and effectiveness be evaluated over time in Clinical Practice II (NUT-227)?",
+      "rationale": "Tracking relevant indicators alongside practical barriers lets practitioners adjust plans early when goals are not met.",
+      "choices": [
+        {
+          "text": "Never reviewing whether a plan worked after the first visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming the patient without exploring real barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracking relevant indicators and practical barriers over time to adjust care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing everything at once without tracking what helps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice best strengthens long-term sustainability in Clinical Practice II (NUT-227)?",
+      "rationale": "Building realistic habits, clear communication, and ongoing support helps changes last beyond short-term effort.",
+      "choices": [
+        {
+          "text": "Sudden extreme restrictions are rarely sustainable long-term",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear 'why' and 'how' guidance supports everyday choices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reviewing barriers helps keep plans realistic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic habits, clear communication, and ongoing practical support",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethical and safety boundaries be handled in practice areas covered by Clinical Practice II (NUT-227)?",
+      "rationale": "Practising within competence and supervision, protecting confidentiality, and escalating uncertainty or risk safeguards patients and teams.",
+      "choices": [
+        {
+          "text": "Practising within scope, protecting confidentiality, and escalating risks promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting outside training when unsure to avoid asking for help",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually when convenient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating safety checklists as optional formalities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes educational counselling most effective when applying Clinical Practice II (NUT-227) with clients or families?",
+      "rationale": "Using plain language, checking understanding, and focusing on practical next steps helps clients apply guidance safely at home.",
+      "choices": [
+        {
+          "text": "Using dense technical jargon without explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, checking understanding, and practical home-ready steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving overwhelming instructions with zero priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming clients automatically recall every detail after one mention",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-315": [
+    {
+      "text": "In Diet and Disease I (NUT-315), which principle best guides safe nutrition practice?",
+      "rationale": "Safe practice in Diet and Disease I relies on accurate assessment, evidence-based reasoning, and tailoring guidance to individual needs.",
+      "choices": [
+        {
+          "text": "Applying one rigid rule regardless of clinical or social context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on unverified claims without checking evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Evidence-based assessment tailored to individual clinical and household needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping follow-up after initial advice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is individualized clinical and household context essential when applying concepts from Diet and Disease I (NUT-315)?",
+      "rationale": "Real-world feasibility, affordability, culture, and health status determine whether nutrition guidance works safely in practice.",
+      "choices": [
+        {
+          "text": "Household context never affects practical dietary outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cost and food access are identical across all settings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individualized plans ignore patient safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Real-world feasibility, affordability, culture, and health status shape safe adherence",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reviewing a patient or community case in Diet and Disease I (NUT-315), which step should take priority first?",
+      "rationale": "Identifying immediate safety risks, nutritional vulnerability, or data gaps first prevents harm and focuses care where it is needed most.",
+      "choices": [
+        {
+          "text": "Identifying immediate safety risks, vulnerability, and key data gaps first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring incomplete or conflicting information without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigning complex changes before checking baseline tolerance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating every patient identically regardless of risk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common pitfall when interpreting findings in Diet and Disease I (NUT-315)?",
+      "rationale": "Relying on a single isolated observation without cross-checking context, trends, or limitations can lead to misinterpretation.",
+      "choices": [
+        {
+          "text": "Cross-checking multiple sources reduces misinterpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on one isolated finding without checking context or limitations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Context helps distinguish real change from measurement error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documenting limitations improves clarity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective interprofessional collaboration support outcomes in Diet and Disease I (NUT-315)?",
+      "rationale": "Coordinating with clinical, nursing, laboratory, records, and community teams keeps nutrition plans aligned with overall care and safe follow-up.",
+      "choices": [
+        {
+          "text": "Working in total isolation with conflicting instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding relevant nutrition observations from care teammates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coordinating nutrition plans with the wider care and support team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming other disciplines never influence nutritional status",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate documentation important in workflows related to Diet and Disease I (NUT-315)?",
+      "rationale": "Clear documentation supports continuity of care, quality review, accountability, and safe handoffs across visits and providers.",
+      "choices": [
+        {
+          "text": "Accurate records help teams track progress over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear notes reduce miscommunication between shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documentation underpins quality audit and review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supporting care continuity, safe handoffs, and accountability across visits",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should progress and effectiveness be evaluated over time in Diet and Disease I (NUT-315)?",
+      "rationale": "Tracking relevant indicators alongside practical barriers lets practitioners adjust plans early when goals are not met.",
+      "choices": [
+        {
+          "text": "Tracking relevant indicators and practical barriers over time to adjust care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never reviewing whether a plan worked after the first visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming the patient without exploring real barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing everything at once without tracking what helps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice best strengthens long-term sustainability in Diet and Disease I (NUT-315)?",
+      "rationale": "Building realistic habits, clear communication, and ongoing support helps changes last beyond short-term effort.",
+      "choices": [
+        {
+          "text": "Sudden extreme restrictions are rarely sustainable long-term",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic habits, clear communication, and ongoing practical support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear 'why' and 'how' guidance supports everyday choices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reviewing barriers helps keep plans realistic",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethical and safety boundaries be handled in practice areas covered by Diet and Disease I (NUT-315)?",
+      "rationale": "Practising within competence and supervision, protecting confidentiality, and escalating uncertainty or risk safeguards patients and teams.",
+      "choices": [
+        {
+          "text": "Acting outside training when unsure to avoid asking for help",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually when convenient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Practising within scope, protecting confidentiality, and escalating risks promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating safety checklists as optional formalities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes educational counselling most effective when applying Diet and Disease I (NUT-315) with clients or families?",
+      "rationale": "Using plain language, checking understanding, and focusing on practical next steps helps clients apply guidance safely at home.",
+      "choices": [
+        {
+          "text": "Using dense technical jargon without explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving overwhelming instructions with zero priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming clients automatically recall every detail after one mention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, checking understanding, and practical home-ready steps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-316": [
+    {
+      "text": "In Nutrition & Human Metabolism (NUT-316), which principle best guides safe nutrition practice?",
+      "rationale": "Safe practice in Nutrition & Human Metabolism relies on accurate assessment, evidence-based reasoning, and tailoring guidance to individual needs.",
+      "choices": [
+        {
+          "text": "Evidence-based assessment tailored to individual clinical and household needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one rigid rule regardless of clinical or social context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on unverified claims without checking evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping follow-up after initial advice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is individualized clinical and household context essential when applying concepts from Nutrition & Human Metabolism (NUT-316)?",
+      "rationale": "Real-world feasibility, affordability, culture, and health status determine whether nutrition guidance works safely in practice.",
+      "choices": [
+        {
+          "text": "Household context never affects practical dietary outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Real-world feasibility, affordability, culture, and health status shape safe adherence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cost and food access are identical across all settings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individualized plans ignore patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reviewing a patient or community case in Nutrition & Human Metabolism (NUT-316), which step should take priority first?",
+      "rationale": "Identifying immediate safety risks, nutritional vulnerability, or data gaps first prevents harm and focuses care where it is needed most.",
+      "choices": [
+        {
+          "text": "Ignoring incomplete or conflicting information without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigning complex changes before checking baseline tolerance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identifying immediate safety risks, vulnerability, and key data gaps first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating every patient identically regardless of risk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common pitfall when interpreting findings in Nutrition & Human Metabolism (NUT-316)?",
+      "rationale": "Relying on a single isolated observation without cross-checking context, trends, or limitations can lead to misinterpretation.",
+      "choices": [
+        {
+          "text": "Cross-checking multiple sources reduces misinterpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context helps distinguish real change from measurement error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documenting limitations improves clarity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on one isolated finding without checking context or limitations",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective interprofessional collaboration support outcomes in Nutrition & Human Metabolism (NUT-316)?",
+      "rationale": "Coordinating with clinical, nursing, laboratory, records, and community teams keeps nutrition plans aligned with overall care and safe follow-up.",
+      "choices": [
+        {
+          "text": "Coordinating nutrition plans with the wider care and support team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working in total isolation with conflicting instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding relevant nutrition observations from care teammates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming other disciplines never influence nutritional status",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate documentation important in workflows related to Nutrition & Human Metabolism (NUT-316)?",
+      "rationale": "Clear documentation supports continuity of care, quality review, accountability, and safe handoffs across visits and providers.",
+      "choices": [
+        {
+          "text": "Accurate records help teams track progress over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supporting care continuity, safe handoffs, and accountability across visits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear notes reduce miscommunication between shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documentation underpins quality audit and review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should progress and effectiveness be evaluated over time in Nutrition & Human Metabolism (NUT-316)?",
+      "rationale": "Tracking relevant indicators alongside practical barriers lets practitioners adjust plans early when goals are not met.",
+      "choices": [
+        {
+          "text": "Never reviewing whether a plan worked after the first visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming the patient without exploring real barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracking relevant indicators and practical barriers over time to adjust care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing everything at once without tracking what helps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice best strengthens long-term sustainability in Nutrition & Human Metabolism (NUT-316)?",
+      "rationale": "Building realistic habits, clear communication, and ongoing support helps changes last beyond short-term effort.",
+      "choices": [
+        {
+          "text": "Sudden extreme restrictions are rarely sustainable long-term",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear 'why' and 'how' guidance supports everyday choices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reviewing barriers helps keep plans realistic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic habits, clear communication, and ongoing practical support",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethical and safety boundaries be handled in practice areas covered by Nutrition & Human Metabolism (NUT-316)?",
+      "rationale": "Practising within competence and supervision, protecting confidentiality, and escalating uncertainty or risk safeguards patients and teams.",
+      "choices": [
+        {
+          "text": "Practising within scope, protecting confidentiality, and escalating risks promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting outside training when unsure to avoid asking for help",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually when convenient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating safety checklists as optional formalities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes educational counselling most effective when applying Nutrition & Human Metabolism (NUT-316) with clients or families?",
+      "rationale": "Using plain language, checking understanding, and focusing on practical next steps helps clients apply guidance safely at home.",
+      "choices": [
+        {
+          "text": "Using dense technical jargon without explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, checking understanding, and practical home-ready steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving overwhelming instructions with zero priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming clients automatically recall every detail after one mention",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-317": [
+    {
+      "text": "In Food Processing, Quality & Preservation (NUT-317), which principle best guides safe nutrition practice?",
+      "rationale": "Safe practice in Food Processing, Quality & Preservation relies on accurate assessment, evidence-based reasoning, and tailoring guidance to individual needs.",
+      "choices": [
+        {
+          "text": "Applying one rigid rule regardless of clinical or social context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on unverified claims without checking evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Evidence-based assessment tailored to individual clinical and household needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping follow-up after initial advice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is individualized clinical and household context essential when applying concepts from Food Processing, Quality & Preservation (NUT-317)?",
+      "rationale": "Real-world feasibility, affordability, culture, and health status determine whether nutrition guidance works safely in practice.",
+      "choices": [
+        {
+          "text": "Household context never affects practical dietary outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cost and food access are identical across all settings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individualized plans ignore patient safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Real-world feasibility, affordability, culture, and health status shape safe adherence",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reviewing a patient or community case in Food Processing, Quality & Preservation (NUT-317), which step should take priority first?",
+      "rationale": "Identifying immediate safety risks, nutritional vulnerability, or data gaps first prevents harm and focuses care where it is needed most.",
+      "choices": [
+        {
+          "text": "Identifying immediate safety risks, vulnerability, and key data gaps first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring incomplete or conflicting information without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigning complex changes before checking baseline tolerance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating every patient identically regardless of risk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common pitfall when interpreting findings in Food Processing, Quality & Preservation (NUT-317)?",
+      "rationale": "Relying on a single isolated observation without cross-checking context, trends, or limitations can lead to misinterpretation.",
+      "choices": [
+        {
+          "text": "Cross-checking multiple sources reduces misinterpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on one isolated finding without checking context or limitations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Context helps distinguish real change from measurement error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documenting limitations improves clarity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective interprofessional collaboration support outcomes in Food Processing, Quality & Preservation (NUT-317)?",
+      "rationale": "Coordinating with clinical, nursing, laboratory, records, and community teams keeps nutrition plans aligned with overall care and safe follow-up.",
+      "choices": [
+        {
+          "text": "Working in total isolation with conflicting instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding relevant nutrition observations from care teammates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coordinating nutrition plans with the wider care and support team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming other disciplines never influence nutritional status",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate documentation important in workflows related to Food Processing, Quality & Preservation (NUT-317)?",
+      "rationale": "Clear documentation supports continuity of care, quality review, accountability, and safe handoffs across visits and providers.",
+      "choices": [
+        {
+          "text": "Accurate records help teams track progress over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear notes reduce miscommunication between shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documentation underpins quality audit and review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supporting care continuity, safe handoffs, and accountability across visits",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should progress and effectiveness be evaluated over time in Food Processing, Quality & Preservation (NUT-317)?",
+      "rationale": "Tracking relevant indicators alongside practical barriers lets practitioners adjust plans early when goals are not met.",
+      "choices": [
+        {
+          "text": "Tracking relevant indicators and practical barriers over time to adjust care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never reviewing whether a plan worked after the first visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming the patient without exploring real barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing everything at once without tracking what helps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice best strengthens long-term sustainability in Food Processing, Quality & Preservation (NUT-317)?",
+      "rationale": "Building realistic habits, clear communication, and ongoing support helps changes last beyond short-term effort.",
+      "choices": [
+        {
+          "text": "Sudden extreme restrictions are rarely sustainable long-term",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic habits, clear communication, and ongoing practical support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear 'why' and 'how' guidance supports everyday choices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reviewing barriers helps keep plans realistic",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethical and safety boundaries be handled in practice areas covered by Food Processing, Quality & Preservation (NUT-317)?",
+      "rationale": "Practising within competence and supervision, protecting confidentiality, and escalating uncertainty or risk safeguards patients and teams.",
+      "choices": [
+        {
+          "text": "Acting outside training when unsure to avoid asking for help",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually when convenient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Practising within scope, protecting confidentiality, and escalating risks promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating safety checklists as optional formalities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes educational counselling most effective when applying Food Processing, Quality & Preservation (NUT-317) with clients or families?",
+      "rationale": "Using plain language, checking understanding, and focusing on practical next steps helps clients apply guidance safely at home.",
+      "choices": [
+        {
+          "text": "Using dense technical jargon without explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving overwhelming instructions with zero priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming clients automatically recall every detail after one mention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, checking understanding, and practical home-ready steps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-318": [
+    {
+      "text": "In Nutrition in Exercise Physiology & Sports (NUT-318), which principle best guides safe nutrition practice?",
+      "rationale": "Safe practice in Nutrition in Exercise Physiology & Sports relies on accurate assessment, evidence-based reasoning, and tailoring guidance to individual needs.",
+      "choices": [
+        {
+          "text": "Evidence-based assessment tailored to individual clinical and household needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one rigid rule regardless of clinical or social context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on unverified claims without checking evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping follow-up after initial advice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is individualized clinical and household context essential when applying concepts from Nutrition in Exercise Physiology & Sports (NUT-318)?",
+      "rationale": "Real-world feasibility, affordability, culture, and health status determine whether nutrition guidance works safely in practice.",
+      "choices": [
+        {
+          "text": "Household context never affects practical dietary outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Real-world feasibility, affordability, culture, and health status shape safe adherence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cost and food access are identical across all settings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individualized plans ignore patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reviewing a patient or community case in Nutrition in Exercise Physiology & Sports (NUT-318), which step should take priority first?",
+      "rationale": "Identifying immediate safety risks, nutritional vulnerability, or data gaps first prevents harm and focuses care where it is needed most.",
+      "choices": [
+        {
+          "text": "Ignoring incomplete or conflicting information without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigning complex changes before checking baseline tolerance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identifying immediate safety risks, vulnerability, and key data gaps first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating every patient identically regardless of risk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common pitfall when interpreting findings in Nutrition in Exercise Physiology & Sports (NUT-318)?",
+      "rationale": "Relying on a single isolated observation without cross-checking context, trends, or limitations can lead to misinterpretation.",
+      "choices": [
+        {
+          "text": "Cross-checking multiple sources reduces misinterpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context helps distinguish real change from measurement error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documenting limitations improves clarity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on one isolated finding without checking context or limitations",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective interprofessional collaboration support outcomes in Nutrition in Exercise Physiology & Sports (NUT-318)?",
+      "rationale": "Coordinating with clinical, nursing, laboratory, records, and community teams keeps nutrition plans aligned with overall care and safe follow-up.",
+      "choices": [
+        {
+          "text": "Coordinating nutrition plans with the wider care and support team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working in total isolation with conflicting instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding relevant nutrition observations from care teammates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming other disciplines never influence nutritional status",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate documentation important in workflows related to Nutrition in Exercise Physiology & Sports (NUT-318)?",
+      "rationale": "Clear documentation supports continuity of care, quality review, accountability, and safe handoffs across visits and providers.",
+      "choices": [
+        {
+          "text": "Accurate records help teams track progress over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supporting care continuity, safe handoffs, and accountability across visits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear notes reduce miscommunication between shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documentation underpins quality audit and review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should progress and effectiveness be evaluated over time in Nutrition in Exercise Physiology & Sports (NUT-318)?",
+      "rationale": "Tracking relevant indicators alongside practical barriers lets practitioners adjust plans early when goals are not met.",
+      "choices": [
+        {
+          "text": "Never reviewing whether a plan worked after the first visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming the patient without exploring real barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracking relevant indicators and practical barriers over time to adjust care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing everything at once without tracking what helps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice best strengthens long-term sustainability in Nutrition in Exercise Physiology & Sports (NUT-318)?",
+      "rationale": "Building realistic habits, clear communication, and ongoing support helps changes last beyond short-term effort.",
+      "choices": [
+        {
+          "text": "Sudden extreme restrictions are rarely sustainable long-term",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear 'why' and 'how' guidance supports everyday choices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reviewing barriers helps keep plans realistic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic habits, clear communication, and ongoing practical support",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethical and safety boundaries be handled in practice areas covered by Nutrition in Exercise Physiology & Sports (NUT-318)?",
+      "rationale": "Practising within competence and supervision, protecting confidentiality, and escalating uncertainty or risk safeguards patients and teams.",
+      "choices": [
+        {
+          "text": "Practising within scope, protecting confidentiality, and escalating risks promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting outside training when unsure to avoid asking for help",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually when convenient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating safety checklists as optional formalities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes educational counselling most effective when applying Nutrition in Exercise Physiology & Sports (NUT-318) with clients or families?",
+      "rationale": "Using plain language, checking understanding, and focusing on practical next steps helps clients apply guidance safely at home.",
+      "choices": [
+        {
+          "text": "Using dense technical jargon without explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, checking understanding, and practical home-ready steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving overwhelming instructions with zero priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming clients automatically recall every detail after one mention",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-319": [
+    {
+      "text": "In Clinical Practice III (NUT-319), which principle best guides safe nutrition practice?",
+      "rationale": "Safe practice in Clinical Practice III relies on accurate assessment, evidence-based reasoning, and tailoring guidance to individual needs.",
+      "choices": [
+        {
+          "text": "Applying one rigid rule regardless of clinical or social context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on unverified claims without checking evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Evidence-based assessment tailored to individual clinical and household needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping follow-up after initial advice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is individualized clinical and household context essential when applying concepts from Clinical Practice III (NUT-319)?",
+      "rationale": "Real-world feasibility, affordability, culture, and health status determine whether nutrition guidance works safely in practice.",
+      "choices": [
+        {
+          "text": "Household context never affects practical dietary outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cost and food access are identical across all settings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individualized plans ignore patient safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Real-world feasibility, affordability, culture, and health status shape safe adherence",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reviewing a patient or community case in Clinical Practice III (NUT-319), which step should take priority first?",
+      "rationale": "Identifying immediate safety risks, nutritional vulnerability, or data gaps first prevents harm and focuses care where it is needed most.",
+      "choices": [
+        {
+          "text": "Identifying immediate safety risks, vulnerability, and key data gaps first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring incomplete or conflicting information without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigning complex changes before checking baseline tolerance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating every patient identically regardless of risk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common pitfall when interpreting findings in Clinical Practice III (NUT-319)?",
+      "rationale": "Relying on a single isolated observation without cross-checking context, trends, or limitations can lead to misinterpretation.",
+      "choices": [
+        {
+          "text": "Cross-checking multiple sources reduces misinterpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on one isolated finding without checking context or limitations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Context helps distinguish real change from measurement error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documenting limitations improves clarity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective interprofessional collaboration support outcomes in Clinical Practice III (NUT-319)?",
+      "rationale": "Coordinating with clinical, nursing, laboratory, records, and community teams keeps nutrition plans aligned with overall care and safe follow-up.",
+      "choices": [
+        {
+          "text": "Working in total isolation with conflicting instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding relevant nutrition observations from care teammates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coordinating nutrition plans with the wider care and support team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming other disciplines never influence nutritional status",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate documentation important in workflows related to Clinical Practice III (NUT-319)?",
+      "rationale": "Clear documentation supports continuity of care, quality review, accountability, and safe handoffs across visits and providers.",
+      "choices": [
+        {
+          "text": "Accurate records help teams track progress over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear notes reduce miscommunication between shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documentation underpins quality audit and review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supporting care continuity, safe handoffs, and accountability across visits",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should progress and effectiveness be evaluated over time in Clinical Practice III (NUT-319)?",
+      "rationale": "Tracking relevant indicators alongside practical barriers lets practitioners adjust plans early when goals are not met.",
+      "choices": [
+        {
+          "text": "Tracking relevant indicators and practical barriers over time to adjust care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never reviewing whether a plan worked after the first visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming the patient without exploring real barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing everything at once without tracking what helps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice best strengthens long-term sustainability in Clinical Practice III (NUT-319)?",
+      "rationale": "Building realistic habits, clear communication, and ongoing support helps changes last beyond short-term effort.",
+      "choices": [
+        {
+          "text": "Sudden extreme restrictions are rarely sustainable long-term",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic habits, clear communication, and ongoing practical support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear 'why' and 'how' guidance supports everyday choices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reviewing barriers helps keep plans realistic",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethical and safety boundaries be handled in practice areas covered by Clinical Practice III (NUT-319)?",
+      "rationale": "Practising within competence and supervision, protecting confidentiality, and escalating uncertainty or risk safeguards patients and teams.",
+      "choices": [
+        {
+          "text": "Acting outside training when unsure to avoid asking for help",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually when convenient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Practising within scope, protecting confidentiality, and escalating risks promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating safety checklists as optional formalities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes educational counselling most effective when applying Clinical Practice III (NUT-319) with clients or families?",
+      "rationale": "Using plain language, checking understanding, and focusing on practical next steps helps clients apply guidance safely at home.",
+      "choices": [
+        {
+          "text": "Using dense technical jargon without explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving overwhelming instructions with zero priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming clients automatically recall every detail after one mention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, checking understanding, and practical home-ready steps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-325": [
+    {
+      "text": "In Diet and Disease II (NUT-325), which principle best guides safe nutrition practice?",
+      "rationale": "Safe practice in Diet and Disease II relies on accurate assessment, evidence-based reasoning, and tailoring guidance to individual needs.",
+      "choices": [
+        {
+          "text": "Evidence-based assessment tailored to individual clinical and household needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Applying one rigid rule regardless of clinical or social context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on unverified claims without checking evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping follow-up after initial advice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is individualized clinical and household context essential when applying concepts from Diet and Disease II (NUT-325)?",
+      "rationale": "Real-world feasibility, affordability, culture, and health status determine whether nutrition guidance works safely in practice.",
+      "choices": [
+        {
+          "text": "Household context never affects practical dietary outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Real-world feasibility, affordability, culture, and health status shape safe adherence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cost and food access are identical across all settings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individualized plans ignore patient safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reviewing a patient or community case in Diet and Disease II (NUT-325), which step should take priority first?",
+      "rationale": "Identifying immediate safety risks, nutritional vulnerability, or data gaps first prevents harm and focuses care where it is needed most.",
+      "choices": [
+        {
+          "text": "Ignoring incomplete or conflicting information without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigning complex changes before checking baseline tolerance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identifying immediate safety risks, vulnerability, and key data gaps first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating every patient identically regardless of risk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common pitfall when interpreting findings in Diet and Disease II (NUT-325)?",
+      "rationale": "Relying on a single isolated observation without cross-checking context, trends, or limitations can lead to misinterpretation.",
+      "choices": [
+        {
+          "text": "Cross-checking multiple sources reduces misinterpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context helps distinguish real change from measurement error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documenting limitations improves clarity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on one isolated finding without checking context or limitations",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective interprofessional collaboration support outcomes in Diet and Disease II (NUT-325)?",
+      "rationale": "Coordinating with clinical, nursing, laboratory, records, and community teams keeps nutrition plans aligned with overall care and safe follow-up.",
+      "choices": [
+        {
+          "text": "Coordinating nutrition plans with the wider care and support team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working in total isolation with conflicting instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding relevant nutrition observations from care teammates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming other disciplines never influence nutritional status",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate documentation important in workflows related to Diet and Disease II (NUT-325)?",
+      "rationale": "Clear documentation supports continuity of care, quality review, accountability, and safe handoffs across visits and providers.",
+      "choices": [
+        {
+          "text": "Accurate records help teams track progress over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supporting care continuity, safe handoffs, and accountability across visits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear notes reduce miscommunication between shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documentation underpins quality audit and review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should progress and effectiveness be evaluated over time in Diet and Disease II (NUT-325)?",
+      "rationale": "Tracking relevant indicators alongside practical barriers lets practitioners adjust plans early when goals are not met.",
+      "choices": [
+        {
+          "text": "Never reviewing whether a plan worked after the first visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming the patient without exploring real barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracking relevant indicators and practical barriers over time to adjust care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing everything at once without tracking what helps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice best strengthens long-term sustainability in Diet and Disease II (NUT-325)?",
+      "rationale": "Building realistic habits, clear communication, and ongoing support helps changes last beyond short-term effort.",
+      "choices": [
+        {
+          "text": "Sudden extreme restrictions are rarely sustainable long-term",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear 'why' and 'how' guidance supports everyday choices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reviewing barriers helps keep plans realistic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic habits, clear communication, and ongoing practical support",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethical and safety boundaries be handled in practice areas covered by Diet and Disease II (NUT-325)?",
+      "rationale": "Practising within competence and supervision, protecting confidentiality, and escalating uncertainty or risk safeguards patients and teams.",
+      "choices": [
+        {
+          "text": "Practising within scope, protecting confidentiality, and escalating risks promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting outside training when unsure to avoid asking for help",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually when convenient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating safety checklists as optional formalities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes educational counselling most effective when applying Diet and Disease II (NUT-325) with clients or families?",
+      "rationale": "Using plain language, checking understanding, and focusing on practical next steps helps clients apply guidance safely at home.",
+      "choices": [
+        {
+          "text": "Using dense technical jargon without explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, checking understanding, and practical home-ready steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving overwhelming instructions with zero priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming clients automatically recall every detail after one mention",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-326": [
+    {
+      "text": "In Nutritional Pharmacology (NUT-326), which principle best guides safe nutrition practice?",
+      "rationale": "Safe practice in Nutritional Pharmacology relies on accurate assessment, evidence-based reasoning, and tailoring guidance to individual needs.",
+      "choices": [
+        {
+          "text": "Applying one rigid rule regardless of clinical or social context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on unverified claims without checking evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Evidence-based assessment tailored to individual clinical and household needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping follow-up after initial advice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is individualized clinical and household context essential when applying concepts from Nutritional Pharmacology (NUT-326)?",
+      "rationale": "Real-world feasibility, affordability, culture, and health status determine whether nutrition guidance works safely in practice.",
+      "choices": [
+        {
+          "text": "Household context never affects practical dietary outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cost and food access are identical across all settings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individualized plans ignore patient safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Real-world feasibility, affordability, culture, and health status shape safe adherence",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reviewing a patient or community case in Nutritional Pharmacology (NUT-326), which step should take priority first?",
+      "rationale": "Identifying immediate safety risks, nutritional vulnerability, or data gaps first prevents harm and focuses care where it is needed most.",
+      "choices": [
+        {
+          "text": "Identifying immediate safety risks, vulnerability, and key data gaps first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring incomplete or conflicting information without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigning complex changes before checking baseline tolerance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating every patient identically regardless of risk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common pitfall when interpreting findings in Nutritional Pharmacology (NUT-326)?",
+      "rationale": "Relying on a single isolated observation without cross-checking context, trends, or limitations can lead to misinterpretation.",
+      "choices": [
+        {
+          "text": "Cross-checking multiple sources reduces misinterpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying on one isolated finding without checking context or limitations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Context helps distinguish real change from measurement error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documenting limitations improves clarity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective interprofessional collaboration support outcomes in Nutritional Pharmacology (NUT-326)?",
+      "rationale": "Coordinating with clinical, nursing, laboratory, records, and community teams keeps nutrition plans aligned with overall care and safe follow-up.",
+      "choices": [
+        {
+          "text": "Working in total isolation with conflicting instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding relevant nutrition observations from care teammates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coordinating nutrition plans with the wider care and support team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming other disciplines never influence nutritional status",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, accurate documentation important in workflows related to Nutritional Pharmacology (NUT-326)?",
+      "rationale": "Clear documentation supports continuity of care, quality review, accountability, and safe handoffs across visits and providers.",
+      "choices": [
+        {
+          "text": "Accurate records help teams track progress over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear notes reduce miscommunication between shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documentation underpins quality audit and review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supporting care continuity, safe handoffs, and accountability across visits",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should progress and effectiveness be evaluated over time in Nutritional Pharmacology (NUT-326)?",
+      "rationale": "Tracking relevant indicators alongside practical barriers lets practitioners adjust plans early when goals are not met.",
+      "choices": [
+        {
+          "text": "Tracking relevant indicators and practical barriers over time to adjust care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never reviewing whether a plan worked after the first visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming the patient without exploring real barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing everything at once without tracking what helps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice best strengthens long-term sustainability in Nutritional Pharmacology (NUT-326)?",
+      "rationale": "Building realistic habits, clear communication, and ongoing support helps changes last beyond short-term effort.",
+      "choices": [
+        {
+          "text": "Sudden extreme restrictions are rarely sustainable long-term",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic habits, clear communication, and ongoing practical support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear 'why' and 'how' guidance supports everyday choices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reviewing barriers helps keep plans realistic",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethical and safety boundaries be handled in practice areas covered by Nutritional Pharmacology (NUT-326)?",
+      "rationale": "Practising within competence and supervision, protecting confidentiality, and escalating uncertainty or risk safeguards patients and teams.",
+      "choices": [
+        {
+          "text": "Acting outside training when unsure to avoid asking for help",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient details casually when convenient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Practising within scope, protecting confidentiality, and escalating risks promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating safety checklists as optional formalities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes educational counselling most effective when applying Nutritional Pharmacology (NUT-326) with clients or families?",
+      "rationale": "Using plain language, checking understanding, and focusing on practical next steps helps clients apply guidance safely at home.",
+      "choices": [
+        {
+          "text": "Using dense technical jargon without explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving overwhelming instructions with zero priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming clients automatically recall every detail after one mention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain language, checking understanding, and practical home-ready steps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
