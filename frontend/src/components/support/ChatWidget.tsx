@@ -3,6 +3,7 @@ import ReactMarkdown from "react-markdown"
 
 import api from "../../api/client"
 import { useAuth } from "../../contexts/AuthContext"
+import { getRegulatoryCouncilCode, isAlliedHealthProgram } from "../../types/api"
 import { exportAsDocx, exportAsPdf, exportAsPptx } from "../../utils/documentExport"
 
 const API_BASE = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000/api"
@@ -20,17 +21,31 @@ interface AttachedDoc {
     base64: string
 }
 
-const STUDENT_PROMPTS = [
-    "Show me all the new study tools on NursifyGH (Flashcards, Audio, Care Plans & Blitz).",
-    "",
+const STUDENT_PROMPTS_NMC = [
+    "Show me all the study tools on NursifyGH (Flashcards, Audio, Care Plans & Blitz).",
     "Walk me through WHO Partograph Alert vs Action lines & IV drip rate math.",
     "Quiz me with 3 N&MC clinical scenario MCQs with rationales.",
+    "How do smart course search, Add/Hide & Request Missing Course work?",
+]
+
+const STUDENT_PROMPTS_AHPC = [
+    "Show me my Allied Health tools (Allied Lab, Study Packs & CBE Mocks).",
+    "Quiz me with 3 AHPC CBE-style MCQs (4 options) with rationales.",
+    "How do smart course search, Add/Hide & Request Missing Course work?",
+    "Summarize the AHPC exam format and best study plan for my level.",
+]
+
+const STUDENT_PROMPTS_MDC = [
+    "Show me NursifyGH tools for Physician Assistantship (MDC).",
+    "Walk through a clinical case with history, differentials & GHS STG plan.",
+    "Quiz me with 3 MDC PA licentiate-style vignette MCQs with rationales.",
+    "How do smart course search, Add/Hide & Request Missing Course work?",
 ]
 
 const PUBLIC_PROMPTS = [
-    "What new study features does NursifyGH offer for all 6 nursing programmes?",
-    "How do Offline Hostel Packs, Ward-Walk Audio, and Smart Flashcards work?",
-    "Tell me about the NANDA-I Care Plan Builder, OSCE Timer & Friday NMC Blitz.",
+    "Which 13 programmes does NursifyGH cover (N&MC, AHPC & MDC)?",
+    "How do the Allied Health Lab, Care Plans, OSCE & CBT Mocks work?",
+    "How do shared courses, smart search & Request Missing Course work?",
     "How much does NursifyGH cost and how do I start a free trial?",
 ]
 
@@ -210,6 +225,48 @@ export default function ChatWidget({ compact = false, bottomOffsetClass }: { com
         pathname.startsWith("/privacy") ||
         pathname.startsWith("/terms")
     const isAuthenticatedStudent = Boolean(user?.has_active_subscription) && !isPublicPage
+    const userCouncil = user?.program ? getRegulatoryCouncilCode(user.program) : "N&MC"
+    const isAlliedStudent = Boolean(user?.program && isAlliedHealthProgram(user.program))
+    const isPaStudent = userCouncil === "MDC"
+    const studentQuickPrompts = isPaStudent
+        ? STUDENT_PROMPTS_MDC
+        : isAlliedStudent
+          ? STUDENT_PROMPTS_AHPC
+          : STUDENT_PROMPTS_NMC
+    const welcomeSubtitle = isAuthenticatedStudent
+        ? isPaStudent
+            ? "Revising clinical cases, differentials, GHS STGs, or MDC PA licentiate prep? Ask anything below:"
+            : isAlliedStudent
+              ? "Revising for AHPC CBE exams, lab/data practicals, or semester coursework? Ask anything below:"
+              : "What are we revising today — a tricky course topic, ward skill, care plan, or N&MC past questions?"
+        : "Studying Nursing, Midwifery (N&MC), Allied Health (AHPC), or PA (MDC) in Ghana? Ask anything or tap below:"
+    const welcomeChips = isAuthenticatedStudent
+        ? isPaStudent
+            ? [
+                  "Quiz me on 5 MDC PA clinical vignette MCQs with differentials",
+                  "Walk through clerking, investigations & GHS STG management",
+                  "Drill me on clinical pharmacology doses and red-flag referrals",
+                  "Show me my PA tools (Allied Lab, Cases, Study Packs & Oral Viva)",
+              ]
+            : isAlliedStudent
+              ? [
+                    "Quiz me on 5 AHPC CBE-style single-best-answer MCQs",
+                    "Walk through key formulas & workflows in my Allied Health Lab",
+                    "Help me search, add, hide, or request a missing course",
+                    "Break down a high-yield topic for my upcoming exam",
+                ]
+              : [
+                    "Quiz me on 5 high-yield N&MC scenario questions now",
+                    "Help me write a complete NANDA-I nursing care plan",
+                    "Walk me through an OSCE station checklist step by step",
+                    "Drill me on IV drip rates, drug doses & WHO Partograph",
+                ]
+        : [
+              "How does NursifyGH serve N&MC, AHPC & MDC programmes?",
+              "Test me with 1 live clinical or allied health MCQ right now",
+              "Show me what's inside: Allied Lab, CBT mocks, Care Plans & AI Tutor",
+              "How do I start free & install NursifyGH on my phone?",
+          ]
 
     const [isOpen, setIsOpen] = useState(false)
     const [messages, setMessages] = useState<Message[]>([])
@@ -633,27 +690,12 @@ useEffect(() => {
                                                 : "Welcome to NursifyGH!"}
                                         </h3>
                                         <p className="text-[11px] text-slate-600 leading-snug">
-                                            {isAuthenticatedStudent
-                                                ? "What are we revising today-a tricky course topic, ward skill, care plan, or N&MC past questions?"
-                                                : "Preparing for nursing or midwifery exams in Ghana? Ask anything or tap below to see how NursifyGH helps you pass faster:"}
+                                            {welcomeSubtitle}
                                         </p>
                                     </div>
                                 </div>
                                 <div className="grid grid-cols-1 gap-1.5">
-                                    {(isAuthenticatedStudent
-                                        ? [
-                                              "Quiz me on 5 high-yield N&MC scenario questions now",
-                                              "Help me write a complete NANDA-I nursing care plan",
-                                              "Walk me through an OSCE station checklist step by step",
-                                              "Drill me on IV drip rates, drug doses & WHO Partograph",
-                                          ]
-                                        : [
-                                              "How can NursifyGH help me pass my semester & N&MC exams?",
-                                              "Test me with 1 live N&MC clinical scenario question right now",
-                                              "Show me what's inside: CBT mocks, OSCE, Care Plans & AI Tutor",
-                                              "How do I start free & install NursifyGH on my phone?",
-                                          ]
-                                    ).map((chip) => (
+                                    {welcomeChips.map((chip) => (
                                         <button
                                             key={chip}
                                             type="button"
@@ -743,7 +785,7 @@ useEffect(() => {
                             <div className="pt-2">
                                 <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Try asking:</p>
                                 <div className="flex flex-col gap-2">
-                                    {(isAuthenticatedStudent ? STUDENT_PROMPTS : PUBLIC_PROMPTS).map((prompt, i) => (
+                                    {(isAuthenticatedStudent ? studentQuickPrompts : PUBLIC_PROMPTS).map((prompt, i) => (
                                         <button
                                             key={i}
                                             type="button"

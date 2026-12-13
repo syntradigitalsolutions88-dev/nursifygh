@@ -14,7 +14,7 @@ import {
     type PptxTemplateId,
 } from "../utils/assignmentExport"
 
-import { getProgramLabel, isAlliedHealthProgram, hasClinicalPractice } from "../types/api"
+import { getProgramLabel, isAlliedHealthProgram, hasClinicalPractice, getRegulatoryCouncilCode } from "../types/api"
 interface SchoolPreset {
     id: string
     label: string
@@ -221,28 +221,63 @@ function persistSavedAssignments(records: SavedAssignmentRecord[]): SavedAssignm
     }
 }
 
-const QUICK_SOURCE_PRESETS: Array<{ label: string; snippet: string }> = [
-    {
-        label: "+ GHS STGs",
-        snippet:
-            "Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.",
-    },
-    {
-        label: "+ WHO Digital Health",
-        snippet:
-            "World Health Organization. (2022). Global strategy on digital health 2020–2025. World Health Organization. https://www.who.int/publications/i/item/9789240020924",
-    },
-    {
-        label: "+ NANDA-I (2024)",
-        snippet:
-            "Herdman, T. H., Kamitsuru, S., & Lopes, C. T. (Eds.). (2024). NANDA International nursing diagnoses: Definitions and classification, 2024–2026 (13th ed.). Thieme.",
-    },
-    {
-        label: "+ N&MC Ghana Code",
-        snippet:
-            "Nursing and Midwifery Council of Ghana. (2017). Code of professional conduct for nurses and midwives in Ghana. N&MC Ghana.",
-    },
-]
+function getQuickSourcePresets(council: "N&MC" | "AHPC" | "MDC"): Array<{ label: string; snippet: string }> {
+    const shared = [
+        {
+            label: "+ GHS STGs",
+            snippet:
+                "Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.",
+        },
+        {
+            label: "+ WHO Digital Health",
+            snippet:
+                "World Health Organization. (2022). Global strategy on digital health 2020–2025. World Health Organization. https://www.who.int/publications/i/item/9789240020924",
+        },
+    ]
+    if (council === "AHPC") {
+        return [
+            ...shared,
+            {
+                label: "+ Act 857 (AHPC)",
+                snippet:
+                    "Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857) — Part One: Allied Health Professions Council.",
+            },
+            {
+                label: "+ GHS Patient Safety",
+                snippet:
+                    "Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.",
+            },
+        ]
+    }
+    if (council === "MDC") {
+        return [
+            ...shared,
+            {
+                label: "+ Act 857 (MDC)",
+                snippet:
+                    "Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857) — Part Two: Medical and Dental Council.",
+            },
+            {
+                label: "+ GHS Patient Safety",
+                snippet:
+                    "Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.",
+            },
+        ]
+    }
+    return [
+        ...shared,
+        {
+            label: "+ NANDA-I (2024)",
+            snippet:
+                "Herdman, T. H., Kamitsuru, S., & Lopes, C. T. (Eds.). (2024). NANDA International nursing diagnoses: Definitions and classification, 2024–2026 (13th ed.). Thieme.",
+        },
+        {
+            label: "+ N&MC Ghana Code",
+            snippet:
+                "Nursing and Midwifery Council of Ghana. (2017). Code of professional conduct for nurses and midwives in Ghana. N&MC Ghana.",
+        },
+    ]
+}
 
 export default function AssignmentStudioPage() {
     const { user } = useAuth()
@@ -258,11 +293,13 @@ export default function AssignmentStudioPage() {
     }
 
     const isAllied = isAlliedHealthProgram(user?.program)
+    const councilCode = getRegulatoryCouncilCode(user?.program)
+    const quickSourcePresets = getQuickSourcePresets(councilCode)
     const userProgLabel = getProgramLabel(user?.program)
     const defaultDeptName = isAllied
         ? `Department of ${userProgLabel.replace(/\s*\([^)]*\)$/, "")}`
         : "Department of Nursing and Midwifery"
-    const [presetId, setPresetId] = useState<string>("nmtc_moh")
+    const [presetId, setPresetId] = useState<string>(isAllied ? "cohy" : "nmtc_moh")
     const [institution, setInstitution] = useState<string>(
         user?.institution || (isAllied ? "College of Health / Tertiary Health Institution" : "Nursing and Midwifery Training College")
     )
@@ -555,7 +592,7 @@ ${formattedCitations.trim()}`
         const found = SCHOOL_PRESETS.find((p) => p.id === newId)
         if (found) {
             if (found.institution) setInstitution(found.institution)
-            setDepartment(found.defaultDepartment)
+            setDepartment(isAllied ? defaultDeptName : found.defaultDepartment)
             setCitationStyle(found.citationStyle)
             setFontFamily(found.fontFamily)
             setLineSpacing(found.lineSpacing)
@@ -1434,7 +1471,7 @@ ${formattedCitations.trim()}`
 
                             <div className="flex flex-wrap items-center gap-1.5">
                                 <span className="text-[11px] font-bold text-slate-500">Quick Insert:</span>
-                                {QUICK_SOURCE_PRESETS.map((preset) => (
+                                {quickSourcePresets.map((preset) => (
                                     <button
                                         key={preset.label}
                                         type="button"

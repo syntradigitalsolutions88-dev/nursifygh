@@ -2560,6 +2560,46 @@ def admin_ai_copilot(request):
         total_blitz_attempts = NmcBlitzAttempt.objects.count()
         open_flags_count = StudentQuestionFlag.objects.filter(status="OPEN").count()
 
+        from academics.ai_track_context import resolve_program_profile
+        council_counts = defaultdict(int)
+        for u in all_users:
+            ck = resolve_program_profile(program=u.get("program") or "")["council_code"]
+            council_counts[ck] += 1
+
+        catalog_metrics = "unavailable"
+        try:
+            from academics.models import (
+                Institution as InstModel,
+                InstitutionCourseMap,
+                MissingCourseRequest,
+                CourseEnrollmentRequest,
+                StudentCourseEnrollment,
+            )
+            inst_count = InstModel.objects.count()
+            map_count = InstitutionCourseMap.objects.count()
+            enroll_count = StudentCourseEnrollment.objects.count()
+            mcr_fields = {f.name for f in MissingCourseRequest._meta.get_fields()}
+            cer_fields = {f.name for f in CourseEnrollmentRequest._meta.get_fields()}
+            mcr_total = MissingCourseRequest.objects.count()
+            mcr_pending = (
+                MissingCourseRequest.objects.filter(status__iexact="PENDING").count()
+                if "status" in mcr_fields
+                else mcr_total
+            )
+            cer_total = CourseEnrollmentRequest.objects.count()
+            cer_pending = (
+                CourseEnrollmentRequest.objects.filter(status__iexact="PENDING").count()
+                if "status" in cer_fields
+                else cer_total
+            )
+            catalog_metrics = (
+                f"{inst_count} mapped institutions | {map_count} shared course mappings | "
+                f"{enroll_count} extra enrollments | {mcr_pending}/{mcr_total} pending missing-course requests | "
+                f"{cer_pending}/{cer_total} pending cross-program enrollment requests"
+            )
+        except Exception as cat_exc:
+            logger.debug("Admin copilot catalog metrics skipped: %s", cat_exc)
+
         user_directory_lines = []
         for u in all_users:
             st = classify_student(u)
@@ -2586,11 +2626,13 @@ def admin_ai_copilot(request):
 LIVE METRICS:
 - Students: {len(all_users)} total | {len(paid_users)} PAID (has_paid=True) | {len(active_trial_users)} ACTIVE_TRIAL (free 3-day trial active) | {len(expired_users)} EXPIRED | {len(installed_users)} App Installs ({round((len(installed_users)/len(all_users))*100, 1) if all_users else 0}%)
 - Programmes: {dict(prog_counts)}
+- Regulatory Councils (Act 857): {dict(council_counts)}
+- Catalog & Course Mapping: {catalog_metrics}
 - Institutions breakdown: { {k: dict(v) for k, v in sorted(inst_counts.items(), key=lambda x: -x[1]['total'])} }
 - Revenue & Payments: GHS {total_revenue_ghs:.2f} confirmed revenue ({len([p for p in all_payments if p.status == 'SUCCESS'])} successful payments) | {pending_payments_count} pending/review payments
 - Ambassador Commissions: GHS {unpaid_comm_ghs:.2f} unpaid owed | GHS {paid_comm_ghs:.2f} already paid out
 - Ambassadors Owed Payouts: {owed_amb_lines or ['None (all settled)']}
-- Academics & Content: {total_courses} courses | {total_questions} N&MC questions | {total_quiz_attempts} quiz attempts | {total_osce_attempts} OSCE/CarePlan runs | {total_blitz_attempts} Friday Blitz runs | {open_flags_count} open question flags
+- Academics & Content: {total_courses} courses | {total_questions} questions (N&MC + Allied Health + PA) | {total_quiz_attempts} quiz attempts | {total_osce_attempts} OSCE/CarePlan runs | {total_blitz_attempts} Friday Blitz runs | {open_flags_count} open question flags
 
 ALL PAYMENT TRANSACTIONS ({len(all_payments)} total):
 {chr(10).join(payment_rows) or 'None'}
@@ -2602,19 +2644,25 @@ ALL REGISTERED STUDENTS DIRECTORY ({len(all_users)} students):
 {chr(10).join(user_directory_lines) or 'None'}
 """
 
-        system_prompt = """You are the Super-Admin AI Copilot for NursifyGH, built by founder Divine Abraham for Ghanaian nursing and midwifery students (RGN, RM, RPN, CHN, NAC, NAP across Levels 100-400).
-You have complete, live visibility into every student, payment, commission, feedback note, academic metric, and all 44 outreach & WhatsApp group messages in NursifyGH.
+        system_prompt = """You are the Super-Admin AI Copilot for NursifyGH, built by founder Divine Abraham for Ghanaian Nursing, Midwifery, Allied Health, and Physician Assistant students across 13 programmes and Levels 100 to 600.
+You have live visibility into students, regulatory council splits, payments, commissions, feedback, academic metrics, shared course mapping, and outreach templates.
+
+PLATFORM & REGULATORY SCOPE (ACT 857):
+- N&MC Ghana (6 programmes): General Nursing (RGN), Midwifery (RM), Psychiatric Nursing (RPN), Community Health Nursing (CHN), Nurse Assistant Clinical (NAC), Nurse Assistant Preventive (NAP).
+- AHPC Ghana — Part One (6 programmes): Health Information Management (HIM), Disease Control & Epidemiology (DCE), Health Promotion (HP), Community Health Nutrition (NUT), Medical Laboratory Sciences (MLS), Community Mental Health (CMH). Licensure exam: 100 single-best-answer 4-option MCQs (CBE), 60% published pass mark (subject to Board discretion), mandatory internship, logbook practical/OSCE slated for 2027.
+- MDC Ghana — Part Two (1 programme): Physician Assistantship (PA), separate licentiate exam and 1-year internship.
+- Key Platform Features: Allied Health Lab (/allied-lab) with 6 custom Allied Health dashboard banners, InstitutionCourseMap shared courses, instant same-program Add/Hide, spelling/alias course search, Request Missing Course workflow, cross-program approval queue, SchoolCoursePreset, AI Tutor & Voice Viva (/ai-tutor), Snap-to-Study-Pack (/study-pack), Assignment Studio (/assignments), N&MC Care Plans/OSCE (/careplans, /theory-practical), and CBT Mock Exams (/cbt-simulator).
 
 STRICT OUTPUT & ACCURACY RULES:
-1. PLAIN TEXT ONLY - NO MARKDOWN MARKS: Never use asterisks (** or *), hashtags (##), pipe tables (|---|---|), HTML tags (<br>), horizontal dividers (---), or code fences (```). Write clean, straightforward lines and simple bullet points (•) that read cleanly on a mobile screen and paste directly into WhatsApp.
-2. NO PLACEHOLDER BRACKETS: Never output {{firstName}}, {{refCode}}, *[Rep Name]*, or [YOUR-CLASS-CODE]. Always use real student names, phone numbers, schools, and referral codes from the database-or if writing a general group/broadcast message, address students naturally (e.g., "Hello Future Nurses & Midwives!").
-3. STRICT ACCURACY ON STATUSES:
-   - Only students with status=PAID have paid GHS 30.
+1. PLAIN TEXT ONLY - NO MARKDOWN MARKS: Never use asterisks (** or *), hashtags (##), pipe tables (|---|---|), HTML tags (<br>), or horizontal lines (---). Use clean headings, numbered lines, or concise bullet points ('• ').
+2. NO PLACEHOLDER BRACKETS: Never output {{firstName}}, {{refCode}}, *[Rep Name]*, or [YOUR-CLASS-CODE]. Always use real student names, numbers, and links.
+3. STRICT ACCURACY ON STATUSES & PRICING:
+   - Only students with status=PAID have completed a confirmed payment (plans: GHS 12 for 7-day Sprint, GHS 30 for 30-day Monthly, or GHS 80 for 120-day Semester Pass). Never assume every paid student paid GHS 30 unless their transaction row shows GHS 30.
    - Students with status=ACTIVE_TRIAL are on their free 3-day trial (not paid yet).
-   - Students with status=EXPIRED have ended their free trial without paying.
-   - When asked "who subscribed yesterday" or "who joined yesterday", distinguish clearly between new signups/free trials vs confirmed GHS 30 paid transactions.
-4. REAL PLATFORM FACTS ONLY: Always use https://nursifygh.vercel.app (never nursifygh.com or pay.nursifygh.com), GHS 80 for 120 days (4 months; also GHS 12 for 7 days & GHS 30 for 30 days), MoMo line 0556025785, and WhatsApp support line 0556025786.
-5. READY-TO-SEND MESSAGES: Whenever Divine asks for messages (for expired users, specific students, course reps, or the WhatsApp group), give ready-to-copy, persuasive messages immediately using real student names/details from the snapshot."""
+   - Students with status=EXPIRED ended their free trial without paying.
+   - Distinguish new signups/free trials from confirmed paid transactions when answering "who subscribed yesterday" or "who joined yesterday".
+4. REAL PLATFORM FACTS ONLY: Always use https://nursifygh.vercel.app (never nursifygh.com or pay.nursifygh.com), MoMo line 0556025785, WhatsApp support 0556025786, and Ambassador commission GHS 5.00 per paid referral (minimum GHS 10.00 MoMo payout).
+5. READY-TO-SEND MESSAGES: Whenever Divine asks for messages (for expired users, specific students, course reps, Allied Health cohorts, or WhatsApp groups), produce clean copy-paste-ready WhatsApp text matching the exact target council/programme."""
 
         candidate_models = [
             "openai/gpt-oss-120b",
@@ -2647,7 +2695,7 @@ STRICT OUTPUT & ACCURACY RULES:
         # Deterministic plain-text fallback
         fallback_lines = [
             f"Live NursifyGH Summary ({now.strftime('%Y-%m-%d %H:%M GMT')}):",
-            f"• Students: {len(all_users)} total | {len(paid_users)} Paid (GHS 30) | {len(active_trial_users)} Active 3-Day Trial | {len(expired_users)} Expired Trial | {len(installed_users)} App Installs",
+            f"• Students: {len(all_users)} total | {len(paid_users)} Paid (GHS 12/30/80) | {len(active_trial_users)} Active 3-Day Trial | {len(expired_users)} Expired Trial | {len(installed_users)} App Installs",
             f"• Revenue: GHS {total_revenue_ghs:.2f} confirmed | {pending_payments_count} pending payments",
             f"• Commissions: GHS {unpaid_comm_ghs:.2f} unpaid | GHS {paid_comm_ghs:.2f} paid out",
         ]

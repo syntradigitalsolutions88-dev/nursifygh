@@ -3,6 +3,7 @@ from academics.ghana_health_institutions import GHANA_HEALTH_INSTITUTIONS_KB, ge
 from academics.ai_track_context import (
     PLATFORM_KNOWLEDGE_BASE,
     build_arena_quiz_prompt,
+    build_examiner_system_prompt,
     build_tutor_system_prompt,
     build_user_context_header,
     resolve_program_profile,
@@ -998,7 +999,7 @@ class GradeScriptView(APIView):
                 '"covered_indices": [0, 1]}]}'
             )
 
-            ai_data = _call_examiner_llm("\n".join(prompt_lines))
+            ai_data = _call_examiner_llm("\n".join(prompt_lines), system_override=build_examiner_system_prompt(user=request.user, program=program))
             if not ai_data or not isinstance(ai_data.get("sections"), list):
                 return Response({"ai_graded": False}, status=status.HTTP_200_OK)
 
@@ -1094,7 +1095,7 @@ class GradeScriptView(APIView):
                 '"items": [{"id": "<exact_item_id>", "awarded": 2.0, "covered": true}]}',
             ])
 
-            ai_data = _call_examiner_llm("\n".join(prompt_lines))
+            ai_data = _call_examiner_llm("\n".join(prompt_lines), system_override=build_examiner_system_prompt(user=request.user, program=program))
             if not ai_data or not isinstance(ai_data.get("items"), list):
                 return Response({"ai_graded": False}, status=status.HTTP_200_OK)
 
