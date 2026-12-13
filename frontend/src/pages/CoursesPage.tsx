@@ -11,6 +11,7 @@ import {
   removeCourseFromMyCourses,
   requestCoursePermission,
   searchCourses,
+  submitMissingCourseRequest,
   type CourseWithMeta,
 } from "../api/courses"
 import { listOfflinePacks, saveOfflineCoursePack } from "../utils/offlineExamPack"
@@ -29,6 +30,9 @@ export default function CoursesPage() {
   const [requestNotice, setRequestNotice] = useState<{ type: "ok" | "err"; text: string } | null>(null)
   const [browseLevel, setBrowseLevel] = useState<string>("")
   const [showHidden, setShowHidden] = useState(false)
+  const [missingOpen, setMissingOpen] = useState(false)
+  const [missingCode, setMissingCode] = useState("")
+  const [missingTitle, setMissingTitle] = useState("")
   const queryClient = useQueryClient()
 
   const { data: courses, isLoading, error } = useQuery({
@@ -96,6 +100,25 @@ export default function CoursesPage() {
     },
     onError: (err: any) => {
       const msg = err?.response?.data?.error || "Could not apply school preset."
+      setRequestNotice({ type: "err", text: msg })
+    },
+  })
+
+  const missingCourseMutation = useMutation({
+    mutationFn: () =>
+      submitMissingCourseRequest({
+        course_title: (missingTitle || catalogQuery).trim(),
+        course_code: missingCode.trim(),
+        search_query: catalogQuery.trim(),
+      }),
+    onSuccess: (data) => {
+      setRequestNotice({ type: "ok", text: data.message })
+      setMissingCode("")
+      setMissingTitle("")
+      setMissingOpen(false)
+    },
+    onError: (err: any) => {
+      const msg = err?.response?.data?.error || "Could not submit missing course request."
       setRequestNotice({ type: "err", text: msg })
     },
   })
@@ -336,11 +359,38 @@ export default function CoursesPage() {
                 {isSearchingCatalog ? (
                   <p className="text-xs font-medium text-on-surface-muted">Loading courses...</p>
                 ) : catalogResults.length === 0 ? (
-                  <p className="text-xs text-on-surface-muted">
-                    {browseLevel
-                      ? `No published ${user.program} Level ${browseLevel} courses found.`
-                      : `No published courses matched "${catalogQuery.trim()}".`}
-                  </p>
+                  <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-2.5">
+                    <p className="text-xs font-semibold text-amber-950">
+                      {browseLevel
+                        ? `No published ${user.program} Level ${browseLevel} courses found.`
+                        : `We don't have "${catalogQuery.trim()}" in the catalog yet.`}
+                    </p>
+                    {!browseLevel && (
+                      <div className="flex flex-col sm:flex-row gap-2">
+                        <input
+                          type="text"
+                          value={missingCode}
+                          onChange={(e) => setMissingCode(e.target.value)}
+                          placeholder="Course code (optional, e.g. MLS 204)"
+                          className="sm:w-48 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs"
+                        />
+                        <input
+                          type="text"
+                          value={missingTitle || catalogQuery}
+                          onChange={(e) => setMissingTitle(e.target.value)}
+                          placeholder="Exact course title at your school"
+                          className="flex-1 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs"
+                        />
+                        <Button
+                          size="sm"
+                          disabled={missingCourseMutation.isPending || (missingTitle || catalogQuery).trim().length < 2}
+                          onClick={() => missingCourseMutation.mutate()}
+                        >
+                          {missingCourseMutation.isPending ? "Sending..." : "Request Missing Course"}
+                        </Button>
+                      </div>
+                    )}
+                  </div>
                 ) : (
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     {catalogResults.map((item) => {
@@ -393,6 +443,55 @@ export default function CoursesPage() {
                         </div>
                       )
                     })}
+                  </div>
+                )}
+                {!isSearchingCatalog && !browseLevel && catalogResults.length > 0 && (
+                  <div className="pt-1.5">
+                    {!missingOpen ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMissingTitle(catalogQuery.trim())
+                          setMissingOpen(true)
+                        }}
+                        className="text-xs font-bold text-brand-700 hover:underline"
+                      >
+                        Didn&apos;t see your exact course? Tell us to add it →
+                      </button>
+                    ) : (
+                      <div className="rounded-xl border border-slate-200 bg-white p-3 flex flex-col sm:flex-row gap-2">
+                        <input
+                          type="text"
+                          value={missingCode}
+                          onChange={(e) => setMissingCode(e.target.value)}
+                          placeholder="Code (optional)"
+                          className="sm:w-36 rounded-lg border border-border px-3 py-1.5 text-xs"
+                        />
+                        <input
+                          type="text"
+                          value={missingTitle}
+                          onChange={(e) => setMissingTitle(e.target.value)}
+                          placeholder="Exact course title"
+                          className="flex-1 rounded-lg border border-border px-3 py-1.5 text-xs"
+                        />
+                        <div className="flex gap-1.5">
+                          <Button
+                            size="sm"
+                            disabled={missingCourseMutation.isPending || missingTitle.trim().length < 2}
+                            onClick={() => missingCourseMutation.mutate()}
+                          >
+                            {missingCourseMutation.isPending ? "Sending..." : "Submit"}
+                          </Button>
+                          <button
+                            type="button"
+                            onClick={() => setMissingOpen(false)}
+                            className="rounded-lg border border-border px-2.5 py-1 text-xs font-bold text-on-surface-muted"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

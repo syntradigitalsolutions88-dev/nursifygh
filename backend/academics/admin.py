@@ -262,3 +262,16 @@ try:
         autocomplete_fields = ("user", "course")
 except Exception:
     pass
+
+
+try:
+    from .models import MissingCourseRequest as _MissingCourseRequest
+
+    @admin.register(_MissingCourseRequest)
+    class MissingCourseRequestAdmin(admin.ModelAdmin):
+        list_display = ("course_title", "course_code", "program", "level", "institution", "status", "user", "created_at")
+        list_filter = ("status", "program", "level")
+        search_fields = ("course_title", "course_code", "search_query", "institution", "user__email")
+        list_editable = ("status",)
+except Exception:
+    pass

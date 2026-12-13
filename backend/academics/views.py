@@ -18,7 +18,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from accounts.permissions import IsSubscribed
-from .models import Choice, Course, Question, QuizAnswer, QuizAttempt, StudentCourseEnrollment, StudentHiddenCourse, CourseEnrollmentRequest
+from .models import Choice, Course, Question, QuizAnswer, QuizAttempt, StudentCourseEnrollment, StudentHiddenCourse, CourseEnrollmentRequest, MissingCourseRequest
 from .serializers import (
     CourseDetailSerializer,
     CourseListSerializer,
@@ -1053,8 +1053,121 @@ def _matching_school_peers(user):
     return qs, label
 
 
+import re as _re
+
+_SEARCH_STOPWORDS = {
+    "of", "and", "the", "for", "in", "to", "a", "an", "with", "on", "at", "by", "basic",
+}
+
+_SEARCH_SPELLING_SUBS = [
+    ("haem", "hem"),
+    ("paed", "ped"),
+    ("anaem", "anem"),
+    ("orthopaed", "orthoped"),
+    ("gynaec", "gynec"),
+    ("diarrhoea", "diarrhea"),
+    ("oedema", "edema"),
+    ("leukaem", "leukem"),
+    ("foetal", "fetal"),
+    ("oesophag", "esophag"),
+    ("tumour", "tumor"),
+    ("behaviour", "behavior"),
+    ("counsell", "counsel"),
+    ("programme", "program"),
+    ("organis", "organiz"),
+    ("immunis", "immuniz"),
+    ("colour", "color"),
+    ("defence", "defense"),
+    ("analyse", "analyze"),
+    ("modell", "model"),
+    ("labour", "labor"),
+]
+
+_SEARCH_ALIASES = {
+    "biostats": ["biostatistics", "statistics"],
+    "biostat": ["biostatistics", "statistics"],
+    "stats": ["statistics", "biostatistics"],
+    "epi": ["epidemiology", "immunization"],
+    "pharm": ["pharmacology", "therapeutics"],
+    "pharma": ["pharmacology", "therapeutics"],
+    "anat": ["anatomy"],
+    "physio": ["physiology"],
+    "micro": ["microbiology", "bacteriology"],
+    "parasit": ["parasitology"],
+    "haem": ["haematology", "hematology"],
+    "hem": ["hematology", "haematology"],
+    "heme": ["hematology", "haematology"],
+    "chem": ["chemistry", "biochemistry"],
+    "biochem": ["biochemistry"],
+    "histopath": ["histopathology"],
+    "cyto": ["cytology"],
+    "bact": ["bacteriology"],
+    "viro": ["virology"],
+    "immuno": ["immunology", "immunohematology"],
+    "transfusion": ["immunohematology", "blood"],
+    "medterm": ["medical", "terminology"],
+    "obs": ["obstetric", "midwifery"],
+    "psych": ["psychiatric", "psychology", "mental"],
+    "nutr": ["nutrition", "dietetics"],
+    "lab": ["laboratory"],
+    "mgmt": ["management"],
+    "intro": ["introduction", "foundations"],
+    "comm": ["community"],
+    "rehab": ["rehabilitation"],
+    "icd": ["icd-10", "icd-11", "coding", "classification"],
+    "dhims": ["dhims2"],
+    "lhims": ["lhims", "health data"],
+    "ehr": ["ehr", "information systems"],
+    "m&e": ["monitoring", "evaluation"],
+    "ncd": ["non-communicable"],
+    "tb": ["tuberculosis", "tb,"],
+    "hiv": ["hiv"],
+    "cpr": ["emergency", "resuscitation"],
+    "1": ["i"],
+    "2": ["ii"],
+    "3": ["iii"],
+    "4": ["iv"],
+    "i": ["1"],
+    "ii": ["2"],
+    "iii": ["3"],
+    "iv": ["4"],
+}
+
+
+def _normalize_search_text(value: str) -> str:
+    return _re.sub(r"[^a-z0-9]+", " ", (value or "").lower()).strip()
+
+
+def _expand_token_variants(token: str) -> set[str]:
+    variants = {token}
+    for uk, us in _SEARCH_SPELLING_SUBS:
+        if uk in token:
+            variants.add(token.replace(uk, us))
+        if us in token:
+            variants.add(token.replace(us, uk))
+    for alt in _SEARCH_ALIASES.get(token, []):
+        variants.add(alt)
+    if len(token) >= 5 and token.endswith("s"):
+        variants.add(token[:-1])
+    if len(token) >= 4 and not token.endswith("s"):
+        variants.add(token + "s")
+    return {v for v in variants if v}
+
+
+def _search_token_groups(raw_query: str) -> list[set[str]]:
+    norm = _normalize_search_text(raw_query)
+    if not norm:
+        return []
+    parts = [t for t in norm.split() if len(t) >= 1]
+    meaningful = [t for t in parts if t not in _SEARCH_STOPWORDS]
+    chosen = meaningful if meaningful else parts
+    # Keep at most 6 tokens so SQL OR queries stay fast and clean
+    return [_expand_token_variants(t) for t in chosen[:6]]
+
+
 class CourseCatalogSearchView(APIView):
-    """Search-only catalog lookup (returns [] unless q>=2 chars OR explicit same-program browse_level)."""
+    """Search-only catalog lookup tolerant to multi-word queries, UK/US medical spellings,
+    common abbreviations, and Roman numerals. Returns [] unless q>=2 chars OR browse_level."""
 
     permission_classes = [IsAuthenticated]
 
@@ -1081,33 +1194,81 @@ class CourseCatalogSearchView(APIView):
         elif len(q) >= 2:
             from .models import InstitutionCourseMap
 
-            icm_backing_ids = set()
-            for icm in InstitutionCourseMap.objects.filter(
-                program=user.program,
-                is_published=True,
-            ).filter(
-                Q(local_code__icontains=q) | Q(local_title__icontains=q)
-            ).prefetch_related("topics"):
-                for t in icm.topics.all():
-                    if t.backing_course_id:
-                        icm_backing_ids.add(t.backing_course_id)
+            groups = _search_token_groups(q)
+            all_variants = set()
+            for grp in groups:
+                all_variants |= grp
 
-            raw_matches = list(
-                base_qs.filter(
-                    Q(code__icontains=q) | Q(title__icontains=q) | Q(id__in=icm_backing_ids)
+            match_q = Q()
+            for v in all_variants:
+                if len(v) == 1 and v not in {"1", "2", "3", "4", "i"}:
+                    continue
+                match_q |= Q(code__icontains=v) | Q(title__icontains=v) | Q(description__icontains=v)
+
+            icm_text_by_course: dict = {}
+            if all_variants:
+                icm_q = Q()
+                for v in all_variants:
+                    if len(v) == 1 and v not in {"1", "2", "3", "4", "i"}:
+                        continue
+                    icm_q |= Q(local_code__icontains=v) | Q(local_title__icontains=v)
+                icm_rows = (
+                    InstitutionCourseMap.objects.filter(is_published=True)
+                    .filter(icm_q)
+                    .prefetch_related("topics")[:150]
                 )
-            )
+                for icm in icm_rows:
+                    blob = _normalize_search_text(f"{icm.local_code} {icm.local_title}")
+                    for t in icm.topics.all():
+                        if t.backing_course_id:
+                            icm_text_by_course.setdefault(t.backing_course_id, []).append(blob)
+
+            icm_backing_ids = set(icm_text_by_course.keys())
+            if match_q:
+                raw_matches = list(base_qs.filter(match_q | Q(id__in=icm_backing_ids)))
+            elif icm_backing_ids:
+                raw_matches = list(base_qs.filter(id__in=icm_backing_ids))
+            else:
+                raw_matches = []
+
+            norm_phrase = _normalize_search_text(q)
             user_lvl = int(getattr(user, "level", 100) or 100)
-            raw_matches.sort(
-                key=lambda c: (
+            scored = []
+            for c in raw_matches:
+                icm_blob = " ".join(icm_text_by_course.get(c.id, []))
+                hay = _normalize_search_text(f"{c.code} {c.title} {c.description or ''} {icm_blob}")
+                hay_tokens = set(hay.split())
+                matched_groups = 0
+                for grp in groups:
+                    hit = False
+                    for v in grp:
+                        if v in {"1", "2", "3", "4", "i", "ii", "iii", "iv"}:
+                            if v in hay_tokens:
+                                hit = True
+                                break
+                        elif v in hay:
+                            hit = True
+                            break
+                    if hit:
+                        matched_groups += 1
+                if groups and matched_groups == 0:
+                    continue
+                all_matched = (matched_groups == len(groups)) if groups else True
+                phrase_hit = bool(norm_phrase and norm_phrase in hay)
+                scored.append((
+                    0 if all_matched else 1,
+                    0 if phrase_hit else 1,
+                    -matched_groups,
                     0 if c.program == user.program else 1,
                     abs(int(c.level or 100) - user_lvl),
+                    0 if (getattr(c, "_question_count", 0) or 0) > 0 else 1,
                     int(c.level or 100),
                     c.semester,
                     c.code,
-                )
-            )
-            matches = raw_matches[:30]
+                    c,
+                ))
+            scored.sort(key=lambda row: row[:-1])
+            matches = [row[-1] for row in scored[:30]]
         else:
             return Response({"results": [], "query": q})
 
@@ -1483,6 +1644,76 @@ class ApplySchoolCoursePresetView(APIView):
             "hidden_count": hidden,
             "message": f"Applied {inst_label} preset: +{added} course(s) added, {hidden} hidden.",
         })
+
+
+class MissingCourseRequestView(APIView):
+    """Lets students report courses not yet in the catalog (tagged by school, program, level)."""
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        rows = MissingCourseRequest.objects.filter(user=request.user)[:20]
+        return Response({
+            "results": [
+                {
+                    "id": str(r.id),
+                    "course_code": r.course_code,
+                    "course_title": r.course_title,
+                    "status": r.status,
+                    "created_at": r.created_at.isoformat(),
+                }
+                for r in rows
+            ]
+        })
+
+    def post(self, request):
+        course_title = (request.data.get("course_title") or "").strip()[:200]
+        course_code = (request.data.get("course_code") or "").strip()[:40]
+        search_query = (request.data.get("search_query") or "").strip()[:200]
+
+        if len(course_title) < 2:
+            return Response(
+                {"error": "Please enter the course title (at least 2 characters)."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        existing = MissingCourseRequest.objects.filter(
+            user=request.user,
+            course_title__iexact=course_title,
+        ).first()
+        if existing:
+            return Response(
+                {
+                    "id": str(existing.id),
+                    "course_title": existing.course_title,
+                    "status": existing.status,
+                    "message": "You already requested this course — it is on our list to add.",
+                },
+                status=status.HTTP_200_OK,
+            )
+
+        inst_ref = getattr(request.user, "institution_ref", None)
+        inst_name = (getattr(inst_ref, "name", None) or getattr(request.user, "institution", "") or "").strip()[:200]
+
+        req_obj = MissingCourseRequest.objects.create(
+            user=request.user,
+            course_code=course_code,
+            course_title=course_title,
+            search_query=search_query,
+            program=str(getattr(request.user, "program", "") or ""),
+            level=int(getattr(request.user, "level", 100) or 100),
+            institution=inst_name,
+        )
+        return Response(
+            {
+                "id": str(req_obj.id),
+                "course_code": req_obj.course_code,
+                "course_title": req_obj.course_title,
+                "status": req_obj.status,
+                "message": f"Thanks! We logged '{req_obj.course_title}' ({req_obj.program} Level {req_obj.level}) so it can be added.",
+            },
+            status=status.HTTP_201_CREATED,
+        )
 
 
 class CourseEnrollmentRequestListView(APIView):

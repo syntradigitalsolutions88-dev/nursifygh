@@ -970,3 +970,42 @@ class StudentHiddenCourse(models.Model):
 
     def __str__(self) -> str:
         return f"hidden:{self.user_id} -> {self.course.code}"
+
+
+class MissingCourseRequest(models.Model):
+    """Student-submitted missing course report so admins add high-demand real courses first."""
+
+    class Status(models.TextChoices):
+        OPEN = "OPEN", "Open"
+        ADDED = "ADDED", "Added to Catalog"
+        DECLINED = "DECLINED", "Declined"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="missing_course_requests",
+    )
+    course_code = models.CharField(max_length=40, blank=True, default="")
+    course_title = models.CharField(max_length=200)
+    search_query = models.CharField(max_length=200, blank=True, default="")
+    program = models.CharField(max_length=24, blank=True, default="", db_index=True)
+    level = models.PositiveSmallIntegerField(default=100, db_index=True)
+    institution = models.CharField(max_length=200, blank=True, default="")
+    status = models.CharField(
+        max_length=16,
+        choices=Status.choices,
+        default=Status.OPEN,
+        db_index=True,
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["program", "level", "status"], name="idx_missing_course_pl_stat"),
+        ]
+
+    def __str__(self) -> str:
+        code = f"{self.course_code} - " if self.course_code else ""
+        return f"[{self.program} L{self.level}] {code}{self.course_title}"

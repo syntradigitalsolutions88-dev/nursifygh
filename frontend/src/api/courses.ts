@@ -216,3 +216,12 @@ export async function applySchoolCoursePreset(): Promise<{
     const { data } = await api.post("/academics/school-course-preset/apply/")
     return data
 }
+
+export async function submitMissingCourseRequest(payload: {
+    course_title: string
+    course_code?: string
+    search_query?: string
+}): Promise<{ id: string; course_title: string; status: string; message: string }> {
+    const { data } = await api.post("/academics/missing-course-requests/", payload)
+    return data
+}
