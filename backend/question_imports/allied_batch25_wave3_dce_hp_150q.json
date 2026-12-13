@@ -1,0 +1,3932 @@
+{
+  "DCE-223": [
+    {
+      "text": "Before launching a malaria vector survey in a rural Bono community, which step constitutes proper community entry?",
+      "rationale": "Paying a courtesy visit to chiefs, queenmothers, assembly members, and opinion leaders builds legitimacy, respects local governance, and unlocks household cooperation.",
+      "choices": [
+        {
+          "text": "Begin inspecting compounds immediately without announcing arrival",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Meet chiefs, queenmothers, assembly members, and local leaders first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Post written notices only at the regional capital",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hand questionnaires solely to passing commercial drivers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Participatory Rural Appraisal (PRA), what is the primary purpose of conducting a transect walk with community members?",
+      "rationale": "Walking systematically across the village with residents lets the team observe water sources, sanitation hazards, farming zones, and housing conditions directly alongside local perspectives.",
+      "choices": [
+        {
+          "text": "To conduct private HIV testing inside homes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To enforce court fines for unweeded compounds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To directly observe community resources, hazards, and land-use patterns with residents",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To replace laboratory confirmation of cholera",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which community-based health cadre in Ghana links households directly to CHPS nurses for early notification of suspected AFP, measles, or maternal deaths?",
+      "rationale": "Community-Based Surveillance Volunteers (CBSVs) live inside communities, detect unusual health events early, and notify sub-district staff promptly.",
+      "choices": [
+        {
+          "text": "Hospital procurement auditor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Regional legal officer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Teaching hospital theatre manager",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Community-Based Surveillance Volunteer (CBSV)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a community health durbar, several women remain silent while elder men dominate the discussion. Which facilitation strategy best improves inclusive participation?",
+      "rationale": "Smaller, peer-safe focus groups (such as women-only or youth groups) reduce social hierarchy pressure so marginalized voices surface honestly.",
+      "choices": [
+        {
+          "text": "Hold separate small-group discussions with women and youth",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Close the meeting immediately after the first male speaker",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assume silence means complete agreement with every proposal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Remove all women from the durbar venue",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which PRA tool helps residents visually draw boreholes, refuse dumps, clinics, schools, and flood-prone drains across their neighbourhood?",
+      "rationale": "Community/social mapping surfaces spatial barriers, water/sanitation hotspots, and high-risk clusters quickly in a shared visual format.",
+      "choices": [
+        {
+          "text": "Double-blind randomization table",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Community/social mapping",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Terminal digit filing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Levey-Jennings control chart",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key role of stakeholder mapping before implementing a district sanitation campaign?",
+      "rationale": "Mapping stakeholders by influence, interest, and potential impact prevents blind spots, secures allies early, and manages opposition constructively.",
+      "choices": [
+        {
+          "text": "To assign medical diagnoses to volunteers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To hide project budgets from assembly members",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To identify key actors, their influence, interests, and potential support or resistance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To eliminate all community feedback sessions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which outcome best demonstrates genuine community ownership and sustainability of a latrine-construction initiative?",
+      "rationale": "Sustained behaviour continues when community committees maintain facilities, enforce shared norms, and mobilize local resources after external donor visits end.",
+      "choices": [
+        {
+          "text": "External staff lock the latrines each evening and keep the keys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The programme collapses once free bags of cement stop arriving",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only visiting officers know where the soap and brooms are stored",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Local residents independently manage, maintain, and fund upkeep after project exit",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a disease control team schedule follow-up feedback meetings after completing a village assessment?",
+      "rationale": "Sharing results openly builds trust, validates whether interpretations match lived reality, and empowers the community to co-design realistic actions.",
+      "choices": [
+        {
+          "text": "To validate findings, sustain trust, and co-create actionable local solutions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To keep data strictly secret from the affected community",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To sell raw survey responses commercially",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To bypass District Health Directorate oversight",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which communication mistake most quickly breaks trust during community entry?",
+      "rationale": "Talking down to residents, making unkept promises, or arriving unprepared signals disrespect and discourages future cooperation.",
+      "choices": [
+        {
+          "text": "Speaking calmly in the local language with humility",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Making unrealistic promises of money or infrastructure that cannot be delivered",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Listening carefully to local concerns and seasonal farming calendars",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clarifying realistic project limits transparently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A community seasonal calendar reveals heavy diarrhoea spikes every May and June and peak farm labour in July. How does this guide intervention timing?",
+      "rationale": "Aligning health campaigns with seasonal disease risk and community availability maximizes attendance and prevents disease before peak transmission hits.",
+      "choices": [
+        {
+          "text": "Schedule health durbars during peak farm harvest hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delay water-treatment outreach until August after rains stop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pre-position ORS, chlorination, and education before May when rains begin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cancel sanitation education permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-315": [
+    {
+      "text": "In children aged 6 to 59 months, which Mid-Upper Arm Circumference (MUAC) measurement indicates Severe Acute Malnutrition (SAM)?",
+      "rationale": "WHO and GHS CMAM guidelines classify MUAC below 11.5 cm (or bilateral pitting oedema) as Severe Acute Malnutrition requiring therapeutic feeding.",
+      "choices": [
+        {
+          "text": "13.5 cm to 14.5 cm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Below 11.5 cm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "12.5 cm to 13.4 cm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Above 15.0 cm",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which anthropometric index best identifies chronic malnutrition (stunting) resulting from prolonged undernutrition or repeated infections?",
+      "rationale": "Low height-for-age reflects long-term linear growth failure (stunting), whereas low weight-for-height captures acute wasting.",
+      "choices": [
+        {
+          "text": "Weight-for-height (wasting)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adult body mass index",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Height-for-age",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Head circumference in adults",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 2-year-old child presents with bilateral pitting pedal oedema, moon face, apathy, and sparse reddish hair. Which form of severe acute malnutrition is most characteristic?",
+      "rationale": "Kwashiorkor presents with oedema and hypoalbuminaemia alongside skin/hair changes, distinguishing it from marasmus (severe wasting without oedema).",
+      "choices": [
+        {
+          "text": "Marasmus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scurvy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rickets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kwashiorkor",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "For optimal infant nutrition, what does WHO/GHS recommend regarding feeding from birth through the first 6 completed months?",
+      "rationale": "Exclusive breastfeeding supplies all fluids, nutrients, and protective antibodies an infant needs during months 0-6, with no water or other liquids needed.",
+      "choices": [
+        {
+          "text": "Exclusive breastfeeding with no water, porridge, or other foods",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Daily plain water plus diluted cow milk from week 2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thin maize porridge from 1 month of age",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stopping breastmilk completely by 4 months",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which micronutrient deficiency is the leading preventable cause of childhood blindness and severely increases mortality from measles and diarrhoea?",
+      "rationale": "Vitamin A deficiency impairs epithelial integrity and night vision (xerophthalmia/Bitot's spots), which is why Ghana integrates high-dose Vitamin A capsules into child welfare clinics.",
+      "choices": [
+        {
+          "text": "Vitamin K",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin A",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin E",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin B1",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which community-level intervention most sustainably prevents iodine deficiency disorders (goitre and impaired fetal brain development) nationwide?",
+      "rationale": "Universal salt iodization delivers tiny, consistent daily iodine amounts across all households at minimal cost.",
+      "choices": [
+        {
+          "text": "Weekly blood transfusions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine oral antibiotics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Universal salt iodization",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Removing all seafood from markets",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which product is prescribed for outpatient rehabilitation of uncomplicated SAM children who pass an appetite test under CMAM?",
+      "rationale": "Ready-to-Use Therapeutic Food (RUTF, such as lipid-based peanut paste) needs no cooking or water, resists bacterial growth, and allows safe home recovery.",
+      "choices": [
+        {
+          "text": "Thin rice water alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain glucose syrup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low-fat vegetable broth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ready-to-Use Therapeutic Food (RUTF)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In public health nutrition, why are pregnant women routinely supplemented with iron and folic acid during antenatal care?",
+      "rationale": "Iron prevents maternal iron-deficiency anaemia and postpartum haemorrhage risks, while folic acid protects against fetal neural tube defects.",
+      "choices": [
+        {
+          "text": "To prevent maternal anaemia and fetal neural tube defects",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To cure acute malaria parasites directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To replace tetanus immunization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To eliminate gestational diabetes completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At what age should safe, nutrient-dense complementary foods be introduced alongside continued breastfeeding?",
+      "rationale": "After 6 completed months, breastmilk alone no longer meets growing energy, iron, and zinc demands, so appropriate mashed/family foods begin while breastfeeding continues to 2 years or beyond.",
+      "choices": [
+        {
+          "text": "2 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6 months",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "12 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "24 months",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During severe droughts or displaced-population camps, which rapid feeding intervention reduces severe vitamin/protein deficits among pregnant women and moderately malnourished children?",
+      "rationale": "Targeted supplementary feeding programmes supply fortified blended foods or lipid-based nutrient supplements to prevent moderate malnutrition from deteriorating into SAM.",
+      "choices": [
+        {
+          "text": "Banning breastmilk in camps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supplying only carbonated soft drinks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Targeted supplementary feeding with fortified blended foods",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding rations until oedema appears",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-316": [
+    {
+      "text": "How does Social and Behaviour Change Communication (SBCC) differ from traditional one-way Information, Education, and Communication (IEC) leaflets?",
+      "rationale": "IEC often distributes top-down messages to raise awareness, whereas SBCC combines theory-driven dialogue, social norms, and enabling environments to sustain actual behaviour change.",
+      "choices": [
+        {
+          "text": "SBCC relies solely on printing black-and-white flyers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SBCC addresses social norms, barriers, and interactive dialogue rather than one-way facts alone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "SBCC forbids community radio or dialogue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IEC is illegal under Act 851",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In outbreak risk communication, what is the golden rule when authorities do not yet know the full laboratory cause of an unusual fever cluster?",
+      "rationale": "Being transparent, early, and empathetic—sharing what is known, what is still unknown, and what protective actions to take—prevents rumour vacuums and protects public trust.",
+      "choices": [
+        {
+          "text": "Hide all news until the outbreak finishes completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guess a reassuring cure to keep headlines calm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Communicate early, transparently explain uncertainties, and give clear protective steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blame affected villages publicly on radio",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must newly designed mosquito-net posters and local-language radio jingles be pre-tested with a small sample of the target audience before mass printing?",
+      "rationale": "Pre-testing catches misunderstood drawings, offensive idioms, literacy barriers, and confusing phrasing early—saving large printing budgets and improving impact.",
+      "choices": [
+        {
+          "text": "To inflate printing invoices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To delay campaign launch deliberately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To bypass graphic designers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To verify comprehension, cultural fit, and acceptability before scaling up",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In social marketing for public health (e.g., promoting ORS/zinc or condoms), which four elements make up the classic marketing mix?",
+      "rationale": "Product, Price (financial/time/social cost), Place (convenient access points), and Promotion (persuasive communication) mirror commercial marketing applied to social good.",
+      "choices": [
+        {
+          "text": "Product, Price, Place, and Promotion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Policy, Patrol, Penalty, and Prison",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Posters, Pamphlets, Paints, and Pens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient, Pulse, Pill, and Payment",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do strong fear-only messages (showing graphic dying patients with NO clear solution) frequently backfire in disease-control campaigns?",
+      "rationale": "High threat combined with low self-efficacy or missing response efficacy triggers denial, avoidance, and fatalism rather than protective action.",
+      "choices": [
+        {
+          "text": "They guarantee 100% immediate compliance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Without practical doable solutions, fear triggers denial and avoidance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "People cannot read red ink on posters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fear increases antibiotic sensitivity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a vaccine hesitancy wave driven by WhatsApp voice notes, which channel best addresses deeply held personal fears among mothers?",
+      "rationale": "Mass media builds broad awareness, but empathetic two-way interpersonal communication with trusted health workers, peers, or religious leaders shifts complex attitudes and hesitancy.",
+      "choices": [
+        {
+          "text": "Threatening court summons on loudspeakers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sending unlabelled English PDF tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Empathetic interpersonal dialogue with trusted health workers and local leaders",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Turning off mobile networks across the region",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which campaign objective is properly written as SMART?",
+      "rationale": "SMART objectives are Specific, Measurable, Achievable, Relevant, and Time-bound—providing clear criteria for evaluation.",
+      "choices": [
+        {
+          "text": "Raise malaria awareness across Ghana someday",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Make everyone cleaner soon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Improve community attitudes generally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increase under-five ITN nightly use in Berekum East from 55% to 75% within 12 months",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a KAP (Knowledge, Attitudes, and Practices) survey, caregivers score 90% on knowing ITNs prevent malaria yet only 38% sleep under one. What should the programme focus on next?",
+      "rationale": "A wide knowledge-practice gap means more basic awareness lectures are wasteful; interventions must address physical heat, hanging barriers, net availability, or social norms.",
+      "choices": [
+        {
+          "text": "Investigate and fix practical, comfort, access, and norm barriers to net use",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Repeat the exact same basic malaria awareness poster",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stop distributing ITNs immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assume respondents lied about malaria knowledge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In community rumour tracking during an epidemic, what is 'social listening'?",
+      "rationale": "Systematically monitoring questions, misinformation, and fears across clinics, market conversations, radio call-ins, and social media enables rapid, respectful fact-correction.",
+      "choices": [
+        {
+          "text": "Recording private phone calls illegally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Actively monitoring community concerns and misinformation to tailor timely responses",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Playing music loudly in OPD waiting areas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring community questions until the next census",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which communication role do satisfied mothers, market queens, and football captains play when they model new health habits successfully for neighbours?",
+      "rationale": "Trusted peer role models and opinion leaders lower perceived social risk and accelerate positive norm diffusion within social networks.",
+      "choices": [
+        {
+          "text": "Quarantine officers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mechanical disease vectors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peer role models / opinion leaders",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Passive non-respondents",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-324": [
+    {
+      "text": "In a municipal drinking-water treatment plant, why is alum (aluminium sulphate) added during coagulation-flocculation?",
+      "rationale": "Alum neutralizes surface charges on tiny suspended clay and organic colloids so they clump into heavier flocs that settle out readily in sedimentation basins.",
+      "choices": [
+        {
+          "text": "To add fluoride to prevent tooth decay",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To clump fine suspended particles into heavier flocs for settling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To heat water to boiling point",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To soften calcium hardness permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a three-pond waste stabilization pond system treating faecal/domestic wastewater, what is the correct flow sequence?",
+      "rationale": "Anaerobic ponds first break down heavy organic load/sludge, facultative ponds reduce BOD with algae-bacteria synergy, and maturation ponds polish pathogens via sunlight and high pH.",
+      "choices": [
+        {
+          "text": "Maturation -> Facultative -> Anaerobic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Facultative -> Anaerobic -> Maturation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anaerobic -> Facultative -> Maturation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chlorination -> Septic -> Pit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which engineering standard developed by the Ghana Standards Authority specifically governs sanitary landfill design, construction, and operation?",
+      "rationale": "Ghana Standards Authority issued GS 1236:2019 (solid waste collection/disposal), GS 1237:2019 (sanitary landfill requirements), and GS 1238:2019 (liquid waste management).",
+      "choices": [
+        {
+          "text": "Act 857 Part One",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ICD-10 Chapter XX",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ISO 9000 banking code",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GS 1237:2019",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary public health function of an impermeable clay or HDPE bottom liner inside an engineered sanitary landfill?",
+      "rationale": "Containment liners prevent toxic, pathogen-rich leachate formed by decomposing waste and rainwater from seeping into underlying groundwater aquifers.",
+      "choices": [
+        {
+          "text": "To stop leachate from contaminating groundwater aquifers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To accelerate open burning of plastics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To attract scavenging birds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To increase methane explosions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a very HIGH Biochemical Oxygen Demand (BOD) measured in river water downstream of a factory discharge indicate?",
+      "rationale": "High BOD means heavy organic pollution is present; aerobic microbes consume dissolved oxygen rapidly to decompose it, suffocating aquatic life.",
+      "choices": [
+        {
+          "text": "Extremely pure distilled drinking water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Heavy organic pollution depleting dissolved oxygen",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Zero bacterial activity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Safe residual chlorine level",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'greywater' differ from 'blackwater' in domestic sanitation planning?",
+      "rationale": "Greywater originates from bathing, laundry, and kitchen washing (no toilet excreta), whereas blackwater contains urine and faeces requiring higher-level containment/treatment.",
+      "choices": [
+        {
+          "text": "Greywater comes exclusively from hospital mortuaries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blackwater is rainwater collected off clean iron roofs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Greywater comes from washing/laundry without excreta; blackwater contains toilet waste",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both are safe to drink untreated",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which component of a standard septic tank system allows clarified effluent to percolate safely into unsaturated soil after solids settle?",
+      "rationale": "A septic tank separates solids (sludge) and grease (scum) while anaerobic digestion occurs; effluent then drains slowly into a soakaway pit or leach/drain field.",
+      "choices": [
+        {
+          "text": "Open street gutter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Roof vent cap",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-pressure chlorine boiler",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Soakaway pit or subsurface drain field",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must routine food-safety inspections check cold-storage refrigerators, handwashing stations, and medical fitness of food vendors?",
+      "rationale": "Controlling temperature, hygiene barriers, and asymptomatic pathogen carriers (like Salmonella Typhi) cuts foodborne outbreak transmission sharply.",
+      "choices": [
+        {
+          "text": "To interrupt temperature abuse, cross-contamination, and faecal-oral spread",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To force vendors to stop cooking traditional soups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To replace municipal water plants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To raise tax revenue solely from street vendors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which biological layer (schmutzdecke) performs the core microbial purification inside a slow sand filter?",
+      "rationale": "The sticky gelatinous biofilm on the top sand layer traps and biologically digests bacteria, protozoa, and organic debris as water trickles slowly downward.",
+      "choices": [
+        {
+          "text": "Copper intake pipe",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Biologically active top film (schmutzdecke)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bottom concrete slab",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Floating plastic cover",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Integrated Vector Management (IVM), why is combining source reduction, larviciding, and ITNs superior to spraying one chemical insecticide forever?",
+      "rationale": "Relying on a single chemical drives vector insecticide resistance and misses diverse larval/adult habitats, whereas multi-method IVM delivers durable suppression.",
+      "choices": [
+        {
+          "text": "It eliminates the need for disease surveillance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It intentionally breeds resistant mosquitoes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It delays insecticide resistance and targets multiple vector life-cycle stages",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It guarantees malaria eradication in one week",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-112": [
+    {
+      "text": "In the Socio-Ecological Model of health behaviour, which level encompasses national laws, NHIS financing, and tobacco bans?",
+      "rationale": "The outermost policy/structural level shapes environments and incentives affecting entire populations simultaneously, beyond individual knowledge alone.",
+      "choices": [
+        {
+          "text": "Intrapersonal level",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Public policy / structural level",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Interpersonal family level",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Molecular genetic level",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does an 'injunctive norm' differ from a 'descriptive norm' in influencing adolescent health choices?",
+      "rationale": "Descriptive norms describe what people perceive peers actually do (e.g., most teens smoke), while injunctive norms reflect perceived social approval or disapproval.",
+      "choices": [
+        {
+          "text": "Descriptive norms are written statutes; injunctive norms are lab values",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They are unrelated to peer pressure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Descriptive = what most peers do; injunctive = what peers approve or disapprove of",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Injunctive norms apply only to hospital nurses",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A health promoter examines families within a poor community whose children stay remarkably healthy despite identical income constraints, to learn and spread their local habits. What approach is this?",
+      "rationale": "Positive deviance leverages already-successful local solutions that are culturally acceptable and affordable within the very same resource constraints.",
+      "choices": [
+        {
+          "text": "Ethnocentric bias",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Victim blaming",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Passive surveillance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Positive deviance",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which attitude best embodies 'cultural humility' when counselling clients from a different ethnic or religious background?",
+      "rationale": "Cultural humility emphasizes lifelong self-reflection, curiosity, openness to learning from the patient, and redressing power imbalances rather than stereotyping.",
+      "choices": [
+        {
+          "text": "Ongoing self-reflection and respectful curiosity rather than assuming mastery over another's culture",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Memorizing one rigid stereotype per ethnic group",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Insisting every patient adopt the clinician's diet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding discussion of beliefs during counselling",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a community where pregnant women defer permission to their husbands before attending emergency obstetric care, which barrier is delaying care?",
+      "rationale": "Gendered household decision-making norms represent a socio-cultural barrier that causes Delay 1 (delay in deciding to seek care) unless male partners are engaged constructively.",
+      "choices": [
+        {
+          "text": "Cold-chain refrigerator failure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gender-based decision-making norm (Delay 1)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital surgical error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory reagent expiry",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When addressing harmful food taboos during pregnancy (such as restricting protein-rich eggs or fish), which health promotion tactic is most respectful and effective?",
+      "rationale": "Respectful dialogue engaging respected elders/mothers-in-law and highlighting locally accepted alternative nutrient sources preserves dignity while improving nutrition.",
+      "choices": [
+        {
+          "text": "Publicly ridiculing elders at the market",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring family influencers entirely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Engaging family influencers respectfully and identifying accepted local nutrient equivalents",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reporting families to police for dietary beliefs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Everett Rogers' Diffusion of Innovations theory, which adopter group sits immediately after innovators and strongly shapes peer acceptance across the mainstream majority?",
+      "rationale": "Early adopters are typically respected local opinion leaders whose endorsement reduces uncertainty and triggers adoption by the early majority.",
+      "choices": [
+        {
+          "text": "Laggards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-adopters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Control group",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Early adopters",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "The belief that illness, accidents, or early death happen purely through unavoidable destiny beyond any personal or preventive control is known as:",
+      "rationale": "Fatalism weakens preventive action and screening uptake unless health promoters address spiritual/cultural frameworks sensitively alongside empowerment.",
+      "choices": [
+        {
+          "text": "Fatalism (external locus of control)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Self-efficacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Internal locus of control",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cognitive restructuring",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'asset-based community development' preferred over purely deficit-focused messaging?",
+      "rationale": "Highlighting existing strengths—mothers' groups, youth clubs, local artisans, and faith networks—energizes agency instead of inducing helplessness or dependency.",
+      "choices": [
+        {
+          "text": "It denies real disease burdens exist",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It mobilizes existing local skills, groups, and networks to build agency",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates need for district health staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It cuts off clinic funding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A person living with epilepsy hides her condition because neighbours believe seizures are caused by contagious witchcraft. What health promotion priority addresses this directly?",
+      "rationale": "Accurate stigma-reduction education partnering with trusted traditional/faith leaders dismantles myths and improves timely medical treatment and social inclusion.",
+      "choices": [
+        {
+          "text": "Isolate epilepsy patients outside town",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ban community gatherings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Co-lead myth-busting stigma reduction with respected local/faith leaders",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Withhold anti-seizure medication refills",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-123": [
+    {
+      "text": "According to Malcolm Knowles' principles of adult learning (andragogy), how do adult learners differ most from young schoolchildren?",
+      "rationale": "Adults learn best when training is self-directed, draws on their lived experience, and connects immediately to practical real-life problems.",
+      "choices": [
+        {
+          "text": "Adults prefer passive rote memorization with zero discussion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adults are motivated by practical relevance and bring rich prior experience",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adults cannot participate in group demonstrations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adults refuse to ask clarifying questions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Theory of Planned Behaviour (TPB), which three constructs directly shape a person's behavioural INTENTION?",
+      "rationale": "TPB links intention to Attitude toward the behaviour, Subjective Norms (social pressure), and Perceived Behavioural Control (similar to self-efficacy).",
+      "choices": [
+        {
+          "text": "Income, age, and genotype",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fever, cough, and rash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Attitude, subjective norms, and perceived behavioural control",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Denial, anger, and bargaining",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A clinic nurse asks a newly diagnosed asthma patient, 'In your own words, can you show me how you will use this inhaler at home?' Which technique is this?",
+      "rationale": "The Teach-Back method verifies actual comprehension and motor skill rather than relying on an unreliable 'Do you understand?' yes/no reply.",
+      "choices": [
+        {
+          "text": "Peer pressure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One-way lecturing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fear appeal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Teach-Back method",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Bloom's Taxonomy of educational objectives, teaching mothers how to physically mix ORS packets accurately falls primarily inside which learning domain?",
+      "rationale": "The psychomotor domain targets hands-on physical skills/execution, whereas cognitive covers knowledge/thinking and affective covers values/attitudes.",
+      "choices": [
+        {
+          "text": "Psychomotor domain",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cognitive recall only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Affective belief only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Administrative domain",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Health Belief Model, a radio testimonial from a breast cancer survivor that prompts a woman to finally book screening serves as what construct?",
+      "rationale": "Cues to action are internal (symptoms) or external (media, clinician reminders, survivor stories) triggers sparking readiness into action.",
+      "choices": [
+        {
+          "text": "Perceived barrier",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cue to action",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Perceived susceptibility",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Negative reinforcement",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which teaching method is MOST effective for helping low-literacy caregivers master danger signs of childhood pneumonia?",
+      "rationale": "Pictorial flipcharts, short local-language role plays, and hands-on demonstrations bypass reading barriers while engaging memory and confidence.",
+      "choices": [
+        {
+          "text": "Distributing a 40-page English academic article",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Silent PowerPoint reading with dense bullet text",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pictorial visual aids, demonstrations, and interactive role play",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Online PDF download link only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A smoker buys nicotine patches and marks next Monday as his firm quit date. Which Transtheoretical Model stage is he in?",
+      "rationale": "Preparation covers active short-term planning and concrete small steps taken within the next ~30 days before full sustained action begins.",
+      "choices": [
+        {
+          "text": "Precontemplation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contemplation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maintenance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preparation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do educators run quick check-in questions or pilot feedback DURING a workshop rather than waiting until the final exam?",
+      "rationale": "Formative evaluation catches confusion in real time so facilitators can adapt pacing and examples before learners leave.",
+      "choices": [
+        {
+          "text": "Formative evaluation detects gaps early so teaching can adjust immediately",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To fail half of participants intentionally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To skip attendance registers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To satisfy hospital billing claims",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Albert Bandura's Social Cognitive Theory, what does 'observational learning' (modelling) mean?",
+      "rationale": "People acquire new behaviours by watching credible peers perform them and witnessing positive outcomes or social reinforcement.",
+      "choices": [
+        {
+          "text": "Learning only by trial-and-error injury",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acquiring behaviours by watching credible models and their outcomes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reading dictionary entries silently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reflexive eye blinking to dust",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When planning a 20-minute health talk for an OPD waiting area, what is the optimal number of core takeaway messages?",
+      "rationale": "Limiting sessions to 2-3 clear, actionable messages prevents cognitive overload and sharply boosts audience recall.",
+      "choices": [
+        {
+          "text": "15 to 20 detailed chapters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One minute of uninterrupted silence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2 to 3 focused, actionable messages",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "As many clinical acronyms as possible",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-212": [
+    {
+      "text": "What is the generally recommended group size for a productive Focus Group Discussion (FGD) during a community health needs assessment?",
+      "rationale": "Roughly 6 to 12 participants gives diverse viewpoints while staying small enough for every participant to speak comfortably within 60-90 minutes.",
+      "choices": [
+        {
+          "text": "2 participants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6 to 12 participants",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "35 to 50 participants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Over 100 participants",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which data source represents SECONDARY data in a district situational analysis?",
+      "rationale": "Routine DHIMS2 statistics, census reports, and GHS annual reviews already exist from prior collection, whereas new FGDs or household surveys yield primary data.",
+      "choices": [
+        {
+          "text": "New household questionnaire interviews conducted today",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Direct market sanitation observation checklist",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Published Ghana Demographic and Health Survey (GDHS) and DHIMS2 reports",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Yesterday's youth focus group transcript",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a Problem Tree analysis, what do the 'roots' and 'branches' represent respectively?",
+      "rationale": "Roots map underlying root causes driving the core problem (trunk), while branches depict visible consequences/effects.",
+      "choices": [
+        {
+          "text": "Roots = final effects; branches = budget expenses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Roots = district politicians; branches = medicines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Roots = survey codes; branches = clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Roots = underlying causes; branches = resulting effects/consequences",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Hanlon Method for prioritizing public health problems, which three main components determine the basic priority score (before PEARL feasibility check)?",
+      "rationale": "Hanlon calculates score using A = Size of problem, B = Seriousness of problem, and C = Effectiveness of available intervention: [(A + 2B) × C].",
+      "choices": [
+        {
+          "text": "Size, seriousness, and intervention effectiveness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rainfall, altitude, and road width",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Staff salary, vehicle colour, and uniform style",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only total population headcount",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do health planners combine household surveys (quantitative) with FGDs and key informant interviews (qualitative) in the same assessment?",
+      "rationale": "Methodological triangulation lets numbers quantify 'how many' while qualitative stories explain 'why' and uncover unexpected barriers.",
+      "choices": [
+        {
+          "text": "To double printing expenses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To triangulate findings—combining measurable magnitude with deeper context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Because numbers are illegal in public health",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To avoid asking community members anything",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Intentionally selecting a midwife, school headmaster, and queenmother for Key Informant Interviews because of their specialized community insight uses which sampling method?",
+      "rationale": "Purposive (judgmental) sampling deliberately targets information-rich respondents well positioned to shed light on local health realities.",
+      "choices": [
+        {
+          "text": "Simple random lottery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Systematic every-kth selection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Purposive sampling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Double-blind clinical randomization",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes a 'felt need' from a 'normative need' in Bradshaw's taxonomy of community needs?",
+      "rationale": "Felt needs reflect what community members themselves express wanting, whereas normative needs are defined objectively by experts/standards (e.g., WHO immunization target).",
+      "choices": [
+        {
+          "text": "Felt needs are defined solely by foreign donors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normative needs exist only during floods",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They are strictly identical in every district",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Felt need is what residents themselves say they want; normative need is expert/standard-defined",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a SWOT analysis be conducted during district health planning?",
+      "rationale": "SWOT organizes internal Strengths/Weaknesses (staff, logistics, systems) and external Opportunities/Threats (NGO partners, climate shocks, policy changes).",
+      "choices": [
+        {
+          "text": "To map internal strengths/weaknesses against external opportunities/threats",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To diagnose parasitic worm infections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To calculate sample variance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To verify barcode scanning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of collecting a 'baseline indicator' BEFORE rolling out a district handwashing programme?",
+      "rationale": "A baseline anchors starting conditions so future mid-term and end-line evaluations can measure genuine change fairly.",
+      "choices": [
+        {
+          "text": "It replaces the final report completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It establishes the pre-intervention benchmark to measure future progress",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It guarantees 100% funding approval",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates need for data validation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a community needs assessment, what ethical protection applies when interviewing adolescent girls about reproductive health barriers?",
+      "rationale": "Respecting confidentiality, privacy, informed consent/assent, and zero coercion safeguards vulnerable respondents from stigma or harm.",
+      "choices": [
+        {
+          "text": "Record names openly on posters for transparency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Read their answers aloud at the chief's palace",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ensure privacy, voluntary informed consent/assent, and strict confidentiality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Threaten to withhold clinic care if they decline",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-213": [
+    {
+      "text": "Under WHO and Ghana Health Service guidelines, how many antenatal care (ANC) contacts are recommended for a healthy uncomplicated pregnancy to improve maternal and perinatal survival?",
+      "rationale": "WHO shifted from the older 4-visit focused ANC model to an 8-contact ANC model to strengthen monitoring, counselling, and early complication detection.",
+      "choices": [
+        {
+          "text": "2 contacts total",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "8 contacts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "3 contacts total",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20 contacts minimum",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to Ghana's official GHS childhood immunisation schedule, which vaccines are scheduled together at 9 MONTHS of age?",
+      "rationale": "At 9 months, infants in Ghana receive Measles-Rubella 1 (left upper arm SC), Yellow Fever (right upper arm SC), and Malaria Vaccine 3 (left thigh IM).",
+      "choices": [
+        {
+          "text": "BCG and OPV 0",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rotavirus 1 and Pentavalent 1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measles-Rubella 1, Yellow Fever, and Malaria Vaccine 3",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Men A and Measles-Rubella 2 only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At what age on Ghana's GHS immunisation schedule does a child receive Measles-Rubella 2 (MR2) and Meningococcal A (Men A)?",
+      "rationale": "At 18 months, Ghana's schedule delivers MR2, Men A, Malaria Vaccine 4, and Vitamin A supplementation.",
+      "choices": [
+        {
+          "text": "6 weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "12 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "18 months",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On Ghana's GHS schedule, which two immunisation/nutrition items begin at 6 MONTHS of age?",
+      "rationale": "At 6 months, infants receive oral Vitamin A (100,000 IU) alongside Malaria Vaccine 1 (0.5 mL IM, left thigh).",
+      "choices": [
+        {
+          "text": "Vitamin A (100,000 IU) and Malaria Vaccine 1",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "BCG and Yellow Fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pentavalent 3 and IPV 1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Men A and MR2",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At 7 months of age on Ghana's national immunisation schedule, which second-dose injectable polio vaccine is given alongside Malaria Vaccine 2?",
+      "rationale": "Ghana's schedule pairs Malaria Vaccine 2 (left thigh IM) with IPV 2 (right thigh IM) at 7 months to consolidate polio protection.",
+      "choices": [
+        {
+          "text": "OPV 0",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IPV 2",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rota 1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "BCG booster",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which maternal danger sign during pregnancy must health promoters teach families warrants IMMEDIATE hospital evaluation?",
+      "rationale": "Vaginal bleeding, severe headache/blurred vision, convulsions, high fever, severe abdominal pain, or reduced fetal movements signal urgent obstetric emergencies.",
+      "choices": [
+        {
+          "text": "Mild food cravings in second trimester",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal ankle comfort when resting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vaginal bleeding, severe headache/blurred vision, or convulsions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Good fetal movement counts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How soon after normal delivery should mothers be supported to initiate breastfeeding (early initiation)?",
+      "rationale": "Skin-to-skin contact and breastfeeding within the first 1 hour delivers protective colostrum, promotes bonding, and lowers neonatal mortality.",
+      "choices": [
+        {
+          "text": "After 3 days when breastmilk looks thick",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only after giving sugar water first",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One week post-discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Within the first 1 hour of birth",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A mother brings her 14-week infant for immunisation but worries about minor post-vaccine fever. What is the best health promotion response?",
+      "rationale": "Validating concerns calmly, explaining expected mild fever/soreness versus true emergency signs, and reinforcing completion prevents missed follow-up doses.",
+      "choices": [
+        {
+          "text": "Reassure calmly about expected mild reactions, explain red flags, and encourage completing the schedule",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tell her never to return to clinic if fever occurs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scold her sharply in front of other mothers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cancel her child's vaccines permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary goal of 'birth preparedness and complication readiness' counselling during ANC?",
+      "rationale": "Pre-planning transport, emergency funds, a skilled delivery facility, a birth companion, and potential blood donors eliminates fatal delays when labour or complications start.",
+      "choices": [
+        {
+          "text": "Encouraging unattended home births",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arranging skilled facility delivery, transport, funds, and companion in advance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Postponing savings until after delivery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating newborn cord care",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When counselling families on healthy birth spacing to reduce maternal and under-five mortality, what is the WHO-recommended minimum interval after a live birth before the next pregnancy?",
+      "rationale": "Waiting at least 24 months after a live birth before attempting another pregnancy allows maternal recovery and improves infant survival outcomes.",
+      "choices": [
+        {
+          "text": "3 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At least 24 months",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "12 weeks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-223": [
+    {
+      "text": "In Motivational Interviewing (MI), what do the core communication skills represented by the acronym OARS stand for?",
+      "rationale": "OARS captures Open-ended questions, Affirmations, Reflective listening, and Summarizing—drawing out the client's own motivation instead of lecturing.",
+      "choices": [
+        {
+          "text": "Orders, Arguments, Rules, and Sanctions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Open questions, Affirmations, Reflective listening, and Summaries",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Options, Audits, Ratings, and Surveys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Opinions, Advice, Reprimands, and Silence",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the 5 A's brief tobacco-cessation counselling model, what does the final 'A' (Arrange) instruct the wellness officer to do?",
+      "rationale": "Ask, Advise, Assess, Assist, and Arrange—scheduling concrete follow-up contact prevents relapse and reinforces accountability.",
+      "choices": [
+        {
+          "text": "Argue with the patient about tobacco taxes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoid seeing the patient again",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arrange structured follow-up contact/support after quit date",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Advertise cigarette brands",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the standard adult normal Body Mass Index (BMI) range defined by WHO?",
+      "rationale": "WHO classifies adult BMI 18.5-24.9 kg/m² as normal weight, 25.0-29.9 as overweight, and ≥30.0 as obese.",
+      "choices": [
+        {
+          "text": "12.0 to 15.9 kg/m²",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "25.0 to 29.9 kg/m²",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "30.0 to 35.0 kg/m²",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "18.5 to 24.9 kg/m²",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "For adults aged 18-64, what weekly amount of MODERATE-intensity aerobic physical activity does WHO recommend for substantial health benefits?",
+      "rationale": "WHO recommends 150-300 minutes of moderate aerobic activity weekly (or 75-150 min vigorous) plus muscle-strengthening on 2+ days.",
+      "choices": [
+        {
+          "text": "150 to 300 minutes per week",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "15 minutes per month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "30 minutes once every 2 weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10 hours every single day",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient with newly diagnosed Type 2 diabetes leaves a hospital wellness desk worried about losing her feet. Which self-care advice is essential?",
+      "rationale": "Daily visual inspection (for blisters/cuts), gentle washing/drying between toes, fitted closed footwear, and never walking barefoot prevent neuropathic ulcers and amputations.",
+      "choices": [
+        {
+          "text": "Soak feet nightly in very hot water to improve feeling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inspect feet daily, wear well-fitting shoes, and avoid walking barefoot",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cut deep calluses at home with unsterile razor blades",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore numbness since it is harmless",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which counselling stance is most effective when an adult client with hypertension admits forgetting pills during busy market days?",
+      "rationale": "Non-judgmental problem-solving links pill-taking to daily routines (meal times, alarms, pillboxes) without shaming the client into hiding future non-adherence.",
+      "choices": [
+        {
+          "text": "Threaten to discharge her from the clinic immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mock her memory in front of other clients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Explore barriers non-judgmentally and tie dosing to daily habits or reminders",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tell her to stop pills altogether when busy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What physical environment requirement must a hospital Wellness Desk safeguard when discussing weight, alcohol use, or HIV screening?",
+      "rationale": "Visual and auditory privacy protects dignity and ensures honest disclosure without fear of eavesdropping from crowded waiting queues.",
+      "choices": [
+        {
+          "text": "Conduct interviews via corridor megaphone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pin patient scores on the OPD noticeboard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allow passersby to sit beside the client",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Visual and auditory privacy with strict confidentiality",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A reflective listening statement responding to 'I know I should cut salt, yet my husband hates bland soup' sounds most like:",
+      "rationale": "Reflective listening mirrors both feeling and dilemma empathetically without rushing immediately into lecturing.",
+      "choices": [
+        {
+          "text": "You want to protect your blood pressure, and you also care about keeping family meals enjoyable.",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore your husband and do what I command.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Salt does not even affect blood pressure anyway.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Come back only when your husband agrees.",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which tool helps a newly screened pre-diabetic client leave the wellness desk with realistic short-term commitment?",
+      "rationale": "A brief, collaborative written action plan specifying 1-2 doable weekly goals (e.g., brisk walks, swapping sugary drinks) increases follow-through markedly.",
+      "choices": [
+        {
+          "text": "A blank generic pamphlet with zero personal goals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A collaborative written action plan listing 1-2 realistic weekly goals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A warning poster predicting stroke within days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forbidding the client from eating all carbohydrates permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do wellness desks measure blood pressure and BMI opportunistically on healthy visitors accompanying sick relatives?",
+      "rationale": "Hypertension and hyperglycaemia are largely silent ('silent killers'); opportunistic screening detects hidden NCDs early before stroke or kidney failure strikes.",
+      "choices": [
+        {
+          "text": "To keep staff busy with unnecessary forms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To force healthy visitors to buy antibiotics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To detect silent NCD risks like hypertension early before complications arise",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To replace malaria RDTs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-224": [
+    {
+      "text": "Which 1986 WHO landmark charter established the FIVE core action areas of modern health promotion—starting with 'Build Healthy Public Policy'?",
+      "rationale": "The Ottawa Charter (1986) defined five pillars: healthy public policy, supportive environments, community action, personal skills, and reorienting health services.",
+      "choices": [
+        {
+          "text": "Geneva Patent Convention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ottawa Charter for Health Promotion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Kyoto Climate Treaty",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lagos Trade Protocol",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Part Six (Section 58) of Ghana's Public Health Act, 2012 (Act 851), what tobacco-control rule applies in indoor workplaces, hospitals, and public spaces?",
+      "rationale": "Act 851 Part Six explicitly prohibits smoking in public places alongside restrictions on tobacco advertising, promotion, and sponsorship.",
+      "choices": [
+        {
+          "text": "Smoking is encouraged in waiting rooms for stress relief",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tobacco bans apply only on Sundays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Smoking is prohibited in public places to protect others from second-hand smoke",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clinics must sell cigarettes tax-free",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the 'Health in All Policies' (HiAP) approach urge non-health ministries (such as Roads, Agriculture, Education, and Finance) to do?",
+      "rationale": "HiAP systematically considers health impacts of decisions across every sector—such as safer pedestrian walkways, school feeding, and sugar/tobacco taxation.",
+      "choices": [
+        {
+          "text": "Stop building schools and roads until hospitals close",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hand their entire budgets to one teaching hospital",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore disease prevention entirely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Systematically account for health impacts and equity in every sector's policies",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which global Sustainable Development Goal (SDG) target specifically calls for reducing the global Maternal Mortality Ratio (MMR) to less than 70 per 100,000 live births by 2030?",
+      "rationale": "SDG 3 (Good Health and Well-Being), Target 3.1 sets the global maternal mortality benchmark at <70 per 100,000 live births.",
+      "choices": [
+        {
+          "text": "SDG 3.1",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "SDG 7.2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SDG 12.1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SDG 14.4",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does SDG Target 3.4 address non-communicable diseases (NCDs) such as hypertension, diabetes, stroke, and cancer?",
+      "rationale": "SDG 3.4 seeks to cut premature mortality from NCDs by one-third through prevention and treatment while promoting mental health and well-being.",
+      "choices": [
+        {
+          "text": "Eliminate all public clinics by 2030",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduce premature NCD mortality by one-third through prevention and treatment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Double tobacco sales annually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ban screening for blood pressure",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which measure is consistently recognized by WHO as a classic 'upstream' healthy public policy intervention against obesity and tobacco-related diseases?",
+      "rationale": "Excise taxes, smoke-free laws, and warning labels reshape population-level pricing and norms ('upstream'), achieving broader impact than individual willpower pamphlets alone.",
+      "choices": [
+        {
+          "text": "Printing a single brochure inside one ward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only advising individual smokers after lung cancer develops",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Higher excise taxes on tobacco and sugar-sweetened beverages",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing PE classes with extra desk exams",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which 1978 international declaration anchored Primary Health Care (PHC) around equity, community participation, intersectoral action, and 'Health for All'?",
+      "rationale": "The Declaration of Alma-Ata (1978)—later reaffirmed by the Astana Declaration (2018)—placed PHC at the heart of universal health systems.",
+      "choices": [
+        {
+          "text": "Treaty of Rome",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bretton Woods Accord",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stockholm Banking Act",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Declaration of Alma-Ata",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Achieving Universal Health Coverage (UHC, SDG 3.8) requires ensuring both quality essential services AND what second crucial element?",
+      "rationale": "UHC means everyone receives needed quality health services without suffering financial hardship (catastrophic out-of-pocket costs).",
+      "choices": [
+        {
+          "text": "Financial risk protection against catastrophic health spending",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mandatory cash-and-carry payments for every emergency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free cosmetic surgery for tourists only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Closing all CHPS zones",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Ottawa Charter, shifting hospitals from purely curing acute illness toward integrating screening, patient counselling, and community outreach illustrates which action area?",
+      "rationale": "Reorienting health services broadens clinical institutions beyond curative beds to prioritize prevention and holistic health promotion.",
+      "choices": [
+        {
+          "text": "Developing personal skills only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reorienting health services",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Privatizing public health laws",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating referral networks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which global WHO convention forms the international legal framework guiding Ghana's tobacco-control provisions in Act 851?",
+      "rationale": "The WHO Framework Convention on Tobacco Control (FCTC) drives smoke-free spaces, graphic warnings, ad bans, and taxation policies across ratifying countries.",
+      "choices": [
+        {
+          "text": "Montreal Aviation Rules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Basel Banking Accord",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "WHO Framework Convention on Tobacco Control (FCTC)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Paris Shipping Treaty",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-313": [
+    {
+      "text": "During under-five growth monitoring, a plotted weight-for-age curve stays completely FLAT across two consecutive monthly visits. What does this growth faltering signal?",
+      "rationale": "A flat or falling growth curve is an early warning sign of inadequate feeding, recurrent infection, or underlying illness—requiring immediate counselling and assessment before severe malnutrition sets in.",
+      "choices": [
+        {
+          "text": "Ideal catch-up growth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Early growth faltering requiring immediate nutrition/illness assessment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A permanently healthy plateau normal for toddlers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guaranteed obesity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Calculate the BMI of an adult weighing 72 kg with a height of 1.80 m, and identify the WHO category.",
+      "rationale": "BMI = weight / height² = 72 / (1.80 × 1.80) = 72 / 3.24 = 22.2 kg/m², which falls cleanly inside the normal range (18.5-24.9 kg/m²).",
+      "choices": [
+        {
+          "text": "18.0 kg/m² (underweight)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "26.5 kg/m² (overweight)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "22.2 kg/m² (normal weight)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "31.1 kg/m² (obese)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "To help prevent hypertension, what maximum daily SALT intake does WHO recommend for adults?",
+      "rationale": "WHO recommends consuming less than 5 g of salt per day (equivalent to under 2 g of sodium—roughly one level teaspoon total including hidden processed foods).",
+      "choices": [
+        {
+          "text": "15 g per day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "12 g per day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "25 g per day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Less than 5 g of salt per day",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which WHO weight-for-height z-score cutoff defines SEVERE wasting in children under five?",
+      "rationale": "Z-scores below -2 SD signify moderate wasting, while below -3 SD indicate severe wasting needing urgent therapeutic management.",
+      "choices": [
+        {
+          "text": "Below -3 SD",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Between 0 and +1 SD",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Between -1 and 0 SD",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Above +2 SD",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do clinicians measure waist circumference alongside BMI when screening adults for cardiovascular and diabetes risk?",
+      "rationale": "Visceral abdominal (central) adiposity raises insulin resistance, dyslipidaemia, and cardiovascular risk far more strongly than peripheral fat alone.",
+      "choices": [
+        {
+          "text": "It determines kidney filtration rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Central abdominal fat strongly predicts cardiometabolic and diabetes risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces haemoglobin measurement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It measures daily water intake",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When guiding a Ghanaian household toward heart-healthy cooking oils, which dietary fat substitution lowers LDL cholesterol most effectively?",
+      "rationale": "Replacing saturated and industrial trans fats (e.g., excessive solid shortenings/deep-fried re-used oils) with unsaturated plant oils lowers LDL and cardiovascular events.",
+      "choices": [
+        {
+          "text": "Doubling industrial trans-fat margarine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reusing deep-frying oil five times daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Swapping saturated/trans fats for unsaturated oils in moderation alongside vegetables and legumes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating all fruits and vegetables",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dietary counselling message best suits a busy office worker aiming to moderate post-meal blood glucose spikes?",
+      "rationale": "Pairing high-fibre whole grains, legumes, and leafy greens with smaller refined-starch portions slows glucose absorption and boosts satiety.",
+      "choices": [
+        {
+          "text": "Replace water with sweetened energy drinks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skip all vegetables and double white bread",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eat heavy sugary pastries right before bedtime",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pair high-fibre legumes/vegetables with moderate portions of whole/less-refined staples",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the healthy-plate teaching model, roughly what fraction of a main meal should consist of non-starchy vegetables and fruits?",
+      "rationale": "Filling roughly half the plate with vegetables and fruits boosts fibre, potassium, antioxidants, and volume while crowding out excess refined energy.",
+      "choices": [
+        {
+          "text": "About half of the plate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Zero percent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Less than one teaspoon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One hundred percent refined starch",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key benefit of plotting a child's weight right in front of the mother and explaining the coloured Child Health Record Book curve?",
+      "rationale": "Visual shared review helps caregivers spot trends immediately, celebrate healthy progress, and own feeding adjustments.",
+      "choices": [
+        {
+          "text": "To keep mothers ignorant of their child's weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To help caregivers visualize progress and participate actively in nutrition decisions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To delay weighing until school entry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To calculate adult blood pressure",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gradual, realistic weight loss (around 0.5-1 kg/week) recommended over extreme crash dieting for overweight adults?",
+      "rationale": "Crash diets cause lean muscle loss, nutrient gaps, and rapid weight rebound, whereas sustainable eating/activity changes maintain long-term cardiometabolic benefit.",
+      "choices": [
+        {
+          "text": "Crash diets preserve extra bone density forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Extreme starvation speeds up healthy thyroid function",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gradual change protects lean mass, avoids deficiencies, and is far more sustainable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only rapid 10 kg weekly drops lower blood pressure",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-314": [
+    {
+      "text": "What is the central difference between health ADVOCACY and routine patient health education?",
+      "rationale": "Health education targets individual knowledge/skills, whereas advocacy strategically influences policymakers, budgets, laws, and institutional leaders to change structural conditions.",
+      "choices": [
+        {
+          "text": "Advocacy teaches toothbrushing strictly to toddlers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Advocacy targets decision-makers to shift policy, resources, or systems",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Advocacy avoids speaking to government leaders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They are prohibited from sharing evidence",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When preparing a 2-page policy brief for a busy Municipal Chief Executive (MCE), what element belongs right at the top?",
+      "rationale": "Busy executives rarely read lengthy academic prose; opening with a sharp executive summary, local burden snapshot, and concrete recommended ask drives immediate action.",
+      "choices": [
+        {
+          "text": "Twelve pages of raw SPSS regression code",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An exhaustive bibliography with no recommendations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A clear executive summary highlighting the local problem and specific policy ask",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unverified social media rumours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On a stakeholder Power-Interest Matrix, how should advocates engage an influential director who holds HIGH power over budgets yet currently shows LOW interest?",
+      "rationale": "High-power, low-interest actors should be kept satisfied and engaged thoughtfully with brief, relevant framing showing how the proposal serves their mandate.",
+      "choices": [
+        {
+          "text": "Ignore them completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confront them angrily in newspapers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Send 100-page weekly emails with irrelevant trivia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keep them satisfied/strategically briefed with concise value aligned to their mandate",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do health promoters build broad coalitions combining NGOs, faith groups, teachers, youth unions, and professional associations?",
+      "rationale": "Coalitions amplify credibility, pool diverse skills and constituencies, and make it far harder for decision-makers to dismiss a policy ask as a single faction's complaint.",
+      "choices": [
+        {
+          "text": "Coalitions unite diverse voices, boost credibility, and pool resources/reach",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To keep policies hidden from the public",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To ensure zero consensus is ever reached",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To replace elected district assemblies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'media advocacy'?",
+      "rationale": "Media advocacy strategically uses news coverage, radio debates, and op-eds to shape public agenda and pressure policymakers—not merely to tell individuals to jog.",
+      "choices": [
+        {
+          "text": "Buying glossy billboards promoting sugary soda",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strategically using news/media to reframe issues and build pressure for policy change",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Banning journalists from attending durbars",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Posting unredacted patient photos online",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In social mobilization for a national immunization week, which action best exemplifies mobilizing ALL societal tiers?",
+      "rationale": "Social mobilization activates political leaders, civil society, religious bodies, schools, markets, media, and households simultaneously toward a shared goal.",
+      "choices": [
+        {
+          "text": "Telling one lone nurse to whisper to relatives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Waiting quietly inside the pharmacy storeroom",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uniting government, faith leaders, schools, media, and communities behind a shared push",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cancelling outreach beyond the regional capital",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the hallmark of an effective 60-second 'elevator pitch' delivered to a health committee chair?",
+      "rationale": "A strong pitch states the urgent local problem, backs it with one memorable fact, and finishes with a single realistic, actionable request.",
+      "choices": [
+        {
+          "text": "Reading ten pages of history without naming a request",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using heavy untranslated statistical jargon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Threatening to leave the meeting mid-sentence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Opening with the problem, one memorable data point, and one concrete ask",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A local parliamentarian publicly backs clean-water funding and champions the bill inside committee hearings. What advocacy role is she playing?",
+      "rationale": "Policy champions sit inside decision-making circles and actively shepherd proposals forward through competing priorities.",
+      "choices": [
+        {
+          "text": "Policy champion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Passive bystander",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Active opponent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anonymous commenter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which indicator measures an advocacy OUTCOME rather than merely an activity output?",
+      "rationale": "Holding meetings or printing briefs are outputs; securing an actual approved district budget line, bye-law, or policy change represents an outcome.",
+      "choices": [
+        {
+          "text": "Number of policy briefs printed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "District Assembly formally passing and funding a sanitation bye-law",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Number of chairs arranged in a hall",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hours spent drafting emails",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When facing well-funded industry pushback against smoke-free or alcohol-marketing rules, what is the strongest ethical safeguard?",
+      "rationale": "Maintaining conflict-of-interest transparency, sticking to verifiable peer-reviewed evidence, and rejecting industry sponsorship protects advocacy integrity.",
+      "choices": [
+        {
+          "text": "Accept tobacco company grants to fund your clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exaggerate unverified numbers to match opponents",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maintain strict conflict-of-interest rules and rely on verifiable evidence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Retreat permanently after the first objection",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-315": [
+    {
+      "text": "A Francophone patient walks into OPD at 8:30 AM. Which French greeting is polite and appropriate?",
+      "rationale": "'Bonjour' is the standard polite daytime greeting ('Good morning/Hello'), suitable for formal clinical interactions alongside 'Madame' or 'Monsieur'.",
+      "choices": [
+        {
+          "text": "Au revoir",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bonjour, Madame / Monsieur",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bonne nuit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pardonnez la porte",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you politely ask a patient's name in formal clinical French?",
+      "rationale": "'Comment vous appelez-vous ?' uses the formal 'vous' pronoun expected when addressing adult patients respectfully.",
+      "choices": [
+        {
+          "text": "Où est la cuisine ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combien coûte le taxi ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Comment vous appelez-vous ?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Quel temps fait-il ?",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which French question asks a patient 'Where does it hurt?' during initial triage?",
+      "rationale": "'Où avez-vous mal ?' literally translates as 'Where do you have pain?'—a core medical triage question.",
+      "choices": [
+        {
+          "text": "Avez-vous un passeport ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Parlez-vous anglais ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Qui est le médecin ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Où avez-vous mal ?",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Directing a visitor from reception to the pharmacy, what does 'Allez tout droit, puis tournez à gauche' mean?",
+      "rationale": "'Tout droit' = straight ahead; 'puis' = then; 'tournez à gauche' = turn left (opposite: 'à droite' = right).",
+      "choices": [
+        {
+          "text": "Go straight ahead, then turn left",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Turn right immediately, then go upstairs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Go back outside and wait",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sit down behind the ambulance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'la salle d'attente' refer to inside a Francophone health centre?",
+      "rationale": "'Attendre' means to wait, so 'la salle d'attente' is the waiting room/area.",
+      "choices": [
+        {
+          "text": "The operating theatre",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The waiting room",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The hospital kitchen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The mortuary",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you ask a patient respectfully 'Do you have a fever?' in French?",
+      "rationale": "'La fièvre' is fever; 'Avez-vous de la fièvre ?' asks directly whether the patient currently has a fever.",
+      "choices": [
+        {
+          "text": "Avez-vous faim ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avez-vous sommeil ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avez-vous de la fièvre ?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Avez-vous un billet ?",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which French phrase politely invites a patient to take a seat before history taking?",
+      "rationale": "'Asseyez-vous, s'il vous plaît' is the standard formal invitation meaning 'Please sit down'.",
+      "choices": [
+        {
+          "text": "Levez-vous vite",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sortez maintenant",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fermez les yeux",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Asseyez-vous, s'il vous plaît",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In French clinical intake, what does 'Quel âge avez-vous ?' ask?",
+      "rationale": "French expresses age with the verb 'avoir' (to have): 'Quel âge avez-vous ?' literally asks 'What age do you have?' ('How old are you?').",
+      "choices": [
+        {
+          "text": "How old are you?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Where do you live?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "What is your blood group?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Do you have insurance?",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When examining a patient's chest with a stethoscope, what does 'Respirez profondément' instruct them to do?",
+      "rationale": "'Respirer' = to breathe; 'profondément' = deeply ('Take a deep breath / Breathe deeply').",
+      "choices": [
+        {
+          "text": "Hold your nose tightly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Breathe deeply",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cough into my ear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Turn around twice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A grateful patient says 'Merci beaucoup.' What is the polite formal French reply meaning 'You're welcome'?",
+      "rationale": "'Je vous en prie' is the courteous formal equivalent of 'You are welcome' when using 'vous'.",
+      "choices": [
+        {
+          "text": "Bon appétit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "À demain matin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Je vous en prie",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "C'est fermé",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-325": [
+    {
+      "text": "During a clinical interview, how do you ask 'How long have you had this cough?' in French?",
+      "rationale": "'Depuis quand...' asks 'Since when / How long...'; 'cette toux' refers to 'this cough'.",
+      "choices": [
+        {
+          "text": "Où achetez-vous cette toux ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Depuis quand avez-vous cette toux ?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pourquoi êtes-vous ici hier ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quel est le numéro de la rue ?",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before prescribing penicillin to a patient from Côte d'Ivoire or Togo, which French safety question checks drug allergies?",
+      "rationale": "'Avez-vous des allergies aux médicaments ?' specifically asks about allergies to medications.",
+      "choices": [
+        {
+          "text": "Avez-vous des enfants ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aimez-vous la musique ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avez-vous des allergies aux médicaments ?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prenez-vous le bus ?",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Translating the dosing instruction 'Prenez deux comprimés matin et soir' correctly gives:",
+      "rationale": "'Deux comprimés' = two tablets; 'matin et soir' = morning and evening (twice daily).",
+      "choices": [
+        {
+          "text": "Take one drop once a week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoid tablets before noon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Return the pills to the store",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Take two tablets morning and evening",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which polite French question is essential before ordering an X-ray or certain teratogenic medicines in a woman of childbearing age?",
+      "rationale": "'Êtes-vous enceinte ?' respectfully asks 'Are you pregnant?' ('enceinte' is the feminine adjective for pregnant).",
+      "choices": [
+        {
+          "text": "Êtes-vous enceinte ?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Êtes-vous en retard ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Êtes-vous fatigué ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Êtes-vous étudiante ?",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What important supportive-care instruction is conveyed by 'Buvez beaucoup d'eau'?",
+      "rationale": "'Buvez' (imperative of boire, to drink) + 'beaucoup d'eau' (plenty of water) instructs adequate hydration.",
+      "choices": [
+        {
+          "text": "Stop drinking water today",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drink plenty of water",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wash your hands twice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sleep flat on your back",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What symptom pair does 'Avez-vous de la diarrhée ou des vomissements ?' screen for?",
+      "rationale": "'La diarrhée' = diarrhoea and 'des vomissements' = vomiting—crucial for dehydration and GI triage.",
+      "choices": [
+        {
+          "text": "Toothache or earache",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blurred vision or sneezing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diarrhoea or vomiting",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Joint pain or itching",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before drawing a fasting blood glucose sample, which French phrase asks whether the patient is fasting ('on an empty stomach')?",
+      "rationale": "'Être à jeun' is the fixed medical French expression meaning to be fasting / have eaten nothing beforehand.",
+      "choices": [
+        {
+          "text": "Êtes-vous marié ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Êtes-vous pressé ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Êtes-vous sportif ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Êtes-vous à jeun ?",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At discharge, what does 'Revenez dans trois jours' tell the patient?",
+      "rationale": "'Revenez' (come back) + 'dans trois jours' (in three days) sets the review follow-up interval.",
+      "choices": [
+        {
+          "text": "Come back in three days",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stay admitted for three weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Take three pills right now",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Call every three hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "To tell a patient to take a medication 'twice a day', which French phrase is accurate?",
+      "rationale": "'Deux fois par jour' literally translates to 'two times per day' (twice daily).",
+      "choices": [
+        {
+          "text": "Une fois par mois",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deux fois par jour",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Trois jours par an",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Une heure par soir",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Translating 'Allez immédiatement au laboratoire pour une analyse de sang' correctly gives:",
+      "rationale": "'Au laboratoire' = to the laboratory; 'une analyse de sang' = a blood test.",
+      "choices": [
+        {
+          "text": "Wait quietly near the front gate for a taxi",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leave your folder with the security guard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Go immediately to the laboratory for a blood test",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Go straight to radiology for a chest X-ray",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-415": [
+    {
+      "text": "How does operational (implementation) research differ from pure basic laboratory research in a district health programme?",
+      "rationale": "Operational research studies real-world service delivery bottlenecks—answering 'what works here and why?' to improve district programme performance rapidly.",
+      "choices": [
+        {
+          "text": "It only studies isolated mouse cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It solves practical service-delivery bottlenecks to improve routine programmes directly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It forbids collaboration with health staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It never collects quantitative indicators",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a programme monitoring Logic Model (Results Chain), which component sits directly between 'Activities' and 'Outcomes'?",
+      "rationale": "The standard logic chain flows Inputs -> Activities -> Outputs (immediate products like workshops held) -> Outcomes (behaviour/coverage shifts) -> Impact (mortality reduction).",
+      "choices": [
+        {
+          "text": "Raw financial audit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unplanned rumours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Outputs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "National constitution",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When calculating the indicator 'Percentage of health talks targeting malaria prevention completed on schedule', what belongs in the DENOMINATOR?",
+      "rationale": "Indicator proportions divide completed events (numerator) by total planned/scheduled events for the same period (denominator) × 100%.",
+      "choices": [
+        {
+          "text": "Total national population",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total households owning radios",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total nurses in the region",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total malaria health talks planned/scheduled for the reporting period",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before collecting interview data from human participants during an operational study in Ghana, which ethical safeguard is mandatory?",
+      "rationale": "Institutional/GHS Ethics Review Committee (ERC) clearance plus voluntary informed consent protect participants' rights, safety, and confidentiality.",
+      "choices": [
+        {
+          "text": "Ethics review approval and voluntary informed consent",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Printing participants' home addresses in newspapers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Starting interviews first and asking permission years later",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping consent because questions are short",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "To protect participant privacy when sharing a cleaned survey Excel file with a supervisor, what step should the researcher apply FIRST?",
+      "rationale": "De-identifying/anonymizing records—removing names, phone numbers, and exact house numbers and substituting study ID codes—preserves analytical utility without exposing identities.",
+      "choices": [
+        {
+          "text": "Upload the file to a public Facebook page",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "De-identify records by replacing names/identifiers with unique study codes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Email the unencrypted password separately in the file name",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delete all age and outcome columns instead",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does PROCESS evaluation differ from OUTCOME evaluation?",
+      "rationale": "Process evaluation tracks whether activities were delivered as planned (reach, fidelity, dose), while outcome evaluation assesses whether target knowledge, behaviours, or coverage actually changed.",
+      "choices": [
+        {
+          "text": "Process evaluates budget receipts only; outcome evaluates building paint",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Outcome runs before the project begins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Process assesses fidelity/delivery of activities; outcome assesses resulting changes in targets",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They measure the exact same thing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which planning chart visually maps operational tasks horizontally across weeks or months to monitor deadlines and overlaps?",
+      "rationale": "A Gantt chart displays task bars against a time axis, clarifying sequencing, milestones, and schedule slippage at a glance.",
+      "choices": [
+        {
+          "text": "Levey-Jennings chart",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pie chart",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Population pyramid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gantt chart",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reporting survey responses recorded on a 5-point Likert scale ('Strongly Disagree' to 'Strongly Agree'), which summary measures fit best?",
+      "rationale": "Likert items produce ordered categorical (ordinal) data, so frequencies/percentages, median, and IQR describe them cleanly without assuming equal numeric intervals.",
+      "choices": [
+        {
+          "text": "Frequencies/percentages and median (with IQR)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Geometric mean exclusively",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Doubling ratios only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Area under a survival curve",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When submitting monthly health promotion indicators into DHIMS2, what happens if a sub-district leaves missing cells blank instead of reporting zeros where no sessions ran?",
+      "rationale": "Blank cells lower calculated reporting completeness and obscure whether zero outreach occurred or a clerk forgot to submit data.",
+      "choices": [
+        {
+          "text": "DHIMS2 automatically doubles last month's score",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blanks reduce completeness and blur true zero activity vs missing submissions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nothing—blanks and zeros are identical in dashboards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blank cells boost timeliness scores",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "After finishing an operational study showing low male attendance at child welfare clinics, which final step maximizes real-world impact?",
+      "rationale": "Translating findings into a short action-oriented feedback brief presented to the District Health Directorate and community stakeholders turns evidence into programme change.",
+      "choices": [
+        {
+          "text": "Lock the draft in a desk drawer indefinitely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publish raw names of reluctant fathers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Present a concise action-focused feedback brief to district managers and local stakeholders",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Discard all recommendations if p = 0.04",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
