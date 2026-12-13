@@ -1,0 +1,3146 @@
+{
+  "DCE-117": [
+    {
+      "text": "Which city hosted the founding of the Organisation of African Unity (OAU) on 25 May 1963?",
+      "rationale": "Thirty-two independent African states signed the OAU Charter in Addis Ababa, Ethiopia, on 25 May 1963, now commemorated annually as Africa Day.",
+      "choices": [
+        {
+          "text": "Accra, Ghana",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Addis Ababa, Ethiopia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Abuja, Nigeria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cairo, Egypt",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What replaced the OAU in July 2002 to deepen continental political and economic integration?",
+      "rationale": "The African Union (AU) was formally launched in Durban, South Africa, in July 2002 with a stronger mandate for integration, peacebuilding, and development.",
+      "choices": [
+        {
+          "text": "ECOWAS",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "African Development Bank",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "African Union (AU)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "New Partnership for Africa's Development",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "The Treaty of Lagos established the Economic Community of West African States (ECOWAS) in which year?",
+      "rationale": "Fifteen West African countries signed the Treaty of Lagos on 28 May 1975 to promote regional trade, free movement, and economic cooperation.",
+      "choices": [
+        {
+          "text": "1957",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1963",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1975",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1992",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which West African capital hosts the Secretariat of the African Continental Free Trade Area (AfCFTA)?",
+      "rationale": "The AU selected Accra, Ghana, as the permanent host city for the AfCFTA Secretariat, which coordinates intra-African trade liberalization.",
+      "choices": [
+        {
+          "text": "Lagos, Nigeria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accra, Ghana",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dakar, Senegal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abidjan, Cote d'Ivoire",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What was the primary significance of the 1945 Fifth Pan-African Congress in Manchester?",
+      "rationale": "Led by figures such as Kwame Nkrumah, George Padmore, and W.E.B. Du Bois, the Manchester Congress shifted Pan-Africanism into a mass anti-colonial movement demanding immediate independence.",
+      "choices": [
+        {
+          "text": "It established the colonial indirect rule system",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It mobilized African leaders and workers to demand immediate decolonization",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It partitioned West Africa among European powers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It launched the West African Health Organisation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In traditional Asante political philosophy, what does the Golden Stool (Sika Dwa Kofi) symbolize?",
+      "rationale": "According to Asante tradition under Osei Tutu I and Okomfo Anokye, the Golden Stool embodies the collective soul, unity, and sovereignty of the Asante nation rather than serving as a physical seat.",
+      "choices": [
+        {
+          "text": "The personal private wealth of the paramount chief",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Colonial judicial authority",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The soul, unity, and sovereignty of the Asante nation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Military allegiance to European traders",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which inheritance system traces descent and lineage primarily through the mother's side, as practised among most Akan groups in Ghana?",
+      "rationale": "Akan societies predominantly practise matrilineal descent (abusua), whereas groups such as the Ewe, Ga-Dangme, and many northern ethnic groups largely practise patrilineal descent.",
+      "choices": [
+        {
+          "text": "Patrilineal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Matrilineal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Neolocal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monolithic",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Ghana's current Fourth Republic operates under the Constitution enacted in which year?",
+      "rationale": "The 1992 Constitution was approved by referendum in April 1992 and inaugurated Ghana's Fourth Republic on 7 January 1993.",
+      "choices": [
+        {
+          "text": "1960",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1969",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1979",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1992",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which health financing policy introduced during the 1980s Structural Adjustment Programme required Ghanaian patients to pay out-of-pocket fees at the point of care?",
+      "rationale": "The Cash-and-Carry system required immediate upfront payment for drugs and services, sharply reducing access for low-income households and motivating the later introduction of the NHIS.",
+      "choices": [
+        {
+          "text": "Free Maternal Care Policy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cash-and-Carry user-fee system",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "National Health Insurance Scheme",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CHPS compound financing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When organizing a district immunization durbar in rural Bono Region, why should a health team first pay a courtesy call on the chief and queenmother?",
+      "rationale": "Traditional leaders serve as respected custodians of community trust and social norms; securing their endorsement legitimizes the campaign and boosts household participation.",
+      "choices": [
+        {
+          "text": "Because chiefs issue medical laboratory licences",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because traditional leaders are trusted gatekeepers whose endorsement drives community uptake",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To bypass District Health Directorate reporting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To replace written informed consent for clinical trials",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-215": [
+    {
+      "text": "A student searching PubMed wants articles covering BOTH malaria AND pregnancy while excluding trials on animals. Which Boolean query is best?",
+      "rationale": "AND narrows results to records containing both concepts, while NOT excludes unwanted terms such as animal studies.",
+      "choices": [
+        {
+          "text": "malaria OR pregnancy NOT animal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "malaria AND pregnancy NOT animal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "malaria NOT pregnancy AND animal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "malaria + pregnancy OR animal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which of the following is a PRIMARY source of scientific information?",
+      "rationale": "Primary sources report original empirical data directly from the researchers who conducted the study, whereas textbooks and reviews synthesize primary studies.",
+      "choices": [
+        {
+          "text": "An original randomized trial published in a peer-reviewed journal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "An undergraduate health sciences textbook",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A Wikipedia summary page",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A systematic review article",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of using truncation such as epidemiolog* in a library database search?",
+      "rationale": "The asterisk wildcard retrieves all word endings sharing the same root (e.g., epidemiology, epidemiologic, epidemiological, epidemiologist), improving search sensitivity.",
+      "choices": [
+        {
+          "text": "It restricts the search to articles published in the last year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It retrieves variant word endings built from the same stem",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It limits results to exact title matches only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It removes duplicate citations automatically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A researcher puts quotation marks around 'maternal mortality ratio' in a search bar. What does this do?",
+      "rationale": "Phrase searching with quotation marks instructs the database to return only records containing those exact words together in that exact sequence.",
+      "choices": [
+        {
+          "text": "Searches each word anywhere in the article independently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Retrieves records containing the exact phrase in that word order",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Translates the phrase into MeSH headings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Searches only the reference list",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the CRAAP test for evaluating health information sources, what does the letter 'A' appearing twice stand for?",
+      "rationale": "CRAAP stands for Currency, Relevance, Authority, Accuracy, and Purpose, checking both who authored the source (Authority) and whether claims are verified (Accuracy).",
+      "choices": [
+        {
+          "text": "Availability and Abstract",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Authority and Accuracy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Audience and Appendix",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accessibility and Authorship",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a DOI (Digital Object Identifier) preferred over a regular web URL in academic referencing?",
+      "rationale": "A DOI assigns a permanent, unique alphanumeric link to a scholarly publication even if the publisher reorganizes website URLs.",
+      "choices": [
+        {
+          "text": "It guarantees the article is free to download",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It provides a persistent link that does not break when website addresses change",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It automatically counts how many patients read the study",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces the author's surname in in-text citations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A student copies a paragraph from a GHS report, changes only three words, and submits it without a citation. What academic offence has occurred?",
+      "rationale": "Patchwriting or superficial word-swapping without proper attribution still constitutes plagiarism because the original ideas and structure belong to another author.",
+      "choices": [
+        {
+          "text": "Acceptable paraphrasing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peer review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plagiarism",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Controlled vocabulary indexing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In APA 7th edition style, how should a work with THREE or more authors be cited in-text from the very first mention?",
+      "rationale": "APA 7th edition simplifies multi-author in-text citations: works with three or more authors use the first author's surname followed by 'et al.' from the first citation onward.",
+      "choices": [
+        {
+          "text": "List all authors every time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Use first author's surname followed by 'et al.' and the year",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "List the first two authors and omit the year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cite only the journal title",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the main advantage of searching PubMed with MeSH (Medical Subject Headings) terms instead of free-text keywords alone?",
+      "rationale": "MeSH is a controlled vocabulary that groups synonyms and spelling variants under one standardized term (e.g., Neoplasms captures cancer, tumor, tumour, and malignancy).",
+      "choices": [
+        {
+          "text": "It searches only articles published in Ghana",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It captures consistent indexed concepts across synonyms and spelling variations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It removes all peer-reviewed studies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It creates automatic PowerPoint slides",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a reference list differ from a bibliography?",
+      "rationale": "A reference list includes only works explicitly cited in the text, whereas a bibliography may also list background sources consulted during research but not directly cited.",
+      "choices": [
+        {
+          "text": "A bibliography only lists websites without authors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A reference list contains only sources cited in-text, while a bibliography may include consulted uncited works",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A reference list is ordered by page count",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They are strictly forbidden to appear in health research",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-116": [
+    {
+      "text": "When a clinic computer suddenly loses power before a technician saves a Word report, why is unsaved work lost from RAM?",
+      "rationale": "RAM (Random Access Memory) is volatile primary memory used for active processing; its contents disappear immediately when electrical power stops.",
+      "choices": [
+        {
+          "text": "RAM is read-only magnetic storage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RAM is volatile memory that requires continuous power to retain data",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "RAM automatically encrypts files after power loss",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RAM permanently moves unsaved files to ROM",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Excel, you want to multiply every facility's OPD total in column B by a single NHIS tariff stored in cell F1 and drag the formula down. How should F1 be written?",
+      "rationale": "Dollar signs before both column and row ($F$1) create an absolute cell reference that stays fixed when copied or dragged to other rows.",
+      "choices": [
+        {
+          "text": "F1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "$F$1",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "#F#1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "&F&1",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Excel function counts how many cells in range C2:C150 contain the exact text 'Positive'?",
+      "rationale": "COUNTIF(range, criteria) counts cells meeting a specified condition, making it essential for summarizing quick clinic screening logs.",
+      "choices": [
+        {
+          "text": "=SUMIF(C2:C150, 'Positive')",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "=COUNTIF(C2:C150, \"Positive\")",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "=COUNTA(C2:C150, \"Positive\")",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "=AVERAGE(C2:C150, \"Positive\")",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A health records officer wants to export a spreadsheet of coded diagnoses so it opens reliably across R, SPSS, Python, and Excel with no formatting formulas. Which file format is best?",
+      "rationale": "CSV (Comma-Separated Values) stores plain-text tabular records universally readable by statistical and database software without proprietary styling.",
+      "choices": [
+        {
+          "text": ".pptx",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": ".csv",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": ".jpg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": ".mp3",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An email claiming to be from the Hospital IT Desk asks a lab officer to click a link and enter their DHIMS2 password urgently to avoid deactivation. What type of attack is this?",
+      "rationale": "Phishing uses deceptive messages mimicking trusted authorities to steal login credentials or deliver malware.",
+      "choices": [
+        {
+          "text": "Defragmentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phishing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normalization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compression",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statement best describes the role of an Operating System (such as Windows or Linux)?",
+      "rationale": "An operating system is system software that manages hardware resources (CPU, memory, storage, peripherals) and provides an interface for applications and users.",
+      "choices": [
+        {
+          "text": "It only performs arithmetic formulas inside spreadsheets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It manages hardware resources and coordinates application software execution",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It physically cools the microprocessor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces the need for antivirus and backup habits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the standard 3-2-1 backup rule for protecting district health datasets, what does the '1' represent?",
+      "rationale": "The 3-2-1 rule recommends 3 total copies of data, stored on 2 different media types, with at least 1 copy kept off-site (e.g., encrypted cloud or separate building).",
+      "choices": [
+        {
+          "text": "1 password shared among all staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1 copy stored off-site away from the primary building",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1 backup performed every year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1 unencrypted flash drive kept in the laptop bag",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should hospital cloud accounts enable Multi-Factor Authentication (MFA)?",
+      "rationale": "MFA combines two or more independent factors (e.g., password plus authenticator app code), blocking unauthorized access even if a password leaks.",
+      "choices": [
+        {
+          "text": "It doubles internet download speed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It adds an extra verification layer so stolen passwords alone cannot unlock accounts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It automatically repairs broken laptop screens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It deletes old Excel formulas",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Excel, which tool rapidly summarizes 10,000 rows of monthly disease cases by district, sex, and age group using drag-and-drop fields without rewriting manual formulas?",
+      "rationale": "PivotTables aggregate large datasets dynamically by rows, columns, and filters, enabling fast cross-tabulation for routine health reports.",
+      "choices": [
+        {
+          "text": "WordArt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PivotTable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Spell Check",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Print Preview",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does Excel Data Validation prevent when a clerk enters weekly surveillance numbers into a template?",
+      "rationale": "Data validation enforces allowed input rules (such as whole numbers >= 0 or drop-down lists), drastically reducing typographical and coding errors at entry.",
+      "choices": [
+        {
+          "text": "Invalid out-of-range values or misspelled category labels at data entry",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Power outages during data transfer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monitor brightness changes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Virus infections from USB ports",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-125": [
+    {
+      "text": "Which Ghanaian Act of Parliament regulates Allied Health professions under Part One and Medical/Dental practitioners including Physician Assistants under Part Two?",
+      "rationale": "The Health Professions Regulatory Bodies Act, 2013 (Act 857) consolidates Part One (AHPC), Part Two (MDC), Part Three (N&MC), Part Four (Pharmacy Council), and Part Five (Psychology Council).",
+      "choices": [
+        {
+          "text": "Act 525 (1996)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Act 857 (2013)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Act 843 (2012)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Act 852 (2012)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary frontline tier of Ghana's primary health care delivery system bringing essential preventive and basic curative services close to households?",
+      "rationale": "CHPS (Community-based Health Planning and Services) forms the operational base of Ghana's health delivery pyramid, linking communities directly to health centres and district hospitals.",
+      "choices": [
+        {
+          "text": "Teaching Hospital",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Regional Hospital",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CHPS compound/zone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Quaternary specialist centre",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statutory agency licenses and accredits health facilities and clinics in Ghana under Act 829 (2011)?",
+      "rationale": "The Health Institutions and Facilities Act, 2011 (Act 829) established the Health Facilities Regulatory Agency (HeFRA) to inspect, license, and monitor public and private facilities.",
+      "choices": [
+        {
+          "text": "NHIA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HeFRA (Health Facilities Regulatory Agency)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ghana Standards Authority",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Narcotics Control Commission",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which law established the Ghana Health Service (GHS) and Teaching Hospitals as separate autonomous service-delivery bodies under Ministry of Health policy oversight?",
+      "rationale": "Act 525 (1996), the Ghana Health Service and Teaching Hospitals Act, separated policy formulation (MOH) from operational health service delivery (GHS and autonomous teaching hospitals).",
+      "choices": [
+        {
+          "text": "Act 525 (1996)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Act 846 (2012)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Act 851 (2012)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Act 715 (2006)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which of the following is NOT one of the WHO six health system building blocks?",
+      "rationale": "WHO's six building blocks are Service Delivery, Health Workforce, Health Information Systems, Access to Essential Medicines/Technologies, Financing, and Leadership/Governance.",
+      "choices": [
+        {
+          "text": "Health workforce",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Health financing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Private real estate marketing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leadership and governance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under which 2012 Ghanaian statute is the current National Health Insurance Scheme (NHIS) legally governed?",
+      "rationale": "The National Health Insurance Act, 2012 (Act 852) repealed and replaced Act 650 (2003) to streamline governance and expand sustainability of Ghana's NHIS.",
+      "choices": [
+        {
+          "text": "Public Health Act, 2012 (Act 851)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mental Health Act, 2012 (Act 846)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National Health Insurance Act, 2012 (Act 852)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Data Protection Act, 2012 (Act 843)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A CHAG hospital (such as Holy Family Hospital, Berekum) represents which category of health service provider in Ghana?",
+      "rationale": "The Christian Health Association of Ghana (CHAG) is a major faith-based non-governmental network operating in close partnership with the Ministry of Health and GHS.",
+      "choices": [
+        {
+          "text": "Quasi-government military facility",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Faith-based mission partner under CHAG",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Purely for-profit corporate chain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "International diplomatic embassy clinic",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Act establishes legal obligations for safeguarding identifiable personal and patient health data stored electronically in Ghana?",
+      "rationale": "The Data Protection Act, 2012 (Act 843) governs lawful collection, security, retention, confidentiality, and breach notification for personal data across Ghana.",
+      "choices": [
+        {
+          "text": "Data Protection Act, 2012 (Act 843)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Act 525 (1996)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Public Health Act, 2012 (Act 851)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Persons with Disability Act, 2006 (Act 715)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does DHIMS2 differ from an individual hospital Electronic Health Record (EHR) system?",
+      "rationale": "DHIMS2 (District Health Information Management System 2) primarily aggregates routine monthly facility statistics for national surveillance and planning, rather than documenting bedside clinician notes for individual patient visits.",
+      "choices": [
+        {
+          "text": "DHIMS2 replaces laboratory analysers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DHIMS2 aggregates routine facility data for district/national monitoring, whereas EHRs manage individual patient records",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "EHRs cannot record patient diagnoses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DHIMS2 is used exclusively by private pharmacies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the standard upward referral sequence in Ghana's public health system for a complex surgical case presenting at a rural village?",
+      "rationale": "Ghana's tiered referral system moves cases from primary (CHPS, Health Centre, District Hospital) up to secondary (Regional Hospital) and tertiary (Teaching Hospital) care.",
+      "choices": [
+        {
+          "text": "Teaching Hospital -> Regional Hospital -> CHPS -> Health Centre",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CHPS -> Health Centre -> District Hospital -> Regional/Teaching Hospital",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Regional Hospital -> CHPS -> District Hospital -> Health Centre",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "District Hospital -> CHPS -> Health Centre -> Teaching Hospital",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-113": [
+    {
+      "text": "In the Health Belief Model, a young adult avoids hypertension screening because she does not believe she is at risk despite a family history. Which construct is low?",
+      "rationale": "Perceived susceptibility reflects a person's subjective belief about the likelihood of personally developing a health condition.",
+      "choices": [
+        {
+          "text": "Perceived benefits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perceived susceptibility",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cue to action",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Self-efficacy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A smoker says: 'I know smoking harms my lungs and I am seriously thinking of quitting within the next 6 months, though I have no date yet.' Which stage of the Transtheoretical Model is this?",
+      "rationale": "Contemplation involves recognizing a problem and intending to change within roughly 6 months, without yet committing to concrete short-term preparation steps.",
+      "choices": [
+        {
+          "text": "Precontemplation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contemplation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Action",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maintenance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A supervisor praises a newly trained records clerk immediately after she submits an error-free monthly report, increasing the likelihood of accurate reports. What operant conditioning principle is shown?",
+      "rationale": "Positive reinforcement adds a desirable stimulus (praise) following a behaviour, strengthening the likelihood that the behaviour recurs.",
+      "choices": [
+        {
+          "text": "Positive punishment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Negative punishment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Positive reinforcement",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Extinction",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to Maslow's hierarchy of needs, which category must be addressed FIRST during an acute flood displacement crisis?",
+      "rationale": "Basic physiological needs (safe water, food, oxygen, shelter) form the base of Maslow's pyramid and precede safety, belonging, esteem, and self-actualization.",
+      "choices": [
+        {
+          "text": "Esteem needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Physiological needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Love and belonging",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Self-actualization",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "After being told he has advanced pulmonary TB, a patient insists the lab mixed up his sputum sample and refuses to believe he has the infection. Which ego defence mechanism is this?",
+      "rationale": "Denial is the unconscious refusal to accept a threatening reality or diagnosis in order to shield oneself from acute anxiety.",
+      "choices": [
+        {
+          "text": "Sublimation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Denial",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Displacement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rationalization",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A clinician feels frustrated after an argument with a senior manager and snaps angrily at a junior clerk who did nothing wrong. Which defence mechanism is operating?",
+      "rationale": "Displacement redirects negative emotions from a threatening target (the manager) onto a safer, less powerful substitute (the junior clerk).",
+      "choices": [
+        {
+          "text": "Projection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Regression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Displacement",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reaction formation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which term describes a person's confidence in their ability to successfully perform a specific health behaviour (such as consistently using an ITN net or taking daily ART)?",
+      "rationale": "Self-efficacy (Albert Bandura) captures task-specific belief in one's capability to execute actions needed to achieve a desired outcome.",
+      "choices": [
+        {
+          "text": "Cognitive dissonance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Self-efficacy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Classical conditioning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Habituation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A health worker blames a patient's missed clinic visit entirely on 'laziness' without considering bus fares or farm harvest duties. Which social psychology bias is this?",
+      "rationale": "The fundamental attribution error overemphasizes personal traits/dispositions while underestimating situational and environmental barriers.",
+      "choices": [
+        {
+          "text": "Confirmation bias",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fundamental attribution error",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Halo effect",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hawthorne effect",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A diabetes educator holds both beliefs 'high sugar intake worsens my blood glucose' and 'I drink sweetened soda every day,' creating mental discomfort. What is this state called?",
+      "rationale": "Cognitive dissonance (Festinger) is the psychological tension caused by holding conflicting beliefs or acting inconsistently with one's own knowledge.",
+      "choices": [
+        {
+          "text": "Cognitive dissonance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Operant extinction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social loafing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sensory adaptation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A student studies biochemistry thoroughly because she genuinely enjoys solving metabolic puzzles rather than for exam prize money. What drives her?",
+      "rationale": "Intrinsic motivation originates from internal satisfaction, curiosity, or personal mastery rather than external rewards or pressure.",
+      "choices": [
+        {
+          "text": "Extrinsic motivation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intrinsic motivation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Negative reinforcement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "External locus of control",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-216": [
+    {
+      "text": "A district with a mid-year population of 40,000 recorded 800 live births in 2025. What is its Crude Birth Rate (CBR)?",
+      "rationale": "CBR = (live births / mid-year population) x 1,000 = (800 / 40,000) x 1,000 = 20 live births per 1,000 population.",
+      "choices": [
+        {
+          "text": "10 per 1,000",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20 per 1,000",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "40 per 1,000",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "80 per 1,000",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "If a country's CBR is 28 per 1,000 and its Crude Death Rate (CDR) is 8 per 1,000 (ignoring migration), what is the Rate of Natural Increase?",
+      "rationale": "RNI = (CBR - CDR) / 1,000 x 100% = (28 - 8) / 1,000 x 100% = 2.0% per year.",
+      "choices": [
+        {
+          "text": "0.2%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.0%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "3.6%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20.0%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Using the Rule of 70, approximately how many years will it take a population growing steadily at 2.0% per year to double?",
+      "rationale": "Doubling time ≈ 70 / annual growth rate (%) = 70 / 2.0 = 35 years.",
+      "choices": [
+        {
+          "text": "14 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "25 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "35 years",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "70 years",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the standard denominator used when calculating the Infant Mortality Rate (IMR)?",
+      "rationale": "IMR measures deaths of infants under 1 year of age divided by total live births in the same year, expressed per 1,000 live births.",
+      "choices": [
+        {
+          "text": "Mid-year total population",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total live births in the same year",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total women aged 15-49 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total under-five population",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A municipality records 4,800 males and 5,000 females. What is its sex ratio (males per 100 females)?",
+      "rationale": "Sex ratio = (male population / female population) x 100 = (4,800 / 5,000) x 100 = 96 males per 100 females.",
+      "choices": [
+        {
+          "text": "92",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "96",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "104",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "108",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A region has 35,000 children (0-14 yrs), 60,000 working-age adults (15-64 yrs), and 5,000 elderly (65+ yrs). What is the total age dependency ratio?",
+      "rationale": "Dependency ratio = [(pop 0-14 + pop 65+) / pop 15-64] x 100 = (40,000 / 60,000) x 100 = 66.7 dependents per 100 working-age people.",
+      "choices": [
+        {
+          "text": "40.0",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "58.3",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "66.7",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "75.0",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does an expansive population pyramid with a very broad base and narrow apex indicate?",
+      "rationale": "A wide base reflects high fertility and a large youthful cohort, while the rapidly tapering top reflects lower life expectancy or rapid past growth.",
+      "choices": [
+        {
+          "text": "Negative population growth and rapid ageing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High fertility and a young, rapidly growing population",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Zero population growth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe shortage of children under 15",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Demographic Transition Model, Stage 2 is characterized by which pattern?",
+      "rationale": "During Stage 2, improvements in sanitation, vaccines, and nutrition cause death rates to drop rapidly while birth rates stay high, triggering rapid population expansion.",
+      "choices": [
+        {
+          "text": "High birth rate and equally high death rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High birth rate with a sharply falling death rate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low birth rate and low death rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Birth rate falling below death rate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A national census that counts every person based on where they actually slept on census night (regardless of permanent home address) uses which approach?",
+      "rationale": "The de facto census enumerates people where they are physically present on census night, unlike de jure, which counts usual place of residence.",
+      "choices": [
+        {
+          "text": "De jure census",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "De facto census",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cohort projection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sentinel surveillance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which formula defines the Total Fertility Rate (TFR)?",
+      "rationale": "TFR estimates the average number of children a woman would bear over her reproductive lifetime (15-49 yrs) if current age-specific fertility rates remained constant.",
+      "choices": [
+        {
+          "text": "Average children a woman would have through ages 15-49 at current age-specific rates",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total live births per 1,000 total population",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total maternal deaths per 100,000 live births",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proportion of married women using contraception",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-214": [
+    {
+      "text": "If a double-stranded DNA sample contains 22% adenine (A), what percentage of cytosine (C) does it contain?",
+      "rationale": "By Chargaff's rule, A = T = 22% (44% total), leaving 56% for G + C. Since G = C, cytosine makes up 28%.",
+      "choices": [
+        {
+          "text": "22%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "28%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "44%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "56%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During semiconservative DNA replication, which enzyme joins adjacent Okazaki fragments on the lagging strand?",
+      "rationale": "DNA ligase seals phosphodiester nicks between short Okazaki fragments after RNA primers are replaced by DNA.",
+      "choices": [
+        {
+          "text": "Helicase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Topoisomerase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DNA ligase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reverse transcriptase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the correct order of the three repeating thermal steps in standard PCR?",
+      "rationale": "Each PCR cycle denatures dsDNA (~94-95°C), anneals primers (~50-65°C), and extends new strands using Taq polymerase (~72°C).",
+      "choices": [
+        {
+          "text": "Annealing -> Extension -> Denaturation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Denaturation -> Annealing -> Extension",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Extension -> Denaturation -> Annealing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Denaturation -> Extension -> Annealing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is Taq polymerase from Thermus aquaticus used in PCR instead of E. coli DNA polymerase?",
+      "rationale": "Taq polymerase is thermostable and survives repeated 95°C denaturation cycles without losing enzymatic activity.",
+      "choices": [
+        {
+          "text": "It uses RNA primers exclusively",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It resists heat denaturation at ~95°C across multiple cycles",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It creates double-stranded RNA copies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates the need for magnesium ions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In sickle cell disease (HbS), a single-base change replaces glutamic acid with valine at position 6 of the beta-globin chain. What type of mutation is this?",
+      "rationale": "A missense mutation alters a single codon so that it specifies a different amino acid in the resulting polypeptide.",
+      "choices": [
+        {
+          "text": "Silent mutation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nonsense mutation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Missense mutation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Frameshift deletion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During agarose gel electrophoresis, toward which electrode do negatively charged DNA fragments migrate?",
+      "rationale": "Phosphate groups give DNA a net negative charge at neutral pH, pulling fragments toward the positively charged anode; smaller fragments travel faster.",
+      "choices": [
+        {
+          "text": "Cathode (negative electrode)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anode (positive electrode)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They stay at the well origin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They split evenly toward both poles",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which molecular assay converts viral RNA into complementary DNA (cDNA) before amplification, making it ideal for detecting HIV viral load or SARS-CoV-2?",
+      "rationale": "RT-PCR uses reverse transcriptase to transcribe RNA into cDNA first, then amplifies the target sequence exponentially.",
+      "choices": [
+        {
+          "text": "Western blot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reverse Transcription PCR (RT-PCR)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Southern blot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restriction fragment analysis only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which type of RNA carries specific amino acids to the ribosome and matches mRNA codons via its anticodon loop?",
+      "rationale": "Transfer RNA (tRNA) acts as the physical adaptor translating three-base mRNA codons into the matching amino acid chain during protein synthesis.",
+      "choices": [
+        {
+          "text": "mRNA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "rRNA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "tRNA",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "siRNA",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which nucleotide base pairing contains THREE hydrogen bonds, increasing thermal stability of GC-rich DNA regions?",
+      "rationale": "Guanine pairs with Cytosine via three hydrogen bonds, whereas Adenine pairs with Thymine via only two hydrogen bonds.",
+      "choices": [
+        {
+          "text": "A-T",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A-U",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "G-C",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "G-T",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the central dogma of molecular biology, what is the process of synthesizing an mRNA transcript from a DNA template called?",
+      "rationale": "Transcription copies genetic information from DNA into RNA via RNA polymerase, whereas translation converts mRNA into protein at the ribosome.",
+      "choices": [
+        {
+          "text": "Replication",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transcription",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Translation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transduction",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-216": [
+    {
+      "text": "Which immunoglobulin class is the ONLY antibody capable of crossing the placenta to provide passive immunity to a newborn?",
+      "rationale": "IgG is transported across the placenta via FcRn receptors, protecting infants during their first months of life.",
+      "choices": [
+        {
+          "text": "IgA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IgM",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IgG",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "IgE",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which immunoglobulin exists as a pentamer in serum and is produced FIRST during a primary immune response to acute infection?",
+      "rationale": "Pentameric IgM appears earliest in primary infection and is a potent activator of the classical complement cascade.",
+      "choices": [
+        {
+          "text": "IgM",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "IgD",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IgE",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IgA",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Cytotoxic CD8+ T lymphocytes recognize endogenous viral or tumour peptides presented on which molecule?",
+      "rationale": "MHC Class I molecules are expressed on almost all nucleated cells and present intracellular peptides to CD8+ T cells (CD8 x 1 = 8).",
+      "choices": [
+        {
+          "text": "MHC Class II",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MHC Class I",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Secretory component",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CD4 receptor",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which complement fragment acts as the primary opsonin coating bacteria to dramatically enhance phagocytosis by macrophages and neutrophils?",
+      "rationale": "C3b covalently binds microbial surfaces and interacts with CR1 receptors on phagocytes, serving as a key bridge between complement and innate clearance.",
+      "choices": [
+        {
+          "text": "C3b",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "C5a",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IgE",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IL-2",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient develops sudden urticaria, bronchospasm, and hypotension minutes after receiving penicillin. Which hypersensitivity type is this?",
+      "rationale": "Type I (immediate) hypersensitivity occurs when allergen cross-links IgE bound to mast cells and basophils, releasing histamine and leukotrienes.",
+      "choices": [
+        {
+          "text": "Type I (IgE-mediated immediate)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Type II (cytotoxic antibody-mediated)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type III (immune complex)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type IV (delayed T-cell mediated)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An ABO-incompatible red cell transfusion causing rapid intravascular haemolysis exemplifies which hypersensitivity reaction?",
+      "rationale": "In Type II (cytotoxic) hypersensitivity, IgM or IgG antibodies bind directly to cell-surface antigens (like RBC A/B antigens), activating complement-mediated lysis.",
+      "choices": [
+        {
+          "text": "Type I",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type II",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Type III",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type IV",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Administering tetanus immunoglobulin (TIG) to an unimmunized trauma patient confers what type of immunity?",
+      "rationale": "Injecting pre-formed antibodies provides immediate, short-lived protection without stimulating memory cells—known as artificially acquired passive immunity.",
+      "choices": [
+        {
+          "text": "Naturally acquired active immunity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Artificially acquired active immunity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Artificially acquired passive immunity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Naturally acquired passive immunity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which immunoglobulin predominates as a dimer in breast milk, saliva, tears, and intestinal secretions to protect mucosal barriers?",
+      "rationale": "Secretory IgA (sIgA) neutralizes pathogens at mucosal surfaces and prevents microbial adherence without provoking heavy inflammation.",
+      "choices": [
+        {
+          "text": "IgG",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IgM",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IgA",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "IgD",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which feature distinguishes ADAPTIVE immunity from innate immunity?",
+      "rationale": "Adaptive immunity (T and B lymphocytes) displays high antigen specificity and immunological memory, yielding faster, stronger secondary responses.",
+      "choices": [
+        {
+          "text": "Immediate response without prior exposure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antigen specificity and long-lasting immunological memory",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reliance solely on skin and mucous barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identical magnitude on first and second exposure",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "The tuberculin skin test (Mantoux reaction) peaking 48-72 hours after intradermal PPD injection represents which hypersensitivity type?",
+      "rationale": "Type IV (delayed-type) hypersensitivity is mediated by sensitized Th1 T lymphocytes and macrophages rather than antibodies.",
+      "choices": [
+        {
+          "text": "Type I",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type II",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type III",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type IV",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-213": [
+    {
+      "text": "A survey classifies patient pain level as 'None, Mild, Moderate, Severe'. Which measurement scale is this?",
+      "rationale": "Ordinal scales rank categories in a meaningful order, though intervals between adjacent labels are not necessarily mathematically equal.",
+      "choices": [
+        {
+          "text": "Nominal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ordinal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Interval",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ratio",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the arithmetic mean of the dataset: 4, 6, 8, 10, 12?",
+      "rationale": "Sum = 4 + 6 + 8 + 10 + 12 = 40; dividing by n = 5 gives a mean of 8.",
+      "choices": [
+        {
+          "text": "6",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "7",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "8",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "10",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Calculate the median of these clinic waiting times (minutes): 14, 18, 22, 24, 30, 40.",
+      "rationale": "With n = 6 ordered observations (even), the median is the average of the 3rd and 4th values: (22 + 24) / 2 = 23 minutes.",
+      "choices": [
+        {
+          "text": "22",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "23",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "24",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "24.7",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a dataset of hospital bills containing a few extremely expensive ICU admissions, how do the mean and median compare?",
+      "rationale": "High extreme outliers pull the mean upward toward the right tail, creating positive (right) skewness where mean > median.",
+      "choices": [
+        {
+          "text": "Mean is lower than median (negative skew)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mean exceeds median (positive/right skew)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mean and median remain identical",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Median becomes undefined",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "For a sample containing values {2, 4, 6}, what are the sample variance (s^2) and sample standard deviation (s)?",
+      "rationale": "Mean = 4. Sum of squared deviations = (2-4)^2 + (4-4)^2 + (6-4)^2 = 8. Dividing by n - 1 = 2 gives s^2 = 4.0 and s = √4 = 2.0.",
+      "choices": [
+        {
+          "text": "s^2 = 2.67, s = 1.63",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "s^2 = 4.0, s = 2.0",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "s^2 = 8.0, s = 2.83",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "s^2 = 2.0, s = 1.41",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A sample of adult weights has mean = 50 kg and standard deviation = 5 kg. What is the coefficient of variation (CV)?",
+      "rationale": "CV = (SD / Mean) x 100% = (5 / 50) x 100% = 10%, useful for comparing relative variability across datasets with different units.",
+      "choices": [
+        {
+          "text": "5%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "20%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "25%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A researcher wants a systematic sample of n = 60 folders from a shelf of N = 1,200 patient records. What is the sampling interval (k)?",
+      "rationale": "Systematic sampling interval k = N / n = 1,200 / 60 = 20, selecting every 20th record after choosing a random start between 1 and 20.",
+      "choices": [
+        {
+          "text": "10",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "15",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "60",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which chart is MOST appropriate for displaying the distribution of a continuous variable such as haemoglobin concentration?",
+      "rationale": "Histograms display frequencies of contiguous class intervals for continuous quantitative variables with touching bars.",
+      "choices": [
+        {
+          "text": "Pie chart",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Histogram",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simple bar chart with gaps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pictogram",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Two blood groups, A and O, are mutually exclusive. If P(A) = 0.25 and P(O) = 0.50 in a clinic sample, what is P(A or O)?",
+      "rationale": "For mutually exclusive events, P(A or B) = P(A) + P(B) = 0.25 + 0.50 = 0.75.",
+      "choices": [
+        {
+          "text": "0.125",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.25",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.75",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1.00",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At a significance level of alpha = 0.05, what does a test result showing p = 0.012 indicate?",
+      "rationale": "Because p (0.012) < alpha (0.05), the observed result is statistically significant, so we reject the null hypothesis.",
+      "choices": [
+        {
+          "text": "Fail to reject the null hypothesis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reject the null hypothesis; result is statistically significant",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "There is a 98.8% chance the study had zero bias",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The sample size must be increased before analysis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-114": [
+    {
+      "text": "Which of the following is a classic social determinant of health (SDH)?",
+      "rationale": "Social determinants encompass the non-medical conditions in which people are born, grow, live, work, and age—such as education, income, housing, and clean water access.",
+      "choices": [
+        {
+          "text": "ABO blood group",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Household income and educational attainment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mitochondrial DNA sequence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Resting heart rate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to Talcott Parsons' concept of the 'sick role', which OBLIGATION belongs to the patient?",
+      "rationale": "While exempted from normal duties and not blamed for illness, the sick person must want to recover and seek/cooperate with technically competent care.",
+      "choices": [
+        {
+          "text": "Pay double hospital consultation fees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Want to get well and cooperate with appropriate medical help",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Self-diagnose before visiting a clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Return immediately to heavy labour while febrile",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In medical sociology, how does 'disease' differ from 'illness'?",
+      "rationale": "Disease is the objective biomedical pathology diagnosed by clinicians, whereas illness is the patient's personal, subjective experience of feeling unwell.",
+      "choices": [
+        {
+          "text": "Illness is visible on X-ray; disease is imaginary",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disease is objective biological pathology; illness is subjective lived experience",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They mean the exact same thing legally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disease occurs only in tropical climates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient in Bono Region first buys herbal bitters, visits a prayer camp, and later attends the district hospital OPD for persistent cough. What pattern is this?",
+      "rationale": "Medical pluralism describes the simultaneous or sequential use of biomedical, traditional, herbal, and faith-based care systems within the same community.",
+      "choices": [
+        {
+          "text": "Cultural lag",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medical pluralism",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ethnocentrism",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anomie",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Evaluating another community's traditional food habits solely as 'backward' by judging them against one's own urban culture illustrates what concept?",
+      "rationale": "Ethnocentrism judges other cultures through the lens of one's own cultural superiority, undermining respectful health communication.",
+      "choices": [
+        {
+          "text": "Cultural relativism",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ethnocentrism",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Social mobility",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Role conflict",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which agent is universally recognized as the foundation of PRIMARY socialization in childhood?",
+      "rationale": "The family unit transmits foundational language, hygiene norms, values, and emotional attachment long before schools or workplaces enter a child's life.",
+      "choices": [
+        {
+          "text": "Mass media",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The family",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Professional association",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital ethics board",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A person newly diagnosed with HIV hides her antiretroviral pills from family members out of fear of blame and shame, even before anyone mistreats her. What type of stigma is this?",
+      "rationale": "Internalized (self) stigma occurs when individuals absorb negative societal attitudes into their own self-view, creating secrecy and delayed treatment adherence.",
+      "choices": [
+        {
+          "text": "Enacted stigma",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Internalized (self) stigma",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Institutional epidemiology",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Role exit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does sociological usage distinguish 'gender' from 'sex'?",
+      "rationale": "Sex refers to biological/chromosomal attributes, while gender encompasses socially constructed roles, behaviours, and expectations assigned to men and women.",
+      "choices": [
+        {
+          "text": "Sex is cultural; gender is purely genetic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sex is biological; gender reflects socially constructed roles and expectations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both terms refer exclusively to hormone levels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gender never changes across cultures or history",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "The consistent pattern where wealthier and better-educated populations experience longer life expectancy and lower infant mortality than poorer groups is known as what?",
+      "rationale": "The social gradient in health demonstrates that morbidity and mortality improve progressively at each step up the socioeconomic ladder.",
+      "choices": [
+        {
+          "text": "Demographic dividend",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social gradient in health",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Herd immunity threshold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hawthorne effect",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A strong network of neighbourhood savings groups, church welfare committees, and community volunteers that pools support during illness exemplifies what resource?",
+      "rationale": "Social capital captures the trust, reciprocity, and social networks that enable communities to act collectively and buffer health shocks.",
+      "choices": [
+        {
+          "text": "Cultural relativism",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social capital",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Secondary deviance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alienation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-215": [
+    {
+      "text": "Which histologic hallmark BEST signals IRREVERSIBLE cell injury leading to cell death?",
+      "rationale": "Severe damage to plasma and mitochondrial membranes (with massive Ca2+ influx and enzyme leakage) marks the point of no return, unlike mild cellular swelling.",
+      "choices": [
+        {
+          "text": "Mild cellular hydropic swelling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe plasma and mitochondrial membrane disruption",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Temporary ribosome detachment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reversible fatty vacuolation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A lung biopsy from a patient with pulmonary tuberculosis shows cheese-like, friable acellular necrosis ringed by epithelioid granulomas. Which necrosis pattern is this?",
+      "rationale": "Caseous necrosis is classically associated with Mycobacterium tuberculosis and certain fungal granulomas, combining features of coagulative and liquefactive necrosis.",
+      "choices": [
+        {
+          "text": "Fat necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Caseous necrosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fibrinoid necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Liquefactive necrosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does APOPTOSIS fundamentally differ from necrosis?",
+      "rationale": "Apoptosis is energy-dependent programmed cell death with intact plasma membranes and apoptotic bodies cleared cleanly without provoking an inflammatory response.",
+      "choices": [
+        {
+          "text": "Apoptosis always causes cell lysis and pus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Apoptosis is programmed, ATP-dependent, and does NOT trigger inflammation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Necrosis preserves intact cellular DNA permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Apoptosis occurs only in bacterial infections",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cardinal sign of acute inflammation is caused primarily by vasodilation and increased local blood flow?",
+      "rationale": "Arteriolar vasodilation raises hydrostatic delivery of warm red blood into the microvascular bed, causing redness (rubor) and warmth (calor).",
+      "choices": [
+        {
+          "text": "Rubor (redness) and calor (heat)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fibrosis and scarring",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calcification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Atrophy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In chronic cigarette smokers, normal pseudostratified ciliated columnar bronchial epithelium converts to stratified squamous epithelium. What adaptation is this?",
+      "rationale": "Metaplasia is the reversible replacement of one mature differentiated cell type by another better suited to withstand chronic irritation.",
+      "choices": [
+        {
+          "text": "Hypertrophy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Metaplasia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hyperplasia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Apoptosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which three factors make up Virchow's triad predisposing a patient to venous thrombosis?",
+      "rationale": "Rudolf Virchow identified endothelial injury, abnormal blood flow (stasis or turbulence), and hypercoagulability as the core triggers of thrombus formation.",
+      "choices": [
+        {
+          "text": "Fever, anaemia, and dehydration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Endothelial injury, abnormal blood flow/stasis, and hypercoagulability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leukopenia, hypoxia, and acidosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vasodilation, oedema, and necrosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which single pathologic criterion DEFINITIVELY separates a malignant neoplasm from a benign tumour?",
+      "rationale": "Although pleomorphism and rapid growth suggest malignancy, metastasis (spread to distant discontinuous sites) proves a tumour is unequivocally malignant.",
+      "choices": [
+        {
+          "text": "Large physical size",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ability to metastasize to distant sites",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Presence of a fibrous capsule",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slow growth rate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Generalized oedema in a child with kwashiorkor (severe protein deficiency) develops primarily because of which mechanism?",
+      "rationale": "Low serum albumin lowers plasma colloid oncotic pressure, allowing intravascular fluid to shift into the interstitial space.",
+      "choices": [
+        {
+          "text": "Increased plasma oncotic pressure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Decreased plasma oncotic pressure from hypoalbuminaemia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Arterial vasospasm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excess red cell mass",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the hallmark necrosis pattern seen after acute ischaemic myocardial infarction or renal infarction (excluding the brain)?",
+      "rationale": "Coagulative necrosis preserves tissue ghost architecture briefly after sudden ischaemia because structural and enzymatic proteins denature together.",
+      "choices": [
+        {
+          "text": "Coagulative necrosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Liquefactive necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Caseous necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gummatous necrosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Pink, soft, vascular tissue composed of proliferating capillaries and fibroblasts filling a healing deep wound represents what stage?",
+      "rationale": "Granulation tissue provides the scaffold for angiogenesis, collagen deposition, and wound contraction during healing by secondary intention.",
+      "choices": [
+        {
+          "text": "Caseous granuloma",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Granulation tissue",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Keloid scar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fibrinoid exudate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-217": [
+    {
+      "text": "Where does glycolysis occur, and what is its NET yield of ATP per molecule of glucose converted to two pyruvate?",
+      "rationale": "Glycolysis takes place in the cytosol across all cells, investing 2 ATP and producing 4 ATP for a net gain of 2 ATP (plus 2 NADH).",
+      "choices": [
+        {
+          "text": "Mitochondrial matrix; 32 ATP",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cytosol; 2 net ATP",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nucleus; 4 net ATP",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rough ER; 6 net ATP",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which enzyme catalyzes the committed, rate-limiting step of glycolysis?",
+      "rationale": "Phosphofructokinase-1 (PFK-1) converts fructose-6-phosphate to fructose-1,6-bisphosphate and is allosterically inhibited by ATP/citrate and activated by AMP/F2,6BP.",
+      "choices": [
+        {
+          "text": "Hexokinase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phosphofructokinase-1 (PFK-1)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Enolase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lactate dehydrogenase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "One complete turn of the citric acid (Krebs) cycle oxidizing 1 acetyl-CoA directly generates which high-energy products?",
+      "rationale": "Each acetyl-CoA yields 3 NADH, 1 FADH2, 1 GTP (substrate-level), and 2 CO2 inside the mitochondrial matrix.",
+      "choices": [
+        {
+          "text": "1 NADH, 2 FADH2, 2 ATP",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3 NADH, 1 FADH2, 1 GTP",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "2 NADH, 2 FADH2, 1 GTP",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4 NADH, 0 FADH2, 2 GTP",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which transport shuttle moves long-chain fatty acyl-CoA across the inner mitochondrial membrane for beta-oxidation?",
+      "rationale": "The carnitine shuttle (CPT-I and CPT-II) transports long-chain fatty acids into the mitochondrial matrix where beta-oxidation operates.",
+      "choices": [
+        {
+          "text": "Malate-aspartate shuttle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carnitine shuttle",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cori cycle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urea cycle",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A Ghanaian patient develops acute haemolytic anaemia with Heinz bodies after taking primaquine for malaria. Which enzyme deficiency causes insufficient NADPH in RBCs?",
+      "rationale": "G6PD deficiency impairs the pentose phosphate pathway, lowering NADPH needed to keep glutathione reduced and protect RBC membranes against oxidative stress.",
+      "choices": [
+        {
+          "text": "Pyruvate kinase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glucose-6-phosphate dehydrogenase (G6PD)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lipoprotein lipase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carbamoyl phosphate synthetase I",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During intense anaerobic exercise, skeletal muscle exports lactate to the liver where it is converted back into glucose. What is this metabolic loop?",
+      "rationale": "The Cori cycle regenerates glucose via hepatic gluconeogenesis from muscle-derived lactate, helping clear lactic acid and sustain ATP supply.",
+      "choices": [
+        {
+          "text": "Urea cycle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cori cycle",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Citric acid cycle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cahill glucose-alanine cycle",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which enzyme is the regulated, rate-limiting step of the hepatic urea cycle detoxifying ammonia?",
+      "rationale": "Carbamoyl phosphate synthetase I (CPS-I) operates inside liver mitochondria and requires N-acetylglutamate as an obligate allosteric activator.",
+      "choices": [
+        {
+          "text": "Arginase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carbamoyl phosphate synthetase I (CPS-I)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Glycogen synthase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Citrate synthase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can the liver synthesize ketone bodies (acetoacetate and beta-hydroxybutyrate) during starvation yet NOT consume them for energy?",
+      "rationale": "Hepatocytes lack succinyl-CoA:acetoacetate CoA transferase (thiophorase), reserving ketone bodies as fuel for extrahepatic organs like the brain and heart.",
+      "choices": [
+        {
+          "text": "Liver mitochondria lack oxygen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Liver lacks thiophorase (succinyl-CoA:acetoacetate CoA transferase)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ketone bodies cannot leave liver membranes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acetone destroys hepatic ribosomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the mitochondrial electron transport chain, which molecule serves as the FINAL electron acceptor to form water?",
+      "rationale": "At Complex IV (cytochrome c oxidase), electrons transferred down the respiratory chain combine with molecular oxygen (O2) and protons to produce H2O.",
+      "choices": [
+        {
+          "text": "Carbon dioxide (CO2)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Molecular oxygen (O2)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pyruvate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "NAD+",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which enzyme catalyzes the rate-limiting step of glycogen breakdown (glycogenolysis) activated by glucagon in the liver?",
+      "rationale": "Glycogen phosphorylase cleaves alpha-1,4-glycosidic bonds to release glucose-1-phosphate during fasting or stress.",
+      "choices": [
+        {
+          "text": "Glycogen synthase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glycogen phosphorylase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hexokinase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glucose-6-phosphatase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
