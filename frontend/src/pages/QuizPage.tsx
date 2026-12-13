@@ -79,7 +79,7 @@ export default function QuizPage() {
                         }
                         description={
                             errData?.detail ||
-                            "Unlock all 600+ N&MC Focus scenario questions across RGN, RM, RPN, CHN, NAC & NAP with full clinical rationales."
+                            "Unlock all 600+ high-yield scenario questions across all 13 N&MC, AHPC & MDC programmes with full rationales."
                         }
                     >
                         {null}
@@ -154,7 +154,7 @@ export default function QuizPage() {
                     </p>
                     <div className="flex flex-col sm:flex-row gap-2.5 justify-center pt-1">
                         <Link to="/subscribe">
-                            <Button size="md">Unlock Unlimited — GHS 30 →</Button>
+                            <Button size="md">Unlock Unlimited — From GHS 12 →</Button>
                         </Link>
                         <Link to="/courses">
                             <Button variant="secondary" size="md">← Back to courses</Button>

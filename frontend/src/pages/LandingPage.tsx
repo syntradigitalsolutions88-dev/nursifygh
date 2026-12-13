@@ -9,9 +9,9 @@ import PwaInstallPrompt from "../components/PwaInstallPrompt"
 const corePillars = [
     {
         badge: "Free Version Active",
-        title: "N&MC Question Bank (All 6 Tracks)",
+        title: "13-Programme Question Bank (N&MC, AHPC & MDC)",
         description:
-            "Practice 19,789+ scenario MCQs across RGN, RM, RPN, CHN, NAC, and NAP (Levels 100–300) with clear clinical rationales.",
+            "Practice 19,789+ scenario MCQs across Nursing & Midwifery (N&MC), Allied Health (AHPC), and Physician Assistantship (MDC) from Levels 100–600.",
         icon: (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
@@ -206,11 +206,11 @@ export default function LandingPage() {
                 <div className="container-page relative z-10 text-center">
                     <Badge variant="brand" className="mx-auto mb-6 bg-white/10 text-white border-white/20 backdrop-blur-sm">
                         <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
-                        For Level 100, 200 &amp; 300 Nursing &amp; Midwifery Students in Ghana
+                        For Nursing, Midwifery, Allied Health &amp; PA Students in Ghana (Levels 100–600)
                     </Badge>
 
                     <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight max-w-4xl mx-auto leading-[1.1]">
-                        Ace every exam &amp; ward round from <span className="text-brand-400">Level 100 to 300.</span>
+                        Ace every exam, lab &amp; ward round from <span className="text-brand-400">Level 100 to 600.</span>
                     </h1>
 
                     <p className="mt-6 max-w-2xl mx-auto text-base sm:text-lg text-brand-100/85 leading-relaxed">
@@ -440,7 +440,7 @@ export default function LandingPage() {
 
                                 <ul className="mt-6 space-y-3.5">
                                     {[
-                                        "Daily N&MC practice MCQs across all 6 programmes",
+                                        "Daily practice MCQs across all 13 N&MC, AHPC & MDC programmes",
                                         "Live Exam Readiness & Study Streak tracking",
                                         "Cohort Leaderboard rank & mastery score access",
                                         "Vibe Study Hub peer lounge access",
@@ -475,20 +475,20 @@ export default function LandingPage() {
                                     <p className="text-sm font-bold text-brand-600 uppercase tracking-widest">120-Day Semester Pass</p>
                                     <div className="mt-3 flex items-baseline gap-1">
                                         <span className="text-xl font-semibold text-gray-500">GHS</span>
-                                        <span className="text-5xl font-black text-gray-900 tracking-tighter">30</span>
+                                        <span className="text-5xl font-black text-gray-900 tracking-tighter">80</span>
                                     </div>
                                     <p className="mt-2 text-sm font-medium text-gray-500">One-time payment · 4 full months · No auto-renewal</p>
                                 </div>
 
                                 <ul className="mt-6 space-y-3.5">
                                     {[
-                                        "Unlimited access to all 19,789+ N&MC questions (Levels 100–300)",
+                                        "Unlimited access to 19,789+ MCQs across all 13 programmes (Levels 100–600)",
                                         "Unlimited 60-minute timed CBT Mock Exams",
                                         "Voice AI Oral Viva Examiner & 24/7 Photo Solver Tutor",
                                         "Ward Language Bridge (Twi, Ga, Ewe & Hausa audio)",
                                         "Unfolding Ward Cases (Eclampsia, PPH, DKA & Severe Malaria)",
                                         "Snap-to-Study-Pack (PDF/Image → Notes, PPTX Slides & MCQs)",
-                                        "10-Min OSCE Timer, NANDA-I Care Plans, WHO Partograph & Drug Lab",
+                                        "Allied Health Lab (/allied-lab), 10-Min OSCE Timer, NANDA-I Care Plans & Drug Lab",
                                         "Assignment Studio full DOCX/PPTX/PDF exports & Logbook PDF",
                                     ].map((item) => (
                                         <li key={item} className="flex items-start gap-3 text-sm font-medium text-gray-700">

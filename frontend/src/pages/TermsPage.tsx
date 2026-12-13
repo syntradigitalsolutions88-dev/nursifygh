@@ -32,8 +32,7 @@ export default function TermsPage() {
                     <section>
                         <h2 className="text-h3">3. Subscription</h2>
                         <p className="text-body-sm text-on-surface-muted mt-2">
-                            A <strong>semester pass</strong> costs <strong>GHS 30</strong> and
-                            grants 120 days of access to courses, quizzes, and care plan
+                            Paid passes start from <strong>GHS 12</strong> (7-day Sprint), <strong>GHS 30</strong> (30-day Monthly), and <strong>GHS 80</strong> (120-day Semester Pass) for full access to courses, quizzes, AI tools, and practical labs
                             features. Passes are non-refundable once activated. Renewal is
                             available any time.
                         </p>

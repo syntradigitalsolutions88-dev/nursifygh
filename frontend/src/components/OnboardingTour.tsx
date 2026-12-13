@@ -7,9 +7,9 @@ import { useAuth } from "../contexts/AuthContext"
 const STEPS = [
     {
         title: "Welcome to NursifyGH",
-        badge: "All 6 Cadres · RGN · RM · RPN · CHN · NAC · NAP",
+        badge: "13 Programmes · N&MC · AHPC · MDC",
         description:
-            "Your complete Ghanaian nursing & midwifery exam, ward, and clinical companion-built for fast revision even on low mobile data.",
+            "Your complete Ghanaian Nursing, Midwifery, Allied Health & PA study companion—tailored to your exact council and level.",
         img: "/images/features/courses.svg",
         path: "/dashboard",
         cta: "Stay on Dashboard",
@@ -105,10 +105,10 @@ const STEPS = [
         cta: "Open Ward Audio & Offline →",
     },
     {
-        title: "6-Programme Diagrams & 10-Min OSCE Timer",
+        title: "Allied Health Lab, Diagrams & 10-Min OSCE Timer",
         badge: "New · Clinical Practical Workbench",
         description:
-            "Study labelled clinical diagrams across all 6 programmes, build NANDA-I care plans, and drill OSCE checklists against a 10-minute timer.",
+            "Open discipline-specific calculators in /allied-lab, study clinical diagrams, build NANDA-I care plans, or drill OSCE checklists.",
         img: "/images/features/clinicals.svg",
         path: "/theory-practical?tool=diagrams",
         cta: "Open Clinical Diagrams →",

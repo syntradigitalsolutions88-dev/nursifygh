@@ -525,7 +525,7 @@ export default function DashboardPage() {
                                         <p className="text-xs sm:text-sm opacity-85">
                                             {isTrial
                                                 ? "Upgrade anytime for GHS 80 (120 days) — or from GHS 12 — and days stack on top of your remaining trial."
-                                                : "Renew now for GHS 30 to extend your Semester Pass by 120 days."}
+                                                : "Renew anytime for GHS 80 (120 days), GHS 30 (30 days), or GHS 12 (7 days)."}
                                         </p>
                                     </div>
                                     <Link to="/subscribe" className="shrink-0">

@@ -10,7 +10,7 @@ export default function AboutPage() {
             <PublicHeader />
             <main className="container-page py-12 lg:py-16 max-w-4xl">
                 <span className="inline-block rounded-full bg-brand-50 border border-brand-200 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-800">
-                    For Nursing &amp; Midwifery Students in Ghana
+                    For Nursing, Midwifery, Allied Health &amp; PA Students in Ghana
                 </span>
                 <h1 className="mt-3 text-h1">About NursifyGH</h1>
                 <p className="mt-3 text-body text-on-surface-muted leading-relaxed">
@@ -29,7 +29,7 @@ export default function AboutPage() {
                     <div className="mt-4 grid gap-4 sm:grid-cols-2">
                         {[
                             {
-                                title: "Free Daily Version + GHS 30 Semester Pass",
+                                title: "Free Daily Version + Flexible Paid Passes (From GHS 12)",
                                 desc: "Register for free and practice daily N&MC questions, check your Cohort Leaderboard rank, and join Vibe Study Hub at GHS 0 — or upgrade to a 120-day Semester Pass for unlimited full access.",
                             },
                             {

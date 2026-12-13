@@ -699,7 +699,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                         to="/subscribe"
                                         className="shrink-0 rounded-lg bg-emerald-400 hover:bg-emerald-300 px-3 py-1 text-[11px] font-extrabold text-slate-950 transition-colors"
                                     >
-                                        Keep Access (GHS 30) →
+                                        Keep Access (From GHS 12) →
                                     </Link>
                                 </div>
                             </div>

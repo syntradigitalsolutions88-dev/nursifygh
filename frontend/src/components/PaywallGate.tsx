@@ -20,12 +20,12 @@ const ALLIED_PASS_HIGHLIGHTS = [
 
 const PASS_HIGHLIGHTS = [
     "19,789+ N&MC Past & Scenario Questions with Clinical Rationales",
-    "All 6 N&MC Programmes (RGN · RM · RPN · CHN · NAC · NAP) across Levels 100–300",
+    "All 13 Programmes (N&MC · AHPC · MDC) across Levels 100–600",
     "Unlimited 60-Minute Timed CBT Mock Exams & Scenario Rationales",
     "Theory & Practical OSCE Simulator with AI Semantic Examiner Grading",
     "Spaced-Repetition Smart Flashcards & Missed-Question Rescue Deck",
     "Ward-Walk Audio Study Mode & Offline Hostel Course Packs",
-    "6-Programme Clinical Diagram Atlas & 10-Minute OSCE Station Timer",
+    "Allied Health Lab (/allied-lab), Clinical Diagram Atlas & 10-Minute OSCE Timer",
     "Interactive NANDA-I Care Plan Builder & 12-Skill Ward Competency Logbook",
     "WHO Partograph Plotter & IV Drip / Paediatric mg/kg Dosage Lab",
     "Friday Night NMC Blitz & Ghana Nursing College Leaderboard",
@@ -93,13 +93,13 @@ export default function PaywallGate({ feature, description, children }: PaywallG
                             <p className="text-xs text-gray-600 mt-0.5">120 full days · One-time payment</p>
                         </div>
                         <div className="text-right">
-                            <span className="text-2xl font-bold text-brand-700">GHS 30</span>
-                            <span className="block text-xs text-gray-400 line-through">GHS 60</span>
+                            <span className="text-2xl font-bold text-brand-700">GHS 80</span>
+                            <span className="block text-xs text-gray-400">From GHS 12</span>
                         </div>
                     </div>
 
                     <Link to="/subscribe" className="block">
-                        <Button size="lg" fullWidth>Subscribe — GHS 30 →</Button>
+                        <Button size="lg" fullWidth>View Plans — From GHS 12 →</Button>
                     </Link>
 
                     <p className="text-xs text-center text-gray-500">
