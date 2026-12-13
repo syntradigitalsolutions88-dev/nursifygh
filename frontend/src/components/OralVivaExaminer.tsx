@@ -499,12 +499,25 @@ export default function OralVivaExaminer() {
                                 onChange={(e) => setProgram(e.target.value)}
                                 className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-900"
                             >
-                                <option value="GENERAL">RGN (General Nursing)</option>
-                                <option value="MIDWIFERY">RM (Midwifery)</option>
-                                <option value="MENTAL_HEALTH">RPN (Mental Health)</option>
-                                <option value="CHN">CHN (Community Health)</option>
-                                <option value="NAC">NAC (Nurse Assistant Clinical)</option>
-                                <option value="NAP">NAP (Nurse Assistant Preventive)</option>
+                                <optgroup label="Nursing &amp; Midwifery (N&amp;MC)">
+                                    <option value="GENERAL">RGN (General Nursing)</option>
+                                    <option value="MIDWIFERY">RM (Midwifery)</option>
+                                    <option value="PSYCHIATRIC">RPN (Psychiatric Nursing)</option>
+                                    <option value="COMMUNITY">CHN (Community Health Nursing)</option>
+                                    <option value="NAC">NAC (Nurse Assistant Clinical)</option>
+                                    <option value="NAP">NAP (Nurse Assistant Preventive)</option>
+                                </optgroup>
+                                <optgroup label="Allied Health Sciences (AHPC)">
+                                    <option value="HIM">HIM (Health Information Management)</option>
+                                    <option value="DCE">DCE (Disease Control &amp; Epidemiology)</option>
+                                    <option value="HP">HP (Health Promotion)</option>
+                                    <option value="NUT">NUT (Community Health Nutrition)</option>
+                                    <option value="MLS">MLS (Medical Laboratory Sciences)</option>
+                                    <option value="CMH">CMH (Community Mental Health)</option>
+                                </optgroup>
+                                <optgroup label="Physician Assistantship (MDC)">
+                                    <option value="PA">PA (Physician Assistantship)</option>
+                                </optgroup>
                             </select>
                         </div>
                         <div className="sm:col-span-2">
