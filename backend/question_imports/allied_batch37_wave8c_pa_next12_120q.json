@@ -1,0 +1,3146 @@
+{
+  "PA-316": [
+    {
+      "text": "In Health Systems Management & Administration I (PA-316), which clinical reasoning principle best guides safe Physician Assistant practice?",
+      "rationale": "Safe practice in Health Systems Management & Administration I relies on structured assessment, sound clinical judgment, and timely escalation when red flags appear.",
+      "choices": [
+        {
+          "text": "Structured assessment, sound judgment, and timely escalation of red flags",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Jumping to treatment before checking vital signs or allergies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring conflicting findings without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond training without senior supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering accurate context essential when applying Health Systems Management & Administration I (PA-316) in patient care?",
+      "rationale": "History, examination findings, social context, and clinical risk factors shape accurate differential thinking and safe care plans.",
+      "choices": [
+        {
+          "text": "Patient background never influences clinical presentation or risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context, risk factors, and clinical findings shape accurate differentials and safe care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every patient with a similar symptom has the exact same cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or living context has zero relevance to recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient under Health Systems Management & Administration I (PA-316), which priority should come first?",
+      "rationale": "Identifying immediate life- or limb-threatening risks, airway/breathing/circulation stability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Routine paperwork before stabilizing an acutely distressed patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor cosmetic details while red flags go unassessed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate life/limb threats, ABC stability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delaying assessment until hours later without cause",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common diagnostic pitfall to avoid in clinical areas covered by Health Systems Management & Administration I (PA-316)?",
+      "rationale": "Anchoring on the first impression or relying on one isolated test/sign without checking full clinical context can miss important diagnoses.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests improves diagnostic accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-evaluating when a patient fails to improve is good practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognizing test limitations prevents over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anchoring on a first impression or isolated finding without full context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective teamwork with nurses, lab/records staff, and physicians strengthen Health Systems Management & Administration I (PA-316) workflows?",
+      "rationale": "Clear communication, shared handovers, and role clarity across the care team keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Clear communication, handovers, and role clarity across the care team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving conflicting orders without informing team members",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding critical updates during shift or unit handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming diagnostic and nursing teams never affect outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, timely clinical documentation important in Health Systems Management & Administration I (PA-316)?",
+      "rationale": "Accurate notes record reasoning, findings, orders, counselling, and follow-up plans—supporting continuity, safety, and legal/professional accountability.",
+      "choices": [
+        {
+          "text": "Relying on memory instead of recording key findings or advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Writing vague entries that leave care plans unclear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating chart notes as optional after patient encounters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to management and follow-up be evaluated in Health Systems Management & Administration I (PA-316)?",
+      "rationale": "Re-assessing symptoms, vital signs, tolerance, and adherence lets clinicians adjust therapy early or escalate if deterioration occurs.",
+      "choices": [
+        {
+          "text": "Never reviewing whether initial treatment helped or caused side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring worsening symptoms between scheduled reviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple treatments blindly without tracking response",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which habit supports safe, sustainable patient adherence in Health Systems Management & Administration I (PA-316)?",
+      "rationale": "Plain-language explanations, confirming understanding ('teach-back'), and realistic plans tailored to daily life improve safe follow-through.",
+      "choices": [
+        {
+          "text": "Rushing through medical jargon without checking understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving complex regimens with zero clear priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking cost, dosing schedules, or side-effect expectations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain-language explanations, teach-back confirmation, and realistic plans",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethics, consent, and confidentiality be upheld in Health Systems Management & Administration I (PA-316)?",
+      "rationale": "Obtaining informed consent, respecting dignity and privacy, practising within scope, and reporting concerns honestly protect patients and trust.",
+      "choices": [
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Performing exams or procedures without explaining or respecting consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discussing identifiable patients casually outside care duties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Covering up errors instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is structured safety checking vital before procedures or interventions in Health Systems Management & Administration I (PA-316)?",
+      "rationale": "Confirming patient identity, indication, allergies, sterile/equipment readiness, and post-procedure monitoring prevents avoidable complications.",
+      "choices": [
+        {
+          "text": "Skipping identity or allergy checks when busy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirming identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-intervention observation needs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-324": [
+    {
+      "text": "In Obstetrics & Gynaecology II (PA-324), which clinical reasoning principle best guides safe Physician Assistant practice?",
+      "rationale": "Safe practice in Obstetrics & Gynaecology II relies on structured assessment, sound clinical judgment, and timely escalation when red flags appear.",
+      "choices": [
+        {
+          "text": "Jumping to treatment before checking vital signs or allergies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring conflicting findings without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structured assessment, sound judgment, and timely escalation of red flags",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond training without senior supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering accurate context essential when applying Obstetrics & Gynaecology II (PA-324) in patient care?",
+      "rationale": "History, examination findings, social context, and clinical risk factors shape accurate differential thinking and safe care plans.",
+      "choices": [
+        {
+          "text": "Patient background never influences clinical presentation or risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every patient with a similar symptom has the exact same cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or living context has zero relevance to recovery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context, risk factors, and clinical findings shape accurate differentials and safe care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient under Obstetrics & Gynaecology II (PA-324), which priority should come first?",
+      "rationale": "Identifying immediate life- or limb-threatening risks, airway/breathing/circulation stability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Immediate life/limb threats, ABC stability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Routine paperwork before stabilizing an acutely distressed patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor cosmetic details while red flags go unassessed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delaying assessment until hours later without cause",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common diagnostic pitfall to avoid in clinical areas covered by Obstetrics & Gynaecology II (PA-324)?",
+      "rationale": "Anchoring on the first impression or relying on one isolated test/sign without checking full clinical context can miss important diagnoses.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests improves diagnostic accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anchoring on a first impression or isolated finding without full context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Re-evaluating when a patient fails to improve is good practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognizing test limitations prevents over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective teamwork with nurses, lab/records staff, and physicians strengthen Obstetrics & Gynaecology II (PA-324) workflows?",
+      "rationale": "Clear communication, shared handovers, and role clarity across the care team keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Giving conflicting orders without informing team members",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding critical updates during shift or unit handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear communication, handovers, and role clarity across the care team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming diagnostic and nursing teams never affect outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, timely clinical documentation important in Obstetrics & Gynaecology II (PA-324)?",
+      "rationale": "Accurate notes record reasoning, findings, orders, counselling, and follow-up plans—supporting continuity, safety, and legal/professional accountability.",
+      "choices": [
+        {
+          "text": "Relying on memory instead of recording key findings or advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing vague entries that leave care plans unclear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating chart notes as optional after patient encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to management and follow-up be evaluated in Obstetrics & Gynaecology II (PA-324)?",
+      "rationale": "Re-assessing symptoms, vital signs, tolerance, and adherence lets clinicians adjust therapy early or escalate if deterioration occurs.",
+      "choices": [
+        {
+          "text": "Re-assessing clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never reviewing whether initial treatment helped or caused side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring worsening symptoms between scheduled reviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple treatments blindly without tracking response",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which habit supports safe, sustainable patient adherence in Obstetrics & Gynaecology II (PA-324)?",
+      "rationale": "Plain-language explanations, confirming understanding ('teach-back'), and realistic plans tailored to daily life improve safe follow-through.",
+      "choices": [
+        {
+          "text": "Rushing through medical jargon without checking understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain-language explanations, teach-back confirmation, and realistic plans",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving complex regimens with zero clear priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking cost, dosing schedules, or side-effect expectations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethics, consent, and confidentiality be upheld in Obstetrics & Gynaecology II (PA-324)?",
+      "rationale": "Obtaining informed consent, respecting dignity and privacy, practising within scope, and reporting concerns honestly protect patients and trust.",
+      "choices": [
+        {
+          "text": "Performing exams or procedures without explaining or respecting consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discussing identifiable patients casually outside care duties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Covering up errors instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is structured safety checking vital before procedures or interventions in Obstetrics & Gynaecology II (PA-324)?",
+      "rationale": "Confirming patient identity, indication, allergies, sterile/equipment readiness, and post-procedure monitoring prevents avoidable complications.",
+      "choices": [
+        {
+          "text": "Skipping identity or allergy checks when busy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-intervention observation needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirming identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-325": [
+    {
+      "text": "In Paediatric & Child Health II (PA-325), which clinical reasoning principle best guides safe Physician Assistant practice?",
+      "rationale": "Safe practice in Paediatric & Child Health II relies on structured assessment, sound clinical judgment, and timely escalation when red flags appear.",
+      "choices": [
+        {
+          "text": "Structured assessment, sound judgment, and timely escalation of red flags",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Jumping to treatment before checking vital signs or allergies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring conflicting findings without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond training without senior supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering accurate context essential when applying Paediatric & Child Health II (PA-325) in patient care?",
+      "rationale": "History, examination findings, social context, and clinical risk factors shape accurate differential thinking and safe care plans.",
+      "choices": [
+        {
+          "text": "Patient background never influences clinical presentation or risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context, risk factors, and clinical findings shape accurate differentials and safe care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every patient with a similar symptom has the exact same cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or living context has zero relevance to recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient under Paediatric & Child Health II (PA-325), which priority should come first?",
+      "rationale": "Identifying immediate life- or limb-threatening risks, airway/breathing/circulation stability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Routine paperwork before stabilizing an acutely distressed patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor cosmetic details while red flags go unassessed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate life/limb threats, ABC stability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delaying assessment until hours later without cause",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common diagnostic pitfall to avoid in clinical areas covered by Paediatric & Child Health II (PA-325)?",
+      "rationale": "Anchoring on the first impression or relying on one isolated test/sign without checking full clinical context can miss important diagnoses.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests improves diagnostic accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-evaluating when a patient fails to improve is good practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognizing test limitations prevents over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anchoring on a first impression or isolated finding without full context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective teamwork with nurses, lab/records staff, and physicians strengthen Paediatric & Child Health II (PA-325) workflows?",
+      "rationale": "Clear communication, shared handovers, and role clarity across the care team keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Clear communication, handovers, and role clarity across the care team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving conflicting orders without informing team members",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding critical updates during shift or unit handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming diagnostic and nursing teams never affect outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, timely clinical documentation important in Paediatric & Child Health II (PA-325)?",
+      "rationale": "Accurate notes record reasoning, findings, orders, counselling, and follow-up plans—supporting continuity, safety, and legal/professional accountability.",
+      "choices": [
+        {
+          "text": "Relying on memory instead of recording key findings or advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Writing vague entries that leave care plans unclear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating chart notes as optional after patient encounters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to management and follow-up be evaluated in Paediatric & Child Health II (PA-325)?",
+      "rationale": "Re-assessing symptoms, vital signs, tolerance, and adherence lets clinicians adjust therapy early or escalate if deterioration occurs.",
+      "choices": [
+        {
+          "text": "Never reviewing whether initial treatment helped or caused side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring worsening symptoms between scheduled reviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple treatments blindly without tracking response",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which habit supports safe, sustainable patient adherence in Paediatric & Child Health II (PA-325)?",
+      "rationale": "Plain-language explanations, confirming understanding ('teach-back'), and realistic plans tailored to daily life improve safe follow-through.",
+      "choices": [
+        {
+          "text": "Rushing through medical jargon without checking understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving complex regimens with zero clear priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking cost, dosing schedules, or side-effect expectations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain-language explanations, teach-back confirmation, and realistic plans",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethics, consent, and confidentiality be upheld in Paediatric & Child Health II (PA-325)?",
+      "rationale": "Obtaining informed consent, respecting dignity and privacy, practising within scope, and reporting concerns honestly protect patients and trust.",
+      "choices": [
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Performing exams or procedures without explaining or respecting consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discussing identifiable patients casually outside care duties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Covering up errors instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is structured safety checking vital before procedures or interventions in Paediatric & Child Health II (PA-325)?",
+      "rationale": "Confirming patient identity, indication, allergies, sterile/equipment readiness, and post-procedure monitoring prevents avoidable complications.",
+      "choices": [
+        {
+          "text": "Skipping identity or allergy checks when busy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirming identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-intervention observation needs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-326": [
+    {
+      "text": "In General Surgery II (PA-326), which clinical reasoning principle best guides safe Physician Assistant practice?",
+      "rationale": "Safe practice in General Surgery II relies on structured assessment, sound clinical judgment, and timely escalation when red flags appear.",
+      "choices": [
+        {
+          "text": "Jumping to treatment before checking vital signs or allergies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring conflicting findings without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structured assessment, sound judgment, and timely escalation of red flags",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond training without senior supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering accurate context essential when applying General Surgery II (PA-326) in patient care?",
+      "rationale": "History, examination findings, social context, and clinical risk factors shape accurate differential thinking and safe care plans.",
+      "choices": [
+        {
+          "text": "Patient background never influences clinical presentation or risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every patient with a similar symptom has the exact same cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or living context has zero relevance to recovery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context, risk factors, and clinical findings shape accurate differentials and safe care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient under General Surgery II (PA-326), which priority should come first?",
+      "rationale": "Identifying immediate life- or limb-threatening risks, airway/breathing/circulation stability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Immediate life/limb threats, ABC stability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Routine paperwork before stabilizing an acutely distressed patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor cosmetic details while red flags go unassessed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delaying assessment until hours later without cause",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common diagnostic pitfall to avoid in clinical areas covered by General Surgery II (PA-326)?",
+      "rationale": "Anchoring on the first impression or relying on one isolated test/sign without checking full clinical context can miss important diagnoses.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests improves diagnostic accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anchoring on a first impression or isolated finding without full context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Re-evaluating when a patient fails to improve is good practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognizing test limitations prevents over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective teamwork with nurses, lab/records staff, and physicians strengthen General Surgery II (PA-326) workflows?",
+      "rationale": "Clear communication, shared handovers, and role clarity across the care team keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Giving conflicting orders without informing team members",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding critical updates during shift or unit handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear communication, handovers, and role clarity across the care team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming diagnostic and nursing teams never affect outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, timely clinical documentation important in General Surgery II (PA-326)?",
+      "rationale": "Accurate notes record reasoning, findings, orders, counselling, and follow-up plans—supporting continuity, safety, and legal/professional accountability.",
+      "choices": [
+        {
+          "text": "Relying on memory instead of recording key findings or advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing vague entries that leave care plans unclear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating chart notes as optional after patient encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to management and follow-up be evaluated in General Surgery II (PA-326)?",
+      "rationale": "Re-assessing symptoms, vital signs, tolerance, and adherence lets clinicians adjust therapy early or escalate if deterioration occurs.",
+      "choices": [
+        {
+          "text": "Re-assessing clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never reviewing whether initial treatment helped or caused side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring worsening symptoms between scheduled reviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple treatments blindly without tracking response",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which habit supports safe, sustainable patient adherence in General Surgery II (PA-326)?",
+      "rationale": "Plain-language explanations, confirming understanding ('teach-back'), and realistic plans tailored to daily life improve safe follow-through.",
+      "choices": [
+        {
+          "text": "Rushing through medical jargon without checking understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain-language explanations, teach-back confirmation, and realistic plans",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving complex regimens with zero clear priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking cost, dosing schedules, or side-effect expectations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethics, consent, and confidentiality be upheld in General Surgery II (PA-326)?",
+      "rationale": "Obtaining informed consent, respecting dignity and privacy, practising within scope, and reporting concerns honestly protect patients and trust.",
+      "choices": [
+        {
+          "text": "Performing exams or procedures without explaining or respecting consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discussing identifiable patients casually outside care duties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Covering up errors instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is structured safety checking vital before procedures or interventions in General Surgery II (PA-326)?",
+      "rationale": "Confirming patient identity, indication, allergies, sterile/equipment readiness, and post-procedure monitoring prevents avoidable complications.",
+      "choices": [
+        {
+          "text": "Skipping identity or allergy checks when busy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-intervention observation needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirming identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-327": [
+    {
+      "text": "In Health Promotion & Social Marketing (PA-327), which clinical reasoning principle best guides safe Physician Assistant practice?",
+      "rationale": "Safe practice in Health Promotion & Social Marketing relies on structured assessment, sound clinical judgment, and timely escalation when red flags appear.",
+      "choices": [
+        {
+          "text": "Structured assessment, sound judgment, and timely escalation of red flags",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Jumping to treatment before checking vital signs or allergies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring conflicting findings without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond training without senior supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering accurate context essential when applying Health Promotion & Social Marketing (PA-327) in patient care?",
+      "rationale": "History, examination findings, social context, and clinical risk factors shape accurate differential thinking and safe care plans.",
+      "choices": [
+        {
+          "text": "Patient background never influences clinical presentation or risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context, risk factors, and clinical findings shape accurate differentials and safe care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every patient with a similar symptom has the exact same cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or living context has zero relevance to recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient under Health Promotion & Social Marketing (PA-327), which priority should come first?",
+      "rationale": "Identifying immediate life- or limb-threatening risks, airway/breathing/circulation stability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Routine paperwork before stabilizing an acutely distressed patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor cosmetic details while red flags go unassessed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate life/limb threats, ABC stability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delaying assessment until hours later without cause",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common diagnostic pitfall to avoid in clinical areas covered by Health Promotion & Social Marketing (PA-327)?",
+      "rationale": "Anchoring on the first impression or relying on one isolated test/sign without checking full clinical context can miss important diagnoses.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests improves diagnostic accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-evaluating when a patient fails to improve is good practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognizing test limitations prevents over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anchoring on a first impression or isolated finding without full context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective teamwork with nurses, lab/records staff, and physicians strengthen Health Promotion & Social Marketing (PA-327) workflows?",
+      "rationale": "Clear communication, shared handovers, and role clarity across the care team keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Clear communication, handovers, and role clarity across the care team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving conflicting orders without informing team members",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding critical updates during shift or unit handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming diagnostic and nursing teams never affect outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, timely clinical documentation important in Health Promotion & Social Marketing (PA-327)?",
+      "rationale": "Accurate notes record reasoning, findings, orders, counselling, and follow-up plans—supporting continuity, safety, and legal/professional accountability.",
+      "choices": [
+        {
+          "text": "Relying on memory instead of recording key findings or advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Writing vague entries that leave care plans unclear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating chart notes as optional after patient encounters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to management and follow-up be evaluated in Health Promotion & Social Marketing (PA-327)?",
+      "rationale": "Re-assessing symptoms, vital signs, tolerance, and adherence lets clinicians adjust therapy early or escalate if deterioration occurs.",
+      "choices": [
+        {
+          "text": "Never reviewing whether initial treatment helped or caused side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring worsening symptoms between scheduled reviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple treatments blindly without tracking response",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which habit supports safe, sustainable patient adherence in Health Promotion & Social Marketing (PA-327)?",
+      "rationale": "Plain-language explanations, confirming understanding ('teach-back'), and realistic plans tailored to daily life improve safe follow-through.",
+      "choices": [
+        {
+          "text": "Rushing through medical jargon without checking understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving complex regimens with zero clear priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking cost, dosing schedules, or side-effect expectations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain-language explanations, teach-back confirmation, and realistic plans",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethics, consent, and confidentiality be upheld in Health Promotion & Social Marketing (PA-327)?",
+      "rationale": "Obtaining informed consent, respecting dignity and privacy, practising within scope, and reporting concerns honestly protect patients and trust.",
+      "choices": [
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Performing exams or procedures without explaining or respecting consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discussing identifiable patients casually outside care duties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Covering up errors instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is structured safety checking vital before procedures or interventions in Health Promotion & Social Marketing (PA-327)?",
+      "rationale": "Confirming patient identity, indication, allergies, sterile/equipment readiness, and post-procedure monitoring prevents avoidable complications.",
+      "choices": [
+        {
+          "text": "Skipping identity or allergy checks when busy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirming identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-intervention observation needs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-328": [
+    {
+      "text": "In Quality Assurance in Clinical Care (PA-328), which clinical reasoning principle best guides safe Physician Assistant practice?",
+      "rationale": "Safe practice in Quality Assurance in Clinical Care relies on structured assessment, sound clinical judgment, and timely escalation when red flags appear.",
+      "choices": [
+        {
+          "text": "Jumping to treatment before checking vital signs or allergies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring conflicting findings without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structured assessment, sound judgment, and timely escalation of red flags",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond training without senior supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering accurate context essential when applying Quality Assurance in Clinical Care (PA-328) in patient care?",
+      "rationale": "History, examination findings, social context, and clinical risk factors shape accurate differential thinking and safe care plans.",
+      "choices": [
+        {
+          "text": "Patient background never influences clinical presentation or risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every patient with a similar symptom has the exact same cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or living context has zero relevance to recovery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context, risk factors, and clinical findings shape accurate differentials and safe care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient under Quality Assurance in Clinical Care (PA-328), which priority should come first?",
+      "rationale": "Identifying immediate life- or limb-threatening risks, airway/breathing/circulation stability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Immediate life/limb threats, ABC stability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Routine paperwork before stabilizing an acutely distressed patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor cosmetic details while red flags go unassessed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delaying assessment until hours later without cause",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common diagnostic pitfall to avoid in clinical areas covered by Quality Assurance in Clinical Care (PA-328)?",
+      "rationale": "Anchoring on the first impression or relying on one isolated test/sign without checking full clinical context can miss important diagnoses.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests improves diagnostic accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anchoring on a first impression or isolated finding without full context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Re-evaluating when a patient fails to improve is good practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognizing test limitations prevents over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective teamwork with nurses, lab/records staff, and physicians strengthen Quality Assurance in Clinical Care (PA-328) workflows?",
+      "rationale": "Clear communication, shared handovers, and role clarity across the care team keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Giving conflicting orders without informing team members",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding critical updates during shift or unit handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear communication, handovers, and role clarity across the care team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming diagnostic and nursing teams never affect outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, timely clinical documentation important in Quality Assurance in Clinical Care (PA-328)?",
+      "rationale": "Accurate notes record reasoning, findings, orders, counselling, and follow-up plans—supporting continuity, safety, and legal/professional accountability.",
+      "choices": [
+        {
+          "text": "Relying on memory instead of recording key findings or advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing vague entries that leave care plans unclear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating chart notes as optional after patient encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to management and follow-up be evaluated in Quality Assurance in Clinical Care (PA-328)?",
+      "rationale": "Re-assessing symptoms, vital signs, tolerance, and adherence lets clinicians adjust therapy early or escalate if deterioration occurs.",
+      "choices": [
+        {
+          "text": "Re-assessing clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never reviewing whether initial treatment helped or caused side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring worsening symptoms between scheduled reviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple treatments blindly without tracking response",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which habit supports safe, sustainable patient adherence in Quality Assurance in Clinical Care (PA-328)?",
+      "rationale": "Plain-language explanations, confirming understanding ('teach-back'), and realistic plans tailored to daily life improve safe follow-through.",
+      "choices": [
+        {
+          "text": "Rushing through medical jargon without checking understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain-language explanations, teach-back confirmation, and realistic plans",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving complex regimens with zero clear priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking cost, dosing schedules, or side-effect expectations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethics, consent, and confidentiality be upheld in Quality Assurance in Clinical Care (PA-328)?",
+      "rationale": "Obtaining informed consent, respecting dignity and privacy, practising within scope, and reporting concerns honestly protect patients and trust.",
+      "choices": [
+        {
+          "text": "Performing exams or procedures without explaining or respecting consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discussing identifiable patients casually outside care duties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Covering up errors instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is structured safety checking vital before procedures or interventions in Quality Assurance in Clinical Care (PA-328)?",
+      "rationale": "Confirming patient identity, indication, allergies, sterile/equipment readiness, and post-procedure monitoring prevents avoidable complications.",
+      "choices": [
+        {
+          "text": "Skipping identity or allergy checks when busy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-intervention observation needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirming identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-329": [
+    {
+      "text": "In Health Systems Management & Administration II (PA-329), which clinical reasoning principle best guides safe Physician Assistant practice?",
+      "rationale": "Safe practice in Health Systems Management & Administration II relies on structured assessment, sound clinical judgment, and timely escalation when red flags appear.",
+      "choices": [
+        {
+          "text": "Structured assessment, sound judgment, and timely escalation of red flags",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Jumping to treatment before checking vital signs or allergies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring conflicting findings without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond training without senior supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering accurate context essential when applying Health Systems Management & Administration II (PA-329) in patient care?",
+      "rationale": "History, examination findings, social context, and clinical risk factors shape accurate differential thinking and safe care plans.",
+      "choices": [
+        {
+          "text": "Patient background never influences clinical presentation or risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context, risk factors, and clinical findings shape accurate differentials and safe care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every patient with a similar symptom has the exact same cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or living context has zero relevance to recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient under Health Systems Management & Administration II (PA-329), which priority should come first?",
+      "rationale": "Identifying immediate life- or limb-threatening risks, airway/breathing/circulation stability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Routine paperwork before stabilizing an acutely distressed patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor cosmetic details while red flags go unassessed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate life/limb threats, ABC stability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delaying assessment until hours later without cause",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common diagnostic pitfall to avoid in clinical areas covered by Health Systems Management & Administration II (PA-329)?",
+      "rationale": "Anchoring on the first impression or relying on one isolated test/sign without checking full clinical context can miss important diagnoses.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests improves diagnostic accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-evaluating when a patient fails to improve is good practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognizing test limitations prevents over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anchoring on a first impression or isolated finding without full context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective teamwork with nurses, lab/records staff, and physicians strengthen Health Systems Management & Administration II (PA-329) workflows?",
+      "rationale": "Clear communication, shared handovers, and role clarity across the care team keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Clear communication, handovers, and role clarity across the care team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving conflicting orders without informing team members",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding critical updates during shift or unit handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming diagnostic and nursing teams never affect outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, timely clinical documentation important in Health Systems Management & Administration II (PA-329)?",
+      "rationale": "Accurate notes record reasoning, findings, orders, counselling, and follow-up plans—supporting continuity, safety, and legal/professional accountability.",
+      "choices": [
+        {
+          "text": "Relying on memory instead of recording key findings or advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Writing vague entries that leave care plans unclear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating chart notes as optional after patient encounters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to management and follow-up be evaluated in Health Systems Management & Administration II (PA-329)?",
+      "rationale": "Re-assessing symptoms, vital signs, tolerance, and adherence lets clinicians adjust therapy early or escalate if deterioration occurs.",
+      "choices": [
+        {
+          "text": "Never reviewing whether initial treatment helped or caused side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring worsening symptoms between scheduled reviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple treatments blindly without tracking response",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which habit supports safe, sustainable patient adherence in Health Systems Management & Administration II (PA-329)?",
+      "rationale": "Plain-language explanations, confirming understanding ('teach-back'), and realistic plans tailored to daily life improve safe follow-through.",
+      "choices": [
+        {
+          "text": "Rushing through medical jargon without checking understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving complex regimens with zero clear priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking cost, dosing schedules, or side-effect expectations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain-language explanations, teach-back confirmation, and realistic plans",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethics, consent, and confidentiality be upheld in Health Systems Management & Administration II (PA-329)?",
+      "rationale": "Obtaining informed consent, respecting dignity and privacy, practising within scope, and reporting concerns honestly protect patients and trust.",
+      "choices": [
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Performing exams or procedures without explaining or respecting consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discussing identifiable patients casually outside care duties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Covering up errors instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is structured safety checking vital before procedures or interventions in Health Systems Management & Administration II (PA-329)?",
+      "rationale": "Confirming patient identity, indication, allergies, sterile/equipment readiness, and post-procedure monitoring prevents avoidable complications.",
+      "choices": [
+        {
+          "text": "Skipping identity or allergy checks when busy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirming identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-intervention observation needs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-330": [
+    {
+      "text": "In Physician Assistant Practical III (COBES) (PA-330), which clinical reasoning principle best guides safe Physician Assistant practice?",
+      "rationale": "Safe practice in Physician Assistant Practical III (COBES) relies on structured assessment, sound clinical judgment, and timely escalation when red flags appear.",
+      "choices": [
+        {
+          "text": "Jumping to treatment before checking vital signs or allergies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring conflicting findings without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structured assessment, sound judgment, and timely escalation of red flags",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond training without senior supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering accurate context essential when applying Physician Assistant Practical III (COBES) (PA-330) in patient care?",
+      "rationale": "History, examination findings, social context, and clinical risk factors shape accurate differential thinking and safe care plans.",
+      "choices": [
+        {
+          "text": "Patient background never influences clinical presentation or risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every patient with a similar symptom has the exact same cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or living context has zero relevance to recovery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context, risk factors, and clinical findings shape accurate differentials and safe care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient under Physician Assistant Practical III (COBES) (PA-330), which priority should come first?",
+      "rationale": "Identifying immediate life- or limb-threatening risks, airway/breathing/circulation stability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Immediate life/limb threats, ABC stability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Routine paperwork before stabilizing an acutely distressed patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor cosmetic details while red flags go unassessed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delaying assessment until hours later without cause",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common diagnostic pitfall to avoid in clinical areas covered by Physician Assistant Practical III (COBES) (PA-330)?",
+      "rationale": "Anchoring on the first impression or relying on one isolated test/sign without checking full clinical context can miss important diagnoses.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests improves diagnostic accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anchoring on a first impression or isolated finding without full context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Re-evaluating when a patient fails to improve is good practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognizing test limitations prevents over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective teamwork with nurses, lab/records staff, and physicians strengthen Physician Assistant Practical III (COBES) (PA-330) workflows?",
+      "rationale": "Clear communication, shared handovers, and role clarity across the care team keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Giving conflicting orders without informing team members",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding critical updates during shift or unit handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear communication, handovers, and role clarity across the care team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming diagnostic and nursing teams never affect outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, timely clinical documentation important in Physician Assistant Practical III (COBES) (PA-330)?",
+      "rationale": "Accurate notes record reasoning, findings, orders, counselling, and follow-up plans—supporting continuity, safety, and legal/professional accountability.",
+      "choices": [
+        {
+          "text": "Relying on memory instead of recording key findings or advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing vague entries that leave care plans unclear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating chart notes as optional after patient encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to management and follow-up be evaluated in Physician Assistant Practical III (COBES) (PA-330)?",
+      "rationale": "Re-assessing symptoms, vital signs, tolerance, and adherence lets clinicians adjust therapy early or escalate if deterioration occurs.",
+      "choices": [
+        {
+          "text": "Re-assessing clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never reviewing whether initial treatment helped or caused side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring worsening symptoms between scheduled reviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple treatments blindly without tracking response",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which habit supports safe, sustainable patient adherence in Physician Assistant Practical III (COBES) (PA-330)?",
+      "rationale": "Plain-language explanations, confirming understanding ('teach-back'), and realistic plans tailored to daily life improve safe follow-through.",
+      "choices": [
+        {
+          "text": "Rushing through medical jargon without checking understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain-language explanations, teach-back confirmation, and realistic plans",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving complex regimens with zero clear priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking cost, dosing schedules, or side-effect expectations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethics, consent, and confidentiality be upheld in Physician Assistant Practical III (COBES) (PA-330)?",
+      "rationale": "Obtaining informed consent, respecting dignity and privacy, practising within scope, and reporting concerns honestly protect patients and trust.",
+      "choices": [
+        {
+          "text": "Performing exams or procedures without explaining or respecting consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discussing identifiable patients casually outside care duties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Covering up errors instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is structured safety checking vital before procedures or interventions in Physician Assistant Practical III (COBES) (PA-330)?",
+      "rationale": "Confirming patient identity, indication, allergies, sterile/equipment readiness, and post-procedure monitoring prevents avoidable complications.",
+      "choices": [
+        {
+          "text": "Skipping identity or allergy checks when busy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-intervention observation needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirming identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-415": [
+    {
+      "text": "In Internal Medicine Clerkship (PA-415), which clinical reasoning principle best guides safe Physician Assistant practice?",
+      "rationale": "Safe practice in Internal Medicine Clerkship relies on structured assessment, sound clinical judgment, and timely escalation when red flags appear.",
+      "choices": [
+        {
+          "text": "Structured assessment, sound judgment, and timely escalation of red flags",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Jumping to treatment before checking vital signs or allergies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring conflicting findings without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond training without senior supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering accurate context essential when applying Internal Medicine Clerkship (PA-415) in patient care?",
+      "rationale": "History, examination findings, social context, and clinical risk factors shape accurate differential thinking and safe care plans.",
+      "choices": [
+        {
+          "text": "Patient background never influences clinical presentation or risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context, risk factors, and clinical findings shape accurate differentials and safe care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every patient with a similar symptom has the exact same cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or living context has zero relevance to recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient under Internal Medicine Clerkship (PA-415), which priority should come first?",
+      "rationale": "Identifying immediate life- or limb-threatening risks, airway/breathing/circulation stability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Routine paperwork before stabilizing an acutely distressed patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor cosmetic details while red flags go unassessed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate life/limb threats, ABC stability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delaying assessment until hours later without cause",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common diagnostic pitfall to avoid in clinical areas covered by Internal Medicine Clerkship (PA-415)?",
+      "rationale": "Anchoring on the first impression or relying on one isolated test/sign without checking full clinical context can miss important diagnoses.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests improves diagnostic accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-evaluating when a patient fails to improve is good practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognizing test limitations prevents over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anchoring on a first impression or isolated finding without full context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective teamwork with nurses, lab/records staff, and physicians strengthen Internal Medicine Clerkship (PA-415) workflows?",
+      "rationale": "Clear communication, shared handovers, and role clarity across the care team keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Clear communication, handovers, and role clarity across the care team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving conflicting orders without informing team members",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding critical updates during shift or unit handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming diagnostic and nursing teams never affect outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, timely clinical documentation important in Internal Medicine Clerkship (PA-415)?",
+      "rationale": "Accurate notes record reasoning, findings, orders, counselling, and follow-up plans—supporting continuity, safety, and legal/professional accountability.",
+      "choices": [
+        {
+          "text": "Relying on memory instead of recording key findings or advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Writing vague entries that leave care plans unclear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating chart notes as optional after patient encounters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to management and follow-up be evaluated in Internal Medicine Clerkship (PA-415)?",
+      "rationale": "Re-assessing symptoms, vital signs, tolerance, and adherence lets clinicians adjust therapy early or escalate if deterioration occurs.",
+      "choices": [
+        {
+          "text": "Never reviewing whether initial treatment helped or caused side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring worsening symptoms between scheduled reviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple treatments blindly without tracking response",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which habit supports safe, sustainable patient adherence in Internal Medicine Clerkship (PA-415)?",
+      "rationale": "Plain-language explanations, confirming understanding ('teach-back'), and realistic plans tailored to daily life improve safe follow-through.",
+      "choices": [
+        {
+          "text": "Rushing through medical jargon without checking understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving complex regimens with zero clear priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking cost, dosing schedules, or side-effect expectations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain-language explanations, teach-back confirmation, and realistic plans",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethics, consent, and confidentiality be upheld in Internal Medicine Clerkship (PA-415)?",
+      "rationale": "Obtaining informed consent, respecting dignity and privacy, practising within scope, and reporting concerns honestly protect patients and trust.",
+      "choices": [
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Performing exams or procedures without explaining or respecting consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discussing identifiable patients casually outside care duties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Covering up errors instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is structured safety checking vital before procedures or interventions in Internal Medicine Clerkship (PA-415)?",
+      "rationale": "Confirming patient identity, indication, allergies, sterile/equipment readiness, and post-procedure monitoring prevents avoidable complications.",
+      "choices": [
+        {
+          "text": "Skipping identity or allergy checks when busy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirming identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-intervention observation needs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-416": [
+    {
+      "text": "In Paediatric & Child Health Clerkship (PA-416), which clinical reasoning principle best guides safe Physician Assistant practice?",
+      "rationale": "Safe practice in Paediatric & Child Health Clerkship relies on structured assessment, sound clinical judgment, and timely escalation when red flags appear.",
+      "choices": [
+        {
+          "text": "Jumping to treatment before checking vital signs or allergies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring conflicting findings without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structured assessment, sound judgment, and timely escalation of red flags",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond training without senior supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering accurate context essential when applying Paediatric & Child Health Clerkship (PA-416) in patient care?",
+      "rationale": "History, examination findings, social context, and clinical risk factors shape accurate differential thinking and safe care plans.",
+      "choices": [
+        {
+          "text": "Patient background never influences clinical presentation or risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every patient with a similar symptom has the exact same cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or living context has zero relevance to recovery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context, risk factors, and clinical findings shape accurate differentials and safe care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient under Paediatric & Child Health Clerkship (PA-416), which priority should come first?",
+      "rationale": "Identifying immediate life- or limb-threatening risks, airway/breathing/circulation stability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Immediate life/limb threats, ABC stability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Routine paperwork before stabilizing an acutely distressed patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor cosmetic details while red flags go unassessed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delaying assessment until hours later without cause",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common diagnostic pitfall to avoid in clinical areas covered by Paediatric & Child Health Clerkship (PA-416)?",
+      "rationale": "Anchoring on the first impression or relying on one isolated test/sign without checking full clinical context can miss important diagnoses.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests improves diagnostic accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anchoring on a first impression or isolated finding without full context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Re-evaluating when a patient fails to improve is good practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognizing test limitations prevents over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective teamwork with nurses, lab/records staff, and physicians strengthen Paediatric & Child Health Clerkship (PA-416) workflows?",
+      "rationale": "Clear communication, shared handovers, and role clarity across the care team keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Giving conflicting orders without informing team members",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding critical updates during shift or unit handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear communication, handovers, and role clarity across the care team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming diagnostic and nursing teams never affect outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, timely clinical documentation important in Paediatric & Child Health Clerkship (PA-416)?",
+      "rationale": "Accurate notes record reasoning, findings, orders, counselling, and follow-up plans—supporting continuity, safety, and legal/professional accountability.",
+      "choices": [
+        {
+          "text": "Relying on memory instead of recording key findings or advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing vague entries that leave care plans unclear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating chart notes as optional after patient encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to management and follow-up be evaluated in Paediatric & Child Health Clerkship (PA-416)?",
+      "rationale": "Re-assessing symptoms, vital signs, tolerance, and adherence lets clinicians adjust therapy early or escalate if deterioration occurs.",
+      "choices": [
+        {
+          "text": "Re-assessing clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never reviewing whether initial treatment helped or caused side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring worsening symptoms between scheduled reviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple treatments blindly without tracking response",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which habit supports safe, sustainable patient adherence in Paediatric & Child Health Clerkship (PA-416)?",
+      "rationale": "Plain-language explanations, confirming understanding ('teach-back'), and realistic plans tailored to daily life improve safe follow-through.",
+      "choices": [
+        {
+          "text": "Rushing through medical jargon without checking understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain-language explanations, teach-back confirmation, and realistic plans",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving complex regimens with zero clear priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking cost, dosing schedules, or side-effect expectations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethics, consent, and confidentiality be upheld in Paediatric & Child Health Clerkship (PA-416)?",
+      "rationale": "Obtaining informed consent, respecting dignity and privacy, practising within scope, and reporting concerns honestly protect patients and trust.",
+      "choices": [
+        {
+          "text": "Performing exams or procedures without explaining or respecting consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discussing identifiable patients casually outside care duties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Covering up errors instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is structured safety checking vital before procedures or interventions in Paediatric & Child Health Clerkship (PA-416)?",
+      "rationale": "Confirming patient identity, indication, allergies, sterile/equipment readiness, and post-procedure monitoring prevents avoidable complications.",
+      "choices": [
+        {
+          "text": "Skipping identity or allergy checks when busy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-intervention observation needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirming identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-417": [
+    {
+      "text": "In General Surgery Clerkship (PA-417), which clinical reasoning principle best guides safe Physician Assistant practice?",
+      "rationale": "Safe practice in General Surgery Clerkship relies on structured assessment, sound clinical judgment, and timely escalation when red flags appear.",
+      "choices": [
+        {
+          "text": "Structured assessment, sound judgment, and timely escalation of red flags",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Jumping to treatment before checking vital signs or allergies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring conflicting findings without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond training without senior supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering accurate context essential when applying General Surgery Clerkship (PA-417) in patient care?",
+      "rationale": "History, examination findings, social context, and clinical risk factors shape accurate differential thinking and safe care plans.",
+      "choices": [
+        {
+          "text": "Patient background never influences clinical presentation or risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context, risk factors, and clinical findings shape accurate differentials and safe care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every patient with a similar symptom has the exact same cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or living context has zero relevance to recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient under General Surgery Clerkship (PA-417), which priority should come first?",
+      "rationale": "Identifying immediate life- or limb-threatening risks, airway/breathing/circulation stability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Routine paperwork before stabilizing an acutely distressed patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor cosmetic details while red flags go unassessed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate life/limb threats, ABC stability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delaying assessment until hours later without cause",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common diagnostic pitfall to avoid in clinical areas covered by General Surgery Clerkship (PA-417)?",
+      "rationale": "Anchoring on the first impression or relying on one isolated test/sign without checking full clinical context can miss important diagnoses.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests improves diagnostic accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-evaluating when a patient fails to improve is good practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognizing test limitations prevents over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anchoring on a first impression or isolated finding without full context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective teamwork with nurses, lab/records staff, and physicians strengthen General Surgery Clerkship (PA-417) workflows?",
+      "rationale": "Clear communication, shared handovers, and role clarity across the care team keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Clear communication, handovers, and role clarity across the care team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving conflicting orders without informing team members",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding critical updates during shift or unit handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming diagnostic and nursing teams never affect outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, timely clinical documentation important in General Surgery Clerkship (PA-417)?",
+      "rationale": "Accurate notes record reasoning, findings, orders, counselling, and follow-up plans—supporting continuity, safety, and legal/professional accountability.",
+      "choices": [
+        {
+          "text": "Relying on memory instead of recording key findings or advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Writing vague entries that leave care plans unclear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating chart notes as optional after patient encounters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to management and follow-up be evaluated in General Surgery Clerkship (PA-417)?",
+      "rationale": "Re-assessing symptoms, vital signs, tolerance, and adherence lets clinicians adjust therapy early or escalate if deterioration occurs.",
+      "choices": [
+        {
+          "text": "Never reviewing whether initial treatment helped or caused side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring worsening symptoms between scheduled reviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-assessing clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple treatments blindly without tracking response",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which habit supports safe, sustainable patient adherence in General Surgery Clerkship (PA-417)?",
+      "rationale": "Plain-language explanations, confirming understanding ('teach-back'), and realistic plans tailored to daily life improve safe follow-through.",
+      "choices": [
+        {
+          "text": "Rushing through medical jargon without checking understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving complex regimens with zero clear priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking cost, dosing schedules, or side-effect expectations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain-language explanations, teach-back confirmation, and realistic plans",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethics, consent, and confidentiality be upheld in General Surgery Clerkship (PA-417)?",
+      "rationale": "Obtaining informed consent, respecting dignity and privacy, practising within scope, and reporting concerns honestly protect patients and trust.",
+      "choices": [
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Performing exams or procedures without explaining or respecting consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discussing identifiable patients casually outside care duties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Covering up errors instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is structured safety checking vital before procedures or interventions in General Surgery Clerkship (PA-417)?",
+      "rationale": "Confirming patient identity, indication, allergies, sterile/equipment readiness, and post-procedure monitoring prevents avoidable complications.",
+      "choices": [
+        {
+          "text": "Skipping identity or allergy checks when busy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirming identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-intervention observation needs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-418": [
+    {
+      "text": "In Obstetrics & Gynaecology Clerkship (PA-418), which clinical reasoning principle best guides safe Physician Assistant practice?",
+      "rationale": "Safe practice in Obstetrics & Gynaecology Clerkship relies on structured assessment, sound clinical judgment, and timely escalation when red flags appear.",
+      "choices": [
+        {
+          "text": "Jumping to treatment before checking vital signs or allergies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring conflicting findings without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structured assessment, sound judgment, and timely escalation of red flags",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acting beyond training without senior supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is gathering accurate context essential when applying Obstetrics & Gynaecology Clerkship (PA-418) in patient care?",
+      "rationale": "History, examination findings, social context, and clinical risk factors shape accurate differential thinking and safe care plans.",
+      "choices": [
+        {
+          "text": "Patient background never influences clinical presentation or risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every patient with a similar symptom has the exact same cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social or living context has zero relevance to recovery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context, risk factors, and clinical findings shape accurate differentials and safe care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a patient under Obstetrics & Gynaecology Clerkship (PA-418), which priority should come first?",
+      "rationale": "Identifying immediate life- or limb-threatening risks, airway/breathing/circulation stability, and urgent safety needs comes first.",
+      "choices": [
+        {
+          "text": "Immediate life/limb threats, ABC stability, and urgent safety risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Routine paperwork before stabilizing an acutely distressed patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor cosmetic details while red flags go unassessed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delaying assessment until hours later without cause",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a common diagnostic pitfall to avoid in clinical areas covered by Obstetrics & Gynaecology Clerkship (PA-418)?",
+      "rationale": "Anchoring on the first impression or relying on one isolated test/sign without checking full clinical context can miss important diagnoses.",
+      "choices": [
+        {
+          "text": "Correlating history, exam, vitals, and tests improves diagnostic accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anchoring on a first impression or isolated finding without full context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Re-evaluating when a patient fails to improve is good practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognizing test limitations prevents over-interpretation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective teamwork with nurses, lab/records staff, and physicians strengthen Obstetrics & Gynaecology Clerkship (PA-418) workflows?",
+      "rationale": "Clear communication, shared handovers, and role clarity across the care team keep investigations, orders, and follow-up coordinated.",
+      "choices": [
+        {
+          "text": "Giving conflicting orders without informing team members",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding critical updates during shift or unit handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear communication, handovers, and role clarity across the care team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming diagnostic and nursing teams never affect outcomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear, timely clinical documentation important in Obstetrics & Gynaecology Clerkship (PA-418)?",
+      "rationale": "Accurate notes record reasoning, findings, orders, counselling, and follow-up plans—supporting continuity, safety, and legal/professional accountability.",
+      "choices": [
+        {
+          "text": "Relying on memory instead of recording key findings or advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing vague entries that leave care plans unclear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating chart notes as optional after patient encounters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording findings, reasoning, plans, and follow-up for continuity and safety",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should response to management and follow-up be evaluated in Obstetrics & Gynaecology Clerkship (PA-418)?",
+      "rationale": "Re-assessing symptoms, vital signs, tolerance, and adherence lets clinicians adjust therapy early or escalate if deterioration occurs.",
+      "choices": [
+        {
+          "text": "Re-assessing clinical status, tolerance, and adherence to adjust or escalate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never reviewing whether initial treatment helped or caused side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring worsening symptoms between scheduled reviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing multiple treatments blindly without tracking response",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which habit supports safe, sustainable patient adherence in Obstetrics & Gynaecology Clerkship (PA-418)?",
+      "rationale": "Plain-language explanations, confirming understanding ('teach-back'), and realistic plans tailored to daily life improve safe follow-through.",
+      "choices": [
+        {
+          "text": "Rushing through medical jargon without checking understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain-language explanations, teach-back confirmation, and realistic plans",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving complex regimens with zero clear priorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlooking cost, dosing schedules, or side-effect expectations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should ethics, consent, and confidentiality be upheld in Obstetrics & Gynaecology Clerkship (PA-418)?",
+      "rationale": "Obtaining informed consent, respecting dignity and privacy, practising within scope, and reporting concerns honestly protect patients and trust.",
+      "choices": [
+        {
+          "text": "Performing exams or procedures without explaining or respecting consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discussing identifiable patients casually outside care duties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Informed consent, privacy/dignity, scope limits, and honest accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Covering up errors instead of reporting and learning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is structured safety checking vital before procedures or interventions in Obstetrics & Gynaecology Clerkship (PA-418)?",
+      "rationale": "Confirming patient identity, indication, allergies, sterile/equipment readiness, and post-procedure monitoring prevents avoidable complications.",
+      "choices": [
+        {
+          "text": "Skipping identity or allergy checks when busy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using unverified or improperly prepared equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring post-intervention observation needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirming identity, indication, allergies, readiness, and monitoring prevents harm",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
