@@ -304,12 +304,25 @@ export default function LiveAiQuizArena({
                             <div>
                                 <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">1. Programme (Admin)</label>
                                 <select value={selectedProgram} onChange={(e) => onProgramChange(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900">
-                                    <option value="GENERAL">General Nursing (RGN)</option>
-                                    <option value="MIDWIFERY">Midwifery (RM)</option>
-                                    <option value="PSYCHIATRIC">Psychiatric Nursing (RPN)</option>
-                                    <option value="COMMUNITY">Community Health (CHN)</option>
-                                    <option value="NAC">Nurse Assistant Clinical (NAC)</option>
-                                    <option value="NAP">Nurse Assistant Preventive (NAP)</option>
+                                    <optgroup label="Nursing &amp; Midwifery (N&amp;MC)">
+                                        <option value="GENERAL">General Nursing (RGN)</option>
+                                        <option value="MIDWIFERY">Midwifery (RM)</option>
+                                        <option value="PSYCHIATRIC">Psychiatric Nursing (RPN)</option>
+                                        <option value="COMMUNITY">Community Health (CHN)</option>
+                                        <option value="NAC">Nurse Assistant Clinical (NAC)</option>
+                                        <option value="NAP">Nurse Assistant Preventive (NAP)</option>
+                                    </optgroup>
+                                    <optgroup label="Allied Health Sciences (AHPC)">
+                                        <option value="HIM">Health Information Management (HIM)</option>
+                                        <option value="DCE">Disease Control &amp; Epidemiology (DCE)</option>
+                                        <option value="HP">Health Promotion (HP)</option>
+                                        <option value="NUT">Community Health Nutrition (NUT)</option>
+                                        <option value="MLS">Medical Laboratory Sciences (MLS)</option>
+                                        <option value="CMH">Community Mental Health (CMH)</option>
+                                    </optgroup>
+                                    <optgroup label="Physician Assistantship (MDC)">
+                                        <option value="PA">Physician Assistantship (PA)</option>
+                                    </optgroup>
                                 </select>
                             </div>
                             <div>
@@ -319,6 +332,8 @@ export default function LiveAiQuizArena({
                                     <option value="200">Level 200</option>
                                     <option value="300">Level 300</option>
                                     <option value="400">Level 400</option>
+                                    <option value="500">Level 500</option>
+                                    <option value="600">Level 600</option>
                                 </select>
                             </div>
                         </div>

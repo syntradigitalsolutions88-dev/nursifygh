@@ -3,6 +3,7 @@ import { useLocation, useSearchParams } from "react-router-dom"
 import ReactMarkdown from "react-markdown"
 import api from "../api/client"
 import { useAuth } from "../contexts/AuthContext"
+import { getRegulatoryCouncilCode } from "../types/api"
 
 interface VivaTurn {
     questionNum: number
@@ -220,21 +221,39 @@ export default function OralVivaExaminer() {
         setTurns([])
         setAnswer("")
         try {
+            const vivaCouncil = getRegulatoryCouncilCode(program)
+            const examinerRole =
+                vivaCouncil === "AHPC"
+                    ? "ACT AS AN AHPC GHANA CHIEF ORAL VIVA EXAMINER (Allied Health Professions Council — Act 857, Part One)."
+                    : vivaCouncil === "MDC"
+                      ? "ACT AS AN MDC GHANA PHYSICIAN ASSISTANT ORAL VIVA EXAMINER (Medical & Dental Council — Act 857, Part Two)."
+                      : "ACT AS AN N&MC GHANA CHIEF ORAL VIVA EXAMINER."
+            const qStyle =
+                vivaCouncil === "AHPC"
+                    ? "Ask ONLY Viva Question 1 of 5 — a realistic, applied allied-health oral question focused on lab, data, surveillance, nutrition, promotion, or community mental health standards as fits the programme (2-3 sentences max). Do NOT frame it as bedside nursing and do NOT give the answer yet."
+                    : vivaCouncil === "MDC"
+                      ? "Ask ONLY Viva Question 1 of 5 — a focused clinical clerking, differential diagnosis, investigation, or GHS STG therapeutics oral question (2-3 sentences max). Do NOT frame it as a nursing care plan and do NOT give the answer yet."
+                      : "Ask ONLY Viva Question 1 of 5 — a realistic, focused clinical ward-board oral question (2-3 sentences max). Do NOT give the answer yet."
+            const fallbackQ =
+                vivaCouncil === "AHPC"
+                    ? `Good day candidate. Outline your key technical standards, quality-assurance checks, and priorities for ${activeTopic} under Ghana MoH/GHS and AHPC standards.`
+                    : vivaCouncil === "MDC"
+                      ? `Good day candidate. Present your focused history, key differential diagnoses, urgent investigations, and GHS STG priorities for ${activeTopic}.`
+                      : `Good day candidate. State your immediate priority nursing actions when managing ${activeTopic} on a Ghanaian hospital ward.`
             const prompt = [
-                "ACT AS AN N&MC GHANA CHIEF ORAL VIVA EXAMINER.",
-                `Candidate Program: ${program} | Level: ${user?.level || 200}.`,
+                examinerRole,
+                `Candidate Program: ${program} | Regulator: ${vivaCouncil} | Level: ${user?.level || 200}.`,
                 `Viva Topic: "${activeTopic}".`,
-                "Ask ONLY Viva Question 1 of 5 — a realistic, focused clinical ward-board oral question (2-3 sentences max). Do NOT give the answer yet.",
+                qStyle,
             ].join(" ")
             const res = await api.post("/academics/tutor/", {
                 prompt,
                 message: prompt,
                 program,
+                department: program,
                 mode: "viva",
             })
-            const qText =
-                extractReply(res.data) ||
-                `Good day candidate. State your immediate priority nursing actions when managing ${activeTopic} on a Ghanaian hospital ward.`
+            const qText = extractReply(res.data) || fallbackQ
             setTurns([{ questionNum: 1, examinerPrompt: qText }])
             if (autoSpeak) speakText(`Question 1. ${qText}`)
         } catch (err: unknown) {
@@ -259,17 +278,31 @@ export default function OralVivaExaminer() {
                     ? `Then clearly write "NEXT VIVA QUESTION (${qNum + 1}/5):" followed by the next progressive probing clinical viva question.`
                     : `Since this was Question 5 of 5, conclude with a brief "FINAL VIVA VERDICT:" summarizing strengths and weak areas.`
 
+            const vivaCouncil = getRegulatoryCouncilCode(program)
+            const submitRole =
+                vivaCouncil === "AHPC"
+                    ? `ACT AS AN AHPC GHANA CHIEF ORAL VIVA EXAMINER evaluating Question ${qNum} of 5 on "${activeTopic}" (${program} Level ${user?.level || 200}).`
+                    : vivaCouncil === "MDC"
+                      ? `ACT AS AN MDC GHANA PHYSICIAN ASSISTANT ORAL VIVA EXAMINER evaluating Question ${qNum} of 5 on "${activeTopic}" (${program} Level ${user?.level || 200}).`
+                      : `ACT AS AN N&MC GHANA CHIEF ORAL VIVA EXAMINER evaluating Question ${qNum} of 5 on "${activeTopic}" (${program} Level ${user?.level || 200}).`
+            const gradeStd =
+                vivaCouncil === "AHPC"
+                    ? "Grade strictly using Ghana MoH/GHS & AHPC standards (do NOT demand NANDA-I nursing diagnoses or bedside nursing care plans)."
+                    : vivaCouncil === "MDC"
+                      ? "Grade strictly using Ghana MoH/GHS STGs & MDC clinical medicine standards (history, differentials, workup, therapeutics, red-flag referral)."
+                      : "Grade strictly using Ghana GHS STGs & N&MC standards."
             const prompt = [
-                `ACT AS AN N&MC GHANA CHIEF ORAL VIVA EXAMINER evaluating Question ${qNum} of 5 on "${activeTopic}" (${program} Level ${user?.level || 200}).`,
+                submitRole,
                 `Examiner Question: "${currentTurn.examinerPrompt}"`,
                 `Candidate's Spoken/Typed Answer: "${studentReply}"`,
-                `Grade strictly using Ghana GHS STGs & N&MC standards. Start with "SCORE: X/10" (integer 0-10), give concise examiner feedback & the key points missed, and ${nextInstruction}`,
+                `${gradeStd} Start with "SCORE: X/10" (integer 0-10), give concise examiner feedback & the key points missed, and ${nextInstruction}`,
             ].join("\n")
 
             const res = await api.post("/academics/tutor/", {
                 prompt,
                 message: prompt,
                 program,
+                department: program,
                 mode: "viva",
             })
             const fullReply = extractReply(res.data)
@@ -280,7 +313,7 @@ export default function OralVivaExaminer() {
             const feedbackPart = (splitMatch[0] || fullReply).trim()
             const nextQPart =
                 splitMatch[1]?.trim() ||
-                `What potential life-threatening complication would you monitor for next in ${activeTopic}, and what is your immediate intervention?`
+                getRegulatoryCouncilCode(program) === "AHPC" ? `What key error, quality-control failure, ethical risk, or safety hazard should you anticipate in ${activeTopic}, and how would you mitigate it?` : `What potential life-threatening complication would you monitor for next in ${activeTopic}, and what is your immediate intervention?`
 
             setTurns((prev) => {
                 const updated = [...prev]

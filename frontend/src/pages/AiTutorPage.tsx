@@ -93,6 +93,13 @@ const EXECUTIVE_TOOLS: DepartmentTool[] = [
         promptPrefix:
             "Act as a Ghanaian Nursing & Midwifery Council (N&MC) Curriculum & Assessment Architect. Generate thorough, exam-standard questions/content with clear rationales for:\n",
     },
+    {
+        id: "exec-ahpc",
+        label: "AHPC & PA Exam Builder",
+        hint: "Generate AHPC CBE 4-option MCQs, MDC PA vignettes & lab/data rubrics",
+        promptPrefix:
+            "Act as a Ghanaian Health Professions Assessment Architect (AHPC Ghana Act 857 Part One for HIM/DCE/HP/NUT/MLS/CMH, or MDC Ghana Part Two for Physician Assistantship). Generate thorough, single-best-answer exam questions or rubrics with clear rationales (never bedside nursing care plans) for:\n",
+    },
 ]
 
 const EXECUTIVE_STARTERS = [
@@ -100,6 +107,7 @@ const EXECUTIVE_STARTERS = [
     "Help me design and debug a new Django + React feature step by step",
     "Solve a Biostatistics / Epidemiology calculation or explain a study design for my HIM exams",
     "Generate 5 N&MC licensure MCQs with full rationales on Obstetric Emergencies",
+    "Generate 5 AHPC CBE-style single-best-answer MCQs for HIM Level 200 on Biostatistics & DHIMS2",
 ]
 
 const DEPARTMENTS: Record<DepartmentId, DepartmentConfig> = {

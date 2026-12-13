@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react"
 import { listOfflinePacks } from "../utils/offlineExamPack"
 import api from "../api/client"
+import { useAuth } from "../contexts/AuthContext"
+import { getRegulatoryCouncilCode, isAlliedHealthProgram } from "../types/api"
 
 interface AudioTrack {
     id: string
@@ -9,7 +11,7 @@ interface AudioTrack {
     script: string
 }
 
-const DEFAULT_AUDIO_TRACKS: AudioTrack[] = [
+const NMC_AUDIO_TRACKS: AudioTrack[] = [
     {
         id: "pph-active",
         category: "Midwifery & Emergency",
@@ -40,14 +42,76 @@ const DEFAULT_AUDIO_TRACKS: AudioTrack[] = [
     },
 ]
 
+const AHPC_AUDIO_TRACKS: AudioTrack[] = [
+    {
+        id: "him-bed-stats",
+        category: "Health Information Management (HIM)",
+        title: "Hospital Bed Utilization Metrics & Data Quality",
+        script:
+            "Key inpatient utilization indicators drive health facility planning. Bed Occupancy Rate equals total inpatient service days divided by available bed days, multiplied by one hundred. Average Length of Stay equals total inpatient service days divided by total discharges including deaths. Verify completeness, accuracy, and timeliness before submitting facility summaries into DHIMS2.",
+    },
+    {
+        id: "dce-idsr",
+        category: "Disease Control & Epidemiology (DCE)",
+        title: "Core Steps of an IDSR Outbreak Investigation",
+        script:
+            "When investigating a suspected outbreak under Integrated Disease Surveillance and Response, confirm the diagnosis and verify the outbreak first. Establish a clear case definition, line-list cases systematically, describe the event by person, place, and time using an epidemic curve, compute attack rates, implement immediate control measures, and report findings promptly to district and regional teams.",
+    },
+    {
+        id: "mls-qc",
+        category: "Medical Laboratory Sciences (MLS)",
+        title: "Pre-Analytical Integrity & Laboratory Quality Control",
+        script:
+            "Most diagnostic errors occur in the pre-analytical phase before a specimen reaches the analyzer. Always confirm dual patient identifiers, select the correct sample container and additive, avoid haemolysis during collection, and maintain required transport conditions and timing. Run internal quality control materials routinely and investigate any out-of-control trend before releasing patient results.",
+    },
+    {
+        id: "nut-hp-cmh",
+        category: "Nutrition, Health Promotion & CMH",
+        title: "Screening, Behaviour Change & Act 846 Principles",
+        script:
+            "Effective public health practice combines early screening, evidence-based behaviour change, and ethical care. In community nutrition, pair MUAC, weight-for-height, and bilateral pitting oedema checks for timely referral. In health promotion, align communication to community beliefs and barriers. In community mental health, uphold patient rights, confidentiality, and voluntary-care safeguards under Ghana's Mental Health Act, 2012 (Act 846).",
+    },
+]
+
+const MDC_AUDIO_TRACKS: AudioTrack[] = [
+    {
+        id: "pa-sepsis",
+        category: "Physician Assistantship (PA)",
+        title: "Structured Sepsis Recognition & Acute Workup",
+        script:
+            "Suspect sepsis early in any patient with infection plus acute organ dysfunction or haemodynamic instability. Prioritize airway, breathing, and circulation, obtain focused history and examination, draw appropriate cultures and baseline labs promptly, start empirical antimicrobials per Ghana Standard Treatment Guidelines, resuscitate fluids cautiously while monitoring urine output and vital trends, and escalate or refer unstable patients without delay.",
+    },
+    {
+        id: "pa-dka",
+        category: "Physician Assistantship (PA)",
+        title: "Diabetic Ketoacidosis Assessment Priorities",
+        script:
+            "In suspected diabetic ketoacidosis, confirm hyperglycaemia, ketonaemia or ketonuria, and metabolic acidosis while actively searching for precipitating triggers such as infection or missed therapy. Assess dehydration, mental status, and electrolytes early, initiate controlled intravenous fluid replacement and insulin according to Ghana STGs, monitor potassium and glucose serially, and arrange urgent higher-level care when indicated.",
+    },
+    {
+        id: "pa-differential",
+        category: "Physician Assistantship (PA)",
+        title: "Clinical Reasoning & Red-Flag Triage",
+        script:
+            "Strong Physician Assistant consultation follows disciplined diagnostic reasoning. Anchor your focused history on onset, severity, progression, and systemic features. Build a ranked differential diagnosis covering both the most likely condition and dangerous must-not-miss causes. Order targeted investigations rather than shotgun testing, treat according to verified guidelines, document clearly, and arrange timely specialist referral for red flags.",
+    },
+]
+
 export default function WardWalkAudioPlayer() {
-    const [tracks, setTracks] = useState<AudioTrack[]>(DEFAULT_AUDIO_TRACKS)
+    const { user } = useAuth()
+    const isAllied = Boolean(user?.program && isAlliedHealthProgram(user.program))
+    const isPa = Boolean(user?.program && getRegulatoryCouncilCode(user.program) === "MDC")
+    const defaultTracks = isPa ? MDC_AUDIO_TRACKS : isAllied ? AHPC_AUDIO_TRACKS : NMC_AUDIO_TRACKS
+    const [tracks, setTracks] = useState<AudioTrack[]>(defaultTracks)
     const [activeIndex, setActiveIndex] = useState(0)
     const [speaking, setSpeaking] = useState(false)
     const [rate, setRate] = useState(1.0)
     const offlinePacks = listOfflinePacks()
 
     useEffect(() => {
+        setTracks(defaultTracks)
+        setActiveIndex(0)
+        if (isAllied) return
         api.get("/academics/study-suite-sync/")
             .then((res) => {
                 const remote = res.data?.audio_pearls
@@ -58,13 +122,13 @@ export default function WardWalkAudioPlayer() {
                         title: r.title,
                         script: r.script,
                     }))
-                    setTracks([...mapped, ...DEFAULT_AUDIO_TRACKS])
+                    setTracks([...mapped, ...defaultTracks])
                 }
             })
             .catch(() => {})
-    }, [])
+    }, [isAllied, isPa])
 
-    const currentTrack = tracks[activeIndex % tracks.length] || DEFAULT_AUDIO_TRACKS[0]
+    const currentTrack = tracks[activeIndex % tracks.length] || defaultTracks[0]
     const supported = typeof window !== "undefined" && "speechSynthesis" in window
 
     useEffect(() => {
@@ -99,15 +163,15 @@ export default function WardWalkAudioPlayer() {
     <div className="space-y-3">
       <div className="relative h-28 sm:h-36 w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-900">
         <img
-          src="/images/features/ward-audio.jpg"
+          src={isAllied ? "/images/features/allied-audio-banner.jpg" : "/images/features/ward-audio.jpg"}
           onError={(e) => { e.currentTarget.style.display = "none" }}
-          alt="Student listening to Ward Walk Audio on campus"
+          alt={isAllied ? "Student listening to Campus Study Audio" : "Student listening to Ward Walk Audio on campus"}
           className="h-full w-full object-cover opacity-85"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/40 to-transparent flex items-end p-3.5">
           <div>
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-300">Hands-Free Revision</span>
-            <p className="text-sm sm:text-base font-black text-white">Ward Walk Audio Player</p>
+            <p className="text-sm sm:text-base font-black text-white">{isPa ? "PA Clinical Audio Player" : isAllied ? "Allied Health Audio Player" : "Ward Walk Audio Player"}</p>
           </div>
         </div>
       </div>
@@ -116,7 +180,7 @@ export default function WardWalkAudioPlayer() {
                 <div>
                     <div className="flex items-center gap-2">
                         <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-700">
-                            🎧 Ward-Walk Audio &amp; Offline Ready
+                            {isAllied ? "🎧 Study Audio & Offline Ready" : "🎧 Ward-Walk Audio & Offline Ready"}
                         </span>
                         {offlinePacks.length > 0 && (
                             <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
@@ -125,10 +189,10 @@ export default function WardWalkAudioPlayer() {
                         )}
                     </div>
                     <h2 className="mt-1 text-base font-bold text-on-surface">
-                        Hands-Free Clinical Audio Revision
+                        {isAllied && !isPa ? "Hands-Free Allied Health Audio Revision" : "Hands-Free Clinical Audio Revision"}
                     </h2>
                     <p className="text-sm text-gray-600">
-                        Listen to high-yield NMC clinical pearls with earphones while walking to the ward or hostel.
+                        {isPa ? "Listen to high-yield MDC Physician Assistant clinical pearls with earphones while revising on campus." : isAllied ? "Listen to high-yield AHPC discipline pearls with earphones while commuting or revising on campus." : "Listen to high-yield NMC clinical pearls with earphones while walking to the ward or hostel."}
                     </p>
                 </div>
 

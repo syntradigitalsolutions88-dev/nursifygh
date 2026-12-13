@@ -317,13 +317,17 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
             "===TITLE===", "<Concise study pack title>",
             "===TAG===", "<Relevant course tag>",
             "===NOTES===", xrayMode
-                ? (isAllied ? `<Structured study guide (~350 words) with 4 clear ## section headings, crisp - bullet points, PLUS a mandatory final section ## ${councilCode} Examiner Traps & Distractor Analysis listing 4 commonly confused concepts, key formulas or standards, and classic exam distractors from this material>` : "<Structured study guide (~350 words) with 4 clear ## section headings, crisp - bullet points, PLUS a mandatory final section ## N&MC Examiner Traps & Distractor Analysis listing 4 commonly confused clinical values, Ghanaian MoH STG first-line vs. second-line regimens, and classic exam distractors from this material>")
+                ? (councilCode === "MDC"
+                    ? "<Structured study guide (~350 words) with 4 clear ## section headings, crisp - bullet points, PLUS a mandatory final section ## MDC PA Examiner Traps & Distractor Analysis listing 4 key differential diagnoses, Ghana MoH STG first-line vs. second-line options, diagnostic red flags, and classic licentiate distractors from this material>"
+                    : isAllied
+                      ? `<Structured study guide (~350 words) with 4 clear ## section headings, crisp - bullet points, PLUS a mandatory final section ## ${councilCode} Examiner Traps & Distractor Analysis listing 4 commonly confused concepts, key formulas or standards, and classic AHPC CBE distractors from this material>`
+                      : "<Structured study guide (~350 words) with 4 clear ## section headings, crisp - bullet points, PLUS a mandatory final section ## N&MC Examiner Traps & Distractor Analysis listing 4 commonly confused clinical values, Ghanaian MoH STG first-line vs. second-line regimens, and classic exam distractors from this material>")
                 : "<Structured study guide (~300 words) with 4-5 clear ## section headings and crisp - bullet points>",
             "===AUDIO===", "<A natural 80-word spoken revision summary suitable for listening aloud>",
             "===MCQS===",
             `Generate ${batch1Count} distinct ${isAllied ? `${councilCode} ` : "N&MC "}scenario & knowledge MCQs. Use this exact format for all ${batch1Count} questions:`,
             "Q1: <Question stem>", "A) <Option A>", "B) <Option B>", "C) <Option C>", "D) <Option D>",
-            "ANS: <A, B, C, or D>", isAllied ? "RAT: <One-sentence exam rationale>" : "RAT: <One-sentence clinical rationale>",
+            "ANS: <A, B, C, or D>", councilCode === "MDC" ? "RAT: <One-sentence clinical & diagnostic rationale>" : isAllied ? "RAT: <One-sentence AHPC exam rationale>" : "RAT: <One-sentence clinical rationale>",
             pastedNotes.trim() ? `\n--- STUDENT NOTES ---\n${pastedNotes.trim()}` : "",
         ].filter(Boolean).join("\n")
         try {
@@ -346,7 +350,7 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                     "Do NOT repeat any of these questions:", existing,
                     "Output ONLY the questions in this exact format:",
                     `Q${parsed.mcqs.length + 1}: <Question stem>`, "A) <Option A>", "B) <Option B>", "C) <Option C>", "D) <Option D>",
-                    "ANS: <A, B, C, or D>", isAllied ? "RAT: <One-sentence exam rationale>" : "RAT: <One-sentence clinical rationale>",
+                    "ANS: <A, B, C, or D>", councilCode === "MDC" ? "RAT: <One-sentence clinical & diagnostic rationale>" : isAllied ? "RAT: <One-sentence AHPC exam rationale>" : "RAT: <One-sentence clinical rationale>",
                     `\n--- STUDY MATERIAL ---\n${parsed.summary_notes}`,
                     pastedNotes.trim() ? `\n${pastedNotes.trim().slice(0, 4000)}` : "",
                 ].join("\n")
@@ -759,7 +763,7 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                         <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
                             <div className="flex items-center justify-between gap-2">
                                 <span className="text-xs font-extrabold text-slate-800">
-                                    Ward-Walk Spoken Revision Summary
+                                    {isAllied ? "Spoken Audio Revision Summary" : "Ward-Walk Spoken Revision Summary"}
                                 </span>
                                 <button
                                     type="button"
