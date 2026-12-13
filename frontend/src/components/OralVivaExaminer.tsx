@@ -13,7 +13,7 @@ interface VivaTurn {
     score?: number
 }
 
-const VIVA_TOPICS = [
+const NMC_VIVA_TOPICS = [
     "Primary Postpartum Haemorrhage (PPH) & Active Management of 3rd Stage",
     "Severe Pre-Eclampsia & Eclampsia (Magnesium Sulfate Protocol)",
     "Severe Malaria in Children & Ghana STG Antimalarial Dosing",
@@ -23,6 +23,73 @@ const VIVA_TOPICS = [
     "Cold Chain Management & Ghana EPI Immunization Schedule",
     "Post-Operative Shock & Fluid Balance Monitoring",
 ]
+
+const VIVA_TOPICS_BY_PROGRAM: Record<string, string[]> = {
+    HIM: [
+        "Hospital Bed Utilization Indicators (BOR, ALOS & BTO)",
+        "DHIMS2 Data Quality Audit: Completeness, Accuracy & Timeliness",
+        "ICD-10 / ICD-11 Clinical Coding Principles & Error Prevention",
+        "Biostatistics: Sampling Methods, Variance & Hypothesis Testing",
+        "Epidemiology Study Designs & Disease Frequency Measures",
+        "Health Records Confidentiality, LHIMS & Ghana Data Protection",
+        "AHPC Act 857 Part One Ethics & Professional Registration",
+    ],
+    DCE: [
+        "IDSR Outbreak Investigation Steps & Epidemic Curve Interpretation",
+        "Disease Surveillance, Case Definitions & Attack Rate Calculation",
+        "Cold Chain Management & Ghana EPI Immunization Logistics",
+        "Cholera, Meningitis & Yellow Fever Field Control Measures",
+        "Contact Tracing, Isolation & Community Risk Communication",
+        "AHPC Act 857 Part One Ethics & Surveillance Data Integrity",
+    ],
+    HP: [
+        "PRECEDE-PROCEED Planning Model for Community Interventions",
+        "Health Belief Model & Social Behaviour Change Communication (SBCC)",
+        "Social Determinants of Health & Health Equity in Ghana",
+        "Community Mobilization, Advocacy & Stakeholder Engagement",
+        "Monitoring & Evaluation Indicators for Health Promotion Campaigns",
+        "Risk Communication During Public Health Emergencies",
+    ],
+    NUT: [
+        "Anthropometric Screening: MUAC, WHZ, HAZ & Bilateral Pitting Oedema",
+        "CMAM Protocol: Management of Severe Acute Malnutrition (SAM/MAM)",
+        "Infant & Young Child Feeding (IYCF) Counselling Standards",
+        "Micronutrient Deficiencies: Iron, Vitamin A, Iodine & Zinc",
+        "Dietary Assessment Methods & Household Food Security Analysis",
+        "Nutrition Surveillance & Maternal-Child Nutrition Interventions",
+    ],
+    MLS: [
+        "Pre-Analytical Specimen Integrity & Error Prevention",
+        "Internal Quality Control, Levey-Jennings Charts & Westgard Rules",
+        "Haematology: Full Blood Count & Anaemia Differential Interpretation",
+        "Malaria Microscopy, RDT Sensitivity & Parasitology Reporting",
+        "Clinical Chemistry Reference Ranges & Critical Value Escalation",
+        "Blood Banking: ABO/Rh Crossmatching & Transfusion Safety",
+        "Biosafety Levels, Spill Management & ISO 15189 Standards",
+    ],
+    CMH: [
+        "Ghana Mental Health Act 2012 (Act 846): Rights & Consent Safeguards",
+        "Mental Status Examination (MSE) & Structured Clinical Interview",
+        "mhGAP Intervention Guide: Depression, Psychosis & Epilepsy",
+        "Suicide Risk Screening, Safety Planning & Crisis Referral",
+        "Substance Use Disorders & Community Psychosocial Rehabilitation",
+        "Stigma Reduction, Confidentiality & AHPC Ethical Practice",
+    ],
+    PA: [
+        "Acute Sepsis Recognition, Workup & Ghana STG Management",
+        "Diabetic Ketoacidosis (DKA): Assessment, Fluids & Electrolyte Priorities",
+        "Severe Malaria vs. Bacterial Meningitis Differential Diagnosis",
+        "Acute Chest Pain: History, Red Flags & Urgent Investigations",
+        "Severe Pre-Eclampsia & Eclampsia Clerking & Referral Criteria",
+        "Paediatric Dehydration Assessment & GHS STG Rehydration Plan",
+        "MDC Ghana Licentiate Ethics, Clinical Reasoning & Documentation",
+    ],
+}
+
+function getVivaTopicsForProgram(prog?: string | null): string[] {
+    const code = String(prog || "").trim().toUpperCase()
+    return VIVA_TOPICS_BY_PROGRAM[code] || NMC_VIVA_TOPICS
+}
 
 function cleanForSpeech(md: string): string {
     return md
@@ -82,7 +149,11 @@ export default function OralVivaExaminer() {
         }
     }, [searchParams, location.hash])
     const [program, setProgram] = useState<string>(user?.program || "GENERAL")
-    const [topic, setTopic] = useState<string>(VIVA_TOPICS[0])
+    const vivaTopics = getVivaTopicsForProgram(program)
+    const [topic, setTopic] = useState<string>(() => vivaTopics[0])
+    useEffect(() => {
+        setTopic((prev) => (vivaTopics.includes(prev) ? prev : vivaTopics[0]))
+    }, [program])
     const [customTopic, setCustomTopic] = useState<string>("")
     const [turns, setTurns] = useState<VivaTurn[]>([])
     const [answer, setAnswer] = useState<string>("")
@@ -365,7 +436,7 @@ export default function OralVivaExaminer() {
                         AI Oral Viva Examiner Simulator (Two-Way Voice &amp; Rubric)
                     </h2>
                     <p className="text-xs text-slate-300 mt-0.5">
-                        Listen to the N&amp;MC Chief Examiner speak each question and answer with your microphone or keyboard.
+                        {getRegulatoryCouncilCode(program) === "AHPC" ? "Listen to the AHPC Ghana Examiner speak each question and answer with your microphone or keyboard." : getRegulatoryCouncilCode(program) === "MDC" ? "Listen to the MDC Ghana Physician Assistant Examiner speak each question and answer with your microphone or keyboard." : "Listen to the N&MC Chief Examiner speak each question and answer with your microphone or keyboard."}
                     </p>
                 </div>
                 <button
@@ -445,7 +516,7 @@ export default function OralVivaExaminer() {
                                 onChange={(e) => setTopic(e.target.value)}
                                 className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-900"
                             >
-                                {VIVA_TOPICS.map((t) => (
+                                {vivaTopics.map((t) => (
                                     <option key={t} value={t}>
                                         {t}
                                     </option>

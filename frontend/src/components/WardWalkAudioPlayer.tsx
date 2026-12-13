@@ -111,7 +111,6 @@ export default function WardWalkAudioPlayer() {
     useEffect(() => {
         setTracks(defaultTracks)
         setActiveIndex(0)
-        if (isAllied) return
         api.get("/academics/study-suite-sync/")
             .then((res) => {
                 const remote = res.data?.audio_pearls

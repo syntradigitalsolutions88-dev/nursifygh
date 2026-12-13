@@ -1301,11 +1301,27 @@ class StudySuiteSyncView(APIView):
         from .models import NmcBlitzAttempt, TheoryPracticalControlConfig, WardAudioPearl
 
         cfg = TheoryPracticalControlConfig.get_solo()
-        pearls = list(
+        raw_pearls = list(
             WardAudioPearl.objects.filter(is_active=True)
             .order_by("sort_order", "-created_at")
             .values("id", "category", "title", "script", "program")
         )
+        pearls = raw_pearls
+        if getattr(request, "user", None) and request.user.is_authenticated and not (
+            request.user.is_staff or request.user.is_superuser
+        ):
+            u_prof = resolve_program_profile(user=request.user)
+            u_prog = u_prof["program_code"].upper()
+            u_short = u_prof["short_code"].upper()
+            u_council = u_prof["council_key"].upper()
+            if u_council in ("AHPC", "MDC"):
+                allowed_tags = {u_prog, u_short, u_council, "ALL_HEALTH"}
+            else:
+                allowed_tags = {u_prog, u_short, "NMC", "N&MC", "ALL", ""}
+            pearls = [
+                p for p in raw_pearls
+                if str(p.get("program") or "").strip().upper() in allowed_tags
+            ]
         college_rows = list(
             NmcBlitzAttempt.objects.values("college_name", "region")
             .annotate(
