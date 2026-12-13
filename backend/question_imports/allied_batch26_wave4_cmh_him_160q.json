@@ -1,0 +1,4194 @@
+{
+  "CMH-112": [
+    {
+      "text": "Which colonial-era statute marked the FIRST formal mental health legislation enacted in the Gold Coast (now Ghana)?",
+      "rationale": "The 1888 Lunatic Asylum Ordinance empowered authorities to confine persons suspected of mental illness in an abandoned prison/courthouse in Accra before purpose-built facilities existed.",
+      "choices": [
+        {
+          "text": "Mental Health Decree, 1972 (NRCD 30)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lunatic Asylum Ordinance of 1888",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Public Health Act, 2012 (Act 851)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mental Health Act, 2012 (Act 846)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In which year was the purpose-built Accra Psychiatric Hospital (originally the Lunatic Asylum) officially commissioned?",
+      "rationale": "Overcrowding in the initial improvised Accra holding space led to the commissioning of Accra Psychiatric Hospital in 1906.",
+      "choices": [
+        {
+          "text": "1888",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1957",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1975",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1906",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which two additional public psychiatric hospitals were opened in Ghana in 1965 and 1975 respectively?",
+      "rationale": "Ankaful Psychiatric Hospital (Central Region) opened in 1965, followed by Pantang Hospital in 1975 to decongest Accra Psychiatric Hospital.",
+      "choices": [
+        {
+          "text": "Ankaful (1965) and Pantang (1975)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tamale (1965) and Ho (1975)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Berekum (1965) and Sunyani (1975)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cape Coast (1965) and Bolgatanga (1975)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What was a major limitation of Ghana's Mental Health Decree of 1972 (NRCD 30) that prompted legislative reform?",
+      "rationale": "NRCD 30 remained institution-focused with weak human-rights safeguards and was never fully implemented before Act 846 replaced it.",
+      "choices": [
+        {
+          "text": "It banned all community nursing nationwide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It established too many regional review tribunals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It was institution-focused, lacked strong rights protections, and was never fully implemented",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It privatized all three public psychiatric hospitals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which landmark Act replaced NRCD 30 to establish the Mental Health Authority, shift care toward communities, and protect human rights?",
+      "rationale": "Parliament enacted the Mental Health Act, 2012 (Act 846) to modernize governance, create oversight bodies, and align Ghana with international human-rights standards.",
+      "choices": [
+        {
+          "text": "Persons with Disability Act, 2006 (Act 715)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mental Health Act, 2012 (Act 846)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "National Health Insurance Act, 2012 (Act 852)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Health Professions Regulatory Bodies Act, 2013 (Act 857)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which subsidiary legislation commenced in July 2019 to operationalize procedures under Ghana's Mental Health Act, 2012 (Act 846)?",
+      "rationale": "The Mental Health Regulations, 2019 (L.I. 2385) detail day-to-day procedures covering admissions, seclusion/restraint, private and unorthodox facilities, and community care.",
+      "choices": [
+        {
+          "text": "Mental Health Regulations, 2019 (L.I. 2385)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Companies Regulations, 2023 (L.I. 2473)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Criminal Procedure Code Amendment, 2015",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Road Traffic Regulations, 2012 (L.I. 2180)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Act 846, which independent body inspects mental health facilities—including unorthodox prayer camps—to monitor conditions and investigate complaints?",
+      "rationale": "Visiting Committees (Part 4 of Act 846) are empowered to inspect mental health facilities, hear patient complaints, and submit oversight reports.",
+      "choices": [
+        {
+          "text": "District Market Management Committee",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital Procurement Tender Board",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pharmacy Council Licensing Desk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Visiting Committees",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do historians of psychiatry in Ghana emphasize engaging traditional and faith-based healers constructively?",
+      "rationale": "Many families consult prayer camps and traditional healers first; collaborative training, human-rights oversight, and referral linkages reduce chaining/abuse and speed clinical care.",
+      "choices": [
+        {
+          "text": "Because psychiatric medications are illegal in Ghana",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because public hospitals have zero trained nurses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because many Ghanaians seek them first, making rights-based oversight and referral partnerships vital",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Because Act 846 forbids orthodox psychiatric wards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core shift defines Ghana's revised Mental Health Policy (2019–2030) compared with colonial asylum models?",
+      "rationale": "The 2019–2030 policy prioritizes expanding accessible community mental health services and downsizing reliance on large centralized psychiatric hospitals.",
+      "choices": [
+        {
+          "text": "Expanding community mental health care while downsizing large institutional hospitals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Closing all district psychiatric units permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confining patients indefinitely inside prisons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reinstating the 1888 Lunatic Asylum Ordinance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Part 3 of Act 846, which body specifically reviews involuntary admission orders and applications for discharge?",
+      "rationale": "The Mental Health Review Tribunal independently reviews involuntary detention orders, monitors informed consent issues, and can order discharge when legal criteria cease.",
+      "choices": [
+        {
+          "text": "Traditional Council Court",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mental Health Review Tribunal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Food and Drugs Authority Panel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lands Commission Appeals Desk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-122": [
+    {
+      "text": "What is the central principle of community-based mental health care compared with asylum-centred institutional care?",
+      "rationale": "Delivering care close to homes, families, and primary clinics supports early detection, preserves social ties, lowers stigma, and upholds the least restrictive environment.",
+      "choices": [
+        {
+          "text": "Keeping all patients permanently inside coastal hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricting mental health services strictly to teaching hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Providing accessible, least-restrictive care integrated near families and communities",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Separating patients from every family member during recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which WHO framework trains non-specialist primary healthcare doctors, physician assistants, and nurses to identify and manage priority mental, neurological, and substance-use conditions?",
+      "rationale": "WHO's mhGAP (Mental Health Gap Action Programme) Intervention Guide equips primary-level staff to narrow the treatment gap safely.",
+      "choices": [
+        {
+          "text": "WHO mhGAP (Mental Health Gap Action Programme)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "ICD-10 Surgical Procedure Manual",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CLSI Phlebotomy Standard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ottawa Hospital Billing Code",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Part 2 of Ghana's Mental Health Act, 2012 (Act 846), which decentralized officer coordinates mental health activities at the district level?",
+      "rationale": "Section 23 establishes the District Mental Health Co-ordinator alongside the District Mental Health Sub-Committee (Sections 21–22) to coordinate local services.",
+      "choices": [
+        {
+          "text": "Chief Justice of Ghana",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital Laboratory Director",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Regional Passport Officer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "District Mental Health Co-ordinator",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do Community Mental Health Officers (CMHOs) conduct scheduled home visits for clients with severe mental illness?",
+      "rationale": "Home visits let staff assess real living conditions, monitor medication side effects, detect early relapse signs, coach caregivers, and reinforce dignity.",
+      "choices": [
+        {
+          "text": "To enforce criminal arrest warrants alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To assess home safety, support adherence, spot early relapse, and educate families",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To replace hospital pharmacies completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To collect personal property taxes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which term describes the gap between the total number of people needing mental health care and those who actually receive effective evidence-based treatment?",
+      "rationale": "The 'treatment gap' is particularly wide in low- and middle-income countries and drives task-sharing policies such as CMHO deployment and mhGAP.",
+      "choices": [
+        {
+          "text": "Therapeutic window",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnostic specificity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treatment gap",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Incubation interval",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When families in a Ghanaian village keep a relative chained at home out of fear of wandering, what is the FIRST rights-based community mental health response?",
+      "rationale": "Empathic engagement, education about treatable illness, safe medical stabilization, and connecting the family with local oversight/social welfare protect dignity without simply shaming caregivers.",
+      "choices": [
+        {
+          "text": "Ignore the household completely to avoid conflict",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Take photos of the chained person and post online",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Add tighter chains until the next outreach month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Engage respectfully, offer clinical care/support, and mobilize protective rights-based oversight",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which prevention tier is demonstrated when a CMHO teaches school teachers and churches to recognize early stress, bullying, and depressive signs?",
+      "rationale": "Building awareness and early identification before severe impairment develops reflects primary/secondary community prevention and mental health promotion.",
+      "choices": [
+        {
+          "text": "Early prevention and community mental health promotion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Involuntary custodial detention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tertiary institutional confinement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post-mortem audit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Part 7 of Act 846, which core human right protects a mental health client's clinical records from unauthorized disclosure to curious neighbours?",
+      "rationale": "Section 60 guarantees confidentiality of mental health records and personal health information, fostering trust and willingness to seek care.",
+      "choices": [
+        {
+          "text": "Mandatory public announcement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Right to confidentiality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Right to forced medication",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Right to permanent seclusion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which community-level social determinant most strongly increases vulnerability to depression, anxiety, and substance misuse?",
+      "rationale": "Poverty, unemployment, domestic violence, bereavement, and chronic social exclusion powerfully drive population mental distress.",
+      "choices": [
+        {
+          "text": "Adequate sleep and safe housing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strong supportive family networks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic poverty, unemployment, violence, and social isolation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Regular physical exercise",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the main advantage of integrating outpatient mental health clinics directly inside general district hospitals rather than stand-alone 'asylums'?",
+      "rationale": "Co-locating mental health inside general OPD reduces stigma, simplifies treatment of co-morbid physical illness (e.g., HIV, hypertension), and improves accessibility.",
+      "choices": [
+        {
+          "text": "It eliminates the need for psychiatric training",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It prevents families from visiting patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces emergency referrals altogether",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It reduces stigma, expands access, and links mental with physical health care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-213": [
+    {
+      "text": "Which neurotransmitter receptor blockade primarily explains both the antipsychotic effect and extrapyramidal side effects (EPS) of first-generation antipsychotics like haloperidol?",
+      "rationale": "Dopamine D2 antagonism in the mesolimbic pathway calms positive psychotic symptoms, while blockade in the nigrostriatal pathway triggers EPS.",
+      "choices": [
+        {
+          "text": "Histamine H1 agonism",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GABA-A blockade",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Beta-1 adrenergic stimulation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dopamine D2 receptor blockade",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient started on intramuscular haloperidol yesterday suddenly develops sustained painful neck twisting (torticollis) and upward eye deviation. What is this reaction and first-line acute treatment?",
+      "rationale": "Acute dystonia occurs early after potent D2 blockade and resolves rapidly with anticholinergic therapy (e.g., biperiden, benztropine, or trihexyphenidyl/promethazine).",
+      "choices": [
+        {
+          "text": "Tardive dyskinesia — double the haloperidol dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute dystonia — administer an anticholinergic agent urgently",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lithium toxicity — give oral salt tablets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal recovery — reassure without treating",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which life-threatening antipsychotic emergency presents with high fever, severe 'lead-pipe' muscle rigidity, autonomic instability, altered consciousness, and markedly elevated creatine kinase (CK)?",
+      "rationale": "Neuroleptic Malignant Syndrome (NMS) requires immediate cessation of the antipsychotic, aggressive cooling/hydration, and urgent hospital referral.",
+      "choices": [
+        {
+          "text": "Akathisia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple insomnia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neuroleptic Malignant Syndrome (NMS)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mild dry mouth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When monitoring a client stabilized on olanzapine or risperidone (second-generation/atypical antipsychotics), which metabolic parameters must be tracked routinely?",
+      "rationale": "Atypical antipsychotics—especially olanzapine and clozapine—carry substantial risk of weight gain, dyslipidaemia, and new-onset diabetes.",
+      "choices": [
+        {
+          "text": "Weight/BMI, waist circumference, blood pressure, fasting glucose, and lipids",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Daily urine ketones exclusively",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monthly sputum AFB microscopy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audiometry every 2 weeks only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the typical effective maintenance serum level range for lithium carbonate in bipolar disorder, and why is close monitoring mandatory?",
+      "rationale": "Lithium has a narrow therapeutic index (roughly 0.6–1.2 mEq/L acute / 0.6–0.8 mEq/L maintenance); dehydration, NSAIDs, or renal impairment can rapidly push levels into fatal toxicity.",
+      "choices": [
+        {
+          "text": "5.0–10.0 mEq/L because lithium has a wide safety margin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lithium is excreted entirely in sweat with no monitoring needed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.01–0.05 mEq/L measured only once per decade",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Roughly 0.6–1.2 mEq/L (narrow window requiring renal, thyroid, and level checks)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a Community Mental Health Officer counsel a patient starting fluoxetine (SSRI) about expected onset of full antidepressant benefit?",
+      "rationale": "SSRIs raise synaptic serotonin quickly yet clinical mood improvement typically takes 2 to 6 weeks, so early follow-up prevents premature discontinuation.",
+      "choices": [
+        {
+          "text": "Full mood relief occurs within 20 minutes of dose one",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stop taking it after 3 days if sadness persists",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Improvement typically builds over 2 to 6 weeks; continue daily and attend review",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skip doses whenever feeling cheerful",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are benzodiazepines (e.g., diazepam) generally restricted to SHORT-term use (2–4 weeks max) for acute anxiety or insomnia?",
+      "rationale": "Prolonged benzodiazepine use rapidly induces tolerance, physiological dependence, cognitive/fall risk, and potentially dangerous withdrawal seizures if halted abruptly.",
+      "choices": [
+        {
+          "text": "They permanently cure chronic anxiety after 6 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prolonged use causes tolerance, dependence, sedation/falls, and withdrawal risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They cause severe hair loss after one pill",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They neutralize all vaccines immediately",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which rare, potentially fatal haematologic adverse effect requires strict baseline and periodic full blood count (ANC) monitoring in patients taking clozapine?",
+      "rationale": "Clozapine can induce severe neutropenia/agranulocytosis, leaving patients vulnerable to lethal infection; fever or sore throat warrants urgent WBC/ANC check.",
+      "choices": [
+        {
+          "text": "Agranulocytosis (severe drop in neutrophils)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Iron overload haemochromatosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated eosinophilia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Polycythaemia vera",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is sodium valproate generally avoided in women and girls of childbearing potential whenever safe alternatives exist?",
+      "rationale": "Valproate carries high teratogenic risk (neural tube defects) and significant risk of neurodevelopmental impairment in exposed fetuses.",
+      "choices": [
+        {
+          "text": "It blocks oral hydration completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It permanently reverses contraception within 1 hour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It causes severe jaundice only in adult men",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It carries high risks of fetal neural tube defects and neurodevelopmental harm",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the main clinical advantage of Long-Acting Injectable (depot) antipsychotics for patients struggling with frequent oral pill non-adherence?",
+      "rationale": "Periodic injections (e.g., every 2–4 weeks) reduce daily pill burden, alert the team immediately to missed appointments, and cut relapse/rehospitalization rates.",
+      "choices": [
+        {
+          "text": "They eliminate the need to ever monitor side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They maintain steady medication coverage and let teams spot missed doses immediately",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They guarantee complete absence of EPS",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They can be self-injected over the counter without prescription",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-214": [
+    {
+      "text": "Which clinical feature BEST distinguishes acute DELIRIUM (medical emergency) from chronic progressive DEMENTIA?",
+      "rationale": "Delirium presents with acute onset (hours to days), fluctuating course, and markedly impaired attention/consciousness driven by underlying physical illness or toxins.",
+      "choices": [
+        {
+          "text": "Acute onset with fluctuating course and impaired attention",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Slow 5-year memory decline with preserved alertness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal sleep-wake cycle throughout",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete absence of medical triggers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient with newly discovered weight loss, heat intolerance, fine hand tremor, palpitations, and severe anxiety/irritability should be screened for which endocrine condition?",
+      "rationale": "Hyperthyroidism mimics generalized anxiety, panic disorder, or mania and resolves largely once thyroid hormone levels normalize.",
+      "choices": [
+        {
+          "text": "Primary hypothyroidism",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Addison's disease",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hyperthyroidism",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Diabetes insipidus",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A diabetic patient on insulin becomes abruptly diaphoretic, agitated, tremulous, and confused. What immediate bedside test MUST precede any psychiatric label?",
+      "rationale": "Acute hypoglycaemia frequently mimics panic, aggression, or acute psychosis and can cause permanent brain injury if rapid capillary glucose check and correction are delayed.",
+      "choices": [
+        {
+          "text": "Full personality inventory questionnaire",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capillary random blood glucose check",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Head-to-toe skin allergy patch test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Waist-to-hip ratio",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which persistent endocrine deficiency classically mimics primary depressive disorder with fatigue, low mood, psychomotor slowing, constipation, cold intolerance, and weight gain?",
+      "rationale": "Hypothyroidism slows systemic metabolism and commonly produces depressive symptoms requiring TSH/free T4 screening before assuming pure primary depression.",
+      "choices": [
+        {
+          "text": "Pheochromocytoma",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary hyperparathyroidism",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cushing's suppression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypothyroidism",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Ghana, a previously healthy 24-year-old arrives suddenly confused, febrile, and speaking incoherently with visual hallucinations after 3 days of untreated fever. Which infectious cause MUST be ruled out urgently?",
+      "rationale": "Cerebral malaria, acute meningitis, and sepsis frequently trigger acute organic psychosis/delirium; immediate malaria RDT/blood film and septic workup save lives.",
+      "choices": [
+        {
+          "text": "Cerebral malaria / acute CNS infection (e.g., meningitis)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Longstanding antisocial personality disorder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic uncomplicated myopia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple seasonal allergic rhinitis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which psychiatric syndrome frequently develops after initiating high-dose systemic corticosteroids (such as prednisolone or dexamethasone) for lupus or severe asthma?",
+      "rationale": "Systemic corticosteroids commonly precipitate insomnia, irritability, emotional lability, acute mania, or steroid-induced psychosis—requiring medical dose review.",
+      "choices": [
+        {
+          "text": "Pure vascular dementia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mood lability, mania, or acute psychosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lifelong autism spectrum disorder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic opioid withdrawal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient with decompensated liver cirrhosis presents with reversed sleep-wake cycle, flapping hand tremor (asterixis), confusion, and inappropriate behaviour. Which condition is most likely?",
+      "rationale": "Hepatic encephalopathy results from impaired hepatic clearance of neurotoxins (notably ammonia) causing acute fluctuating neuropsychiatric decline.",
+      "choices": [
+        {
+          "text": "Obsessive-compulsive disorder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple bereavement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatic encephalopathy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Panic disorder",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do people living with advanced untreated HIV require screening for HIV-Associated Neurocognitive Disorder (HAND) and opportunistic CNS infections?",
+      "rationale": "Direct HIV neurotoxicity alongside cryptococcal meningitis, toxoplasmosis, or TB meningitis can cause slowing, apathy, mood shifts, or psychosis requiring urgent medical care.",
+      "choices": [
+        {
+          "text": "Because ART is contraindicated in cognitive slowing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because depression never co-occurs with HIV",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because HIV never enters the central nervous system",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because HIV and opportunistic CNS infections directly drive cognitive and psychiatric changes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which nutritional deficiency causes both megaloblastic anaemia and neuropsychiatric symptoms including paresthesias, memory impairment, depression, or psychosis?",
+      "rationale": "Vitamin B12 deficiency impairs myelin synthesis and neurotransmitter metabolism; delayed replacement risks irreversible neurological damage.",
+      "choices": [
+        {
+          "text": "Vitamin B12 deficiency",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin K excess",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild sodium excess",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin D toxicity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which red-flag clinical clue strongly suggests a FIRST episode of psychosis may have an underlying physical/organic cause rather than primary schizophrenia?",
+      "rationale": "Late age at onset (>40 years), acute onset over hours/days, abnormal vitals/fever, fluctuating consciousness, or prominent visual/tactile hallucinations demand medical exclusion.",
+      "choices": [
+        {
+          "text": "Gradual onset at age 19 with intact orientation and normal vitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strong family history of schizophrenia with normal labs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute onset with fever, disorientation, abnormal vitals, or prominent visual hallucinations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear auditory commentary lasting 2 years in an afebrile young adult",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-222": [
+    {
+      "text": "In Gerard Egan's SOLER model of non-verbal attending skills, what do the five letters stand for?",
+      "rationale": "SOLER guides physically attentive, respectful posture: Sit squarely, Open posture, Lean slightly forward, Eye contact (culturally adapted), and Relax.",
+      "choices": [
+        {
+          "text": "Stand, Order, Lecture, Evaluate, Repeat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Silence, Opinion, Logic, Emotion, Rules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sit squarely, Open posture, Lean in, Eye contact, Relax",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Smile, Observe, Limit, Exit, Record",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does EMPATHY differ fundamentally from SYMPATHY in clinical counselling?",
+      "rationale": "Empathy enters the client's frame of reference to understand feelings while maintaining grounded boundaries, whereas sympathy conveys pity or merges emotionally.",
+      "choices": [
+        {
+          "text": "Empathy means crying louder than the client",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sympathy is required for all clinical intake",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Empathy involves giving immediate cash advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Empathy understands the client's inner perspective without pity or losing boundaries",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which question encourages a distressed client to elaborate openly in their own words?",
+      "rationale": "Open-ended questions ('How...', 'What...', 'Tell me about...') invite narrative depth rather than cutting off conversation with yes/no answers.",
+      "choices": [
+        {
+          "text": "What has felt hardest for you since you lost your job?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Did you sleep well last night?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Are you still sad today?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Have you spoken to your uncle yet?",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Carl Rogers' Person-Centred Counselling, what does 'Unconditional Positive Regard' mean?",
+      "rationale": "Accepting and valuing the client as a worthy human being without judgment—even while disagreeing with harmful behaviours—builds psychological safety.",
+      "choices": [
+        {
+          "text": "Approving of illegal violence or self-harm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Valuing the client's dignity non-judgmentally without conditional approval",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Praising every statement falsely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Becoming the client's closest romantic partner",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When is a counsellor ethically and legally required to BREAK client confidentiality despite promising privacy?",
+      "rationale": "Confidentiality has well-defined safety exceptions: imminent risk of suicide, credible threat of serious harm to others, or suspected child/vulnerable-adult abuse.",
+      "choices": [
+        {
+          "text": "Whenever a curious cousin asks how the session went",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "When the client speaks slowly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To share amusing stories with colleagues at lunch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "When there is imminent risk of harm to self, serious harm to others, or abuse",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A client says, 'Everyone ignores me at home, and honestly I feel invisible.' Which response exemplifies accurate REFLECTION OF FEELING?",
+      "rationale": "Reflection of feeling names the core underlying emotion tentatively and accurately without rushing immediately into lecturing or minimizing.",
+      "choices": [
+        {
+          "text": "It sounds like you're feeling deeply lonely and unseen by the people closest to you.",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stop being dramatic; at least you have a roof.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "You should yell louder at dinner tonight.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Everyone feels ignored sometimes, so forget it.",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do skilled helpers generally avoid premature advice-giving ('If I were you, I would just leave him')?",
+      "rationale": "Instant advice imposes the helper's values, undermines client autonomy and problem-solving ownership, and leaves the client dependent or defensive.",
+      "choices": [
+        {
+          "text": "Clients legally sue for every friendly suggestion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Advice speeds up emotional insight automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It overrides client autonomy and rarely fits the client's real values or constraints",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Counsellors are banned from speaking during sessions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of SUMMARIZING near the close of a 40-minute counselling session?",
+      "rationale": "Summarizing pulls key themes, emotional shifts, and agreed next steps together, confirming shared accuracy and giving the session clear closure.",
+      "choices": [
+        {
+          "text": "To introduce three completely new traumas in the last minute",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To tie core themes together, verify accuracy, and confirm next steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To avoid booking any future appointment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To read diagnostic textbooks aloud",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When counselling a Ghanaian elder who feels direct prolonged staring is disrespectful, how should a culturally competent helper adapt SOLER?",
+      "rationale": "Core attending principles remain universal, yet specific non-verbal behaviours like eye contact must flex respectfully to cultural, age, and gender norms.",
+      "choices": [
+        {
+          "text": "Stare intently without blinking to prove confidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refuse to counsel older clients entirely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Document non-cooperation as paranoia immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Soften direct eye contact respectfully while maintaining warm, attentive posture",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should counsellors maintain firm professional boundaries and avoid dual relationships (e.g., borrowing money from a client)?",
+      "rationale": "Dual relationships blur objectivity, introduce power imbalances and exploitation risks, and damage the safety of the therapeutic alliance.",
+      "choices": [
+        {
+          "text": "Dual relationships compromise objectivity, trust, and risk client exploitation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clients always charge excessive interest rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boundaries prevent clients from ever speaking honestly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Professional ethics apply solely to surgeons",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-223": [
+    {
+      "text": "Which THREE core symptom domains characterize Attention-Deficit/Hyperactivity Disorder (ADHD) appearing before age 12 across multiple settings?",
+      "rationale": "ADHD involves developmentally inappropriate, persistent inattention, hyperactivity, and impulsivity causing functional impairment at both home and school.",
+      "choices": [
+        {
+          "text": "Delusions, hallucinations, and catatonia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inattention, hyperactivity, and impulsivity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Memory loss, tremor, and shuffling gait",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Panic attacks, skin picking, and amnesia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which early developmental sign in an 18-month-old toddler strongly warrants screening for Autism Spectrum Disorder (ASD)?",
+      "rationale": "Absent response to name, limited eye contact/joint attention, absent pointing, and loss or delay of social babbling/words are core early ASD red flags.",
+      "choices": [
+        {
+          "text": "Reduced eye contact, lack of response to name, and absent pointing/joint attention",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Running joyfully toward parents when called",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Crying briefly when tired before naps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preferring mashed yam over rice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does major depressive disorder in adolescents frequently present DIFFERENTLY from classic adult melancholia?",
+      "rationale": "Young people often display prominent chronic irritability, anger outbursts, school grade drops, social withdrawal, or somatic complaints rather than solely tearful sadness.",
+      "choices": [
+        {
+          "text": "Exclusively cheerful perfectionism",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Purely late-night visual hallucinations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Persistent irritability, anger, falling school grades, or unexplained somatic complaints",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Heightened interest in every favourite hobby",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What key feature separates Conduct Disorder (CD) from Oppositional Defiant Disorder (ODD)?",
+      "rationale": "ODD involves argumentative/defiant moods toward authority, whereas CD escalates to severe violation of others' basic rights and societal rules (aggression, cruelty, theft, destruction).",
+      "choices": [
+        {
+          "text": "ODD occurs strictly after age 25",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CD causes zero academic or legal consequences",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ODD requires hospital admission forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CD involves serious violations of others' rights/laws (aggression, theft, cruelty)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 9-year-old boy complains of severe stomachaches every Monday morning before school and clings fearfully to his mother, yet feels totally fine on Saturdays. What should the clinician suspect FIRST?",
+      "rationale": "Somatic complaints tied predictably to school mornings frequently mask separation anxiety, bullying, or learning distress once organic GI illness is ruled out.",
+      "choices": [
+        {
+          "text": "Adult-onset schizophrenia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "School-related anxiety / separation anxiety or bullying (after ruling out physical causes)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dementia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bipolar I manic episode",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 15-year-old discloses during a confidential visit that she is experiencing physical sexual abuse by an adult at home. What is the clinician's legal and ethical obligation?",
+      "rationale": "Child safeguarding overrides secrecy promises: explain transparently why safety requires disclosure, involve social welfare/DOVVSU protection pathways, and protect the teen from retaliation.",
+      "choices": [
+        {
+          "text": "Keep absolute silence forever to satisfy the abuser",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask the teen to confront the abuser alone tonight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Follow mandatory safeguarding protocols transparently with Social Welfare/child-protection services",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Broadcast the accusation on local radio",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do clinicians obtain collateral history from BOTH parents AND school teachers (with consent) when assessing a child's behaviour?",
+      "rationale": "Behaviour differs sharply across settings; multi-informant input distinguishes cross-setting neurodevelopmental disorders (like ADHD) from purely home- or school-specific stress.",
+      "choices": [
+        {
+          "text": "To verify whether impairment occurs consistently across settings and spot hidden stressors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To expose the child's private diary to classmates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because children are forbidden from answering questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To double outpatient registration fees",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is generally the FIRST-line management approach for mild-to-moderate childhood anxiety or early ADHD prior to or alongside medication?",
+      "rationale": "Parent management training, school accommodations, and age-appropriate CBT/psychosocial interventions build durable coping skills safely with minimal adverse effects.",
+      "choices": [
+        {
+          "text": "Long-term high-dose benzodiazepines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict corporal punishment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate expulsion from school",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structured psychosocial support (CBT, parent training, and school accommodations)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must adolescents be offered dedicated one-on-one confidential interview time (separate from parents) during routine mental health reviews?",
+      "rationale": "Teens rarely disclose bullying, suicidal thoughts, sexual coercion, or substance use honestly while parents sit beside them; clear confidentiality limits build trust.",
+      "choices": [
+        {
+          "text": "To exclude parents permanently from treatment planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To enable safe, honest disclosure of sensitive issues like self-harm, bullying, or substance use",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To hide severe emergencies from caregivers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To finish appointments in under 2 minutes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which childhood experience dramatically raises lifetime risks of PTSD, depression, substance misuse, and emotional dysregulation unless buffered by supportive relationships?",
+      "rationale": "Adverse Childhood Experiences (ACEs)—abuse, neglect, domestic violence, and household instability—sensitize stress pathways across development.",
+      "choices": [
+        {
+          "text": "Safe predictable bedtime routines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Consistent school attendance with supportive teachers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic Adverse Childhood Experiences (abuse, neglect, domestic violence)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Balanced family meals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-224": [
+    {
+      "text": "What does the clinical term 'dual diagnosis' (co-occurring disorders) mean in community mental health practice?",
+      "rationale": "Dual diagnosis denotes the simultaneous presence of a psychiatric disorder (e.g., bipolar, depression, schizophrenia) and a substance use disorder (e.g., alcohol, cannabis, tramadol).",
+      "choices": [
+        {
+          "text": "A co-occurring mental health disorder and a substance use disorder in the same person",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Two clinicians disagreeing about one prescription",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Having both malaria and high blood pressure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Visiting two clinics in the same week",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which service-delivery model produces the BEST outcomes for clients with dual diagnosis?",
+      "rationale": "Integrated treatment—one coordinated team treating both mental illness and substance use together simultaneously—avoids conflicting messages and revolving-door dropouts.",
+      "choices": [
+        {
+          "text": "Refusing mental care until 2 years of unassisted sobriety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sending the client to two uncommunicating facilities in separate towns",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Integrated treatment addressing both conditions concurrently within one team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating substance use only and ignoring suicidal depression",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A heavy daily alcohol user stops drinking abruptly and 48 hours later develops high fever, severe tremor, diaphoresis, agitation, and visual hallucinations (seeing insects). What emergency is this?",
+      "rationale": "Delirium tremens (severe alcohol withdrawal) carries substantial mortality without urgent inpatient care, titrated benzodiazepines, hydration, and thiamine.",
+      "choices": [
+        {
+          "text": "Simple hangover requiring coffee",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pure schizophrenia relapse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Caffeine withdrawal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delirium tremens — life-threatening severe alcohol withdrawal",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why MUST parenteral or oral THIAMINE (Vitamin B1) be administered BEFORE giving intravenous glucose to a malnourished patient in alcohol withdrawal?",
+      "rationale": "Giving glucose without thiamine exhausts remaining B1 stores during carbohydrate metabolism and can precipitate irreversible Wernicke's encephalopathy (ataxia, confusion, ophthalmoplegia).",
+      "choices": [
+        {
+          "text": "To cure liver cirrhosis immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To prevent precipitating Wernicke's encephalopathy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To block alcohol flavour permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To neutralize diazepam sedation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should clinicians wait and reassess psychotic or depressive symptoms after a period of substance detoxification/abstinence before assigning a lifelong primary diagnosis?",
+      "rationale": "Acute intoxication or withdrawal (e.g., cannabis, amphetamines, alcohol) closely mimics primary schizophrenia, mania, or major depression.",
+      "choices": [
+        {
+          "text": "Substance intoxication/withdrawal can mimic primary mental disorders transiently",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lab urine tests permanently remove depression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary mental disorders cannot exist alongside drug use",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Detoxification makes history taking unnecessary",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the 'self-medication hypothesis' suggest about the bidirectional link between mental illness and substance use?",
+      "rationale": "People experiencing untreated trauma, anxiety, insomnia, or distressing hallucinations often turn to alcohol, cannabis, or opioids seeking short-term relief—which subsequently worsens both illnesses.",
+      "choices": [
+        {
+          "text": "Substance use protects against all psychotic relapses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinicians should prescribe street cannabis for insomnia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mental illness vanishes once alcohol intake triples",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individuals sometimes use substances to relieve distressing psychiatric symptoms",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Heavy, frequent use of high-potency cannabis during adolescence is particularly associated with increased risk of which serious psychiatric outcome?",
+      "rationale": "Adolescent high-potency THC exposure markedly elevates risk for acute psychosis, earlier-onset schizophrenia spectrum disorder (especially in vulnerable youth), and impaired cognition.",
+      "choices": [
+        {
+          "text": "Protective immunity against bipolar disorder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Psychotic episodes and increased risk of schizophrenia spectrum disorders",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Enhanced long-term working memory",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete cure of panic disorder",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which brief validated screening tool is widely recommended under WHO mhGAP to flag hazardous or dependent alcohol use in primary care?",
+      "rationale": "AUDIT (Alcohol Use Disorders Identification Test) scores consumption, dependence, and harm across 10 standardized items.",
+      "choices": [
+        {
+          "text": "Glasgow Coma Scale",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Apgar Score",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "AUDIT (Alcohol Use Disorders Identification Test)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "MUAC Tape",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A dual-diagnosis client relapses into tramadol use after stopping his mood stabilizer. What is the BEST therapeutic stance at follow-up?",
+      "rationale": "Viewing relapse as a learning opportunity—re-engaging warmly, reviewing trigger chains, reinforcing medication stability, and updating coping plans—keeps the client in care.",
+      "choices": [
+        {
+          "text": "Respond non-judgmentally, examine triggers, restore stabilization, and adjust the relapse plan",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Discharge the client permanently as 'hopeless'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shame the client publicly before the waiting room",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore the relapse and double caffeine intake",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In dual diagnosis care, why is harm reduction sometimes incorporated while a client is still in precontemplation/contemplation?",
+      "rationale": "Reducing fatal overdose, unsafe injecting/infection, or dangerous driving keeps the client alive and engaged until readiness for full abstinence grows.",
+      "choices": [
+        {
+          "text": "It encourages heavier substance consumption",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates the need for psychiatric follow-up",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It forbids abstinence goals permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It reduces immediate mortality and health harms while sustaining engagement toward recovery",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-314": [
+    {
+      "text": "In Cognitive Behavioural Therapy (CBT), what is 'cognitive restructuring'?",
+      "rationale": "Clients identify distorted automatic thoughts (e.g., catastrophizing, all-or-nothing thinking), evaluate real evidence for and against them, and generate balanced alternatives.",
+      "choices": [
+        {
+          "text": "Electrically shocking negative thoughts away",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Analyzing childhood dreams for 5 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing clients to repeat slogans blindly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identifying, testing, and replacing distorted automatic thoughts with balanced perspectives",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which evidence-based psychotherapy was specifically developed for severe emotional dysregulation, chronic self-harm, and Borderline Personality Disorder (BPD)?",
+      "rationale": "Dialectical Behaviour Therapy (DBT) combines mindfulness, distress tolerance, emotion regulation, and interpersonal effectiveness skills.",
+      "choices": [
+        {
+          "text": "Psychoanalytic dream interpretation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dialectical Behaviour Therapy (DBT)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Flooding hypnosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict aversion conditioning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does Family Psychoeducation strongly reduce relapse rates in households supporting a relative with schizophrenia?",
+      "rationale": "Teaching illness facts, warning signs, and calmer communication lowers high 'Expressed Emotion' (criticism, hostility, emotional over-involvement), sharply cutting psychotic relapses.",
+      "choices": [
+        {
+          "text": "It lowers critical/hostile 'Expressed Emotion' and builds supportive early-relapse care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It teaches families to stop all medications quickly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It blames parents permanently for causing hallucinations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates need for clinic follow-up",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which behavioural technique is considered gold-standard psychotherapy for Obsessive-Compulsive Disorder (OCD)?",
+      "rationale": "Exposure and Response Prevention (ERP) gradually confronts feared triggers while helping the client resist performing neutralizing compulsions until anxiety subsides naturally.",
+      "choices": [
+        {
+          "text": "Free association alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoidance reinforcement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exposure and Response Prevention (ERP)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Long-term benzodiazepine sedation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In depressed clients who have withdrawn from daily routines and pleasures, which targeted intervention systematically schedules small meaningful activities to break inertia?",
+      "rationale": "Behavioural Activation reverses avoidance/low mood by re-introducing structured, rewarding, value-aligned actions even before motivation fully returns.",
+      "choices": [
+        {
+          "text": "Total bed rest until energy returns",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Behavioural Activation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Flooding with phobic images",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sensory deprivation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four core problem areas does Interpersonal Therapy (IPT) focus on directly?",
+      "rationale": "IPT targets grief/loss, role transitions (e.g., becoming a new mother), role disputes (partner/work conflict), and interpersonal deficits/isolation.",
+      "choices": [
+        {
+          "text": "Chromosomes, hormones, diet, and exercise",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Superego, id, dreams, and free association",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phobias, compulsions, tics, and nightmares",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grief, role transitions, role disputes, and interpersonal deficits",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Irvin Yalom's therapeutic factors of group therapy, what does 'universality' capture?",
+      "rationale": "Discovering that peers share similar frightening thoughts, losses, or setbacks dissolves crushing shame and the illusion of being uniquely broken.",
+      "choices": [
+        {
+          "text": "Everyone must take identical medication doses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All groups contain patients from every continent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relieving isolation by realizing others share similar struggles and feelings",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Group rules abolish confidentiality",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Across multiple psychotherapy schools, which single relational factor consistently ranks among the strongest predictors of positive client outcome?",
+      "rationale": "A warm, trusting, collaborative therapeutic alliance—marked by shared goals and empathy—drives engagement and improvement across therapies.",
+      "choices": [
+        {
+          "text": "The strength of the therapeutic alliance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Expensive office wallpaper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Number of textbooks placed on the desk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Length of Latin diagnostic labels",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In trauma-focused care for PTSD, why MUST stabilization and safety/grounding skills precede detailed trauma memory processing?",
+      "rationale": "Diving straight into graphic trauma narratives without grounding tools risks overwhelming dissociation, severe flashbacks, re-traumatization, or treatment dropout.",
+      "choices": [
+        {
+          "text": "To permanently forbid discussing past events",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To make therapy last 10 extra years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To prevent overwhelming dysregulation, flashbacks, and re-traumatization",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Because grounding cures PTSD completely by itself in 1 hour",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A depressed client writes down, 'I failed one mock quiz, so I am completely stupid and will fail out of college.' Which cognitive distortion is this?",
+      "rationale": "Overgeneralization and all-or-nothing (catastrophic) thinking extrapolate a single setback into an absolute, permanent global failure.",
+      "choices": [
+        {
+          "text": "Healthy realistic appraisal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overgeneralization / all-or-nothing catastrophizing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Positive reframing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cognitive flexibility",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-315": [
+    {
+      "text": "What is the biggest practical difference between 'adherence' and traditional 'compliance' in psychiatric medication care?",
+      "rationale": "Compliance implies passive obedience to doctor's orders, whereas adherence emphasizes active, collaborative agreement and shared decision-making between client and clinician.",
+      "choices": [
+        {
+          "text": "Compliance involves injections only; adherence involves tablets only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adherence reflects active partnership and shared decision-making rather than passive obedience",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adherence allows clients to skip prescriptions whenever busy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "There is no conceptual difference",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A client stops taking his antidepressant because it caused distressing sexual dysfunction and daytime drowsiness he felt embarrassed to mention. What action BEST supports adherence?",
+      "rationale": "Inviting honest side-effect disclosure without shame allows dose timing shifts, adjuncts, or switching to a better-tolerated alternative.",
+      "choices": [
+        {
+          "text": "Warn him sternly that stopping is illegal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double the dose so side effects vanish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask empathetically about side effects and collaborate on switching or adjusting the regimen",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stop follow-up appointments altogether",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When transitioning a stabilized inpatient from a regional psychiatric ward back to a rural district hospital, what guarantees safe continuity of care?",
+      "rationale": "A structured discharge summary (diagnosis, current doses, allergies, warning signs, next clinic date) sent directly with a warm handoff to the local CMHO prevents treatment gaps.",
+      "choices": [
+        {
+          "text": "Discharging the patient silently with zero paperwork",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Waiting 6 months before contacting the district unit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving only verbal dosing directions to a taxi driver",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A written discharge/care plan, medication supply, and warm handoff to the district CMHO",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which subtle early warning sign (prodrome) should families watch for as a frequent signal of impending manic or psychotic relapse?",
+      "rationale": "Decreased need for sleep (insomnia without daytime fatigue), rising irritability, social withdrawal, or subtle suspiciousness typically appear days to weeks before full relapse.",
+      "choices": [
+        {
+          "text": "Persistent decreased need for sleep, rising irritability, or sudden social withdrawal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Steady normal sleep and calm appetite",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Consistent attendance at church or work",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Taking pills daily with morning meals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practical memory aid best helps an older client living alone maintain steady daily tablet adherence?",
+      "rationale": "Linking dosing to established daily routines (meals/prayer times), labelled weekly pill organizers, and simple phone/family reminders sharply reduce unintentional missed doses.",
+      "choices": [
+        {
+          "text": "Pouring all different pills loose into one unmarked jar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changing dosing hours randomly every day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A labelled weekly pillbox paired with routine anchors or simple alarm/family reminders",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Memorizing chemical IUPAC names instead of schedules",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A client misses two consecutive monthly outpatient clinic visits. What is the standard community mental health defaulter-tracing approach?",
+      "rationale": "Discreet, respectful outreach (phone call or confidential home visit) uncovers transport costs, stock-outs, side effects, or relapse barriers early without stigmatizing the household.",
+      "choices": [
+        {
+          "text": "Delete the patient's folder immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conduct discreet, supportive outreach (call/home visit) to explore barriers and re-engage care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Announce the missed visit at the market square",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Report the patient immediately for prison",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does simplifying a complex three-times-daily drug regimen to once-daily dosing substantially improve real-world adherence?",
+      "rationale": "Fewer daily dosing events reduce forgetfulness, workplace stigma, and midday schedule disruption.",
+      "choices": [
+        {
+          "text": "Once-daily pills have zero chemical activity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Once-daily dosing eliminates all costs automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patients dislike saving time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lower pill frequency reduces forgetfulness, stigma, and schedule burden",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What belongs inside a collaborative written Relapse Prevention / Crisis Plan created while a client is WELL?",
+      "rationale": "Documenting personal early warning signs, helpful coping tools, trusted contacts, preferred treatments, and nearest emergency facility empowers rapid early action.",
+      "choices": [
+        {
+          "text": "Personal warning signs, coping actions, support contacts, and emergency care steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blank pages signed with no instructions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Passwords to the hospital EHR",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Punishments for experiencing stress",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do frequent psychotropic medicine stock-outs at peripheral health centres affect continuity of care in Ghana?",
+      "rationale": "Unreliable supply forces abrupt interruptions, triggers acute withdrawal or rebound relapse, inflates out-of-pocket expenses, and erodes trust in public clinics.",
+      "choices": [
+        {
+          "text": "They improve adherence permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They cause abrupt gaps, withdrawal/relapse, financial hardship, and lost trust",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They have zero clinical effect on schizophrenia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They reduce hospital readmissions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When questioning a client during review about missed doses, which phrasing yields the MOST honest answer?",
+      "rationale": "Normalizing how common missed pills are removes guilt and encourages accurate reporting rather than defensive denial.",
+      "choices": [
+        {
+          "text": "You took every single pill properly, didn't you?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Why are you so irresponsible with your health?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Many people find daily tablets tricky—roughly how many days this past week were hard to take?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "If you skipped one pill, tell the nurse right now so she can scold you.",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-316": [
+    {
+      "text": "In modern mental health recovery, how does 'personal recovery' differ from narrow 'clinical recovery'?",
+      "rationale": "Clinical recovery tracks symptom elimination, whereas personal recovery means living a hopeful, meaningful, self-directed life within the community even if occasional symptoms persist.",
+      "choices": [
+        {
+          "text": "Personal recovery means hiding inside a house alone forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Personal recovery requires zero contact with friends",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinical recovery ignores symptoms completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Personal recovery centres on living a hopeful, meaningful, autonomous life even with residual symptoms",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which FIVE pillars make up the widely cited CHIME framework of personal mental health recovery?",
+      "rationale": "CHIME encapsulates Connectedness, Hope & optimism, Identity, Meaning in life, and Empowerment.",
+      "choices": [
+        {
+          "text": "Connectedness, Hope, Identity, Meaning, and Empowerment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Compliance, Hospitalization, Isolation, Medication, and Exclusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Control, Hierarchy, Inspection, Monitoring, and Enforcement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counselling, Hypnosis, Imaging, Memory, and Ethics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'internalized (self) stigma'?",
+      "rationale": "Self-stigma occurs when a person absorbs negative societal stereotypes about mental illness, believing themselves 'worthless' or 'dangerous'—triggering shame and withdrawal.",
+      "choices": [
+        {
+          "text": "Refusal of an employer to build a ramp",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absorbing societal stereotypes as personal shame, eroding hope and help-seeking",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Accurate public health literacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Side effects of antihypertensive drugs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Individual Placement and Support (IPS) supported employment boost psychiatric rehabilitation?",
+      "rationale": "IPS prioritizes rapid placement into competitive real-world jobs matching client interests alongside ongoing job coaching—far outperforming indefinite sheltered waiting.",
+      "choices": [
+        {
+          "text": "It bars clients from earning any wages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It delays employment for 10 years until symptoms completely vanish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It pairs rapid placement in competitive jobs matching interests with ongoing individualized support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It assigns every client identically to unpaid sweeping",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What unique value do trained Peer Support Workers (people with lived experience of recovery) add to rehabilitation teams?",
+      "rationale": "Peers embody tangible hope, dissolve power distance, share lived coping wisdom, and bridge hard-to-reach clients toward sustained engagement.",
+      "choices": [
+        {
+          "text": "They prescribe high-dose antipsychotics legally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They replace hospital laboratory diagnostics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They eliminate need for medical records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They model tangible hope, build authentic trust, and share lived recovery strategies",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which daily living skill area belongs inside practical psychiatric rehabilitation for someone discharged after years of institutionalization?",
+      "rationale": "Rebuilding instrumental Activities of Daily Living—cooking, personal hygiene, budgeting, transit use, and social communication—restores real independence.",
+      "choices": [
+        {
+          "text": "Budgeting, cooking, hygiene, transport, and social communication skills",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Memorizing ancient colonial ordinances",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Remaining passively inside a locked room",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying entirely on nurses to brush teeth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes a 'strengths-based' rehabilitation assessment from a purely 'deficit-based' chart?",
+      "rationale": "Alongside symptoms, strengths-based plans catalogue existing talents, hobbies, cultural supports, resilience, and aspirations to drive goal setting.",
+      "choices": [
+        {
+          "text": "It denies diagnoses exist at all",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It lists only historical failures and risks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It identifies personal talents, resilience, supports, and hopes to anchor recovery goals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It stops documenting medication allergies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do long-term family caregivers of relatives with severe mental illness need structured respite and support groups?",
+      "rationale": "Chronic unpaid caregiving causes burnout, depression, and strained finances; supporting carers protects both caregiver wellbeing and client stability.",
+      "choices": [
+        {
+          "text": "To cut families out of care permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To prevent caregiver burnout, isolation, and breakdown of home support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To train relatives to run surgical theatres",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To abolish community outpatient reviews",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'institutionalization syndrome' observed after prolonged stays in custodial psychiatric wards?",
+      "rationale": "Loss of personal decision-making, rigid ward routines, and social isolation breed apathy, passivity, dependence, and fear of independent life outside.",
+      "choices": [
+        {
+          "text": "Enhanced entrepreneurial initiative",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid return to university study",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Temporary allergy to hospital blankets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Loss of autonomy, apathy, and learned dependency from prolonged rigid institutional care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which community-reintegration outcome best shows successful psychosocial rehabilitation under WHO/Act 846 principles?",
+      "rationale": "Active participation in family life, livelihood, friendships, and community decisions reflects real inclusion and citizenship—not merely an empty bed.",
+      "choices": [
+        {
+          "text": "Client participating meaningfully in work, family, and community life with dignity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Client never leaving the psychiatric hospital grounds again",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Client remaining sedated 20 hours per day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Client avoiding every neighbour to prevent gossip",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-325": [
+    {
+      "text": "Which structured handoff tool standardizes urgent interdisciplinary communication across nurses, doctors, and social workers?",
+      "rationale": "SBAR (Situation, Background, Assessment, Recommendation) organizes critical facts tightly so nothing vital is dropped during handoffs or urgent calls.",
+      "choices": [
+        {
+          "text": "SBAR (Situation, Background, Assessment, Recommendation)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "SWOT",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CHIME",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "LQAS",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Ghanaian state agency partners closely with mental health teams to arrange social welfare grants, family tracing, housing support, and child protection?",
+      "rationale": "The Department of Social Welfare (Ministry of Gender, Children and Social Protection) leads statutory child protection, LEAP/indigent support, and social reintegration (also referenced in L.I. 2385).",
+      "choices": [
+        {
+          "text": "Ghana Revenue Authority",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lands Commission",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Driver and Vehicle Licensing Authority",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Department of Social Welfare",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which specialized unit of the Ghana Police Service works alongside health teams when survivors of domestic or sexual violence need legal protection and safe investigation?",
+      "rationale": "DOVVSU (Domestic Violence and Victim Support Unit) handles trauma-informed protection, prosecution, and referrals for abuse and domestic violence cases.",
+      "choices": [
+        {
+          "text": "Motor Traffic Audit Desk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Customs Excise Division",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Domestic Violence and Victim Support Unit (DOVVSU)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "National Communications Authority",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When sharing client details with a partner NGO helping with housing, which privacy rule governs inter-agency disclosure?",
+      "rationale": "Share only the minimum necessary information strictly relevant to the housing goal, with the client's informed consent whenever safety/statute permits.",
+      "choices": [
+        {
+          "text": "Email the entire unredacted psychiatric file to every NGO volunteer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Share only minimum necessary information with informed consent (unless overriding legal safety duty)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Post details on a shared public WhatsApp status",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refuse ever to coordinate care even when the client asks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does designating a single 'lead care coordinator' (key worker) prevent chaotic multi-agency teamwork?",
+      "rationale": "One accountable focal point tracks referrals, eliminates duplicated interviews, resolves conflicting advice, and ensures the client never slips between agencies.",
+      "choices": [
+        {
+          "text": "It assigns one accountable contact to track referrals, unify plans, and prevent gaps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It blocks every other specialist from speaking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It replaces psychiatric diagnosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It increases paperwork intentionally",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Within a multidisciplinary mental health team, which specialist focuses primarily on restoring functional independence in daily tasks, work routines, and purposeful activities?",
+      "rationale": "Occupational therapists (OTs) adapt environments and build hands-on functional skills for everyday living, schooling, and employment.",
+      "choices": [
+        {
+          "text": "Medical laboratory scientist",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Radiographer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Occupational therapist",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Procurement officer",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What characterizes a 'warm handoff' when referring a suicidal teen from a health centre to a district psychologist?",
+      "rationale": "Introducing the receiving provider directly (by phone or in person), sharing core risk facts, and confirming the teen actually reaches the appointment prevents fatal drop-offs.",
+      "choices": [
+        {
+          "text": "Telling the teen to find a random phone number online",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Locking the referral slip inside the desk drawer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sending a letter by post arriving in 3 weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Directly connecting the client to the receiving provider and confirming follow-through",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When two professionals on a team clash sharply over a discharge date, what is the most constructive resolution strategy?",
+      "rationale": "Focusing calmly on shared patient-safety facts, clarifying each role's perspective, and escalating respectfully if needed keeps team dynamics safe and client-centred.",
+      "choices": [
+        {
+          "text": "Argue loudly in front of the anxious patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hold a respectful case conference anchored on patient safety, evidence, and shared goals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stop speaking to each other for the next month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discharge the patient secretly without signing notes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which sector partner is essential when designing school mental health anti-bullying and referral pathways for teenagers?",
+      "rationale": "Ghana Education Service (GES) school counsellors, headteachers, and PTA networks embed early detection and protective norms directly where youth spend most hours.",
+      "choices": [
+        {
+          "text": "Harbour Pilots Association",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bank clearing houses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ghana Education Service (GES) / school leadership and counsellors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Civil Aviation Authority",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines a 'joint case conference' for a vulnerable adult facing homelessness, psychosis, and repeated police encounters?",
+      "rationale": "Bringing client/family (where possible) alongside health, social welfare, housing, and legal teams produces one unified, coordinated safety and recovery plan.",
+      "choices": [
+        {
+          "text": "A structured meeting uniting relevant agencies and the client to agree one unified plan",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A televised debate blaming the patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Four separate unconnected meetings with conflicting orders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An automatic transfer to prison",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-326": [
+    {
+      "text": "Which two core deficits beginning during the developmental period define Intellectual Disability (ID)?",
+      "rationale": "Diagnostic criteria require both significant limitations in intellectual functioning (reasoning, learning) AND deficits in adaptive functioning (conceptual, social, practical daily skills).",
+      "choices": [
+        {
+          "text": "Fever and skin rash after age 20",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Visual loss and hearing loss only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deficits in both intellectual functioning and adaptive daily-life functioning",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated inability to speak French",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An adult with intellectual disability bangs her head repeatedly all night. A clinician assumes 'it is just her disability' without checking for tooth abscess or ear infection. Which error is this?",
+      "rationale": "Diagnostic overshadowing dangerously misattributes treatable physical pain, infection, or mental illness solely to a person's existing disability.",
+      "choices": [
+        {
+          "text": "Active listening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnostic overshadowing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Positive reinforcement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Universal design",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Section 15 of Ghana's Persons with Disability Act, 2006 (Act 715), where should rehabilitation of persons with disability be delivered as far as practicable?",
+      "rationale": "Act 715 promotes Community-Based Rehabilitation (CBR) inside communities to maximize dignity, family ties, and social integration.",
+      "choices": [
+        {
+          "text": "Within their communities (Community-Based Rehabilitation) to foster integration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Solely inside locked institutions abroad",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inside municipal prisons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only inside private luxury hotels",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practical communication adjustment best helps a patient with mild-to-moderate intellectual disability understand consent for blood testing?",
+      "rationale": "Short concrete sentences, pictorial/easy-read aids, calm pacing, checking understanding via Teach-Back, and supportive trusted companions uphold autonomy.",
+      "choices": [
+        {
+          "text": "Read rapid dense legal jargon once without pausing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Talk exclusively over the patient's head as if they are absent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skip explanations entirely for convenience",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Use simple concrete language, visual aids, extra time, and check comprehension",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which preventable perinatal/childhood factor contributes significantly to intellectual disability in low-resource settings?",
+      "rationale": "Maternal iodine deficiency, severe neonatal jaundice, birth asphyxia, congenital infections, and childhood meningitis are leading preventable causes.",
+      "choices": [
+        {
+          "text": "Routine childhood vaccination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iodine deficiency, birth asphyxia, severe neonatal jaundice, and CNS infections",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exclusive breastfeeding for 6 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Safe clean tap water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'pseudodementia' (depressive cognitive impairment) in an older adult typically differ from progressive Alzheimer's dementia?",
+      "rationale": "Depressed elders often present with faster onset, distress over memory slips ('I don't know' replies), intact self-insight, and substantial cognitive recovery once depression is treated.",
+      "choices": [
+        {
+          "text": "It is always caused by skull fracture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It permanently worsens despite antidepressant therapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It appears exclusively in infants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relatively rapid onset, frequent 'I don't know' responses, and improvement with depression treatment",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Mental Health Act, 2012 (Act 846) and Constitution Article 15, how must homeless or wandering persons with severe mental illness be treated?",
+      "rationale": "Dignity is inviolable: they hold equal rights to humane assessment, shelter/care, protection from violence/abuse, and access to treatment—never ridicule or degrading restraint.",
+      "choices": [
+        {
+          "text": "With dignity, protection from abuse, humane assessment, and access to treatment/support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Driven outside town limits forcefully",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Left unattended during extreme heat and illness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Filmed for social media entertainment",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Act 715 Section 60 (transitional accessibility duty), owners of public buildings—including hospitals and clinics—are mandated to make premises accessible to whom?",
+      "rationale": "Act 715 obligates public-facing buildings to provide physical accessibility (e.g., ramps, accessible washrooms/paths) for persons with physical, sensory, or mental disabilities.",
+      "choices": [
+        {
+          "text": "Only able-bodied security guards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only VIP politicians",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Persons with disabilities",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Commercial freight trucks exclusively",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are women in the perinatal period (pregnancy through 12 months postpartum) prioritized for routine mood screening?",
+      "rationale": "Postpartum depression and rare postpartum psychosis carry acute risks to maternal safety, infant bonding, breastfeeding, and early child development if missed.",
+      "choices": [
+        {
+          "text": "Because psychiatric care is banned during breastfeeding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because perinatal mood/psychotic disorders threaten both maternal safety and infant development",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Because depression cannot occur after delivery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Because mothers never attend clinics post-delivery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do correctional/prison populations show disproportionately high rates of untreated mental illness and substance use?",
+      "rationale": "Trauma history, inadequate diversion into healthcare, overcrowding, and limited prison psychiatric screening concentrate severe distress—making rights-based screening vital.",
+      "choices": [
+        {
+          "text": "Mental illness automatically disappears inside prison walls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Imprisoned persons lose all human rights to medical care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Psychotropic medications are strictly illegal in prisons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prior trauma, diversion gaps, stress, and scarce mental health screening concentrate vulnerability",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-415": [
+    {
+      "text": "What is the correct sequence of the classic clinical audit cycle?",
+      "rationale": "Clinical audit continuously improves quality by closing the loop: pick topic -> set explicit standards -> measure current practice -> implement change -> re-audit.",
+      "choices": [
+        {
+          "text": "Punish staff -> Ignore standards -> Close clinic -> Publish report",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Select topic -> Set standards -> Measure practice -> Implement change -> Re-audit",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Re-audit -> Measure randomly -> Set standards last",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publish paper -> Collect zero data -> End project",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a CLINICAL AUDIT differ fundamentally from original scientific RESEARCH?",
+      "rationale": "Audit asks 'Are we meeting an already-agreed best-practice standard?' whereas research asks 'What is the right thing to do?' by generating new generalizable knowledge.",
+      "choices": [
+        {
+          "text": "Audit compares local care against an agreed standard; research creates new generalizable knowledge",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Audit tests unapproved experimental drugs on volunteers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Research never analyzes patient data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audit forbids any follow-up improvement",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Evidence-Based Psychiatry, what does the acronym PICO stand for when framing a focused clinical question?",
+      "rationale": "PICO sharpens literature searches into Patient/Population, Intervention, Comparison, and Outcome.",
+      "choices": [
+        {
+          "text": "Pharmacy, Insurance, Cost, and Office",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Policy, Intake, Consent, and Order",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary, Inpatient, Chronic, and Outpatient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient/Population, Intervention, Comparison, and Outcome",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which study design generally sits at the TOP of the traditional hierarchy of clinical intervention evidence (lowest risk of bias)?",
+      "rationale": "Systematic reviews and meta-analyses of well-conducted Randomized Controlled Trials (RCTs) synthesize the strongest pooled causal evidence.",
+      "choices": [
+        {
+          "text": "Expert anecdote from one hallway conversation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single unverified case report",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Systematic review and meta-analysis of RCTs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-sectional opinion poll",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "If a psychiatric relapse-prevention programme cuts 1-year relapse from 40% (control) down to 20% (intervention), what is the Number Needed to Treat (NNT)?",
+      "rationale": "Absolute Risk Reduction (ARR) = 0.40 - 0.20 = 0.20; NNT = 1 / ARR = 1 / 0.20 = 5 patients needed to prevent 1 relapse.",
+      "choices": [
+        {
+          "text": "5",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "40",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Avedis Donabedian's quality-of-care framework, tracking whether a district clinic HAS a functioning weighing scale, private room, and valid forms measures which indicator class?",
+      "rationale": "Structure = physical resources/staffing/environment; Process = care actions delivered; Outcome = resulting patient recovery/mortality changes.",
+      "choices": [
+        {
+          "text": "Outcome indicator",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confounding indicator",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Impact indicator",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structure indicator",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which three domains overlap inside true Evidence-Based Practice (Sackett's triad)?",
+      "rationale": "EBP integrates best available research evidence with individual clinical expertise AND the patient's own values, culture, and preferences.",
+      "choices": [
+        {
+          "text": "Lowest cost, fastest speed, and brand advertising",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Best research evidence, clinical expertise, and patient values/preferences",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Seniority, tradition, and guesswork",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Media headlines, rumours, and habit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During critical appraisal of a new antidepressant trial funded by the drug manufacturer, why should clinicians check for 'blinding' and 'selective outcome reporting'?",
+      "rationale": "Open-label bias, placebo expectancy, and hiding negative outcomes inflate apparent drug efficacy unless scrutinized critically.",
+      "choices": [
+        {
+          "text": "To prove the paper uses nice fonts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To bypass reading the methods section",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To detect bias that could falsely exaggerate treatment benefits or hide harms",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To calculate staff payroll taxes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An audit finds only 35% of patients on olanzapine had baseline fasting glucose logged. After introducing a printed monitoring sticker, the team measures again 6 months later. Why is this RE-AUDIT vital?",
+      "rationale": "Re-auditing 'closes the audit loop', proving whether the intervention actually improved patient care—or whether another barrier still requires fixing.",
+      "choices": [
+        {
+          "text": "To shame clerks who forgot stickers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To prove clinical guidelines never work",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To avoid recording glucose permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To close the audit loop and verify whether care genuinely improved",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does a supportive, non-punitive learning culture make clinical audits dramatically more honest and effective?",
+      "rationale": "When staff feel safe reporting real gaps without fear of punishment, root-cause fixes succeed rather than encouraging hidden errors or falsified registers.",
+      "choices": [
+        {
+          "text": "Staff engage honestly and solve system bottlenecks rather than hiding mistakes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It lowers standard of care expectations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It eliminates need for documentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It lets supervisors skip reviews",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-231": [
+    {
+      "text": "In Ghana, which statutory body established by the Companies Act, 2019 (Act 992) handles business name registration (Act 151) and company incorporation?",
+      "rationale": "The Office of the Registrar of Companies (ORC) administers company incorporations (Act 992), business names (Act 151), and partnerships (Act 152).",
+      "choices": [
+        {
+          "text": "Ghana Health Service",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Public Procurement Authority",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Office of the Registrar of Companies (ORC)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Electoral Commission",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A health-tech freelancer incurs GHS 4,000/month in fixed costs (hosting, rent, tools). Each service package sells for GHS 100 and costs GHS 60 in variable costs. What is the monthly break-even point?",
+      "rationale": "Contribution margin per unit = GHS 100 - 60 = GHS 40. Break-even = Fixed Costs / Contribution Margin = 4,000 / 40 = 100 units.",
+      "choices": [
+        {
+          "text": "40 units",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "67 units",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "160 units",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100 units",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can a growing small business report a healthy accounting PROFIT yet still go bankrupt from lack of CASH?",
+      "rationale": "If customers buy on credit and pay late while rent, suppliers, and salaries are due immediately, positive paper profit masks lethal negative cash flow.",
+      "choices": [
+        {
+          "text": "Profit and cash flow are strictly identical every single day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uncollected credit sales create paper profit while real bills require timely liquid cash",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cash cannot be deposited into Ghanaian banks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Profit always eliminates rent obligations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which classic legal business form exposes the sole owner to UNLIMITED personal liability for business debts—unlike a company limited by shares?",
+      "rationale": "In a sole proprietorship, owner and business are legally one entity, so creditors can pursue personal assets if liabilities exceed business funds.",
+      "choices": [
+        {
+          "text": "Sole proprietorship",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Private company limited by shares",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Public company limited by shares",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Company limited by guarantee",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Henri Fayol's classic management framework, which core function compares actual performance against planned targets and corrects deviations?",
+      "rationale": "Fayol's five functions are planning, organizing, commanding/leading, coordinating, and controlling (monitoring performance vs standards and adjusting).",
+      "choices": [
+        {
+          "text": "Organizing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Brainstorming",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Controlling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Brain-draining",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the FIRST financial hygiene rule for a solo entrepreneur starting a home-based digital services venture?",
+      "rationale": "Separating business and personal accounts/ledgers clarifies true profitability, simplifies tax filing, and prevents quietly draining working capital on living expenses.",
+      "choices": [
+        {
+          "text": "Separate business funds and bookkeeping strictly from personal household spending",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Spend all client deposits immediately before delivering work",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Never issue receipts or track invoices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoid keeping backup records of expenses",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On a SWOT matrix for a small health-records software startup in Ghana, which item belongs under external OPPORTUNITIES?",
+      "rationale": "Opportunities are external favourable trends (e.g., expanding clinic digitization mandates or rising smartphone adoption), whereas internal strengths include founder coding skill.",
+      "choices": [
+        {
+          "text": "Founder's personal Python skill",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Poor internet reliability inside the home office",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Small starting cash reserve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Growing demand among private clinics and students for digital exam/records tools",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a manager delegates a task to a junior officer, what stays ULTIMATELY with the manager?",
+      "rationale": "Authority and task execution can be delegated downward, yet final accountability for overall unit outcomes remains with the delegating manager.",
+      "choices": [
+        {
+          "text": "Nothing—the manager is excused from all failures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Final accountability for the outcome",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only the stationery budget",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The junior's personal phone password",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which business-planning tool maps a company's value proposition, customer segments, channels, revenue streams, and cost structure onto ONE visual page?",
+      "rationale": "Alexander Osterwalder's Business Model Canvas lets founders stress-test how all 9 building blocks fit before investing heavily.",
+      "choices": [
+        {
+          "text": "Business Model Canvas",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Levey-Jennings chart",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "G-DRG Tariff Sheet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ICD-10 Alphabetical Index",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'working capital' in day-to-day enterprise management?",
+      "rationale": "Working capital equals Current Assets minus Current Liabilities, measuring short-term liquidity to pay rent, stock, utilities, and salaries smoothly.",
+      "choices": [
+        {
+          "text": "Long-term land deeds only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total accumulated customer complaints",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Current assets minus current liabilities (short-term operating liquidity)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Owner's personal university tuition fees",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-319": [
+    {
+      "text": "In an epidemiological study testing whether clean water access lowers cholera incidence, which variable is the INDEPENDENT variable?",
+      "rationale": "The independent (predictor/exposure) variable is manipulated or observed as the putative cause, whereas the dependent variable (cholera incidence) is the measured outcome.",
+      "choices": [
+        {
+          "text": "Clean water access (exposure/predictor)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cholera incidence (outcome)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient's surname",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Page number of the questionnaire",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a NULL hypothesis (H0) conventionally state in quantitative health research?",
+      "rationale": "H0 proposes no difference, no effect, or no association in the target population—the default claim tested statistically against the alternative hypothesis (H1).",
+      "choices": [
+        {
+          "text": "The treatment is guaranteed to save 100% of lives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "There is no true difference, effect, or association in the population",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The researcher's budget ran out",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every participant answered honestly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which observational study design measures exposure and disease SIMULTANEOUSLY at a single point in time (best for estimating prevalence)?",
+      "rationale": "Cross-sectional studies provide a 'snapshot' of population characteristics and prevalence, though temporal causality ('chicken vs egg') cannot be proven directly.",
+      "choices": [
+        {
+          "text": "Randomized controlled trial",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prospective cohort study",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-sectional study",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Case series only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a CASE-CONTROL study particularly efficient when investigating a rare disease such as Buruli ulcer or a rare congenital defect?",
+      "rationale": "By starting with already-diagnosed cases and matching non-diseased controls retrospectively, case-control studies avoid following tens of thousands of healthy people for years.",
+      "choices": [
+        {
+          "text": "It directly calculates true population incidence rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It randomly assigns participants to get the rare disease",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It completely eliminates recall bias",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It starts with existing cases and controls, requiring fewer participants and far less time/cost",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A digital weighing scale gives readings of 60.0, 60.0, and 60.0 kg every time for a person whose TRUE weight is 68.0 kg. How are reliability and validity rated?",
+      "rationale": "Reliability measures repeatability/consistency (here very high), while validity measures accuracy/truthfulness against reality (here low due to miscalibration).",
+      "choices": [
+        {
+          "text": "Low reliability, high validity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High reliability, low validity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High reliability, high validity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low reliability, low validity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which sampling method ensures every individual in the complete target population has a known, equal, non-zero chance of selection?",
+      "rationale": "Simple random sampling (a probability method) minimizes selection bias and supports unbiased statistical inference back to the target population.",
+      "choices": [
+        {
+          "text": "Convenience sampling at the clinic gate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Snowball referral sampling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple random sampling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Purposive expert selection",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before collecting primary interview data from patients inside a Ghana Health Service hospital, which mandatory review/approval must the researcher secure first?",
+      "rationale": "Ethics clearance (e.g., GHS-ERC or recognized institutional IRB) plus written permission from the facility/directorate safeguards participant rights, consent, and privacy.",
+      "choices": [
+        {
+          "text": "Ethics committee approval (e.g., GHS-ERC/IRB) and institutional permission",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Approval solely from the hospital canteen manager",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Payment of extra publication fees before fieldwork",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Approval obtained only after publishing the final journal paper",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Data Protection Act, 2012 (Act 843), which research practice protects participants whose personal health data are collected and stored digitally?",
+      "rationale": "Act 843 obligates data controllers to register, state data handling/transfers transparently in consent forms, secure storage, and anonymize/de-identify outputs.",
+      "choices": [
+        {
+          "text": "Posting Excel sheets containing full names and diagnoses online",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving patient identifiers unencrypted on shared public drives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Never informing participants why data are collected",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Obtaining lawful consent, securing storage, anonymizing IDs, and complying with DPC registration rules",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the main purpose of writing a thorough LITERATURE REVIEW inside a research proposal?",
+      "rationale": "A critical review summarizes current knowledge, highlights methodological strengths/pitfalls, avoids duplicating solved work, and pinpoints the exact research gap justifying the study.",
+      "choices": [
+        {
+          "text": "To copy paragraphs word-for-word from Wikipedia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To inflate page count with irrelevant books",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To synthesize existing evidence, inform methods, and establish the research gap",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To skip stating study objectives",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which research approach combines structured statistical surveys with open-ended focus group interviews inside one coordinated study?",
+      "rationale": "Mixed-methods research integrates quantitative breadth/generalizability with qualitative depth ('why' and lived meaning).",
+      "choices": [
+        {
+          "text": "Pure laboratory assay",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mixed-methods research",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Case report only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deterministic simulation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-328": [
+    {
+      "text": "Why do researchers pilot-test (pre-test) a draft questionnaire on a small comparable sample before launching full data collection?",
+      "rationale": "Pre-testing exposes confusing wording, translation glitches, double-barrelled items, excessive length, and coding errors while fixes are still cheap and clean.",
+      "choices": [
+        {
+          "text": "To double sample size automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To fabricate final results early",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To bypass ethics committee review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To catch confusing items, translation errors, and timing/coding flaws before fieldwork",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statistical test is MOST appropriate for assessing whether there is a significant association between TWO categorical variables (e.g., Sex [M/F] vs Hypertension [Yes/No])?",
+      "rationale": "Pearson's chi-square (χ²) test of independence compares observed versus expected contingency-table cell counts (using Fisher's exact when expected counts are very small).",
+      "choices": [
+        {
+          "text": "Independent-samples t-test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple linear regression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chi-square (χ²) test of independence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "One-way ANOVA",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In hypothesis testing at significance level alpha = 0.05, what constitutes a Type I error (alpha error)?",
+      "rationale": "A Type I error is a 'false positive': rejecting a null hypothesis that is actually true in the population.",
+      "choices": [
+        {
+          "text": "Rejecting a TRUE null hypothesis (false positive)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Failing to reject a FALSE null hypothesis (false negative)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Entering an age typo into SPSS",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Choosing simple random sampling",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statistical coefficient assesses the INTERNAL CONSISTENCY reliability of multi-item Likert scales (values typically acceptable at ≥0.70)?",
+      "rationale": "Cronbach's alpha quantifies how tightly related items inside a questionnaire subscale move together consistently.",
+      "choices": [
+        {
+          "text": "Odds Ratio",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cronbach's alpha",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Relative Risk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pearson's r between age and sex",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A study comparing mean haemoglobin across THREE independent clinics using normally distributed data should select which parametric test?",
+      "rationale": "One-way ANOVA compares means across 3 or more independent groups simultaneously without inflating Type I error through repeated pairwise t-tests.",
+      "choices": [
+        {
+          "text": "Paired t-test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "McNemar's test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sign test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One-way ANOVA",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When analyzing ordinal or heavily skewed continuous hospital length-of-stay data across two independent groups, which NON-parametric alternative to the t-test fits BEST?",
+      "rationale": "The Mann-Whitney U (Wilcoxon rank-sum) test compares rank distributions without requiring normality assumptions.",
+      "choices": [
+        {
+          "text": "Paired t-test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mann-Whitney U test",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "One-sample z-test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pearson correlation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A study reports an adjusted Odds Ratio (aOR) of 2.40 with a 95% confidence interval of 1.35 to 4.25 for maternal anaemia and low birthweight. What does this CI show?",
+      "rationale": "Because the entire 95% CI sits strictly above the null value of 1.0, the positive association is statistically significant at the 5% level.",
+      "choices": [
+        {
+          "text": "No statistically significant association exists",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The sample size was exactly 240",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The association is statistically significant (CI excludes the null value of 1.0)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Anaemia guarantees low birthweight in 95% of deliveries",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In qualitative interview analysis (e.g., Braun and Clarke's framework), what is the systematic process of labelling transcript excerpts and grouping them into broader recurring patterns?",
+      "rationale": "Thematic analysis moves iteratively from familiarization -> coding -> searching/reviewing themes -> defining themes -> coherent write-up with illustrative quotes.",
+      "choices": [
+        {
+          "text": "Thematic analysis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "ANOVA variance partitioning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Linear extrapolation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Systematic truncation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Observing a strong Pearson correlation (r = +0.85) between ice-cream sales and drowning incidents in a city does NOT prove ice cream causes drowning. Why?",
+      "rationale": "Correlation measures co-variation only; hot summer weather acts as a classic confounder driving both variables upward independently.",
+      "choices": [
+        {
+          "text": "Pearson's r only works for negative numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Correlation does not prove causation—a third confounding factor (like heat) can drive both",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ice cream eliminates swimming ability instantly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sample size must equal r squared",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the standard IMRaD scientific research report format, which section objectively presents findings (tables, figures, statistics) WITHOUT speculative interpretation?",
+      "rationale": "Results reports objective findings cleanly, whereas Interpretation, comparisons with prior literature, limitations, and implications belong inside Discussion.",
+      "choices": [
+        {
+          "text": "Title page",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Introduction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "References",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Results",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
