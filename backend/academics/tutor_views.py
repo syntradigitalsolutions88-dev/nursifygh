@@ -1,5 +1,12 @@
 from accounts.permissions import IsSubscribed
 from academics.ghana_health_institutions import GHANA_HEALTH_INSTITUTIONS_KB, get_institution_grounding
+from academics.ai_track_context import (
+    PLATFORM_KNOWLEDGE_BASE,
+    build_arena_quiz_prompt,
+    build_tutor_system_prompt,
+    build_user_context_header,
+    resolve_program_profile,
+)
 from django.db import models
 import logging
 import json
@@ -154,10 +161,7 @@ def _build_grounded_system_prompt(base_prompt: str) -> str:
         "- When asked about a Ghanaian school or abbreviation such as 'Yamfo college of health' / 'CoHY' (College of Health, Yamfo) "
         "or 'CoHK' (College of Health and Well-Being, Kintampo), answer directly with verified facts from the Ghana Health "
         "Training Institutions knowledge base above.\n"
-        "- When asked about NursifyGH features, accurately guide students to: Free Daily Practice (/courses), 60-Min CBT Mock Exams (/cbt-simulator), "
-        "Voice AI Oral Viva (/ai-tutor?viva=1), Ward Language Bridge for Twi/Ga/Ewe/Hausa (/dashboard), Unfolding Ward Cases for Eclampsia/DKA/PPH/Malaria (/cases), "
-        "Snap-to-Study-Pack for PDF/slide/photo notes, PPTX & MCQs (/study-pack), 10-Min OSCE & NANDA Care Plans (/theory-practical), "
-        "WHO Partograph & Drug Calculators (/pharmacology), Cohort Leaderboard & Blitz (/leaderboard — open to free & expired users too), and Vibe Study Hub (/vibe-hub).\n"
+        f"{PLATFORM_KNOWLEDGE_BASE}\n"
         "- Do not use emojis, decorative symbols, markdown tables, or unnecessary punctuation marks."
     )
     return f"{GHANA_HEALTH_INSTITUTIONS_KB}\n\n{base_prompt}\n\n{ghana_rules}"
@@ -178,6 +182,7 @@ def _call_live_llm(
         logger.warning("Live LLM skipped: LLM_API_KEY/GROQ_API_KEY or LLM_API_URL is not configured.")
         return None, None
 
+    system_msg = (system_override or _build_grounded_system_prompt(SYSTEM_PROMPT)).strip()
     payload = {
         "model": model,
         "temperature": 0.1 if "VERIFIED INSTITUTIONAL" in user_prompt or "VERIFIED GHANA HEALTH" in user_prompt else 0.25,
@@ -185,6 +190,7 @@ def _call_live_llm(
         "frequency_penalty": 0.45,
         "presence_penalty": 0.25,
         "messages": [
+            {"role": "system", "content": system_msg},
             *[{"role": ("assistant" if m.get("role") == "assistant" else "user"), "content": str(m.get("content") or "")[:1200]} for m in (history or [])[-6:] if str(m.get("content") or "").strip()],
             {"role": "user", "content": user_prompt},
         ],
@@ -409,7 +415,7 @@ def _ocr_space_extract(image_data_url: str) -> str:
         return ""
 
 
-def _call_vision_llm(user_prompt: str, image_data_url: str, max_tokens: int = 1800, preserve_headings: bool = False) -> tuple[str | None, str | None]:
+def _call_vision_llm(user_prompt: str, image_data_url: str, max_tokens: int = 1800, preserve_headings: bool = False, system_override: str | None = None) -> tuple[str | None, str | None]:
     api_key = (os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY") or "").strip()
     api_url = os.getenv("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
 
@@ -444,7 +450,7 @@ def _call_vision_llm(user_prompt: str, image_data_url: str, max_tokens: int = 18
                 "temperature": 0.25,
                 "max_tokens": max_tokens,
                 "messages": [
-            {"role": "system", "content": _build_grounded_system_prompt(system_msg)},
+            {"role": "system", "content": (system_override or _build_grounded_system_prompt(system_msg))},
                     {
                         "role": "user",
                         "content": [
@@ -757,13 +763,27 @@ class TutorCoachView(APIView):
         elif use_executive or is_study_pack:
             enriched = prompt
         else:
-            prog = department or (getattr(request.user, "program", "") or "")
-            lvl = getattr(request.user, "level", "") or ""
-            ctx = " ".join(x for x in [f"Level {lvl}" if lvl else "", prog] if x)
-            enriched = f"[Student Profile: {ctx}]\n{prompt}" if ctx else prompt
+            user_hdr = build_user_context_header(
+                user=request.user,
+                program=department if (is_admin_user and department) else None,
+                include_courses=True,
+            )
+            enriched = f"{user_hdr}{prompt}" if user_hdr else prompt
+
+        tutor_system_prompt = (
+            EXECUTIVE_ASSISTANT_PROMPT
+            if use_executive
+            else _build_grounded_system_prompt(
+                build_tutor_system_prompt(
+                    user=request.user,
+                    program=department if (is_admin_user and department) else None,
+                    mode="student",
+                )
+            )
+        )
 
         if image_data_url.startswith("data:image/"):
-            vis_reply, vis_framework = _call_vision_llm(enriched, image_data_url, max_tokens=4096 if is_study_pack else 1800, preserve_headings=is_study_pack)
+            vis_reply, vis_framework = _call_vision_llm(enriched, image_data_url, max_tokens=4096 if is_study_pack else 1800, preserve_headings=is_study_pack, system_override=tutor_system_prompt)
             if vis_reply and vis_framework:
                 if is_study_pack:
                     _log_study_pack_generation(request.user, prompt, "Photo/Image")
@@ -812,6 +832,7 @@ class TutorCoachView(APIView):
         live_reply, live_framework = _call_live_llm(
             enriched,
             history=[] if is_study_pack else hist,
+            system_override=tutor_system_prompt,
             max_tokens=4096 if is_study_pack else 1600,
             preserve_headings=is_study_pack,
         )
@@ -883,7 +904,7 @@ def _round_half(val, max_val):
     return round(num * 2.0) / 2.0
 
 
-def _call_examiner_llm(user_prompt: str) -> dict | None:
+def _call_examiner_llm(user_prompt: str, system_override: str | None = None) -> dict | None:
     api_key = (os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY") or "").strip()
     api_url = os.getenv("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
     model = os.getenv("LLM_MODEL", "openai/gpt-oss-120b").strip()
@@ -896,7 +917,7 @@ def _call_examiner_llm(user_prompt: str) -> dict | None:
         "temperature": 0.15,
         "max_tokens": 1800,
         "messages": [
-            {"role": "system", "content": EXAMINER_SYSTEM_PROMPT},
+            {"role": "system", "content": (system_override or EXAMINER_SYSTEM_PROMPT)},
             {"role": "user", "content": user_prompt},
         ],
     }
@@ -1672,25 +1693,17 @@ class LiveAiQuizGenerateView(APIView):
         if course_title:
             topic = f"{course_code} - {course_title}" if course_code else course_title
         elif not topic:
-            topic = "Core Clinical & Nursing Foundations"
+            topic = resolve_program_profile(user=request.user, program=program, level=level)["default_topic"]
 
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         daily_key = f"nursify_arena_ranked_{request.user.id}_{today_str}"
         daily_ranked_used = bool(cache.get(daily_key))
         is_ranked = not daily_ranked_used
 
-        prog_code = _short_prog_code(program)
-        prompt = (
-            f"Generate 5 brand-new, challenging Ghanaian N&MC clinical scenario multiple-choice questions for "
-            f"{prog_code} Level {level} students on the topic: '{topic}'. "
-            "Each question must test clinical application, priority nursing action, or safety-not trivial recall. "
-            "Return ONLY valid JSON with key 'questions' containing 5 objects, each with: "
-            "'id' (string), 'stem' (string), 'options' (array of 4 distinct strings), "
-            "'correct_index' (integer 0-3), and 'rationale' (concise 1-2 sentence clinical explanation)."
-        )
+        examiner_sys, prompt, fallback_rationale = build_arena_quiz_prompt(program, level, topic)
 
         questions = []
-        ai_json = _call_examiner_llm(prompt)
+        ai_json = _call_examiner_llm(prompt, system_override=examiner_sys)
         if isinstance(ai_json, dict) and isinstance(ai_json.get("questions"), list):
             for idx, item in enumerate(ai_json["questions"][:5]):
                 if not isinstance(item, dict):
@@ -1712,7 +1725,7 @@ class LiveAiQuizGenerateView(APIView):
                         "stem": stem,
                         "options": [str(o).strip() for o in opts[:4]],
                         "correct_index": c_idx,
-                        "rationale": str(item.get("rationale") or "Follow standard Ghanaian MoH/GHS/N&MC clinical safety protocols.").strip(),
+                        "rationale": str(item.get("rationale") or fallback_rationale).strip(),
                     }
                 )
 

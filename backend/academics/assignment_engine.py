@@ -15,6 +15,11 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from academics.ghana_health_institutions import get_institution_grounding
+from academics.ai_track_context import (
+    build_assignment_system_prompt,
+    get_track_reference_bank,
+    resolve_program_profile,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -406,6 +411,19 @@ class AssignmentGenerateView(APIView):
         except Exception:
             inst_grounding = ""
 
+        track_prof = resolve_program_profile(user=user, program=programme, level=level, institution=institution)
+        council_code = track_prof["council_code"]
+        case_impl_col = "Nursing Implications" if track_prof["council_key"] == "NMC" else "Clinical & Monitoring Implications"
+        case_mgmt_heading = (
+            "## 4. Medical, Obstetric/Clinical & Nursing Management (GHS STGs & Care Priorities)"
+            if track_prof["council_key"] == "NMC"
+            else f"## 4. Clinical, Technical & {council_code}-Aligned Management (GHS STGs & Standards)"
+        )
+        track_system_prompt = build_assignment_system_prompt(
+            user=user, programme=programme, assignment_type=assignment_type, deep_research=deep_research
+        )
+        track_ref_bank = get_track_reference_bank(programme, VERIFIED_GHANA_CLINICAL_SOURCES)
+
         if assignment_type == "CARE_PLAN":
             structure_instruction = (
                 "Write a thorough, lecturer-ready Nursing/Midwifery Care Plan grounded in NANDA-I (2024–2026), NIC, NOC, N&MC Ghana, and GHS/WHO guidelines:\n"
@@ -427,10 +445,10 @@ class AssignmentGenerateView(APIView):
                 "## 1. Introduction & Anonymized Case Presentation\n"
                 "## 2. Pathophysiology & Clinical Mechanisms\n"
                 "## 3. Diagnostic, Laboratory & Clinical Investigations (include normal reference ranges and clinical interpretation)\n"
-                "## 4. Medical, Obstetric/Clinical & Nursing Management (GHS STGs & Care Priorities)\n"
+                f"{case_mgmt_heading}\n"
                 "## 5. Pharmacology & Drug Study Table\n"
                 "Present 4 to 5 relevant medications using a pipe-delimited table with these exact 5 columns:\n"
-                "| Drug Name | Class | Dose & Route | Mechanism of Action | Nursing Implications |\n"
+                f"| Drug Name | Class | Dose & Route | Mechanism of Action | {case_impl_col} |\n"
                 "| --- | --- | --- | --- | --- |\n"
                 "Keep each cell concise and avoid raw '|' inside cells.\n"
                 "## 6. Complications Prevention, Prognosis & Discharge Teaching\n"
@@ -471,13 +489,13 @@ class AssignmentGenerateView(APIView):
                 "## 5. Conclusion & Recommendations\n"
                 "Write 1 to 2 strong concluding paragraphs (150–200 words) synthesizing key insights and actionable recommendations.\n"
                 f"## 6. References ({citation_style})\n"
-                f"Provide 6 to 8 complete, accurately formatted {citation_style} references from real textbooks, WHO reports, and Ghana MoH/GHS/N&MC documents."
+                f"Provide 6 to 8 complete, accurately formatted {citation_style} references from real textbooks, WHO reports, and Ghana MoH/GHS/{council_code} documents."
             )
 
         research_directive = (
             "DEEP RESEARCH & EVIDENCE DEPTH MODE (ACTIVE): Synthesize multi-source clinical, epidemiological, and policy evidence. "
             "Include concrete operational examples (such as LHIMS electronic health records, NHIS claims validation, DHIMS2 reporting, "
-            "GHS Standard Treatment Guidelines, and N&MC Ghana standards where relevant) and cite at least 6 to 8 verified academic/institutional references."
+            f"GHS Standard Treatment Guidelines, and {council_code} Ghana standards where relevant) and cite at least 6 to 8 verified academic/institutional references."
             if deep_research
             else "STANDARD ACADEMIC MODE: Provide clear, well-cited academic analysis grounded in verified textbooks and GHS/WHO standards."
         )
@@ -490,7 +508,7 @@ class AssignmentGenerateView(APIView):
             f"STRICT MINIMUM LENGTH REQUIREMENT: Write between {min_words} and {max_words} words. Do NOT write a short summary; expand every section with full academic depth, concrete examples, and scholarly analysis.",
             research_directive,
             f"REQUIRED DOCUMENT STRUCTURE:\n{structure_instruction}",
-            VERIFIED_GHANA_CLINICAL_SOURCES,
+            track_ref_bank,
             "STRICT FORMATTING & ORIGINALITY RULES:",
             "- Begin directly with '## 1. Introduction' (or the first section heading). Output zero conversational intro or outro.",
             "- Do NOT mention the student's name, index number, or 'As a Level X student at...' inside the essay body; those belong strictly on the cover page.",
@@ -507,7 +525,7 @@ class AssignmentGenerateView(APIView):
         combined_prompt = "\n\n".join(prompt_parts)
 
         raw_content, engine_tag = _call_deep_research_llm(
-            system_prompt=ACADEMIC_RESEARCH_SYSTEM_PROMPT,
+            system_prompt=track_system_prompt,
             user_prompt=combined_prompt,
             max_tokens=8192,
             temperature=0.28,
@@ -536,7 +554,7 @@ class AssignmentGenerateView(APIView):
                 f"CURRENT DRAFT:\n{body_without_refs}\n\n{refs_block}"
             )
             expanded_raw, _ = _call_deep_research_llm(
-                system_prompt=ACADEMIC_RESEARCH_SYSTEM_PROMPT,
+                system_prompt=track_system_prompt,
                 user_prompt=expansion_prompt,
                 max_tokens=8192,
                 temperature=0.25,

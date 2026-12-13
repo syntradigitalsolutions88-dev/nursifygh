@@ -1579,62 +1579,20 @@ def ai_chat_proxy(request):
         or "openai/gpt-oss-120b"
     ).strip()
 
-    platform_knowledge = (
-        "NURSIFYGH PLATFORM & COMPLETE FEATURE SUITE (answer accurately whenever asked about NursifyGH):\n"
-        "- Programmes Supported (All 6 Ghanaian N&MC Tracks): General Nursing (RGN), Midwifery (RM), Psychiatric Nursing (RPN), "
-        "Community Health Nursing (CHN), Nurse Assistant Clinical (NAC), and Nurse Assistant Preventive (NAP) across Levels 100, 200, and 300.\n"
-        "- Free Version & Semester Pass Pricing: NursifyGH has a FREE Version (daily N&MC practice MCQs, exam readiness score, "
-        "Cohort Leaderboard rank viewing, Vibe Study Hub, and free previews of AI Tutor & Study Packs) plus a 3-day free trial. "
-        "Full unlimited 120-day Semester Pass costs GHS 80 (also GHS 12 for 7 days and GHS 30 for 30 days; one-time MoMo payment via MTN MoMo, Telecel Cash, or AT Money on 0556025785; WhatsApp support 0556025786).\n"
-        "- New AI & Clinical Simulation Features:\n"
-        "  1) Voice AI Oral Viva Examiner (/ai-tutor?viva=1): Interactive audio clinical panel that asks N&MC oral viva questions out loud and grades spoken student answers with missing critical points.\n"
-        "  2) Ward Language Bridge (1-tap launcher on /dashboard): Essential bedside & OPD hospital phrases in Twi, Ga, Ewe, and Hausa with phonetic guides and audio pronunciation.\n"
-        "  3) Unfolding Ward Cases (/cases): Step-by-step deteriorating patient simulations (Eclampsia MgSO4 protocol, Postpartum Haemorrhage / PPH, DKA, Severe Malaria) with live vitals and SBAR handover.\n"
-        "  4) Snap-to-Study-Pack (/study-pack): Upload any lecture PDF, DOCX, PPTX, or handout photo to generate structured clinical study notes, downloadable 16:9 PowerPoint slides (.pptx), and 15 to 40 N&MC CBT MCQs.\n"
-        "  5) 24/7 AI Nursing & Science Tutor & Photo Solver (/ai-tutor): Instant clinical rationales, dosage math, and photo question solver.\n"
-        "- Daily Study & Practical Workbench (/dashboard, /theory-practical, /pharmacology):\n"
-        "  1) Spaced-Repetition Smart Flashcards & Weak-Topic Rescue Deck, plus Ward-Walk Audio Mode & Offline Hostel Exam Packs.\n"
-        "  2) 6-Programme Clinical Diagram Atlas, Interactive NANDA-I / NIC / NOC Care Plan Builder, Ward Competency Logbook (PDF export), and 10-Minute OSCE Station Timer.\n"
-        "  3) WHO Partograph Alert/Action Line Plotter, IV Drip Rate, and Paediatric Dosage Calculators.\n"
-        "- Cohort Leaderboard, Friday Blitz & Vibe Study Hub (/leaderboard & /vibe-hub):\n"
-        "  1) Cohort Leaderboard (/leaderboard): Open to ALL students (including Free & Expired accounts) to view their live programme & level rank, plus 15-Q Blitz sprints and 1v1 quiz battles.\n"
-        "  2) Vibe Study Hub (/vibe-hub): Peer nursing & midwifery study lounge for clinical discussions and campus motivation.\n"
-        "- NMC Licensure Question Bank & CBT Simulator (/courses & /cbt-simulator): Over 19,789 scenario MCQs with instant rationales and timed 60-minute mock exams.\n"
-        "- Ambassador Program (/ambassador): Earn GHS 5.00 cash commission per paid student referral (minimum GHS 10.00 MoMo payout).\n"
+    from academics.ai_track_context import (
+        build_tutor_system_prompt,
+        build_user_context_header,
     )
 
-    formal_style_rules = (
-        "FORMAL STYLE & PRECISION RULES:\n"
-        "- Maintain a formal, professional, clear, and straightforward tone.\n"
-        "- Start directly with the exact answer in the first sentence without filler greetings or preamble.\n"
-        "- Never use emojis, decorative icons, HTML tags, horizontal lines ('---'), raw '#' or '**' or '*' markdown "
-        "markers, or pipe tables ('|'). Use clean plain-text headings, numbered steps ('1. '), and concise bullets ('• ').\n"
-        "- Answer clinical, science, dosage math, and Ghanaian health school questions accurately using verified facts "
-        "and Ghanaian MoH/GHS/N&MC standards, and never invent unverified medication doses.\n\n"
+    is_authed = bool(getattr(request, "user", None) and request.user.is_authenticated)
+    system_prompt = build_tutor_system_prompt(
+        user=request.user if is_authed else None,
+        mode="student" if (mode == "student" or is_authed) else "public",
     )
-
-    if mode == "student":
-        system_prompt = (
-            "You are the NursifyGH Chief Clinical Examiner and Academic Tutor - an authoritative, formal "
-            "Ghanaian nursing educator, clinical tutor, and N&MC licensure coach.\n\n"
-            f"{formal_style_rules}"
-            f"{platform_knowledge}"
-        )
-    else:
-        system_prompt = (
-            "You are the NursifyGH AI Guide and Academic Advisor - a formal, articulate, and helpful guide for "
-            "visitors and prospective health students on NursifyGH.\n\n"
-            f"{formal_style_rules}"
-            f"{platform_knowledge}"
-        )
-
-    user_ctx = ""
-    if getattr(request, "user", None) and request.user.is_authenticated:
-        prog = getattr(request.user, "program", "") or ""
-        lvl = getattr(request.user, "level", "") or ""
-        parts = [x for x in [f"Level {lvl}" if lvl else "", prog] if x]
-        if parts:
-            user_ctx = f"[Student Profile: {' '.join(parts)}]\n"
+    user_ctx = build_user_context_header(
+        user=request.user if is_authed else None,
+        include_courses=is_authed,
+    )
 
     if api_key:
         try:
