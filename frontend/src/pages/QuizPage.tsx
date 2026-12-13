@@ -150,7 +150,7 @@ export default function QuizPage() {
                         You have used today&apos;s {dailyMcqLimit} free MCQs
                     </h1>
                     <p className="text-sm text-gray-600 leading-relaxed">
-                        Your free quota resets tomorrow. Upgrade to the 120-day Semester Pass for unlimited daily MCQs plus all 600+ N&amp;MC Focus licensure drills.
+                        Your free quota resets tomorrow. Upgrade from GHS 12 (7-day), GHS 30 (30-day), or GHS 80 (120-day Semester Pass) for unlimited daily MCQs plus all 600+ N&amp;MC Focus licensure drills.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-2.5 justify-center pt-1">
                         <Link to="/subscribe">

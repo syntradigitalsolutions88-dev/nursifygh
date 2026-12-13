@@ -315,7 +315,7 @@ export default function AmbassadorPage() {
             label: "1-on-1 Friend Invite",
             badge: "Best for Direct Chat",
             text:
-                `Hey! Have you tried NursifyGH yet? It covers Level 100, 200, 300 & 400 courses, past questions, NANDA care plans, OSCE checklists, and an AI Tutor where you can snap any question photo or document for step-by-step answers. Register with my link so we can revise together:\n` +
+                `Hey! Have you tried NursifyGH yet? It covers Levels 100–600 courses across all 13 N&MC, AHPC & MDC programmes, past questions, NANDA care plans, OSCE checklists, and an AI Tutor where you can snap any question photo or document for step-by-step answers. Register with my link so we can revise together:\n` +
                 `Use code *${stats.referral_code}* when signing up:\n\n` +
                 `${referralLink}`,
         },

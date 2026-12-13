@@ -24,12 +24,12 @@ interface BroadcastTemplate {
 const DEFAULT_BROADCAST_TEMPLATES: BroadcastTemplate[] = [
   {
     id: "trial_ended_upgrade",
-    category: "⏳ Trial Ended · GHS 30 Pass",
+    category: "⏳ Trial Ended · Paid Pass",
     title: "Your 3-day free trial ended - unlock full semester access",
     message:
       "Your progress is safely saved. Activate your 120-day Semester Pass (GHS 80, or from GHS 12) to unlock all past questions, full CBT mock exams, practice guides & AI Tutor.",
     action_url: "/subscribe",
-    action_label: "Activate GHS 30 Pass",
+    action_label: "View Plans (From GHS 12)",
     notification_type: "WARNING",
   },
   {
@@ -39,7 +39,7 @@ const DEFAULT_BROADCAST_TEMPLATES: BroadcastTemplate[] = [
     message:
       "You have been making solid progress on NursifyGH. Upgrade to the 120-day Semester Pass (GHS 80, or from GHS 12) before your trial ends so you never lose access to CBT mocks and past questions.",
     action_url: "/subscribe",
-    action_label: "Upgrade for GHS 30",
+    action_label: "Upgrade (From GHS 12)",
     notification_type: "WARNING",
   },
   {
@@ -75,7 +75,7 @@ const DEFAULT_BROADCAST_TEMPLATES: BroadcastTemplate[] = [
   {
     id: "milestone_19k",
     category: "🎉 19,789+ Questions Live",
-    title: "19,789+ N&MC questions now live across all 6 programmes",
+    title: "19,789+ MCQs now live across all 13 N&MC, AHPC & MDC programmes",
     message:
       "Full question banks with clinical rationales are live for RGN, RM, RPN, CHN, NAC, and NAP. Pick your programme and solve 20 targeted questions today.",
     action_url: "/courses",

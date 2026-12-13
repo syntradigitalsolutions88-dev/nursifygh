@@ -875,7 +875,7 @@ export default function AdminCommissionsPage() {
                                         { label: "Who to Pay", q: "Which ambassadors have unpaid commissions right now, how much are they owed, and what are their MoMo details?" },
                                         { label: "Pending Payments", q: "List any pending or unapproved manual payments with student names, references, and amounts." },
                                         { label: "Student Feedback", q: "Summarize all recent student feedback and bug/feature suggestions so I know what to improve." },
-                                        { label: "Conversion Plan", q: "Give me 4 concrete actions based on our real numbers to convert expired trial students into GHS 30 Semester Pass subscribers." },
+                                        { label: "Conversion Plan", q: "Give me 4 concrete actions based on our real numbers to convert expired trial students into paid passes (GHS 12/30/80) Semester Pass subscribers." },
                                         { label: "Course Rep Pitch", q: "Write a short, persuasive WhatsApp pitch I can send to a nursing class course rep to onboard their class." },
                                     ].map((chip) => (
                                         <button

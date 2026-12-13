@@ -271,7 +271,7 @@ Renewing is the same as subscribing the first time:
 
 1. Log in.
 2. Click "Subscribe".
-3. Complete the GHS 30 payment.
+3. Complete your pass payment (GHS 12, GHS 30, or GHS 80).
 4. Your new 120-day period begins immediately.
 
 ## Renewing before expiry
