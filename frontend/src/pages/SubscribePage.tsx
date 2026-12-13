@@ -478,38 +478,38 @@ export default function SubscribePage() {
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                            <div className="rounded-xl border border-teal-200/80 bg-teal-50/50 p-3.5">
-                                <p className="text-[11px] font-extrabold uppercase tracking-wider text-teal-800">
+                            <div className="rounded-xl border border-teal-200/80 bg-teal-50/50 p-4">
+                                <p className="text-xs font-extrabold uppercase tracking-wider text-teal-800">
                                     Nursing &amp; Midwifery · N&amp;MC
                                 </p>
-                                <p className="mt-1 text-xs font-bold text-slate-900">
+                                <p className="mt-1.5 text-sm font-bold text-slate-900">
                                     RGN · RM · RPN · CHN · NAC · NAP
                                 </p>
-                                <p className="mt-1 text-[11px] text-slate-600 leading-snug">
+                                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
                                     19,789+ MCQs, NANDA-I Care Plans, 10-min OSCE Timer, WHO Partograph &amp; Drug Lab.
                                 </p>
                             </div>
 
-                            <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/50 p-3.5">
-                                <p className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-800">
+                            <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/50 p-4">
+                                <p className="text-xs font-extrabold uppercase tracking-wider text-indigo-800">
                                     Allied Health · AHPC
                                 </p>
-                                <p className="mt-1 text-xs font-bold text-slate-900">
+                                <p className="mt-1.5 text-sm font-bold text-slate-900">
                                     HIM · DCE · HP · NUT · MLS · CMH
                                 </p>
-                                <p className="mt-1 text-[11px] text-slate-600 leading-snug">
+                                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
                                     CBE 4-option MCQs, Allied Health Lab, DHIMS2/IDSR/QC tools &amp; tailored AI Tutor.
                                 </p>
                             </div>
 
-                            <div className="rounded-xl border border-amber-200/80 bg-amber-50/50 p-3.5">
-                                <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">
+                            <div className="rounded-xl border border-amber-200/80 bg-amber-50/50 p-4">
+                                <p className="text-xs font-extrabold uppercase tracking-wider text-amber-800">
                                     Physician Assistant · MDC
                                 </p>
-                                <p className="mt-1 text-xs font-bold text-slate-900">
+                                <p className="mt-1.5 text-sm font-bold text-slate-900">
                                     PA Clinical Track (Act 857 Part Two)
                                 </p>
-                                <p className="mt-1 text-[11px] text-slate-600 leading-snug">
+                                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
                                     Clinical vignettes, differentials, GHS STG management plans, Viva &amp; case studies.
                                 </p>
                             </div>
