@@ -892,22 +892,22 @@ export default function SubscribePage() {
                 {/* INCLUDED TOOLS */}
                 <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
                     <div>
-                        <h2 className="text-base font-bold text-gray-900">What&apos;s included in every Pro Pass (All 13 Programmes)</h2>
-                        <p className="text-xs text-gray-500">Everything unlocks immediately upon activation</p>
+                        <h2 className="text-lg sm:text-xl font-extrabold text-gray-900">What&apos;s included in every Pro Pass (All 13 Programmes)</h2>
+                        <p className="mt-0.5 text-sm text-gray-600">Everything unlocks immediately upon activation</p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {(user?.program && isAlliedHealthProgram(user.program) && !(user?.is_staff || user?.is_superuser) ? ALLIED_INCLUDED_FEATURES : INCLUDED_FEATURES).map((item) => (
                             <div
                                 key={item.title}
-                                className="rounded-xl border border-gray-200/80 bg-gray-50/50 p-3.5 flex items-start gap-3"
+                                className="rounded-xl border border-gray-200/80 bg-gray-50/50 p-4 flex items-start gap-3.5"
                             >
                                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 border border-brand-100">
                                     {item.icon}
                                 </div>
                                 <div className="min-w-0">
-                                    <p className="text-xs sm:text-sm font-semibold text-gray-900">{item.title}</p>
-                                    <p className="mt-0.5 text-xs text-gray-600 leading-relaxed">{item.detail}</p>
+                                    <p className="text-sm sm:text-base font-bold text-gray-900">{item.title}</p>
+                                    <p className="mt-1 text-xs sm:text-sm text-gray-600 leading-relaxed">{item.detail}</p>
                                 </div>
                             </div>
                         ))}
@@ -916,7 +916,7 @@ export default function SubscribePage() {
 
                 {/* FAQ */}
                 <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-sm space-y-3">
-                    <h2 className="text-base font-bold text-gray-900">Frequently Asked Questions</h2>
+                    <h2 className="text-lg sm:text-xl font-extrabold text-gray-900">Frequently Asked Questions</h2>
                     <div className="space-y-2">
                         {FAQS.map((item, idx) => {
                             const isOpen = openFaqIndex === idx
@@ -927,7 +927,7 @@ export default function SubscribePage() {
                                         onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                                         className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left bg-gray-50/60 hover:bg-gray-50"
                                     >
-                                        <span className="text-xs sm:text-sm font-semibold text-gray-900">{item.q}</span>
+                                        <span className="text-sm sm:text-base font-semibold text-gray-900">{item.q}</span>
                                         <svg
                                             className={`h-4 w-4 shrink-0 text-gray-500 transition-transform ${
                                                 isOpen ? "rotate-180" : ""
@@ -941,7 +941,7 @@ export default function SubscribePage() {
                                         </svg>
                                     </button>
                                     {isOpen && (
-                                        <div className="px-4 py-3 text-xs text-gray-600 leading-relaxed bg-white border-t border-gray-100">
+                                        <div className="px-4 py-3.5 text-sm text-gray-600 leading-relaxed bg-white border-t border-gray-100">
                                             {item.a}
                                         </div>
                                     )}
