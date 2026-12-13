@@ -1,0 +1,3146 @@
+{
+  "HIM-314": [
+    {
+      "text": "Which medical record numbering system assigns a unique folder number at a patient's FIRST encounter and keeps that SAME number across every subsequent visit?",
+      "rationale": "The Unit Numbering System gives each patient one lifelong folder number, simplifying longitudinal chart consolidation and retrieval.",
+      "choices": [
+        {
+          "text": "Unit numbering system",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Serial numbering system",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serial-unit numbering system",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Random ward numbering",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Terminal Digit Filing (TDF) for a 6-digit folder number such as `48-19-25`, which pair of digits forms the PRIMARY filing section?",
+      "rationale": "Terminal digit filing reads the last two digits (`25`) as the primary section, the middle two (`19`) as the secondary division, and the leading two (`48`) as tertiary.",
+      "choices": [
+        {
+          "text": "The leading digits (`48`)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The final two digits (`25`)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The middle two digits (`19`)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only odd digits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do high-volume hospital records departments generally prefer Terminal Digit Filing over Straight Numeric Filing?",
+      "rationale": "TDF distributes new folders evenly across primary shelves and reduces transposition/filing errors compared with adding everything at the high end of straight numeric shelves.",
+      "choices": [
+        {
+          "text": "It eliminates outguides completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It requires zero folder labels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "It balances shelf growth evenly and lowers filing/transposition errors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "It deletes inactive folders automatically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary operational purpose of an 'outguide' (or charge-out card/marker) in a physical medical records library?",
+      "rationale": "An outguide marks where a pulled folder belongs and records who borrowed it, destination unit, and date—preventing lost charts and misfiling.",
+      "choices": [
+        {
+          "text": "Covering windows against sunlight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroying old consents",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Holding prescriptions for patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Marking a folder's home spot and tracking who holds it while out",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'quantitative analysis' of a newly discharged patient folder verify?",
+      "rationale": "Quantitative analysis checks that required forms, signatures, dates, and patient identifiers are present—whereas qualitative analysis checks clinical consistency and completeness of documentation.",
+      "choices": [
+        {
+          "text": "Presence of required forms, identifiers, dates, and required signatures",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Drug price markups in pharmacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ambulance tyre pressure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Staff annual leave balances",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which filing arrangement groups documents inside a patient chart by SOURCE or DEPARTMENT (e.g., all lab sheets together, all nursing notes together)?",
+      "rationale": "Source-oriented medical records (SOMR) group entries by origin/department, whereas Problem-Oriented Medical Records (POMR) organize around specific clinical problems.",
+      "choices": [
+        {
+          "text": "Problem-oriented record (POMR)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Source-oriented record (SOMR)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Alphabetical surname only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronological by month of birth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should a records officer do when a clinical chart has an error made by a clinician?",
+      "rationale": "Proper record correction uses a single line through the error (preserving legibility), dated/timed and initialled/signed with reason—never white-out, erasure, or obliteration.",
+      "choices": [
+        {
+          "text": "Use white-out or ink scribbles to erase it completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tear out the page immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Draw a single line keeping text legible, note correction details, and initial/date",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leave it blank without explanation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'retention and disposal scheduling' essential for health records management?",
+      "rationale": "Retention schedules define how long records must be kept for care, legal, and regulatory needs and specify secure, authorized destruction/archiving once eligible.",
+      "choices": [
+        {
+          "text": "Tearing up active inpatient charts weekly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dumping folders in open yard bins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Selling patient charts as waste paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Balancing legal/care retention periods with space limits and secure disposal",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Serial-Unit numbering system, how are records managed when a patient returns for a later visit?",
+      "rationale": "A new number is issued for the return episode, and previous folder numbers/records are brought forward and consolidated under the latest number.",
+      "choices": [
+        {
+          "text": "Issues a new number per visit while bringing prior records forward under the latest number",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Never links past and present visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deletes all prior visit history",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Applies only to morgue logs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which environmental hazard poses a major physical threat to paper health records in tropical climates if unmanaged?",
+      "rationale": "High humidity, leaks, poor airflow, pests/rodents, and fire damage paper folders rapidly without proper shelving, climate/airflow control, and fire safety.",
+      "choices": [
+        {
+          "text": "Excessive sub-zero snow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High humidity, water leaks, pests, and fire risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low gravity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ultraviolet keyboards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-315": [
+    {
+      "text": "What does HL7 / FHIR primarily support in healthcare systems integration?",
+      "rationale": "Health Level Seven (HL7) and FHIR standards define structured data formats and APIs for exchanging clinical and administrative health information across systems.",
+      "choices": [
+        {
+          "text": "Standardized health data exchange and interoperability across clinical systems",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing all network switches with candles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing pharmacy labels on wood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculating staff pension tax",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is an 'interface' in healthcare systems integration?",
+      "rationale": "An interface connects two distinct systems (such as a lab analyser/LIS and an EMR) so data can pass automatically or via agreed messages without manual re-entry.",
+      "choices": [
+        {
+          "text": "A connection enabling data exchange between two distinct systems",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A physical hospital door",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A broken database table",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A connection enabling data exchange between two distinct systems",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'data mapping' matter when integrating a registration module with a laboratory or billing system?",
+      "rationale": "Different systems may use different field names, code sets, or formats; mapping aligns source fields/codes accurately to target fields so meaning is preserved.",
+      "choices": [
+        {
+          "text": "Drawing paper maps of hospital roads",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aligning source and target data fields, formats, and codes accurately",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Randomizing patient ages during transfer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring mismatched units",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which rollout approach deploys a new integrated health system to ONE pilot unit or clinic first before wider rollout?",
+      "rationale": "Pilot implementation tests real-world workflow, integration, and support issues in a controlled setting before scaling hospital-wide.",
+      "choices": [
+        {
+          "text": "Pilot implementation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unannounced total shutdown",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero staff training",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting test data before testing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a key risk of manual 'workarounds' (such as copying data into unofficial spreadsheets) when an integrated system has usability friction?",
+      "rationale": "Shadow spreadsheets fragment data, create version conflicts, lose audit trails, and weaken privacy and data quality.",
+      "choices": [
+        {
+          "text": "Fragmented data, version mismatches, lost audit trails, and privacy risks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Automatic 100% data synchronization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stronger encryption automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elimination of duplicate records",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'regression testing' verify after updating or integrating a module in an active health information system?",
+      "rationale": "Regression testing checks that existing working features were not broken by recent code, integration, or configuration changes.",
+      "choices": [
+        {
+          "text": "Confirming existing features still work after updates or integration changes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rewinding clock time on all PCs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting historical encounter tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Testing only hardware power cords",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of a 'message queue' or retry mechanism in system integration over unreliable networks?",
+      "rationale": "Queuing and controlled retries buffer messages when a remote endpoint or network link is temporarily slow or unreachable, reducing lost transactions.",
+      "choices": [
+        {
+          "text": "Buffering and retrying messages safely when network links or endpoints hiccup",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dropping every third patient record silently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blocking all database writes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing user authentication",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should clinical and records staff participate alongside IT engineers during system integration?",
+      "rationale": "Clinical and HIM staff spot real workflow bottlenecks, terminology nuances, and safety risks that pure technical specs alone often miss.",
+      "choices": [
+        {
+          "text": "They ensure real clinical/records workflows, terminology, and safety needs are reflected",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clinical staff never use system outputs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Integration needs zero domain input",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IT engineers write all clinical diagnoses",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'post-implementation support' (hypercare) provide right after a system goes live?",
+      "rationale": "Structured early go-live support resolves issues quickly, coaches users in real time, and stabilizes workflows before transitioning to routine operations.",
+      "choices": [
+        {
+          "text": "Rapid issue triage, user coaching, and workflow stabilization right after go-live",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Abandoning users immediately after launch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disabling helpdesks for six months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reverting to guesswork",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which governance practice prevents unauthorized schema or interface changes from breaking live hospital workflows?",
+      "rationale": "Change control (reviewing impact, testing in staging, scheduling maintenance windows, and documenting rollbacks) protects live operational stability.",
+      "choices": [
+        {
+          "text": "Formal change control with impact review, staging tests, and rollback plans",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Editing live production code directly during peak clinic hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping documentation of changes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing admin credentials freely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-316": [
+    {
+      "text": "What is the primary purpose of a 'job description' in healthcare human resource management?",
+      "rationale": "A job description defines core duties, reporting lines, responsibilities, and expected performance standards for a role.",
+      "choices": [
+        {
+          "text": "Clarifying duties, reporting lines, responsibilities, and role expectations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Listing employee home bank PINs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing orientation training",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Setting hospital electricity tariffs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is structured 'onboarding and orientation' vital for new or rotating staff and interns in a records unit?",
+      "rationale": "Orientation aligns newcomers on confidentiality, SOPs, folder retrieval/coding rules, safety, and escalation paths from day one.",
+      "choices": [
+        {
+          "text": "Aligning newcomers on confidentiality, SOPs, workflows, and escalation early",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving new staff without guidance for weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping privacy rules on day one",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigning unverified high-risk tasks blindly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a 'performance appraisal' fair and constructive in a healthcare team?",
+      "rationale": "Objective criteria tied to role expectations, regular two-way feedback, documented evidence, and development support make appraisals constructive.",
+      "choices": [
+        {
+          "text": "Clear role criteria, objective evidence, two-way feedback, and growth support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Relying purely on rumour or personal bias",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Never sharing feedback with the employee",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grading everyone identically regardless of work",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'shift scheduling' directly impact patient safety and data accuracy in a 24-hour facility?",
+      "rationale": "Balanced shift rotation, adequate rest, and clear handoffs reduce fatigue-related errors in registration, triage, and record handling.",
+      "choices": [
+        {
+          "text": "Balanced shifts and rest reduce fatigue errors across continuous operations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fatigued staff make fewer mistakes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Schedules do not affect error rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Handoffs are unnecessary between shifts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'burnout' in healthcare and health information workers, and why does it matter?",
+      "rationale": "Burnout involves emotional exhaustion, depersonalization, and reduced efficacy from chronic workplace stress—hurting staff wellbeing, retention, and care/data quality.",
+      "choices": [
+        {
+          "text": "Chronic stress exhaustion/detachment harming wellbeing, retention, and quality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A normal computer battery warning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A quick morning coffee break",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A seasonal weather pattern",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'continuing professional development (CPD)' important for HIM professionals?",
+      "rationale": "CPD keeps staff current with evolving coding/classification standards, digital health systems, privacy regulations, and quality practices.",
+      "choices": [
+        {
+          "text": "Keeping skills current with evolving standards, systems, and regulations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making staff forget basic fundamentals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing formal qualifications with guesswork",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding new tools permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'staff retention' and why do managers track turnover?",
+      "rationale": "High turnover disrupts continuity, increases hiring/training costs, and erodes institutional workflow knowledge.",
+      "choices": [
+        {
+          "text": "Keeping skilled staff over time to preserve continuity and institutional knowledge",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Firing everyone every month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring why staff leave",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counting only office chairs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In team leadership, what does 'psychological safety' encourage among team members?",
+      "rationale": "Psychological safety lets team members speak up about near misses, confusion, or workflow risks without fear of humiliation or unfair retaliation.",
+      "choices": [
+        {
+          "text": "Speaking up about risks, questions, and near misses without fear of unfair blame",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding mistakes until crises occur",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Silencing junior staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring safety hazards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When training staff on a new electronic workflow, which approach is typically most effective?",
+      "rationale": "Combining concise job aids/SOPs, hands-on practice with realistic scenarios, and follow-up coaching builds lasting competence.",
+      "choices": [
+        {
+          "text": "Hands-on practice, clear SOP job aids, and follow-up support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reading a 200-page manual aloud once with zero practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving no examples or support",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Testing features that don't exist yet",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of clear 'escalation pathways' in daily unit supervision?",
+      "rationale": "Clear escalation rules tell staff when to handle a task independently and when/how to alert a supervisor or technical lead promptly.",
+      "choices": [
+        {
+          "text": "Clarifying when and how to alert supervisors or specialists for timely resolution",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Creating confusion about who is responsible",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delaying urgent issues until next month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bypassing all safety rules",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-317": [
+    {
+      "text": "What is 'digital health' (eHealth) in broad terms?",
+      "rationale": "Digital health applies information and communication technologies—such as EHRs, telehealth, mobile health, and analytics—to support health and care.",
+      "choices": [
+        {
+          "text": "Using ICT tools like EHRs, telehealth, mHealth, and analytics to support health",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using only stone tablets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Banning computers from hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Selling video games in clinics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'telemedicine / telehealth' primarily designed to overcome?",
+      "rationale": "Telehealth bridges geographic distance and specialist access gaps by connecting patients and providers remotely via communication tools.",
+      "choices": [
+        {
+          "text": "Geographic and access barriers by connecting care remotely",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "All need for physical clinical examination in every case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All battery power limits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All data privacy responsibilities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'data governance' increasingly important alongside health analytics and AI tools?",
+      "rationale": "Data governance defines accountability, data quality, consent/privacy boundaries, bias checks, and appropriate use of health data.",
+      "choices": [
+        {
+          "text": "Establishing accountability, quality, privacy, fairness, and safe data use",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing unrestricted public dumping of raw patient files",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disabling accuracy checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring regulatory compliance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In health information, what does 'secondary use of health data' refer to?",
+      "rationale": "Secondary use applies clinical/operational data collected primarily for care to purposes such as public health surveillance, quality improvement, research, and planning.",
+      "choices": [
+        {
+          "text": "Using care data for surveillance, quality improvement, planning, or research",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using a patient's folder as a coffee coaster",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting clinical notes after triage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing duplicate bills for fun",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'de-identification / anonymization' intended to do when sharing datasets for research or analytics?",
+      "rationale": "Removing or obscuring direct and quasi-identifiers reduces re-identification risk while preserving analytical utility.",
+      "choices": [
+        {
+          "text": "Reducing individual re-identification risk when datasets are analyzed or shared",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Publishing full names, national IDs, and phone numbers openly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Corrupting all numerical values randomly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing research ethics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should health workers critically verify outputs from AI or automated tools before relying on them?",
+      "rationale": "Automated/AI outputs can reflect biased or incomplete data, misread noisy inputs, or produce plausible-sounding inaccuracies—requiring human verification and accountability.",
+      "choices": [
+        {
+          "text": "Automated outputs can contain errors, bias, or misreadings requiring human review",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "AI never makes mistakes under any condition",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Human judgement is never needed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verification slows down accuracy permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'data literacy' mean for health information and healthcare professionals?",
+      "rationale": "Data literacy is the ability to read, question, validate, interpret, and communicate health data responsibly in context.",
+      "choices": [
+        {
+          "text": "Ability to read, validate, interpret, and communicate data responsibly in context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Knowing how to type fast only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Memorizing random numbers without meaning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding charts completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which factor often challenges digital health adoption in low-resource or rural health facilities?",
+      "rationale": "Power instability, intermittent connectivity, device/maintenance constraints, and training gaps commonly affect digital health sustainability.",
+      "choices": [
+        {
+          "text": "Power reliability, connectivity gaps, equipment maintenance, and training needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Too much free electricity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive staff spare time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete absence of health data",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'health information exchange (HIE)' support across facilities?",
+      "rationale": "HIE enables authorized sharing of relevant patient health information across organizations to improve care coordination and avoid repeated tests.",
+      "choices": [
+        {
+          "text": "Authorized sharing of patient info across care sites to support coordination",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Public broadcasting of private diagnoses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Locking records away from receiving clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing every chart twice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'data provenance' (lineage/source tracking) helpful in health analytics?",
+      "rationale": "Knowing where data originated, how it was transformed, and when it was updated helps analysts trust results and trace anomalies.",
+      "choices": [
+        {
+          "text": "Tracking data origin, transformations, and updates to verify trustworthiness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding where numbers came from",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting timestamps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mixing unrelated datasets without labels",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-318": [
+    {
+      "text": "Why is accurate 'clinical coding' critical for health insurance claims and reimbursement?",
+      "rationale": "Accurate diagnosis and procedure codes translate clinical documentation into standardized billing/reimbursement data that insurers adjudicate fairly and audit cleanly.",
+      "choices": [
+        {
+          "text": "Translating clinical care accurately into standardized codes for claims and reimbursement",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inventing random diagnoses to inflate bills",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing clinician notes with guesses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping claim checks before submission",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the golden rule of ethical clinical coding regarding documentation?",
+      "rationale": "Coders code what is documented in the health record by authorized clinicians—never guessing, upcoding unsupported diagnoses, or fabricating entries.",
+      "choices": [
+        {
+          "text": "Code strictly what is clinically documented without guessing or unsupported upcoding",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Upgrade every mild visit to severe disease regardless of notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assign codes before reading the chart",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore missing discharge notes permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'claim rejection' or 'claim denial' in healthcare revenue cycle management?",
+      "rationale": "A rejected or denied claim is returned or refused by a payer (such as NHIS or a private insurer) due to missing info, eligibility/coding mismatches, or policy rules.",
+      "choices": [
+        {
+          "text": "A claim returned or refused by a payer due to errors, missing data, or rule mismatches",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "An automatic bank transfer of extra profit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A patient discharge letter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A staff attendance sheet",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'pre-submission claim auditing/vetting' improve reimbursement performance?",
+      "rationale": "Checking completeness, patient/membership details, diagnosis-service alignment, and tariffs before submission reduces rejections, delays, and revenue leakage.",
+      "choices": [
+        {
+          "text": "Catching errors and mismatches before submission lowers rejections and payment delays",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sending incomplete claims intentionally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring payer billing rules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroying claim receipts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'upcoding' in healthcare billing and coding compliance?",
+      "rationale": "Upcoding assigns a higher-paying or more severe code than the documented clinical condition/service warrants—an improper/fraudulent billing risk.",
+      "choices": [
+        {
+          "text": "Assigning a more severe/higher-reimbursing code than clinical documentation supports",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Checking spelling on a form",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verifying patient date of birth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Archiving paid claims neatly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'unbundling' in medical billing and coding?",
+      "rationale": "Unbundling bills component parts of a procedure/service separately when a single bundled code or tariff applies improperly.",
+      "choices": [
+        {
+          "text": "Billing components separately when a bundled code/tariff applies improperly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Folding paper claims neatly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Backing up a database",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scheduling outpatient clinics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is clear communication between HIM coders and clinicians helpful when chart documentation is ambiguous?",
+      "rationale": "Ethical clinical queries ask clinicians to clarify ambiguous or incomplete notes—without leading them toward a specific diagnosis—so records and codes stay accurate.",
+      "choices": [
+        {
+          "text": "Clarifying ambiguous documentation ethically without leading the clinician",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Telling the clinician which diagnosis to write regardless of findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forging a doctor's signature",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guessing codes silently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'revenue cycle management (RCM)' encompass in a hospital?",
+      "rationale": "RCM spans registration, eligibility/insurance verification, clinical documentation/coding, claim submission, payment posting, and denial follow-up.",
+      "choices": [
+        {
+          "text": "End-to-end financial workflow from registration and coding to billing and payment reconciliation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only buying office stationery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cleaning ward floors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measuring outdoor rainfall",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is tracking 'days in accounts receivable' or 'claim turnaround/vetting time' useful for HIM/billing leads?",
+      "rationale": "Monitoring billing cycle bottlenecks highlights delayed vetting, missing signatures, or slow payer follow-up so cash flow stays healthy.",
+      "choices": [
+        {
+          "text": "Identifying billing bottlenecks and supporting timely cash flow and follow-up",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing financial accounting completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding unpaid claims forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reducing record accuracy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'duplicate billing' and how do proper checks prevent it?",
+      "rationale": "Submitting the same service/claim twice wastes resources and risks compliance flags; tracking claim IDs, dates, and service logs prevents duplicate submissions.",
+      "choices": [
+        {
+          "text": "Submitting the same charge/claim twice; prevented by tracking IDs, dates, and logs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Printing two copies of a receipt for the patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Backing up billing databases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Correcting a genuine rejection once",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-325": [
+    {
+      "text": "In advanced medical records management, what is the primary goal of 'chart completion/deficiency tracking'?",
+      "rationale": "Tracking missing discharge summaries, unsigned orders, or incomplete notes ensures timely completion for care continuity, coding, and medicolegal readiness.",
+      "choices": [
+        {
+          "text": "Tracking and resolving missing signatures, notes, or required elements promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Throwing away incomplete charts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blocking doctors from seeing patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting discharge dates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do health facilities maintain 'inactive' or 'archived' storage separate from active shelves?",
+      "rationale": "Moving low-frequency or closed records to organized archival storage frees active space for rapid retrieval while preserving compliance and retrieval access.",
+      "choices": [
+        {
+          "text": "Freeing active retrieval space while preserving organized access and retention compliance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Losing old records permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mixing active and archived charts randomly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring legal retention periods",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'legal hold' (litigation hold) on a medical record?",
+      "rationale": "A legal hold suspends routine destruction/disposal of relevant records when legal action, inquiry, or investigation is pending or reasonably anticipated.",
+      "choices": [
+        {
+          "text": "Suspending routine disposal of relevant records during legal/regulatory review",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Locking a patient in a room",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting evidence before an inquiry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Charging extra folder fees",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice supports safe 'release of information (ROI)' for third-party requests such as insurance, legal, or transfer requests?",
+      "rationale": "Verifying requester identity/authority, checking valid patient consent or legal basis, logging disclosures, and releasing only authorized minimum necessary scope.",
+      "choices": [
+        {
+          "text": "Verifying authority/consent, checking scope, and logging the disclosure",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Handing full charts to anyone asking verbally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Releasing records without logging",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing unrelated third-party family details carelessly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a key benefit of 'scanning/digitization' legacy paper records when paired with indexing and QC?",
+      "rationale": "Properly indexed and quality-checked digital images speed access, reduce physical wear/loss risk, and save floor space—provided indexing and authenticity are verified.",
+      "choices": [
+        {
+          "text": "Faster access, space savings, and reduced physical wear when indexed and verified",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Scanning blurry pages with zero index makes files instantly searchable",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroying originals before checking scan quality",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating all access controls",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'record integrity' in health records management?",
+      "rationale": "Integrity means data/records are complete, accurate, authentic, and protected against unauthorized alteration or corruption.",
+      "choices": [
+        {
+          "text": "Completeness, accuracy, authenticity, and protection from unauthorized alteration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making folder covers bright yellow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing anyone to overwrite past notes silently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing files without headers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is an 'annual records audit' or 'quality spot-check' valuable for a Health Information Unit?",
+      "rationale": "Periodic audits measure retrieval accuracy, filing error rates, completeness, and SOP compliance so managers can fix weaknesses systematically.",
+      "choices": [
+        {
+          "text": "Measuring filing/retrieval accuracy, completeness, and compliance to guide improvements",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Punishing staff with arbitrary fines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing daily work",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stopping record-keeping",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'disaster recovery plan' protect health records against fire, flood, or hardware failure?",
+      "rationale": "Disaster recovery defines prioritized response, backup restoration, and continuity workflows so critical records and operations recover quickly after emergencies.",
+      "choices": [
+        {
+          "text": "Defining emergency response, backup recovery, and continuity steps after disruptions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hoping disasters never occur",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping only one unbacked copy in a leaky room",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring power and fire safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'misfiled folder' impact in a busy outpatient clinic?",
+      "rationale": "Misfiled charts delay clinical care, cause duplicate folder creation, waste staff search time, and risk wrong-patient confusion.",
+      "choices": [
+        {
+          "text": "Delayed care, wasted search time, duplicate folders, and potential confusion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Faster patient check-in automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lower storage space usage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Better clinical safety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes 'certificate of destruction' important when authorized records are disposed of?",
+      "rationale": "Documenting destruction date, record series/range covered, authorization, and method provides a clean audit trail after retention expires.",
+      "choices": [
+        {
+          "text": "Providing an auditable record of authorized disposal after retention rules are met",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing disposal without approval",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroying active patient charts early",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing secure shredding/incineration",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-326": [
+    {
+      "text": "What core clinical advantage does an Electronic Health Record (EHR) provide over scattered paper charts?",
+      "rationale": "EHRs allow authorized clinicians to view structured histories, allergies, medications, and results promptly across care points without waiting on physical folder transit.",
+      "choices": [
+        {
+          "text": "Timely access to allergies, histories, orders, and results across authorized care points",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating the need for accurate clinical documentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing unauthenticated visitors to edit notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removing all error checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Clinical Decision Support (CDS)' within an EHR?",
+      "rationale": "CDS provides timely, context-relevant alerts, reminders, order sets, or guidelines (such as drug-allergy alerts) to support safer clinical decisions.",
+      "choices": [
+        {
+          "text": "Timely alerts, reminders, and guidance (like allergy/interaction checks) supporting care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A tool that makes clinical decisions without clinician oversight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A screen saver animation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A billing printer driver",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can 'alert fatigue' become a problem in poorly tuned EHR systems?",
+      "rationale": "Excessive low-value or repetitive pop-up alerts desensitize busy clinicians, risking missed critical warnings.",
+      "choices": [
+        {
+          "text": "Too many low-value alerts can desensitize users and risk missing critical warnings",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Alerts never appear on screens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alert fatigue improves attention to every pop-up",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only IT staff see EHR alerts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Computerized Provider Order Entry (CPOE)' in an EHR?",
+      "rationale": "CPOE enables authorized clinicians to enter diagnostic, medication, and care orders electronically—improving legibility, routing speed, and decision checks.",
+      "choices": [
+        {
+          "text": "Electronic entry of orders (labs, imaging, medications) with faster routing and checks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Scanning handwritten bills after discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counting hospital beds manually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sending marketing SMS messages",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must EHR systems enforce 'amendments/addenda' rather than silently overwriting finalized clinical notes?",
+      "rationale": "Appending dated/attributed addenda or documented amendments preserves historical integrity and auditability rather than erasing what was originally recorded.",
+      "choices": [
+        {
+          "text": "Preserving historical record integrity and audit trails rather than silently erasing entries",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making old clinical entries vanish completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing anonymous edits after discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping timestamps on updates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'patient portal' in health information systems?",
+      "rationale": "A patient portal gives patients secure online/mobile access to selected health summaries, appointments, results, or messages with appropriate authentication.",
+      "choices": [
+        {
+          "text": "Secure patient-facing access to selected health info, appointments, or messages",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A public website exposing all hospital records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A surgical operating table",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A hardware firewall box",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'hybrid health record' environment?",
+      "rationale": "A hybrid record combines electronic components (such as EHR notes, lab/billing modules) with scanned or paper-based documents during transition or specific workflows.",
+      "choices": [
+        {
+          "text": "Combining electronic records with scanned/paper components in a facility",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A record stored only on cassette tapes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A record with zero patient data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An EHR that runs without electricity or battery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'structured data' (e.g., standardized fields/codes) valuable alongside narrative notes in an EHR?",
+      "rationale": "Structured fields support reliable searching, quality reporting, CDS rules, and analytics, while narrative notes capture rich clinical context.",
+      "choices": [
+        {
+          "text": "Enabling reliable querying, quality reporting, and analytics alongside narrative context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making clinical stories impossible to write",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing clinical judgement with numbers alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slowing down every search to hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'downtime readiness' in an EHR-enabled hospital?",
+      "rationale": "Having clear paper/downtime forms, backup access, and reconciliation SOPs ensures safe care continues during power, network, or system outages.",
+      "choices": [
+        {
+          "text": "Having backup workflows, downtime forms, and reconciliation steps during outages",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sending all patients home whenever Wi-Fi flickers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Never practicing outage procedures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming EHRs never experience downtime",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should 'downtime data' entered on paper during an EHR outage be handled once the system comes back online?",
+      "rationale": "Reconciling and entering/linking downtime clinical and billing records accurately according to SOP prevents gaps between paper and electronic histories.",
+      "choices": [
+        {
+          "text": "Reconciling and entering/linking downtime entries accurately per SOP once restored",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Throwing downtime sheets away without reconciliation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Duplicating every entry five times",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping verification completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-327": [
+    {
+      "text": "What is the primary purpose of a 'data warehouse' compared with an operational transactional database (OLTP)?",
+      "rationale": "Data warehouses integrate historical data from multiple sources in a structure optimized for reporting, trend analysis, and decision support rather than live transaction speed.",
+      "choices": [
+        {
+          "text": "Integrating historical multi-source data for reporting, trends, and decision support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing daily patient registration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Storing only temporary clipboard text",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Formatting hard drives every hour",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'ETL' stand for in data warehousing pipelines?",
+      "rationale": "Extract, Transform, Load pulls data from source systems, cleans/standardizes/maps it, and loads it into the analytical warehouse.",
+      "choices": [
+        {
+          "text": "Extract, Transform, Load",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypt, Transmit, Lock",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Erase, Truncate, Lose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Export, Translate, Loop",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'data cleaning' essential before warehouse loading or data mining?",
+      "rationale": "Missing values, duplicates, typos, and inconsistent units/codes distort summaries and models—cleaning improves reliability ('garbage in, garbage out').",
+      "choices": [
+        {
+          "text": "Handling duplicates, missing/inconsistent values, and errors so analysis isn't distorted",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making clean data intentionally inaccurate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting all valid rows",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping validation completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In analytics, what is the difference between 'descriptive analytics' and 'predictive analytics'?",
+      "rationale": "Descriptive analytics summarizes what happened historically (counts, rates, trends), whereas predictive analytics estimates likelihood of future outcomes from patterns.",
+      "choices": [
+        {
+          "text": "Descriptive summarizes historical patterns; predictive estimates future outcome likelihoods",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Predictive analytics can predict the future with 100% certainty",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Descriptive analytics only uses guesses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They are identical terms",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'data mining' in health information analytics?",
+      "rationale": "Data mining applies statistical, pattern-discovery, or machine-learning techniques to uncover useful patterns, clusters, or associations in large datasets.",
+      "choices": [
+        {
+          "text": "Discovering patterns, associations, or clusters in datasets using analytical methods",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Digging soil behind a clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting database tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing raw tables without analysis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'context' critical when interpreting health indicators or dashboard trends?",
+      "rationale": "Shifts in reporting completeness, catchment population, clinic staffing, or disease definitions can look like real trend changes if context is ignored.",
+      "choices": [
+        {
+          "text": "Reporting shifts, denominator changes, or operational events can mimic real trends",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Numbers always speak for themselves without context",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Denominators never matter in rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Context only slows down reading",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'data mart' in a health data architecture?",
+      "rationale": "A data mart is a focused subset of a data warehouse tailored to a specific department or domain (such as outpatient morbidity, pharmacy, or billing).",
+      "choices": [
+        {
+          "text": "A domain- or department-focused subset of data tailored for specific reporting needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A physical grocery shop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An unbacked temporary file",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A network cable tester",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must analysts watch for 'correlation vs causation' when exploring mined health data patterns?",
+      "rationale": "Two variables moving together may reflect confounding, chance, or shared external factors rather than one directly causing the other.",
+      "choices": [
+        {
+          "text": "Association alone does not prove cause due to confounding, chance, or shared factors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Correlation always proves direct causation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confounders never exist in health data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Causation requires zero evidence",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'metadata' provide in a data warehouse or analytical catalog?",
+      "rationale": "Metadata describes data definitions, sources, units, refresh schedules, and rules so users understand what a metric actually means.",
+      "choices": [
+        {
+          "text": "Definitions, sources, units, and rules explaining what data and metrics mean",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patient passwords in plain text",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unusable corrupted bytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hardware serial numbers only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a key ethical safeguard when analyzing health datasets for service planning or research?",
+      "rationale": "Protecting privacy, minimizing identifiable data, following approval/governance rules, and avoiding stigmatizing or misleading interpretations.",
+      "choices": [
+        {
+          "text": "Safeguarding privacy, using approved access, and avoiding misleading or harmful claims",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Publishing identifiable patient lists publicly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring data governance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cherry-picking numbers to deceive",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-415": [
+    {
+      "text": "Which triad forms the foundation of information security in health information systems?",
+      "rationale": "Confidentiality (authorized access only), Integrity (accurate, untampered data), and Availability (timely access when needed) define the CIA triad.",
+      "choices": [
+        {
+          "text": "Confidentiality, Integrity, and Availability (CIA triad)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "CPU, RAM, and Monitor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copy, Paste, and Delete",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Name, Age, and Gender",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'phishing' in cybersecurity?",
+      "rationale": "Phishing uses deceptive emails, messages, or fake login pages to trick users into revealing passwords, credentials, or sensitive data—or installing malware.",
+      "choices": [
+        {
+          "text": "Deceptive messages/pages tricking users into sharing credentials or triggering malware",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Catching fish in a pond",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Defragmenting a hard drive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Upgrading screen resolution",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'ransomware' and how does good backup practice help mitigate its impact?",
+      "rationale": "Ransomware encrypts or locks files/systems and demands payment; clean, tested, isolated backups enable recovery without paying extortion.",
+      "choices": [
+        {
+          "text": "Malware that encrypts/locks access; tested isolated backups aid recovery",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A free antivirus update",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A hardware cooling pad",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A normal spreadsheet formula",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Multi-Factor Authentication (MFA)' stronger than a password alone for accessing health systems?",
+      "rationale": "MFA combines two or more independent factors (e.g., something you know plus something you have/biometric), sharply reducing account takeover even if a password leaks.",
+      "choices": [
+        {
+          "text": "Requiring multiple independent verification factors reduces risk from leaked passwords",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing blank passwords on weekends",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing passwords on sticky notes on monitors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing one password across all staff",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'encryption at rest' protect?",
+      "rationale": "Encryption at rest scrambles stored data on disks, drives, or backups using cryptographic keys so unauthorized physical/storage access cannot read it easily.",
+      "choices": [
+        {
+          "text": "Stored data on drives, databases, or backups against unauthorized reading",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only text printed on paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chair cushions in waiting rooms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monitor glass clarity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'principle of least privilege' in access management?",
+      "rationale": "Users and services receive only the minimum access rights required to perform their legitimate duties—limiting damage from mistakes or compromise.",
+      "choices": [
+        {
+          "text": "Granting only the minimum access needed for a user's legitimate job role",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving every intern full system admin rights",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving shared accounts active with no owner",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring access reviews",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Ghana, what does the Data Protection Act, 2012 (Act 843) emphasize regarding personal data processing?",
+      "rationale": "Act 843 establishes core principles around lawful/fair processing, purpose limitation, data quality/security, data subject rights, and regulatory oversight by the Data Protection Commission.",
+      "choices": [
+        {
+          "text": "Lawful/fair processing, purpose limits, security safeguards, and data subject rights",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unrestricted public sale of personal health records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating all privacy safeguards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring security after breaches",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'patching / updating software' promptly important for information security?",
+      "rationale": "Security updates fix known software vulnerabilities that attackers otherwise exploit to gain access or deploy malware.",
+      "choices": [
+        {
+          "text": "Fixing known security vulnerabilities before attackers exploit them",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making computers run on water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removing all user accounts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disabling firewalls permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should a staff member do immediately if they suspect a workstation is infected or patient data may have been exposed?",
+      "rationale": "Disconnect/isolate safely per SOP if instructed, avoid unauthorized tampering, and report immediately to IT/security and unit leadership so containment and incident response start quickly.",
+      "choices": [
+        {
+          "text": "Report immediately per SOP and follow containment steps rather than hiding it",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Keep using the compromised PC to enter more records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delete system logs to cover up what happened",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait three months to mention it",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is locking a computer screen (`Win + L` or auto-lock) when stepping away important in a clinic or records office?",
+      "rationale": "Preventing casual onlookers or unauthorized passersby from viewing or altering open patient records on an unattended workstation.",
+      "choices": [
+        {
+          "text": "Preventing unauthorized viewing or tampering on an unattended screen",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Saving 100% of hospital electricity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Erasing the hard drive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing a backup copy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-416": [
+    {
+      "text": "In health IT project management, what defines a 'project' compared with routine ongoing operations?",
+      "rationale": "A project is a temporary endeavour with a defined start/end and specific deliverables/objectives, whereas routine operations run continuously.",
+      "choices": [
+        {
+          "text": "A temporary endeavour with defined goals/deliverables and a clear timeline",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "An endless task with no goals or schedule",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Daily routine filing with no end date",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Buying coffee once",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the classic 'triple constraints' often balanced in project management?",
+      "rationale": "Scope, time (schedule), and cost (budget)—all closely tied to quality—shape trade-offs throughout a project.",
+      "choices": [
+        {
+          "text": "Scope, time (schedule), and cost (budget)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Monitor, mouse, and keyboard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "North, south, and east",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Red, green, and blue",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'scope creep' in a health IT implementation project?",
+      "rationale": "Scope creep happens when unapproved features or expanding requirements get added gradually without adjusting time, cost, or resources—threatening delays and overruns.",
+      "choices": [
+        {
+          "text": "Uncontrolled expansion of project scope/features without schedule or budget adjustment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A slow internet browser",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Finishing ahead of schedule",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing clean documentation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'stakeholder engagement' critical in health IT projects?",
+      "rationale": "Clinicians, records officers, IT staff, management, and patients/payers have vital needs and influence—early engagement builds alignment and reduces pushback.",
+      "choices": [
+        {
+          "text": "Aligning key groups (clinical, HIM, IT, leadership) improves fit, buy-in, and adoption",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring end users until launch day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping budgets secret from sponsors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding status updates completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'project milestone' on a timeline?",
+      "rationale": "A milestone marks a significant checkpoint or deliverable completion (such as requirements sign-off, UAT completion, or pilot go-live).",
+      "choices": [
+        {
+          "text": "A significant checkpoint or key deliverable event along the project timeline",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A rock on a rural road",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A daily 5-minute stretch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An unrecorded task",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'risk register' support proactive project management?",
+      "rationale": "A risk register tracks potential risks, likelihood, impact, owners, and mitigation/contingency plans so teams respond early rather than scrambling reactively.",
+      "choices": [
+        {
+          "text": "Tracking potential risks, severity, owners, and mitigation actions proactively",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Guaranteeing zero risks ever occur",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing project schedules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording only completed invoices",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the value of a brief 'lessons learned' review after completing a health IT project or phase?",
+      "rationale": "Capturing what went well, what caused friction, and how issues were solved helps teams improve future rollouts and SOPs.",
+      "choices": [
+        {
+          "text": "Capturing practical insights to improve future rollouts, workflows, and planning",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assigning blame for every minor hiccup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting project files immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring user feedback completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is defining clear 'roles and responsibilities' (e.g., RACI or task ownership) important on a project team?",
+      "rationale": "Clear ownership prevents tasks from falling through the cracks or duplicating effort uncoordinated.",
+      "choices": [
+        {
+          "text": "Preventing dropped tasks and uncoordinated overlap across team members",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making nobody accountable for deliverables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slowing communication to zero",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing project goals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'feasibility assessment' evaluate before committing full resources to a health IT project?",
+      "rationale": "Feasibility checks practical viability across technical fit, operational workflow/staffing readiness, cost/budget, and schedule/legal constraints.",
+      "choices": [
+        {
+          "text": "Technical, operational, financial, and schedule practicality before full commitment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Choosing software purely by logo colour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping cost estimation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring local infrastructure limits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'deliverable' in project management?",
+      "rationale": "A deliverable is a tangible or verifiable output, document, module, or capability produced to complete a project phase or goal.",
+      "choices": [
+        {
+          "text": "A concrete, verifiable output, module, or document produced by the project",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A staff lunch break",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An unmeasured wish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A broken link",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-417": [
+    {
+      "text": "What is the primary purpose of a 'clinical abstract' or 'discharge summary' in medical records management?",
+      "rationale": "A discharge summary/abstract concisely synthesizes admission reason, key findings/diagnoses, treatments/procedures, condition at discharge, and follow-up instructions.",
+      "choices": [
+        {
+          "text": "Summarizing admission reason, findings/diagnoses, care given, and follow-up plan",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Listing only hospital cafeteria prices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing detailed inpatient clinical notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Storing patient credit card numbers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is maintaining a 'disease and procedure index' valuable in health information management?",
+      "rationale": "Indexing patients/encounters by diagnosis and procedure enables rapid retrieval of specific case cohorts for quality audits, clinical research, and disease reporting.",
+      "choices": [
+        {
+          "text": "Enabling retrieval of specific diagnosis/procedure cases for audits, research, and reporting",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Scrambling folder numbers randomly every week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting chronic disease records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing patient master indexes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In medicolegal contexts, why is 'contemporaneous, legible, and signed/dated documentation' vital in a medical record?",
+      "rationale": "Timely, clear, attributable notes provide credible evidence of care rendered and support continuity, clinical safety, and legal accountability.",
+      "choices": [
+        {
+          "text": "Supporting credible care evidence, continuity, safety, and legal accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing unsigned backdated guesses after disputes arise",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encouraging illegible abbreviations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removing dates from clinical entries",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should happen when a court subpoena or formal legal request seeks a patient's medical record?",
+      "rationale": "Follow institutional legal/HIM SOPs promptly—verifying validity/scope, notifying authorized legal/records leads, logging release, and protecting non-authorized data appropriately.",
+      "choices": [
+        {
+          "text": "Follow institutional legal/HIM SOPs to verify validity/scope and log release properly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Destroy the chart so nobody can see it",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post it publicly on a bulletin board",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore formal legal orders without escalating",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'informed consent' documentation significant in a patient's record?",
+      "rationale": "Documented informed consent records that risks, benefits, alternatives, and procedures were explained and agreed to appropriately before intervention.",
+      "choices": [
+        {
+          "text": "Recording that appropriate explanation and agreement occurred before care/procedures",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing clinician-patient communication",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing procedures without patient knowledge in routine non-emergency care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serving as a substitute for clinical notes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'maternity/obstetric' or 'child health' record expected to track longitudinally?",
+      "rationale": "Antenatal care, delivery details, maternal/newborn outcomes, growth, and immunization milestones support ongoing maternal and child care.",
+      "choices": [
+        {
+          "text": "Longitudinal antenatal, delivery, newborn, growth, and immunization milestones",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only vehicle registration numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only pharmacy wholesale invoices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only staff shoe sizes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'master folder tracking log' (or barcoded/electronic tracking) improve records operations?",
+      "rationale": "Tracking check-outs, returns, and overdue charts reduces missing folders and speeds turnaround for clinics, wards, and coding.",
+      "choices": [
+        {
+          "text": "Reducing missing charts and speeding retrieval/return across units",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Increasing lost folder rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating folder labels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slowing down every request intentionally",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'confidentiality training' necessary for all personnel—including cleaners, security, interns, and clerks—around health records?",
+      "rationale": "Any worker near folders, screens, or wards can encounter sensitive information; everyone shares responsibility for discretion and privacy.",
+      "choices": [
+        {
+          "text": "Everyone near records, screens, or care areas shares responsibility for discretion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only doctors ever see or hear patient details",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Privacy rules apply only to IT servers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Interns are exempt from confidentiality",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'record appraisal' in archival and health records management?",
+      "rationale": "Appraisal evaluates records' administrative, clinical, legal, fiscal, and historical/research value to set appropriate retention and archival/disposal actions.",
+      "choices": [
+        {
+          "text": "Evaluating clinical, legal, administrative, and historical value to guide retention/disposal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Guessing folder prices at a market",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counting staples in a box",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Repainting shelves",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a core quality goal of 'clinical documentation improvement (CDI)' in health records?",
+      "rationale": "Encouraging clear, specific, accurate, and complete clinical entries that reflect true patient severity, care provided, and outcomes.",
+      "choices": [
+        {
+          "text": "Promoting clear, specific, accurate documentation reflecting true care and severity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adding vague terms like 'fine' everywhere",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shortening notes until key facts vanish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing clinical facts with jargon",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-418": [
+    {
+      "text": "In web technology, what role does HTML play in a web page or web application?",
+      "rationale": "HTML (HyperText Markup Language) defines the semantic structure and content elements (headings, forms, tables, links, landmarks) of a web page.",
+      "choices": [
+        {
+          "text": "Structuring page content, headings, forms, links, and semantic elements",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Running SQL database backups on disk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypting Wi-Fi radio waves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cooling the CPU heatsink",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What role does CSS play in web development?",
+      "rationale": "CSS (Cascading Style Sheets) controls visual presentation—layout, spacing, typography, colours, and responsive adaptation across screen sizes.",
+      "choices": [
+        {
+          "text": "Controlling visual layout, spacing, typography, colours, and responsiveness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Storing relational tables permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compiling Python bytecode",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing HTTP requests",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key difference between 'client-side' (frontend) and 'server-side' (backend) execution in web apps?",
+      "rationale": "Frontend code runs in the user's browser (rendering UI and handling interaction), whereas backend code runs on servers (handling business logic, auth, database access, and APIs).",
+      "choices": [
+        {
+          "text": "Frontend runs in the browser UI; backend runs on servers handling logic, auth, and data",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Backend runs inside the user's mouse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Frontend directly replaces all databases securely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "There is no network communication between them",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'responsive web design' achieve for health portals or tools used on both phones and desktops?",
+      "rationale": "Responsive layouts adapt cleanly to narrow mobile screens and wide desktop monitors without awkward horizontal clipping or unreadable text.",
+      "choices": [
+        {
+          "text": "Adapting layout and readability cleanly across mobile and desktop screens",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forcing a 1,600px fixed table onto a tiny phone screen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disabling touch or keyboard navigation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blocking mobile browsers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'web accessibility' (such as readable contrast, proper labels, and keyboard support) important for health web apps?",
+      "rationale": "Accessible interfaces support users with visual, motor, or cognitive needs as well as anyone using a phone or keyboard in bright/challenging conditions.",
+      "choices": [
+        {
+          "text": "Supporting broader usability across diverse abilities, devices, and viewing conditions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making buttons invisible",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removing form labels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using tiny low-contrast text",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In HTTP/HTTPS web requests, what does status code `404 Not Found` indicate?",
+      "rationale": "HTTP 404 means the server could not find the requested resource or route at that URL.",
+      "choices": [
+        {
+          "text": "The requested resource or endpoint was not found at that URL",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The request succeeded with 200 OK",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The monitor cable fell out",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The database is 100% full of gold",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should web forms that submit sensitive or clinical data always use `HTTPS` rather than `HTTP`?",
+      "rationale": "HTTPS encrypts traffic in transit with TLS, preventing eavesdropping or tampering on networks between client and server.",
+      "choices": [
+        {
+          "text": "Encrypting data in transit so credentials or sensitive data aren't sent in plain text",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Making URLs shorter by ten characters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating need for server authentication",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converting HTML into PDF automatically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'JSON' (JavaScript Object Notation) commonly used for in modern web APIs?",
+      "rationale": "JSON is a lightweight, human-readable structured text format widely used to exchange data between web clients, APIs, and services.",
+      "choices": [
+        {
+          "text": "Lightweight structured data exchange between clients, APIs, and services",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A physical hard drive connector",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A blood pressure cuff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A paper folder binder",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'XSS (Cross-Site Scripting)' a security concern in web applications that render user-supplied text?",
+      "rationale": "If untrusted user input is rendered raw into HTML without escaping/sanitization, attackers can inject malicious scripts that execute in other users' browsers.",
+      "choices": [
+        {
+          "text": "Unescaped user input rendered in HTML can allow script injection in browsers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "XSS speeds up CSS animations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "XSS fixes broken Wi-Fi antennas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "XSS replaces database backups",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'session management / authentication' critical before exposing patient or operational data in a web app?",
+      "rationale": "Verifying user identity and managing sessions/tokens safely ensures only authenticated, authorized users access protected features and records.",
+      "choices": [
+        {
+          "text": "Ensuring only verified, authorized users access protected data and actions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing anyone to open private dashboards directly by guessing a URL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Storing session secrets in public client logs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Never expiring inactive sessions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
