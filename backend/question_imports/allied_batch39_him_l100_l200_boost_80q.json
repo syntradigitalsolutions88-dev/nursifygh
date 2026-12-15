@@ -1,0 +1,2098 @@
+{
+  "HIM-111": [
+    {
+      "text": "Under terminal digit filing, where is medical record number 14-62-08 filed?",
+      "rationale": "Terminal digit filing reads pairs from right to left: last two digits are primary (08), middle two secondary (62), and first two tertiary (14).",
+      "choices": [
+        {
+          "text": "Primary 08, secondary 62, tertiary 14",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Primary 08, secondary 14, tertiary 62",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary 14, secondary 62, tertiary 08",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary 62, secondary 08, tertiary 14",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do busy district hospitals prefer terminal digit filing over straight numeric filing?",
+      "rationale": "Because the last two digits vary randomly across consecutive admissions, active folders distribute evenly across all 100 primary shelves (00-99).",
+      "choices": [
+        {
+          "text": "Eliminates the need for numeric record numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spreads active folders evenly across 100 shelves",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Places every recent admission on one main shelf",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Groups patient records strictly by surname letter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary purpose of the Master Patient Index (MPI) in a health records unit?",
+      "rationale": "The MPI permanently links verified patient identifying details to one unique Medical Record Number across every visit.",
+      "choices": [
+        {
+          "text": "Tracks daily ward stock levels and pharmacy receipts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stores full clinical progress notes from every visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Links patient identity to one permanent record number",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces hospital billing ledgers for insured care",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which feature defines the unit numbering system for hospital patient records?",
+      "rationale": "Unit numbering assigns a patient one permanent MRN on first contact and keeps all inpatient and outpatient notes inside one consolidated folder.",
+      "choices": [
+        {
+          "text": "Temporary numbers reset every January first yearly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Separate numbers for outpatient and ward admissions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A brand-new number assigned at every single visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One permanent number and single folder per patient",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does color-coding the terminal digits on folder jackets improve filing accuracy?",
+      "rationale": "A misplaced jacket breaks the matching color band along the shelf, allowing clerks to spot misfiles visually without reading every label.",
+      "choices": [
+        {
+          "text": "Makes misfiled folders stand out visually on shelves",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Indicates the patient's insurance payment category",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypts confidential diagnoses inside paper jackets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces the Master Patient Index during power cuts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a clerk insert an out-guide (tracer card) whenever removing a paper folder?",
+      "rationale": "The out-guide marks the empty slot and records the borrower's name, unit, and withdrawal date so missing folders remain traceable.",
+      "choices": [
+        {
+          "text": "Authorizes permanent destruction of old lab forms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Records who borrowed the folder, unit, and date",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Signals that the patient has no active allergies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Summarizes the patient's last discharge diagnosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does quantitative analysis of a discharged record differ from qualitative analysis?",
+      "rationale": "Quantitative review checks whether required forms and signatures exist; qualitative review judges clinical clarity, accuracy, and consistency.",
+      "choices": [
+        {
+          "text": "Assesses whether the prescribed drug was optimal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates the hospital's monthly occupancy rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checks required forms and signatures are present",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Negotiates reimbursement tariffs with insurers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before releasing a patient's record to a private third party, what must the unit verify?",
+      "rationale": "Outside legal mandates or emergencies, Release of Information requires written, signed, and dated authorization specifying the records and recipient.",
+      "choices": [
+        {
+          "text": "A verbal phone request from the patient's employer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Payment of an expedited folder retrieval receipt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An informal text message sent from a colleague",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Valid written consent naming records and recipient",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What happens to patient folders that remain inactive past the active filing threshold?",
+      "rationale": "Purging shifts inactive folders to secondary archive storage according to approved retention schedules, freeing shelf space for active care.",
+      "choices": [
+        {
+          "text": "Moved to secondary storage per retention schedule",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Issued out to the patient for permanent keeping",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discarded into general hospital waste immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-indexed under a new emergency record number",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must records staff follow strict surname indexing rules for hyphenated or compound names?",
+      "rationale": "Consistent indexing rules prevent clerks from creating multiple duplicate profiles for the same patient under different name orders.",
+      "choices": [
+        {
+          "text": "Shortens consultation waiting times in triage bays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents duplicate profiles for the same patient",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allows patients to change their record number often",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speeds up laboratory analyzer calibration cycles",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-121": [
+    {
+      "text": "How does an Electronic Health Record (EHR) primarily differ from an Electronic Medical Record (EMR)?",
+      "rationale": "An EHR is built for longitudinal sharing across multiple organizations, whereas an EMR generally remains within a single facility or clinic.",
+      "choices": [
+        {
+          "text": "Stores only scanned paper signatures and receipts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shares longitudinal data across multiple facilities",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Limits access solely to hospital billing officers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Works exclusively without any network connectivity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the main role of HL7 and FHIR standards in hospital information systems?",
+      "rationale": "HL7 and FHIR provide standardized message and resource formats so different health applications can exchange clinical data reliably.",
+      "choices": [
+        {
+          "text": "Designs printed outpatient referral paper slips",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Controls voltage supply to server room air-coolers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Standardizes data exchange across health systems",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Compresses radiology images for DVD burning only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which example best illustrates a Clinical Decision Support System (CDSS) alert?",
+      "rationale": "CDSS combines patient data with clinical rules to surface timely prompts, such as allergy warnings or duplicate-order checks during prescribing.",
+      "choices": [
+        {
+          "text": "Resetting forgotten network passwords automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counting visitor passes issued at the main gate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Formatting monthly staff duty rosters in Excel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flagging a penicillin allergy before order signing",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What patient safety advantage does Computerized Provider Order Entry (CPOE) offer over paper orders?",
+      "rationale": "CPOE captures structured digital orders directly from clinicians, eliminating handwriting errors and speeding transmission to lab or pharmacy.",
+      "choices": [
+        {
+          "text": "Removes handwriting errors and speeds order routing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allows clerks to modify clinician prescriptions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Automatically discharges patients after three days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates the need for pharmacist drug checking",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a regional health network, how does a LAN differ from a WAN?",
+      "rationale": "A Local Area Network (LAN) links devices inside one building or campus, while a Wide Area Network (WAN) connects sites across towns or regions.",
+      "choices": [
+        {
+          "text": "LAN relies on satellites; WAN uses short patch cords",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "LAN covers one site; WAN connects distant sites",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "LAN handles voice calls; WAN blocks database traffic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "LAN is only wireless; WAN supports zero encryption",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do hospital database servers commonly configure critical disks in RAID 1 mirroring?",
+      "rationale": "RAID 1 writes identical copies to two disks simultaneously so operations continue without data loss if one physical drive fails.",
+      "choices": [
+        {
+          "text": "Doubles usable storage capacity by combining disks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates the need for offsite disaster backups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mirrors disks so one drive failure loses no data",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blocks unauthorized logins from external browsers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes RAM from an SSD inside a clinic workstation?",
+      "rationale": "RAM is volatile working memory cleared on power loss, while an SSD retains operating system files and stored documents persistently.",
+      "choices": [
+        {
+          "text": "RAM boosts screen resolution; SSD manages Wi-Fi keys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RAM connects external printers; SSD replaces the CPU",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RAM stores permanent files; SSD clears on every boot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RAM holds active tasks; SSD stores data persistently",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the 3-2-1 backup rule require for safeguarding hospital electronic records?",
+      "rationale": "Maintain three copies of data across two distinct media types, keeping at least one copy offsite or isolated from primary infrastructure.",
+      "choices": [
+        {
+          "text": "Three copies, two media types, one offsite copy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Two cloud folders synced every single three hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Three local USB drives locked inside one cabinet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One mirrored server plus two printed paper logs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A records clerk receives an urgent email asking for their login password to prevent lockout. What is the safest response?",
+      "rationale": "Verify the request separately through official IT channels and never click login links or reveal passwords via email.",
+      "choices": [
+        {
+          "text": "Reply with the password so the account stays open",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verify via known IT channel; never share password",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forward the link to ward staff to confirm it works",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Save the login details in a shared desktop document",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Role-Based Access Control (RBAC) protect electronic patient confidentiality?",
+      "rationale": "RBAC assigns permissions by job role so staff can access only the minimum patient data required for their assigned duties.",
+      "choices": [
+        {
+          "text": "Disables audit logging to keep systems running fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gives every employee identical administrator rights",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grants minimum access required for each job role",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shares one common login password per hospital ward",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-122": [
+    {
+      "text": "Which constraint must hold for a primary key column in a relational Patients table?",
+      "rationale": "A primary key uniquely identifies each record, so every value must be distinct and non-NULL.",
+      "choices": [
+        {
+          "text": "Column must store long free-text clinical notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Values may repeat whenever names match closely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Values must be unique and never contain NULL",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Values must change automatically after each visit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of a foreign key linking an Encounters table to a Patients table?",
+      "rationale": "A foreign key references the parent table's primary key, enforcing valid links between each encounter and an existing patient record.",
+      "choices": [
+        {
+          "text": "Encrypts patient passwords before cloud upload",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combines two separate databases into one text file",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sorts spreadsheet rows alphabetically by surname",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "References Patients key to enforce valid links",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pairing best represents a one-to-many (1:N) relationship in a hospital database?",
+      "rationale": "One patient typically accumulates multiple distinct encounters over time, while each encounter row belongs to exactly one patient.",
+      "choices": [
+        {
+          "text": "One patient linked to many separate encounters",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "One birth certificate shared by many newborns",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One national ID assigned to many unrelated people",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One ward bed assigned to many simultaneous patients",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What must be true for a table to satisfy First Normal Form (1NF)?",
+      "rationale": "Every cell in a 1NF table holds a single atomic value with no repeating groups or comma-separated lists.",
+      "choices": [
+        {
+          "text": "Every non-key column holds duplicate text labels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Each cell stores one atomic value per column",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "All numeric columns are rounded to whole numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Backup copies reside inside the same spreadsheet",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the SQL WHERE clause differ from the HAVING clause?",
+      "rationale": "WHERE filters individual rows before aggregation occurs, whereas HAVING filters grouped summary rows produced by GROUP BY.",
+      "choices": [
+        {
+          "text": "WHERE works on text only; HAVING filters dates only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "WHERE counts totals; HAVING selects database names",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "WHERE filters rows; HAVING filters grouped results",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "WHERE runs after sorting; HAVING deletes table keys",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What happens when querying Patients LEFT JOIN Encounters if a patient has zero visits?",
+      "rationale": "LEFT JOIN keeps every row from the left table (Patients) and fills unmatched columns from Encounters with NULL values.",
+      "choices": [
+        {
+          "text": "Creates a blank duplicate row in Encounters table",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triggers a foreign-key constraint violation error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drops the patient row completely from the output",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeps the patient row with NULL encounter fields",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do analysts enter $B$1 instead of B1 inside a spreadsheet formula before filling down?",
+      "rationale": "Dollar signs create an absolute reference, locking both column B and row 1 so the formula continues pointing to that cell when copied.",
+      "choices": [
+        {
+          "text": "Locks both column and row when copying formulas",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Formats the cell value strictly as US currency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protects the entire workbook with a read password",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts text strings into valid calendar dates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which data type should store a Ghanaian phone number or MRN beginning with 0?",
+      "rationale": "Numeric types strip leading zeros; text/VARCHAR preserves leading zeros and prevents accidental arithmetic operations.",
+      "choices": [
+        {
+          "text": "Floating-point decimal to keep fixed width size",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Text or VARCHAR to preserve the leading zero",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Integer format to enable faster column addition",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boolean flag to restrict entry to valid digits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which action causes a referential integrity violation in a normalized health database?",
+      "rationale": "Deleting a parent Patients record while child Encounters or billing rows still reference its key leaves orphaned foreign keys.",
+      "choices": [
+        {
+          "text": "Adding a new patient with a unique record number",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Updating an outpatient visit note after review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting a patient who still has linked visits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Running a SELECT query across two joined tables",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does SQL COUNT(*) behave differently from COUNT(phone_number)?",
+      "rationale": "COUNT(*) counts every row in the result set, whereas COUNT(phone_number) skips rows where phone_number is NULL.",
+      "choices": [
+        {
+          "text": "COUNT(*) sums digits; COUNT(col) averages values",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "COUNT(*) skips blank rows; COUNT(col) counts NULLs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "COUNT(*) runs on indexes; COUNT(col) drops duplicates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "COUNT(*) includes NULL rows; COUNT(col) skips NULLs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-123": [
+    {
+      "text": "A speaker dismisses a malaria study simply because its author graduated from a small college. Which fallacy is this?",
+      "rationale": "Attacking the speaker's personal background or character instead of addressing the evidence is the ad hominem fallacy.",
+      "choices": [
+        {
+          "text": "False dilemma limiting valid policy choices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post hoc fallacy confusing sequence with cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Circular reasoning repeating the same claim",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ad hominem attack against the study author",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A clinic upgraded its paint color in May, saw fewer admissions in June, and credited the paint. Which fallacy occurred?",
+      "rationale": "Assuming event A caused event B solely because A preceded B exemplifies post hoc ergo propter hoc.",
+      "choices": [
+        {
+          "text": "Post hoc ergo propter hoc causal confusion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Equivocation shifting a key word's meaning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Appeal to pity targeting audience emotions only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Straw man distortion of an opposing viewpoint",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "After a manager suggests auditing late reports, a peer replies, 'So you want to fire every clerk?' What fallacy is this?",
+      "rationale": "Exaggerating or misrepresenting someone's actual proposal so it becomes easy to attack defines the straw man fallacy.",
+      "choices": [
+        {
+          "text": "Ad hominem focusing on the speaker's motives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Straw man misrepresentation of the proposal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Appeal to tradition citing past habits as proof",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slippery slope citing a minor risk accurately",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What separates a sound deductive argument from one that is merely valid?",
+      "rationale": "Validity tests logical structure alone; soundness requires valid structure plus factually true premises.",
+      "choices": [
+        {
+          "text": "A true conclusion drawn from false assumptions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specific field examples supporting a rough trend",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Valid structure plus all premises actually true",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Persuasive emotional tone plus popular approval",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does inductive reasoning differ fundamentally from deductive reasoning?",
+      "rationale": "Inductive arguments generalize from specific observations to a probable conclusion, whereas deductive arguments aim for guaranteed certainty.",
+      "choices": [
+        {
+          "text": "Always disproves hypotheses after one anomaly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees certainty whenever premises are true",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relies entirely on formal mathematical axioms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Moves from specific cases to probable conclusions",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is quoting a celebrity athlete to endorse an antibiotic classified as a fallacious appeal to authority?",
+      "rationale": "An authority carries evidential weight only when speaking within their verified area of professional expertise.",
+      "choices": [
+        {
+          "text": "Speaker lacks expertise in the cited health topic",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Health advice cannot rely on clinical guidance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Published studies never accept expert testimony",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Empirical data contradicts every celebrity quote",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A student reads only articles agreeing with their essay thesis and ignores opposing trials. Which bias is shown?",
+      "rationale": "Confirmation bias selectively favors evidence that fits existing beliefs while discounting contradictory findings.",
+      "choices": [
+        {
+          "text": "Recall bias caused by old patient interviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirmation bias favoring preexisting beliefs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sampling bias from using a random table list",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Observer drift during laboratory slide scoring",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A poster warns: 'Either we scrap digital records entirely or suffer constant data breaches.' Which fallacy appears?",
+      "rationale": "Presenting two extreme extremes as the only options while ignoring realistic safeguards exemplifies a false dilemma.",
+      "choices": [
+        {
+          "text": "Ad hominem insulting the IT security officer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Red herring citing an accurate budget report",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "False dilemma ignoring middle-ground options",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Begging the question using verified statistics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does the claim 'This hospital protocol works best because it is the most effective protocol' fail logically?",
+      "rationale": "Restating the conclusion as its own supporting premise provides zero independent evidence—classic circular reasoning.",
+      "choices": [
+        {
+          "text": "Hasty generalization from five hundred cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "False analogy comparing two unrelated clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Appeal to ignorance citing missing lab charts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Circular reasoning assuming the claim as proof",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does a peer-reviewed systematic review generally outrank a single blog commentary in evidence appraisal?",
+      "rationale": "Systematic reviews apply transparent criteria to appraise and synthesize all eligible studies, reducing single-author bias.",
+      "choices": [
+        {
+          "text": "Pools screened studies via transparent criteria",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reflects one author's quick bedside impression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publishes results faster without peer scrutiny",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Omits conflicting trials to keep findings neat",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-221": [
+    {
+      "text": "What characterizes the basic alphanumeric structure of a standard ICD-10 code?",
+      "rationale": "ICD-10 codes begin with a letter followed by two digits for the 3-character category, plus an optional decimal and extra specificity digits.",
+      "choices": [
+        {
+          "text": "One letter, two digits, optional decimal digits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Two letters followed by one slash and four digits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Three letters separated by two required dashes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Five continuous numbers with no alpha prefix",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do Excludes1 and Excludes2 notes differ in diagnostic coding conventions?",
+      "rationale": "Excludes1 marks mutually exclusive conditions not coded together; Excludes2 indicates a separate condition that may be dual-coded if both exist.",
+      "choices": [
+        {
+          "text": "Excludes1 applies to drugs; Excludes2 to surgery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excludes1 prohibits pairing; Excludes2 allows both",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excludes1 handles deaths; Excludes2 outpatient only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excludes1 suggests defaults; Excludes2 deletes all",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under WHO ICD-10 morbidity guidelines, how is the 'main condition' selected for an episode?",
+      "rationale": "The main condition is the single condition diagnosed at the end of care primarily responsible for the patient's treatment or investigation.",
+      "choices": [
+        {
+          "text": "First complaint mentioned casually at registration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oldest resolved illness listed in past history",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary condition driving treatment or evaluation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Most expensive laboratory test ordered that week",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a patient has confirmed lobar pneumonia with typical cough and fever, how should symptoms be coded?",
+      "rationale": "Symptoms integral to a confirmed diagnosis are not assigned separate additional codes; code the definitive diagnosis itself.",
+      "choices": [
+        {
+          "text": "Leave pneumonia uncoded until discharge follow-up",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replace pneumonia with unspecified chest pain code",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assign separate codes for cough and fever first",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Code pneumonia alone; omit routine symptoms",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "For international mortality statistics, which condition defines the 'underlying cause of death'?",
+      "rationale": "WHO defines the underlying cause of death as the disease or injury that initiated the chain of events leading directly to death.",
+      "choices": [
+        {
+          "text": "Initial condition starting the fatal event chain",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Final cardiac arrest occurring in the last minute",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every chronic illness noted anywhere on the chart",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Most recent medication administered before death",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In ICD-10 dual classification, what do the dagger (†) and asterisk (*) symbols distinguish?",
+      "rationale": "The dagger code represents the underlying etiology (cause), while the asterisk code denotes the clinical manifestation in a body system.",
+      "choices": [
+        {
+          "text": "Dagger flags billing error; asterisk marks waiver",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dagger marks etiology; asterisk marks manifestation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dagger marks inpatient; asterisk marks outpatient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dagger denotes fatal case; asterisk mild illness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which architectural advance makes ICD-11 notably better suited for modern digital EHRs than ICD-10?",
+      "rationale": "ICD-11 natively supports postcoordination—linking stem codes with extension codes in clusters—for granular digital documentation.",
+      "choices": [
+        {
+          "text": "Requires handwritten tally sheets for submission",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes all external-cause and injury categories",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Postcoordination clusters with extension codes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts codes strictly to three-digit paper lists",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under WHO ICD-10 outpatient coding rules, how should an unconfirmed 'suspected malaria' visit be coded when tests are negative/pending?",
+      "rationale": "Unconfirmed diagnoses are not coded as established disease in outpatient settings; code the presenting symptom or sign instead.",
+      "choices": [
+        {
+          "text": "Always assign confirmed severe falciparum malaria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leave the encounter record completely blank online",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pick whichever endemic diagnosis appears most common",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Code the documented presenting signs or symptoms",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the abbreviation NEC differ from NOS in diagnostic coding indexes?",
+      "rationale": "NEC (Not Elsewhere Classified) means documentation has detail lacking a unique code; NOS (Not Otherwise Specified) means the record itself lacks detail.",
+      "choices": [
+        {
+          "text": "NEC lacks a unique code; NOS lacks chart detail",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "NEC means suspected case; NOS means ruled out",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "NEC marks outpatient care; NOS marks ward deaths",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "NEC prohibits dual coding; NOS mandates asterisks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the main quality objective of periodic clinical coding audits in a records department?",
+      "rationale": "Audits verify assigned codes match source clinical notes, detect specificity gaps, and support ongoing coder training and consistency.",
+      "choices": [
+        {
+          "text": "Deletes old outpatient visits after twelve months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checks code accuracy and flags documentation gaps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces attending physician discharge summaries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases total disease counts for district funding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-222": [
+    {
+      "text": "How do LHIMS and DHIMS2 serve complementary roles in Ghana's public health information system?",
+      "rationale": "LHIMS manages individual patient-level encounters inside facilities, whereas DHIMS2 collects aggregated routine summary data for planning.",
+      "choices": [
+        {
+          "text": "LHIMS tracks payroll only; DHIMS2 stores X-rays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "LHIMS tracks patients; DHIMS2 aggregates reports",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "LHIMS handles national policy; DHIMS2 bills shops",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "LHIMS replaces censuses; DHIMS2 prints ID cards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the core function of built-in validation rules inside DHIMS2?",
+      "rationale": "Validation rules flag logically impossible entries automatically—such as male antenatal visits or deaths exceeding total reported cases.",
+      "choices": [
+        {
+          "text": "Encrypts backup tapes stored in district vaults",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Translates doctor diagnoses into Twi or Dagbani",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flags logically impossible or inconsistent counts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assigns clinic appointment times automatically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In routine health reporting, how does data completeness differ from data timeliness?",
+      "rationale": "Completeness measures whether all expected reports and fields are submitted; timeliness checks whether submission met the official deadline.",
+      "choices": [
+        {
+          "text": "Completeness checks logins; timeliness server load",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Completeness covers staff; timeliness covers stock",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Completeness checks speed; timeliness chart errors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Completeness checks presence; timeliness deadlines",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a clinic truly recorded zero cases of a reportable indicator in DHIMS2, how should it be entered?",
+      "rationale": "Explicitly enter 0 to distinguish a confirmed zero occurrence from a blank cell indicating missing or unreported data.",
+      "choices": [
+        {
+          "text": "Enter zero explicitly to separate from missing data",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leave the field blank to speed up monthly entry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enter a dash symbol so formulas skip that column",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copy last month's value to keep charts consistent",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before submitting monthly aggregated figures from LHIMS into DHIMS2, what key step protects data quality?",
+      "rationale": "Cross-checking LHIMS outputs against unit registers during a monthly data validation meeting resolves discrepancies before submission.",
+      "choices": [
+        {
+          "text": "Submit drafts directly without reviewing outliers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reconcile unit registers at validation meetings",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wait until year-end audits to fix entry typos",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Round every indicator count to the nearest ten",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a health indicator differ from a raw data element?",
+      "rationale": "A data element is a single raw count (e.g., live births), whereas an indicator combines elements (usually numerator/denominator) for comparison.",
+      "choices": [
+        {
+          "text": "Indicator holds raw names; element holds totals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Indicator skips denominators; element adds rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Indicator pairs elements into rates or ratios",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Indicator replaces surveys; element replaces laws",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must outpatient tally sheets distinguish 'new cases' from 're-attendances' during monthly reporting?",
+      "rationale": "Separating new episodes from repeat follow-up visits avoids overcounting disease incidence while still capturing true workload volume.",
+      "choices": [
+        {
+          "text": "Reduces the cost of printing hospital folders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Determines which ward nurse receives leave pay",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates follow-up visits after initial triage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents double-counting new disease incidence",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What accountability safeguard does an automated audit trail provide inside LHIMS?",
+      "rationale": "Audit trails log user identity, timestamp, and action taken whenever a record is viewed or edited, discouraging unauthorized changes.",
+      "choices": [
+        {
+          "text": "Logs who accessed or edited records and when",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Predicts malaria outbreaks three months ahead",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compresses scanned referral letters automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speeds up wireless internet inside outpatient bays",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does external reporting through aggregate DHIMS2 tables reduce patient privacy risk?",
+      "rationale": "Aggregating counts by age, sex, and period strips individual identifiers so planners can analyze trends without exposing personal records.",
+      "choices": [
+        {
+          "text": "Removes the need for any user login passwords",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Groups counts so individuals stay unidentifiable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blocks district officers from seeing case totals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deletes original patient folders after reporting",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A district health information officer spots a sudden 90% drop in one facility's monthly OPD count. What is the best first action?",
+      "rationale": "Investigate whether the drop reflects incomplete reporting, system downtime, or an actual service disruption by contacting the facility team.",
+      "choices": [
+        {
+          "text": "Ignore the outlier until the next annual report",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replace the drop using last year's highest count",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verify reporting status and downtime with facility",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Immediately delete that clinic from the district",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-223": [
+    {
+      "text": "A 40-bed ward records 960 inpatient service days in a 30-day month. What is its Bed Occupancy Rate (BOR)?",
+      "rationale": "BOR = (960 / (40 x 30)) x 100 = (960 / 1,200) x 100 = 80.0%.",
+      "choices": [
+        {
+          "text": "75.0% bed occupancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "125.0% bed occupancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "80.0% bed occupancy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "64.0% bed occupancy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "If discharged patients (including deaths) accrued 750 total days across 150 discharges, what is the ALOS?",
+      "rationale": "ALOS = Total discharge days / Total discharges (including deaths) = 750 / 150 = 5.0 inpatient days.",
+      "choices": [
+        {
+          "text": "4.2 inpatient days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6.0 inpatient days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5.5 inpatient days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5.0 inpatient days",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 40-bed surgical ward recorded 240 discharges (including deaths) in one quarter. What is the Bed Turnover Rate?",
+      "rationale": "Bed Turnover Rate = Discharges (including deaths) / Available beds = 240 / 40 = 6.0 patients per bed.",
+      "choices": [
+        {
+          "text": "6.0 patients per bed",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "5.0 patients per bed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "8.0 patients per bed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4.0 patients per bed",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 40-bed ward in a 30-day month had 960 occupied bed-days and 120 discharges. What is its Bed Turnover Interval?",
+      "rationale": "Available bed-days = 1,200; vacant = 1,200 - 960 = 240. BTI = Vacant bed-days / Discharges = 240 / 120 = 2.0 vacant days.",
+      "choices": [
+        {
+          "text": "4.0 vacant days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.0 vacant days",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1.5 vacant days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "8.0 vacant days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Out of 500 total discharges (including deaths), 20 patients died. What is the Gross Death Rate?",
+      "rationale": "Gross Death Rate = (Total inpatient deaths / Total discharges including deaths) x 100 = (20 / 500) x 100 = 4.0%.",
+      "choices": [
+        {
+          "text": "2.0% gross rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.5% gross rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4.0% gross rate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "5.0% gross rate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A hospital reports 410 discharges (incl. deaths), 22 total deaths, and 10 deaths under 48 hours. What is the Net Death Rate?",
+      "rationale": "Net Death Rate = ((22 - 10) / (410 - 10)) x 100 = (12 / 400) x 100 = 3.0%.",
+      "choices": [
+        {
+          "text": "5.4% net rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5.5% net rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.9% net rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3.0% net rate",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A hospital accumulated 1,800 inpatient service days across a 30-day month. What was the Average Daily Census?",
+      "rationale": "Average Daily Census = Inpatient service days / Days in period = 1,800 / 30 = 60 patients daily.",
+      "choices": [
+        {
+          "text": "60 patients daily",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "58 patients daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "62 patients daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "45 patients daily",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a quarter, 100 inpatient deaths occurred and 15 inpatient autopsies were performed. What is the Gross Autopsy Rate?",
+      "rationale": "Gross Autopsy Rate = (Inpatient autopsies / Total inpatient deaths) x 100 = (15 / 100) x 100 = 15.0%.",
+      "choices": [
+        {
+          "text": "12.5% autopsy rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "15.0% autopsy rate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "20.0% autopsy rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10.0% autopsy rate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A regional referral unit logged 4 maternal deaths and 800 live births. What is the Maternal Mortality Ratio?",
+      "rationale": "MMR = (4 / 800) x 100,000 = 500 maternal deaths per 100,000 live births.",
+      "choices": [
+        {
+          "text": "800 per 100,000 live births",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "200 per 100,000 live births",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "500 per 100,000 live births",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "50 per 100,000 live births",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A district recorded 18 neonatal deaths (under 28 days) and 600 live births. What is the Neonatal Mortality Rate?",
+      "rationale": "NMR = (18 / 600) x 1,000 = 30 neonatal deaths per 1,000 live births.",
+      "choices": [
+        {
+          "text": "3.0 per 1,000 live births",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "60 per 1,000 live births",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "18 per 1,000 live births",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "30 per 1,000 live births",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-224": [
+    {
+      "text": "What is the primary mandate of Ghana's Data Protection Act, 2012 (Act 843)?",
+      "rationale": "Act 843 protects individuals' privacy by regulating lawful collection, processing, storage, security, and sharing of personal data.",
+      "choices": [
+        {
+          "text": "Licenses hospital ambulances across every region",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Approves nursing school end-of-semester timetables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sets clinical dosing schedules for malaria drugs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protects privacy via lawful personal data processing",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core function does the Allied Health Professions Council perform under Act 857?",
+      "rationale": "Under the Health Professions Regulatory Bodies Act, 2013 (Act 857), AHPC regulates training standards, licensing, and ethical practice.",
+      "choices": [
+        {
+          "text": "Regulates allied health training and licensing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sets national NHIS claims tariffs every quarter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Manages district cold-chain vaccine storage hubs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Approves private hospital construction blueprints",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Legally, who owns the physical or digital hospital medical record versus the personal health information inside it?",
+      "rationale": "The health facility owns the record medium itself, while the patient retains rights to access and request copies of their information.",
+      "choices": [
+        {
+          "text": "Patient owns the original server hard drive disk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Facility owns record; patient holds access rights",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Insurance firm owns every diagnosis permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clerks own notes they typed into the database",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A records unit receives a court subpoena requesting an original patient folder. What is the proper procedure?",
+      "rationale": "Verify authenticity through administration or legal counsel, prepare an exact copy, log chain of custody, and release only ordered items.",
+      "choices": [
+        {
+          "text": "Hand over the folder immediately with no receipt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mail original folders publicly via normal courier",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verify via legal office and log exact copies",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore court orders unless patient pays a fee",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the ethical and legal duty of patient confidentiality apply after a patient passes away?",
+      "rationale": "Confidentiality survives death; disclosure requires valid authorization or specific statutory/legal exceptions.",
+      "choices": [
+        {
+          "text": "Allows unrestricted sharing on community radio",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transfers freely to any curious hospital visitor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ends completely the moment death is certified",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Continues after death barring legal exceptions",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under data protection principles, what does 'data minimization' require from health records staff?",
+      "rationale": "Data minimization means collecting and keeping only personal details genuinely necessary for care delivery or legal obligations.",
+      "choices": [
+        {
+          "text": "Collect only data needed for the stated purpose",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Store duplicate paper backups inside open halls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Share full patient lists to ease shift handovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copy every possible rumor into clinical charts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the legally acceptable way to correct an entry error on a clinical record?",
+      "rationale": "Never obliterate or overwrite entries; line through once on paper (or post a signed digital addendum) keeping the original legible.",
+      "choices": [
+        {
+          "text": "Erase or use correction fluid over old figures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserve original and add signed dated addendum",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tear out the flawed page and retype a new sheet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delete the database row silently without logs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which elements are essential for valid informed consent before a clinical procedure?",
+      "rationale": "Informed consent requires a voluntary choice by a capacitated patient following clear disclosure of risks, benefits, and alternatives.",
+      "choices": [
+        {
+          "text": "Permission assumed whenever a family arrives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verbal approval given strictly by a ward clerk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Voluntary choice after clear risk-benefit facts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Quick signature obtained after giving sedatives",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the non-discrimination principle of Ghana's Patient Charter guarantee?",
+      "rationale": "Every patient is entitled to respectful, equitable health care regardless of social status, gender, religion, or background.",
+      "choices": [
+        {
+          "text": "Priority beds reserved solely for private payers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free elective cosmetic surgery at every clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Separate wards based strictly on political ties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Equitable care regardless of status or background",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a records unit safeguard a medico-legal folder involved in an ongoing police investigation?",
+      "rationale": "Store the original under restricted lock, preserve intact chain of custody, and log every authorized inspection or copy issued.",
+      "choices": [
+        {
+          "text": "Lock original securely and log chain of custody",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Purge the notes once the initial report prints",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pass the chart home with the attending clinician",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leave the folder inside the open triage basket",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
