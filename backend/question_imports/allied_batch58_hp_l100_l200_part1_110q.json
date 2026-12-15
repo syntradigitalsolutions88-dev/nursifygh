@@ -1,0 +1,2884 @@
+{
+  "HP-111": [
+    {
+      "text": "Which Ottawa Charter strategy involves working across sectors and political leaders to secure policies and funding that favor health equity?",
+      "rationale": "Advocacy marshals political commitment, policy support, and social systems acceptance for a health goal, alongside Enabling and Mediating.",
+      "choices": [
+        {
+          "text": "Advocacy for healthy public policy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Individual hospital ward isolation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Passive biomedical screening alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tertiary clinical rehabilitation care",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Antonovsky's 'salutogenic' orientation in health promotion differ from the traditional pathogenic biomedical model?",
+      "rationale": "Salutogenesis focuses on origins of health and generalized resistance resources that keep people well rather than solely diagnosing disease causes.",
+      "choices": [
+        {
+          "text": "Ignores social and cultural environments",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focuses on factors creating well-being",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treats acute organ failure in ICU wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relies strictly on pathogen eradication",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Ottawa Charter action area is demonstrated when a municipal assembly bans trans-fats and mandates safe pedestrian walkways?",
+      "rationale": "Building Healthy Public Policy places health on the agenda of non-health policymakers through legislation, fiscal measures, and urban planning.",
+      "choices": [
+        {
+          "text": "Conducting Laboratory Sero-Surveillance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Developing Individual First-Aid Skills",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Building Healthy Public Policy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reorienting Clinical Hospital Services",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines the 'settings approach' (such as Health-Promoting Schools or Healthy Markets) in contemporary health promotion?",
+      "rationale": "Rather than targeting isolated individuals, the settings approach modifies the organizational culture, physical environment, and policies where people live, learn, and work.",
+      "choices": [
+        {
+          "text": "Delivers one-off lectures in OPD corridors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focuses exclusively on genetic risk testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts promotion to tertiary hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transforms daily social & physical settings",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which prevention level aims to prevent the initial emergence of social, economic, and environmental risk factors (such as sedentary urban design) before risk develops?",
+      "rationale": "Primordial prevention stops population-wide risk factor patterns from establishing in the first place, upstream of primary prevention.",
+      "choices": [
+        {
+          "text": "Primordial upstream prevention",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tertiary disability limitation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secondary early case detection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quaternary over-treatment avoidance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does the Ottawa Charter identify 'Reorienting Health Services' as a core action area for ministries of health?",
+      "rationale": "Health systems must shift beyond purely curative clinical services toward shared prevention, health promotion, and sensitivity to cultural needs.",
+      "choices": [
+        {
+          "text": "Closes rural CHPS compounds for hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shifts care beyond cure toward prevention",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces nurses with automated kiosks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates community outreach budgets",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pair of Ottawa Charter strategies focuses respectively on empowering people to reach their full health potential and reconciling conflicting societal interests?",
+      "rationale": "Enabling equips people with information, life skills, and opportunities to make healthy choices, while Mediating coordinates divergent public and private sectors.",
+      "choices": [
+        {
+          "text": "Diagnosing tumors & Prescribing drugs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Taxing clinics & Privatizing insurance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enabling equity & Mediating sectors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Quarantining cases & Sanitizing wards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can victim-blaming occur when health promotion programs focus solely on individual lifestyle choices without addressing structural barriers?",
+      "rationale": "Holding individuals morally responsible for poor diet or inactivity ignores poverty, unsafe neighborhoods, and unaffordable healthy foods.",
+      "choices": [
+        {
+          "text": "Eliminates all individual self-efficacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focuses too heavily on legislative reform",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Over-funds municipal sanitation systems",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignores structural & economic constraints",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In WHO's definition, what is the central goal of health promotion?",
+      "rationale": "Health promotion is the process of enabling people to increase control over, and to improve, their health as a resource for everyday life.",
+      "choices": [
+        {
+          "text": "Enabling people to control & improve health",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Enforcing mandatory hospital inpatient stays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating every microbe from communities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing clinical medicine with herbalism",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four 'health fields' introduced in the 1974 Lalonde Report broadened public health policy beyond medical care?",
+      "rationale": "The Lalonde Report categorized health determinants into Human Biology, Environment, Lifestyle, and Healthcare Organization.",
+      "choices": [
+        {
+          "text": "Genetics, Surgery, Pharmacy, Radiology",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Biology, Environment, Lifestyle, Healthcare",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Budget, Staffing, Transport, Equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sanitation, Quarantine, Vaccines, Clinics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-112": [
+    {
+      "text": "In the Socio-Ecological Model, which level addresses workplace rules, school canteen standards, and clinic operating hours?",
+      "rationale": "The organizational/institutional level encompasses rules, policies, and structures within schools, workplaces, faith groups, and health facilities.",
+      "choices": [
+        {
+          "text": "National constitutional macro-policy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Organizational / institutional level",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Interpersonal family peer networks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intrapersonal knowledge & attitudes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are multi-level socio-ecological interventions more sustainable than single-level individual education sessions?",
+      "rationale": "Aligning personal skills with supportive family norms, institutional environments, and public policies reinforces healthy behavior across daily contexts.",
+      "choices": [
+        {
+          "text": "Costs zero cedis to implement nationwide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for community engagement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reinforces change across nested contexts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Requires only radio jingles once a year",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Dahlgren and Whitehead's rainbow model of health determinants, which layer sits immediately outside individual constitutional factors (age, sex, genetics)?",
+      "rationale": "Individual lifestyle factors form the innermost behavioral ring directly surrounding fixed biological/constitutional traits, followed by social/community networks.",
+      "choices": [
+        {
+          "text": "Global trade & macroeconomic agreements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National agricultural & housing policies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Regional hospital bed capacity ratios",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individual lifestyle & behavior factors",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the 'health gradient' demonstrate across socioeconomic strata within a country?",
+      "rationale": "Health status and life expectancy improve stepwise at every rung up the socioeconomic ladder—not merely between the poorest group and everyone else.",
+      "choices": [
+        {
+          "text": "Health improves stepwise with social status",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wealthy citizens suffer worse malaria rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Education has zero impact on child survival",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only extreme poverty affects life expectancy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which example illustrates an 'upstream' structural intervention for childhood diarrhea compared to 'downstream' clinical management?",
+      "rationale": "Investing in piped clean water, household sanitation, and hygiene infrastructure prevents pathogen exposure upstream before dehydration occurs.",
+      "choices": [
+        {
+          "text": "Dispensing zinc tablets at OPD pharmacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Piped water & community sanitation build",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treating severe shock in pediatric ICU",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Administering IV Ringer's lactate in ward",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are 'Commercial Determinants of Health' in modern public health promotion?",
+      "rationale": "Private-sector corporate activities—such as aggressive marketing of ultra-processed foods, alcohol, tobacco, and sugary drinks—that shape consumption and NCD risk.",
+      "choices": [
+        {
+          "text": "District assembly birth registration forms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital procurement of laboratory reagents",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Corporate practices & marketing driving risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Community health volunteer bicycle allowances",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does functional 'health literacy' influence health outcomes beyond basic reading ability?",
+      "rationale": "Health literacy encompasses the cognitive and social skills needed to access, understand, appraise, and apply health information to make informed decisions.",
+      "choices": [
+        {
+          "text": "Speaking three international languages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Owning a smartphone with mobile data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Memorizing Latin anatomical nomenclature",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accessing, appraising & applying health info",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Within the Socio-Ecological Model, how do 'interpersonal' factors influence an adolescent's decision to use contraception or avoid smoking?",
+      "rationale": "Direct social interactions, peer group norms, parental communication, and partner expectations shape behavioral choices at the interpersonal level.",
+      "choices": [
+        {
+          "text": "Peer norms, family & partner support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "District hospital pharmacy stock levels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individual knowledge of lung physiology",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National tobacco excise tax legislation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is housing quality (ventilation, crowding, indoor biomass smoke) classified as an intermediate social determinant of respiratory health?",
+      "rationale": "Substandard housing directly increases exposure to Mycobacterium tuberculosis transmission and household air pollution from firewood/charcoal.",
+      "choices": [
+        {
+          "text": "Improves ambient outdoor air circulation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases TB & indoor smoke exposure",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Alters inherited pulmonary surfactant genes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces childhood pneumococcal vaccines",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which concept describes the synergistic clustering of two or more epidemics (such as HIV, TB, and food insecurity) exacerbated by social inequality?",
+      "rationale": "A syndemic occurs when biological diseases interact adversely with each other and with adverse social/economic conditions to magnify morbidity.",
+      "choices": [
+        {
+          "text": "Herd immunity threshold attainment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sporadic isolated laboratory outbreak",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Syndemic interaction of disease & inequity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Endemic seasonal vector stability",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-121": [
+    {
+      "text": "In the Transtheoretical Model (Stages of Change), what distinguishes a person in the 'Contemplation' stage from one in 'Preparation'?",
+      "rationale": "Contemplators intend to change within the next 6 months while weighing pros and cons, whereas those in Preparation plan to act within 30 days and take small initial steps.",
+      "choices": [
+        {
+          "text": "Contemplation: unaware; Preparation: 5 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contemplation: acting now; Preparation: relapse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contemplation: 6 months; Preparation: 30 days",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Contemplation: maintained; Preparation: denial",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to Bandura's Social Cognitive Theory, which source builds a client's 'self-efficacy' most powerfully?",
+      "rationale": "Personal mastery experiences—successfully performing a manageable step of the target behavior—build self-efficacy more strongly than verbal persuasion alone.",
+      "choices": [
+        {
+          "text": "Observing strangers on distant billboards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hearing stern warnings from clinic staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reading statistical mortality tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Successful personal mastery experiences",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Theory of Planned Behavior (TPB), which construct reflects a person's belief about whether important people approve or disapprove of a behavior?",
+      "rationale": "Subjective norm captures perceived social pressure from family, peers, or community leaders alongside motivation to comply.",
+      "choices": [
+        {
+          "text": "Subjective norm social pressure",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Observational vicarious reinforcement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cues to action media reminder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perceived severity of complications",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Within the Health Belief Model, what role does a community radio announcement or a relative's stroke play in prompting hypertension screening?",
+      "rationale": "Internal symptoms or external reminders (media spots, health worker advice, illness in a friend) serve as Cues to Action that trigger readiness into behavior.",
+      "choices": [
+        {
+          "text": "Structural policy enforcement mandate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cues to Action triggering behavior",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Self-efficacy mastery reinforcement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perceived barriers blocking clinic visit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Rogers' Diffusion of Innovations theory, which adopter group includes respected local opinion leaders whose endorsement accelerates community-wide uptake?",
+      "rationale": "Early Adopters are integrated local role models whose deliberate adoption signals safety and social acceptability to the Early Majority.",
+      "choices": [
+        {
+          "text": "Late Majority adopting only under pressure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laggards skeptical of all new practices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Early Adopters (respected opinion leaders)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated external academic researchers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which innovation attribute in Diffusion of Innovations allows community members to test a water filter or clean cookstove on a small scale before full commitment?",
+      "rationale": "Trialability lowers perceived risk by letting potential adopters experiment with the innovation before investing fully.",
+      "choices": [
+        {
+          "text": "Hidden unobservable health outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Irreversible complexity of operation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete incompatibility with norms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trialability before full adoption",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does a high threat message (high perceived susceptibility + severity) backfire if the audience has low self-efficacy and high perceived barriers?",
+      "rationale": "Under the Extended Parallel Process Model, high fear without efficacy triggers defensive avoidance, denial, or fatalism rather than protective action.",
+      "choices": [
+        {
+          "text": "Triggers defensive denial & avoidance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees peer-group advocacy uptake",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates all structural clinic barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Produces immediate lifelong behavior change",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Transtheoretical Model process of change is most helpful for someone in 'Precontemplation' who is unaware or unconvinced of health risks?",
+      "rationale": "Consciousness-raising (providing non-judgmental personalized information and feedback) helps precontemplators recognize personal relevance without triggering resistance.",
+      "choices": [
+        {
+          "text": "Counter-conditioning nicotine replacement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Consciousness-raising & dramatic relief",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Contingency reward contracts & gym passes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stimulus control removal of ashtrays",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Social Cognitive Theory, what does 'reciprocal determinism' explain?",
+      "rationale": "Behavior, personal cognitive factors (beliefs, expectations), and the physical/social environment continuously interact and influence one another bidirectionally.",
+      "choices": [
+        {
+          "text": "Fixed lifelong habits formed in infancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unidirectional genetic control over habits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dynamic interplay of person, behavior & environment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pure financial incentives driving all acts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should behavioral theories be combined with socio-ecological planning when designing Ghanaian public health programs?",
+      "rationale": "Individual theories explain cognitive readiness, while socio-ecological planning ensures services, supplies, and supportive norms exist to make action feasible.",
+      "choices": [
+        {
+          "text": "Replaces baseline community needs assessment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for local language translation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focuses solely on hospital clinical protocols",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pairs cognitive readiness with enabling access",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-122": [
+    {
+      "text": "What is the core operational goal of Ghana's Community-Based Health Planning and Services (CHPS) initiative?",
+      "rationale": "CHPS relocates primary health care and health promotion from sub-district clinics directly to communities via resident Community Health Officers (CHOs) and community governance.",
+      "choices": [
+        {
+          "text": "Focuses exclusively on tertiary surgical care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces traditional leaders with clinic staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Centralizes all care in regional hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Brings primary care & promotion to doorsteps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During community entry in a rural Ghanaian zone, why must the health promotion team consult the Chief, Elders, and Queen Mother BEFORE organizing a durbar?",
+      "rationale": "Traditional authorities are the legitimate cultural custodians and gatekeepers; securing their blessing confers legitimacy and mobilizes broad community participation.",
+      "choices": [
+        {
+          "text": "Secures cultural legitimacy & gatekeeper trust",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bypasses District Health Directorate approval",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Collects mandatory clinic consultation fees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enforces legal fines on absent residents",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary governance role of the Community Health Management Committee (CHMC) within a functional CHPS zone?",
+      "rationale": "Selected community representatives mobilize local resources, support CHO welfare/security, monitor volunteer activities, and link community priorities to health staff.",
+      "choices": [
+        {
+          "text": "Conducts surgical deliveries without midwives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mobilizes local support & oversees CHPS links",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribes intravenous antibiotics at compound",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audits national Ministry of Health accounts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do Community Health Volunteers (CHVs) support the resident Community Health Officer (CHO) inside a CHPS zone?",
+      "rationale": "Trained unpaid/incentivized local volunteers conduct home visits, track pregnancies/defaulters, promote sanitation/ITNs, and report vital events to the CHO.",
+      "choices": [
+        {
+          "text": "Dispense controlled narcotic analgesics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perform laboratory blood crossmatching",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conduct home visits, tracking & mobilization",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sign official hospital death certificates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which participatory rural appraisal (PRA) tool involves walking systematically across a community with local residents to observe water sources, sanitation, and hazards?",
+      "rationale": "A transect walk combines direct physical observation with local residents' explanations of spatial resources, risks, and social boundaries.",
+      "choices": [
+        {
+          "text": "Retrospective hospital mortuary audit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Randomized double-blind clinical trial",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Automated satellite GIS modeling alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Participatory transect walk",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do 'bottom-up' community mobilization projects outlast 'top-down' externally imposed campaigns?",
+      "rationale": "When communities co-identify problems, contribute local ideas/resources, and lead decisions, psychological ownership sustains action after external facilitators leave.",
+      "choices": [
+        {
+          "text": "Builds local ownership & lasting commitment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Requires zero training of local volunteers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for technical health accuracy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents district assembly collaboration",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of 'community mapping' facilitated with youth, women's groups, and elders during CHPS zone profiling?",
+      "rationale": "Residents draw their own neighborhood map identifying households, pregnant women, high-risk zones, water points, and gathering spaces to guide targeted outreach.",
+      "choices": [
+        {
+          "text": "Measures exact GPS elevation for road building",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identifies households, resources & risk zones",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates hospital pharmaceutical budgets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces national population census surveys",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During community entry, what communication mistake quickly alienates community elders and residents?",
+      "rationale": "Arriving unannounced with pre-packaged directives, lecturing residents as ignorant, or making unrealistic promises of infrastructure breaks trust.",
+      "choices": [
+        {
+          "text": "Listening to community health priorities first",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Collaborating with the Assembly Member",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arriving unannounced or lecturing condescendingly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Greeting elders in the local language",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a community durbar function effectively as a mobilization platform in Ghana?",
+      "rationale": "A traditional public gathering convened by chiefs and opinion leaders blends cultural music/drama, transparent dialogue, and visible leadership endorsement for health action.",
+      "choices": [
+        {
+          "text": "Excludes women and youth from speaking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serves exclusively as a clinical diagnostic lab",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces confidential one-on-one HIV counseling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unites leadership endorsement & public dialogue",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which indicator signals genuine community empowerment rather than passive token participation in a sanitation project?",
+      "rationale": "Community members independently plan, fund/maintain facilities, enforce local hygiene norms, and hold service providers accountable.",
+      "choices": [
+        {
+          "text": "Self-directed planning, maintenance & voice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Attending one lecture without behavior change",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Signing attendance sheets for free T-shirts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Waiting passively for NGOs to repair pumps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-123": [
+    {
+      "text": "According to Malcolm Knowles, why do adults engage more deeply in health education when sessions address immediate real-life problems rather than abstract theory?",
+      "rationale": "Adult learners possess a problem-centered (life-centered) orientation and value knowledge they can apply right away to family or work challenges.",
+      "choices": [
+        {
+          "text": "Problem-centered orientation to real life",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Preference for memorizing textbook chapters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete dependence on teacher authority",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lack of prior personal health experience",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a health educator leverage adult learners' 'prior life experience' during a maternal nutrition workshop?",
+      "rationale": "Invite mothers to share existing complementary feeding recipes and build upon nutritious local foods rather than dismissing traditional practices wholesale.",
+      "choices": [
+        {
+          "text": "Lecture uninterrupted for ninety minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Validate & build on existing local practices",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dismiss all traditional foods as harmful",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Test participants with written grammar exams",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Kolb's Experiential Learning Cycle, what sequence moves adult learners from hands-on practice to lasting skill mastery?",
+      "rationale": "Learners move through Concrete Experience (doing), Reflective Observation (reviewing), Abstract Conceptualization (generalizing rules), and Active Experimentation (applying).",
+      "choices": [
+        {
+          "text": "Memorize -> Recite -> Forget -> Repeat exam",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Observe -> Criticize -> Punish -> Isolate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Experience -> Reflect -> Conceptualize -> Apply",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lecture -> Slide deck -> Handout -> Dismissal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which teaching method is most effective for training caregivers to prepare Oral Rehydration Salts (ORS) accurately at home?",
+      "rationale": "Interactive demonstration followed by supervised return-demonstration by caregivers ensures accurate water measurement, mixing, and hygienic handling.",
+      "choices": [
+        {
+          "text": "Reading chemical osmolarity formulas aloud",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Showing a silent poster without discussion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distributing dense English text brochures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Demonstration with caregiver return-practice",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is role-play particularly effective when training adolescents or spouses on condom negotiation and assertive refusal skills?",
+      "rationale": "Role-play lets learners rehearse realistic dialogue, manage emotional discomfort, and receive constructive peer feedback in a safe environment.",
+      "choices": [
+        {
+          "text": "Builds verbal confidence in a safe rehearsal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces confidential clinic consultations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Works best with groups larger than 200",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for factual STI knowledge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Bloom's taxonomy learning domain is targeted when a health promotion session aims to shift stigma and foster empathy toward people living with HIV?",
+      "rationale": "The affective domain encompasses attitudes, values, beliefs, empathy, and emotional receptivity rather than purely factual recall or manual skills.",
+      "choices": [
+        {
+          "text": "Psychomotor domain (manual dexterity)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Affective domain (attitudes & empathy)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Biomechanical domain (muscular force)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cognitive domain (rote fact recall)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What seating arrangement best supports participatory adult group discussion compared to traditional classroom rows?",
+      "rationale": "A circle or U-shape removes hierarchical barriers, enables eye contact across participants, and encourages peer-to-peer dialogue.",
+      "choices": [
+        {
+          "text": "Separated booths facing blank walls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rigid auditorium rows facing a podium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Circle or U-shape enabling eye contact",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Standing lines outside clinic corridors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can a facilitator manage a single dominant participant who monopolizes a community health education session without causing embarrassment?",
+      "rationale": "Acknowledge their contribution briefly, then deliberately redirect open questions to quieter members and other sections of the group.",
+      "choices": [
+        {
+          "text": "End the entire session twenty minutes early",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore everyone else and converse with them",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publicly reprimand them in front of elders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thank them & invite quieter voices to share",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is stating clear behavioral learning objectives ('By the end of this session, participants will be able to...') essential before teaching?",
+      "rationale": "Clear measurable objectives keep content focused on practical learner actions and provide criteria for evaluating whether learning succeeded.",
+      "choices": [
+        {
+          "text": "Aligns teaching activities & evaluation checks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fills extra space on printed lesson plans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents participants from asking questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Impresses supervisors with academic jargon",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What immediate feedback technique checks participant comprehension mid-session without making low-literacy adults feel tested?",
+      "rationale": "Using open-ended 'teach-back' prompts ('In your own words, how will you explain this at home?') verifies understanding respectfully.",
+      "choices": [
+        {
+          "text": "Surprise individual written spelling quiz",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-judgmental 'teach-back' in own words",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Grading participants publicly on a chalkboard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Asking 'Does everybody understand?' only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-211": [
+    {
+      "text": "In the Johns Hopkins P-Process for strategic health communication, what happens during Step 1 ('Inquire')?",
+      "rationale": "Planners analyze the health problem, review epidemiological data, conduct formative audience research, and map existing communication channels before designing messages.",
+      "choices": [
+        {
+          "text": "Procurement of clinic laboratory equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Formative audience & problem analysis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mass printing of posters and radio jingles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Final post-campaign impact evaluation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'audience segmentation' critical when designing a campaign to increase childhood immunization uptake?",
+      "rationale": "Mothers, fathers, grandmothers, and hesitant religious groups hold distinct barriers, media habits, and decision power requiring tailored messages and channels.",
+      "choices": [
+        {
+          "text": "Reduces total campaign reach to one village",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uses identical medical jargon for everyone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tailors messages to distinct group barriers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for local language spots",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Who constitutes the 'secondary (influencing) audience' in a campaign encouraging pregnant women to attend early first-trimester ANC?",
+      "rationale": "Husbands, mothers-in-law, traditional birth attendants, and opinion leaders strongly shape whether a pregnant woman seeks early clinic care.",
+      "choices": [
+        {
+          "text": "National pharmaceutical import regulators",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "International donor accounting auditors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pregnant women themselves in first trimester",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Husbands, mothers-in-law & community leaders",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to prospect theory in health communication, when are 'gain-framed' messages more persuasive than 'loss-framed' messages?",
+      "rationale": "Gain-framed messages emphasizing positive health benefits outperform loss-framed messages for low-risk prevention behaviors (sunscreen, exercise, routine vaccination).",
+      "choices": [
+        {
+          "text": "Low-risk prevention behaviors (e.g., vaccines)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Emergency ICU surgical consent forms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Punitive legal tax compliance notices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-uncertainty invasive cancer biopsies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do multi-channel communication campaigns (combining community radio, durbars, WhatsApp voice notes, and CHO home visits) outperform single-channel campaigns?",
+      "rationale": "Repeated, consistent exposure across mass media and trusted interpersonal channels reinforces recall and bridges awareness into action.",
+      "choices": [
+        {
+          "text": "Eliminates need for message pretesting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Synergizes mass reach with interpersonal trust",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Costs less than printing ten paper flyers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces primary health clinic staffing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which component makes a communication objective SMART ('Increase early ANC booking in Zone B from 42% to 65% within 9 months')?",
+      "rationale": "It specifies a measurable indicator, realistic target shift, defined population, and explicit timeframe rather than vague awareness.",
+      "choices": [
+        {
+          "text": "Broad, open-ended & aspirational wording",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Written in complex clinical Latin terms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specific, measurable, realistic & time-bound",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Focused solely on poster printing volume",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'source credibility' (trustworthiness and perceived expertise) strongly determine whether an audience accepts a health message?",
+      "rationale": "Messages delivered by respected local health workers, healed peers, or trusted chiefs carry far higher persuasive weight than unknown outsiders.",
+      "choices": [
+        {
+          "text": "Audiences ignore all local community leaders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Credibility eliminates need for accurate facts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only celebrity musicians can discuss health",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trusted messengers increase message acceptance",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the difference between 'process evaluation' and 'outcome/impact evaluation' in a health communication campaign?",
+      "rationale": "Process evaluation tracks implementation fidelity and reach (spots aired, flyers distributed), whereas outcome evaluation measures shifts in knowledge, attitudes, and behavior.",
+      "choices": [
+        {
+          "text": "Process: delivery/reach; Outcome: behavior shift",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Outcome occurs before messages are drafted",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both measure only printing invoice receipts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Process: mortality drop; Outcome: radio airtime",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can community radio stations in Ghanaian districts maximize listener engagement during a 30-minute health promotion broadcast?",
+      "rationale": "Pairing a concise local-language dialogue with live phone-in Q&A and WhatsApp voice-note questions addresses real listener myths immediately.",
+      "choices": [
+        {
+          "text": "Using unexplained medical acronyms throughout",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Local-language drama + live phone-in Q&A",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Broadcasting at 2:30 AM without promotion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reading English WHO policy PDFs verbatim",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'message fatigue' in long-running public health campaigns, and how do health communicators prevent it?",
+      "rationale": "Repetitive identical warnings cause audiences to tune out; refreshing creative narratives, testimonials, and actionable framing sustains attention.",
+      "choices": [
+        {
+          "text": "Radio transmitters overheat after two weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Posters fade physically in tropical sunlight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audiences tune out stale ads; refresh framing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Listeners memorize every slogan permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-212": [
+    {
+      "text": "What is the standard recommended group size for a productive Focus Group Discussion (FGD) in community health research?",
+      "rationale": "Six to ten participants allow rich interactive discussion where everyone speaks comfortably without fragmenting into side conversations.",
+      "choices": [
+        {
+          "text": "50 to 60 participants per session",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "25 to 35 participants per session",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6 to 10 participants per session",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "2 to 3 participants per session",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should Focus Group Discussion participants generally be homogeneous in age, sex, or social status within a session?",
+      "rationale": "Homogeneity reduces power imbalances and social intimidation (e.g., adolescents speaking freely without elders present), encouraging candid sharing.",
+      "choices": [
+        {
+          "text": "Shortens session duration to ten minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees statistical national generalizability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for a trained moderator",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents hierarchy & encourages candid talk",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the distinct roles of the Moderator and the Note-Taker during a Focus Group Discussion?",
+      "rationale": "The Moderator guides discussion neutrally using the topic guide and manages group dynamics, while the Note-Taker records non-verbal cues, speaker order, and backups.",
+      "choices": [
+        {
+          "text": "Moderator facilitates; Note-Taker tracks cues",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both debate participants on wrong beliefs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Note-Taker interrupts to correct answers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Moderator writes verbatim; Note-Taker leads",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When are Key Informant Interviews (KIIs) preferred over Focus Group Discussions during a community needs assessment?",
+      "rationale": "KIIs capture specialized insights from individuals with unique institutional or cultural roles (e.g., District Director, Queen Mother, Traditional Healer) or sensitive topics.",
+      "choices": [
+        {
+          "text": "Testing blood hemoglobin concentrations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specialized leadership insight or sensitive topics",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measuring population-wide malaria prevalence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Observing group peer-pressure interactions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'thematic saturation' in qualitative needs assessment sampling?",
+      "rationale": "Saturation occurs when conducting additional FGDs or interviews yields no new themes, insights, or barriers beyond those already identified.",
+      "choices": [
+        {
+          "text": "Exactly 1,000 questionnaires are completed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All participants agree on one single opinion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "New interviews yield no additional themes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Audio recorder memory card becomes full",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which questioning sequence ('funnel approach') works best in a Focus Group Discussion guide?",
+      "rationale": "Start with broad, non-threatening icebreaker questions to build rapport before narrowing into specific, sensitive behavioral barriers and solutions.",
+      "choices": [
+        {
+          "text": "Leading questions implying 'right' answers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Closed yes/no survey items read rapidly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sensitive personal questions first at minute one",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Broad rapport openers to focused core topics",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'methodological triangulation' strengthen a community health promotion needs assessment?",
+      "rationale": "Combining FGDs, KIIs, structured household surveys, and facility service data cross-checks findings and offsets the limitations of any single method.",
+      "choices": [
+        {
+          "text": "Cross-validates findings across multiple methods",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces sample size to a single individual",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for local language translation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces ethical informed consent procedures",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must qualitative FGD moderators avoid leading questions such as 'Don't you agree that sleeping under a bed net is important?'",
+      "rationale": "Leading questions induce social desirability bias, prompting participants to echo the moderator's expectation rather than revealing genuine barriers.",
+      "choices": [
+        {
+          "text": "Increases audio recording background noise",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triggers social desirability & hides barriers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Violates quantitative chi-square assumptions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Takes too much time to translate into Twi",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the Nominal Group Technique (NGT) used for during participatory community priority setting?",
+      "rationale": "Participants silently generate ideas, share round-robin without criticism, clarify items, and rank priorities anonymously by voting so vocal members cannot dominate.",
+      "choices": [
+        {
+          "text": "Unmoderated open debate among village chiefs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory testing of pooled water samples",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structured silent generation & democratic ranking",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Random household lottery for clinic vouchers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ethical safeguards are mandatory before audio-recording a Focus Group Discussion?",
+      "rationale": "Obtain informed consent for recording, explain confidentiality and group ground rules ('what is shared here stays here'), and anonymize transcripts.",
+      "choices": [
+        {
+          "text": "Sharing audio files on public WhatsApp groups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hidden microphone recording without notice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publishing full participant names in reports",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Informed consent, ground rules & anonymization",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-213": [
+    {
+      "text": "Under current WHO and Ghana Health Service guidelines, how many antenatal care (ANC) contacts are recommended during an uncomplicated pregnancy?",
+      "rationale": "WHO's 2016 ANC model adopted by GHS recommends a minimum of 8 contacts (including first trimester before 12 weeks and frequent third-trimester visits) to reduce perinatal mortality.",
+      "choices": [
+        {
+          "text": "Maximum of 2 ANC contacts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single third-trimester visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exactly 4 ANC visits total",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minimum of 8 ANC contacts",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which maternal danger sign during pregnancy requires immediate emergency referral to a health facility rather than routine home rest?",
+      "rationale": "Vaginal bleeding, severe headache with blurred vision (preeclampsia), convulsions, severe abdominal pain, fever, or absent fetal movements demand urgent care.",
+      "choices": [
+        {
+          "text": "Vaginal bleeding or severe headache/vision",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mild ankle swelling after standing all day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increased appetite during second trimester",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Occasional mild first-trimester nausea",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does Birth Preparedness and Complication Readiness (BPCR) counseling help a pregnant woman and her family arrange ahead of labor?",
+      "rationale": "Identifying a skilled birth facility, saving emergency transport funds, arranging a blood donor/companion, and preparing clean delivery items before labor starts.",
+      "choices": [
+        {
+          "text": "Delaying hospital travel until second stage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skilled facility, transport funds & birth plan",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding ANC until membranes rupture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relying solely on unassisted home delivery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to WHO and GHS Infant and Young Child Feeding (IYCF) guidelines, when should breastfeeding be initiated after normal delivery and how long should it remain exclusive?",
+      "rationale": "Initiate breastfeeding within 1 hour of birth (giving colostrum) and feed exclusively breastmilk—no water, herbal teas, or porridge—for the first 6 months.",
+      "choices": [
+        {
+          "text": "After 24 hours; give water from day three",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Within 6 hours; add porridge at 2 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Within 1 hour of birth; exclusive for 6 months",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "After discarding yellow colostrum first",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should mothers NOT give plain water or gripe water to healthy exclusively breastfed infants under 6 months even in hot Ghanaian weather?",
+      "rationale": "Breastmilk is ~88% water and satisfies all hydration needs; giving water displaces nutrient-dense milk and introduces diarrheal pathogens.",
+      "choices": [
+        {
+          "text": "Breastmilk contains zero water content",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Infants cannot digest liquid water before age 1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water causes immediate neonatal jaundice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Breastmilk hydrates fully; water risks diarrhea",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the recommended Ghana Health Service Postnatal Care (PNC) contact schedule for mother and newborn after birth?",
+      "rationale": "Critical PNC checks occur within 24 hours of birth, on Day 3 (48–72 hours), on Day 7, and at 6 weeks postpartum to catch hemorrhage, sepsis, and neonatal danger signs.",
+      "choices": [
+        {
+          "text": "Within 24 hours, Day 3, Day 7 & 6 weeks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Single clinic check at 6 months postpartum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weekly visits continuing for three years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only if the mother develops high fever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which newborn danger signs must mothers and CHVs recognize immediately for urgent hospital referral?",
+      "rationale": "Inability to suck/feed, lethargy/unconsciousness, fast breathing (>60/min) or chest indrawing, fever (>37.5 C) or hypothermia (<35.5 C), convulsions, and umbilical redness/pus.",
+      "choices": [
+        {
+          "text": "Sleeping 16 hours daily with strong suck",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Poor feeding, lethargy, fever/cold or fast breath",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Passing dark green meconium on Day 1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sneezing once after dusty room exposure",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Intermittent Preventive Treatment in pregnancy with Sulfadoxine-Pyrimethamine (IPTp-SP) protect maternal and fetal health in Ghana?",
+      "rationale": "Monthly SP doses starting from 16 weeks (quickening) until delivery clear placental malaria parasites, preventing maternal anemia and low birth weight.",
+      "choices": [
+        {
+          "text": "Replaces insecticide-treated bed nets completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immunizes the newborn against measles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents placental malaria & low birth weight",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treats acute severe cerebral malaria coma",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is Kangaroo Mother Care (KMC) promoted for clinically stable low-birth-weight (<2,500 g) and preterm newborns?",
+      "rationale": "Continuous skin-to-skin chest contact provides stable thermoregulation, promotes frequent breastfeeding, reduces nosocomial infection, and lowers neonatal mortality.",
+      "choices": [
+        {
+          "text": "Delays breastfeeding until weight hits 3 kg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces oxygen therapy for severe apnea",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires expensive electric incubators",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Provides warmth, bonding, feeding & survival",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What maternal and child health benefit comes from healthy birth spacing of at least 24 months after a live birth?",
+      "rationale": "Adequate inter-pregnancy recovery replenishes maternal iron/folate stores and significantly lowers preterm birth, low birth weight, and infant mortality.",
+      "choices": [
+        {
+          "text": "Replenishes maternal stores & cuts infant risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for childhood immunizations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces exclusive breastfeeding duration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases risk of postpartum hemorrhage",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-221": [
+    {
+      "text": "What is the single most important step before mass-printing 10,000 health education posters for rural clinics and lorry parks?",
+      "rationale": "Pretesting draft layouts and illustrations with members of the intended target audience verifies comprehension, cultural acceptability, and visual clarity.",
+      "choices": [
+        {
+          "text": "Pretesting drafts with the target audience",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adding dense anatomical textbook diagrams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing glossy copies before community check",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Translating text into five European languages",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can overly zoomed-in or microscopic illustrations (such as a giant fly or cross-section of a stomach) confuse audiences with low visual literacy?",
+      "rationale": "Viewers unfamiliar with schematic conventions may interpret enlarged insects literally ('flies that big do not live here') or fail to recognize internal organs.",
+      "choices": [
+        {
+          "text": "Violation of copyright laws on clip art",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Literal misinterpretation of scale & abstraction",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Higher ink cost on commercial offset presses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive blank white space around borders",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which layout principle improves readability and comprehension on a community health flyer or flipchart?",
+      "rationale": "Focusing on one clear behavioral action, using simple everyday words, generous white space (30–40%), and high-contrast legible fonts avoids visual clutter.",
+      "choices": [
+        {
+          "text": "Three paragraphs of 8-point justified text",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All-capital italic script over busy photos",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single clear action, plain words & white space",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Multiple competing messages on one page",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do realistic, culturally familiar illustrations or photographs featuring local Ghanaian clothing and settings outperform foreign stock images?",
+      "rationale": "Audiences identify personally with characters who look like their own neighbors and home environment, increasing perceived relevance and modeling.",
+      "choices": [
+        {
+          "text": "Requires zero pretesting before release",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for local language captions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Costs ten times more than foreign artwork",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Builds personal identification & relevance",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During IEC pretesting, what open-ended question best reveals whether a poster's visual message is understood accurately?",
+      "rationale": "Asking 'Looking at this picture, what do you think is happening here and what does it ask people to do?' tests genuine interpretation without prompting.",
+      "choices": [
+        {
+          "text": "Ask viewer to explain the picture & action",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Read the caption aloud before showing image",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask 'Do you like the nice colors on this?'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask local printers if the font looks modern",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should health posters avoid placing a large red 'X' directly over a picture of a desired behavior without showing the correct positive alternative?",
+      "rationale": "Negative-only imagery can be misread—especially by non-readers—as endorsing the crossed-out picture or failing to show what positive action to take instead.",
+      "choices": [
+        {
+          "text": "Increases paper weight during distribution",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "May confuse non-readers; show positive action",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Crosses violate Ministry of Health branding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Red ink fades faster than blue ink indoors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do counseling flipcharts ('job aids') support Community Health Officers during household visits better than loose leaflets?",
+      "rationale": "Two-sided flipcharts show culturally engaging illustrations to the family on the front while providing structured counseling prompts and key checks to the CHO on the back.",
+      "choices": [
+        {
+          "text": "Serves as a waterproof roof for CHPS booths",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for CHO communication training",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shows visuals to client & prompts to provider",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces verbal conversation with silent reading",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should a clear 'Call to Action' at the bottom of an antenatal or immunization poster specify?",
+      "rationale": "Tell the reader concretely what to do, where to go, and when (e.g., 'Visit your nearest CHPS compound or clinic as soon as you miss your period').",
+      "choices": [
+        {
+          "text": "Abstract Latin motto of the health ministry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Full bibliographic list of journal citations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Statistical p-values from national surveys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Concrete action, location & timing to act",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must color symbolism be considered when designing IEC materials across diverse Ghanaian communities?",
+      "rationale": "Colors carry strong cultural associations (such as red and black with mourning or danger), which can unintentionally evoke fear or stigma if misused.",
+      "choices": [
+        {
+          "text": "Cultural color meanings affect emotional tone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "All posters must be printed in black/white",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Color printers cannot reproduce green shades",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blue ink causes eye strain in outdoor shade",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which distribution flaw frequently wastes well-designed IEC brochures in health facilities?",
+      "rationale": "Locking boxes of pamphlets inside storerooms or handing them out passively without brief verbal explanation leaves materials unread.",
+      "choices": [
+        {
+          "text": "Displaying posters at eye level in waiting areas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Storing boxes unused or handing out silently",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pairing counseling flipcharts with home visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Translating key messages into local languages",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-222": [
+    {
+      "text": "Which two Ghanaian ministries jointly coordinate the School Health Education Programme (SHEP)?",
+      "rationale": "SHEP is a collaborative partnership between the Ministry of Education (Ghana Education Service) and the Ministry of Health (Ghana Health Service).",
+      "choices": [
+        {
+          "text": "Ministry of Defence & Ministry of Interior",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ministry of Education & Ministry of Health",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ministry of Roads & Ministry of Energy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ministry of Finance & Ministry of Trade",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the four core pillars of Ghana's comprehensive School Health Education Programme (SHEP)?",
+      "rationale": "SHEP integrates Skills-Based Health Education, Safe and Healthy School Environment (WASH), School Health Services (screening/deworming), and School-Community Partnership.",
+      "choices": [
+        {
+          "text": "Military drill, boarding fees, exams, uniforms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tax collection, road safety, banking, trade",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skills education, safe environment, services, community",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital surgery, ICU care, dialysis, mortuary",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'skills-based health education' in SHEP differ from traditional didactic biology lectures on HIV or substance abuse?",
+      "rationale": "Skills-based education builds practical psychosocial competencies—critical thinking, decision-making, assertive refusal, and communication—not just anatomical facts.",
+      "choices": [
+        {
+          "text": "Replaces all science teachers with physicians",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focuses solely on memorizing pathogen names",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excludes interactive role-play from classrooms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Builds refusal, decision & communication skills",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is Menstrual Hygiene Management (MHM)—including private latrines, water, soap, and pads—essential to keeping adolescent girls in school?",
+      "rationale": "Lack of private sanitation facilities, water, and affordable sanitary pads causes monthly absenteeism, stigma, and school dropout among adolescent girls.",
+      "choices": [
+        {
+          "text": "Prevents monthly absenteeism & school dropout",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for iron-folate nutrition",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serves solely as a cosmetic hygiene luxury",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces routine childhood measles vaccines",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a health facility or school corner genuinely 'Adolescent- and Youth-Friendly' under Ghana Health Service standards?",
+      "rationale": "Guaranteed privacy/confidentiality, non-judgmental provider attitudes, convenient after-school hours, affordable services, and youth involvement.",
+      "choices": [
+        {
+          "text": "Mandatory parental presence for every question",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidentiality, non-judgmental care & access",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Operating strictly during school exam hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Public waiting room lectures scolding teens",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are trained 'peer educators' effective in Senior High School health promotion clubs?",
+      "rationale": "Adolescents discuss sensitive topics (puberty, peer pressure, relationships, mental stress) more openly with relatable peers who model healthy norms.",
+      "choices": [
+        {
+          "text": "Clubs eliminate need for teacher supervision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peer educators prescribe prescription drugs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peers foster open trust & relatable norms",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Peers replace professional school nurses fully",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which preventive health interventions are routinely delivered through Ghanaian basic schools under SHEP and GHS collaboration?",
+      "rationale": "Periodic mass deworming (albendazole/praziquantel), visual/hearing screening, oral hygiene education, handwashing stations, and iron-folate supplementation for adolescent girls.",
+      "choices": [
+        {
+          "text": "Major orthopedic surgery & blood transfusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dialysis and chemotherapy infusions in class",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inpatient psychiatric electroconvulsive care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deworming, vision/hearing checks, WASH & IFA",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'Health-Promoting School' engage parents and the surrounding community?",
+      "rationale": "Involving PTAs, School Management Committees, and local CHOs aligns home practices (handwashing, nutrition, anti-bullying) with school health lessons.",
+      "choices": [
+        {
+          "text": "Aligns PTA, community & home health norms",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bans parents from visiting school compounds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transfers all school funding to private clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts health talks to teachers alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which school environmental hazard directly undermines deworming and diarrhea prevention programs if neglected?",
+      "rationale": "Absence of functional handwashing stations with soap/water and clean gender-segregated latrines allows rapid soil-transmitted helminth and fecal-oral reinfection.",
+      "choices": [
+        {
+          "text": "Missing wall clocks in administrative offices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lack of soap/water handwashing & clean toilets",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unpainted school perimeter sports fences",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shortage of hardcover library novels",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is early mental health literacy and anti-bullying promotion vital in Ghanaian Junior and Senior High Schools?",
+      "rationale": "Half of lifetime mental health conditions begin by mid-adolescence; supportive school climates build coping skills, reduce stigma, and connect distressed youth to counseling.",
+      "choices": [
+        {
+          "text": "Diagnoses schizophrenia via group surveys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all academic examinations with sports",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Builds early coping skills & reduces stigma",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for referral to mental nurses",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-223": [
+    {
+      "text": "What do the four letters of the core Motivational Interviewing communication skill acronym 'OARS' stand for?",
+      "rationale": "OARS stands for Open-ended questions, Affirmations, Reflective listening, and Summaries—the foundational counseling micro-skills of MI.",
+      "choices": [
+        {
+          "text": "Observation, Assessment, Referral, Surgery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Orders, Advice, Rules, Sanctions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Open questions, Affirmations, Reflections, Summaries",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Outcomes, Audits, Reports, Statistics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Motivational Interviewing, what is the 'righting reflex' that counselors must consciously resist when talking with an ambivalent client?",
+      "rationale": "The natural urge to immediately fix the client's problem with unsolicited advice or warnings, which paradoxically makes ambivalent clients defend their current habit.",
+      "choices": [
+        {
+          "text": "Client's sudden decision to quit smoking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supervisor's checklist during clinic audits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reflexive knee-jerk neurological examination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urge to lecture/fix that triggers resistance",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'complex reflection' differ from a 'simple reflection' during Motivational Interviewing?",
+      "rationale": "A simple reflection repeats or slightly rephrases what the client said, whereas a complex reflection infers unspoken emotion, meaning, or double-sided ambivalence.",
+      "choices": [
+        {
+          "text": "Infers deeper emotion or unspoken meaning",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Repeats the client's exact words verbatim",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Interrupts the client with medical statistics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Asks three closed yes/no questions in a row",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which client statement represents 'Change Talk' (specifically 'Need' or 'Desire') rather than 'Sustain Talk'?",
+      "rationale": "Change Talk expresses a client's own motivation, desire, ability, reasons, or need to change ('I really want to lower my blood pressure so I can see my kids grow').",
+      "choices": [
+        {
+          "text": "'Drinking every weekend helps me forget stress'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'I want to cut salt to stay well for my kids'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "'There is no way I can ever quit smoking'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'Clinic medications are a waste of my time'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of an 'Affirmation' in Motivational Interviewing compared to generic praise?",
+      "rationale": "An affirmation genuinely recognizes a client's specific strengths, values, or efforts ('You walked two miles in the rain to make this appointment'), building self-efficacy.",
+      "choices": [
+        {
+          "text": "Evaluates the client's moral worth as good/bad",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flatters the client with empty generic praise",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognizes genuine client strengths & effort",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces collaborative goal-setting entirely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a Motivational Interviewing counselor use the 'Elicit-Provide-Elicit' (E-P-E) framework when sharing medical information?",
+      "rationale": "First ask what the client already knows/wants to know (Elicit), share concise neutral information with permission (Provide), then ask how they make sense of it (Elicit).",
+      "choices": [
+        {
+          "text": "Lecture for ten minutes, hand leaflet, dismiss",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quiz the client, correct errors, assign blame",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withhold all medical facts until next month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask permission/baseline, share briefly, check fit",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What do the four elements of the 'Spirit of Motivational Interviewing' (PACE) emphasize?",
+      "rationale": "Partnership (collaborating as equals), Acceptance (honoring autonomy and worth), Compassion (prioritizing client welfare), and Evocation (drawing out internal motivation).",
+      "choices": [
+        {
+          "text": "Partnership, Acceptance, Compassion, Evocation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Persuasion, Authority, Control, Enforcement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Punishment, Advice, Criticism, Evaluation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protocol, Accuracy, Speed, Efficiency",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When using a 0-to-10 'Confidence Ruler' in MI, a client rates their confidence to take daily ART at '4'. Which follow-up question evokes Change Talk?",
+      "rationale": "Asking 'Why are you at a 4 instead of a 1 or 2?' prompts the client to voice their existing strengths and supports rather than arguing why they are not higher.",
+      "choices": [
+        {
+          "text": "'Why aren't you at an 8 or 9 like others?'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'Why are you at a 4 instead of a 1 or 2?'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "'Why do you refuse to try harder today?'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'Don't you realize a 4 means you will fail?'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'double-sided reflection' when counseling a client who feels torn about quitting alcohol?",
+      "rationale": "Linking both sides of ambivalence with 'and' ('On one hand alcohol helps you unwind with friends, and on the other hand you worry about your liver and morning hangovers').",
+      "choices": [
+        {
+          "text": "Commands the client to choose one side now",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Agrees solely with reasons to keep drinking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Links sustain talk & change talk with 'and'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dismisses the client's social concerns outright",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'transitional summary' help close or shift a Motivational Interviewing session?",
+      "rationale": "Collecting the client's own change talk, acknowledging ambivalence, and asking 'What makes sense as your next step?' consolidates motivation and honors autonomy.",
+      "choices": [
+        {
+          "text": "Ends abruptly without checking understanding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lists all errors the client made last month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Imposes a strict clinician-authored contract",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recaps change talk & invites client next step",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

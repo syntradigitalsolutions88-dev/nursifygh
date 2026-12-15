@@ -1,0 +1,2622 @@
+{
+  "HP-224": [
+    {
+      "text": "Which 1978 international declaration established Primary Health Care (PHC) as the key strategy toward 'Health for All' through equity and community participation?",
+      "rationale": "The Alma-Ata Declaration (1978) framed health as a fundamental human right and anchored Primary Health Care in equity, intersectoral action, and community participation.",
+      "choices": [
+        {
+          "text": "Alma-Ata Declaration (1978)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nuremberg Code (1947)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bologna Education Accord (1999)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kyoto Climate Protocol (1997)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What landmark milestone distinguished the 1997 Jakarta Declaration on Leading Health Promotion into the 21st Century from earlier WHO conferences?",
+      "rationale": "Jakarta was the first global health promotion conference held in a developing country and explicitly engaged the private sector and social responsibility for health.",
+      "choices": [
+        {
+          "text": "Replaced all national ministries with NGOs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "First in developing world & engaged private sector",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminated community participation from PHC",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focused strictly on hospital ICU accreditation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which global challenge did the 2005 Bangkok Charter for Health Promotion in a Globalized World specifically address?",
+      "rationale": "The Bangkok Charter targeted the health impacts of globalization, commercial marketing, rapid urbanization, and digital media, making health promotion a core corporate and government duty.",
+      "choices": [
+        {
+          "text": "Hospital surgical theater sterilization rules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory biosafety cabinet airflow standards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Globalization, commercial drivers & urban shifts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eradication of smallpox via quarantine ships",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the central governance mechanism of the 2013 Helsinki Statement on 'Health in All Policies' (HiAP)?",
+      "rationale": "HiAP systematically embeds health and equity impact considerations into decision-making across non-health ministries such as agriculture, transport, housing, education, and finance.",
+      "choices": [
+        {
+          "text": "Centralizes all budgets inside teaching hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts health policy strictly to physicians",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Privatizes rural water and sanitation utilities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Embeds health equity across non-health ministries",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How did the 2016 Shanghai Declaration reposition health promotion within the global development agenda?",
+      "rationale": "Shanghai directly linked health promotion to achieving the UN Sustainable Development Goals (SDGs) through good governance, healthy cities, and population health literacy.",
+      "choices": [
+        {
+          "text": "Linked health promotion directly to UN SDGs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Discontinued municipal healthy-city networks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaced SDG targets with hospital bed quotas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focused solely on tertiary cancer radiotherapy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which 2018 global conference renewed the Alma-Ata Primary Health Care commitment on its 40th anniversary to achieve Universal Health Coverage (UHC)?",
+      "rationale": "The Declaration of Astana (2018) reaffirmed PHC as the most inclusive, effective, and efficient path to Universal Health Coverage and the health-related SDGs.",
+      "choices": [
+        {
+          "text": "Montreal Ozone Protocol (1987)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Declaration of Astana (2018)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Basel Banking Accord (1988)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Geneva Maritime Convention (1949)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which 1988 WHO conference recommendations focused specifically on 'Healthy Public Policy' across food, tobacco/alcohol, women's health, and supportive environments?",
+      "rationale": "The Adelaide Recommendations on Healthy Public Policy (1988) operationalized the first Ottawa Charter action area by demonstrating accountability for health across policy sectors.",
+      "choices": [
+        {
+          "text": "Nairobi Trade Declaration (2015)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Doha Aviation Treaty (2001)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adelaide Recommendations (1988)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oslo Fisheries Accord (1994)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What core theme did the 1991 Sundsvall Statement introduce into international health promotion?",
+      "rationale": "Sundsvall highlighted 'Supportive Environments for Health', linking physical, social, economic, and political environments with ecological sustainability.",
+      "choices": [
+        {
+          "text": "Eliminating community health volunteers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mandatory inpatient psychiatric confinement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Commercial patenting of essential vaccines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Creating Supportive Environments for Health",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What overarching conclusion did the 2008 WHO Commission on Social Determinants of Health (Marmot Commission) reach?",
+      "rationale": "Social injustice is killing people on a grand scale; closing the health gap in a generation requires improving daily living conditions and tackling inequitable power and resource distribution.",
+      "choices": [
+        {
+          "text": "Health equity requires tackling social injustice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rural poverty has zero effect on life expectancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Genetic screening explains all mortality gaps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medical technology alone eliminates health gaps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which two core dimensions define Universal Health Coverage (UHC, SDG Target 3.8) in global health policy?",
+      "rationale": "UHC ensures all people receive the full spectrum of quality promotive, preventive, curative, rehabilitative, and palliative services they need without suffering financial hardship.",
+      "choices": [
+        {
+          "text": "Unlimited imported drugs without regulation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quality essential services & financial protection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Free cosmetic surgery & luxury private wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital care restricted to urban taxpayers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-311": [
+    {
+      "text": "In Motivational Interviewing, how does 'Discord' in the counseling relationship differ from client 'Sustain Talk'?",
+      "rationale": "Sustain talk expresses the client's own arguments against changing the behavior, whereas discord signals interpersonal friction, defensiveness, or misalignment between counselor and client.",
+      "choices": [
+        {
+          "text": "Discord occurs only when clients sign contracts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discord is counselor friction; sustain is habit defense",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both mean the client has fully quit the habit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discord is strong change talk; sustain is relapse",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a client becomes defensive during counseling ('You don't understand my stress—telling me to quit is easy for you!'), which MI response restores rapport?",
+      "rationale": "Rolling with discord by 'coming alongside'—acknowledging the client's autonomy and genuine stress without arguing—de-escalates defensiveness immediately.",
+      "choices": [
+        {
+          "text": "Warn the client they will be discharged today",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cite mortality statistics louder to win debate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Validate stress & autonomy without arguing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Interrupt to list five rules they must obey",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does an 'amplified reflection' encourage an ambivalent client to voice the other side of their behavior?",
+      "rationale": "By gently overstating the client's sustain talk without sarcasm ('So drinking brings zero problems to your health or finances'), the client naturally steps back and voices downsides.",
+      "choices": [
+        {
+          "text": "Repeats only the client's commitment statements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Orders the client to list ten personal flaws",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mocks the client's excuses in front of family",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gently overstates sustain talk to evoke balance",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'developing discrepancy' accomplish in Motivational Interviewing?",
+      "rationale": "It helps the client examine the gap between their current unhealthy habit and their own deeply held personal values or life goals, generating internal motivation to change.",
+      "choices": [
+        {
+          "text": "Highlights gap between habit & core life values",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Compares the client unfavorably to neighbors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forces clinician moral values onto the client",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Creates conflict between client and clinic nurse",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Within the DARN-CAT classification of Change Talk, which three subtypes represent 'mobilizing' action language rather than preparatory talk?",
+      "rationale": "Desire, Ability, Reasons, and Need (DARN) are preparatory, whereas Commitment ('I will'), Activation ('I am ready to'), and Taking steps ('I threw out my cigarettes') signal readiness to act.",
+      "choices": [
+        {
+          "text": "Denial, Avoidance & Resistance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Commitment, Activation & Taking steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Orders, Warnings & Sanctions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Desire, Ability & Reasons alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Marlatt's Relapse Prevention model, how does reframing the 'Abstinence Violation Effect' (AVE) prevent a single slip from becoming a full relapse?",
+      "rationale": "Helping clients view a brief lapse as a temporary, modifiable learning event rather than permanent personal failure prevents guilt-driven abandonment of recovery.",
+      "choices": [
+        {
+          "text": "Punishes lapses by ending clinic counseling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tells clients one slip erases all prior progress",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reframes a single slip as a modifiable learning cue",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proves willpower alone prevents every trigger",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do 'Implementation Intentions' ('If-Then' plans) help clients sustain behavior change in high-risk situations?",
+      "rationale": "Pre-linking a specific trigger cue to a concrete alternative action ('If friends offer beer at Friday funerals, then I will order malt immediately') automates self-regulation.",
+      "choices": [
+        {
+          "text": "Replaces medical therapy with willpower slogans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relies on vague wishes to 'try harder next time'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates all social gatherings permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Links specific trigger cues to pre-planned actions",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a 'Decisional Balance' exercise, why should the counselor explore the perceived BENEFITS of the unhealthy habit first before its costs?",
+      "rationale": "Acknowledging what the client gains from the habit (stress relief, social belonging) demonstrates empathy and lowers resistance before exploring personal costs and benefits of change.",
+      "choices": [
+        {
+          "text": "Shows empathy & lowers defensiveness first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Convinces the client never to change behavior",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proves the unhealthy habit is completely safe",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Saves time by skipping reasons for change",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which counseling cue indicates it is time to transition from evoking motivation into collaborative 'Planning' in MI?",
+      "rationale": "Increased mobilizing change talk, diminished sustain talk, resolving ambivalence, and envisioning future benefits signal readiness to negotiate a concrete change plan.",
+      "choices": [
+        {
+          "text": "Complete silence during the first two minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rising mobilizing change talk & lower resistance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Counselor impatience to finish clinic queue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strong anger and repeated sustain arguments",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a behavior change plan include identifying 'social support allies' alongside environmental stimulus control?",
+      "rationale": "Removing household triggers (stimulus control) while recruiting supportive family or peers reinforces daily adherence when personal motivation fluctuates.",
+      "choices": [
+        {
+          "text": "Eliminates need for follow-up clinic visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees zero cravings during withdrawal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pairs trigger removal with supportive social ties",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces self-monitoring with strict policing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-312": [
+    {
+      "text": "Under Part Six of Ghana's Public Health Act, 2012 (Act 851), what is prohibited regarding tobacco use and marketing?",
+      "rationale": "Act 851 prohibits smoking in enclosed public places and workplaces, bans tobacco advertising, promotion, and sponsorship, and mandates health warnings on packaging.",
+      "choices": [
+        {
+          "text": "Importation of childhood EPI vaccines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sale of iodized salt in rural markets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Public smoking, tobacco ads & promotion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "All adult possession of herbal medicines",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What key packaging and retail restrictions are enforced under Ghana's Tobacco Control Regulations, 2016 (L.I. 2247)?",
+      "rationale": "L.I. 2247 mandates pictorial/text health warnings covering at least 50% of front and back cigarette packs, bans misleading 'light/mild' descriptors, and prohibits single-stick sales.",
+      "choices": [
+        {
+          "text": "Plain brown packs without any warning labels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vending machine sales inside basic schools",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free cigarette samples at university campuses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "50% pictorial pack warnings & no single sticks",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statutory agency under Part Seven of Act 851 regulates food safety, salt iodization, and advertisement of medicinal or health-claim products in Ghana?",
+      "rationale": "The Food and Drugs Authority (FDA) enforces food fortification standards, inspects food/drug safety, and vets public advertisements for health claims.",
+      "choices": [
+        {
+          "text": "Food and Drugs Authority (FDA)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Electoral Commission of Ghana (EC)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ghana Highway Authority (GHA)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National Lotteries Authority (NLA)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Mental Health Act, 2012 (Act 846), what core principle governs the care and treatment of persons with mental disorders?",
+      "rationale": "Act 846 protects human dignity, non-discrimination, voluntary and least-restrictive community-based care, and oversight via Mental Health Review Tribunals.",
+      "choices": [
+        {
+          "text": "Permanent shackling inside prayer camps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Human rights & least-restrictive community care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Automatic loss of all civil & property rights",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mandatory lifelong asylum institutionalization",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which entitlement is guaranteed to persons with disabilities under Ghana's Persons with Disability Act, 2006 (Act 715)?",
+      "rationale": "Act 715 mandates accessible public buildings/transport, inclusive education and employment protection, and free general and specialist medical care in public facilities.",
+      "choices": [
+        {
+          "text": "Segregated townships outside municipal limits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exemption from all national vaccination laws",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accessible public spaces & free public medical care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Compulsory institutionalization at age eighteen",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Ghana's National Health Insurance Act, 2012 (Act 852) advance maternal and child health promotion?",
+      "rationale": "Act 852 sustains the NHIS benefit package including free maternal healthcare (ANC, skilled delivery, PNC) and exemptions for children under 18, indigents, and the elderly.",
+      "choices": [
+        {
+          "text": "Replaces all public health clinics with cash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Covers only cosmetic dental procedures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires full cash payment before emergency birth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free maternal care & child/indigent exemptions",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Local Governance Act, 2016 (Act 936), how do Metropolitan, Municipal, and District Assemblies (MMDAs) promote environmental health?",
+      "rationale": "MMDAs enact and enforce sanitation bylaws, license food vendors, manage waste disposal, and abate public health nuisances through Environmental Health Officers.",
+      "choices": [
+        {
+          "text": "Enact sanitation bylaws & regulate food vendors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Conduct national census population counts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Manufacture antiretroviral drugs locally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "License specialist neurosurgeons nationwide",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statutory duty applies to health practitioners and community leaders under Act 851 when a suspected cholera, yellow fever, or meningitis case occurs?",
+      "rationale": "Immediate notification to the District Health Directorate/surveillance system is legally mandatory so rapid outbreak investigation, isolation, and vaccination can occur.",
+      "choices": [
+        {
+          "text": "Concealing cases to protect market tourism",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate mandatory notification to surveillance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Waiting thirty days for quarterly statistics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publishing patient names on local radio",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does Article 5.3 of the WHO Framework Convention on Tobacco Control (WHO FCTC), ratified by Ghana, require of public health officials?",
+      "rationale": "Governments must protect public health policymaking and implementation from commercial and other vested interests of the tobacco industry.",
+      "choices": [
+        {
+          "text": "Accept tobacco sponsorship for sports festivals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Invite cigarette firms to write school curricula",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protect health policy from tobacco industry",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Subsidize local tobacco leaf farming grants",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which principle under Ghana's Children's Act, 1998 (Act 560) guides decisions affecting a child's health, nutrition, and protection?",
+      "rationale": "The best interest of the child is paramount, safeguarding rights to immunization, nutrition, education, and protection from harmful customary practices or hazardous labor.",
+      "choices": [
+        {
+          "text": "Commercial apprenticeship from age seven",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exclusion of girls from basic schooling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absolute parental right to refuse life care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Best interest & survival rights of the child",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-313": [
+    {
+      "text": "During Child Welfare Clinic (CWC) growth monitoring, an infant's weight-for-age curve stays completely flat across two consecutive monthly visits. Priority action?",
+      "rationale": "A flat growth curve signals early growth faltering; assess feeding frequency/diversity, screen for hidden infection (malaria, UTI, TB), counsel the caregiver, and schedule close follow-up.",
+      "choices": [
+        {
+          "text": "Reassure mother that flat weight is normal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait six months before checking weight again",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stop breastfeeding immediately for cow milk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assess feeding & illness; counsel & review soon",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Mid-Upper Arm Circumference (MUAC) measurement or clinical sign in a child aged 6–59 months indicates Severe Acute Malnutrition (SAM)?",
+      "rationale": "MUAC below 11.5 cm (red zone) or bilateral nutritional pitting edema defines SAM, requiring urgent CMAM outpatient therapeutic care (RUTF) or inpatient stabilization if complicated.",
+      "choices": [
+        {
+          "text": "MUAC below 11.5 cm or bilateral pitting edema",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Weight-for-height z-score of 0.0 SD",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MUAC between 13.5 cm and 15.0 cm (green)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild teething drool with normal appetite",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which vaccines are administered at birth (or first contact) under Ghana's Expanded Programme on Immunization (EPI)?",
+      "rationale": "BCG (against severe childhood TB), Oral Polio Vaccine dose 0 (OPV0), and Hepatitis B birth dose (within 24 hours) provide immediate newborn protection.",
+      "choices": [
+        {
+          "text": "Rotavirus 2, PCV3 & Penta 3 doses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "BCG, OPV0, and Hepatitis B birth dose",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Td booster, HPV & Typhoid conjugate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measles-Rubella, Yellow Fever & MenA",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At what ages are Measles-Rubella (MR1 and MR2) and Yellow Fever vaccines scheduled in Ghana's routine EPI program?",
+      "rationale": "MR1 and Yellow Fever are given at 9 months of age, followed by the second Measles-Rubella dose (MR2) and Meningococcal A (MenA) at 18 months.",
+      "choices": [
+        {
+          "text": "Yellow Fever at 5 years; MR1 at 10 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MR1 at birth; Yellow Fever at 6 weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MR1 & Yellow Fever at 9 mo; MR2 at 18 mo",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "MR1 at 6 weeks; MR2 at 14 weeks only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is routine Vitamin A supplementation given every 6 months to children aged 6–59 months during CWC and child health campaigns?",
+      "rationale": "Vitamin A prevents nutritional blindness (xerophthalmia), strengthens epithelial mucosal immunity, and reduces child mortality from measles and diarrhea.",
+      "choices": [
+        {
+          "text": "Treats acute bacterial pneumonia directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all childhood vaccines completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for dietary protein intake",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents blindness & cuts measles/diarrhea deaths",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which complementary feeding practice is recommended starting at 6 months alongside continued breastfeeding?",
+      "rationale": "Feed thick, mashed, nutrient-dense family foods enriched with legumes/animal-source protein, vegetables, and oil 2–3 times daily at 6–8 months and 3–4 times at 9–23 months.",
+      "choices": [
+        {
+          "text": "Thick diverse enriched meals while breastfeeding",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adult spicy whole-pepper dishes once daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thin watery koko alone with added table sugar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abrupt cessation of breastmilk at 6 months",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What feeding guidance should a Health Promotion Officer give caregivers during and immediately after a young child recovers from acute illness?",
+      "rationale": "Continue frequent breastfeeding and small appetizing meals during illness, then offer one extra nutrient-dense meal daily for two weeks during convalescence for catch-up growth.",
+      "choices": [
+        {
+          "text": "Give plain water only for seven days post-fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Frequent feeds in illness + extra meal 2 weeks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Restrict milk products during recovery month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withhold solid food until appetite fully returns",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does pairing oral zinc (20 mg daily for 10–14 days) with low-osmolarity ORS improve outcomes in childhood diarrhea?",
+      "rationale": "ORS replaces water and electrolytes to prevent dehydration, while zinc restores intestinal mucosal integrity, shortens episode duration, and prevents recurrence for 2–3 months.",
+      "choices": [
+        {
+          "text": "Zinc sterilizes contaminated household wells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zinc replaces antibiotics in bloody dysentery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ORS prevents dehydration; zinc cuts recurrence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "ORS eliminates need for handwashing hygiene",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Ghana's combined Maternal and Child Health Record Book (MCHRB) strengthen continuity of care?",
+      "rationale": "Keeping antenatal, birth, immunization, Vitamin A, deworming, and growth charts in one home-based booklet empowers mothers and informs providers across facilities.",
+      "choices": [
+        {
+          "text": "Replaces national birth registration offices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts clinic care to one single village",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serves solely as an NHIS billing invoice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unifies maternal & child records for continuity",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A mother hesitates to bring her infant for Penta-2 because the baby had mild fever and thigh soreness after Penta-1. Best counseling approach?",
+      "rationale": "Validate her concern empathetically, explain that mild fever shows the immune system building protection, advise tepid sponging/paracetamol, and reassure safety.",
+      "choices": [
+        {
+          "text": "Empathize, explain immune response & comfort care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Scold her for endangering the community",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dismiss her worry without answering questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Agree to skip remaining Penta doses permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-314": [
+    {
+      "text": "What structure makes a Policy Brief persuasive to a busy Ghanaian Minister, Parliamentarian, or Municipal Chief Executive?",
+      "rationale": "A concise 1–2 page brief leading with clear, actionable policy recommendations backed by local burden data, fiscal feasibility, and concrete next steps.",
+      "choices": [
+        {
+          "text": "Concise 1-2 pages leading with clear action",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Twenty-page academic literature review text",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Raw statistical software regression outputs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Technical laboratory reagent specifications",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do multi-sectoral health advocacy coalitions achieve stronger policy wins than a single health agency acting alone?",
+      "rationale": "Uniting civil society, professional bodies, faith leaders, youth groups, and media broadens political constituency, combines expertise, and sustains pressure.",
+      "choices": [
+        {
+          "text": "Eliminates need for accurate health evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Broadens constituency & combines diverse clout",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents community members from speaking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces Ministry of Health legislative units",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'Stakeholder Power-Interest Matrix' guide an advocacy campaign strategy?",
+      "rationale": "Mapping actors by decision power and support level prioritizes high-power champions to mobilize, high-power skeptics to persuade, and low-power allies to empower.",
+      "choices": [
+        {
+          "text": "Ranks diseases strictly by laboratory cost",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates hospital drug procurement budgets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Targets engagement by power & support level",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measures blood pressure across district wards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to Kingdon's Multiple Streams Framework, when does a 'policy window' open for major health reform?",
+      "rationale": "Policy windows open when a compelling Problem stream, a feasible Policy solution stream, and a receptive Political stream converge simultaneously.",
+      "choices": [
+        {
+          "text": "Reagent prices rise at regional medical stores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Academic researchers publish one journal paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital outpatient attendance drops in rain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Problem, Policy & Political streams converge",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Media Advocacy' differ fundamentally from traditional health education mass-media campaigns?",
+      "rationale": "Media advocacy uses news coverage and public debate to shift policy and hold decision-makers accountable for structural environments rather than only targeting individual habits.",
+      "choices": [
+        {
+          "text": "Pressures policymakers on systemic environments",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Focuses solely on personal dietary willpower",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Teaches patients how to swallow oral tablets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prints individual handwashing flyers for clinics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do 'Community Scorecards' strengthen local health service accountability in Ghanaian districts?",
+      "rationale": "Service users and facility staff jointly score clinic waiting times, drug availability, respectful care, and sanitation, then agree on an action plan monitored together.",
+      "choices": [
+        {
+          "text": "Replacing clinical supervision with polls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Joint citizen-provider rating & action plan",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ranking patients by annual NHIS card usage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secret punitive grading by external auditors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which framing most effectively persuades a Ministry of Finance official to fund preventive NCD or WASH programs?",
+      "rationale": "Demonstrating return on investment, avoided hospital treatment costs, and workforce productivity gains speaks directly to fiscal priorities.",
+      "choices": [
+        {
+          "text": "Detailed cellular pathophysiology pathways",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Moral condemnation of budget office staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Economic ROI, saved treatment costs & output",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Abstract philosophical definitions of wellness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is combining 'inside-track' technical briefings with 'outside-track' grassroots mobilization effective in legislative advocacy?",
+      "rationale": "Technical briefings give lawmakers ready policy language while visible public, media, and constituency support creates political incentive to pass it.",
+      "choices": [
+        {
+          "text": "Eliminates need for parliamentary committee review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces legal drafting with street protests",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bypasses all Ministry of Health consultations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pairs ready policy drafts with public momentum",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a public health coalition counter industry front-group opposition to sugar-sweetened beverage or tobacco taxes?",
+      "rationale": "Expose conflicts of interest transparently, cite independent local revenue/health modeling, and mobilize pediatric, dental, and civil-society voices.",
+      "choices": [
+        {
+          "text": "Expose conflicts & cite independent local data",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Match industry campaign donations financially",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Invite industry lobbyists to chair tax panels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withdraw the policy proposal immediately",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which interim indicator shows meaningful advocacy progress even before a new public health bill is enacted?",
+      "rationale": "Placement on the parliamentary/assembly agenda, formal committee hearings, bipartisan champions, and increased supportive media framing demonstrate momentum.",
+      "choices": [
+        {
+          "text": "Complete eradication of disease statewide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Agenda placement, hearings & policy champions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Final five-year national mortality reduction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero media coverage of legislative debates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-315": [
+    {
+      "text": "Which polite French greeting is appropriate when welcoming a patient to an outpatient clinic at 9:00 AM?",
+      "rationale": "'Bonjour, Madame / Monsieur, comment allez-vous ?' is the standard polite daytime greeting in Francophone healthcare settings.",
+      "choices": [
+        {
+          "text": "Bonne nuit, dors bien maintenant !",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bonjour, Madame, comment allez-vous ?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Salut toi, qu'est-ce que tu veux ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bonsoir, merci beaucoup, au revoir !",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During OPD triage, how do you ask a Francophone patient politely: 'Where does it hurt?'",
+      "rationale": "'Où avez-vous mal ?' is the standard polite clinical question to localize pain.",
+      "choices": [
+        {
+          "text": "Où habitez-vous ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quel âge avez-vous ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Où avez-vous mal ?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Combien ça coûte ?",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you introduce your professional role in French: 'I am a Health Promotion Officer'?",
+      "rationale": "'Je suis agent(e) de promotion de la santé' accurately communicates the Health Promotion Officer title.",
+      "choices": [
+        {
+          "text": "Je suis pharmacien de garde ce soir.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Je suis chauffeur d'ambulance ici.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Je suis chirurgien du bloc opératoire.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Je suis agent de promotion de la santé.",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which French question asks a patient: 'Do you have a fever or a cough?'",
+      "rationale": "'Avez-vous de la fièvre ou une toux ?' asks directly about fever ('la fièvre') and cough ('une toux').",
+      "choices": [
+        {
+          "text": "Avez-vous de la fièvre ou une toux ?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prenez-vous le bus chaque matin ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avez-vous faim ou très soif ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Parlez-vous anglais ou allemand ?",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Translate this clear medication instruction into French: 'Take two tablets morning and evening after meals.'",
+      "rationale": "'Prenez deux comprimés matin et soir après les repas' gives exact dosage, timing, and meal instruction.",
+      "choices": [
+        {
+          "text": "Arrêtez tous vos médicaments dès ce matin.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prenez deux comprimés matin et soir après les repas.",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Achetez trois boîtes à la pharmacie demain.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Buvez deux litres d'eau froide avant de dormir.",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you ask a female patient politely in French: 'Are you pregnant? How many months?'",
+      "rationale": "'Êtes-vous enceinte ? De combien de mois ?' is the clear, respectful clinical phrasing.",
+      "choices": [
+        {
+          "text": "Voulez-vous revenir la semaine prochaine ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avez-vous des enfants à l'école primaire ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Êtes-vous enceinte ? De combien de mois ?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Êtes-vous fatiguée ? Depuis quelle heure ?",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which French health promotion message advises: 'Sleep under a treated mosquito net every night'?",
+      "rationale": "'Dormez sous une moustiquaire imprégnée chaque nuit' conveys insecticide-treated bed net use clearly.",
+      "choices": [
+        {
+          "text": "Lavez les vêtements avec du savon chaque jour.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ouvrez toutes les fenêtres sans moustiquaire.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Buvez de l'eau bouillie avant chaque repas.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dormez sous une moustiquaire imprégnée chaque nuit.",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Translate this hygiene promotion key message into French: 'Wash your hands with soap and clean water.'",
+      "rationale": "'Lavez-vous les mains avec du savon et de l'eau propre' expresses handwashing with soap and clean water.",
+      "choices": [
+        {
+          "text": "Lavez-vous les mains avec du savon et de l'eau propre.",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Couvrez la nourriture contre les mouches.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Jetez les ordures dans la poubelle fermée.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Brossez-vous les dents après le petit déjeuner.",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you direct a Francophone visitor at a clinic: 'Go straight ahead, then turn left to the laboratory'?",
+      "rationale": "'Allez tout droit, puis tournez à gauche vers le laboratoire' gives clear sequential directions.",
+      "choices": [
+        {
+          "text": "Attendez dehors sous l'arbre jusqu'à midi.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allez tout droit, puis tournez à gauche vers le laboratoire.",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Montez au troisième étage près de la maternité.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tournez à droite, puis sortez derrière l'hôpital.",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which reassuring French phrase tells an anxious patient: 'Don't worry, the nurse will examine you soon'?",
+      "rationale": "'Ne vous inquiétez pas, l'infirmière va vous examiner bientôt' reassures the patient calmly.",
+      "choices": [
+        {
+          "text": "Ne parlez pas, attendez sans poser de questions.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Partez vite, le centre de santé est fermé aujourd'hui.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ne vous inquiétez pas, l'infirmière va vous examiner bientôt.",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Revenez l'année prochaine pour votre consultation.",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-321": [
+    {
+      "text": "How does 'cultural humility' differ fundamentally from static 'cultural competence' in health promotion?",
+      "rationale": "Cultural humility commits to lifelong self-reflection, power-imbalance awareness, and learning from each community rather than assuming mastery of fixed cultural stereotypes.",
+      "choices": [
+        {
+          "text": "Avoiding dialogue with traditional leaders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assuming one's own clinical culture is neutral",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lifelong self-reflection & power awareness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Memorizing a fixed list of ethnic traits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the most effective, respectful strategy for addressing harmful practices such as female genital mutilation (FGM) or pregnancy food taboos?",
+      "rationale": "Facilitating dialogue with chiefs, queen mothers, elders, and traditional practitioners around shared values of maternal and girl-child survival fosters community-led abandonment.",
+      "choices": [
+        {
+          "text": "Issuing top-down leaflets without community talk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publicly shaming families on district radio",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring the practice to avoid awkwardness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dialogue with elders on shared survival values",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes 'gender-transformative' health promotion from 'gender-blind' programming?",
+      "rationale": "Gender-transformative programs actively challenge inequitable power norms (such as exclusive male control over clinic money or household nutrition) to advance health for all.",
+      "choices": [
+        {
+          "text": "Actively transforms inequitable power norms",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treats men and women as having identical barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reinforces traditional restrictions on women's care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excludes men completely from family health talks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'intersectionality' help Health Promotion Officers identify the most underserved groups in a district?",
+      "rationale": "It reveals how overlapping disadvantages—such as being a rural adolescent girl with a disability living in poverty—compound barriers far beyond any single factor alone.",
+      "choices": [
+        {
+          "text": "Assumes all urban residents share equal access",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shows how overlapping inequities compound risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Treats national averages as uniform everywhere",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focuses strictly on one isolated biological trait",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does structured male involvement in Maternal, Newborn, and Child Health (MNCH) improve birth outcomes?",
+      "rationale": "Engaging men in ANC education, couple HIV testing, and birth-preparedness planning increases financial support, early care-seeking, and shared domestic support.",
+      "choices": [
+        {
+          "text": "Replaces skilled midwives during delivery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates women's autonomy over their bodies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boosts financial, transport & postpartum support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts clinic access strictly to married couples",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which combination of strategies reduces community stigma toward people living with HIV, TB, or mental illness most effectively?",
+      "rationale": "Pairing accurate biomedical transmission facts with personal contact/testimonies from affected peers and non-stigmatizing person-first language shifts attitudes.",
+      "choices": [
+        {
+          "text": "Referring to clients as 'victims' or 'suspects'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Segregated waiting benches labeled by disease",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Graphic fear posters warning people away",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accurate facts, peer contact & person-first terms",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can Health Promotion Officers collaborate constructively with Traditional and Complementary Medicine Practitioners (TCMPs)?",
+      "rationale": "Respecting their community trust while training them to recognize obstetric, pediatric, and TB danger signs builds early referral pathways to health facilities.",
+      "choices": [
+        {
+          "text": "Train TCMPs on danger signs & early referral",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Endorse unverified cures for severe malaria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore traditional healers in rural catchment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arrest all herbalists without community notice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does allocating health promotion resources based on 'Health Equity' differ from strict 'Equality'?",
+      "rationale": "Equity directs extra outreach teams, mobile clinics, and local-language aids to hard-to-reach underserved communities rather than giving identical inputs regardless of need.",
+      "choices": [
+        {
+          "text": "Concentrates all staff inside regional capitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Targets extra resources to higher-need groups",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Gives identical budgets regardless of disease burden",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires equal user fees from poorest households",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practical adaptation ensures inclusive health promotion for community members living with hearing, visual, or mobility impairments?",
+      "rationale": "Providing sign-language interpreters, accessible audio/large-print formats, and step-free durbar venues enables full participation.",
+      "choices": [
+        {
+          "text": "Holding durbars on steep rocky hillsides only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excluding persons with disabilities from planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sign-language, audio/large-print & step-free access",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Relying exclusively on small-font printed flyers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is avoiding 'ethnocentrism' essential when conducting ethnographic or community health assessments?",
+      "rationale": "Judging unfamiliar local health practices against one's own urban biomedical standards blinds practitioners to adaptive community strengths and triggers alienation.",
+      "choices": [
+        {
+          "text": "Eliminates need for evidence-based guidelines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts research strictly to one's hometown",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proves all traditional practices are medically safe",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents biased judgment & preserves trust",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-322": [
+    {
+      "text": "Which interventions exemplify WHO 'Best Buys' for cost-effective population prevention of Non-Communicable Diseases (NCDs)?",
+      "rationale": "Excise taxes on tobacco, alcohol, and sugar-sweetened beverages, smoke-free public laws, salt-reduction reformulation, and physical activity campaigns deliver highest health impact per cedi.",
+      "choices": [
+        {
+          "text": "Imported vitamin supplements for all adults",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tertiary cardiac transplant centers in every town",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Annual whole-body MRI scans for healthy youth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sin taxes, smoke-free laws & salt reduction",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What public health rationale underpins excise taxes on sugar-sweetened beverages (SSBs), tobacco, and alcohol under Ghana's Excise Duty (Amendment) Act, 2023 (Act 1093)?",
+      "rationale": "Raising retail prices through excise taxation reduces consumption—especially among price-sensitive youth—while generating domestic revenue for health programs.",
+      "choices": [
+        {
+          "text": "Price rise curbs youth intake & funds health",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for hypertension screening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Subsidizes cheap imported cigarettes locally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encourages daily consumption of sugary sodas",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the WHO recommended daily upper limits for adult dietary salt (sodium) and free sugars to prevent hypertension and obesity?",
+      "rationale": "WHO recommends less than 5 g of salt (under 2 g sodium) per day and reducing free sugars to less than 10% (ideally under 5%) of total daily energy intake.",
+      "choices": [
+        {
+          "text": "Zero dietary potassium; unlimited table salt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Salt under 5 g/day; free sugars under 10% energy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Salt under 1 g/day; free sugars at 25% energy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Salt up to 15 g/day; free sugars up to 30% energy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How much weekly physical activity does WHO recommend for adults aged 18–64 to reduce cardiovascular, diabetes, and cancer risks?",
+      "rationale": "At least 150–300 minutes of moderate-intensity aerobic activity (or 75–150 minutes vigorous) per week, plus muscle-strengthening activities on 2 or more days.",
+      "choices": [
+        {
+          "text": "60 minutes vigorous sprinting seven days a week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete bed rest after age forty-five",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "150-300 min moderate aerobic + 2 days strength",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "15 minutes slow walking once every month",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the five sequential steps of the '5 A's' brief clinical intervention model for tobacco cessation?",
+      "rationale": "Ask about tobacco use at every visit, Advise quitting clearly, Assess willingness to quit, Assist with a quit plan/pharmacotherapy, and Arrange follow-up.",
+      "choices": [
+        {
+          "text": "Audit, Arrest, Accuse, Avoid, Abandon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Admit, Anesthetize, Aspirate, Assess, Award",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Analyze, Advertise, Approve, Apply, Archive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask, Advise, Assess, Assist, Arrange",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does comprehensive cervical cancer control combine primary and secondary prevention in Ghana?",
+      "rationale": "Primary prevention immunizes girls aged 9–14 with HPV vaccine before sexual debut, while secondary prevention screens adult women via VIA or HPV DNA testing.",
+      "choices": [
+        {
+          "text": "HPV vaccination (9-14 yrs) + VIA/HPV screening",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Antibiotic prophylaxis for all adult women",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Radical hysterectomy for all women at age 20",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chest X-ray screening every five years",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dietary pattern is clinically proven to lower blood pressure in hypertensive and pre-hypertensive adults (DASH diet)?",
+      "rationale": "Rich in fruits, vegetables, whole grains, legumes, and potassium/magnesium while restricting sodium, saturated fats, and sugary drinks.",
+      "choices": [
+        {
+          "text": "High-sodium salted fish at every daily meal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High fruits/vegetables/whole grains & low sodium",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High red meat, fried pastries & added table salt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exclusive refined white rice & sugary sodas",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What drives the 'nutrition transition' fueling rising obesity and Type 2 diabetes in urbanizing Ghanaian communities?",
+      "rationale": "Shifts from traditional fiber-rich local staples toward energy-dense ultra-processed foods, sugary drinks, motorized transport, and sedentary screen work.",
+      "choices": [
+        {
+          "text": "Increased consumption of steamed vegetables & beans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Universal exclusive breastfeeding for six months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ultra-processed foods, sugary drinks & inactivity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Daily manual farming and long-distance walking",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of the WHO Package of Essential Noncommunicable Disease Interventions (WHO PEN) at CHPS and health centers?",
+      "rationale": "WHO PEN equips primary-care teams with simple protocols to screen blood pressure/glucose, estimate total cardiovascular risk, counsel lifestyle change, and manage early hypertension/diabetes.",
+      "choices": [
+        {
+          "text": "Replacing all primary clinics with dialysis units",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Open-heart bypass surgery at rural CHPS posts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricting BP checks to teaching hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary-care CVD risk screening & lifestyle care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which regulatory and community measure effectively reduces alcohol-related injuries, liver disease, and domestic violence?",
+      "rationale": "Enforcing minimum legal purchase ages, restricting alcohol outlet hours/density, banning alcohol advertising to youth, and conducting brief AUDIT-C screening.",
+      "choices": [
+        {
+          "text": "Age limits, outlet/ad curbs & brief screening",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing water fountains with beer kiosks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Selling high-proof spirits near basic schools",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Promoting happy-hour discounts for drivers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-323": [
+    {
+      "text": "In Green's PRECEDE-PROCEED model, what distinguishes 'Predisposing', 'Enabling', and 'Reinforcing' factors during educational/ecological assessment?",
+      "rationale": "Predisposing factors are internal (knowledge, beliefs, self-efficacy); Enabling factors are structural/skills (clinic access, supplies); Reinforcing factors are social rewards/feedback from family and peers.",
+      "choices": [
+        {
+          "text": "Predisposing: beliefs; Enabling: access; Reinforcing: peers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "All three measure hospital laboratory reagent stock",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Predisposing: clinics; Enabling: genes; Reinforcing: taxes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Predisposing occurs only after final evaluation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the function of the 'Assumptions / Risks' column in a Logical Framework (LogFrame) matrix?",
+      "rationale": "It specifies critical external conditions beyond direct project control (such as uninterrupted vaccine supply or stable weather) required for lower-level results to achieve higher objectives.",
+      "choices": [
+        {
+          "text": "Historical mortality rates from twenty years ago",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "External conditions needed for causal links to hold",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "List of punished staff who miss monthly deadlines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guaranteed internal budget lines under project control",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do 'Objectively Verifiable Indicators' (OVIs) differ from 'Means of Verification' (MoV) in a LogFrame?",
+      "rationale": "OVIs define the specific measurable target metrics of success, whereas MoVs identify the concrete data sources (DHIMS2 reports, household surveys, attendance registers) used to verify them.",
+      "choices": [
+        {
+          "text": "Both describe unmeasurable vague aspirations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "OVIs list staff salaries; MoVs list drug prices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "OVIs define metrics; MoVs name data sources",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "MoVs are written only after the project closes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Classify these three results in proper M&E hierarchy: (1) 120 CHVs trained; (2) Household ITN use rises from 48% to 76%; (3) Under-five malaria mortality drops 25%.",
+      "rationale": "Training CHVs is an immediate Output, rising household ITN utilization is a behavioral Outcome, and reduced child malaria mortality is long-term population Impact.",
+      "choices": [
+        {
+          "text": "1: Outcome; 2: Impact; 3: Input",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1: Impact; 2: Output; 3: Outcome",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All three are initial financial Inputs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1: Output; 2: Outcome; 3: Impact",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What project management function does a 'Gantt Chart' provide during health promotion program implementation?",
+      "rationale": "A bar-chart schedule displaying project activities against time, showing start/end dates, parallel tasks, milestones, and responsible team leads.",
+      "choices": [
+        {
+          "text": "Visualizes activity timelines, overlap & leads",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Maps geographic cholera clusters by GPS",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates chi-square p-values for survey data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures blood hemoglobin on optical strips",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is conducting a participatory 'Mid-Term Process Evaluation' valuable halfway through a 2-year district health promotion project?",
+      "rationale": "It detects implementation bottlenecks, low reach in specific sub-districts, or unaddressed cultural barriers early enough to adapt strategies before final evaluation.",
+      "choices": [
+        {
+          "text": "Terminates all community volunteer stipends",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identifies bottlenecks early for course correction",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for endline impact assessment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces baseline data collection completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does a quasi-experimental evaluation include a matched 'comparison (control) sub-district' alongside pre/post surveys?",
+      "rationale": "Comparing changes over time against an unexposed comparison area isolates true program impact from external secular trends (such as national radio campaigns or seasonal rainfall).",
+      "choices": [
+        {
+          "text": "Doubles the cost without improving causal rigor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for ethical review approval",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Controls for external secular trends & confounding",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ensures both districts receive identical posters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Cost-Effectiveness Analysis' (CEA) assist District Health Management Teams choosing between two malaria promotion strategies?",
+      "rationale": "CEA compares net program costs against natural health units achieved (e.g., cost per additional child sleeping under an ITN or DALY averted) to maximize health per cedi.",
+      "choices": [
+        {
+          "text": "Converts human lives strictly into commercial profit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignores health outcomes and counts flyers printed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Selects whichever intervention has the lowest total cost",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compares cost per health unit gained across options",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which planning practice from project inception best ensures program sustainability after external NGO or donor funding ends?",
+      "rationale": "Integrating activities into existing GHS/CHPS workflows, building capacity of permanent district staff and CHMCs, and embedding recurrent costs into MMDA/GHS budgets.",
+      "choices": [
+        {
+          "text": "Embeds in GHS/CHPS structures & local budgets",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delays stakeholder handover until the final day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Creates parallel donor-only clinics and stipends",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Imports expensive proprietary consumables yearly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must M&E data collection tools disaggregate indicators by sex, age group, and rural/urban residence?",
+      "rationale": "Aggregate averages often mask severe equity gaps—such as adolescent girls or remote island settlements lagging far behind district-wide coverage targets.",
+      "choices": [
+        {
+          "text": "Increases questionnaire length without purpose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uncovers hidden equity gaps across subgroups",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces qualitative focus group discussions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for data validation checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-324": [
+    {
+      "text": "What is the mandatory first administrative protocol when reporting to a District Health Directorate for a Community Health Promotion Practicum?",
+      "rationale": "Present your official institutional introduction letter, meet the District Director and preceptor, review district priorities, and align your practicum workplan.",
+      "choices": [
+        {
+          "text": "Begin unannounced house-to-house surveys immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Request hospital pharmacy keys on day one",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Present intro letter & align workplan with preceptor",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bypass the district office straight to chief's palace",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which components belong in a comprehensive 'Community Diagnosis / Situational Analysis Report' prepared during field practicum?",
+      "rationale": "Demographic profile, top DHIMS2 morbidity trends, WASH/environmental mapping, cultural leadership structures, existing health assets, and prioritized community health problems.",
+      "choices": [
+        {
+          "text": "Copied national textbook chapters without local data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Personal holiday photos and travel expense receipts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Staff salary grades and hospital audit balances",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Demographics, morbidity, WASH, assets & priorities",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a practicum home visit, you encounter a pregnant woman with heavy vaginal bleeding and dizziness. What is your immediate duty within student scope of practice?",
+      "rationale": "Recognize an obstetric emergency, provide calm reassurance/positioning, alert the supervising CHO/midwife immediately, and facilitate urgent transport to the health facility.",
+      "choices": [
+        {
+          "text": "Escalate & facilitate urgent facility referral",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Advise bed rest at home until morning clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Administer intravenous oxytocin independently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conduct an internal pelvic examination alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must practicum students maintain a contemporaneous daily 'Field Logbook and Reflective Journal' signed weekly by their preceptor?",
+      "rationale": "Concurrent logging documents verified outreach hours, disaggregates participant reach, captures critical reflection on challenges, and provides authentic audit evidence.",
+      "choices": [
+        {
+          "text": "Replaces final university written examinations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Authenticates field activities & critical reflection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allows copying classmate logs at semester end",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exempts students from community entry rules",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ethical rule governs taking photographs or recording stories of community members during practicum outreach?",
+      "rationale": "Obtain explicit informed consent explaining how images will be used, respect refusals unconditionally, and never photograph vulnerable patients in compromising clinical states.",
+      "choices": [
+        {
+          "text": "Post patient faces on personal TikTok pages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Photograph clinic registers with full phone numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Obtain explicit informed consent & protect dignity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Take pictures secretly during counseling sessions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When conducting health education in a rural community whose local dialect you do not speak fluently, what safeguard preserves message accuracy?",
+      "rationale": "Brief a bilingual Community Health Volunteer or peer translator beforehand on key concepts and technical terms, speak in short clear sentences, and verify understanding.",
+      "choices": [
+        {
+          "text": "Guess unfamiliar local words without verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deliver the entire talk in fast academic English",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skip community interaction and hand out flyers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pre-brief local translator & use short clear phrases",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is holding a formal 'Feedback and Exit Durbar/Meeting' with elders, CHMCs, and district staff before concluding practicum ethically essential?",
+      "rationale": "Sharing findings and actionable recommendations honors community partnership, supports local follow-through, and prevents extractive 'hit-and-run' academic fieldwork.",
+      "choices": [
+        {
+          "text": "Honors partnership & leaves actionable feedback",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Collects financial donations from village elders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces university faculty grading rubrics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Announces individual patient test results publicly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which district-level partners should a practicum student collaborate with when organizing a market sanitation and food-hygiene campaign?",
+      "rationale": "District Environmental Health Officers, Market Queen Mothers/executives, NCCE civic educators, and the local CHPS team ensure enforcement and vendor buy-in.",
+      "choices": [
+        {
+          "text": "National aviation and maritime port authorities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Environmental Health Officers, Market Queens & NCCE",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital surgical theater anesthesiologists only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Private bank loan officers without health staff",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a student manage competing demands across school talks, home visits, and report writing during an 8-week practicum?",
+      "rationale": "Draft a realistic weekly Gantt workplan reviewed with the field preceptor, allocating protected blocks for fieldwork, community feedback, and progressive report drafting.",
+      "choices": [
+        {
+          "text": "Wait until week eight to rush all outreach",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focus solely on office typing without field visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Follow a preceptor-reviewed weekly workplan",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Change target communities every two days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which evaluation approach demonstrates genuine learning impact from a practicum health education series rather than mere headcount?",
+      "rationale": "Combining brief pre/post participant knowledge checks, observed return-demonstrations (e.g., ORS mixing or handwashing), and preceptor competency ratings.",
+      "choices": [
+        {
+          "text": "Estimating crowd size from a moving vehicle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counting total chairs arranged at the durbar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weighing printed attendance sheets at semester end",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pre/post checks, skill demos & preceptor ratings",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

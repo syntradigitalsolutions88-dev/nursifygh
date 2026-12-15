@@ -1,0 +1,2622 @@
+{
+  "HP-325": [
+    {
+      "text": "During an antenatal intake in French, how do you ask a Francophone mother: 'Have you already received your tetanus vaccination?'",
+      "rationale": "'Avez-vous déjà reçu votre vaccin contre le tétanos ?' uses polite passé composé to check tetanus immunization history.",
+      "choices": [
+        {
+          "text": "Avez-vous déjà reçu votre vaccin contre le tétanos ?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Voulez-vous acheter des médicaments au marché ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pouvez-vous attendre dehors sous le soleil ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avez-vous préparé le repas pour vos enfants ?",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which French question asks a patient politely during clinical history-taking: 'Are you allergic to any medication?'",
+      "rationale": "'Êtes-vous allergique à un médicament ?' is the standard clinical screening question for drug allergies.",
+      "choices": [
+        {
+          "text": "Habitez-vous près de la grande route ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Êtes-vous allergique à un médicament ?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prenez-vous du thé chaque matin ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Êtes-vous fatigué après votre voyage ?",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you counsel a caregiver in French: 'Give your child clean boiled or treated water after every loose stool'?",
+      "rationale": "'Donnez à votre enfant de l'eau bouillie ou traitée après chaque selle liquide' gives clear diarrhea hydration guidance.",
+      "choices": [
+        {
+          "text": "Attendez trois jours avant de venir au centre.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Donnez uniquement du soda sucré bien glacé.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Donnez de l'eau bouillie après chaque selle liquide.",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Arrêtez toute boisson jusqu'à demain matin.",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Translate this nutrition promotion message into French: 'Feed your baby breastmilk exclusively for the first six months.'",
+      "rationale": "'Allaitez votre bébé exclusivement au sein pendant les six premiers mois' communicates exclusive breastfeeding accurately.",
+      "choices": [
+        {
+          "text": "Arrêtez l'allaitement maternel à deux mois.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Donnez de la bouillie claire dès la naissance.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ajoutez de l'eau sucrée après chaque tétée.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allaitez exclusivement au sein pendant six mois.",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which French instruction prepares a patient for a blood pressure check: 'Please sit calmly and relax your left arm'?",
+      "rationale": "'Asseyez-vous calmement et détendez votre bras gauche, s'il vous plaît' ensures accurate resting blood pressure measurement.",
+      "choices": [
+        {
+          "text": "Asseyez-vous calmement et détendez le bras gauche.",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Levez les deux bras au-dessus de votre tête.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Parlez fort pendant que le brassard gonfle.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Courez vite dans le couloir avant la mesure.",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you ask a Francophone patient in French: 'Do you smoke cigarettes or drink alcohol?'",
+      "rationale": "'Fumez-vous des cigarettes ou buvez-vous de l'alcool ?' screens directly for tobacco and alcohol use.",
+      "choices": [
+        {
+          "text": "Dormez-vous huit heures chaque nuit calme ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fumez-vous des cigarettes ou buvez-vous de l'alcool ?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mangez-vous des fruits ou des légumes verts ?",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Marchez-vous trente minutes chaque matin ?",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which French closing statement schedules a follow-up visit: 'Come back next Tuesday morning with your health record book'?",
+      "rationale": "'Revenez mardi matin prochain avec votre carnet de santé' specifies day, time, and the maternal/child health booklet.",
+      "choices": [
+        {
+          "text": "Jetez votre carnet avant de quitter la salle.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ne revenez jamais même si la fièvre monte.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Revenez mardi matin prochain avec votre carnet.",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Envoyez un voisin à votre place le mois prochain.",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you explain diagnostic confidentiality in French: 'Everything you tell me remains strictly confidential'?",
+      "rationale": "'Tout ce que vous me dites reste strictement confidentiel' reassures patients during sensitive counseling.",
+      "choices": [
+        {
+          "text": "Nous allons publier votre dossier à la radio.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vos voisins liront votre fiche à l'accueil.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tout le village connaîtra vos résultats ce soir.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tout ce que vous me dites reste confidentiel.",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Translate this maternal danger-sign warning into French: 'Return immediately to the health center if you have vaginal bleeding.'",
+      "rationale": "'Revenez immédiatement au centre de santé si vous avez des saignements vaginaux' communicates urgent obstetric referral.",
+      "choices": [
+        {
+          "text": "Revenez immédiatement en cas de saignement vaginal.",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Buvez une tisane amère et dormez toute la journée.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restez couchée à la maison pendant deux semaines.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Attendez la prochaine visite prévue dans un mois.",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which French expression politely checks patient understanding at the end of counseling: 'Do you have any questions for me?'",
+      "rationale": "'Avez-vous des questions à me poser ?' invites open patient clarification respectfully.",
+      "choices": [
+        {
+          "text": "Vous avez tout compris sans aucun doute.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avez-vous des questions à me poser ?",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sortez vite sans rien demander maintenant.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pourquoi posez-vous toujours trop de questions ?",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-411": [
+    {
+      "text": "Which qualitative research methodology builds an explanatory theory of social or behavioral processes inductively from systematically coded field data?",
+      "rationale": "Grounded Theory uses constant comparative coding and theoretical sampling to generate a mid-range theory rooted directly in participants' experiences.",
+      "choices": [
+        {
+          "text": "Retrospective hospital cost audit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grounded Theory inductive design",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-sectional prevalence survey design",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Randomized double-blind placebo trial",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'ethnography' contribute uniquely to designing culturally grounded health promotion interventions?",
+      "rationale": "Through prolonged participant observation and immersion in daily community life, ethnography uncovers unspoken cultural norms, power relations, and health practices.",
+      "choices": [
+        {
+          "text": "Laboratory microscopy of household water wells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid ten-minute telephone polling of clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immersion & observation of lived cultural norms",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Statistical meta-analysis of hospital mortality",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Lincoln and Guba's framework for qualitative rigor, which four criteria correspond to internal validity, external validity, reliability, and objectivity?",
+      "rationale": "Qualitative trustworthiness is established through Credibility, Transferability, Dependability, and Confirmability.",
+      "choices": [
+        {
+          "text": "Incidence, Prevalence, Mortality, Case-Fatality",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sensitivity, Specificity, Predictive Value, Odds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Precision, Linearity, Carryover, Calibration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Credibility, Transferability, Dependability, Confirmability",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'member checking' (respondent validation) strengthen the credibility of qualitative interview findings?",
+      "rationale": "Returning preliminary themes or summaries to participants verifies that researchers accurately captured their intended meanings rather than imposing outsider bias.",
+      "choices": [
+        {
+          "text": "Participants verify accuracy of interpreted themes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Supervisors grade student grammar and spelling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Translators replace local idioms with Latin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Statisticians run chi-square tests on transcripts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do qualitative health researchers use 'purposive maximum-variation sampling' rather than simple random probability sampling?",
+      "rationale": "Selecting information-rich participants across diverse ages, roles, and sub-districts captures the full range of perspectives and contextual barriers.",
+      "choices": [
+        {
+          "text": "Calculates exact national disease prevalence rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Captures diverse information-rich perspectives",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces interview duration to three minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for ethical IRB approval",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the correct sequence of steps in Braun and Clarke's six-phase Thematic Analysis?",
+      "rationale": "Familiarizing with transcripts, generating initial codes, searching for themes, reviewing themes, defining/naming themes, and producing the analytical report.",
+      "choices": [
+        {
+          "text": "Sample, randomize, blind, dose, measure, publish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Count, average, square, divide, plot, archive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Familiarize, code, search, review, define, report",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Translate, print, distribute, post, collect, shred",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'reflexivity' require of a qualitative Health Promotion researcher during fieldwork and analysis?",
+      "rationale": "Critically examining and documenting how the researcher's own social position, gender, professional status, and assumptions shape data collection and interpretation.",
+      "choices": [
+        {
+          "text": "Delegating all analysis to automated software",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Memorizing interview questions without notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using identical closed Likert scales for everyone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Examining how researcher identity shapes inquiry",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Photovoice' empower community members in participatory qualitative health research?",
+      "rationale": "Participants photograph everyday health barriers and assets in their community, narrate the stories behind their images, and present them to local policymakers.",
+      "choices": [
+        {
+          "text": "Community photos & narratives drive policy dialogue",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clinicians diagnose skin rashes via mobile cameras",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Researchers secretly photograph patients in wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printers reproduce textbook diagrams for schools",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is providing 'thick description' of the study setting, participants, and cultural context essential in qualitative reporting?",
+      "rationale": "Detailed contextual description allows readers and practitioners elsewhere to judge the transferability of findings to their own communities.",
+      "choices": [
+        {
+          "text": "Replaces informed consent forms in appendix",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enables readers to judge contextual transferability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proves statistical significance at p under 0.01",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases manuscript page count for thesis binding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is an 'audit trail' in qualitative research methodology?",
+      "rationale": "A transparent chronological record of raw field notes, coding decisions, analytical memos, and theme revisions showing how conclusions were derived.",
+      "choices": [
+        {
+          "text": "Financial receipt book of travel allowances",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "List of rejected library reference books",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transparent log of coding & analytical decisions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Attendance register of university lectures",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-412": [
+    {
+      "text": "In public health Social Marketing, how does the 'Product' element differ from commercial product marketing?",
+      "rationale": "The core social marketing product is the desired health behavior and its tangible value proposition (e.g., family malaria protection), supported by physical items like ITNs.",
+      "choices": [
+        {
+          "text": "Strictly maximizing corporate shareholder profit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Selling luxury cosmetics in hospital pharmacies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Desired behavior & value proposition supported by goods",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Advertising prescription antibiotics on billboards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which social marketing 'P' is addressed when a health program reduces clinic waiting times, offers evening hours, and stocks ORS at neighborhood chemical shops?",
+      "rationale": "Modifying 'Place' (distribution channels and service convenience) removes physical and time barriers between the audience and the healthy action.",
+      "choices": [
+        {
+          "text": "Promotion (persuasive mass-media messaging)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Policy (parliamentary excise tax legislation)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Price (monetary & psychological time costs)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Place (accessible service & product channels)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In social marketing, what encompasses the 'Price' a target audience pays to adopt a recommended health behavior?",
+      "rationale": "Price includes not only money, but also time lost, travel effort, physical discomfort, fear of stigma, and social disapproval.",
+      "choices": [
+        {
+          "text": "Money, time, effort, discomfort & social stigma",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Printing invoice for campaign vinyl banners",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monthly salary of the District Health Director",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Solely the wholesale factory cost of vaccines",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What represents 'Competition' when designing a social marketing campaign to promote exclusive breastfeeding for 6 months?",
+      "rationale": "Competing behaviors and influences—such as infant formula ads, grandmothers advising early water/porridge, and workplace time pressures—vie for the mother's choice.",
+      "choices": [
+        {
+          "text": "Laboratory reagent suppliers bidding for tenders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Infant formula ads, early water norms & work barriers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rival district hospitals competing for surgical beds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Other non-governmental organizations in town",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Exchange Theory' explain voluntary behavior change in social marketing?",
+      "rationale": "People adopt a new health behavior only when they perceive that the immediate tangible benefits outweigh the personal, social, and financial costs of changing.",
+      "choices": [
+        {
+          "text": "Medical facts automatically override social norms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free T-shirts guarantee lifelong habit retention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perceived benefits must exceed perceived costs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mandatory police fines force permanent compliance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do social marketers build detailed 'audience personas' using psychographic and behavioral segmentation rather than demographics alone?",
+      "rationale": "Understanding values, aspirations, media habits, and emotional triggers enables tailored positioning that resonates with specific subgroups.",
+      "choices": [
+        {
+          "text": "Replaces epidemiological morbidity surveillance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for community pretesting checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts health services to wealthy urbanites",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aligns positioning with values, triggers & habits",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'upstream social marketing' in public health?",
+      "rationale": "Applying marketing insights and framing to influence policymakers, retailers, and institutional leaders to reshape laws, pricing, and environments.",
+      "choices": [
+        {
+          "text": "Influences policymakers & systems shaping environments",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Focuses exclusively on individual willpower posters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Targets retired elderly citizens in nursing homes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distributes free condoms only at river ports",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During social marketing campaign pretesting, what does 'concept testing' evaluate before full creative production?",
+      "rationale": "Testing rough message ideas, slogans, and benefit frames with target segments identifies which core appeal motivates action and avoids unintended offense.",
+      "choices": [
+        {
+          "text": "Audits radio station transmission tower wattage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checks which core appeal motivates & fits culture",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measures ink drying speed on glossy brochures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counts final clinic attendance six months later",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'positioning' create a compelling identity for a health behavior such as routine adult blood pressure checks?",
+      "rationale": "Framing BP checks as a quick, smart routine for active family providers—rather than a sign of old-age sickness—makes the behavior socially attractive.",
+      "choices": [
+        {
+          "text": "Places posters exclusively inside hospital wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lists terrifying stroke autopsy statistics only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Frames behavior around valued audience aspirations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hides clinic locations to create exclusivity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which metric best evaluates the true behavioral success of a social marketing condom or ITN campaign?",
+      "rationale": "Sustained consumer uptake, verified correct usage, and repeat acquisition/use among priority segments rather than poster impressions alone.",
+      "choices": [
+        {
+          "text": "Number of press conferences held by officials",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Likes from overseas accounts on social media",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total number of brochures printed in warehouse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verified uptake, correct use & repeat adoption",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-413": [
+    {
+      "text": "According to WHO Emergency Risk Communication principles, why must health authorities announce confirmed outbreak risks EARLY even when scientific facts are still evolving?",
+      "rationale": "Timely transparency fills the information vacuum before rumors dominate, builds public trust, and acknowledges uncertainty honestly while committing to updates.",
+      "choices": [
+        {
+          "text": "Guarantees zero cases will occur in districts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for laboratory confirmation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents journalists from asking any questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Builds trust early & prevents rumor vacuums",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is an 'infodemic' during a public health emergency such as mpox, cholera, or COVID-19?",
+      "rationale": "An overabundance of information—both accurate and false—spreading rapidly online and offline that confuses people, erodes trust, and undermines protective behaviors.",
+      "choices": [
+        {
+          "text": "Overabundance of true & false info hindering action",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shortage of laboratory reagents during epidemics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild seasonal influenza outbreak in basic schools",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Electronic medical record server crash at clinic",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'social listening' (infodemiology) guide outbreak risk communication teams in Ghana?",
+      "rationale": "Systematically tracking community questions, rumors, and concerns across clinics, call centers, radio phone-ins, and social media identifies emerging myths for rapid response.",
+      "choices": [
+        {
+          "text": "Replaces epidemiological contact tracing teams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracks emerging community questions & myths early",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Monitors hospital staff attendance punctuality",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Records private phone calls to punish citizens",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does simply repeating a false vaccine myth in bold headlines ('Myth: Vaccine X causes infertility') often backfire?",
+      "rationale": "Repeating the falsehood reinforces familiarity ('illusory truth effect'); effective debunking leads with the verified truth first, warns briefly before mentioning the myth, and explains why it is false.",
+      "choices": [
+        {
+          "text": "Uses too much ink on community noticeboards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Violates national broadcasting copyright rules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leads with verified fact first to avoid reinforcing myth",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proves the rumor is scientifically accurate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of 'Risk Communication and Community Engagement' (RCCE) pillars inside a District Public Health Emergency Operations Centre (PHEOC)?",
+      "rationale": "RCCE integrates two-way community feedback, trusted local influencers, culturally adapted protective guidance, and rumor management into every outbreak response pillar.",
+      "choices": [
+        {
+          "text": "Replaces disease surveillance case definitions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focuses solely on purchasing ICU ventilators",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts communication to English press releases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Embeds two-way community engagement in response",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an Ebola or viral hemorrhagic fever alert, why must safe and dignified burial protocols be co-designed with faith leaders and families?",
+      "rationale": "Respecting cultural and religious mourning rituals while modifying high-risk physical contact prevents clandestine burials and community resistance.",
+      "choices": [
+        {
+          "text": "Honors mourning dignity while preventing transmission",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for personal protective equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speeds up grave digging without family notice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces laboratory PCR diagnostic testing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'outrage' differ from technical 'hazard' in Peter Sandman's risk perception framework (Risk = Hazard + Outrage)?",
+      "rationale": "Hazard reflects technical morbidity/mortality probability, whereas outrage reflects emotional factors—whether the risk feels involuntary, unfair, unfamiliar, or poorly communicated.",
+      "choices": [
+        {
+          "text": "Cost of imported personal protective suits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Emotional perception of fairness, control & trust",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exact laboratory case-fatality percentage rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Number of ambulances stationed at district",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which communication practice builds maximum community confidence during a vaccine Adverse Event Following Immunization (AEFI) investigation?",
+      "rationale": "Communicating promptly with empathy, transparently explaining the independent expert investigation process, and sharing verified findings openly preserves program credibility.",
+      "choices": [
+        {
+          "text": "Hiding investigation reports from district staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Suspending all communication for six months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prompt empathy, transparent review & open updates",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Denying all reports and blaming worried parents",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are two-way feedback loops (community dialogue, suggestion boxes, hotline Q&As) essential in outbreak response?",
+      "rationale": "Communities spot operational bottlenecks—such as empty handwashing buckets or rude triage staff—so response teams can fix service gaps in real time.",
+      "choices": [
+        {
+          "text": "Prevents citizens from visiting clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces epidemiological laboratory testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for trained health educators",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Surfaces frontline service gaps for rapid fixes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which spokesperson qualities maximize public compliance with protective outbreak measures?",
+      "rationale": "Empathy, competence/honesty about what is known and unknown, cultural respect, and consistent coordination across national and local leaders.",
+      "choices": [
+        {
+          "text": "Empathy, honesty, competence & message unity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Contradictory daily statements from agencies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Authoritarian threats without explaining reasons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Heavy use of unexplained Latin medical jargon",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-414": [
+    {
+      "text": "What is the primary purpose of the 'Problem Statement' in Chapter One of a Health Promotion research proposal?",
+      "rationale": "It establishes the magnitude, distribution, consequences, and local evidence gap of the health behavior issue, justifying why the proposed study is urgently needed.",
+      "choices": [
+        {
+          "text": "Establishes burden, consequences & local knowledge gap",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Presents final statistical results and tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lists every textbook read during undergraduate years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Describes hospital accounting procurement rules",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do 'Specific Objectives' relate to the 'General (Broad) Objective' and 'Research Questions' in a proposal?",
+      "rationale": "Specific objectives break the broad goal into concrete, measurable, action-oriented sub-tasks aligned one-to-one with research questions and planned data analysis.",
+      "choices": [
+        {
+          "text": "Replace the methodology and sampling sections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Break broad aim into measurable analytical steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Introduce unrelated topics not mentioned in title",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serve solely as decorative chapter headings",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What role does a 'Conceptual Framework' play in a behavioral Health Promotion research proposal?",
+      "rationale": "Grounded in theory (such as HBM, TPB, or Socio-Ecological Model), it maps hypothesized relationships among independent, mediating, moderating, and dependent variables.",
+      "choices": [
+        {
+          "text": "Displays architectural floor plans of clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lists alphabetical glossary of medical terms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maps hypothesized links among study variables",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces sample size calculation formulas",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is pretesting a structured survey questionnaire in a neighboring non-study community mandatory before main fieldwork?",
+      "rationale": "Pilot testing detects ambiguous wording, translation errors, sensitive items, and timing issues so instruments can be refined without contaminating the study sample.",
+      "choices": [
+        {
+          "text": "Collects extra data to merge into final sample",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees 100% positive response rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for ethical committee review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refines clarity, translation & flow before main study",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Cronbach's alpha' evaluate a multi-item Likert attitude or self-efficacy scale during instrument validation?",
+      "rationale": "Cronbach's alpha measures internal consistency reliability—how closely items within a scale correlate in measuring the same underlying construct (typically >=0.70 acceptable).",
+      "choices": [
+        {
+          "text": "Assesses internal consistency reliability of scale items",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tests normality of continuous blood pressure data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates odds ratios in case-control studies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures geographic distance between CHPS zones",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ethical elements must appear in a Participant Information Leaflet and Written Consent Form for community research?",
+      "rationale": "Study purpose, voluntary participation, right to withdraw without penalty, potential risks/benefits, confidentiality safeguards, and contact details of the principal investigator and ethics chair.",
+      "choices": [
+        {
+          "text": "Mandatory requirement to answer every question",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Purpose, voluntariness, risks, privacy & contacts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Threat of clinic denial if participant declines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantee of free lifetime hospital surgery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In sample size calculation for a cross-sectional household survey using multistage cluster sampling, why do researchers multiply by a 'Design Effect' (DEFF, typically 1.5–2.0)?",
+      "rationale": "Households within the same cluster/community are more similar to each other (intracluster correlation) than a simple random sample, requiring a larger sample to preserve precision.",
+      "choices": [
+        {
+          "text": "Eliminates need for household listing frames",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compensates for rainy weather during data entry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adjusts for intracluster similarity to keep precision",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces required sample size by fifty percent",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes 'inclusion criteria' from 'exclusion criteria' in a research protocol?",
+      "rationale": "Inclusion criteria define the positive characteristics qualifying participants for the target population, whereas exclusion criteria remove eligible individuals with specific safety or confounding conditions—not merely the opposite of inclusion criteria.",
+      "choices": [
+        {
+          "text": "Exclusion is simply the exact opposite of inclusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inclusion criteria are decided after data analysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both apply only to laboratory animal experiments",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inclusion defines target group; exclusion removes confounders",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a realistic research proposal budget include line items for ethics review fees, enumerator training, data-entry validation, and community feedback?",
+      "rationale": "Budgeting full research lifecycle costs prevents mid-study cash shortfalls that compromise data quality, ethical compliance, or dissemination.",
+      "choices": [
+        {
+          "text": "Prevents shortfalls across ethics, quality & feedback",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces methodology section in Chapter Three",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inflates grant totals for personal luxury travel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for supervisor budget approval",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines a 'SMART' research objective in a Health Promotion dissertation proposal?",
+      "rationale": "Specific, Measurable, Achievable, Relevant, and Time-bound—stating exact variables, target group, setting, and timeframe.",
+      "choices": [
+        {
+          "text": "Simple, Minimal, Abstract, Rapid, Theoretical",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specific, Measurable, Achievable, Relevant, Time-bound",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Short, Modern, Broad, Adaptive, Technical",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Statistical, Medical, Academic, Randomized, Tested",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-415": [
+    {
+      "text": "What is the primary focus of Implementation Science (Operational Research) in public health?",
+      "rationale": "Studying methods and strategies that promote the systematic uptake, fidelity, scalability, and sustainability of proven evidence-based interventions in real-world health systems.",
+      "choices": [
+        {
+          "text": "Writing purely theoretical philosophical essays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bridging evidence-to-practice gap in routine care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Testing drugs exclusively in sterile animal cages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discovering novel molecules in basic chemistry labs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What do the five dimensions of Glasgow's 'RE-AIM' evaluation framework stand for in health promotion scale-up?",
+      "rationale": "Reach (who participates), Effectiveness (real-world impact), Adoption (settings/staff taking it up), Implementation (fidelity and cost), and Maintenance (long-term sustainability).",
+      "choices": [
+        {
+          "text": "Resources, Equity, Access, Integration, Monitoring",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Research, Education, Advocacy, Input, Management",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reach, Effectiveness, Adoption, Implementation, Maintenance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Risk, Ethics, Audit, Incidence, Mortality",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Proctor's taxonomy of implementation outcomes, how does 'Fidelity' differ from 'Acceptability'?",
+      "rationale": "Fidelity measures the degree to which an intervention is delivered as intended by its core protocol, whereas acceptability reflects stakeholders' perception that it is agreeable and satisfactory.",
+      "choices": [
+        {
+          "text": "Fidelity occurs only before staff are trained",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fidelity: budget cost; Acceptability: sample size",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both measure strictly biological blood biomarkers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fidelity: protocol adherence; Acceptability: satisfaction",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the Consolidated Framework for Implementation Research (CFIR) organize barriers and facilitators to program adoption?",
+      "rationale": "CFIR categorizes determinants across five domains: Intervention Characteristics, Outer Setting, Inner Setting, Characteristics of Individuals, and Implementation Process.",
+      "choices": [
+        {
+          "text": "Five domains spanning intervention, inner/outer context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Single focus on patient genetic polymorphisms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Three laboratory biosafety containment levels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Four quadrants of hospital financial accounting",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is balancing 'core components' with 'adaptable periphery' essential when scaling a CHPS promotion intervention across diverse Ghanaian regions?",
+      "rationale": "Preserving core active mechanisms protects effectiveness while allowing local adaptation of language, delivery channels, and cultural framing to fit regional contexts.",
+      "choices": [
+        {
+          "text": "Forces rigid identical scripts across all dialects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeps active core intact while tailoring local fit",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Abandons all evidence-based components for speed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for regional supervision checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes a 'Hybrid Effectiveness-Implementation Trial' from a traditional clinical efficacy trial?",
+      "rationale": "Hybrid designs simultaneously evaluate both real-world health outcomes (effectiveness) and the performance of implementation strategies (adoption, fidelity, cost), accelerating translation.",
+      "choices": [
+        {
+          "text": "Ignores costs, feasibility, and clinic workflow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tests interventions only in idealized university labs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Evaluates health impact & implementation together",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excludes all frontline district health workers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do Plan-Do-Study-Act (PDSA) rapid-cycle quality improvement tests strengthen routine health promotion delivery?",
+      "rationale": "Frontline teams test small workflow changes on a rapid scale, measure immediate process indicators, refine what works, and scale iteratively.",
+      "choices": [
+        {
+          "text": "Waits five years before reviewing clinic data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Punishes clinics whenever an experiment fails",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all national health policies overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tests small iterative workflow fixes rapidly",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which implementation outcome assesses whether a proven health promotion intervention can be successfully carried out within a specific district's existing staffing and budget?",
+      "rationale": "Feasibility evaluates practical fit and operational viability within real-world resource, time, and infrastructure constraints.",
+      "choices": [
+        {
+          "text": "Feasibility within real resource constraints",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory analytical sensitivity limit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Efficacy under unlimited donor funding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Randomization concealment in drug trials",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do many pilot health promotion projects fail during national scale-up ('pilotitis')?",
+      "rationale": "Pilots rely on intensive external NGO staffing, special stipends, and parallel logistics that routine district health budgets and management systems cannot sustain.",
+      "choices": [
+        {
+          "text": "Too much training of permanent district staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unsustainable parallel donor inputs & stipends",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Over-reliance on community health committees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive integration into routine GHS budgets",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Bottleneck Analysis' (Tanahashi framework) diagnose where a health promotion program loses population coverage?",
+      "rationale": "Tracking sequential drops across supply availability, human resources, geographic access, initial utilization, adequate coverage, and effective quality pinpoints the sharpest constraint.",
+      "choices": [
+        {
+          "text": "Measures radio transmitter frequency bandwidth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ranks diseases alphabetically for annual reports",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pinpoints sharpest drop along service coverage steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates blood glucose levels in diabetic clinics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-421": [
+    {
+      "text": "Under Ghana's Health Professions Regulatory Bodies Act, 2013 (Act 857), which statutory body regulates registration, internship, and licensing of Health Promotion Officers?",
+      "rationale": "The Allied Health Professions Council (AHPC) under Part One of Act 857 regulates accredited training, compulsory national internship, licensure examinations, and professional conduct.",
+      "choices": [
+        {
+          "text": "Medical and Dental Council (MDC) solely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pharmacy Council of Ghana solely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allied Health Professions Council (AHPC)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nursing and Midwifery Council (NMC) solely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four core principles form Beauchamp and Childress's biomedical and public health ethics framework?",
+      "rationale": "Autonomy (respecting informed self-determination), Beneficence (promoting well-being), Non-Maleficence (avoiding harm), and Justice (fair distribution of benefits and burdens).",
+      "choices": [
+        {
+          "text": "Diagnosis, Surgery, Pharmacy, Rehabilitation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Profit, Efficiency, Speed, Compliance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Authority, Budget, Control, Discipline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Autonomy, Beneficence, Non-Maleficence, Justice",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In public health ethics, how does the 'Harm Principle' (John Stuart Mill) justify mandatory quarantine or smoke-free public laws?",
+      "rationale": "Individual liberty may be legitimately restricted only when necessary to prevent direct, demonstrable harm to other innocent people (such as secondhand smoke or contagious transmission).",
+      "choices": [
+        {
+          "text": "Restricts liberty only to prevent harm to others",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prioritizes corporate profit over public safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows unlimited state control over private diets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates informed consent for all research",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the 'Precautionary Principle' require when a new environmental or commercial product poses plausible, serious, irreversible health risks despite incomplete scientific certainty?",
+      "rationale": "Decision-makers should take preventive protective action and shift the burden of proving safety onto proponents rather than waiting for full epidemiological harm.",
+      "choices": [
+        {
+          "text": "Ignore early warning signals from communities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Act preventively before irreversible harm occurs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delay all regulation until deaths are proven",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Subsidize hazardous industries until certainty",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'transformational leadership' strengthen a District Health Promotion unit compared to purely authoritarian top-down management?",
+      "rationale": "Transformational leaders inspire shared vision, mentor junior staff and CHOs, foster innovation, and build collaborative ownership across sectors.",
+      "choices": [
+        {
+          "text": "Relies solely on punitive threats and micromanagement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignores staff professional development needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inspires shared vision, mentorship & teamwork",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Avoids delegating responsibility to field teams",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'Conflict of Interest' for a public Health Promotion Officer, and how must it be managed ethically?",
+      "rationale": "When personal, financial, or family interests could compromise impartial professional judgment (e.g., accepting gifts from a formula or beverage company); disclose and recuse immediately.",
+      "choices": [
+        {
+          "text": "Promoting unverified supplements for commission",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accepting vendor gifts quietly without reporting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Awarding printing contracts to family firms secretly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secondary interest risking bias; disclose & recuse",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is maintaining Continuing Professional Development (CPD) portfolios mandatory for annual AHPC license renewal in Ghana?",
+      "rationale": "Structured CPD ensures practitioners stay current with evolving evidence, communication technologies, ethics, and public health regulations throughout their careers.",
+      "choices": [
+        {
+          "text": "Sustains evolving competence & public protection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exempts officers from district supervision visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces undergraduate bachelor degree certificates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Generates commercial revenue for private clinics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a Health Promotion Officer apply 'Stewardship' ethics when managing scarce district outreach funds and fuel?",
+      "rationale": "Allocate resources transparently toward highest-burden underserved populations, document expenditures honestly, and maximize population health impact per cedi.",
+      "choices": [
+        {
+          "text": "Diverting outreach fuel for private social trips",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transparent, equitable & accountable resource use",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Spending entire annual budget in week one",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Concentrating all workshops in luxury hotels",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes 'moral distress' from an 'ethical dilemma' in frontline public health practice?",
+      "rationale": "An ethical dilemma involves competing valid principles with no single easy choice, whereas moral distress occurs when a practitioner knows the right action but institutional constraints block it.",
+      "choices": [
+        {
+          "text": "Disagreeing over statistical software versions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Having zero awareness of professional ethics codes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Knowing right action but blocked by system limits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Choosing between two equally harmful policies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which leadership behavior builds psychological safety and continuous learning during post-campaign team debriefs?",
+      "rationale": "Focusing on system workflows and shared lessons rather than blaming individuals encourages honest reporting of field challenges and rapid improvement.",
+      "choices": [
+        {
+          "text": "Publicly humiliates junior staff for low turnout",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Records errors secretly for punitive transfers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cancels debriefs whenever targets are missed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focuses on system lessons rather than blame",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-422": [
+    {
+      "text": "What do 'Social Determinants of Health' (SDOH) refer to in global and national public health?",
+      "rationale": "The non-medical conditions in which people are born, grow, live, work, and age—shaped by the distribution of money, power, education, housing, and policies.",
+      "choices": [
+        {
+          "text": "Laboratory reference intervals for electrolytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital surgical theater sterilization protocols",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inherited single-gene Mendelian mutations alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conditions of birth, growth, living, work & power",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Proportionate Universalism' (proposed by Sir Michael Marmot) design public health policies to flatten the social gradient?",
+      "rationale": "Universal services are provided for the whole population, but with scale and intensity proportionate to the level of socioeconomic disadvantage.",
+      "choices": [
+        {
+          "text": "Universal reach scaled by degree of disadvantage",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "User-fee clinics reserved for urban elites",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Services restricted solely to extreme poverty",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identical inputs regardless of rural isolation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'One Health' approach in global health security and community health promotion?",
+      "rationale": "Collaborative, multisectoral coordination recognizing that human health, domestic/wild animal health, and shared ecosystems are inextricably interconnected (e.g., rabies, AMR, zoonoses).",
+      "choices": [
+        {
+          "text": "Separates veterinary and medical services totally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Integrates human, animal & ecosystem health",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Addresses only urban hospital waste management",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focuses exclusively on tertiary human cardiology",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does climate change act as a threat multiplier for health inequities in Ghana?",
+      "rationale": "Extreme heat, erratic rainfall, flooding, and crop disruption disproportionately harm smallholder farmers, low-income urban settlements, pregnant women, and children via malaria, cholera, and malnutrition.",
+      "choices": [
+        {
+          "text": "Improves clean water access in coastal slums",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Affects all income groups with identical cushion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Magnifies climate-sensitive disease in poor groups",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates vector-borne malaria transmission",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Health Impact Assessment' (HIA) when applied to a major road, mining, or agricultural dam project?",
+      "rationale": "A structured prospective evaluation predicting positive and negative health and equity consequences of a non-health project before implementation so safeguards are built in.",
+      "choices": [
+        {
+          "text": "Retrospective financial audit after dam collapse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory assay of hospital drinking water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine outpatient blood pressure screening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prospective check of health & equity impacts",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the 'Life-Course Perspective' explain adult chronic disease disparities?",
+      "rationale": "Cumulative exposures from fetal nutrition, early childhood adversity, schooling, and working conditions interact across critical developmental windows to shape adult health trajectories.",
+      "choices": [
+        {
+          "text": "Cumulative exposures across critical life stages",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adult lifestyle choices starting at age forty",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute infectious episodes in the final year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated genetic inheritance without environment",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which global health governance principle emphasizes shifting decision-making power, research leadership, and agenda-setting to affected communities and LMIC institutions?",
+      "rationale": "Decolonizing global health and equitable partnership replace donor-driven top-down models with local ownership, fair authorship, and sustainable domestic capacity.",
+      "choices": [
+        {
+          "text": "Restricting local researchers to data collection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Equitable local leadership & community ownership",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Centralizing all policy decisions in foreign capitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Importing short-term teams without local transfer",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is universal civil registration and vital statistics (CRVS—recording every birth and death) foundational to health equity?",
+      "rationale": "Legal birth registration secures identity and service entitlements, while accurate cause-of-death data reveals hidden mortality disparities so resources reach invisible populations.",
+      "choices": [
+        {
+          "text": "Replaces all primary health care clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for childhood immunizations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secures legal identity & reveals mortality gaps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Serves solely as a tax collection register",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do conditional and unconditional social protection cash transfers (such as Ghana's LEAP program) improve health outcomes?",
+      "rationale": "Alleviating extreme household poverty improves dietary diversity, school attendance, NHIS enrollment, and timely clinic care-seeking for children and the elderly.",
+      "choices": [
+        {
+          "text": "Increases reliance on high-interest loans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts poor households from clinic visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all public health nurses with banks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces poverty barriers to nutrition & care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Sustainable Development Goal (SDG) target specifically commits nations to achieving Universal Health Coverage by 2030?",
+      "rationale": "SDG Target 3.8 commits countries to financial risk protection, access to quality essential health services, and safe, effective, affordable medicines and vaccines for all.",
+      "choices": [
+        {
+          "text": "SDG Target 3.8 (Universal Health Coverage)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "SDG Target 14.2 (Marine Ecosystem Protection)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SDG Target 7.1 (Universal Electricity Access)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SDG Target 9.4 (Industrial Carbon Retrofit)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-423": [
+    {
+      "text": "In Behavioral Economics, how does a 'Nudge' (Thaler & Sunstein) influence health choices without banning options or changing economic incentives?",
+      "rationale": "Altering the 'choice architecture'—such as making opt-out organ/screening enrollment the default or placing fruits at eye level—steers predictable human heuristics toward healthier decisions.",
+      "choices": [
+        {
+          "text": "Reshapes choice architecture while keeping freedom",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Imposes heavy prison sentences for unhealthy food",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates all personal autonomy at clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relies strictly on dense medical textbooks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'present bias' (hyperbolic discounting) explain why many adults delay preventive screening, exercise, or saving for health insurance?",
+      "rationale": "Humans disproportionately overvalue immediate comfort or cash today while heavily discounting larger future health benefits, making immediate small incentives or defaults effective.",
+      "choices": [
+        {
+          "text": "Eliminates all response to social peer norms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overvalues immediate comfort over future health",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates exact long-term actuarial probabilities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prioritizes retirement health above daily needs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does leveraging 'descriptive social norms' ('8 out of 10 mothers in this community completed all child vaccines on time') outperform scolding low turnout?",
+      "rationale": "Highlighting positive majority behavior signals social proof and motivates conformity, whereas emphasizing high noncompliance unintentionally normalizes skipping care.",
+      "choices": [
+        {
+          "text": "Norms work only when printed in English",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scolding low turnout inspires immediate action",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Positive social proof motivates normative uptake",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Statistics have zero impact on human behavior",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary public health advantage of mobile health (mHealth) SMS and interactive voice response (IVR) reminders in Ghana?",
+      "rationale": "Automated local-language voice and text reminders reach basic feature phones without internet data, reducing missed ANC, immunization, and ART appointments.",
+      "choices": [
+        {
+          "text": "Requires expensive 5G smartphones for every user",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for community health officers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces physical midwives during labor delivery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reaches basic phones in local audio to cut default",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can digital health promotion programs avoid widening the 'digital divide' against rural women, elders, and low-literacy households?",
+      "rationale": "Pair digital channels with non-digital interpersonal outreach (CHOs, community radio, voice audio in local languages) and design offline-capable, zero-rated tools.",
+      "choices": [
+        {
+          "text": "Pair voice/local audio with offline & human reach",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exclude non-smartphone owners from programs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Require high-speed fiber internet in villages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deliver campaigns exclusively via English apps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which data privacy and security safeguards are mandatory when collecting client phone numbers or health data on digital mHealth platforms?",
+      "rationale": "Informed opt-in consent, data minimization, encryption, role-based access control, and compliance with Ghana's Data Protection Act (Act 843) protect sensitive health information.",
+      "choices": [
+        {
+          "text": "Selling client phone numbers to commercial ads",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Opt-in consent, encryption & Act 843 compliance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing HIV reminder texts on open group chats",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Storing unencrypted patient lists on public drives",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'human-centered design' (HCD) improve digital or behavioral health promotion tools?",
+      "rationale": "Co-designing, prototyping, and iteratively testing solutions directly with end-users and frontline CHOs ensures usability, cultural fit, and real-world workflow alignment.",
+      "choices": [
+        {
+          "text": "Building software in isolation without field tests",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Designing solely for hospital IT administrators",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iterative co-design & testing with end-users",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Copying foreign interfaces without translation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'commitment device' strategy in behavioral health promotion?",
+      "rationale": "Helping individuals voluntarily lock in future healthy actions—such as pre-booking the next clinic date, joining a savings group for birth preparedness, or making a public pledge.",
+      "choices": [
+        {
+          "text": "Removing all patient choice from clinic menus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forced legal detention inside hospital wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unannounced surprise blood tests at workplaces",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Voluntary pre-commitment locking in future action",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should interactive digital health dashboards for District Health Management Teams focus on actionable indicators rather than vanity metrics?",
+      "rationale": "Tracking sub-district dropout rates, stockouts, and equity gaps triggers timely supervisory action, whereas raw app downloads do not measure health impact.",
+      "choices": [
+        {
+          "text": "Tracks actionable coverage & equity gaps for action",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hides poorly performing sub-districts from view",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counts total software code lines written",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Displays decorative graphics without local data",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'gamification' (streaks, badges, friendly inter-school health challenges) sustain adolescent engagement in health promotion?",
+      "rationale": "Immediate feedback, social recognition, and achievable milestones tap intrinsic motivation and peer camaraderie to reinforce healthy habits.",
+      "choices": [
+        {
+          "text": "Replaces accurate scientific health content",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate feedback & peer recognition sustain habits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Works only for retired elderly populations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for school health teachers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HP-424": [
+    {
+      "text": "In a quantitative Health Promotion dissertation, which multivariable model is appropriate when the outcome variable is binary (e.g., 'slept under ITN last night: Yes vs No')?",
+      "rationale": "Binary logistic regression estimates adjusted odds ratios (aOR) and 95% confidence intervals for predictors while controlling confounding variables.",
+      "choices": [
+        {
+          "text": "Simple linear ordinary least-squares line",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One-way parametric analysis of variance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Multivariable binary logistic regression",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Paired Student dependent-samples t-test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does an 'explanatory sequential mixed-methods' dissertation design (QUANT -> qual) enrich health promotion findings?",
+      "rationale": "First collecting and analyzing quantitative survey data identifies statistical patterns and outliers, which are then explained in depth through targeted qualitative interviews or FGDs.",
+      "choices": [
+        {
+          "text": "Two identical quantitative surveys run twice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Qualitative interviews with zero thematic coding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Literature review without primary field data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quantitative survey followed by qualitative explanation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When reporting a logistic regression finding in Chapter Four ('Adjusted OR = 2.45, 95% CI: 1.38–4.35, p = 0.002'), how do you interpret the 95% confidence interval?",
+      "rationale": "Because the entire 95% CI (1.38 to 4.35) lies above the null value of 1.00, the positive association is statistically significant at alpha = 0.05 with plausible true effect in that range.",
+      "choices": [
+        {
+          "text": "Entire interval exceeds 1.00, confirming significance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Crossing 1.00 proves zero statistical association",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shows the sample size was ninety-five people",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Indicates 95% of respondents answered 'Yes'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What belongs in the opening paragraph of Chapter Five ('Discussion') of a Health Promotion dissertation?",
+      "rationale": "Directly synthesize the main findings in relation to the study objectives—without repeating raw numbers verbatim—before comparing with published literature.",
+      "choices": [
+        {
+          "text": "Brand-new unanalyzed tables omitted earlier",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Concise synthesis of key findings tied to aims",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Verbatim copy of the Chapter One budget table",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete list of raw questionnaire responses",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is distinguishing 'statistical significance' from 'practical/public health significance' vital when interpreting dissertation results?",
+      "rationale": "Very large samples can yield p < 0.05 for trivial percentage differences that do not justify costly district-wide program changes.",
+      "choices": [
+        {
+          "text": "Practical significance ignores intervention cost",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-significant results mean data were falsified",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Large samples make trivial shifts p under 0.05",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "p under 0.05 always proves massive clinical impact",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should missing data and survey non-response rates be handled transparently in Chapter Four of a thesis?",
+      "rationale": "Report the exact response rate, compare responders vs non-responders if possible, state valid denominators (n) for each variable, and avoid fabricating missing entries.",
+      "choices": [
+        {
+          "text": "Delete all records silently without mention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Report percentages without stating sample size",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Invent plausible answers for blank survey items",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Report response rate & exact valid denominators",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes 'Recommendations' from 'Conclusions' in the final chapter of a Health Promotion dissertation?",
+      "rationale": "Conclusions summarize evidence-backed answers directly supported by study data, whereas recommendations specify concrete, feasible actions tailored to named stakeholders (GHS, MMDAs, CHMCs).",
+      "choices": [
+        {
+          "text": "Conclusions synthesize findings; recommendations target actors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both repeat the abstract word-for-word twice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conclusions list personal acknowledgments only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recommendations introduce unrelated global topics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an oral thesis defense, an examiner asks why you chose a cross-sectional design instead of a longitudinal cohort study. Best response?",
+      "rationale": "Acknowledge that cross-sectional designs cannot establish temporal causality, explain pragmatic time/resource feasibility for baseline burden estimation, and note cohort follow-up as a future step.",
+      "choices": [
+        {
+          "text": "Argue that cohort studies are scientifically invalid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acknowledge causal limit & justify baseline feasibility",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blame your supervisor for choosing the design",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Claim cross-sectional surveys prove strict causality",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which slide-design rule makes a 10–15 minute undergraduate dissertation defense presentation clear and persuasive?",
+      "rationale": "Use clean visual slides with concise bullet points (not dense prose walls), legible charts/tables, clear flow from gap to methods to key findings, and practiced timing.",
+      "choices": [
+        {
+          "text": "Filling every slide with animated clip-art GIFs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping methodology and ethical approval slides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clean visual slides, concise bullets & clear flow",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reading fifty slides of tiny paragraphs verbatim",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is disseminating dissertation findings back to the host District Health Directorate and study communities an ethical duty?",
+      "rationale": "Returning actionable local evidence honors participants' time, informs district planning, and completes the ethical cycle of community-engaged research.",
+      "choices": [
+        {
+          "text": "Guarantees automatic promotion for the student",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for peer-reviewed publication",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces university library thesis submission",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Honors participant time & informs local planning",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
