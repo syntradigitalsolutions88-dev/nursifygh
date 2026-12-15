@@ -1,0 +1,2884 @@
+{
+  "CMH-111": [
+    {
+      "text": "According to WHO's definition of mental health, which core capacities characterize a mentally healthy individual?",
+      "rationale": "WHO defines mental health as a state of well-being in which an individual realizes their abilities, copes with normal life stresses, works productively, and contributes to their community.",
+      "choices": [
+        {
+          "text": "Realizing abilities, coping & contributing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Complete emotional detachment from peers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Permanent absence of sadness or worry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total freedom from daily work demands",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In George Engel's Biopsychosocial Model, which factors represent the 'social' dimension contributing to depression after job loss?",
+      "rationale": "Financial strain, loss of social role, family conflict, and stigma represent social determinants interacting with biological vulnerability and cognitive appraisal.",
+      "choices": [
+        {
+          "text": "Serotonin transporter gene expression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Financial strain, stigma & role loss",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pessimistic automatic self-talk schemas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hippocampal cortisol receptor density",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Diathesis-Stress Model of psychiatric disorders, what role does environmental 'stress' play in illness onset?",
+      "rationale": "Acute or chronic psychosocial stressors trigger overt psychiatric symptoms in individuals carrying an underlying genetic or neurodevelopmental vulnerability (diathesis).",
+      "choices": [
+        {
+          "text": "Eliminates need for social support",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all genetic neurobiology risks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triggers disorder in vulnerable individuals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Protects against severe mood episodes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which intervention exemplifies 'indicated prevention' in mental health promotion?",
+      "rationale": "Indicated prevention targets high-risk individuals already showing early sub-threshold warning signs (such as adolescents with mild depressive symptoms) before full disorder develops.",
+      "choices": [
+        {
+          "text": "National radio anti-stigma broadcasts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Long-term rehabilitation for chronic psychosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Universal school life-skills lessons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counseling youth with early mood signs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Keyes' Two-Continua Model explain why a person living with controlled bipolar disorder can still experience high mental well-being?",
+      "rationale": "Mental illness symptoms and positive mental well-being (flourishing) operate on two distinct, correlated axes rather than opposite ends of a single line.",
+      "choices": [
+        {
+          "text": "Illness and flourishing are distinct axes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Well-being exists only without symptoms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medication alone creates full flourishing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnosis permanently prevents well-being",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which protective factor most strongly builds psychological resilience among Ghanaian adolescents facing academic or economic adversity?",
+      "rationale": "Warm, supportive relationships with at least one caring adult or mentor, combined with problem-solving skills and school connectedness, buffer toxic stress.",
+      "choices": [
+        {
+          "text": "Strict social isolation from classmates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supportive adult bonds & coping skills",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Suppressing all emotional expression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding every challenging life task",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do biological reductionist models fail to explain wide cross-community variations in suicide and substance use rates?",
+      "rationale": "Focusing exclusively on neurotransmitters ignores poverty, unemployment, gender norms, trauma, and access to lethal means that drive population rates.",
+      "choices": [
+        {
+          "text": "Overemphasize community social networks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rely too heavily on talk psychotherapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore poverty, trauma & cultural context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminate all psychiatric medications",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'mental health literacy' equip community members and families to do effectively?",
+      "rationale": "Recognizing early signs of distress, knowing where to seek evidence-based care, reducing stigma, and supporting everyday psychological self-care.",
+      "choices": [
+        {
+          "text": "Replace trained psychiatric clinicians",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribe psychotropic drugs at home",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnose brain tumors via observation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recognize symptoms, seek care & cut stigma",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which workplace psychosocial hazard contributes most directly to occupational burnout among frontline health workers?",
+      "rationale": "Chronic high workload paired with low decision control, inadequate staffing, and insufficient supervisory support drives emotional exhaustion and burnout.",
+      "choices": [
+        {
+          "text": "High workload with low control & support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear role boundaries & fair leave",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adequate essential medical supplies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Regular supportive peer supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In primary prevention of perinatal mental disorders, which community-level action reduces postpartum depression risk?",
+      "rationale": "Screening pregnant women during routine ANC, strengthening partner/family support, and linking vulnerable mothers to peer groups prevent severe postpartum episodes.",
+      "choices": [
+        {
+          "text": "Delaying care until severe psychosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ANC screening & mobilizing family support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Isolating new mothers from visitors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stopping all antenatal clinic visits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-112": [
+    {
+      "text": "Which landmark psychiatric facility opened in 1906 as the first specialized mental hospital in the Gold Coast (Ghana)?",
+      "rationale": "Following the 1888 Lunatic Asylums Ordinance, the Accra Lunatic Asylum (now Accra Psychiatric Hospital) opened in 1906 before Ankaful (1965) and Pantang (1975).",
+      "choices": [
+        {
+          "text": "Komfo Anokye Psychiatry Ward (1990)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accra Psychiatric Hospital (1906)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pantang Psychiatric Hospital (1975)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ankaful Psychiatric Hospital (1965)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statutory body established under Ghana's Mental Health Act, 2012 (Act 846) coordinates mental health policy, service delivery, and human rights protection nationwide?",
+      "rationale": "Act 846 created the Mental Health Authority (MHA) to plan, regulate, and integrate mental health into primary healthcare across Ghana.",
+      "choices": [
+        {
+          "text": "Nursing and Midwifery Council (NMC)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food and Drugs Authority (FDA)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mental Health Authority (MHA)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "National Health Insurance Authority",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Mental Health Act, 2012 (Act 846), what is the maximum duration a person may be detained under an urgent emergency admission certificate before formal review?",
+      "rationale": "Section 43 of Act 846 restricts emergency detention to up to 72 hours, within which a psychiatrist or head of facility must examine the person and apply for a temporary treatment order or discharge.",
+      "choices": [
+        {
+          "text": "Up to 6 months without medical exam",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Indefinitely at family discretion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exactly 30 days without documentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maximum of 72 hours before review",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which quasi-judicial body under Act 846 hears complaints from patients and families and reviews prolonged involuntary admissions in Ghana?",
+      "rationale": "The Mental Health Review Tribunal independently reviews involuntary treatment orders, protects patient rights, and orders discharge when detention criteria are no longer met.",
+      "choices": [
+        {
+          "text": "Mental Health Review Tribunal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "District Assembly Finance Committee",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital Pharmacy Tender Board",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Regional Electoral Disputes Panel",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What legal standard does Act 846 establish regarding physical chaining, shackling, or inhumane restraint in prayer camps and healing centers?",
+      "rationale": "Act 846 strictly prohibits torture, chaining, shackling, prolonged seclusion, and degrading treatment in both formal and informal/faith-based facilities.",
+      "choices": [
+        {
+          "text": "Exempted inside registered prayer camps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strictly prohibited across all settings",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Permitted if relatives sign consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allowed for up to ninety days yearly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How did Ghana's 1972 Mental Health Decree (NRCD 30) improve upon the colonial 1888 Lunatic Asylums Ordinance?",
+      "rationale": "NRCD 30 introduced voluntary admission pathways and medical treatment framing, though full human-rights tribunals and community decentralization awaited Act 846 in 2012.",
+      "choices": [
+        {
+          "text": "Created district Mental Health Tribunals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Outlawed all psychiatric hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Introduced voluntary hospital admission",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Established the Mental Health Authority",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Act 846, when may an involuntary patient's right to refuse psychiatric medication be overridden?",
+      "rationale": "Only when the person lacks decision-making capacity due to severe mental disorder and treatment is strictly necessary to prevent serious harm or restore capacity under statutory safeguards.",
+      "choices": [
+        {
+          "text": "Automatically upon entering OPD triage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whenever a patient questions side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "For any mild outpatient anxiety complaint",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "When lacking capacity & facing serious harm",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the statutory role of Regional and District Visiting Committees under Ghana's Mental Health Act, 2012?",
+      "rationale": "Visiting Committees inspect psychiatric facilities and informal healing centers unannounced to monitor living conditions, sanitation, and human rights compliance.",
+      "choices": [
+        {
+          "text": "Inspect facilities to safeguard patient rights",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribe antipsychotic depot injections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conduct criminal trials for offenders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Collect hospital outpatient user fees",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which international treaty ratified by Ghana reinforces Act 846 by guaranteeing equal legal capacity and community inclusion for persons with psychosocial disabilities?",
+      "rationale": "The UN Convention on the Rights of Persons with Disabilities (UNCRPD) affirms autonomy, freedom from cruel treatment, and community living.",
+      "choices": [
+        {
+          "text": "Kyoto Protocol on Greenhouse Emissions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "UN Convention on Rights of Persons with Disabilities",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Geneva Convention on Maritime Warfare",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "General Agreement on Tariffs and Trade",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Act 846, how are mental health services financed and accessed within Ghana's public health system?",
+      "rationale": "Mental health care in public facilities is designated free at the point of delivery under Act 846 and integrated into primary health care and NHIS.",
+      "choices": [
+        {
+          "text": "Restricted to private insurance holders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paid strictly in foreign currency cash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free in public facilities under Act 846",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excluded from all public district clinics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-121": [
+    {
+      "text": "How does an 'illusion' differ clinically from a 'hallucination' during psychiatric assessment?",
+      "rationale": "An illusion is a misperception or distortion of an actual external sensory stimulus (e.g., mistaking a coat on a chair for a thief), whereas a hallucination occurs without any external stimulus.",
+      "choices": [
+        {
+          "text": "Illusion occurs only with eyes closed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hallucination requires a real sensory object",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Illusion misinterprets real external stimulus",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both represent normal logical reasoning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient believes that news anchors on national television are sending coded personal instructions directly to him. Which delusion is this?",
+      "rationale": "Delusions of reference involve falsely attributing special personal meaning or secret messages to neutral external events, broadcasts, or strangers' gestures.",
+      "choices": [
+        {
+          "text": "Somatic nihilistic delusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grandiose religious delusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delusion of jealous infidelity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delusion of reference",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which formal thought disorder is characterized by rapid, continuous speech jumping from topic to topic via understandable rhymes, puns, or word associations?",
+      "rationale": "Flight of ideas—classic in acute mania—shows accelerated speech shifting rapidly across superficially connected ideas, unlike fragmented loosening of associations.",
+      "choices": [
+        {
+          "text": "Flight of ideas",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Thought blocking mid-sentence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Poverty of speech (alogia)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perseveration on one phrase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'tangentiality' differ from 'circumstantiality' when a patient answers an interview question?",
+      "rationale": "In circumstantiality, the patient includes excessive trivial details before eventually answering the original question; in tangentiality, they drift off topic and never return to answer.",
+      "choices": [
+        {
+          "text": "Tangentiality uses invented new words",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tangentiality never returns to the question",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Circumstantiality never answers the question",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both involve complete mutism",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Schneiderian first-rank symptom involves the conviction that an external agency is placing alien thoughts directly into the patient's mind?",
+      "rationale": "Thought insertion is a passivity/delusional experience of ego-boundary loss where thoughts are experienced as implanted from outside rather than self-generated.",
+      "choices": [
+        {
+          "text": "Flight of ideas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thought broadcasting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thought insertion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Obsessional rumination",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient laughs cheerfully while describing the tragic death of his mother in a road accident. How is his affect documented?",
+      "rationale": "Incongruent (inappropriate) affect denotes a clear mismatch between expressed emotional tone and the content of speech or situation.",
+      "choices": [
+        {
+          "text": "Reactive congruent grief affect",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricted mild anxious affect",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Euthymic stable baseline affect",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Incongruent (inappropriate) affect",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cluster represents 'negative symptoms' of schizophrenia that frequently impair long-term community functioning?",
+      "rationale": "Blunted/flat affect, avolition (lack of motivation), alogia (poverty of speech), anhedonia, and asociality constitute core negative symptoms.",
+      "choices": [
+        {
+          "text": "Avolition, alogia, anhedonia & flat affect",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Auditory hallucinations & grandiose beliefs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pressured speech & flight of ideas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Euphoric mood & decreased need for sleep",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'neologism' in psychiatric mental status examination?",
+      "rationale": "The creation of completely new, idiosyncratic words or phrases whose meaning is known only to the patient, reflecting severe formal thought disorder.",
+      "choices": [
+        {
+          "text": "Speaking rapidly in rhyming sentences",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inventing new words with private meaning",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Repeating the examiner's last words",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sudden abrupt halt in train of thought",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'echolalia' differ from 'echopraxia' in catatonic or neurodevelopmental presentations?",
+      "rationale": "Echolalia is the automatic, involuntary repetition of another person's spoken words, whereas echopraxia is the involuntary mimicry of another person's physical movements.",
+      "choices": [
+        {
+          "text": "Both indicate normal memory recall",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Echolalia mimics gestures; echopraxia repeats words",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Echolalia repeats words; echopraxia mimics acts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both describe voluntary comedic imitation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient reports feeling detached from his own body, as though watching himself move in a dream while knowing this feeling is unreal. Which symptom is present?",
+      "rationale": "Depersonalization is a dissociative experience of unreality or detachment from oneself/body with intact reality testing (distinguishing it from somatic delusion).",
+      "choices": [
+        {
+          "text": "Derealization of external buildings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Somatic delusion of rotting organs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Visual hallucination of strangers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Depersonalization with intact reality testing",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-122": [
+    {
+      "text": "What is the primary goal of 'deinstitutionalization' in modern community mental health policy?",
+      "rationale": "Shifting care away from large custodial psychiatric hospitals toward accessible community-based clinics, general hospital units, home visits, and psychosocial rehabilitation.",
+      "choices": [
+        {
+          "text": "Eliminate psychiatric nurses from districts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transfer patients into correctional prisons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Close all clinics and stop mental health care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replace custodial asylums with community care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do Community Mental Health Officers (CMHOs) and Community Psychiatric Nurses (CPNs) operate within Ghana's district health system?",
+      "rationale": "Stationed at sub-district health centers and CHPS zones, they conduct home visits, administer depot antipsychotics, counsel families, and link patients to social welfare.",
+      "choices": [
+        {
+          "text": "Deliver home visits, clinics & family support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Perform neurosurgical brain operations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Manage national central bank reserves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conduct inpatient forensic autopsies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is integrating mental health into primary care (CHPS and health centers) essential in Ghana?",
+      "rationale": "Decentralizing screening and basic management reduces long travel costs, normalizes mental health alongside physical care, and narrows the huge treatment gap.",
+      "choices": [
+        {
+          "text": "Replaces all physical maternal health care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cuts travel barriers, stigma & treatment gap",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for specialist psychiatrists",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts care strictly to regional capitals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which collaborative approach builds safe partnerships between Community Mental Health Officers and prayer camps or traditional healers in Ghana?",
+      "rationale": "Respectful engagement, human-rights education against chaining, and joint referral agreements allow biomedical treatment alongside spiritual support.",
+      "choices": [
+        {
+          "text": "Ignoring all informal healing centers completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Endorsing physical shackling of agitated clients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Human-rights education & joint referral links",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Violent police raids without community dialogue",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What core principle defines the 'Balanced Care Model' (Thornicroft & Tansella) in mental health service planning?",
+      "rationale": "Combining robust primary/community mental health teams with small, accessible acute inpatient beds in general hospitals rather than remote mega-asylums.",
+      "choices": [
+        {
+          "text": "Zero inpatient beds anywhere in the country",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100% inpatient beds inside one capital asylum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Private outpatient clinics for wealthy elites",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strong community teams plus general-hospital beds",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are family psychoeducation groups a cornerstone of community-based schizophrenia and bipolar care in Ghana?",
+      "rationale": "Equipping relatives with communication skills, relapse warning signs, and medication support lowers high 'expressed emotion' (criticism/hostility) and halves hospital readmissions.",
+      "choices": [
+        {
+          "text": "Lowers family criticism & halves relapse rates",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Encourages families to hide ill relatives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transfers legal guardianship to hospital staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all antipsychotic medications fully",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What function does 'Assertive Community Treatment' (ACT) serve for individuals with severe mental illness and frequent relapses?",
+      "rationale": "A multidisciplinary mobile team with low caseloads delivers intensive, flexible in-home medication, crisis, housing, and livelihood support directly in the community.",
+      "choices": [
+        {
+          "text": "Mandatory six-month locked ward confinement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mobile multidisciplinary outreach in daily life",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Telephone-only automated reminder messages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Once-yearly outpatient prescription renewal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do peer-led self-help groups (such as BasicNeeds Ghana mental health user associations) strengthen community recovery?",
+      "rationale": "Shared lived experience reduces isolation, builds self-advocacy, supports livelihood micro-grants, and holds district authorities accountable for drug supply.",
+      "choices": [
+        {
+          "text": "Diagnose neurological disorders via voting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replace licensed psychiatrists in acute mania",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Build peer solidarity, livelihoods & advocacy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Restrict members from attending public clinics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which supply-chain failure most frequently triggers preventable psychotic relapses in rural Ghanaian community mental health clinics?",
+      "rationale": "Periodic stockouts of essential psychotropic medicines (such as haloperidol, chlorpromazine, fluphenazine decanoate, and carbamazepine) at district medical stores.",
+      "choices": [
+        {
+          "text": "Too many community mental health nurses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overabundance of local languages spoken",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excess supply of free vitamin supplements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "District stockouts of essential psychotropics",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is home-based follow-up superior to waiting passively at outpatient clinics for clients with severe negative symptoms or poor insight?",
+      "rationale": "Avolition, cognitive impairment, and transport costs prevent clinic attendance; home visits detect early relapse cues and engage family caregivers directly.",
+      "choices": [
+        {
+          "text": "Overcomes avolition & catches early relapse cues",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all hospital emergency departments",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Costs less than sending an SMS text message",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for clinical documentation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-211": [
+    {
+      "text": "How does 'Mood' differ from 'Affect' when documenting a Mental Status Examination (MSE)?",
+      "rationale": "Mood is the patient's sustained internal emotional state reported subjectively in their own words, whereas affect is the clinician's objective observation of moment-to-moment emotional expression.",
+      "choices": [
+        {
+          "text": "Mood: subjective report; Affect: observed tone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mood: memory recall; Affect: speech volume",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both refer exclusively to facial grimacing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mood: observed posture; Affect: sleep hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bedside cognitive test in the MSE specifically evaluates sustained attention and working memory?",
+      "rationale": "Asking the patient to perform Serial 7s (subtracting 7 from 100 repeatedly) or spell 'WORLD' backwards assesses concentration and attention.",
+      "choices": [
+        {
+          "text": "Asking the patient's full home address",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serial 7s or spelling 'WORLD' backwards",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Interpreting the proverb 'don't cry over milk'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Testing deep tendon patellar reflexes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a clinician assess 'Abstract Thinking' during the cognitive portion of an MSE?",
+      "rationale": "Asking the patient to interpret familiar proverbs or identify similarities (e.g., 'How are an orange and a banana alike?') distinguishes abstract vs concrete thinking.",
+      "choices": [
+        {
+          "text": "Naming the current President and region",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counting backward from twenty to one",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proverb interpretation & object similarities",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Recalling three words after five minutes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes 'Insight' from 'Judgment' on a psychiatric Mental Status Examination?",
+      "rationale": "Insight is the patient's awareness and understanding of having a mental health condition needing care, whereas judgment is the capacity to make sound, safe decisions in daily situations.",
+      "choices": [
+        {
+          "text": "Insight: IQ score; Judgment: visual acuity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Insight: speech rate; Judgment: muscle tone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both measure orientation to date and place",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Insight: illness awareness; Judgment: safe decisions",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which MSE component is documented by noting: 'Disheveled clothing, psychomotor agitation, pacing continuously, guarded eye contact'?",
+      "rationale": "Appearance and psychomotor behavior capture grooming, posture, motor activity level (agitation or retardation), and interpersonal attitude during the interview.",
+      "choices": [
+        {
+          "text": "Appearance & psychomotor behavior",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Thought content & perceptual errors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speech fluency & vocal articulation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abstract reasoning & remote memory",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is obtaining 'collateral history' from a relative or community health officer vital alongside the patient's self-report?",
+      "rationale": "Patients in acute mania, psychosis, delirium, or intoxication often lack insight or recall; collateral informants clarify baseline functioning, onset timeline, and safety risks.",
+      "choices": [
+        {
+          "text": "Replaces interviewing the patient altogether",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clarifies baseline, timeline & risks if insight low",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for physical examination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Violates medical confidentiality automatically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which safety assessment steps are mandatory when a depressed patient endorses passive thoughts of death during psychiatric intake?",
+      "rationale": "Ask directly and empathetically about active suicidal ideation, specific plan, access to lethal means, past attempts, intent, and protective anchors.",
+      "choices": [
+        {
+          "text": "Discharge immediately without safety planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Change the topic quickly to avoid distress",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assess ideation, plan, means, history & intent",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Promise absolute secrecy from the care team",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must every first-episode psychosis or acute behavioral change assessment include vital signs, blood glucose, and targeted medical screening?",
+      "rationale": "Infections (cerebral malaria, meningitis, HIV), hypoglycemia, thyroid storm, and substance intoxication mimic primary psychiatric illness and require urgent medical treatment.",
+      "choices": [
+        {
+          "text": "Determines patient's marital status accurately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures intelligence quotient directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all psychiatric interview questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rules out organic/medical causes mimicking psychosis",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which MSE category records suicidal ideation, homicidal thoughts, obsessions, phobias, and delusions?",
+      "rationale": "Thought content encompasses WHAT the patient is thinking about (themes, beliefs, preoccupations), whereas thought process describes HOW thoughts are linked together.",
+      "choices": [
+        {
+          "text": "Thought content",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Thought process (form)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sensorium & orientation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speech rate & prosody",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a clinician document a patient's subjective mood accurately in an MSE report?",
+      "rationale": "Quote the patient's own words verbatim in quotation marks (e.g., 'I feel heavy and hopeless inside') rather than substituting clinical labels.",
+      "choices": [
+        {
+          "text": "Write only 'looks sad' without asking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quote patient's exact words in quotation marks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Use vague labels like 'bad mood today'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copy yesterday's nursing note verbatim",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-212": [
+    {
+      "text": "Which clinical triad characterizes acute opioid overdose (such as high-dose tramadol or heroin toxicity) requiring immediate naloxone?",
+      "rationale": "Pinpoint pupils (miosis), severe respiratory depression (<8–10 breaths/min), and CNS stupor/coma define life-threatening opioid toxicity.",
+      "choices": [
+        {
+          "text": "Profuse watery diarrhea, yawning & piloerection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pinpoint miosis, respiratory depression & coma",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nystagmus, cerebellar ataxia & slurred speech",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dilated pupils, hypertension & hyperthermia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In severe chronic alcohol withdrawal, which potentially fatal complication typically emerges 48 to 96 hours after the last drink?",
+      "rationale": "Delirium Tremens (DTs) presents with severe agitation, fluctuating confusion, visual/tactile hallucinations, tachycardia, hypertension, and hyperthermia, carrying high mortality if untreated.",
+      "choices": [
+        {
+          "text": "Permanent irreversible cerebellar atrophy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute opioid pinpoint respiratory arrest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delirium Tremens (autonomic storm & confusion)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mild uncomplicated insomnia on day ten",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must parenteral Thiamine (Vitamin B1) be administered BEFORE intravenous glucose in a malnourished patient with alcohol use disorder?",
+      "rationale": "Glucose metabolism rapidly depletes remaining thiamine cofactor reserves, precipitating acute Wernicke encephalopathy (ataxia, ophthalmoplegia, confusion).",
+      "choices": [
+        {
+          "text": "Reverses benzodiazepine receptor sedation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for magnesium replacement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neutralizes blood alcohol concentration fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents precipitating Wernicke encephalopathy",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which first-line medication class is used to prevent withdrawal seizures and Delirium Tremens during acute alcohol detoxification?",
+      "rationale": "Long-acting benzodiazepines (such as diazepam or chlordiazepoxide, or lorazepam in severe liver disease) cross-react at GABA-A receptors to stabilize autonomic hyperactivity.",
+      "choices": [
+        {
+          "text": "Benzodiazepines (e.g., diazepam/lorazepam)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High-potency haloperidol monotherapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Naltrexone opioid receptor antagonist",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disulfiram aldehyde dehydrogenase block",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How did Ghana's Narcotics Control Commission Act, 2020 (Act 1019) reform the national approach to substance use disorders?",
+      "rationale": "Act 1019 elevated NACOC and shifted personal drug use/possession toward public-health treatment, counseling, and rehabilitation rather than purely punitive imprisonment.",
+      "choices": [
+        {
+          "text": "Abolished all drug treatment centers nationwide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treats substance dependence as a public health issue",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminated customs border drug inspections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Legalized unrestricted street sale of tramadol",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What diagnostic criterion defines 'physiological tolerance' to alcohol, tramadol, or benzodiazepines under ICD-11/DSM-5?",
+      "rationale": "Needing markedly increased doses to achieve the desired intoxication/effect, or experiencing diminished effect with continued use of the same amount.",
+      "choices": [
+        {
+          "text": "Developing liver cirrhosis within two days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Experiencing immediate allergy after one dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Needing higher doses for the same effect",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Quitting permanently after a single warning",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which acute psychiatric emergency is most commonly associated with heavy consumption of high-potency cannabis ('skunk') or synthetic stimulants in young adults?",
+      "rationale": "Substance-induced acute psychosis featuring paranoid delusions, hallucinations, intense anxiety, and agitation that typically resolves with abstinence and short-term care.",
+      "choices": [
+        {
+          "text": "Late-onset Alzheimer vascular dementia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated specific phobia of open spaces",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hereditary Huntington chorea degeneration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Substance-induced acute paranoid psychosis",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Harm Reduction' differ from strict abstinence-only models in community substance use services?",
+      "rationale": "Harm reduction meets people where they are—providing overdose naloxone, sterile equipment, safer-use education, and linkage to care to prevent death and HIV/hepatitis.",
+      "choices": [
+        {
+          "text": "Reduces death & infection without requiring abstinence first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Encourages young people to initiate heroin use",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all addiction counseling with fines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Denies medical treatment until total sobriety",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of the WHO ASSIST or AUDIT screening tool in primary care clinics?",
+      "rationale": "Brief validated screening instruments stratify alcohol/substance use into low, moderate, or high risk to match clients with brief intervention or specialist referral.",
+      "choices": [
+        {
+          "text": "Diagnoses hepatic cirrhosis without ultrasound",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stratifies risk to guide brief intervention/referral",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces comprehensive psychiatric history",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures exact blood ethanol in mg/dL",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does sudden high-dose tramadol withdrawal cause both classic opioid symptoms and atypical psychiatric symptoms?",
+      "rationale": "Because tramadol combines mu-opioid agonism with serotonin-norepinephrine reuptake inhibition (SNRI), abrupt cessation triggers both opioid withdrawal and severe anxiety, panic, or seizures.",
+      "choices": [
+        {
+          "text": "Chronic heavy-metal lead accumulation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delayed hepatic vitamin K depletion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dual mu-opioid & SNRI withdrawal mechanisms",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Purely anticholinergic muscarinic blockade",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-213": [
+    {
+      "text": "A young male given intramuscular haloperidol develops sudden painful upward eye deviation (oculogyric crisis) and neck spasm (torticollis) within 4 hours. Immediate treatment?",
+      "rationale": "Acute dystonia results from sudden nigrostriatal D2 blockade causing cholinergic excess; parenteral anticholinergics (benztropine or biperiden) or diphenhydramine relieve spasms within minutes.",
+      "choices": [
+        {
+          "text": "Double the haloperidol dose immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Administer oral fluoxetine 40 mg stat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Parenteral benztropine or biperiden",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Start lithium carbonate 900 mg daily",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which life-threatening idiosyncratic reaction to antipsychotics presents with hyperthermia (>38.5 C), 'lead-pipe' muscle rigidity, autonomic instability, and markedly elevated CK?",
+      "rationale": "Neuroleptic Malignant Syndrome (NMS) requires immediately stopping the antipsychotic, aggressive IV hydration/cooling, and dantrolene or bromocriptine.",
+      "choices": [
+        {
+          "text": "Acute lithium-induced fine hand tremor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated orthostatic morning dizziness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild benign anticholinergic dry mouth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neuroleptic Malignant Syndrome (NMS)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is Clozapine reserved for treatment-resistant schizophrenia despite its superior efficacy, and what blood test is mandatory?",
+      "rationale": "Clozapine carries a ~1% risk of potentially fatal agranulocytosis (severe neutropenia), mandating regular Absolute Neutrophil Count (ANC) monitoring before dispensing.",
+      "choices": [
+        {
+          "text": "Agranulocytosis risk requiring regular ANC checks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Universal hypertensive crisis with cheese",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe renal failure requiring weekly dialysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid irreversible blindness within one week",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which metabolic side effects require routine baseline and follow-up monitoring (weight/BMI, waist circumference, fasting glucose, lipids) in patients on olanzapine or risperidone?",
+      "rationale": "Second-generation (atypical) antipsychotics—especially olanzapine and clozapine—frequently induce weight gain, insulin resistance/diabetes, and dyslipidemia.",
+      "choices": [
+        {
+          "text": "Permanent alopecia & megaloblastic anemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weight gain, hyperglycemia & dyslipidemia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Severe agranulocytosis & thyroid storm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute lithium nephrogenic diabetes insipidus",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must patients prescribed Selective Serotonin Reuptake Inhibitors (SSRIs) be counseled about the 2–4 week therapeutic lag?",
+      "rationale": "Physical side effects (nausea, jitteriness) appear in week 1 while mood improvement takes 2–4 weeks; warning prevents premature discontinuation.",
+      "choices": [
+        {
+          "text": "Medication should be stopped once mood lifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SSRIs work only after six months of use",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents early dropout before mood improves",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Side effects worsen permanently every month",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which drug interaction triggers potentially fatal Serotonin Syndrome (clonus, hyperreflexia, agitation, diaphoresis, hyperthermia)?",
+      "rationale": "Combining two serotonergic agents—such as an SSRI with an MAOI, tramadol, or linezolid—causes excessive central/peripheral serotonin receptor stimulation.",
+      "choices": [
+        {
+          "text": "Combining paracetamol with vitamin C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Taking low-dose aspirin with antacids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pairing metformin with folic acid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combining SSRI with MAOI or tramadol",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which common medications precipitate acute Lithium toxicity by reducing renal lithium clearance?",
+      "rationale": "NSAIDs (ibuprofen, diclofenac), thiazide diuretics, ACE inhibitors, and dehydration increase proximal tubular lithium reabsorption, pushing serum levels >1.5 mEq/L.",
+      "choices": [
+        {
+          "text": "NSAIDs, thiazide diuretics & dehydration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inhaled salbutamol bronchodilator",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Topical hydrocortisone skin ointment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral paracetamol and vitamin B complex",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must Sodium Valproate (valproic acid) be avoided whenever possible in women and girls of childbearing potential?",
+      "rationale": "Valproate carries high teratogenic risk—causing neural tube defects (spina bifida) and neurodevelopmental/IQ impairment in exposed fetuses.",
+      "choices": [
+        {
+          "text": "Causes permanent maternal ovarian failure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High risk of neural tube defects & fetal harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Triggers acute maternal agranulocytosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blocks all oral iron absorption completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'akathisia'—an antipsychotic side effect frequently misdiagnosed as worsening psychotic agitation—and how is it treated?",
+      "rationale": "Akathisia is an intense subjective inner restlessness and inability to sit still; increasing the antipsychotic worsens it, whereas lowering dose, switching, or adding propranolol relieves it.",
+      "choices": [
+        {
+          "text": "Severe muscle paralysis treated with haloperidol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Auditory hallucinations requiring higher D2 block",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inner restlessness treated by dose cut or propranolol",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sedative coma treated with oral diazepam",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do Long-Acting Injectable (LAI / depot) antipsychotics (such as fluphenazine decanoate or risperidone LAI) reduce relapse rates in community care?",
+      "rationale": "Monthly/biweekly injections eliminate daily pill-taking burden, make missed doses immediately visible to nurses, and maintain steady therapeutic plasma concentrations.",
+      "choices": [
+        {
+          "text": "Cure schizophrenia permanently after two shots",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Require zero clinical follow-up for one year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminate all extrapyramidal side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ensure steady levels & early non-adherence alert",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-214": [
+    {
+      "text": "What is the core hallmark diagnostic feature of Delirium under DSM-5/ICD-11 criteria?",
+      "rationale": "An acute disturbance in attention (reduced ability to direct, focus, sustain, and shift attention) and awareness developing over hours to days and fluctuating in severity.",
+      "choices": [
+        {
+          "text": "Lifelong stable intellectual disability from birth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated auditory hallucinations with clear sensorium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slow five-year memory loss with intact alertness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute, fluctuating disturbance in attention & awareness",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is acute delirium on a medical, surgical, or postpartum ward a true medical emergency?",
+      "rationale": "Delirium signals an underlying life-threatening physiological insult—such as sepsis, cerebral malaria, hypoxia, hypoglycemia, electrolyte derangement, or drug toxicity—carrying high mortality if untreated.",
+      "choices": [
+        {
+          "text": "Signals urgent reversible medical/metabolic insult",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Represents harmless normal hospital aging",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires immediate long-term asylum transfer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Resolves best with heavy physical restraints",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which subtype of delirium is most frequently missed by busy ward staff because the patient lies quietly without disrupting the ward?",
+      "rationale": "Hypoactive delirium presents with lethargy, psychomotor slowing, and quiet withdrawal—often mislabeled as depression or fatigue despite carrying worse prognosis.",
+      "choices": [
+        {
+          "text": "Hyperactive agitated delirium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypoactive delirium (lethargic & withdrawn)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic vascular step-wise dementia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute manic euphoric psychosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which non-pharmacological nursing measures prevent and shorten delirium episodes in hospitalized older adults?",
+      "rationale": "Repeated reorientation (clocks/calendars), ensuring eyeglasses and hearing aids are worn, early mobilization, hydration, pain control, and uninterrupted nighttime sleep.",
+      "choices": [
+        {
+          "text": "Routine prophylactic high-dose diazepam",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Darkened windowless isolation & wrist restraints",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reorientation, sensory aids, mobility & sleep hygiene",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping patients strictly bedbound all day",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Vascular Dementia typically progress compared to Alzheimer's disease?",
+      "rationale": "Vascular dementia often follows a 'stepwise' deterioration corresponding to recurrent clinical or silent strokes, accompanied by focal neurological signs and executive dysfunction.",
+      "choices": [
+        {
+          "text": "Onset strictly before twelve years of age",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uniform rapid recovery within forty-eight hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exclusive visual hallucinations without memory loss",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stepwise decline linked to cerebrovascular events",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which clinical triad characterizes Dementia with Lewy Bodies (DLB)?",
+      "rationale": "Fluctuating cognition/alertness, recurrent well-formed visual hallucinations (people/animals), and spontaneous parkinsonism, paired with severe neuroleptic sensitivity.",
+      "choices": [
+        {
+          "text": "Fluctuating cognition, visual hallucinations & parkinsonism",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pinpoint pupils, apnea & hypotension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elevated mood, grandiosity & pressured speech",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute fever, nuchal rigidity & petechial rash",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must traditional high-potency antipsychotics (like haloperidol) be avoided or used with extreme caution in Dementia with Lewy Bodies?",
+      "rationale": "Patients with Lewy body dementia exhibit severe neuroleptic sensitivity that can trigger life-threatening rigidity, autonomic collapse, and rapid cognitive decline.",
+      "choices": [
+        {
+          "text": "They reverse amyloid plaques within two days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe neuroleptic sensitivity risking fatal rigidity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They induce severe manic euphoria in elders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They cause immediate hyperglycemic ketoacidosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'pseudodementia' (depressive cognitive impairment) in an older adult, and how does it differ from primary neurodegenerative dementia?",
+      "rationale": "Severe late-life depression causes subjective memory complaints ('I don't know' answers) of subacute onset that improve substantially when depression is treated.",
+      "choices": [
+        {
+          "text": "Congenital chromosomal trisomy syndrome",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Irreversible cortical prion degeneration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reversible depressive cognitive slowing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acute bacterial meningitis delirium",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which infectious or metabolic mimics must be ruled out during the workup of reversible dementia in Ghana?",
+      "rationale": "HIV-associated neurocognitive disorder (HAND), neurosyphilis, Vitamin B12 deficiency, hypothyroidism, chronic subdural hematoma, and normal-pressure hydrocephalus.",
+      "choices": [
+        {
+          "text": "Healed childhood forearm greenstick fracture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated seasonal allergic rhinitis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild myopia corrected by reading glasses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HIV, neurosyphilis, B12 deficit & hypothyroidism",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can community mental health teams best support family caregivers of elders living with moderate-to-severe dementia in Ghana?",
+      "rationale": "Educating families on wandering safety, calm redirection instead of arguing over memory lapses, structured daily routines, and caregiver respite prevents burnout and elder abuse.",
+      "choices": [
+        {
+          "text": "Routine, calm redirection, safety & caregiver respite",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stopping all familiar family visits permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confronting the elder whenever they forget names",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Locking the elder alone in a dark room daily",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-221": [
+    {
+      "text": "Which clinical boundary separates a Hypomanic Episode (Bipolar II) from a full Manic Episode (Bipolar I)?",
+      "rationale": "Hypomania lasts >=4 consecutive days without psychosis, hospitalization, or marked social/occupational impairment, whereas mania lasts >=7 days (or any duration if hospitalized/psychotic) with severe impairment.",
+      "choices": [
+        {
+          "text": "Mania: >=7 days, severe impairment or psychosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hypomania requires mandatory ICU hospitalization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mania lasts under twenty-four hours total",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypomania always includes auditory delusions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should antidepressant monotherapy (e.g., an SSRI alone) be avoided in Bipolar I Disorder?",
+      "rationale": "Prescribing an antidepressant without an antimanic mood stabilizer (lithium, valproate, quetiapine) can precipitate a manic switch or rapid cycling.",
+      "choices": [
+        {
+          "text": "Causes immediate agranulocytosis in bipolar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Risks triggering manic switch or rapid cycling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blocks all absorption of dietary proteins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Induces permanent irreversible renal failure",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Persistent Depressive Disorder (Dysthymia) differ from a single Major Depressive Episode?",
+      "rationale": "Dysthymia involves chronic depressed mood on most days for at least 2 years in adults (1 year in children/adolescents) without a symptom-free gap exceeding 2 months.",
+      "choices": [
+        {
+          "text": "Brief bereavement sadness lasting two weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Psychosis occurring strictly during fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic depressed mood lasting >=2 years",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acute severe mania lasting seven days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does postpartum 'baby blues' differ from Postpartum Depression (PPD) and Postpartum Psychosis?",
+      "rationale": "Baby blues is mild tearfulness peaking days 3–5 and resolving within 2 weeks; PPD is persistent major depression impairing bonding; Postpartum Psychosis is a psychiatric emergency with delusions/hallucinations requiring urgent admission.",
+      "choices": [
+        {
+          "text": "Postpartum psychosis is normal mild fatigue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Baby blues requires immediate electroconvulsive care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PPD occurs only in fathers after childbirth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Baby blues resolves <2 wks; psychosis is emergency",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What evidence-based truth refutes the common myth that asking a depressed patient directly about suicide will 'plant the idea' in their head?",
+      "rationale": "Clinical research consistently shows that calm, direct inquiry relieves isolation, opens honest safety communication, and does NOT increase suicidal ideation or behavior.",
+      "choices": [
+        {
+          "text": "Direct caring inquiry reduces isolation & risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Asking directly causes immediate suicide attempts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only court judges may ask about self-harm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patients never answer suicide questions honestly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which suicide risk factor represents the strongest single statistical predictor of future death by suicide?",
+      "rationale": "A history of prior suicide attempt(s)—especially recent high-lethality attempts—combined with active suicidal intent and accessible lethal means.",
+      "choices": [
+        {
+          "text": "Mild seasonal pollen nasal allergy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "History of previous suicide attempt(s)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Having strong supportive family ties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eating three balanced meals every day",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'means restriction' in public health suicide prevention (such as lockboxes for agrochemical pesticides in farming communities)?",
+      "rationale": "Creating time and distance between an acutely suicidal person and high-lethality means (pesticides, firearms, excess pills) allows impulsive crises to pass safely.",
+      "choices": [
+        {
+          "text": "Ignoring agricultural poisoning statistics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encouraging isolated storage of toxic chemicals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Securing lethal means like pesticides to buy time",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing counseling with punitive police fines",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the core elements of a collaborative Stanley-Brown 'Safety Plan' created with a suicidal outpatient?",
+      "rationale": "Personal warning signs, internal coping strategies, distracting social contacts, trusted family/friends to ask for help, professional crisis contacts, and making the environment safe.",
+      "choices": [
+        {
+          "text": "Discharging the patient without follow-up dates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping lethal medications beside the bed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Signing a punitive legal contract not to die",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Warning signs, coping steps, contacts & safe space",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which clinical presentation warrants urgent inpatient hospitalization or Electroconvulsive Therapy (ECT) in severe Major Depressive Disorder?",
+      "rationale": "Severe depression with active suicidal intent/plan, psychotic delusions, or life-threatening catatonic refusal of food and fluids.",
+      "choices": [
+        {
+          "text": "Active suicidal intent, psychosis or starvation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Two days of sadness after losing a wallet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Occasional tension headache relieved by rest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild work stress responding to sleep hygiene",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Behavioral Activation therapy help break the cycle of Major Depressive Disorder?",
+      "rationale": "Scheduling small, meaningful, mastery- and pleasure-giving daily activities counters depressive withdrawal and restores positive environmental reinforcement.",
+      "choices": [
+        {
+          "text": "Analyzes childhood dreams for three years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Schedules structured meaningful activities to lift mood",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Focuses solely on memorizing neurotransmitter names",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encourages prolonged daytime bed rest indoors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-222": [
+    {
+      "text": "What do the five letters of Gerard Egan's 'SOLER' model of non-verbal attending skills represent?",
+      "rationale": "Sit squarely (at a comfortable angle), Open posture (uncrossed arms/legs), Lean slightly forward, Eye contact (culturally respectful), and Relax.",
+      "choices": [
+        {
+          "text": "Silence, Openness, Logic, Empathy, Respect",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Squarely, Open posture, Lean, Eye contact, Relax",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sit, Observe, Listen, Examine, Report",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speak, Order, Lecture, Evaluate, Redirect",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient experiencing acute auditory hallucinations says: 'The voices outside the window are plotting to poison my food!' Which therapeutic response is best?",
+      "rationale": "Validate the patient's real emotion (fear) without confirming the delusion as objective reality, then offer safe grounding support.",
+      "choices": [
+        {
+          "text": "'Why do you always invent crazy stories daily?'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'Stop talking nonsense—nobody is poisoning you'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'That sounds frightening; you are safe here with us'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "'Yes, I hear them plotting outside the window too'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'false reassurance' ('Don't worry, everything will be completely fine!') considered a non-therapeutic communication block?",
+      "rationale": "It dismisses the client's legitimate fears, cuts off further emotional exploration, and undermines trust if complications occur.",
+      "choices": [
+        {
+          "text": "Encourages open expression of grief",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Provides accurate statistical prognosis data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Builds deep analytical insight immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dismisses valid feelings & blocks exploration",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Roberts' Seven-Stage Crisis Intervention Model, what is the immediate priority in Stage 1 before problem-solving?",
+      "rationale": "Conduct a rapid biopsychosocial and lethality/safety assessment (suicidal, homicidal, medical, or abuse danger) to ensure immediate physical safety.",
+      "choices": [
+        {
+          "text": "Assess immediate physical safety & lethality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Explore early childhood school memories",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assign long-term weekly homework worksheets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conduct formal intelligence quotient testing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are open-ended questions ('Tell me how things have been at home since discharge') preferred over rapid 'Why' questions during counseling?",
+      "rationale": "Open questions invite rich narrative sharing, whereas 'Why' questions often feel interrogative and trigger defensiveness.",
+      "choices": [
+        {
+          "text": "Shorten psychiatric assessments to two minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Invite open narrative without sounding accusatory",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prevent patients from expressing emotions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Force brief one-word yes/no responses",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'reflection of feeling' deepen therapeutic rapport compared to simple content paraphrasing?",
+      "rationale": "Naming the underlying emotion ('You sound exhausted and overwhelmed carrying all of this alone') helps the client feel genuinely understood.",
+      "choices": [
+        {
+          "text": "Repeats only dates and medication dosages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gives immediate unsolicited life advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Names underlying emotion to validate experience",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Corrects grammatical errors in client speech",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'countertransference' in psychiatric nursing and counseling, and how should clinicians manage it?",
+      "rationale": "The clinician's own unconscious emotional reactions triggered by a client (e.g., over-protectiveness or irritation); managed through self-awareness and clinical supervision.",
+      "choices": [
+        {
+          "text": "Patient's transference of anger onto nurse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Formal legal transfer between two hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A side effect of high-dose chlorpromazine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinician's emotional reactions managed via supervision",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which de-escalation principles calm an acutely agitated patient in OPD without escalating toward physical restraint?",
+      "rationale": "Maintain safe personal space, keep hands visible, use a calm low voice, offer simple choices, set clear respectful limits, and remove extra bystanders.",
+      "choices": [
+        {
+          "text": "Safe space, calm voice, simple choices & clear limits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cornering the patient with five shouting guards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Threatening immediate punitive solitary lockup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Staring aggressively while pointing fingers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Psychological First Aid (PFA) after a community disaster or traumatic loss, what are the three core action principles?",
+      "rationale": "Look (check safety and urgent basic needs), Listen (approach calmly, listen without pressuring people to recount trauma), and Link (connect to family, social support, and services).",
+      "choices": [
+        {
+          "text": "Diagnose, Medicate, and Hospitalize everyone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Look, Listen, and Link to practical support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Interrogate, Record, and Broadcast trauma stories",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolate, Restrain, and Silence survivors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a clinician maintain healthy 'therapeutic boundaries' when a grateful family offers expensive personal gifts or money?",
+      "rationale": "Politely decline personal gifts/money while appreciating their gratitude, explaining professional ethics and redirecting any support to hospital/unit welfare if appropriate.",
+      "choices": [
+        {
+          "text": "Demand larger gifts from wealthy relatives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accept cash privately to reward extra care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Politely decline personal gifts & explain boundaries",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "End clinical care immediately in anger",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "CMH-223": [
+    {
+      "text": "To diagnose Attention-Deficit/Hyperactivity Disorder (ADHD), symptoms of inattention and/or hyperactivity-impulsivity must appear before what age and across how many settings?",
+      "rationale": "Several symptoms must be present before age 12 and cause impairment across at least two settings (such as both home and school) for >=6 months.",
+      "choices": [
+        {
+          "text": "Only during acute febrile malaria episodes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Before age 2 in a single bedroom only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Before age 12 across at least 2 settings",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "After age 18 strictly at the workplace",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which two core symptom domains define Autism Spectrum Disorder (ASD)?",
+      "rationale": "Persistent deficits in social communication and social interaction across contexts, paired with restricted, repetitive patterns of behavior, interests, or sensory reactivity.",
+      "choices": [
+        {
+          "text": "Isolated specific phobia of dogs & heights",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Episodic euphoric mania & rapid speech",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Auditory hallucinations & grandiose beliefs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social communication deficits & repetitive behaviors",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is early identification and speech/behavioral intervention critical for toddlers showing early signs of Autism Spectrum Disorder (lack of joint attention, delayed speech)?",
+      "rationale": "High early brain neuroplasticity allows parent-mediated communication and behavioral therapies to substantially improve language, adaptive skills, and school inclusion.",
+      "choices": [
+        {
+          "text": "Maximizes early neuroplasticity & language gains",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates genetic variations completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces need for family caregiver involvement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cures autism with a single antibiotic course",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Conduct Disorder differ clinically from Oppositional Defiant Disorder (ODD) in adolescents?",
+      "rationale": "ODD features angry/irritable mood and argumentative defiance toward authority without severe harm, whereas Conduct Disorder violates basic rights of others or major societal norms (aggression, cruelty, theft, destruction).",
+      "choices": [
+        {
+          "text": "ODD involves severe arson and armed robbery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conduct Disorder violates rights & major norms",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Conduct Disorder occurs only in adults over 40",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both are normal temporary toddler tantrums",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the first-line treatment approach for mild-to-moderate ADHD and behavioral difficulties in school-aged children before or alongside medication?",
+      "rationale": "Parent behavior-management training (consistent positive reinforcement and clear routines) combined with classroom accommodations (preferential seating, chunked tasks).",
+      "choices": [
+        {
+          "text": "Strict physical punishment for fidgeting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Expulsion from school until age eighteen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Parent behavioral training & school accommodations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate high-dose adult haloperidol",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Childhood Separation Anxiety Disorder manifest when a child must attend school?",
+      "rationale": "Developmentally excessive fear or distress upon separation from attachment figures, often presenting with morning abdominal pain/headaches, school refusal, and nightmares.",
+      "choices": [
+        {
+          "text": "Complete indifference to caregivers' whereabouts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Persistent repetitive hand-flapping stereotypes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grandiose beliefs of supernatural powers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive separation distress & somatic school refusal",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which medical causes should be excluded before diagnosing primary nocturnal enuresis (bedwetting) in a 7-year-old child?",
+      "rationale": "Urinary tract infection, diabetes mellitus/insipidus, chronic constipation, sickle cell hyposthenuria, and obstructive sleep apnea must be ruled out first.",
+      "choices": [
+        {
+          "text": "UTI, diabetes, constipation & sickle cell",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Congenital bilateral sensorineural deafness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute cerebral malaria encephalopathy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary childhood schizophrenia psychosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which evidence-based behavioral intervention resolves uncomplicated primary nocturnal enuresis most effectively long-term?",
+      "rationale": "A moisture-triggered bedwetting alarm paired with positive dry-night reinforcement and daytime hydration achieves the lowest relapse rate compared to desmopressin alone.",
+      "choices": [
+        {
+          "text": "Shaming and punishing the child publicly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Moisture bedwetting alarm & positive reinforcement",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Long-term oral diazepam at bedtime",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete fluid restriction from noon onward",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do depressed children and adolescents frequently present differently from depressed adults?",
+      "rationale": "Youth often display pervasive irritability, anger outbursts, declining school grades, social withdrawal, and vague somatic complaints rather than classic verbalized sadness.",
+      "choices": [
+        {
+          "text": "Complete absence of emotional distress",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Classic melancholic early-morning awakening only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pervasive irritability, grade drop & somatic aches",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Visual hallucinations of miniature animals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can Community Mental Health Officers collaborate with Ghanaian schools to support students experiencing trauma, bullying, or neurodevelopmental challenges?",
+      "rationale": "Training teachers to recognize distress early, replacing corporal punishment with positive discipline, creating confidential referral pathways, and engaging parents non-judgmentally.",
+      "choices": [
+        {
+          "text": "Suspending all students who show anxiety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribing psychotropics inside classrooms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Announcing diagnosed students at morning assembly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Teacher training, positive discipline & confidential referral",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
