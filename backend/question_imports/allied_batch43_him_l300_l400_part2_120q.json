@@ -1,0 +1,3146 @@
+{
+  "HIM-322": [
+    {
+      "text": "Place the five levels of a standard Logical Framework (Logframe) results chain in order.",
+      "rationale": "A programme results chain moves from resources used (inputs) to tasks done (activities), direct deliverables (outputs), behavior/system shifts (outcomes), and long-term impact.",
+      "choices": [
+        {
+          "text": "Inputs, activities, outputs, outcomes, impact",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Outputs, inputs, impact, activities, outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Activities, outputs, inputs, impact, outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Impact, outcomes, activities, outputs, inputs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does routine programme monitoring differ from formal evaluation?",
+      "rationale": "Monitoring tracks ongoing inputs and outputs continuously during implementation, whereas evaluation periodically judges relevance, effectiveness, and overall impact.",
+      "choices": [
+        {
+          "text": "Patient billing vs national pharmacy procurement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ongoing tracking vs periodic impact assessment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Initial proposal vs final project budget close",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Annual audits vs daily staff attendance rosters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary purpose of collecting baseline indicator data before a health intervention starts?",
+      "rationale": "A baseline captures pre-intervention status so teams can measure actual net progress accurately at midline and endline.",
+      "choices": [
+        {
+          "text": "Eliminates the need for final project surveys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Predicts exact annual staff leave allocations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Benchmarks pre-program status for comparison",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sets mandatory patient user-fee schedules",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a Logframe matrix, what belongs inside the 'Means of Verification' (MoV) column?",
+      "rationale": "MoV names the exact data source, register, survey, or DHIMS2 report used to collect evidence for each indicator.",
+      "choices": [
+        {
+          "text": "Estimated fuel cost for district supervision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alphabetical contact list of all clinic staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Detailed narrative of national ministry laws",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exact data sources confirming each indicator",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Logframe element captures external conditions outside the programme's control that affect success?",
+      "rationale": "Assumptions and risks document external factors—such as steady vaccine supply or road access—needed for results to progress between levels.",
+      "choices": [
+        {
+          "text": "External assumptions and risk factors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clinic workstation warranty expiration dates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Internal daily petty-cash voucher totals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine staff shift-handover checklists",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A district tracks 'percentage of pregnant women completing ANC4+ visits'. Which level is this indicator?",
+      "rationale": "Service utilization and behavior-change indicators such as completing four or more antenatal visits measure programme outcomes rather than raw inputs.",
+      "choices": [
+        {
+          "text": "Baseline budget line",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Outcome indicator",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Raw input indicator",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single activity log",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does formative evaluation differ from summative evaluation?",
+      "rationale": "Formative evaluation runs early or mid-course to refine design and delivery; summative evaluation runs at completion to judge overall success.",
+      "choices": [
+        {
+          "text": "Reviews lab stocks vs audits pharmacy bills",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checks server uptime vs tests internet cables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refines design early vs judges final merit",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Counts deaths vs counts facility beds yearly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do M&E frameworks clearly separate indicator numerators from denominators?",
+      "rationale": "Precise definitions ensure rates and coverage percentages compare the exact same target population across districts and years.",
+      "choices": [
+        {
+          "text": "Speeds up printing of blank tally registers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes the need for data quality validation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lets staff omit missing district population",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeps coverage rates comparable across sites",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines supportive supervision compared to punitive inspection visits?",
+      "rationale": "Supportive supervision pairs data checks with joint problem-solving, coaching, and feedback to build frontline capacity continuously.",
+      "choices": [
+        {
+          "text": "Mentoring and joint problem-solving on site",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Issuing fines silently without staff feedback",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking attendance logs only from head office",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing unit records officers during audits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does a Theory of Change complement a static Logframe table?",
+      "rationale": "A Theory of Change maps the causal pathways explaining why and how activities are expected to drive desired health outcomes in context.",
+      "choices": [
+        {
+          "text": "Lists itemized prices for office stationery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Explains causal pathways behind expected change",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all quantitative indicator baselines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypts routine DHIMS2 summary downloads",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-323": [
+    {
+      "text": "In records department budgeting, how does capital expenditure differ from recurrent expenditure?",
+      "rationale": "Capital budgets fund long-term assets like servers or compact shelving, while recurrent budgets cover recurring costs like paper, toner, and salaries.",
+      "choices": [
+        {
+          "text": "NHIS reimbursements vs patient cash receipts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Long-term assets vs ongoing operating costs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Staff salaries vs temporary stationery supplies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monthly internet bills vs weekly cleaning soap",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes zero-based budgeting from incremental budgeting?",
+      "rationale": "Zero-based budgeting requires justifying every single expense from scratch each cycle rather than adjusting last year's baseline upward by a percentage.",
+      "choices": [
+        {
+          "text": "Adds a fixed five percent to prior totals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Funds only emergency disaster equipment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Justifies every line item fresh from zero",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skips executive review of recurring costs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ergonomic setup best reduces repetitive-strain injury and eye fatigue for full-time data clerks?",
+      "rationale": "Positioning the monitor top near eye level, supporting wrists neutrally, and using adjustable lumbar seating limits neck, wrist, and visual strain.",
+      "choices": [
+        {
+          "text": "Fixed bench forcing leaning forward constantly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overhead glare shining directly onto screen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low stool with laptop flat on desk surface",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eye-level screen, neutral wrists, lumbar chair",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the essential first step when drafting a records department disaster preparedness plan?",
+      "rationale": "Risk assessment and vital-records classification pinpoint the highest-impact hazards and irreplaceable active/legal records needing priority protection.",
+      "choices": [
+        {
+          "text": "Assess hazards and identify vital records",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Store all tapes directly on basement floors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Buy extra filing folders after flooding hits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shred backup registers before storm season",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does WHO's WISN method assist managers planning health records staffing?",
+      "rationale": "Workload Indicators of Staffing Need (WISN) computes required staff counts directly from actual service volumes and measured activity times.",
+      "choices": [
+        {
+          "text": "Replaces annual competency appraisals fully",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates staffing from real task workloads",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bases hires solely on building floor area",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigns equal clerks to every clinic size",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When designing physical records storage layouts, why must managers check floor-load capacity?",
+      "rationale": "High-density mobile compact shelving concentrates heavy paper weight per square meter, risking structural damage on upper floors.",
+      "choices": [
+        {
+          "text": "Tall shelves interfere with hospital Wi-Fi signals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Metal racks accelerate chemical ink fading",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Heavy compact shelving risks structural overload",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Concrete floors attract termites into jackets",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which project-planning visual displays overlapping activities, durations, and milestones along a calendar?",
+      "rationale": "A Gantt chart plots tasks as horizontal bars across time, making schedules, overlaps, and deadlines immediately visible.",
+      "choices": [
+        {
+          "text": "Scatter plot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pareto curve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Histogram bar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gantt chart",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a Pareto chart of delayed monthly reports, which principle helps managers prioritize fixes?",
+      "rationale": "The 80/20 rule shows that a vital few recurring causes typically account for the majority of delays, giving highest leverage first.",
+      "choices": [
+        {
+          "text": "A vital few causes drive most delays",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Random errors cancel out across quarters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every minor issue needs identical budget",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Latest incidents always carry highest cost",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do records departments conduct a PESTLE scan during five-year strategic planning?",
+      "rationale": "Examining Political, Economic, Social, Technological, Legal, and Environmental shifts prepares the unit for policy reforms, new acts, and tech upgrades.",
+      "choices": [
+        {
+          "text": "Balances individual patient outpatient bills",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scans external policy, legal, and tech trends",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measures humidity levels inside archive rooms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audits daily clerical typing speeds by shift",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a line-item budget differ from a program-based budget?",
+      "rationale": "Line-item budgets group spending by input category (paper, fuel, salaries), whereas program budgets tie funds to defined outputs and goals.",
+      "choices": [
+        {
+          "text": "Annual audits vs weekly cash reconciliations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Emergency funds vs long-term building loans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Input categories vs output-linked programs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Capital servers vs donated stationery boxes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-324": [
+    {
+      "text": "A student compiles a clinical practicum portfolio summarizing OPD workflows. How must patient examples be handled?",
+      "rationale": "Under Ghana's Data Protection Act and hospital confidentiality oaths, all names, MRNs, phone numbers, and photos must be completely de-identified.",
+      "choices": [
+        {
+          "text": "Share patient phone contacts for verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paste unblurred screenshots of LHIMS screens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strip all personal names, MRNs, and photos",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Include real names to prove case authenticity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What verifies that hours and tasks logged inside a student's practicum logbook were genuinely completed?",
+      "rationale": "Regular countersignatures and official unit stamps from the supervising Health Information Officer authenticate attendance and observed competencies.",
+      "choices": [
+        {
+          "text": "Printed clinic brochure tucked inside folder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Personal selfies taken inside the triage bay",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Classmate initials added after semester ends",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supervisor signatures and official unit stamp",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During practicum, a student notices an unsigned consent form inside a surgical folder. What is the correct action?",
+      "rationale": "Flag the missing signature respectfully to the supervising records officer or nurse in charge—never sign or backdate forms personally.",
+      "choices": [
+        {
+          "text": "Report immediately to unit supervisor",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sign the consent slot neatly as a witness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Remove the blank sheet before coding starts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore the gap because surgery already ended",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is writing structured reflective entries important inside a practicum portfolio?",
+      "rationale": "Reflection connects hospital observations back to classroom theory, highlighting what worked, errors avoided, and specific skills needing growth.",
+      "choices": [
+        {
+          "text": "Replaces formal monthly DHIMS2 submissions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Links field practice to theory and growth",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fills blank pages without analyzing lessons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copies hospital policy manuals word for word",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A practicum student is given a temporary LHIMS login. Which habit maintains professional ethics?",
+      "rationale": "Logging off when stepping away, using only assigned credentials, and accessing only authorized assigned records fulfills legal confidentiality duties.",
+      "choices": [
+        {
+          "text": "Share login password with busy classmates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leave sessions logged in during lunch breaks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lock screen and access only assigned cases",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Open celebrity charts purely out of curiosity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What practical skill does attending monthly Hospital Data Validation meetings build during practicum?",
+      "rationale": "Students practice reconciling LHIMS exports against primary registers, spotting logical inconsistencies, and recording corrective actions.",
+      "choices": [
+        {
+          "text": "Operating surgical anesthesia ventilators",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pricing imported laboratory reagent kits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Approving annual hospital capital budgets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reconciling registers and resolving data gaps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A returning relative asks a student on attachment to secretly check a neighbor's lab test. How should the student respond?",
+      "rationale": "Politely decline citing confidentiality rules and explain that records may only be released through authorized Release of Information channels.",
+      "choices": [
+        {
+          "text": "Decline politely and refer to formal ROI desk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Check the result only if they share a surname",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Snap a quick phone photo and delete afterward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whisper the lab result outside the back gate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a student prepare for a clinical practicum oral defense presentation?",
+      "rationale": "Organize concise evidence-backed slides covering facility profile, LHIMS/DHIMS2 workflows, validation tasks, challenges faced, and clear lessons learned.",
+      "choices": [
+        {
+          "text": "Read ten pages of raw logbook text verbatim",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Summarize site, duties, gaps, and key lessons",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skip discussing any operational challenges met",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Include full unredacted patient register scans",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes a competency-based practicum evaluation from a simple attendance check?",
+      "rationale": "Competency rubrics rate demonstrated accuracy in tasks like registration, filing, coding, and validation—not merely days physically signed in.",
+      "choices": [
+        {
+          "text": "Grades only punctuality at morning assembly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skips feedback from hospital records preceptors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assesses practical skill accuracy, not hours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Awards full marks strictly for neat binding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before exiting a practicum site at Week 10, what administrative step closes the placement properly?",
+      "rationale": "Completing exit clearance, returning ID badges/temporary access credentials, and securing final supervisor appraisal protects both student and hospital.",
+      "choices": [
+        {
+          "text": "Take spare blank hospital referral forms home",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delete signed logbook feedback notes early",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keep active remote LHIMS login for practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Return access badges and close IT accounts",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-325": [
+    {
+      "text": "How does a population-based cancer registry differ from a hospital-based cancer registry?",
+      "rationale": "Hospital registries track patients seen at one facility for care quality; population-based registries capture all residents in a defined area to compute incidence.",
+      "choices": [
+        {
+          "text": "Tracks only surgical admissions in one ward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bills private insurance firms for chemo drugs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces pathology biopsy slide reporting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Covers full region to measure true incidence",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dual-axis coding classification is designed specifically for cancer registries?",
+      "rationale": "ICD-O-3 pairs Topography (anatomical site) with Morphology (histologic cell type and behavior) for precise oncology registration.",
+      "choices": [
+        {
+          "text": "ICD-O-3 pairing site and histology",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "LOINC panel codes for urine dips",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HL7 message routing headers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CPT modifiers for imaging views",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are HIV/ART cohort registers structured longitudinally across months and years?",
+      "rationale": "Longitudinal tracking monitors antiretroviral adherence, viral load suppression, retention in care, and loss-to-follow-up over repeated intervals.",
+      "choices": [
+        {
+          "text": "Counts only one-off acute walk-in injuries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracks retention and viral load across time",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces pharmacy drug expiry stock cards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deletes inactive patients after ninety days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What unique clinical data elements make a hospital trauma registry valuable for prevention?",
+      "rationale": "Capturing mechanism of injury, pre-hospital time, Injury Severity Score, and outcomes guides road-safety policy and emergency readiness.",
+      "choices": [
+        {
+          "text": "Outpatient dental cleaning tariff schedules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine antenatal iron tablet batch numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Injury mechanism, severity score, and outcome",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patient occupation history and bank details",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which scanning quality check is essential when digitizing archival paper folders into an EDRMS?",
+      "rationale": "Verifying resolution (DPI), readability, complete page counts, accurate MRN indexing, and matching checksums before destroying any paper originals.",
+      "choices": [
+        {
+          "text": "Skip inspecting blurred scanned back pages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Save unindexed PDFs under random file names",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroy originals before verifying backups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Check clarity, page count, and index match",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do archives maintain controlled temperature and relative humidity inside paper and microfilm vaults?",
+      "rationale": "Heat and excess humidity accelerate paper yellowing, ink degradation, and fungal mold growth, whereas dry stable air preserves archival media.",
+      "choices": [
+        {
+          "text": "Prevents mold, brittleness, and ink decay",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Speeds up routine discharge folder assembly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Improves wireless speed inside nearby wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates the need for shelving indexes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What historical advantage made microfilm useful for ultra-long-term static archival records?",
+      "rationale": "Properly processed silver-halide microfilm resists hardware/software obsolescence and can remain readable for centuries with just light and magnification.",
+      "choices": [
+        {
+          "text": "Instant multi-user keyword editing online",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hardware-independent stability over decades",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Automated real-time clinical alert triggers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero physical space needed in any room",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of running OCR (Optical Character Recognition) on scanned legacy medical records?",
+      "rationale": "OCR converts static scanned page images into searchable text layers so staff can index and locate terms faster—though handwriting still needs review.",
+      "choices": [
+        {
+          "text": "Guarantees zero typo errors on cursive notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypts folder labels with hardware tokens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Turns scanned images into searchable text",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Compresses radiology CT slices without loss",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During electronic migration from a legacy database, how should teams verify zero record loss?",
+      "rationale": "Automated source-vs-target row counts, financial/clinical hash totals, and manual chart-sample checks confirm complete, uncorrupted transfer.",
+      "choices": [
+        {
+          "text": "Assume smooth progress bars mean zero errors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spot-check only the very first three rows",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Turn off the legacy server before validation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reconcile row counts and spot-check charts",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must specialty registries link back to the facility's core Master Patient Index?",
+      "rationale": "Sharing the unique MRN links oncology, trauma, or HIV registry entries cleanly with inpatient care and avoids duplicating demographic updates.",
+      "choices": [
+        {
+          "text": "Prevents silos and duplicate patient profiles",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Splits patient bills across multiple insurers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows separate numbering rules per clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hides cancer diagnoses from treating surgeons",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-326": [
+    {
+      "text": "Which EHR workflow module tracks exact bedside medication administration timing and barcode scans?",
+      "rationale": "The Electronic Medication Administration Record (eMAR) documents nurse administration, dose, route, time, and barcode patient-drug verification.",
+      "choices": [
+        {
+          "text": "eMAR bedside module",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "PACS image viewer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MPI identity module",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ADT bed census module",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What clinical documentation error rises when staff overuse 'copy-and-paste' inside EHR progress notes?",
+      "rationale": "Carrying yesterday's exam findings forward unedited propagates outdated facts, bloats charts, and hides acute changes in patient status.",
+      "choices": [
+        {
+          "text": "Automatically detects drug allergies earlier",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Propagates outdated findings and note bloat",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents unauthorized external logins online",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compresses laboratory report storage sizes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'break-the-glass' access override operate inside an EHR?",
+      "rationale": "It lets authorized clinicians bypass routine access locks during life-threatening emergencies while capturing a mandatory reason and triggering privacy audit review.",
+      "choices": [
+        {
+          "text": "Allows clerks to browse VIP records freely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Erases past viewing history from log tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Logs emergency access for later privacy audit",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Disables all EHR passwords for twenty hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a typical LHIMS outpatient flow, where does the consulting clinician's digital diagnosis route orders?",
+      "rationale": "Electronic orders route directly to linked lab, imaging, pharmacy, and billing queues—cutting paper slips and duplicate registration.",
+      "choices": [
+        {
+          "text": "Unlinked district population census tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "External spreadsheets kept on thumb drives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printed paper notes mailed by runner daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Linked lab, pharmacy, imaging, and billing",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do EHR teams regularly tune low-value drug-interaction pop-ups?",
+      "rationale": "Overwhelming clinicians with trivial warnings triggers alert fatigue, raising the chance that a genuinely dangerous allergy warning gets clicked past.",
+      "choices": [
+        {
+          "text": "Curbs alert fatigue so critical flags stand out",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Removes all allergy checking to speed visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces workstation electricity consumption",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases pharmacy billing revenue per script",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What patient benefit does a secure EHR patient portal deliver for chronic disease care?",
+      "rationale": "Patients can view verified lab results, medication lists, and upcoming appointments securely, supporting adherence and catching demographic errors.",
+      "choices": [
+        {
+          "text": "Allows patients to edit physician diagnoses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Displays labs, meds, and appointments securely",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces emergency room physical triage care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shares raw clinic charts on social platforms",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must finalized EHR clinical notes be locked against silent overwriting?",
+      "rationale": "Immutability preserves medico-legal trust; corrections must appear as signed, timestamped addenda alongside the preserved original entry.",
+      "choices": [
+        {
+          "text": "Prevents coders from reading discharge notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Frees hard-drive space after patient leaves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserves integrity using signed addenda",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allows nurses to erase wrong vitals quietly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What key safety advantage does electronic prescribing (e-prescribing) provide over handwritten scripts?",
+      "rationale": "Structured drug dropdowns, dose-range alerts, and clear digital routing eliminate illegible handwriting and flag potential duplicate therapies.",
+      "choices": [
+        {
+          "text": "Guarantees zero patient medication cost",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces pharmacist counseling at pickup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows dispensing without checking stock",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes illegible orders and flags risks",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does proxy access protect privacy when a caregiver manages an elderly parent's patient portal?",
+      "rationale": "Separate authenticated proxy logins track the caregiver's identity distinctly and honor patient-defined scope limits without sharing passwords.",
+      "choices": [
+        {
+          "text": "Uses distinct scoped login tied to caregiver",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shares the patient's main password via text",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Opens full clinic staff access to relatives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disables audit logging for family accounts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What key step completes recovery immediately after a short EHR server downtime?",
+      "rationale": "Reconciling and entering all paper downtime registrations, vitals, and orders back into the EHR restores a single unbroken patient timeline.",
+      "choices": [
+        {
+          "text": "Create duplicate MRNs for downtime visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Back-enter downtime paper records promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Discard handwritten downtime sheets Friday",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keep emergency labs strictly in desk trays",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-327": [
+    {
+      "text": "What do the three steps of an ETL pipeline accomplish before BI dashboard reporting?",
+      "rationale": "ETL Extracts raw data from operational sources, Transforms/cleans formats and codes consistently, and Loads curated data into the warehouse.",
+      "choices": [
+        {
+          "text": "Edit, Tag, and Limit user views",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Extract, Transform, and Load data",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypt, Transmit, and Lock tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Evaluate, Test, and Launch screens",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does an OLAP data warehouse differ from an OLTP clinical transaction database?",
+      "rationale": "OLTP handles fast, frequent single-patient writes (registrations/orders); OLAP aggregates massive historical datasets for complex multi-year queries.",
+      "choices": [
+        {
+          "text": "OLTP bans indexes; OLAP bans SQL queries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "OLTP stores archives; OLAP deletes history",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "OLTP handles live writes; OLAP analytics",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "OLTP runs dashboards; OLAP registers beds",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a healthcare star schema, what lives inside the central fact table versus surrounding dimension tables?",
+      "rationale": "Fact tables store quantitative metrics and foreign keys (e.g., visit cost, length of stay), while dimension tables hold descriptive context (date, facility, diagnosis).",
+      "choices": [
+        {
+          "text": "Facts hold logins; dimensions hold passwords",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Facts hold text bios; dimensions hold totals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Facts hold scripts; dimensions hold printers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Facts hold metrics; dimensions hold context",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a snowflake schema modify a classic star schema design?",
+      "rationale": "Snowflake schemas further normalize dimension tables into linked sub-tables—cutting redundancy slightly at the cost of extra query joins.",
+      "choices": [
+        {
+          "text": "Normalizes dimension tables with more joins",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Merges all data into one flat Excel sheet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stores dashboards strictly as bitmap photos",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes foreign keys from the central fact",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do health data warehouses apply Slowly Changing Dimension (SCD) Type 2 logic?",
+      "rationale": "Adding a new versioned row with effective dates preserves historical accuracy when attributes change—for example, a clinic moving to a new sub-district.",
+      "choices": [
+        {
+          "text": "Overwrites old district links without trace",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserves history using effective-dated rows",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Duplicates raw facts across ten spreadsheets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deletes patients whenever addresses change",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Power BI or SQL dashboards, what does a 'drill-down' interaction let district managers do?",
+      "rationale": "Drilling down moves interactively from high-level national or regional totals down to district, facility, or monthly granularity.",
+      "choices": [
+        {
+          "text": "Deletes outlier facilities from live charts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exports passwords to public web browsers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Moves from summary totals down to detail",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rewrites hospital primary clinical orders",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does supervised machine learning differ from unsupervised learning in health data mining?",
+      "rationale": "Supervised models train on labeled outcomes (e.g., readmitted yes/no); unsupervised algorithms uncover hidden clusters or patterns without labels.",
+      "choices": [
+        {
+          "text": "Runs only offline vs needs fiber networks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skips cleaning data vs imputes all nulls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uses pie charts vs prints summary tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uses labeled outcomes vs unlabeled patterns",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'overfitting' mean when a predictive readmission model scores 99% on training data but 62% on new patients?",
+      "rationale": "Overfitting memorizes noise and quirks unique to the training sample, causing poor generalization to unseen real-world hospital admissions.",
+      "choices": [
+        {
+          "text": "Memorizes noise; generalizes poorly to new",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Runs too quickly on cloud GPU dashboards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trains too little and misses major signals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drops missing patient ages before modeling",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a data mart differ from an enterprise-wide health data warehouse?",
+      "rationale": "A data mart focuses on one department or domain (e.g., pharmacy claims or immunization), whereas an enterprise warehouse integrates across the entire organization.",
+      "choices": [
+        {
+          "text": "Skips ETL checks vs bans SQL dashboards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serves one unit vs whole enterprise scope",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stores live edits vs deletes old history",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uses paper sheets vs uses cloud servers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which data-mining technique groups patients with similar utilization profiles without predefined classes?",
+      "rationale": "Clustering (such as k-means) is an unsupervised technique that partitions unlabeled records into groups sharing similar features.",
+      "choices": [
+        {
+          "text": "Binary logistic threshold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Linear regression slope",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clustering (e.g., k-means)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Survival hazard plotting",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-328": [
+    {
+      "text": "Which test compares mean systolic blood pressure between two independent random groups (rural vs urban)?",
+      "rationale": "An independent-samples t-test evaluates whether the difference between two separate group means exceeds expected sampling variability.",
+      "choices": [
+        {
+          "text": "Chi-square goodness test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pearson correlation test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Independent-samples t-test",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Paired-samples t-test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which test evaluates mean fasting glucose in the exact same 40 patients before and after a 3-month diet?",
+      "rationale": "Paired-samples t-tests analyze within-subject before-and-after differences, accounting for correlation across repeated measurements.",
+      "choices": [
+        {
+          "text": "One-way ANOVA test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spearman rank test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Independent t-test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paired-samples t-test",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statistical test checks association between two categorical variables (e.g., sex and NHIS status)?",
+      "rationale": "Pearson's chi-square test compares observed vs expected counts across contingency-table cells to test independence (when expected counts are sufficient).",
+      "choices": [
+        {
+          "text": "Chi-square test of independence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Paired-samples mean difference",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple linear regression line",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One-way analysis of variance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When comparing mean waiting times across four different hospital clinics simultaneously, which test fits best?",
+      "rationale": "One-way ANOVA tests equality of means across three or more independent groups without inflating Type I error from repeated pairwise t-tests.",
+      "choices": [
+        {
+          "text": "Fisher exact test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One-way ANOVA",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "McNemar paired test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Independent t-test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a 2x2 contingency table where an expected cell count falls below 5, which alternative replaces chi-square?",
+      "rationale": "Fisher's exact test computes exact probabilities directly without relying on large-sample chi-square approximations.",
+      "choices": [
+        {
+          "text": "One-way ANOVA test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paired t-test formula",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fisher's exact test",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pearson r coefficient",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which non-parametric test replaces the independent t-test when continuous cost data are strongly skewed?",
+      "rationale": "The Mann-Whitney U test compares rank distributions across two independent groups without assuming normality.",
+      "choices": [
+        {
+          "text": "Simple linear model",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paired-samples t-test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pearson chi-square",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mann-Whitney U test",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a Cronbach's alpha of 0.84 tell researchers reviewing a multi-item patient satisfaction scale?",
+      "rationale": "Cronbach's alpha measures internal consistency reliability; values around 0.70–0.90 indicate items consistently measure the same underlying construct.",
+      "choices": [
+        {
+          "text": "Strong internal consistency across items",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exact causal effect of nursing staffing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero random sampling bias in recruitment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perfect normal distribution of patient ages",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should missing survey answers be coded explicitly (e.g., 99 or SYSMIS) rather than typed as 0 in SPSS?",
+      "rationale": "Typing 0 treats missing values as genuine zeros—distorting averages downward—whereas declared missing codes exclude them cleanly from formulas.",
+      "choices": [
+        {
+          "text": "Reduces total sample size for ethics boards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents zeros from distorting true averages",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Turns text responses into categorical codes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speeds up wireless export to printer queues",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pair matches Pearson's r with its appropriate rank-based non-parametric counterpart?",
+      "rationale": "Pearson r quantifies linear association for normal continuous data; Spearman's rho assesses monotonic association using ranks.",
+      "choices": [
+        {
+          "text": "Standard error of the mean",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cohen's kappa agreement index",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spearman's rho rank correlation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Yates continuity correction",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under standard IMRaD academic reporting, what belongs in the Results section versus Discussion?",
+      "rationale": "Results present objective statistical outputs and tables without speculation; Discussion interprets findings, links prior literature, and notes limitations.",
+      "choices": [
+        {
+          "text": "Full ethics letters vs raw survey sheets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Budget tables vs daily team duty schedules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Literature gaps vs SPSS syntax commands",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Objective findings vs interpretation and links",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-411": [
+    {
+      "text": "Which regression model predicts a binary clinical outcome such as 30-day hospital readmission (yes/no)?",
+      "rationale": "Binary logistic regression models the log-odds of a dichotomous outcome and expresses predictor effects as adjusted Odds Ratios (OR).",
+      "choices": [
+        {
+          "text": "Simple linear regression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pearson correlation line",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One-way ANOVA testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Binary logistic regression",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An adjusted Odds Ratio has a 95% confidence interval of 1.25 to 2.90. What does this indicate at alpha = 0.05?",
+      "rationale": "Because the entire 95% CI lies above the null value of 1.0, the positive association is statistically significant at the 5% level.",
+      "choices": [
+        {
+          "text": "Significant positive association (above 1.0)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Invalid sample requiring double blinding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "No significant association at five percent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protective reduction in clinical odds",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In hypothesis testing, what defines a Type I error (alpha) versus a Type II error (beta)?",
+      "rationale": "Type I error falsely rejects a true null hypothesis (false positive); Type II error fails to reject a false null hypothesis (false negative).",
+      "choices": [
+        {
+          "text": "False negative vs false positive decision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "False positive vs false negative decision",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Confounding error vs outlier skew",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Small sample bias vs data entry mistake",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does statistical power (1 - beta) equal 0.80 mean when planning a health study?",
+      "rationale": "The study carries an 80% probability of detecting a true prespecified effect if one genuinely exists in the population.",
+      "choices": [
+        {
+          "text": "80% chance the null hypothesis is true",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20% error margin on every survey item",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "80% chance to detect a true effect",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "80% response rate guaranteed at clinics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do analysts inspect 'right-censoring' in Kaplan-Meier survival curves?",
+      "rationale": "Right-censored patients stayed event-free up to their last follow-up or study end; survival methods keep their partial observation time without bias.",
+      "choices": [
+        {
+          "text": "Drops every surviving patient from analysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces exact dates with rounded months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treats surviving cases as confirmed deaths",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Retains time before loss to follow-up",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What effect measure does a Cox proportional hazards regression model output?",
+      "rationale": "Cox regression yields adjusted Hazard Ratios (HR), comparing instantaneous event rates between exposed and reference groups across time.",
+      "choices": [
+        {
+          "text": "Adjusted Hazard Ratio (HR)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Standard deviation ratio",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mean squared residual error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absolute risk count only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What problem arises when Variance Inflation Factor (VIF) exceeds 10 for two predictors in regression?",
+      "rationale": "High VIF flags severe multicollinearity—correlated predictors inflate standard errors and make individual coefficient estimates unstable.",
+      "choices": [
+        {
+          "text": "Residuals follow a perfect normal bell",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe multicollinearity destabilizes slopes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Outcome lacks any binary categories",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sample exceeds minimum power threshold",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is Adjusted R-squared preferred over plain R-squared when comparing multiple regression models?",
+      "rationale": "Plain R-squared always rises when adding predictors, even useless ones; Adjusted R-squared penalizes unnecessary variables that add no real fit.",
+      "choices": [
+        {
+          "text": "Always guarantees larger percentage values",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces checking residual scatter plots",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Penalizes adding unhelpful extra predictors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Works solely on binary logistic models",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A study of 50,000 charts yields p = 0.002 for a 0.3 mmHg blood pressure drop. How should analysts interpret this?",
+      "rationale": "Huge samples turn tiny trivial differences statistically significant; clinicians must weigh effect size and practical importance, not p-value alone.",
+      "choices": [
+        {
+          "text": "Guaranteed evidence of biased randomizing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reason to ignore confidence interval widths",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proof of major life-saving drug benefit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Statistically significant but clinically tiny",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key assumption of the log-rank test comparing two Kaplan-Meier survival curves?",
+      "rationale": "The log-rank test compares overall survival across groups and is most powerful when censoring is non-informative and hazards stay roughly proportional.",
+      "choices": [
+        {
+          "text": "Non-informative censoring and steady ratios",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Zero surviving cases at study closure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normally distributed patient birth years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Equal group sample sizes at baseline",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-412": [
+    {
+      "text": "Which three properties comprise the CIA triad of health information security?",
+      "rationale": "Confidentiality blocks unauthorized viewing, Integrity protects against tampering, and Availability keeps records accessible when clinicians need them.",
+      "choices": [
+        {
+          "text": "Confidentiality, Integrity, Availability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Coding, Indexing, Archival standards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compliance, Identity, Accountability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capture, Integration, Aggregation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In disaster recovery planning, how does RTO differ from RPO?",
+      "rationale": "Recovery Time Objective (RTO) sets the maximum acceptable downtime after outage; Recovery Point Objective (RPO) sets the maximum tolerable data loss measured in time.",
+      "choices": [
+        {
+          "text": "Cloud vendor fee vs local generator fuel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Max downtime vs max tolerable data loss",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total server price vs backup tape size",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Staff shift length vs password expiry age",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does Multi-Factor Authentication (MFA) defend remote EHR logins far better than passwords alone?",
+      "rationale": "Combining independent factors (something you know plus have or are) blocks attackers even if a single password leaks via phishing.",
+      "choices": [
+        {
+          "text": "Makes user passwords shorter to remember",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows sharing one admin account safely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires two separate factors on login",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces network firewalls completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the 'principle of least privilege' require when provisioning hospital IT accounts?",
+      "rationale": "Users and service accounts receive only the minimum permissions necessary for current job duties—limiting damage from errors or compromised logins.",
+      "choices": [
+        {
+          "text": "Full administrator access for rapid help",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Open folder permissions across all wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Permanent old rights after staff transfers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minimum access required for current role",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In enterprise data governance, how does a Data Steward differ from a technical IT Custodian?",
+      "rationale": "Data Stewards oversee definitions, quality rules, and appropriate use from the business side; IT Custodians manage infrastructure, backups, and technical security.",
+      "choices": [
+        {
+          "text": "Policy/quality oversight vs technical hosting",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Legal court orders vs billing collection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Server cabling vs outpatient reception desk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drug stock logs vs ambulance dispatch",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of a 'defense-in-depth' cybersecurity strategy?",
+      "rationale": "Layering independent controls (firewalls, MFA, endpoint protection, RBAC, training, offline backups) ensures one failed barrier never exposes everything.",
+      "choices": [
+        {
+          "text": "Leaving internal networks open for convenience",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Multiple layered controls back up each other",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Trusting all emails sent from known names",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single strong perimeter firewall replaces all",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a vulnerability scan differ from a penetration test?",
+      "rationale": "Automated vulnerability scans inventory known misconfigurations or missing patches; penetration tests actively simulate authorized attacks to prove real exploitability.",
+      "choices": [
+        {
+          "text": "Checks staff badges vs checks nurse rosters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Runs after breaches vs runs before buying PCs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lists known flaws vs simulates real attacks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypts databases vs wipes old drives",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do hospitals run tabletop disaster recovery exercises before relying on written plans?",
+      "rationale": "Walking key leads through simulated ransomware or outage scenarios uncovers unclear contact trees, hidden dependencies, and slow restore steps safely.",
+      "choices": [
+        {
+          "text": "Eliminates keeping printed downtime binders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wipes live databases to measure panic speed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces regular offsite backup verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tests real roles and exposes plan gaps early",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which attack floods a hospital web portal with fake traffic to knock legitimate clinical users offline?",
+      "rationale": "Distributed Denial of Service (DDoS) assaults overwhelm bandwidth or servers from botnets, directly breaking the Availability pillar of the CIA triad.",
+      "choices": [
+        {
+          "text": "DDoS attack targeting system availability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ransomware locking offline desktop files",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SQL injection extracting patient rows",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shoulder surfing behind clinic monitors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does segregation of duties curb internal fraud or tampering inside health IT?",
+      "rationale": "Splitting critical tasks (e.g., requesting access vs approving vs auditing logs) ensures no single employee can alter records and hide the trace.",
+      "choices": [
+        {
+          "text": "Shares master root passwords across shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Splits approvals so one person cannot hide",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assigns every role to one senior analyst",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disables system audit logs for directors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-413": [
+    {
+      "text": "What defines the 'opportunity cost' of spending a district budget on a new MRI scanner?",
+      "rationale": "Opportunity cost measures the value of the next best foregone alternative—such as equipping multiple rural health centres or hiring community nurses.",
+      "choices": [
+        {
+          "text": "Depreciation listed on accounting sheets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Value of next best alternative foregone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Annual electricity used by the machine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total invoice plus bank transfer charges",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Cost-Effectiveness Analysis (CEA) report outcomes differently from Cost-Benefit Analysis (CBA)?",
+      "rationale": "CEA measures health effects in natural units (e.g., deaths averted, cases cured), whereas CBA converts both costs and health benefits into monetary values.",
+      "choices": [
+        {
+          "text": "Monthly staff hours vs drug expiry dates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Outpatient visits vs inpatient ward days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Natural health units vs monetary values",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Private clinic fees vs public NHIS tariffs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In health economics, what does an ICER (Incremental Cost-Effectiveness Ratio) compare?",
+      "rationale": "ICER divides the extra cost of a new intervention over standard care by the extra health benefit gained (Delta Cost / Delta Effect).",
+      "choices": [
+        {
+          "text": "Total budget split by total bed counts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "NHIS revenue minus outpatient write-offs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Average drug price times monthly volume",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Extra cost per extra health unit gained",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a QALY differ conceptually from a DALY in priority setting?",
+      "rationale": "QALYs measure quality-adjusted healthy years gained (aim to maximize); DALYs sum years lost to premature death and disability (aim to minimize).",
+      "choices": [
+        {
+          "text": "Gains healthy years vs quantifies health loss",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Scores private care vs public clinic care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracks acute visits vs tracks chronic beds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counts hospital cash vs counts drug stock",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's NHIS provider payment model, how are approved services and medicines commonly reimbursed?",
+      "rationale": "NHIS generally reimburses clinical services via bundled G-DRG tariffs while paying medicines separately under the NHIS Medicines List tariffs.",
+      "choices": [
+        {
+          "text": "Flat annual cash grant per hospital roof",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "G-DRG for services; itemized list for drugs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Full retail invoice with zero tariff caps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pure hourly wage per nurse across shifts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statutory act currently governs Ghana's National Health Insurance Scheme after replacing Act 650?",
+      "rationale": "The National Health Insurance Act, 2012 (Act 852) consolidated and updated Ghana's NHIS legal framework, replacing the original Act 650 of 2003.",
+      "choices": [
+        {
+          "text": "Public Health Act, 2012 (Act 851)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Data Protection Act, 2012 (Act 843)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National Health Insurance Act, 2012 (Act 852)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Health Institutions Act, 2011 (Act 829)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In claims analytics, which metric flags whether a provider is systematically suffering high NHIA audit deductions?",
+      "rationale": "Monitoring both rejection rate (%) and net deducted GHS value by reason code isolates costly recurring errors such as unsupported diagnoses or tariff mismatches.",
+      "choices": [
+        {
+          "text": "Total outpatient chairs in waiting lobbies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Annual student intake at nursing schools",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Average distance from facility to pharmacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deduction value and rejection % by reason",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does a teaching hospital receive a different G-DRG tariff tier than a rural health centre?",
+      "rationale": "Facility-level credentialing tiers account for higher specialist staffing, complex case mix, and diagnostic infrastructure at referral levels.",
+      "choices": [
+        {
+          "text": "Matches acuity, staffing, and facility tier",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignores clinical complexity across sites",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rewards longer queues at outpatient desks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bases payouts strictly on regional climate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In economic evaluations of illness, which cost counts as an indirect cost rather than a direct medical cost?",
+      "rationale": "Productivity lost when patients or family caregivers miss paid work falls under indirect societal costs, distinct from drugs, labs, or admission fees.",
+      "choices": [
+        {
+          "text": "Antibiotics dispensed at hospital pharmacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lost wages from missed work due to illness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital inpatient bed and nursing charges",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory malaria rapid diagnostic kits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a pre-submission claims scrubbing check valuable before uploading monthly NHIS batches?",
+      "rationale": "Flagging blank membership IDs, mismatched sex/age diagnoses, and missing clinician signatures locally cuts avoidable rejections and protects cash flow.",
+      "choices": [
+        {
+          "text": "Replaces formal clinician discharge notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inflates billed tariffs beyond NHIA caps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Catches invalid codes/IDs before submission",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delays claims filing past statutory windows",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-414": [
+    {
+      "text": "What core argument must a strong research proposal's problem statement establish?",
+      "rationale": "It concisely proves the issue exists, its local magnitude, who is affected, what evidence is missing, and why studying it now matters.",
+      "choices": [
+        {
+          "text": "Personal biography of the study supervisor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Full list of final chapter recommendations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Magnitude, context, evidence gap, and impact",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Raw SPSS output tables from prior students",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do 'specific objectives' relate to the 'general objective' in a student proposal?",
+      "rationale": "Specific objectives break the overarching aim down into smaller, measurable, action-verb milestones that directly guide instruments and analysis.",
+      "choices": [
+        {
+          "text": "Introduce brand-new unrelated study topics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Repeat the proposal title four times over",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Summarize final discussion chapter lessons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Break main aim into measurable study steps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must proposals state explicit inclusion and exclusion criteria before sampling?",
+      "rationale": "Clear boundaries define the exact eligible study population, shield vulnerable excluded groups, and make findings reproducible.",
+      "choices": [
+        {
+          "text": "Defines eligible sample cleanly and fairly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates the need for ethics approval",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lets researchers cherry-pick friendly peers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Doubles total budget allocation for travel",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A study targets a finite roster of 400 health records staff at 5% error margin. Which formula applies directly?",
+      "rationale": "Yamane's formula n = N / (1 + N*e^2) handles finite known populations simply (here 400 / (1 + 400*0.0025) = 200), unlike infinite-population Cochran.",
+      "choices": [
+        {
+          "text": "Fisher exact contingency formula",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Yamane formula for finite populations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cronbach reliability coefficient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kaplan-Meier censoring formula",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "If calculated sample size is 180 and you expect 10% non-response, what adjusted size should you recruit?",
+      "rationale": "Divide by (1 - non-response rate): n_adj = 180 / (1 - 0.10) = 180 / 0.90 = 200 participants.",
+      "choices": [
+        {
+          "text": "162 participants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "210 participants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "200 participants",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "198 participants",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do researchers pilot-test a new questionnaire outside the main study sample first?",
+      "rationale": "Pretesting on ~10% of similar respondents uncovers confusing wording, skip-logic bugs, and completion times without contaminating the actual study sample.",
+      "choices": [
+        {
+          "text": "Replaces full data analysis after collection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combines pretest answers inside final tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates written informed consent sheets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refines clarity and timing before fieldwork",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which participant right is mandatory in every written informed consent form?",
+      "rationale": "Participants must understand participation is strictly voluntary and they may decline or withdraw at any time with zero penalty to care or employment.",
+      "choices": [
+        {
+          "text": "Right to withdraw freely without penalty",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Waiver freeing researchers from privacy rules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantee of direct personal cure always",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Obligation to complete every item by law",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a conceptual framework differ from a purely narrative literature review?",
+      "rationale": "A conceptual framework visually maps hypothesized links among independent, mediating, confounding, and dependent variables guiding the study.",
+      "choices": [
+        {
+          "text": "Defines glossary abbreviations in appendices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maps expected links between key variables",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lists bibliographic citations alphabetically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracks weekly travel receipts for fieldwork",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What role does a Gantt chart workplan serve inside a project proposal?",
+      "rationale": "It plots key phases—proposal, ethics review, pretesting, data collection, analysis, and defense—against target weeks to demonstrate feasibility.",
+      "choices": [
+        {
+          "text": "Stores anonymous consent signature copies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Computes exact adjusted odds ratio values",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Schedules study phases across clear dates",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Displays patient blood pressure trends live",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must ethics clearance be obtained strictly before starting human-subject data collection?",
+      "rationale": "Independent approval verifies risks, consent, and confidentiality protections beforehand; ethics boards generally cannot grant retroactive approval.",
+      "choices": [
+        {
+          "text": "Can be skipped if defense occurs next month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Applies solely to foreign-funded lab trials",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces supervisor sign-off on chapters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reviews protections prior to recruiting people",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-415": [
+    {
+      "text": "What is the central framework established by ISO/IEC 27001 for healthcare organizations?",
+      "rationale": "ISO/IEC 27001 defines requirements for building, operating, auditing, and continually improving an Information Security Management System (ISMS).",
+      "choices": [
+        {
+          "text": "Laboratory analyzer calibration schedules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "International clinical coding syntax rules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National hospital outpatient tariff caps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Information Security Management System (ISMS)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In ISO 27001 compliance, what does the Statement of Applicability (SoA) document?",
+      "rationale": "The SoA lists every Annex A security control, notes whether it is included or excluded, and states the risk-based justification and status.",
+      "choices": [
+        {
+          "text": "Which controls apply and why each is chosen",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "List of every patient admitted last quarter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hardware resale values of old monitors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exact monthly salaries of network engineers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Data Protection Act, 2012 (Act 843), which body receives mandatory data-controller registrations?",
+      "rationale": "Organizations processing personal data must register with and remain accountable to Ghana's Data Protection Commission (DPC).",
+      "choices": [
+        {
+          "text": "National Accreditation Board",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Data Protection Commission (DPC)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Food and Drugs Authority (FDA)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Health Facilities Regulatory Agency",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a confirmed personal data breach occurs under Ghana's Act 843, who must be notified and when?",
+      "rationale": "Section 31 requires notifying both the Data Protection Commission and affected data subjects as soon as reasonably practicable after discovery.",
+      "choices": [
+        {
+          "text": "No one if hackers erase internal log files",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Local news stations before investigating",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DPC and affected people promptly on discovery",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only the IT manager at next year's audit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does symmetric encryption (AES) differ from asymmetric encryption (RSA)?",
+      "rationale": "Symmetric AES uses one shared secret key for fast bulk encryption; asymmetric RSA uses a public/private key pair ideal for key exchange and signatures.",
+      "choices": [
+        {
+          "text": "AES hashes files; RSA compresses archives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Public key encrypts; shared key deletes logs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "AES works offline; RSA skips cryptography",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One shared key vs public/private key pair",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cryptographic property makes SHA-256 hashing vital for verifying exported medical files?",
+      "rationale": "Hashing produces a fixed-length unique digest; altering even one single byte changes the hash completely, exposing tampering or corruption.",
+      "choices": [
+        {
+          "text": "Detects any byte alteration or tampering",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces user login passwords on laptops",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces PDF scan file size by eighty percent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows reversing the text with one master key",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Identity and Access Management (IAM), what must happen the same day an employee resigns or is dismissed?",
+      "rationale": "Immediate account deprovisioning revokes VPN, email, and EHR access to stop lingering orphan accounts or disgruntled insider data theft.",
+      "choices": [
+        {
+          "text": "Leave logins active six months as backup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Revoke all accounts and tokens immediately",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delete all prior audit logs created by user",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Share the departed password with replacements",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What core principle defines a 'Zero Trust' healthcare network security model?",
+      "rationale": "Never trust implicitly by network location alone; continuously verify identity, device posture, and least-privilege access on every single request.",
+      "choices": [
+        {
+          "text": "Turn off encryption on local Wi-Fi links",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trust all PCs plugged inside clinic walls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verify every user, device, and request",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Block remote tele-health access entirely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which platform aggregates security logs from firewalls, servers, and EHRs to correlate threats in real time?",
+      "rationale": "A SIEM (Security Information and Event Management) collects, normalizes, and analyzes logs across systems to flag suspicious login or breach patterns.",
+      "choices": [
+        {
+          "text": "UPS backup battery array unit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DNS domain name lookup server",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DHIMS2 monthly aggregate health form",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SIEM log correlation and alerting tool",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which physical security control belongs directly at the hospital server room entrance?",
+      "rationale": "Restricted badge/biometric access with visitor sign-in logs, CCTV monitoring, locked racks, cooling, and fire suppression protect hardware and disks.",
+      "choices": [
+        {
+          "text": "Restricted access log, lock, CCTV, cooling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Open unlocked door for easy ward checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Public waiting chairs placed beside racks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shared key hanging on reception desk hook",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

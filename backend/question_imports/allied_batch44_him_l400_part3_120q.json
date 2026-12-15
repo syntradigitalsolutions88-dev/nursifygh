@@ -1,0 +1,3146 @@
+{
+  "HIM-416": [
+    {
+      "text": "What is the primary purpose of a Work Breakdown Structure (WBS) in a hospital EHR rollout?",
+      "rationale": "A WBS hierarchically decomposes total project scope into manageable, deliverable-oriented work packages for accurate estimation and tracking.",
+      "choices": [
+        {
+          "text": "Breaks project scope into measurable packages",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lists daily nurse shift rosters across wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates monthly NHIS tariff deductions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces formal vendor contract signatures",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In project network scheduling, what defines the 'critical path' of an implementation?",
+      "rationale": "The critical path is the longest dependent sequence of tasks with zero float—any delay along it pushes back the final go-live date directly.",
+      "choices": [
+        {
+          "text": "List of tasks requiring zero staff training",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Longest task chain with zero schedule slack",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shortest route between server room and triage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cheapest sequence of optional software tools",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'scope creep' threaten a regional LHIMS deployment budget and timeline?",
+      "rationale": "Uncontrolled feature additions approved without formal change-control review or added resources steadily inflate cost and delay delivery.",
+      "choices": [
+        {
+          "text": "Fixed vendor milestones cut hardware expenses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Early user workshops reduce training hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unchecked feature requests delay delivery",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Scheduled backup tests slow weekend servers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What three competing constraints form the classic project management triple constraint?",
+      "rationale": "Scope, time (schedule), and cost (budget) are tightly coupled—expanding scope typically demands more time, extra budget, or quality trade-offs.",
+      "choices": [
+        {
+          "text": "Doctors, nurses, and clerks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hardware, cables, and Wi-Fi",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Input, process, and storage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scope, time, and cost",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a RACI responsibility matrix, how many people should hold 'Accountable' (A) per deliverable?",
+      "rationale": "Assigning exactly one Accountable owner per deliverable prevents ambiguity over final sign-off, even when multiple team members are Responsible.",
+      "choices": [
+        {
+          "text": "Exactly one person per deliverable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every ward supervisor simultaneously",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero people until final audit week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All external software vendors equally",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which risk-response strategy shifts financial impact of server hardware failure to an insurer?",
+      "rationale": "Risk transference moves financial consequence to a third party via warranties, service-level penalties, or insurance policies.",
+      "choices": [
+        {
+          "text": "Risk avoidance by cancelling the EHR",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Risk transference via SLA or insurance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Risk acceptance with zero contingency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Risk escalation to outpatient triage",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key role of a Project Charter signed at project initiation?",
+      "rationale": "The charter formally authorizes the project, defines high-level objectives and boundaries, and empowers the project manager to allocate resources.",
+      "choices": [
+        {
+          "text": "Evaluates individual clerk typing speed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Records post-launch maintenance invoices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Authorizes project and empowers manager",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Details line-by-line SQL table schemas",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Earned Value Management, what does a Schedule Performance Index (SPI) of 0.80 indicate?",
+      "rationale": "SPI = EV / PV; a value below 1.0 (0.80) shows the project has completed only 80% of planned work to date and is behind schedule.",
+      "choices": [
+        {
+          "text": "Project scope finished early cleanly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Project spent twenty percent under cap",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Project is ahead of planned timeline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Project is behind planned schedule",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Agile ceremony lets the health IT team inspect bottlenecks and improve habits after each sprint?",
+      "rationale": "The sprint retrospective focuses on team workflow, tooling, and collaboration improvements rather than demonstrating software features.",
+      "choices": [
+        {
+          "text": "Sprint retrospective",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Backlog grooming call",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Steering board audit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Daily stand-up check",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a formal 'lessons learned' register compiled during project closure?",
+      "rationale": "Capturing successes, vendor snags, and estimation misses preserves institutional memory so future facility rollouts avoid repeating costly mistakes.",
+      "choices": [
+        {
+          "text": "Replaces final financial audit sign-offs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents repeating errors on future sites",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cancels ongoing user help-desk support",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deletes all project risk logs permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-417": [
+    {
+      "text": "In enterprise records governance, what does a 'litigation hold' override immediately?",
+      "rationale": "A legal hold suspends all routine retention-schedule destruction and auto-purging for any paper or digital records tied to pending disputes.",
+      "choices": [
+        {
+          "text": "Accelerates shredding of inactive archives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Suspends routine destruction of tied records",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Deletes audit logs from EHR servers early",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transfers record ownership to court clerks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When responding to a court order for electronic records, why must native metadata be preserved?",
+      "rationale": "Timestamps, author IDs, and edit histories prove record authenticity and chain of custody during legal discovery (e-discovery).",
+      "choices": [
+        {
+          "text": "Hides clinician names from court lawyers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces certified supervisor signatures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proves authenticity and chain of custody",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shrinks exported PDF file sizes quickly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines 'spoliation of evidence' in medico-legal records management?",
+      "rationale": "Destroying, altering, or concealing relevant clinical records or audit trails after litigation is reasonably anticipated exposes the facility to severe sanctions.",
+      "choices": [
+        {
+          "text": "Archiving inactive charts per approved policy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Issuing certified copies under court order",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recording signed addenda on wrong entries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Altering or destroying records tied to claims",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do enterprise governance policies enforce uniform retention rules across paper and digital systems?",
+      "rationale": "Legal and clinical retention duties depend on record content and function—not medium—preventing premature deletion of emails or EHR logs.",
+      "choices": [
+        {
+          "text": "Retention depends on content, not format",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Digital files expire twice as fast as paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cloud backups bypass statutory retention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paper folders never require legal holds",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a hospital accreditation survey, how do surveyors use 'patient tracer methodology'?",
+      "rationale": "Surveyors follow an actual patient's path across registration, wards, lab, pharmacy, and discharge records to verify end-to-end compliance.",
+      "choices": [
+        {
+          "text": "Reads policy binders without checking charts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Follows one patient's care across units",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Audits staff payroll receipts exclusively",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inspects only empty administrative offices",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a scanned copy of a paper consent form legally admissible as a business record?",
+      "rationale": "Consistent, documented scanning policies, quality verification, tamper-evident storage, and intact audit trails establish reliability in routine business.",
+      "choices": [
+        {
+          "text": "Destroying the original before verification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Editing blurry signatures manually in Paint",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verified quality, policy, and audit trail",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Saving unindexed images on personal phones",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of an enterprise Records Retention Schedule?",
+      "rationale": "It specifies minimum and maximum retention periods, active vs archive thresholds, and authorized disposition methods for every record series.",
+      "choices": [
+        {
+          "text": "Assigns staff annual vacation schedules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sets outpatient NHIS consultation tariffs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracks daily ward bed occupancy percentages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Defines retention periods and disposal rules",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When releasing records under a valid subpoena duces tecum, which principle limits what is sent?",
+      "rationale": "Minimum-necessary compliance restricts disclosure strictly to the specific dates, encounters, and items named in the legal order.",
+      "choices": [
+        {
+          "text": "Release only items specified in the order",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mail unsealed folders without receipt logs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Include unrelated family member charts too",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Send the patient's entire lifetime archive",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must enterprise EHRs maintain synchronized network time (NTP) across all servers?",
+      "rationale": "Consistent timestamps across registration, orders, eMAR, and audit logs prevent confusing chronological gaps during medico-legal reviews.",
+      "choices": [
+        {
+          "text": "Blocks unauthorized external USB drives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeps clinical and audit timestamps aligned",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Doubles wireless internet speed on wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compresses radiology imaging backups",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What governance risk arises when departments keep shadow spreadsheets outside the official EHR?",
+      "rationale": "Unmanaged local files bypass access controls, backup routines, retention schedules, and legal-hold searches—creating privacy and audit gaps.",
+      "choices": [
+        {
+          "text": "Eliminates duplicate patient registrations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speeds up national DHIMS2 validation checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bypasses security, backups, and legal holds",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Improves hospital-wide data interoperability",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-418": [
+    {
+      "text": "How do HTML, CSS, and JavaScript divide responsibilities in a web-based patient portal?",
+      "rationale": "HTML structures semantic page content, CSS controls visual layout and styling, and JavaScript handles interactive behavior and API calls.",
+      "choices": [
+        {
+          "text": "Server routing, DNS lookup, and encryption",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "User passwords, roles, and audit logging",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structure, visual styling, and interactivity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Database storage, backups, and firewalls",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does HTTPS protect patient forms submitted over clinic Wi-Fi far better than plain HTTP?",
+      "rationale": "HTTPS wraps HTTP inside TLS encryption, preventing eavesdroppers on shared networks from reading credentials or clinical entries in transit.",
+      "choices": [
+        {
+          "text": "Stores patient records offline in browser",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compresses images to load pages faster",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces server-side input validation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypts data in transit via TLS security",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which WCAG accessibility practice makes web health portals usable for patients with low vision?",
+      "rationale": "Providing descriptive alt text, sufficient color contrast, scalable fonts, and full keyboard navigation supports screen readers and visual aids.",
+      "choices": [
+        {
+          "text": "Alt text, high contrast, keyboard support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tiny light-gray text on white backgrounds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Auto-playing audio without pause controls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Color-only alerts with no text labels",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What security flaw occurs when a web page renders unescaped user text directly into HTML?",
+      "rationale": "Cross-Site Scripting (XSS) allows attackers to inject malicious scripts into trusted pages, hijacking session cookies or altering displayed clinical data.",
+      "choices": [
+        {
+          "text": "DNS domain expiration timeout error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-Site Scripting (XSS) injection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Denial of Service bandwidth flooding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hard drive sector fragmentation error",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In RESTful web APIs, why do modern health portals authenticate requests with short-lived tokens?",
+      "rationale": "Expiring bearer tokens limit the damage window if intercepted, especially when paired with HTTPS and secure refresh rotation.",
+      "choices": [
+        {
+          "text": "Allows users to share one permanent login",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stores passwords in plain browser URLs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Limits exposure window if a token leaks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Removes the need for encrypted connections",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should sensitive clinical tokens never be stored in browser localStorage when XSS risk exists?",
+      "rationale": "Any injected JavaScript can read localStorage directly, whereas HttpOnly Secure cookies block client-side script access.",
+      "choices": [
+        {
+          "text": "localStorage erases data every ten seconds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Browsers block localStorage over HTTPS",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HttpOnly cookies work without web servers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "JavaScript can read localStorage on XSS",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does responsive web design achieve for clinicians viewing lab dashboards on tablets and desktops?",
+      "rationale": "Flexible fluid grids and CSS media queries adapt layout readability cleanly across phone, tablet, and wide monitor viewports.",
+      "choices": [
+        {
+          "text": "Adapts layout across phone, tablet, desktop",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Disables form validation on small screens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires separate apps per screen brand",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forces users to scroll horizontally always",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which HTTP status code indicates a client request lacked valid authentication credentials?",
+      "rationale": "Status 401 Unauthorized signals missing or invalid authentication, whereas 403 Forbidden means an authenticated user lacks permission.",
+      "choices": [
+        {
+          "text": "200 OK success",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "401 Unauthorized",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "301 Moved Permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "502 Bad Gateway",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of CORS (Cross-Origin Resource Sharing) headers on a healthcare API server?",
+      "rationale": "CORS tells browsers which trusted frontend origins may read API responses, preventing unauthorized external sites from making credentialed cross-site reads.",
+      "choices": [
+        {
+          "text": "Assigns static IP addresses to clinic PCs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypts database backups on cloud disks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Controls which web origins can read APIs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Translates ICD-10 codes into French text",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do cloud deployments separate staging environments from production clinical servers?",
+      "rationale": "Testing migrations and code updates on staging first prevents breaking live patient care workflows or corrupting real hospital records.",
+      "choices": [
+        {
+          "text": "Doubles server hardware costs unnecessarily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows developers to skip automated tests",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stores duplicate patient files permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tests updates safely before live patients",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-419": [
+    {
+      "text": "During an extended HIM internship, how should an intern respond upon spotting a systematic DHIMS2 tally error?",
+      "rationale": "Document concrete examples objectively and present them constructively to the unit supervisor rather than altering figures silently or criticizing staff publicly.",
+      "choices": [
+        {
+          "text": "Post register photos on student group chats",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore the error until internship finishes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Edit submitted DHIMS2 numbers quietly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Document examples and brief supervisor",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes professional autonomy during a senior internship from early observational shadowing?",
+      "rationale": "Senior interns manage end-to-end workflows—coding, validation checks, and monthly summaries—independently under periodic supervisor audit.",
+      "choices": [
+        {
+          "text": "Executes full workflows under audit review",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Observes desks without touching records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Approves hospital hiring budgets alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Works with zero institutional supervision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must an intern declare potential conflicts of interest if assigned to audit a relative's clinic?",
+      "rationale": "Stepping aside or disclosing family ties preserves audit objectivity, institutional credibility, and compliance with public-service ethics.",
+      "choices": [
+        {
+          "text": "Eliminates written validation minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protects audit objectivity and integrity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Speeds up approval of favorable scores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows informal editing of clinic registers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When an intern designs a small Excel/DHIMS2 tracker for a host hospital, what ensures sustainability after departure?",
+      "rationale": "Writing a clear user guide, locking formula cells, and training permanent unit staff prevents the tool from breaking once the intern leaves.",
+      "choices": [
+        {
+          "text": "Use complex macros without documentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keep the master file solely on own laptop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Train permanent staff and write user guide",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Password-lock formulas so nobody edits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should an intern handle conflicting instructions from a ward nurse and the Records Unit Head?",
+      "rationale": "Follow established departmental SOPs, clarify politely, and escalate unresolved policy conflicts through the Records Unit Head.",
+      "choices": [
+        {
+          "text": "Pick whichever instruction takes less time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore both instructions for the rest of week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Argue loudly at the outpatient reception",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Follow unit SOPs and escalate to Unit Head",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which capstone deliverable best demonstrates value added during a 6-month HIM internship?",
+      "rationale": "A concise quality-improvement report showing baseline gaps, workflow intervention, and measured post-intervention gains in timeliness or completeness.",
+      "choices": [
+        {
+          "text": "Measured pre/post quality improvement brief",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unedited stack of blank clinic tally forms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Personal diary of daily commute expenses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copied national health policy PDF document",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What professional boundary governs an intern's personal social media posts about hospital placements?",
+      "rationale": "Never share patient details, blurred ward photos, internal incidents, or identifiable facility complaints online—even without naming patients.",
+      "choices": [
+        {
+          "text": "Post ward photos if faces are cropped out",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero patient stories or workplace photos",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Discuss hospital staff disputes publicly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Share rare cases anonymously on TikTok",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do mid-placement formative reviews benefit both the intern and host supervisor?",
+      "rationale": "Structured midpoint feedback identifies competency gaps early enough for targeted coaching before final summative grading.",
+      "choices": [
+        {
+          "text": "Cancels remaining placement hours early",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces final institutional examination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows early coaching before final grade",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees automatic post-grad job offer",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is cross-rotating through OPD, Inpatient, Coding, NHIS Claims, and Biostatistics vital during internship?",
+      "rationale": "Seeing how registration errors ripple into coding, claim rejections, and district indicators builds end-to-end systems thinking.",
+      "choices": [
+        {
+          "text": "Reduces total internship weeks by half",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows interns to skip difficult coding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Limits exposure to outpatient triage only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shows how upstream errors affect downstream",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which handover step is mandatory on an intern's final week at a health analytics unit?",
+      "rationale": "Transfer clean documented datasets, active SOPs, and status notes to the designated officer, and obtain formal revocation of system credentials.",
+      "choices": [
+        {
+          "text": "Hand over documented files and revoke login",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delete working spreadsheets to save space",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leave unfinished scripts on shared desktops",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keep VPN credentials active for job hunts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-421": [
+    {
+      "text": "How does vector spatial data differ from raster data in health GIS mapping?",
+      "rationale": "Vector data models discrete features as points, lines, and polygons (clinics, roads, districts), whereas raster stores continuous grids of cells (elevation, rainfall).",
+      "choices": [
+        {
+          "text": "Points/lines/polygons vs continuous grids",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excel formulas vs printed paper atlases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient surnames vs hospital bed counts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Offline backups vs cloud server routers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should choropleth maps display disease incidence rates rather than raw case counts across districts?",
+      "rationale": "Raw counts mirror population size—making populous urban districts look artificially worse—whereas population-adjusted rates enable fair spatial comparison.",
+      "choices": [
+        {
+          "text": "Eliminates the need for map legends",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adjusts for population size differences",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hides districts with zero reported cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uses fewer colors on printed dashboards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In catchment area analysis, what does a 5-kilometer buffer around CHPS compounds estimate?",
+      "rationale": "A spatial buffer delineates populations within a defined distance threshold, highlighting underserved geographic pockets lacking nearby primary care.",
+      "choices": [
+        {
+          "text": "Number of hospital beds inside one ward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exact ambulance fuel price per liter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Populations within or beyond access reach",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Monthly NHIS claim rejection percentages",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'geocoding' when preparing a hospital cholera line-list for spatial mapping?",
+      "rationale": "Geocoding converts text location descriptions (community, street, landmark) into geographic latitude/longitude coordinates for map plotting.",
+      "choices": [
+        {
+          "text": "Encrypts patient names into random hashes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates mean age of admitted cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigns ICD-10 codes to discharge notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts addresses into map coordinates",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which privacy safeguard is essential before publishing a neighborhood disease map publicly?",
+      "rationale": "Aggregating points to broader administrative areas or applying geomasking prevents identifying individual patients' exact homes.",
+      "choices": [
+        {
+          "text": "Aggregate or geomask to protect homes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Plot exact GPS pins with patient initials",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publish unmasked line-lists on websites",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Include street house numbers in legends",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the Modifiable Areal Unit Problem (MAUP) warn spatial analysts about?",
+      "rationale": "Aggregating the same point data into differently shaped or sized boundaries (e.g., sub-districts vs districts) can alter apparent rates and correlations.",
+      "choices": [
+        {
+          "text": "Choropleth maps cannot show regional rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boundary size/shape changes alter patterns",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "GPS satellites lose signal indoors daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coordinate systems expire every five years",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does network-distance travel-time modeling improve over straight-line Euclidean distance?",
+      "rationale": "Network analysis accounts for actual roads, rivers, terrain, and transport speeds—reflecting real emergency referral travel barriers.",
+      "choices": [
+        {
+          "text": "Assumes patients walk straight through lakes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires zero road-network map layers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Models real roads, rivers, and travel time",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignores road quality and seasonal floods",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a statistically significant Getis-Ord Gi* hotspot indicate on a district malaria map?",
+      "rationale": "Hotspot clustering confirms high-rate areas surrounded by neighboring high-rate areas beyond random spatial chance—guiding targeted vector control.",
+      "choices": [
+        {
+          "text": "Districts lacking mobile internet towers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Areas with zero population census data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Random single-clinic data entry typos",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Statistically clustered high-rate zones",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must all GIS layers share a consistent Coordinate Reference System (CRS) before overlay analysis?",
+      "rationale": "Mixing unprojected geographic coordinates with mismatched projected grids misaligns clinic points against district boundaries and skews area/distance math.",
+      "choices": [
+        {
+          "text": "Prevents spatial misalignment and distance skew",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Converts raster images into SQL tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Automatically cleans missing DHIMS2 values",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces printer toner usage on maps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cartographic elements belong on every decision-ready public health map?",
+      "rationale": "A clear title, explanatory legend, scale bar, north arrow, data source/period, and boundary disclaimer ensure accurate interpretation.",
+      "choices": [
+        {
+          "text": "Raw SQL queries printed over polygons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Title, legend, scale, north arrow, source",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patient names listed along map borders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bright rainbow colors with no legend",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-422": [
+    {
+      "text": "What is the primary goal of a National Digital Health Strategy?",
+      "rationale": "It aligns governance, interoperability standards, infrastructure, workforce, and financing so siloed facility pilots scale into a cohesive national ecosystem.",
+      "choices": [
+        {
+          "text": "Replaces all clinical staff with software",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aligns standards, governance, and scale",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mandates one single laptop brand nationwide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates district health management teams",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to the WHO/ITU eHealth Strategy Toolkit, which foundation enables disconnected systems to exchange data?",
+      "rationale": "Shared national standards and interoperability frameworks (terminologies, messaging, registries) sit at the core alongside governance and infrastructure.",
+      "choices": [
+        {
+          "text": "Manual courier delivery of flash drives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individual clinic custom Excel macros",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Standards and interoperability frameworks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proprietary closed vendor file formats",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do many health IT scale-up initiatives stall in 'pilotitis' across developing health systems?",
+      "rationale": "Donor-funded pilots often lack long-term domestic maintenance budgets, national standards alignment, and local institutional ownership.",
+      "choices": [
+        {
+          "text": "Over-investment in user training budgets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive clinician involvement in design",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Too much interoperability across clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lack of recurring funding and standards fit",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Kotter's 8-step change model, what must leaders establish first before rolling out enterprise EHRs?",
+      "rationale": "Creating a shared sense of urgency—demonstrating clearly why status-quo paper bottlenecks hurt care and reporting—mobilizes stakeholder commitment.",
+      "choices": [
+        {
+          "text": "Create a clear sense of urgency first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mandate compliance without explaining why",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Declare victory during week one of pilot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skip coalition building to save meeting time",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of an Enterprise Architecture blueprint in national health information planning?",
+      "rationale": "It maps business workflows, data flows, applications, and technology infrastructure holistically so new investments plug in without duplication.",
+      "choices": [
+        {
+          "text": "Audits individual hospital canteen bills",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aligns workflows, data, apps, and tech",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sets retail pharmacy drug price ceilings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lists daily outpatient nurse shift rosters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which strategy sustains Health Information Management workforce capacity long term?",
+      "rationale": "Combining pre-service curriculum updates, clear career progression grades, and continuous professional development keeps skills aligned with digital tools.",
+      "choices": [
+        {
+          "text": "Hiring temporary interns without mentorship",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Freezing staff training after initial launch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Updated training, clear grades, and CPD",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Outsourcing all data validation permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Total Cost of Ownership (TCO) prevent budget shocks in strategic IT procurement?",
+      "rationale": "TCO accounts beyond upfront licenses/hardware to include multi-year maintenance, connectivity, training, upgrades, and support.",
+      "choices": [
+        {
+          "text": "Excludes internet and power backup costs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counts solely initial hardware purchase price",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assumes software licenses never renew",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Includes ongoing support, training, upkeep",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is multi-stakeholder governance (MOH, GHS, NHIA, CHAG, regulators) essential for national health data?",
+      "rationale": "Shared governance harmonizes reporting indicators, reduces duplicate forms on frontline workers, and builds trust in national analytics.",
+      "choices": [
+        {
+          "text": "Harmonizes indicators and cuts duplicate work",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allows every agency to invent rival codes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Centralizes all clinical care in one city",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes privacy oversight on data sharing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which indicator best reflects strategic EHR maturity rather than mere hardware installation?",
+      "rationale": "Routine clinical use of structured data, active decision support, and seamless cross-unit exchange—not simply counting computers delivered.",
+      "choices": [
+        {
+          "text": "Count of printed user manuals distributed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Active clinical use and data exchange",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total length of Ethernet cables bought",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Number of unopened boxes in storerooms",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can strategic health leaders turn routine DHIMS2 analytics into resource-allocation decisions?",
+      "rationale": "Linking validated district performance scorecards directly to quarterly planning, supervision budgets, and supply-chain adjustments rewards data quality.",
+      "choices": [
+        {
+          "text": "Punish districts reporting higher disease",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Collect indicators without sharing feedback",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tie validated scorecards to budget reviews",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Archive monthly reports unread in folders",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-423": [
+    {
+      "text": "Under Ghana's Act 857, what is mandatory before a graduate practices independently as a Health Information Officer?",
+      "rationale": "Graduates must pass the Allied Health Professions Council licensure examination, complete internship/national service requirements, and hold active registration/PIN.",
+      "choices": [
+        {
+          "text": "Complete five years of hospital accounting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publish two international medical textbooks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pass AHPC exam and hold active registration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Obtain a business permit from municipal office",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A discharged patient's spouse demands a copy of their HIV test without patient authorization. What is the lawful response?",
+      "rationale": "Decline disclosure politely; confidential health information cannot be released to relatives without valid written patient consent or statutory exception.",
+      "choices": [
+        {
+          "text": "Hand over the folder if spouse pays fee",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Release immediately due to marriage tie",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Read the lab result aloud at reception",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Decline without valid patient consent",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a 50-bed ward during a 30-day month, 1,200 inpatient days were recorded. What is the Bed Occupancy Rate?",
+      "rationale": "BOR = (1,200 / (50 x 30)) x 100 = (1,200 / 1,500) x 100 = 80.0%.",
+      "choices": [
+        {
+          "text": "80.0%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "85.0%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "75.0%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "60.0%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under terminal digit filing, which shelf sequence correctly orders folders 12-45-30, 89-10-30, and 05-45-30?",
+      "rationale": "Sort by primary (last two: all 30), then secondary (middle two: 10 before 45), then tertiary (first two: 05 before 12): 89-10-30, 05-45-30, 12-45-30.",
+      "choices": [
+        {
+          "text": "12-45-30, 05-45-30, 89-10-30",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "89-10-30, 05-45-30, 12-45-30",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "05-45-30, 12-45-30, 89-10-30",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "89-10-30, 12-45-30, 05-45-30",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A death certificate lists: (a) Septic shock, (b) Acute pyelonephritis, (c) Benign prostatic hyperplasia. What is the underlying cause?",
+      "rationale": "BPH initiated the urinary obstruction leading to pyelonephritis and terminal septic shock, making BPH the underlying cause of death.",
+      "choices": [
+        {
+          "text": "Unspecified organ failure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute pyelonephritis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Benign prostatic hyperplasia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Terminal septic shock",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which SQL query retrieves the count of visits per clinic for clinics with more than 500 visits?",
+      "rationale": "GROUP BY clinic_id aggregates visits per clinic, and HAVING COUNT(*) > 500 filters the grouped totals after aggregation.",
+      "choices": [
+        {
+          "text": "WHERE COUNT(*) > 500 GROUP BY clinic_id",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SELECT DISTINCT clinic_id > 500 visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ORDER BY clinic_id WHERE COUNT(*) > 500",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GROUP BY clinic_id HAVING COUNT(*) > 500",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Data Protection Act (Act 843), what right allows a patient to challenge inaccurate demographic entries?",
+      "rationale": "Data subjects hold the statutory right to access their personal data and request rectification or correction of inaccurate or misleading records.",
+      "choices": [
+        {
+          "text": "Right to access and request rectification",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Right to inspect other patients' charts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Right to delete clinician clinical notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Right to set hospital NHIS drug tariffs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An RDQA audit finds 95 recounted deliveries in the labor register versus 100 reported in DHIMS2. What is the Verification Factor?",
+      "rationale": "VF = Recounted / Reported = 95 / 100 = 0.95 (indicating slight 5% over-reporting in the submitted summary).",
+      "choices": [
+        {
+          "text": "1.00",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.95",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1.05",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.90",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which action violates professional ethics for a licensed Health Information practitioner?",
+      "rationale": "Altering clinical diagnosis codes without physician documentation solely to increase hospital NHIS reimbursement constitutes fraudulent upcoding.",
+      "choices": [
+        {
+          "text": "Reporting data breaches to leadership",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Querying unclear discharge summaries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Upcoding diagnoses without chart support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Maintaining annual CPD license credits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which KPI measures average empty days a hospital bed sits vacant between consecutive admissions?",
+      "rationale": "Bed Turnover Interval (BTI) = Vacant bed-days / Total discharges (including deaths), turning negative when overcrowding exceeds 100% capacity.",
+      "choices": [
+        {
+          "text": "Gross Inpatient Death Rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Net Autopsy Coverage Rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Average Daily Ward Census",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bed Turnover Interval (BTI)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-424": [
+    {
+      "text": "How should researchers handle missing data when preparing a dissertation dataset for statistical modeling?",
+      "rationale": "Inspect missingness patterns (MCAR/MAR/MNAR), document exact counts, apply transparent predefined rules (e.g., sensitivity analysis), and avoid silent deletion.",
+      "choices": [
+        {
+          "text": "Replace every blank cell with zero quietly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hide missing counts from thesis tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fabricate plausible numbers to boost power",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assess pattern and document handling rules",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a dissertation Discussion chapter compare current findings against prior published studies?",
+      "rationale": "Contextualizing results explains agreements, highlights reasons for local differences (setting, sample, methods), and shows how the study advances knowledge.",
+      "choices": [
+        {
+          "text": "Explains agreements and contextual differences",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proves prior authors made careless errors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copies literature review paragraphs verbatim",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all statistical p-value tables",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice constitutes serious academic misconduct during dissertation writing?",
+      "rationale": "Data fabrication, falsifying outliers, or copying text/ideas without proper citation (plagiarism) violates research integrity and invalidates degrees.",
+      "choices": [
+        {
+          "text": "Acknowledging study sample size limits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plagiarism or fabricating study observations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reporting non-significant p-values honestly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Citing foundational methodological papers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a strong dissertation conclusion differ from its recommendations section?",
+      "rationale": "Conclusions synthesize direct evidence-backed answers to each study objective; recommendations propose specific, actionable steps for named stakeholders.",
+      "choices": [
+        {
+          "text": "Lists references vs displays raw SPSS logs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "States budget costs vs defines variables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Answers objectives vs actionable next steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Introduces new hypotheses vs ethics forms",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is acknowledging methodological limitations candidly a strength rather than a flaw in Chapter Five?",
+      "rationale": "Transparently noting constraints (e.g., single-facility scope, recall bias) shows critical rigor and prevents overstating generalizability.",
+      "choices": [
+        {
+          "text": "Proves the research question was trivial",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excuses failing to obtain ethics clearance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Convinces examiners to skip reading tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shows rigor and bounds generalizability",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In APA or Vancouver referencing, why must every in-text citation match the reference list bidirectionally?",
+      "rationale": "Complete cross-referencing lets readers verify primary sources accurately and credits original authors properly.",
+      "choices": [
+        {
+          "text": "Ensures every cited source is verifiable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces written participant consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows citing unread articles safely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases page count for binding fees",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an oral dissertation defense, how should a candidate respond when an examiner identifies a genuine study limitation?",
+      "rationale": "Acknowledge the point calmly, explain how it affects interpretation or was mitigated, and note how future multi-site work could address it.",
+      "choices": [
+        {
+          "text": "Claim zero limitations exist in the study",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acknowledge calmly, explain scope/mitigation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Change raw numbers verbally during defense",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Argue defensively that the panel is wrong",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What belongs inside a structured 250-word dissertation abstract?",
+      "rationale": "A structured abstract concisely summarizes Background/Objective, Methods, key quantitative Results, and main Conclusion without citations.",
+      "choices": [
+        {
+          "text": "Full ethics approval certificate text",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Detailed acknowledgments to family kin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Background, methods, key results, conclusion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Complete questionnaire item appendix",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should tables and figures in Chapter Four be self-explanatory?",
+      "rationale": "Clear titles, sample sizes (n), units, and footnotes let readers grasp key patterns immediately while prose highlights major takeaways rather than reading every cell.",
+      "choices": [
+        {
+          "text": "Prose repeats every single table number",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Figures use 3D effects without axis labels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tables omit units to keep columns narrow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear titles, units, and n make tables stand",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the ethical responsibility of returning summary findings to the host hospital after dissertation completion?",
+      "rationale": "Sharing a concise policy brief closes the research loop so hospital managers can act on local evidence generated from their records.",
+      "choices": [
+        {
+          "text": "Helps host facility apply local findings",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Transfers copyright ownership to printers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows publishing unredacted patient IDs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces university thesis submission",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-425": [
+    {
+      "text": "What is the primary role of a hospital IT Governance Steering Committee?",
+      "rationale": "Cross-functional clinical, records, finance, and IT leaders align technology investments with clinical priorities, risk appetite, and measurable value.",
+      "choices": [
+        {
+          "text": "Aligns IT investments with clinical strategy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Enters daily outpatient OPD tally counts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writes individual nurses' leave letters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Repairs broken desktop keyboards on wards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which contract clause protects a hospital against unreliable EHR uptime or slow vendor bug fixes?",
+      "rationale": "A Service Level Agreement (SLA) defines binding uptime targets (e.g., 99.5%), response times, escalation tiers, and remedies for missed benchmarks.",
+      "choices": [
+        {
+          "text": "Employee annual vacation leave clause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Service Level Agreement (SLA) targets",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital cafeteria menu rotation rule",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Visitor parking fee waiver schedule",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can health IT leaders avoid dangerous 'vendor lock-in' when procuring an EHR?",
+      "rationale": "Requiring open interoperability standards (FHIR/HL7), documented data dictionaries, and contractual export rights in open formats keeps migration feasible.",
+      "choices": [
+        {
+          "text": "Sign ten-year contracts with no exit clause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accept proprietary encrypted database formats",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mandate open standards and data export rights",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Let vendor own all entered clinical records",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do digital transformation initiatives fail when treated purely as IT software installations?",
+      "rationale": "Real transformation requires redesigning clinical workflows, clarifying roles, coaching leaders, and aligning incentives—not just deploying screens.",
+      "choices": [
+        {
+          "text": "Needs faster graphic cards on triage PCs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires banning all paper backup forms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fails whenever open-source tools are used",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires workflow redesign and culture shift",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a Health IT Director brief a Hospital Board on cybersecurity risks?",
+      "rationale": "Translate technical threats into clinical safety, patient trust, operational downtime, and financial impact alongside prioritized mitigation options.",
+      "choices": [
+        {
+          "text": "Frame risks in patient safety and impact",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Read raw firewall packet logs verbatim",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hide past near-miss phishing incidents",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantee one hundred percent breach immunity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In vendor evaluation, how does a Request for Proposal (RFP) differ from a Request for Information (RFI)?",
+      "rationale": "An RFI explores market capabilities early, whereas an RFP solicits binding technical, implementation, SLA, and pricing bids against formal requirements.",
+      "choices": [
+        {
+          "text": "RFI signs contracts; RFP cancels budgets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RFI explores options; RFP seeks binding bids",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "RFI audits servers; RFP trains ward nurses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RFI tests backups; RFP writes job specs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines 'technical debt' in a rapidly built hospital software system?",
+      "rationale": "Shortcuts taken to ship features quickly—like hardcoded rules or missing documentation—accumulate future maintenance cost and fragility unless refactored.",
+      "choices": [
+        {
+          "text": "Unpaid monthly fiber internet utility bills",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overdue NHIS claims owed by insurers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deferred cleanup raising future upkeep cost",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Depreciation on desktop monitor screens",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do effective technology leaders pair top-down executive sponsorship with bottom-up clinician champions?",
+      "rationale": "Executive sponsors secure budgets and policy backing, while peer champions build frontline credibility and practical workflow buy-in.",
+      "choices": [
+        {
+          "text": "Avoids testing workflows on busy wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces user training with memo orders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates IT help-desk staffing needs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combines budget authority with peer trust",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which balanced scorecard perspective evaluates whether an EHR actually reduced outpatient waiting times?",
+      "rationale": "The internal business process (and patient/customer) perspective measures operational efficiency and service delivery gains beyond financial costs.",
+      "choices": [
+        {
+          "text": "Internal process and patient perspective",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Server room electricity meter reading",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hardware depreciation ledger column",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vendor shareholder dividend statement",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What due-diligence check is critical before adopting a third-party cloud health startup's tool?",
+      "rationale": "Verify data-protection compliance (Act 843), encryption, data residency, exit portability, and financial viability before uploading patient data.",
+      "choices": [
+        {
+          "text": "Upload real patient files during free trial",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audit privacy, security, and exit portability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skip legal review to launch before Friday",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rely solely on glossy marketing brochures",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-426": [
+    {
+      "text": "When critically appraising a published health informatics paper, what does 'selection bias' threaten?",
+      "rationale": "If study participants or facilities differ systematically from the broader target population, estimated effects or adoption rates become distorted.",
+      "choices": [
+        {
+          "text": "Eliminates confounding variables completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distorts estimates via non-representative groups",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Improves external validity across regions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees zero measurement error in labs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is distinguishing statistical significance from clinical or operational significance vital in seminar critiques?",
+      "rationale": "Large datasets produce tiny p-values for negligible changes; policy decisions depend on whether effect size justifies real-world cost and effort.",
+      "choices": [
+        {
+          "text": "Small effects always justify huge budgets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Statistical significance proves clinical value",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tiny p-values can mask trivial real impact",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "P-values measure exact data quality scores",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What makes a one-page executive policy brief effective for Ministry of Health directors?",
+      "rationale": "Leading with a clear bottom-line recommendation, crisp local evidence, cost/feasibility trade-offs, and concrete next steps respects busy decision-makers' time.",
+      "choices": [
+        {
+          "text": "Twenty pages of raw statistical formulas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Technical jargon with zero policy options",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unstructured literature notes with no ask",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bottom-line ask, crisp evidence, next steps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In evidence-based practice, why are systematic reviews and meta-analyses placed near the top of the evidence pyramid?",
+      "rationale": "They synthesize all rigorously appraised studies on a focused question transparently, reducing single-study random error and selective citation.",
+      "choices": [
+        {
+          "text": "Synthesizes appraised studies transparently",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Relies on one senior expert's opinion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excludes trials showing neutral outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publishes unreviewed conference abstracts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a presenter handle hostile or skeptical questioning during a national health data seminar?",
+      "rationale": "Listen fully, acknowledge valid nuances calmly, anchor answers in verified data and methodology, and admit limits honestly where data stop.",
+      "choices": [
+        {
+          "text": "Dismiss opposing findings without review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stay composed and anchor replies in data",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Interrupt critics before they finish asking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speculate beyond what the dataset supports",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do health data visualizations avoid dual-axis line charts with mismatched scales in policy briefings?",
+      "rationale": "Manipulating two independent y-axes easily creates illusory visual correlations or crossovers that mislead non-technical policymakers.",
+      "choices": [
+        {
+          "text": "Single-axis charts hide time progression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Policymakers prefer raw spreadsheet dumps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mismatched axes create misleading trends",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dual axes use too much printer ink color",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'publication bias' (the file-drawer problem) mean when reviewing digital health literature?",
+      "rationale": "Studies showing positive results get published far more often than null or failed implementations, making interventions look more successful than reality.",
+      "choices": [
+        {
+          "text": "Journals print only negative null findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Authors hide sample sizes in appendices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reviewers reject all quantitative charts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Positive trials publish more than failures",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which storytelling structure keeps a 10-minute capstone data presentation engaging and clear?",
+      "rationale": "Hook with the real health problem, show the key evidence cleanly (one core message per slide), address trade-offs, and close with concrete action.",
+      "choices": [
+        {
+          "text": "Problem, clear evidence, trade-offs, action",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dense paragraphs read aloud slide by slide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping methods to show random photos",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thirty complex tables with tiny fonts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must presenters declare funding sources and vendor ties before seminar talks?",
+      "rationale": "Transparent conflict-of-interest disclosure lets peers weigh potential commercial framing objectively.",
+      "choices": [
+        {
+          "text": "Automatically disqualifies every speaker",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lets audience weigh potential bias fairly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces peer review of study statistics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hides sponsor names from slide decks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does triangulation strengthen conclusions in mixed-methods health information research?",
+      "rationale": "Cross-checking quantitative DHIMS2 trends with qualitative frontline staff interviews confirms findings and explains why patterns occur.",
+      "choices": [
+        {
+          "text": "Ignores contradictions between datasets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Doubles the required sample size formula",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-validates numbers with field context",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces statistical hypothesis testing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-427": [
+    {
+      "text": "Place Bruce Tuckman's five stages of group development in sequential order.",
+      "rationale": "Teams typically progress through Forming, Storming, Norming, Performing, and Adjourning as roles clarify and trust matures.",
+      "choices": [
+        {
+          "text": "Storming, Norming, Forming, Adjourning, Performing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Norming, Forming, Performing, Storming, Adjourning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forming, Storming, Norming, Performing, Adjourning",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forming, Norming, Storming, Adjourning, Performing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During which Tuckman stage do role friction and disagreements over workflows peak before norms settle?",
+      "rationale": "In the Storming stage, members test boundaries and debate approaches; constructive facilitation helps the group establish shared ground rules in Norming.",
+      "choices": [
+        {
+          "text": "Adjourning stage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Performing stage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forming stage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Storming stage",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'psychological safety' enable inside a multidisciplinary hospital quality team?",
+      "rationale": "When staff trust they will not be humiliated for speaking up, clerks and junior nurses report near misses and question unsafe orders early.",
+      "choices": [
+        {
+          "text": "Safe voice to report errors and ideas early",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Immunity from all job performance reviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating written standard procedures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding difficult workflow discussions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'groupthink' endanger decision-making in a cohesive records committee?",
+      "rationale": "Excessive desire for harmony suppresses dissenting views and critical testing of risks, leading teams to overlook obvious implementation flaws.",
+      "choices": [
+        {
+          "text": "Healthy debate slows every meeting down",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Harmony pressure suppresses critical dissent",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "External audits catch hidden blind spots",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diverse opinions improve risk detection",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Thomas-Kilmann conflict model, which style seeks a win-win solution satisfying both parties' core concerns?",
+      "rationale": "Collaborating (high assertiveness, high cooperativeness) integrates insights from both sides rather than forcing a win-lose compromise or avoidance.",
+      "choices": [
+        {
+          "text": "Competing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accommodating",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Collaborating",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Avoiding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does interest-based negotiation differ from positional bargaining between Records and IT units?",
+      "rationale": "Interest-based negotiation explores underlying needs (e.g., fast triage vs clean data) to craft mutual solutions rather than digging into rigid demands.",
+      "choices": [
+        {
+          "text": "Refuses every concession until walkout",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relies on seniority rank to force terms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hides operational constraints from peers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focuses on shared needs over rigid demands",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What characterizes 'social loafing' in student or workplace project teams?",
+      "rationale": "Individuals sometimes exert less effort when working collectively than alone if individual accountability and task visibility are unclear.",
+      "choices": [
+        {
+          "text": "Reduced individual effort when accountability blurs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Working overtime to help struggling peers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rotating meeting chair duties every week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing credit equally after joint success",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which leadership style works best during an acute EHR server outage requiring rapid coordinated recovery?",
+      "rationale": "Directive/authoritative crisis leadership gives clear, decisive task assignments and calm coordination until normal consultative operations resume.",
+      "choices": [
+        {
+          "text": "Open-ended consensus voting over hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear directive coordination during crisis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Detailed micromanagement of routine days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hands-off laissez-faire absence on shift",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does emotional intelligence (EQ) strengthen a Health Information Unit supervisor?",
+      "rationale": "Self-awareness, emotional regulation, empathy, and social skill help leaders de-escalate clinic friction and motivate diverse teams under pressure.",
+      "choices": [
+        {
+          "text": "Replaces technical ICD-10 coding knowledge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees zero staff turnover yearly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Builds empathy, calm, and team rapport",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates the need for written appraisals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do effective multidisciplinary hospital teams establish a clear team charter at kickoff?",
+      "rationale": "Agreeing upfront on shared goals, roles, decision rules, communication channels, and conflict norms prevents misunderstandings later.",
+      "choices": [
+        {
+          "text": "Limits input solely to senior doctors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces statutory hospital bylaws",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates regular progress check-ins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clarifies roles, goals, and decision norms",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-428": [
+    {
+      "text": "Why does the Allied Health Professions Council require annual Continuing Professional Development (CPD) credits?",
+      "rationale": "Ongoing CPD keeps practitioners current with evolving coding classifications, digital health tools, and legal standards to protect patient care quality.",
+      "choices": [
+        {
+          "text": "Exempts staff from hospital supervision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees automatic salary promotions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces initial university degree exams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeps skills and ethics current for renewal",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes a reflective professional portfolio from a standard two-page CV?",
+      "rationale": "A CV summarizes roles and credentials concisely, whereas a portfolio curates verified work artifacts, CPD logs, and reflective growth evidence.",
+      "choices": [
+        {
+          "text": "Curates evidence artifacts and reflections",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Omits all previous clinical attachments",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lists only phone numbers and birth dates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces official academic transcripts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a recent HIM graduate tailor a CV when applying for a hospital Data Analyst role?",
+      "rationale": "Highlight measurable analytics achievements—such as DHIMS2 validation, SQL/Excel/Power BI dashboards, and accuracy gains—matching the job's key criteria.",
+      "choices": [
+        {
+          "text": "Include unverified claims to stand out",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Highlight measurable data and tool results",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "List unrelated primary school hobbies first",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Send an identical generic CV everywhere",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which action exemplifies ethical whistleblowing when a records officer discovers deliberate NHIS claims fraud?",
+      "rationale": "Document objective facts carefully and report through authorized internal compliance/audit channels—or statutory regulators if leadership blocks redress.",
+      "choices": [
+        {
+          "text": "Ignore fraud to stay friendly with peers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post internal claim sheets on social media",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Report documented facts via proper channels",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Demand a personal cut to remain silent",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which daily habit best protects Health Information staff from occupational burnout?",
+      "rationale": "Setting realistic workload boundaries, taking scheduled screen breaks, delegating appropriately, and maintaining peer support sustain long-term resilience.",
+      "choices": [
+        {
+          "text": "Checking work messages throughout sleep",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping lunch and rest days every week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Taking on every task without delegating",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear boundaries, breaks, and peer support",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does mentorship differ from formal line-management supervision?",
+      "rationale": "Mentors offer confidential, long-term career guidance and wisdom outside direct line authority, whereas supervisors evaluate daily job performance.",
+      "choices": [
+        {
+          "text": "Long-term career guidance vs daily oversight",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Salary payroll approval vs leave signing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audit sign-off vs equipment procurement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disciplinary warnings vs shift scheduling",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is maintaining membership in a national professional association (such as Ghana's HIM association) valuable?",
+      "rationale": "Professional bodies provide CPD workshops, peer networks, ethical standards, and collective policy advocacy advancing the profession.",
+      "choices": [
+        {
+          "text": "Waives statutory AHPC license fees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Offers CPD, networking, and policy voice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces annual hospital appraisals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees private clinic ownership",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In professional communication, why is active listening critical when clinicians complain about EHR templates?",
+      "rationale": "Paraphrasing concerns and probing root workflow bottlenecks builds trust and uncovers actionable fixes rather than defensive pushback.",
+      "choices": [
+        {
+          "text": "Ends meetings quickly without taking notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proves IT staff never make design errors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uncovers real workflow needs and builds trust",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shifts blame onto outpatient receptionists",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a Personal Development Plan (PDP) help a graduate structure over the next 12–24 months?",
+      "rationale": "A PDP pairs specific target competencies (e.g., SQL, ICD-11, DHIMS2 analytics) with concrete learning actions, resources, and review milestones.",
+      "choices": [
+        {
+          "text": "Lists wished-for salaries without skill plans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracks daily outpatient clinic attendance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces formal employer onboarding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Links target skills to timed action steps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which principle defines fiduciary accountability for a Health Information professional?",
+      "rationale": "Practitioners act as trusted stewards of sensitive patient records and public health data—placing patient privacy and data integrity above personal gain.",
+      "choices": [
+        {
+          "text": "Stewards data integrity and patient trust",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Monetizes patient lists for marketing firms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Favors speed over accuracy on reports",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shares login access to help busy friends",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
