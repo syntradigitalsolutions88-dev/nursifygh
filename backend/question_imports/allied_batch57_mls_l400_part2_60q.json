@@ -1,0 +1,1574 @@
+{
+  "MLS-418": [
+    {
+      "text": "An outpatient CBC prints an automated platelet count of 14 x 10^9/L on a newly diagnosed patient without prior history. Mandatory bench verification before release?",
+      "rationale": "Inspect the tube for clots, examine the stained blood film feathered edge for EDTA platelet clumping or satellitism, and notify the clinician urgently once true thrombocytopenia is confirmed.",
+      "choices": [
+        {
+          "text": "Check tube for clots & smear for clumping",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Average result with yesterday's normal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dilute sample 1:5 and multiply result",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Release automated value without review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On blood-bank bench duty, an elderly patient's red cells type as Group A while reverse serum typing agglutinates A1, B, and O screening cells at room temperature. Next step?",
+      "rationale": "Potent cold autoagglutinins cause panagglutination at room temperature; washing patient RBCs with warm 37 C saline and performing pre-warmed reverse grouping resolves the discrepancy.",
+      "choices": [
+        {
+          "text": "Issue uncrossmatched Group A+ packed cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wash RBCs at 37 C & pre-warm reverse type",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Report patient immediately as Group AB+",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore reverse typing and trust forward",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An automated analyzer flags a false hemoglobin of 18.8 g/dL alongside a WBC count of 165 x 10^9/L in acute leukemia. How do you obtain the true hemoglobin?",
+      "rationale": "Extreme leukocytosis causes lipemia-like optical turbidity in the cyanmethemoglobin/SLS channel; centrifuging the lysate or performing saline plasma replacement removes WBC turbidity.",
+      "choices": [
+        {
+          "text": "Run whole blood on glucometer strip",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Report 18.8 g/dL with high-WBC flag",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Saline replacement or spun-lysate Hb",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Multiply automated Hb by 0.50 factor",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient treated 10 days ago for severe Plasmodium falciparum malaria returns for follow-up; HRP2 rapid test is positive while thick and thin films show zero parasites. Interpretation?",
+      "rationale": "Histidine-rich protein 2 (HRP2) antigen persists in circulation for 2–4 weeks after successful parasite clearance; microscopy confirms parasite eradication and avoids unnecessary retreatment.",
+      "choices": [
+        {
+          "text": "False-negative microscopy thick smear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute Plasmodium ovale reinfection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Active hyperparasitemic treatment fail",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Persistent HRP2 antigen post-clearance",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A midstream urine culture grows three different colony morphologies at >10^5 CFU/mL alongside abundant squamous epithelial cells on Gram stain. Appropriate report?",
+      "rationale": "Presence of >=3 organisms plus squamous epithelial cells indicates perineal/vaginal flora contamination rather than true UTI; report mixed contamination and request a clean midstream catch.",
+      "choices": [
+        {
+          "text": "Report mixed contamination & redraw",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Report dominant E. coli UTI pathogen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Incubate plate five more days at 25 C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perform full AST on all three isolates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A CLL patient with WBC 220 x 10^9/L has serum potassium 6.4 mmol/L, normal ECG, normal creatinine, and clear non-hemolyzed serum. Best bench action?",
+      "rationale": "Fragile leukemic lymphocytes lyse during clot retraction and centrifugation (pseudohyperkalemia); redraw into a lithium-heparin tube and measure whole-blood or gently separated plasma potassium.",
+      "choices": [
+        {
+          "text": "Dilute clotted serum 1:4 with saline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measure whole-blood heparin potassium",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Administer urgent IV calcium gluconate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Report critical hyperkalemia blindly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A blood-culture bottle flags positive at 14 hours and Gram stain shows Gram-positive cocci in clusters. Which rapid bench workflow accelerates targeted therapy?",
+      "rationale": "Phone the preliminary Gram-stain result immediately, then perform rapid direct tube coagulase, PBP2a latex, or molecular mecA testing alongside standardized subculture.",
+      "choices": [
+        {
+          "text": "Report Staphylococcus aureus immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait 48 hours until disk zones finish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Call Gram stain & run direct coagulase/mecA",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Discard bottle after Gram smear dries",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During clinical attachment, a delta check flags a patient's serum creatinine jumping from 78 umol/L yesterday to 510 umol/L today while urea stayed 4.6 mmol/L. First check?",
+      "rationale": "An isolated acute creatinine spike without accompanying urea rise strongly suggests wrong-blood-in-tube mislabeling; verify patient identity, blood group, and redraw if discrepant.",
+      "choices": [
+        {
+          "text": "Release result as acute renal failure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Average today's and yesterday's values",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recalibrate Jaffe reagent blank only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Investigate wrong-blood-in-tube ID error",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which reception workflow redesign cuts emergency turnaround time (TAT) most effectively in a busy Ghanaian teaching hospital central laboratory?",
+      "rationale": "Implementing electronic LIS barcode ordering at phlebotomy paired with color-coded STAT specimen triage lanes eliminates manual transcription delays.",
+      "choices": [
+        {
+          "text": "LIS barcoding & dedicated STAT triage",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Routing STAT samples via routine mail",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Handwriting all requests in three books",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Batching STAT tubes every three hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Synthesizing across benches: a patient has pancytopenia, MCV 118 fL, hypersegmented neutrophils, LDH 1,450 U/L, and indirect bilirubin 48 umol/L. Unifying diagnosis?",
+      "rationale": "Severe Vitamin B12 or folate deficiency causes megaloblastic arrest and ineffective intramedullary hemolysis, explaining pancytopenia alongside marked LDH and indirect bilirubin elevation.",
+      "choices": [
+        {
+          "text": "Hereditary spherocytosis splenic flare",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe megaloblastic B12/folate anemia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acute warm autoimmune hemolytic crisis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iron-deficiency anemia with blood loss",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-421": [
+    {
+      "text": "How do dual-fusion versus break-apart Fluorescence In Situ Hybridization (FISH) probes detect balanced chromosomal translocations in interphase nuclei?",
+      "rationale": "Break-apart probes flank a breakpoint gene (e.g., ALK or MLL) and separate red/green signals upon rearrangement, whereas dual-fusion probes bring distinct chromosome signals together (yellow fusion).",
+      "choices": [
+        {
+          "text": "Separates chromosomes on agarose gel slabs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Separates or fuses fluorescent locus signals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sequences single nucleotides by terminator",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Amplifies target DNA via 35 thermal cycles",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What chemical modification enables dideoxynucleotide triphosphates (ddNTPs) to terminate DNA strand elongation in Sanger capillary sequencing?",
+      "rationale": "ddNTPs lack a 3'-hydroxyl (-OH) group on the ribose ring, preventing DNA polymerase from forming the next phosphodiester bond once incorporated.",
+      "choices": [
+        {
+          "text": "Methylation of cytosine pyrimidine ring",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Presence of extra 5'-triphosphate tail",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absence of 3'-hydroxyl (-OH) group",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Substitution of uracil for thymine base",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does somatic oncology Next-Generation Sequencing (NGS) require much higher read depth (e.g., 500x–1,000x) than germline Mendelian sequencing (30x)?",
+      "rationale": "Tumor biopsies contain heterogeneous subclones admixed with normal stromal cells; deep read coverage reliably detects low variant allele frequencies (VAF 2–5%).",
+      "choices": [
+        {
+          "text": "Eliminates need for DNA extraction kits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces bioinformatics variant calling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts single-stranded RNA into lipids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Detects low-frequency tumor subclones",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must blood for circulating tumor DNA (ctDNA) liquid biopsy be drawn into specialized cell-stabilizing tubes (e.g., Streck BCT) rather than standard EDTA if transit exceeds 6 hours?",
+      "rationale": "Standard EDTA tubes allow leukocyte lysis over time, releasing large amounts of wild-type genomic DNA that dilutes rare fragmented ctDNA below detection limits.",
+      "choices": [
+        {
+          "text": "Prevents leukocyte lysis diluting ctDNA",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Converts circulating RNA into stable cDNA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chelates magnesium to activate Taq enzyme",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Amplifies tumor DNA inside whole blood",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which predictive molecular biomarker in non-small-cell lung cancer (NSCLC) guides first-line targeted therapy with osimertinib or erlotinib?",
+      "rationale": "Activating epidermal growth factor receptor (EGFR) exon 19 deletions or exon 21 L858R point mutations confer sensitivity to oral EGFR tyrosine kinase inhibitors.",
+      "choices": [
+        {
+          "text": "Factor V Leiden R506Q coagulation variant",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "EGFR exon 19 deletion or L858R mutation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "HFE C282Y hereditary hemochromatosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Philadelphia BCR-ABL1 p210 fusion gene",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is pharmacogenomic genotyping of TPMT and NUDT15 performed prior to initiating azathioprine or 6-mercaptopurine therapy?",
+      "rationale": "Loss-of-function variants in TPMT or NUDT15 impair thiopurine inactivation, causing toxic accumulation of active thioguanine nucleotides and severe myelosuppression.",
+      "choices": [
+        {
+          "text": "Predicts warfarin vitamin K dietary intake",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnoses hereditary alpha-thalassemia trait",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents severe thiopurine myelosuppression",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Screens newborn phenylketonuria enzyme loss",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do CYP2C19 loss-of-function alleles (*2 or *3) affect patients prescribed clopidogrel following coronary stent placement?",
+      "rationale": "Clopidogrel is an inactive prodrug requiring hepatic CYP2C19 bioactivation; poor metabolizers generate insufficient active metabolite, risking stent thrombosis.",
+      "choices": [
+        {
+          "text": "Accelerates renal clearance within ten minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Causes life-threatening clopidogrel toxicity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triggers acute hemolytic anemia in G6PD",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Impairs prodrug activation & platelet block",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is high-resolution allelic HLA typing (HLA-A, -B, -C, -DRB1, -DQB1) mandatory before allogeneic hematopoietic stem cell transplantation?",
+      "rationale": "Matching donor and recipient HLA alleles at high resolution minimizes life-threatening Graft-versus-Host Disease (GvHD) and donor graft rejection.",
+      "choices": [
+        {
+          "text": "Minimizes GvHD and stem-cell graft rejection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Determines post-transplant antibiotic dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces bone marrow engraftment chimerism",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents ABO delayed hemolytic reaction only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Interpret the standard ISCN human cytogenetic karyotype notation: 47,XY,+21.",
+      "rationale": "The specimen has 47 total chromosomes, XY sex chromosomes, and an extra copy of chromosome 21—diagnostic of male Trisomy 21 (Down syndrome).",
+      "choices": [
+        {
+          "text": "Balanced translocation between 9 and 22",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Male karyotype with Trisomy 21 (+21)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Female karyotype with Turner monosomy X",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Male karyotype with Klinefelter 47,XXY",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does achieving a Major Molecular Response (MMR, <=0.1% BCR-ABL1 on the International Scale) on quantitative RT-qPCR indicate in Chronic Myeloid Leukemia?",
+      "rationale": "A >=3-log reduction in BCR-ABL1 mRNA transcripts from standardized baseline confirms deep cytogenetic/molecular remission and favorable long-term survival.",
+      "choices": [
+        {
+          "text": "Resistance to all tyrosine kinase drugs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Imminent blast crisis treatment failure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deep >=3-log reduction in leukemic clone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Complete loss of normal myeloid marrow",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-422": [
+    {
+      "text": "How does MALDI-TOF Mass Spectrometry identify clinical bacterial and yeast isolates within minutes of colony growth?",
+      "rationale": "Laser ionization generates a unique time-of-flight mass-to-charge (m/z) spectrum of abundant ribosomal proteins matched against validated reference spectra.",
+      "choices": [
+        {
+          "text": "Measures antibiotic disk zone diameters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Detects bacterial endotoxin by limulus gel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Matches ribosomal protein m/z spectra",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sequences entire bacterial 16S genomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does pairing the Modified Carbapenem Inactivation Method (mCIM) with EDTA (eCIM) classify carbapenemase-producing Enterobacterales?",
+      "rationale": "mCIM detects any carbapenemase hydrolyzing meropenem, while addition of zinc-chelating EDTA (eCIM) selectively inhibits metallo-beta-lactamases (NDM, VIM, IMP) versus serine enzymes (KPC, OXA-48).",
+      "choices": [
+        {
+          "text": "Detects inducible clindamycin erm genes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identifies vancomycin-resistant Enterococci",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirms ESBL clavulanate zone expansion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Separates metallo- vs serine carbapenemases",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must colistin (polymyxin E) susceptibility in multidrug-resistant Acinetobacter or Klebsiella be tested by broth microdilution rather than Kirby-Bauer disk diffusion?",
+      "rationale": "Colistin is a large cationic polypeptide that diffuses poorly and unpredictably through agar, causing false-susceptible disk zone diameters.",
+      "choices": [
+        {
+          "text": "Poor agar diffusion invalidates disk zones",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mueller-Hinton agar chelates colistin rings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Colistin vaporizes rapidly at 35 degrees C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disks degrade within two hours of storage",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under CLSI M39 guidelines, why does a hospital cumulative antibiogram include only the FIRST isolate per patient per species per analysis period?",
+      "rationale": "Including repeated cultures from long-stay ICU patients over-represents hospital-acquired resistant strains and skews empiric antibiotic guidance.",
+      "choices": [
+        {
+          "text": "Eliminates need for quality control strains",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents repeat-isolate resistance bias",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excludes all outpatient urine pathogens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces software memory usage in WHONET",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which non-culture serum fungal biomarkers aid early diagnosis of invasive aspergillosis and invasive candidiasis in immunocompromised patients?",
+      "rationale": "Aspergillus cell-wall galactomannan antigen and pan-fungal (1->3)-beta-D-glucan (absent in Mucorales/Cryptococcus) detect invasive mold/yeast infection early.",
+      "choices": [
+        {
+          "text": "Weil-Felix Proteus OX19 agglutination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paul-Bunnell heterophile horse red cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Galactomannan & (1->3)-beta-D-glucan",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Antistreptolysin O & anti-DNase B titers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which resistance targets does the Xpert MTB/XDR molecular assay detect rapidly from sputum in rifampicin-resistant tuberculosis patients?",
+      "rationale": "Automated multiplex melt-curve PCR detects mutations conferring resistance to isoniazid, fluoroquinolones, ethionamide, and second-line injectable drugs within 90 minutes.",
+      "choices": [
+        {
+          "text": "Penicillin, vancomycin & linezolid genes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tenofovir, lamivudine & dolutegravir",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chloroquine, artemisinin & lumefantrine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isoniazid, fluoroquinolones & second-line",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Whole-Genome Sequencing (WGS) core-genome SNP analysis prove clonal nosocomial transmission during a neonatal ICU Klebsiella outbreak?",
+      "rationale": "Isolates differing by only a few core-genome single-nucleotide polymorphisms (e.g., <10–15 SNPs) share a recent common transmission source rather than unrelated community strains.",
+      "choices": [
+        {
+          "text": "Minimal core-genome SNP differences",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Matching Gram-negative rod morphology",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Same patient admission ward date alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identical lactose fermentation on MacConkey",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do clinical guidelines recommend a two-step Clostridioides difficile algorithm (GDH antigen + Toxin A/B EIA, reflexing discordant results to NAAT)?",
+      "rationale": "Combining high-sensitivity GDH screening with specific free-toxin detection distinguishes active toxin-mediated colitis from asymptomatic toxigenic colonization.",
+      "choices": [
+        {
+          "text": "Measures serum vancomycin trough levels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Separates active toxin disease vs carriage",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cultures anaerobic spores within 4 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Detects rotavirus & norovirus coinfection",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does selective 'cascade reporting' on microbiology AST reports support hospital antimicrobial stewardship?",
+      "rationale": "The laboratory suppresses susceptibility results for broad-spectrum reserve agents (e.g., meropenem, colistin) when the isolate tests susceptible to narrow-spectrum first-line drugs.",
+      "choices": [
+        {
+          "text": "Reports every antibiotic alphabetically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delays culture reports by seventy-two hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hides broad-spectrum drugs if narrow works",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bans all third-generation cephalosporins",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary infection-prevention role of quantitative microbiological water testing in hospital hemodialysis units?",
+      "rationale": "Monitoring treated dialysis water and dialysate for total viable bacterial counts (<100 CFU/mL) and bacterial endotoxins (<0.25 EU/mL) prevents pyrogenic reactions.",
+      "choices": [
+        {
+          "text": "Measures patient serum creatinine clearance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calibrates automated blood gas electrodes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sterilizes reusable surgical scalpels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents endotoxin pyrogenic reactions",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-423": [
+    {
+      "text": "When performing an antibody identification panel on patient serum, why should antigens be 'ruled out' primarily using reagent red cells with HOMOZYGOUS expression?",
+      "rationale": "Weak dosage-dependent IgG antibodies (especially anti-Jka, anti-Jkb, anti-Fya, anti-M) may fail to react with heterozygous cells, causing false exclusion if heterozygous cells are used.",
+      "choices": [
+        {
+          "text": "Confirms ABO forward grouping validity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for anti-human globulin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speeds room-temperature saline reading",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents missing weak dosage antibodies",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What statistical criterion ('Rule of Three') confirms a single alloantibody specificity on an antibody identification panel at p <= 0.05?",
+      "rationale": "Patient serum must react positively with at least three reagent cells carrying the target antigen and negatively with at least three reagent cells lacking that antigen.",
+      "choices": [
+        {
+          "text": "3 antigen-positive & 3 antigen-negative",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "All 11 panel cells reactive at 37 C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1 positive cell & 10 negative cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2 positive cells at immediate spin only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A postpartum RhD-negative mother delivering an RhD-positive baby has 0.6% fetal red cells on Kleihauer-Betke stain (estimated maternal blood volume 5,000 mL). How many 300 ug RhIG vials are needed?",
+      "rationale": "Fetal bleed = 0.006 x 5,000 mL = 30 mL whole blood; 30 / 30 mL = 1.0 vial, plus 1 safety margin vial = 2 standard 300 ug RhIG vials.",
+      "choices": [
+        {
+          "text": "0 vials needed below 50 mL bleed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2 vials of 300 ug Rh immune globulin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1 vial of 300 ug Rh immune globulin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4 vials of 300 ug Rh immune globulin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does warm auto-adsorption enable safe pre-transfusion compatibility testing in a patient with a panreactive warm IgG autoantibody?",
+      "rationale": "Incubating patient serum with enzyme/ZZAP-treated autologous red cells removes the warm autoantibody, leaving underlying clinically significant alloantibodies free for detection.",
+      "choices": [
+        {
+          "text": "Converts IgG autoantibodies into IgM",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroys all Kell and Kidd donor antigens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes autoantibody to unmask allo-Ab",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces crossmatching with ABO type",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which patients require gamma- or X-ray-irradiated (25 Gy) cellular blood components to prevent fatal Transfusion-Associated Graft-versus-Host Disease (TA-GVHD)?",
+      "rationale": "Severely immunocompromised recipients (HSCT, Hodgkin lymphoma, purine analogs) and recipients of HLA-matched or blood-relative directed donations require T-cell inactivation.",
+      "choices": [
+        {
+          "text": "Patients with mild allergic urticaria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All routine adult iron-deficiency cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Emergency trauma Group O-neg recipients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immunocompromised & HLA/relative units",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do Massive Transfusion Protocols (MTP) transfuse packed RBCs, plasma, and platelets in a balanced 1:1:1 ratio during hemorrhagic shock?",
+      "rationale": "Replacing red cells, clotting factors, and platelets proportionally prevents dilutional coagulopathy, thrombocytopenia, and the lethal hypothermia-acidosis-coagulopathy triad.",
+      "choices": [
+        {
+          "text": "Prevents dilutional trauma coagulopathy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for blood-bank crossmatch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lowers serum potassium below 3.0 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces surgical hemostasis completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which acute metabolic complication arises during rapid massive transfusion of citrate-anticoagulated blood products, especially in liver failure?",
+      "rationale": "Citrate chelates ionized calcium (Ca2+) faster than the liver can metabolize citrate to bicarbonate, causing symptomatic hypocalcemia, paresthesias, and cardiac arrhythmias.",
+      "choices": [
+        {
+          "text": "Acute respiratory alkalosis from CO2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Citrate-induced ionized hypocalcemia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Severe hypermagnesemia & bradycardia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Profound hypoglycemia & insulin surge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do Pathogen Reduction Technologies (amotosalen or riboflavin + UV light) reduce transfusion-transmitted infections in platelets and plasma?",
+      "rationale": "Photoactive psoralen/riboflavin intercalates into nucleic acids and cross-links DNA/RNA upon UV illumination, inactivating viruses, bacteria, protozoa, and donor leukocytes without harming anucleate platelets.",
+      "choices": [
+        {
+          "text": "Heats plasma bags to 65 C for one hour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adds broad-spectrum gentamicin to bags",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-links pathogen & WBC nucleic acids",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Filters all viruses via 0.22 um pores",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary system-level objective of a national Hemovigilance program?",
+      "rationale": "Continuous standardized surveillance from donor vein to recipient vein tracks adverse transfusion reactions and near-misses to implement corrective safety policies.",
+      "choices": [
+        {
+          "text": "Replaces pre-transfusion compatibility testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Punishes individual nurses for minor fevers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Determines commercial blood bank pricing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracks donor-to-recipient events to improve safety",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a patient has a high-titer cold agglutinin (anti-I) interfering at room temperature, how should pre-transfusion compatibility testing be performed?",
+      "rationale": "Keep patient blood at 37 C during separation, wash cells with warm 37 C saline, and perform pre-warmed 37 C IAT crossmatching without room-temperature reading.",
+      "choices": [
+        {
+          "text": "Pre-warmed 37 C saline & IAT crossmatch",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Use unwashed plasma at room temperature",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Administer cold-stored units without warmer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Incubate crossmatch at 4 C for 60 minutes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-424": [
+    {
+      "text": "Which statutory Act in Ghana establishes the Allied Health Professions Council (AHPC) to regulate the training, licensure, and practice of Medical Laboratory Scientists?",
+      "rationale": "Part One of the Health Professions Regulatory Bodies Act, 2013 (Act 857) mandates AHPC to set educational standards, conduct licensure exams, register practitioners, and enforce discipline.",
+      "choices": [
+        {
+          "text": "Health Professions Regulatory Bodies Act 857",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Public Health Act, 2012 (Act 851) only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mental Health Act, 2012 (Act 846) only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Traditional Medicine Practice Act 575",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What sequential statutory pathway must a BSc Medical Laboratory Science graduate in Ghana complete before practicing independently?",
+      "rationale": "Complete the mandatory one-year AHPC-supervised clinical internship, pass the AHPC Licensure Examination, and obtain permanent registration and annual retention PIN.",
+      "choices": [
+        {
+          "text": "Immediate independent practice upon thesis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1-year internship, AHPC exam & registration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "One-week hospital orientation without exam",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pharmacy Council registration certificate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does the Allied Health Professions Council (AHPC) require documented Continuing Professional Development (CPD) credits for annual license renewal?",
+      "rationale": "Mandatory CPD ensures practicing Medical Laboratory Scientists update their diagnostic skills, biosafety practices, and quality standards to protect patient safety.",
+      "choices": [
+        {
+          "text": "Replaces undergraduate university degrees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exempts laboratories from ISO 15189 audits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maintains current competence & patient safety",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Generates revenue solely for hospital wards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statutory agency under Act 829 inspects and licenses private and public diagnostic medical laboratories in Ghana for facility and staffing compliance?",
+      "rationale": "The Health Facilities Regulatory Agency (HeFRA) regulates, inspects, and licenses health facilities including standalone and hospital medical laboratories.",
+      "choices": [
+        {
+          "text": "Ghana Standards Authority (GSA) solely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food and Drugs Authority (FDA) solely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National Health Insurance Authority (NHIA)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Health Facilities Regulatory Agency (HeFRA)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Data Protection Act, 2012 (Act 843) and professional ethics, when may a laboratory scientist disclose a patient's confidential HIV or genetic result?",
+      "rationale": "Confidential laboratory data may only be disclosed to the patient, authorized treating clinicians, or under explicit statutory/public-health reporting or valid court order.",
+      "choices": [
+        {
+          "text": "Authorized care team, statute or court order",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Employer HR manager requesting via phone call",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Any family relative asking at reception desk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Student classmates for social media discussion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Falsifying daily internal quality control (IQC) records or fabricating unperformed patient test results constitutes:",
+      "rationale": "Data falsification is a grave ethical and legal breach that endangers patient lives, constituting professional misconduct subject to AHPC suspension/erasure and civil/criminal liability.",
+      "choices": [
+        {
+          "text": "Standard practice when analyzers break down",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gross misconduct risking license & liability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Minor clerical warning without consequence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acceptable shortcut during reagent shortages",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does consent for routine diagnostic venipuncture differ ethically from consent for HIV or predictive genetic testing?",
+      "rationale": "Routine phlebotomy relies on informed verbal/implied consent after explaining the procedure, whereas HIV and genetic tests require explicit pre-test counseling and documented consent.",
+      "choices": [
+        {
+          "text": "No explanation is needed before drawing blood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Genetic testing requires zero patient consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HIV/genetic tests require explicit counseling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Written notarized deed needed for every CBC",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During pre-transplant HLA typing of a family, incidental laboratory data reveals non-paternity unrelated to donor suitability. Ethically sound communication?",
+      "rationale": "Report only medically relevant HLA compatibility findings to the transplant team and avoid unsolicited disclosure of non-paternity unless clinically essential and handled via genetic counseling.",
+      "choices": [
+        {
+          "text": "Post pedigree findings on hospital noticeboard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alter HLA typing results to hide discrepancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Announce non-paternity publicly to all relatives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Report only relevant HLA compatibility data",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A private laboratory director offers referring clinicians a 20% cash commission for every patient sent for expensive hormonal panels. Ethical evaluation?",
+      "rationale": "Fee-splitting and kickback inducements corrupt clinical judgment, encourage unnecessary testing, and violate AHPC professional ethics and anti-corruption standards.",
+      "choices": [
+        {
+          "text": "Unethical kickback corrupting clinical care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Required practice under NHIS accreditation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Permissible if patient pays full cash price",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Legitimate marketing bonus in healthcare",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When drafting a business feasibility plan for a private diagnostic laboratory in Ghana, which operational cost is most critical to budget realistically alongside equipment purchase?",
+      "rationale": "Ongoing reagent cold-chain supply, preventive service contracts, daily IQC/EQA subscriptions, UPS/generator power backup, and licensed staff salaries sustain diagnostic reliability.",
+      "choices": [
+        {
+          "text": "Uncalibrated second-hand kits without QC",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reagents, service contracts, IQC/EQA & power",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "One-time purchase of glass slides and cotton",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only exterior building paint and reception TV",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-425": [
+    {
+      "text": "In your MLS dissertation, serum triglyceride values are heavily right-skewed across diabetic and control groups. Which hypothesis test compares group medians appropriately?",
+      "rationale": "The non-parametric Mann-Whitney U (Wilcoxon rank-sum) test compares distributions/medians of two independent skewed groups without assuming Gaussian normality.",
+      "choices": [
+        {
+          "text": "One-way parametric ANOVA F-test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pearson linear product-moment r",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mann-Whitney U non-parametric test",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unpaired Student's parametric t-test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "You evaluate a new malaria rapid diagnostic test against thick-film microscopy on the SAME 250 febrile patients. Which statistical test evaluates paired discordant results?",
+      "rationale": "McNemar's test analyzes the discordant off-diagonal cells (b vs c) of a paired 2x2 table where both tests are performed on the same subjects.",
+      "choices": [
+        {
+          "text": "Unpaired Pearson chi-square test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kruskal-Wallis three-group rank test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Independent two-sample Student t-test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "McNemar's paired chi-square test",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Two microscopists independently grade 150 cervical Pap smears or malaria films. Which statistic quantifies inter-observer agreement beyond chance alone?",
+      "rationale": "Cohen's kappa (kappa) adjusts observed agreement for expected random agreement, where kappa >0.80 indicates almost perfect concordance.",
+      "choices": [
+        {
+          "text": "Cohen's kappa agreement statistic",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Odds ratio confidence interval",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Youden's J diagnostic cut-off index",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coefficient of variation (CV%)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are Passing-Bablok or Deming regression preferred over ordinary least-squares (OLS) regression when comparing a new chemistry analyzer against a reference method?",
+      "rationale": "OLS assumes zero random error in the reference X method, whereas Deming and Passing-Bablok regressions account for analytical imprecision in both X and Y methods.",
+      "choices": [
+        {
+          "text": "Requires no paired patient specimens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accounts for error in both X and Y methods",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forces slope strictly equal to 1.00",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Works only on categorical binary data",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A study of 12,000 patients finds a mean hemoglobin difference of 0.12 g/dL between two analyzer lots with p = 0.002. How should you interpret this in your Discussion?",
+      "rationale": "Large sample sizes detect tiny differences as statistically significant (p < 0.05), but a 0.12 g/dL shift falls well within total allowable error and lacks clinical significance.",
+      "choices": [
+        {
+          "text": "Invalidates all p-values below 0.05",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires immediate national blood recall",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Statistically significant but clinically trivial",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proves catastrophic reagent lot failure",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In biomedical hypothesis testing, what do Type I error (alpha) and Type II error (beta) represent?",
+      "rationale": "Type I error (alpha, typically 0.05) rejects a true null hypothesis (false positive), whereas Type II error (beta, typically <=0.20) fails to reject a false null hypothesis (false negative).",
+      "choices": [
+        {
+          "text": "Type I: false negative; Type II: false positive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type I equals 1 minus statistical power",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both measure laboratory pipetting bias",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type I: false positive; Type II: false negative",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does multivariable logistic regression strengthen an observational study linking Hepatitis B infection to hepatocellular carcinoma?",
+      "rationale": "Adjusting simultaneously for age, sex, alcohol intake, and aflatoxin exposure controls confounding variables to estimate the independent adjusted odds ratio.",
+      "choices": [
+        {
+          "text": "Controls confounders for adjusted odds ratio",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates missing data automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proves causation without biological plausibility",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces laboratory HBsAg confirmation tests",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does enrolling only severely ill ICU patients and healthy university students introduce 'spectrum bias' into a biomarker validation study?",
+      "rationale": "Excluding mild or early-stage clinic cases artificially inflates both diagnostic sensitivity and specificity compared to real-world routine screening populations.",
+      "choices": [
+        {
+          "text": "Guarantees external validity across districts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inflates sensitivity/specificity vs real clinic",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates all false-positive control results",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lowers prevalence below zero percent",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an undergraduate dissertation defense, how should you address methodological limitations such as single-hospital sampling or lack of molecular confirmation?",
+      "rationale": "State limitations transparently, explain how they might bound generalizability or classification accuracy, and propose concrete improvements for future multicenter studies.",
+      "choices": [
+        {
+          "text": "Deny all limitations and blame supervisors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fabricate extra multicenter sample numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acknowledge transparently & suggest future fix",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skip the Discussion section during defense",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must every thesis manuscript undergo plagiarism screening and standardized Vancouver/APA reference verification before binding?",
+      "rationale": "Proper citation credits original investigators, prevents intellectual theft, and allows examiners to verify primary diagnostic guidelines and analytical methods.",
+      "choices": [
+        {
+          "text": "Exempts student from oral defense questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases total word count for higher grade",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces IRB ethical clearance certificates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Credits sources & upholds academic integrity",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
