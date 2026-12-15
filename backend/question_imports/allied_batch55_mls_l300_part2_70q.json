@@ -1,0 +1,1836 @@
+{
+  "MLS-321": [
+    {
+      "text": "What physicochemical mechanism enables silica spin columns to purify DNA or RNA during nucleic acid extraction?",
+      "rationale": "Chaotropic guanidinium salts lyse cells, denature nucleases, and disrupt hydration shells so nucleic acids adsorb onto silica in high salt before low-salt elution.",
+      "choices": [
+        {
+          "text": "Chaotropic salt binds DNA to silica",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ethanol dissolves genomic DNA strands",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Magnetic beads digest viral RNA capsids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phenol precipitates proteins onto gel",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which unidirectional laboratory room workflow prevents false-positive PCR carryover from amplified products?",
+      "rationale": "Moving strictly from clean reagent preparation to nucleic acid extraction to amplification/post-PCR analysis prevents aerosolized amplicons from contaminating mastermixes.",
+      "choices": [
+        {
+          "text": "Post-PCR gel room to mastermix hood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clean reagent prep to post-PCR room",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shared pipettes across all PCR zones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Open tubes moved backward for reuse",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Uracil-N-glycosylase (UNG) paired with dUTP eliminate carryover amplicon contamination before PCR thermal cycling?",
+      "rationale": "UNG cleaves uracil bases incorporated into previous PCR products at 50 C before initial 95 C denaturation, while leaving native thymine-containing patient DNA intact.",
+      "choices": [
+        {
+          "text": "Synthesizes cDNA from viral templates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fluoresces when bound to double DNA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Degrades prior dU-amplicon carryover",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stabilizes Taq polymerase at 95 deg C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a dual-labeled TaqMan hydrolysis probe generate real-time fluorescence during primer extension?",
+      "rationale": "Taq DNA polymerase's 5'->3' exonuclease activity cleaves hybridized probe during strand synthesis, separating the 5' reporter fluorophore from the 3' quencher.",
+      "choices": [
+        {
+          "text": "Intercalates randomly into all dsDNA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Denatures primers at annealing stage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quenches signal as amplicons double",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Taq 5'-exonuclease cleaves fluorophore",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which genetic locus and detection chemistry does the GeneXpert MTB/RIF assay use to detect rifampicin resistance?",
+      "rationale": "Nested real-time PCR amplifies the 81-bp rifampicin-resistance-determining region of the rpoB gene using five overlapping molecular beacon probes.",
+      "choices": [
+        {
+          "text": "rpoB gene mutations via molecular beacons",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "16S rRNA Gram-stain fluorescence assay",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mycolic acid HPLC retention peak shift",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "katG promoter sequencing by capillary",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In quantitative real-time PCR (qPCR), what does a low Cycle Threshold (Ct = 16) indicate compared to a high Ct (Ct = 36)?",
+      "rationale": "Because fluorescence crosses the detection threshold in fewer exponential doubling cycles, a lower Ct reflects a much higher initial target copy load.",
+      "choices": [
+        {
+          "text": "Failed internal extraction control run",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Higher starting target nucleic acid load",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Complete PCR primer-dimer inhibition",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lower initial viral copy number present",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is an Internal Amplification Control (IAC) co-extracted and co-amplified inside every clinical diagnostic PCR reaction?",
+      "rationale": "Successful amplification of the exogenous or endogenous internal control verifies extraction recovery and rules out Taq polymerase inhibitors on negative samples.",
+      "choices": [
+        {
+          "text": "Prevents aerosol cross-well evaporation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces positive and negative controls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rules out PCR inhibition & extraction loss",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Quantifies absolute viral genome copies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is post-amplification melt-curve analysis performed when using intercalating SYBR Green dye in real-time PCR?",
+      "rationale": "SYBR Green binds any double-stranded DNA; melting temperature (Tm) profiling distinguishes the sharp peak of the specific amplicon from lower-Tm primer-dimers.",
+      "choices": [
+        {
+          "text": "Converts single-stranded RNA into cDNA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cleaves TaqMan dual-labeled hydrolysis dye",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes genomic DNA prior to reverse step",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Separates specific product vs primer-dimer",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must EDTA plasma for HIV-1 or HCV RNA viral load testing be separated promptly and handled with RNase-free consumables?",
+      "rationale": "Endogenous and environmental ribonucleases (RNases) rapidly degrade single-stranded viral RNA, causing falsely low or undetectable viral load measurements.",
+      "choices": [
+        {
+          "text": "Ubiquitous RNases degrade labile viral RNA",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Room heat converts RNA into double helix",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Platelets amplify proviral DNA in plasma",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HIV reverse transcriptase digests DNA fast",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A diagnostic PCR run produces an amplification curve at Ct 28 in the No-Template Control (NTC) well. Mandatory interpretation?",
+      "rationale": "Amplification in a water-only NTC proves reagent, surface, or carryover amplicon contamination; invalidate the entire batch, decontaminate, and repeat.",
+      "choices": [
+        {
+          "text": "Confirms high sensitivity of Taq enzyme",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Indicates reagent or amplicon contamination",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Validates all patient positives in run",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proves clinical inhibitors were removed",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-322": [
+    {
+      "text": "What is the chemical principle of the Periodic Acid-Schiff (PAS) stain for demonstrating basement membranes, mucins, and fungi?",
+      "rationale": "Periodic acid oxidizes 1,2-glycol groups in carbohydrates into dialdehydes, which then react with colorless Schiff's leucofuchsin reagent to form a bright magenta complex.",
+      "choices": [
+        {
+          "text": "Prussian blue reacts with ferric iron stores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Periodic acid oxidizes glycols to aldehydes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Carbol fuchsin binds mycolic acid cell walls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aniline blue stains collagen fibers green",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does pairing PAS with diastase digestion (PAS-D) differentiate intracellular glycogen from neutral epithelial mucins?",
+      "rationale": "Diastase (alpha-amylase) selectively hydrolyzes glycogen before staining so glycogen disappears, whereas diastase-resistant mucins and fungal walls remain magenta.",
+      "choices": [
+        {
+          "text": "Diastase stains fungal hyphae black silver",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diastase turns collagen bright blue-green",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diastase digests glycogen; mucin stays pink",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Diastase removes calcium from bone matrix",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What color pattern does Masson's trichrome produce on fibrotic liver or renal biopsies?",
+      "rationale": "Weigert's iron hematoxylin stains nuclei black, Biebrich scarlet-acid fuchsin stains cytoplasm and muscle red, and aniline blue (or light green) stains collagen blue/green.",
+      "choices": [
+        {
+          "text": "Black elastin, pink collagen, blue nuclei",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Yellow amyloid, green fibrin, red nuclei",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Red collagen, yellow muscle, purple nuclei",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blue/green collagen, red muscle, black nuclei",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What microscopic appearance defines a positive Ziehl-Neelsen (or Fite-Faraco) acid-fast tissue stain for mycobacteria?",
+      "rationale": "Carbol fuchsin penetrates lipid-rich mycolic acid walls and resists acid-alcohol decolorization, leaving bright red bacilli against a methylene-blue background.",
+      "choices": [
+        {
+          "text": "Red acid-fast bacilli on blue background",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Black spirochetes on golden yellow stroma",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Purple cocci on pink counterstain field",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Apple-green birefringent amyloid deposits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which chemical reaction demonstrates ferric hemosiderin iron (Fe3+) deposits in liver or bone marrow biopsies?",
+      "rationale": "In Perls' Prussian blue reaction, dilute HCl unmasks protein-bound ferric iron so potassium ferrocyanide forms an insoluble deep blue ferric ferrocyanide precipitate.",
+      "choices": [
+        {
+          "text": "Silver nitrate turns melanin pitch black",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Potassium ferrocyanide turns Fe3+ blue",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oil Red O stains neutral lipid orange-red",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Congo red stains amyloid salmon-orange",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must Oil Red O or Sudan Black B fat stains be performed on cryostat frozen sections rather than routine paraffin blocks?",
+      "rationale": "Organic dehydrating alcohols and xylene clearing solvents used in paraffin processing extract neutral triglycerides completely from adipocytes and steatotic hepatocytes.",
+      "choices": [
+        {
+          "text": "Formalin converts cholesterol into calcium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Microtome blades melt neutral fat droplets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Xylene & alcohol dissolve tissue lipids",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Paraffin wax turns triglycerides bright red",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which optical finding confirms amyloid fibrils on Congo red-stained tissue sections?",
+      "rationale": "Beta-pleated amyloid sheets bind Congo red in parallel orientation, producing pathognomonic apple-green birefringence when rotated under cross-polarized light.",
+      "choices": [
+        {
+          "text": "Bright sky-blue fluorescence under UV lamp",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Golden brown formalin acid hematin crystals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intense magenta PAS-diastase resistance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Apple-green birefringence under polarization",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of Heat-Induced Epitope Retrieval (HIER) prior to applying primary antibodies in immunohistochemistry (IHC)?",
+      "rationale": "Controlled heating in citrate or EDTA buffer breaks methylene bridges formed during formalin fixation, exposing masked tertiary antigen epitopes for antibody binding.",
+      "choices": [
+        {
+          "text": "Unmasks formalin-crosslinked antigen sites",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Digests endogenous tissue collagen fibers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fixes fresh frozen sections onto glass slides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bleaches melanin pigment in skin biopsies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are tissue sections incubated in 3% hydrogen peroxide before adding horseradish peroxidase (HRP) conjugates in IHC?",
+      "rationale": "Blocking endogenous pseudoperoxidase in erythrocytes and myeloperoxidase in granulocytes prevents non-specific brown DAB chromogen precipitation.",
+      "choices": [
+        {
+          "text": "Activates primary mouse monoclonal binding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents false-positive DAB brown staining",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Enhances hematoxylin nuclear blue contrast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dissolves paraffin wax from tissue ribbons",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cytomorphologic criteria characterize High-Grade Squamous Intraepithelial Lesion (HSIL) on cervical Pap screening?",
+      "rationale": "Parabasal-sized dysplastic squamous cells showing markedly increased nuclear-to-cytoplasmic ratio, coarse hyperchromatic chromatin, and irregular nuclear contours.",
+      "choices": [
+        {
+          "text": "Uniform small round endometrial cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abundant orangeophilic benign squames",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Markedly high N:C ratio & hyperchromasia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Large perinuclear halo with mild atypia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-323": [
+    {
+      "text": "Which blood-culture sampling practice maximizes true pathogen recovery while helping exclude skin commensal contamination?",
+      "rationale": "Collecting two separate aerobic/anaerobic venipuncture sets (20 mL per adult set) from distinct peripheral sites prior to antibiotics improves sensitivity and specificity.",
+      "choices": [
+        {
+          "text": "One aerobic bottle collected after antibiotics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pooled EDTA whole blood poured into nutrient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Two aerobic/anaerobic sets from separate sites",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Single 1 mL syringe draw through existing IV",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do automated continuous-monitoring blood culture cabinets detect microbial growth before macroscopic broth turbidity appears?",
+      "rationale": "Colorimetric or fluorescent sensors at the bottle base monitor rising CO2 generated by bacterial metabolism every 10 minutes.",
+      "choices": [
+        {
+          "text": "pH strips measure antibiotic disk zones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Optical laser counts red cell hemolysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thermal probes track agar gel solidification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sensors detect rising bacterial CO2 output",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cerebrospinal fluid (CSF) laboratory profile is classic for untreated acute bacterial meningitis?",
+      "rationale": "Neutrophilic pleocytosis (>1,000 WBC/uL), markedly reduced CSF glucose (<40% of simultaneous blood glucose), and elevated CSF protein (>1.0 g/L).",
+      "choices": [
+        {
+          "text": "High PMNs, very low glucose, high protein",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear acellular fluid with normal protein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High red cells clearing evenly across tubes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lymphocytic pleocytosis & normal glucose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Alkaline Peptone Water (APW, pH 8.6) enrich Vibrio cholerae from watery stool or rectal swabs before TCBS subculture?",
+      "rationale": "Alkaline pH inhibits competing enteric flora while Vibrio cholerae multiplies rapidly near the aerobic surface within 6–8 hours.",
+      "choices": [
+        {
+          "text": "Anaerobic jar selects strict spore anaerobes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High pH suppresses commensals; Vibrio thrives",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cold 4 C incubation multiplies Vibrio fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acidic bile salts kill all Gram-negative rods",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which rapid bench test sequence presumptively confirms Vibrio cholerae O1/O139 from yellow sucrose-fermenting colonies on TCBS agar?",
+      "rationale": "Subculturing onto non-selective nutrient agar (to avoid TCBS acid false negatives) followed by positive oxidase, positive 0.5% sodium deoxycholate string test, and O1/O139 antisera.",
+      "choices": [
+        {
+          "text": "Urease rapid +, H2S black TSI, indole positive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coagulase +, DNase +, mannitol yellow ferment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oxidase +, string test +, O1/O139 agglutination",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Catalase -, bile esculin black, optochin S",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What immediate action is mandatory when a hospital laboratory isolates Vibrio cholerae or Neisseria meningitidis?",
+      "rationale": "Notify the attending clinician and the District Disease Surveillance Officer immediately as a priority notifiable epidemic-prone pathogen while preserving the isolate.",
+      "choices": [
+        {
+          "text": "Discard plate immediately without subculture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hold isolate for quarterly batch review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Report only after 14-day MIC broth confirmation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alert clinician & District Surveillance urgently",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary role of WHO's WHONET software in clinical bacteriology laboratories across Ghana?",
+      "rationale": "WHONET standardizes organism/antibiotic codes, generates hospital cumulative antibiograms, flags unusual resistance phenotypes, and feeds national/GLASS AMR surveillance.",
+      "choices": [
+        {
+          "text": "Standardizes AST data & tracks AMR trends",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Controls automated blood-culture incubator temp",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prints patient NHIS pharmacy billing receipts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces Mueller-Hinton agar disk diffusion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must CSF specimens suspected of bacterial meningitis be kept at room/35 C incubator temperature rather than refrigerated?",
+      "rationale": "Fastidious pathogens such as Neisseria meningitidis and Haemophilus influenzae autolyze rapidly at 4 C, yielding false-negative cultures.",
+      "choices": [
+        {
+          "text": "Cold temperatures thicken CSF fibrin clots",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fastidious meningococci die rapidly at 4 C",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low heat triggers viral capsid replication",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refrigeration turns Gram-negative cocci pink",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A single blood-culture bottle out of four drawn from an immunocompetent adult grows Staphylococcus epidermidis after 48 hours. Most likely interpretation?",
+      "rationale": "Isolation of skin-flora coagulase-negative staphylococci in only one bottle without intravascular hardware typically represents venipuncture skin contamination.",
+      "choices": [
+        {
+          "text": "Fulminant Gram-negative septic shock",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contaminated sterile CSF lumbar puncture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Likely skin venipuncture contamination",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Definitive prosthetic valve endocarditis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which transport medium maintains viability of enteric bacterial pathogens (Vibrio, Shigella, Salmonella) when stool transit exceeds 2 hours?",
+      "rationale": "Buffered alkaline Cary-Blair semi-solid transport medium prevents specimen desiccation and pH drop without promoting coliform overgrowth.",
+      "choices": [
+        {
+          "text": "70% ethanol cytology preservative vial",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distilled sterile water without buffer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10% neutral buffered formalin fixative",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cary-Blair semi-solid transport medium",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-324": [
+    {
+      "text": "How does a Clinical Laboratory Rotation Portfolio differ fundamentally from an attendance register?",
+      "rationale": "A portfolio compiles verified procedural competencies, QC troubleshooting logs, case correlations, and reflective learning rather than mere physical presence.",
+      "choices": [
+        {
+          "text": "Exempts interns from daily IQC protocols",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracks cafeteria meal vouchers on duty",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces final university written exams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documents verified bench skills & reflection",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which progressive supervision ladder is recorded on standard MLS Direct Observation of Procedural Skills (DOPS) checklists?",
+      "rationale": "Trainees advance from Observing a certified scientist, to Assisting under guidance, to Performing independently under supervision before sign-off.",
+      "choices": [
+        {
+          "text": "Observed -> Assisted -> Performed supervised",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Certified -> Retired -> Audited -> Exempted",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Memorized -> Photocopied -> Filed -> Closed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skipped -> Delegated -> Assumed -> Signed",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Direct Observation of Procedural Skills (DOPS) assess bench readiness during hospital rotation?",
+      "rationale": "A qualified preceptor observes the student executing a live diagnostic procedure end-to-end against standardized SOP criteria and gives immediate formative feedback.",
+      "choices": [
+        {
+          "text": "Student self-grades from memory at home",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supervisor scores live steps & gives feedback",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Computer grades multiple-choice theory only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peers sign blank forms at semester end",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which patient-confidentiality safeguard is mandatory before binding analyzer printouts or case logs into a student portfolio?",
+      "rationale": "Remove or redact all patient names, hospital folder numbers, phone contacts, and addresses, retaining only anonymized lab accession codes.",
+      "choices": [
+        {
+          "text": "Include full ward bed and phone numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post patient blood films on social media",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "De-identify all names, folder IDs & phones",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Attach original signed consent & ID cards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a rotation portfolio include both normal reference runs and abnormal/critical clinical cases across departments?",
+      "rationale": "Demonstrating recognition of panic values, morphological abnormalities, and escalation steps proves real clinical judgment beyond routine normal runs.",
+      "choices": [
+        {
+          "text": "Eliminates oral case defense questioning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inflates page count for higher binder weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoids rotating through blood bank nights",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proves broad diagnostic & escalation mastery",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Midway through your blood-bank posting, you notice few emergency crossmatches have occurred during your shift. Best action?",
+      "rationale": "Proactively alert your bench preceptor early so they can schedule supervised simulation or observed crossmatch cases before rotation sign-off.",
+      "choices": [
+        {
+          "text": "Ask preceptor early for bench cases",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leave blood bank section blank at defense",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copy a classmate's crossmatch log numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forge supervisor initials on practice sheet",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which structure makes a post-incident reflective log entry valuable after handling a hemolyzed specimen or Westgard rule failure?",
+      "rationale": "Analyzing what happened, the root pre-analytical or analytical cause, the corrective action taken, and how to prevent recurrence builds lasting quality habits.",
+      "choices": [
+        {
+          "text": "Copying manufacturer brochure word-for-word",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Root cause, corrective fix & lesson learned",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming ward nurses without workflow review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Listing reagent prices and delivery dates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which five core laboratory sections must be covered in a comprehensive Ghana MLS clinical rotation portfolio?",
+      "rationale": "Core rotations span Chemical Pathology, Hematology, Medical Microbiology/Parasitology, Blood Transfusion Science, and Histopathology/Cytology.",
+      "choices": [
+        {
+          "text": "Anatomy, Physics, Algebra, Botany, Zoology",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accounts, Security, Catering, Laundry, Store",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chemistry, Hematology, Micro, Blood Bank, Histo",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Radiology, Pharmacy, Dental, Physio, Records",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a student obtains an unexpected critical or discrepant result during bench practice, what safeguard prevents patient harm?",
+      "rationale": "Never release unverified student results directly; escalate immediately to the licensed supervising scientist for repeat verification and clinician notification.",
+      "choices": [
+        {
+          "text": "Delete aberrant run without supervisor check",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Release student values directly to ward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Average discordant runs to hide variance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Escalate to licensed MLS & repeat verification",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must preceptor signatures and dates be recorded concurrently during each rotation block rather than retroactively at semester end?",
+      "rationale": "Contemporaneous sign-off verifies authentic, supervised bench performance at the time of skill demonstration and satisfies AHPC audit standards.",
+      "choices": [
+        {
+          "text": "Authenticates contemporaneous skill mastery",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delays graduation clearance until next year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces hospital biosafety orientation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows skipping practical bench assessments",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-325": [
+    {
+      "text": "Why do clinical chemistry guidelines require serial high-sensitivity cardiac troponin (hs-cTn) testing at 0 h and 1–3 h?",
+      "rationale": "Demonstrating an acute rising and/or falling troponin pattern separates acute myocardial injury from stable chronic elevations (such as CKD or heart failure).",
+      "choices": [
+        {
+          "text": "Troponin rises only after 48 hours of pain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CK-MB is more heart-specific than troponin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single normal 0-hour test rules out all MI",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rise/fall pattern separates acute vs chronic",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Interpret this arterial blood gas result: pH 7.52 (high), PaCO2 25 mmHg (low), and HCO3- 20 mmol/L (slightly low).",
+      "rationale": "Hyperventilation lowers PaCO2 and elevates blood pH above 7.45 before full renal bicarbonate excretion occurs, indicating acute respiratory alkalosis.",
+      "choices": [
+        {
+          "text": "Acute primary respiratory alkalosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Uncompensated metabolic acidosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute primary metabolic alkalosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic primary respiratory acidosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pre-analytical syringe error during arterial blood gas sampling falsely increases PaO2 and decreases PaCO2?",
+      "rationale": "Trapped room-air bubbles equilibrate with arterial blood (room air PO2 ~150 mmHg, PCO2 ~0.3 mmHg), distorting gas tensions unless expelled immediately.",
+      "choices": [
+        {
+          "text": "Measuring sample within five minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Air bubbles left inside heparin syringe",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate icing of glass ABG syringe",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive anaerobic radial artery flow",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which biochemical triad characterizes primary hyperparathyroidism on an endocrine calcium workup?",
+      "rationale": "Autonomous PTH hypersecretion raises serum calcium via bone/renal reabsorption while inhibiting proximal renal phosphate reabsorption (hypophosphatemia).",
+      "choices": [
+        {
+          "text": "Low serum Ca2+, high PO4, suppressed PTH",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal serum Ca2+, low ALP, low vitamin D",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High serum Ca2+, low PO4, elevated PTH",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High serum Ca2+, high PO4, suppressed PTH",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is hydrochloric acid added as a preservative to 24-hour urine jugs for catecholamines and metanephrines?",
+      "rationale": "Maintaining urine pH below 3 prevents rapid oxidative degradation of epinephrine, norepinephrine, and metanephrines at room temperature.",
+      "choices": [
+        {
+          "text": "Neutralizes bacterial urease ammonia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Precipitates urinary uric acid crystals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts cortisol into free aldosterone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents catecholamine auto-oxidation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dynamic endocrine screening test evaluates loss of normal pituitary-adrenal negative feedback in suspected Cushing's syndrome?",
+      "rationale": "In the overnight 1 mg dexamethasone suppression test, failure to suppress 8:00 AM serum cortisol below 50 nmol/L (1.8 ug/dL) indicates hypercortisolism.",
+      "choices": [
+        {
+          "text": "Overnight 1 mg dexamethasone suppression",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "75 g oral glucose tolerance suppression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water deprivation vasopressin challenge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cosyntropin (ACTH) stimulation challenge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dynamic endocrine test confirms primary adrenal insufficiency (Addison's disease) when baseline cortisol is equivocal?",
+      "rationale": "Administering 250 ug synthetic ACTH (cosyntropin/Synacthen) fails to stimulate a normal rise in serum cortisol at 30 and 60 minutes.",
+      "choices": [
+        {
+          "text": "High-dose 8 mg dexamethasone suppression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Short Synacthen (ACTH) cortisol response",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "TRH-stimulated prolactin suppression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral calcium gluconate infusion load",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which newborn screening biochemical pattern detects primary congenital hypothyroidism before irreversible neurodevelopmental delay occurs?",
+      "rationale": "Elevated heel-prick or cord-blood TSH paired with low free thyroxine (fT4) flags primary thyroid dysgenesis or dyshormonogenesis.",
+      "choices": [
+        {
+          "text": "Suppressed TSH with elevated free T3",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elevated cortisol with low aldosterone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elevated TSH with low free thyroxine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High parathyroid hormone with low Ca2+",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What drives secondary hyperparathyroidism in patients with advanced Stage 4–5 chronic kidney disease?",
+      "rationale": "Impaired renal 1-alpha-hydroxylation reduces active calcitriol (lowering Ca2+ absorption) while phosphate retention complexes calcium, stimulating chronic PTH release.",
+      "choices": [
+        {
+          "text": "Excessive intestinal calcium absorption",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Autonomous parathyroid adenoma secretion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increased urinary phosphate wasting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low renal calcitriol & phosphate retention",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which small heme-binding muscle protein rises earliest (within 1–3 hours) after acute myocardial infarction, though lacking cardiac specificity?",
+      "rationale": "Myoglobin leaks rapidly from damaged myocytes within 1–3 hours, but skeletal muscle trauma or renal failure also elevates it.",
+      "choices": [
+        {
+          "text": "Myoglobin (rises in 1-3 hours)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Alkaline phosphatase bone isoenzyme",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lactate dehydrogenase LD-1 isoenzyme",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gamma-glutamyl transferase (GGT) serum",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-326": [
+    {
+      "text": "Which laboratory combination reliably separates beta-thalassemia minor (trait) from iron-deficiency anemia in a microcytic patient?",
+      "rationale": "Beta-thalassemia trait shows a normal/high RBC count (Mentzer index MCV/RBC <13), normal ferritin, and elevated HbA2 (>3.5%) on HPLC/electrophoresis.",
+      "choices": [
+        {
+          "text": "Elevated HbA2 (>3.5%) & normal iron/Mentzer <13",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Absent HbA2 (<1.0%) with very low serum ferritin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Markedly elevated HbS (>85%) with normal MCV",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe macrocytosis (MCV >115 fL) & high B12",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are newborns with homozygous sickle cell disease (HbSS) largely protected from sickling crises during the first 3 months of life?",
+      "rationale": "High residual fetal hemoglobin (HbF, alpha-2 gamma-2) interferes with deoxy-HbS polymer formation until gamma-to-beta globin switching completes.",
+      "choices": [
+        {
+          "text": "Infant plasma osmolarity stays very dilute",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High fetal HbF inhibits HbS polymerization",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Maternal IgG antibodies block red cell lysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Newborn spleens filter sickled cells rapidly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary hematologic mechanism by which hydroxyurea decreases vaso-occlusive crises in sickle cell disease?",
+      "rationale": "Hydroxyurea reactivates gamma-globin synthesis to boost intracellular HbF levels, dilutes HbS concentration, and reduces neutrophil/reticulocyte endothelial adhesion.",
+      "choices": [
+        {
+          "text": "Blocks platelet cyclooxygenase irreversibly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chelates excess hepatic parenchymal iron",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Induces protective fetal hemoglobin (HbF)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stimulates erythropoietin receptor JAK2",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which peripheral blood smear and flow cytometry signature characterizes Chronic Lymphocytic Leukemia (CLL)?",
+      "rationale": "Sustained clonal lymphocytosis (>5 x 10^9/L) of small mature-appearing lymphocytes with fragile smudge (basket) cells co-expressing CD5, CD19, CD20(dim), and CD23.",
+      "choices": [
+        {
+          "text": "All myeloid stages with basophilia & BCR-ABL1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Myeloblasts with Auer rods, MPO+/CD33+/CD34+",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypersegmented neutrophils & macro-ovalocytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mature lymphocytosis, smudge cells, CD5+/CD19+",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which acute myeloid leukemia subtype harbors t(15;17)(q24;q21) PML-RARA, triggers severe DIC, and differentiates with all-trans retinoic acid (ATRA)?",
+      "rationale": "Acute promyelocytic leukemia (APL / AML-M3) features hypergranular promyelocytes with bundles of Auer rods ('faggot cells') and requires urgent ATRA.",
+      "choices": [
+        {
+          "text": "Acute promyelocytic leukemia (AML-M3)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Essential thrombocythemia (JAK2+)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic lymphocytic leukemia (B-CLL)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hairy cell leukemia (BRAF V600E)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which somatic tyrosine kinase mutation occurs in >95% of Polycythemia Vera patients and ~55% of Essential Thrombocythemia patients?",
+      "rationale": "The acquired JAK2 V617F point mutation causes cytokine-independent STAT signaling and trilineage myeloid proliferation.",
+      "choices": [
+        {
+          "text": "BCR-ABL1 p210 Philadelphia fusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "JAK2 V617F gain-of-function mutation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Factor V Leiden R506Q point variant",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PML-RARA retinoic receptor fusion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cytochemical stain on bone marrow aspirate smears assesses macrophage iron stores and identifies ring sideroblasts in MDS?",
+      "rationale": "Perls' Prussian blue reaction stains ferric iron granules blue, revealing >=5 iron granules encircling >=1/3 of the erythroblast nucleus in ring sideroblasts.",
+      "choices": [
+        {
+          "text": "Myeloperoxidase (MPO) cytochemistry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leukocyte alkaline phosphatase score",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perls' Prussian blue iron stain",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tartrate-resistant acid phosphatase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which standard coagulation tests monitor intravenous unfractionated heparin (UFH) versus oral warfarin anticoagulation?",
+      "rationale": "aPTT monitors intrinsic/common pathway inhibition by unfractionated heparin, whereas PT/INR monitors vitamin K-dependent factor reduction by warfarin.",
+      "choices": [
+        {
+          "text": "Thrombin time monitors aspirin; INR heparin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bleeding time monitors UFH; D-dimer warfarin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PT/INR monitors UFH; aPTT monitors warfarin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "aPTT monitors UFH; PT/INR monitors warfarin",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hematologic triad characterizes Thrombotic Thrombocytopenic Purpura (TTP) caused by severe ADAMTS13 deficiency?",
+      "rationale": "Microangiopathic hemolytic anemia (numerous schistocytes, high LDH, negative DAT) paired with severe thrombocytopenia and fever/neurologic/renal signs.",
+      "choices": [
+        {
+          "text": "MAHA schistocytes, thrombocytopenia, fever",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Thrombocytosis, high fibrinogen, normal film",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Macrocytic anemia, hypersegmented PMNs, low B12",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated prolonged PT, normal platelets, normal Hb",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Both Hemophilia A and Hemophilia B present with normal PT, normal platelet count, and prolonged aPTT correcting on 1:1 mixing. How are they differentiated?",
+      "rationale": "Performing quantitative Factor VIII and Factor IX coagulant activity assays separates Hemophilia A (low FVIII) from Hemophilia B (low FIX).",
+      "choices": [
+        {
+          "text": "Prothrombin time (PT) prolongation alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specific one-stage or chromogenic factor assay",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Whole blood clot retraction time test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peripheral blood smear platelet count",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-327": [
+    {
+      "text": "Why must surgical tissue specimens never be wedged tightly inside processing cassettes?",
+      "rationale": "Leaving free space around tissue allows graded alcohols, xylene, and molten paraffin wax to circulate and penetrate uniformly without central under-processing.",
+      "choices": [
+        {
+          "text": "Prevents microtome blade rust in storage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows free reagent & wax circulation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces hematoxylin staining incubation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for xylene clearing baths",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How must tubular biopsies (appendix, artery) and skin punch biopsies be oriented in molten paraffin during embedding?",
+      "rationale": "Embed tubular specimens on end to show full cross-sectional lumen walls, and orient skin biopsies on edge so epidermis, dermis, and subcutis cut together.",
+      "choices": [
+        {
+          "text": "Subcutaneous fat placed at cutting face",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tangential flat epidermis facing upward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-section lumen; skin full-thickness edge",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Random oblique angle to speed embedding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At what temperature should the histology tissue flotation water bath be set relative to paraffin wax melting point (~56–58 C)?",
+      "rationale": "Maintaining the bath at 45–50 C (5–10 C below wax melting point) flattens ribbon wrinkles smoothly without melting the paraffin apart.",
+      "choices": [
+        {
+          "text": "15 to 20 C (cold tap water baseline)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "65 to 70 C (well above wax melting)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "85 to 95 C (near boiling sterilization)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "45 to 50 C (5-10 C below wax melting)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which mandatory microtomy habit prevents extraneous tissue 'floaters' from contaminating another patient's biopsy slide?",
+      "rationale": "Skim the flotation water bath surface thoroughly with lint-free tissue between every single patient block and change bath water regularly.",
+      "choices": [
+        {
+          "text": "Skim water surface clean after each block",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reuse same water bath for entire week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chill tissue ribbons in ice before pickup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Add concentrated HCl to flotation bath",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are positively charged (silane- or poly-L-lysine-coated) slides required when performing heat-induced antigen retrieval or special acid stains?",
+      "rationale": "Electrostatic attraction between negatively charged tissue sections and positively charged glass prevents sections from floating off during boiling or alkaline baths.",
+      "choices": [
+        {
+          "text": "Dissolves paraffin wax without xylene bath",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents tissue sections detaching in heat",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stains collagen fibers blue automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates coverslip mounting medium use",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which special stain demonstrates fungal cell walls (Pneumocystis jirovecii, Histoplasma, Aspergillus) crisp black against a green background?",
+      "rationale": "Grocott-Gomori methenamine silver (GMS) oxidizes fungal wall polysaccharides to reduce silver nitrate into metallic black deposits.",
+      "choices": [
+        {
+          "text": "Masson trichrome aniline blue stain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alcian blue pH 2.5 acid mucin stain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grocott-Gomori methenamine silver (GMS)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Van Gieson picric acid-fuchsin stain",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which special mucin stain selectively colors acidic carboxylated and sulfated mucopolysaccharides bright turquoise blue at pH 2.5?",
+      "rationale": "Alcian blue at pH 2.5 ionically binds acidic mucins in intestinal goblet cells and mucinous adenocarcinomas.",
+      "choices": [
+        {
+          "text": "Verhoeff-Van Gieson elastin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sudan Black B lipid stain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ziehl-Neelsen acid-fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alcian blue (pH 2.5)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should serous body-cavity effusions (pleural or ascitic fluid) be processed in cytopathology for optimal cellular preservation?",
+      "rationale": "Centrifuge fresh anticoagulated fluid promptly, prepare thin sediment smears (plus cell block if turbid), and fix wet smears immediately in 95% ethanol.",
+      "choices": [
+        {
+          "text": "Centrifuge & fix sediment fast",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Boil fluid 10 minutes before smearing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fix specimen in 100% xylene overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Air-dry thick mucoid clot for 48 hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a synthetic resin mounting medium (such as DPX, refractive index ~1.52) applied before placing a glass coverslip over stained sections?",
+      "rationale": "Matching the refractive index of glass and tissue eliminates light scattering, increases optical transparency, and seals the stained tissue from oxidation.",
+      "choices": [
+        {
+          "text": "10% neutral buffered formalin liquid seal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DPX / synthetic resin matching glass RI",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Aqueous glycerol jelly for xylene mounts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Undiluted immersion oil without coverslip",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What microscopic checkpoint confirms proper acid-alcohol differentiation during regressive Harris hematoxylin staining?",
+      "rationale": "After rinsing and bluing, nuclear chromatin and nucleoli appear sharp deep blue-black while cytoplasm and background glass remain colorless before eosin is applied.",
+      "choices": [
+        {
+          "text": "Thick green precipitate over glass edges",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uniform dark purple cytoplasm & nuclei",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Crisp blue nuclei with clear background",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pale unstained nuclei with bright red RBC",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

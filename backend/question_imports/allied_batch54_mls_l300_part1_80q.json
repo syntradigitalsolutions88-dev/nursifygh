@@ -1,0 +1,2098 @@
+{
+  "MLS-311": [
+    {
+      "text": "A jaundiced patient has direct bilirubin 115 umol/L, ALP 490 U/L, GGT 380 U/L, and minimally raised AST/ALT. Pattern?",
+      "rationale": "Disproportionate elevation of conjugated bilirubin alongside alkaline phosphatase and GGT confirms cholestatic hepatobiliary obstruction rather than pure hepatocellular necrosis.",
+      "choices": [
+        {
+          "text": "Cholestatic biliary obstruction",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Gilbert UDPGT deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute viral hepatocyte lysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated hemolytic jaundice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Friedewald equation calculates fasting LDL-cholesterol in SI units (mmol/L) when triglycerides are below 4.5 mmol/L?",
+      "rationale": "In mmol/L, VLDL-cholesterol is approximated as Triglycerides / 2.2 (or TG / 5 in mg/dL), so LDL = Total Cholesterol - HDL - (TG / 2.2).",
+      "choices": [
+        {
+          "text": "LDL = TC + HDL - (TG x 2.2)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "LDL = TC - HDL - (TG / 2.2)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "LDL = (TC - HDL) / (TG + 2.2)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "LDL = HDL - TC + (TG / 5.0)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In which fasting lipid condition does the Friedewald LDL calculation become invalid, requiring direct homogeneous LDL assay?",
+      "rationale": "Above 4.5 mmol/L (400 mg/dL) triglycerides, chylomicrons and VLDL alter the TG-to-cholesterol ratio and falsely underestimate calculated LDL.",
+      "choices": [
+        {
+          "text": "Fasting total cholesterol >6.2 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HDL-cholesterol <1.0 mmol/L in males",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triglycerides >4.5 mmol/L (400 mg/dL)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fasting plasma glucose >7.0 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which thyroid function profile confirms overt primary hypothyroidism on an automated immunoassay panel?",
+      "rationale": "Primary thyroid gland failure lowers circulating free T4 while loss of pituitary negative feedback elevates serum TSH markedly.",
+      "choices": [
+        {
+          "text": "Low free T4 with suppressed TSH",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High free T4 with suppressed TSH",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal free T4 with low TSH",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low free T4 with elevated TSH",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Interpret this arterial blood gas: pH 7.26 (low), PaCO2 62 mmHg (high), and HCO3- 27 mmol/L (normal-high).",
+      "rationale": "Elevated PaCO2 drives pH down before full renal bicarbonate retention occurs, indicating acute uncompensated respiratory acidosis.",
+      "choices": [
+        {
+          "text": "Acute respiratory acidosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Compensated metabolic acid.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic respiratory alkalosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute metabolic alkalosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which liver enzyme ratio and marker pattern strongly supports alcoholic liver disease over viral hepatitis?",
+      "rationale": "Depletion of pyridoxal-5'-phosphate (vitamin B6) suppresses ALT more than AST, producing an AST:ALT ratio greater than 2.0 with elevated GGT.",
+      "choices": [
+        {
+          "text": "Low ALP with normal bilirubin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "AST:ALT ratio >2.0 with high GGT",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated ALT >1,500 U/L spike",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High albumin with low INR",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cardiac neurohormone biomarker is released by ventricular myocytes under wall stretch to rule out acute heart failure?",
+      "rationale": "B-type natriuretic peptide (BNP) or NT-proBNP rises proportionally to ventricular volume overload and helps distinguish cardiogenic dyspnea from pulmonary causes.",
+      "choices": [
+        {
+          "text": "Serum amylase activity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total indirect bilirubin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "BNP or NT-proBNP peptide",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Plasma pseudocholinesterase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must measured total serum calcium be adjusted when a nephrotic or cirrhotic patient has severe hypoalbuminemia?",
+      "rationale": "Roughly 40% of total calcium is bound to albumin; each 10 g/L drop in albumin below 40 g/L lowers total calcium by ~0.20 mmol/L despite normal ionized Ca2+.",
+      "choices": [
+        {
+          "text": "Albumin blocks intestinal vitamin D",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low albumin chelates parathyroid PTH",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Albumin excretes ionized Ca2+ fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Albumin binds ~40% of total Ca2+",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pair of liver biomarkers best reflects true hepatic synthetic capacity rather than acute hepatocellular membrane leakage?",
+      "rationale": "Prolonged prothrombin time (INR) and falling serum albumin directly reflect impaired hepatic protein and clotting-factor synthesis.",
+      "choices": [
+        {
+          "text": "Prolonged PT/INR & low albumin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated mild GGT elevation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elevated indirect bilirubin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transient serum AST rise",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which serum protein electrophoresis finding accompanies severe nephrotic syndrome due to selective glomerular protein loss?",
+      "rationale": "Urinary loss of low-molecular-weight albumin and IgG triggers hepatic overproduction of large alpha-2-macroglobulin, producing a prominent alpha-2 band.",
+      "choices": [
+        {
+          "text": "Polyclonal gamma hyperglobulin.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low albumin & high alpha-2 band",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sharp monoclonal gamma M-spike",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absent alpha-1 antitrypsin peak",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-312": [
+    {
+      "text": "Which coagulation pathways are evaluated respectively by Prothrombin Time (PT/INR) and Activated Partial Thromboplastin Time (aPTT)?",
+      "rationale": "PT assesses the extrinsic and common pathways (Factors VII, X, V, II, fibrinogen), whereas aPTT assesses the intrinsic and common pathways (XII, XI, IX, VIII, X, V, II, I).",
+      "choices": [
+        {
+          "text": "PT: platelet plug; aPTT: fibrinolysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PT: extrinsic; aPTT: intrinsic",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "PT: factor XIII; aPTT: factor VII",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PT: intrinsic; aPTT: extrinsic",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How is the International Normalized Ratio (INR) standardized across laboratories using thromboplastin reagents of varying sensitivity?",
+      "rationale": "INR = (Patient PT / Mean Normal PT)^ISI, raising the prothrombin ratio to the reagent's International Sensitivity Index (ISI).",
+      "choices": [
+        {
+          "text": "(Normal PT / Patient PT) x ISI",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient PT minus Control PT x 10",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "(Patient PT / Normal PT)^ISI",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "(Patient aPTT / Control aPTT)^ISI",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On a mixing study for an isolated prolonged aPTT, adding 1:1 normal pooled plasma fails to correct the aPTT immediately or after incubation. Meaning?",
+      "rationale": "Failure to correct with normal plasma indicates a circulating coagulation inhibitor (such as lupus anticoagulant or Factor VIII inhibitor) rather than a factor deficiency.",
+      "choices": [
+        {
+          "text": "Underfilled citrate tube error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple Factor VIII deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe dietary vitamin K lack",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Circulating inhibitor present",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which coagulation laboratory triad characterizes overt Disseminated Intravascular Coagulation (DIC)?",
+      "rationale": "Widespread microvascular thrombin generation and secondary fibrinolysis consume platelets and fibrinogen while prolonging PT/aPTT and elevating D-dimer.",
+      "choices": [
+        {
+          "text": "Low platelets, low fibrinogen, high D-dimer",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normal platelets, prolonged aPTT, low D-dimer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High platelets, high fibrinogen, normal PT",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated prolonged bleeding time alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On alkaline cellulose acetate hemoglobin electrophoresis (pH 8.4), in what order from anode (+) toward cathode (-) do HbA, HbF, HbS, and HbC migrate?",
+      "rationale": "HbA migrates fastest toward the anode, followed by HbF, then HbS, while positively charged HbC migrates slowest near the cathode ('C-S-F-A' from cathode to anode).",
+      "choices": [
+        {
+          "text": "HbF fastest, then HbC, HbA, HbS",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HbA fastest, then HbF, HbS, HbC",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "HbC fastest, then HbS, HbF, HbA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HbS fastest, then HbA, HbC, HbF",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a positive sickling solubility test (sodium metabisulfite / dithionite) always be confirmed by hemoglobin electrophoresis or HPLC?",
+      "rationale": "Solubility tests detect any HbS polymerizing at low oxygen tension and therefore cannot distinguish benign sickle cell trait (HbAS) from HbSS or HbSC disease.",
+      "choices": [
+        {
+          "text": "Misses homozygous HbSS completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Falsely positive in iron deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cannot separate HbAS trait vs HbSS",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Detects only fetal HbF fractions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which peripheral blood and bone-marrow finding confirms acute leukemia over a benign leukemoid reaction?",
+      "rationale": "Presence of >=20% immature myeloid or lymphoid blasts in blood or marrow—often with Auer rods in AML—defines acute leukemia.",
+      "choices": [
+        {
+          "text": "Marked neutrophilic toxic granules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leukocyte alkaline phosphatase high",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reactive lymphocytosis <10% blasts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": ">=20% blasts in blood or marrow",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cytogenetic translocation t(9;22)(q34;q11) generating the BCR-ABL1 fusion tyrosine kinase characterizes Chronic Myeloid Leukemia (CML)?",
+      "rationale": "The shortened chromosome 22 (Philadelphia chromosome) drives constitutive BCR-ABL1 tyrosine kinase activity and massive granulocytic leukocytosis.",
+      "choices": [
+        {
+          "text": "Philadelphia t(9;22) BCR-ABL1",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inversion inv(16) CBFB-MYH11",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Translocation t(8;14) MYC-IGH",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Translocation t(15;17) PML-RARA",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hemostasis disorder presents with prolonged aPTT, normal PT, normal platelet count, and defective ristocetin cofactor platelet agglutination?",
+      "rationale": "Von Willebrand disease impairs both platelet adhesion (via vWF-GpIb) and Factor VIII stabilization, prolonging aPTT and reducing vWF:RCo activity.",
+      "choices": [
+        {
+          "text": "Factor VII deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Von Willebrand disease",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Immune thrombocytopenia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Classic Hemophilia B",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What clinical utility does a negative quantitative D-dimer assay offer in an outpatient with low pretest probability of DVT or pulmonary embolism?",
+      "rationale": "Because cross-linked fibrin degradation generates D-dimer with very high sensitivity, a normal D-dimer reliably rules out acute venous thromboembolism.",
+      "choices": [
+        {
+          "text": "Diagnoses hereditary spherocytosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirms arterial coronary occlusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High sensitivity rules out acute VTE",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Monitors unfractionated heparin dose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-313": [
+    {
+      "text": "Under Ghana's national serial HIV rapid diagnostic testing (RDT) algorithm, what happens when the first screening RDT is reactive?",
+      "rationale": "A reactive first-line high-sensitivity RDT must be tested immediately with a second distinct high-specificity confirmatory RDT (and third tie-breaker if discordant).",
+      "choices": [
+        {
+          "text": "Issue positive certificate at once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Repeat same brand kit twice more",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirm with second distinct RDT",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Report indeterminate without test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do 4th-generation HIV-1/2 Ag/Ab combination immunoassays shorten the diagnostic 'window period' compared to 3rd-generation antibody tests?",
+      "rationale": "Simultaneous detection of HIV-1 p24 capsid antigen alongside IgM/IgG antibodies identifies acute infection roughly 5–7 days earlier before seroconversion.",
+      "choices": [
+        {
+          "text": "Cultures live syncytia in lymphocytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures CD4 T-cell absolute count",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Amplifies integrated proviral DNA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Detects p24 antigen plus HIV Ab",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Interpret this Hepatitis B serology panel: HBsAg negative, anti-HBs positive (>100 mIU/mL), and total anti-HBc negative.",
+      "rationale": "Isolated anti-HBs without core antibody (anti-HBc) confirms protective immunity acquired via Hepatitis B vaccination rather than natural infection.",
+      "choices": [
+        {
+          "text": "Immunity from HBV vaccination",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Resolved natural HBV infection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute window-period HBV infection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic high-infectivity carrier",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Hepatitis B serological marker indicates active viral replication and high vertical/percutaneous infectivity in an HBsAg-positive patient?",
+      "rationale": "Presence of Hepatitis B e antigen (HBeAg) correlates with high circulating HBV DNA viral load and elevated mother-to-child transmission risk.",
+      "choices": [
+        {
+          "text": "IgG anti-HBc with negative HBsAg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HBeAg positive (high viral load)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated anti-HBs positive titer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Negative HBsAg with anti-HBe",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In syphilis serology, why can a non-treponemal RPR or VDRL test be negative in late latent syphilis while treponemal TPPA/FTA-ABS remains positive?",
+      "rationale": "Non-treponemal anticardiolipin titers wane over time or after therapy (and can show prozone in secondary syphilis), whereas treponemal antibodies persist lifelong.",
+      "choices": [
+        {
+          "text": "TPPA reverts negative after cure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "TPPA measures acute IgM response",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RPR wanes over time; TPPA stays +",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "RPR detects only viral cross-react",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What serological phenomenon causes a false-negative RPR result on undiluted serum from a patient with florid secondary syphilis?",
+      "rationale": "Excessive anticardiolipin antibody concentration prevents lattice flocculation (prozone effect), resolved by testing serial serum dilutions.",
+      "choices": [
+        {
+          "text": "Cold agglutinin hemolysis shift",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Postzone antigen excess dilution",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Heterophile rheumatoid interference",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prozone antibody excess effect",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How are diagnostic sensitivity and diagnostic specificity defined when validating a new viral serology screening kit?",
+      "rationale": "Sensitivity = TP / (TP + FN) (detecting true positives); Specificity = TN / (TN + FP) (correctly excluding true negatives).",
+      "choices": [
+        {
+          "text": "Sens: TP/(TP+FN); Spec: TN/(TN+FP)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sens: TN/(TN+FP); Spec: TP/(TP+FN)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sens: TP/(TP+FP); Spec: TN/(TN+FN)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sens: FP/(FP+TN); Spec: FN/(FN+TP)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a reactive Hepatitis C antibody (anti-HCV) screening test be followed by an HCV RNA PCR (or HCV core antigen) assay?",
+      "rationale": "Anti-HCV persists in both chronic active infection and spontaneously cleared past infection; HCV RNA confirms active viremia needing antiviral therapy.",
+      "choices": [
+        {
+          "text": "Measures hepatic fibrosis stage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distinguishes active vs cleared HCV",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents false-positive RPR titers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Determines HBV vaccine immunity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which early infant diagnosis (EID) test is mandatory for HIV-exposed infants under 18 months of age instead of rapid antibody kits?",
+      "rationale": "Transplacental maternal anti-HIV IgG persists up to 18 months; qualitative HIV DNA/RNA nucleic acid testing (dried blood spot PCR) detects true infant infection.",
+      "choices": [
+        {
+          "text": "Standard 3rd-gen rapid HIV Ab kit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Western blot maternal IgG screen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HIV DNA/RNA PCR on dried blood spot",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total serum IgG electrophoresis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of the internal procedural control line ('C' line) on every immunochromatographic lateral-flow RDT cassette?",
+      "rationale": "A visible control line verifies adequate sample migration and reagent conjugate integrity; absence of the control line invalidates the test regardless of the test line.",
+      "choices": [
+        {
+          "text": "Confirms high viral load titer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quantifies patient IgG concentration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rules out all window-period cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verifies sample flow & reagent valid",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-314": [
+    {
+      "text": "On a Levey-Jennings internal quality control chart, which Westgard multi-rule violation indicates a sudden random analytical error?",
+      "rationale": "A single QC observation exceeding +/- 3 standard deviations from the established mean (1-3s rule) signals unacceptable random error and halts patient reporting.",
+      "choices": [
+        {
+          "text": "2-2s shift (two consecutive >2 SD)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10-x trend (ten on one side mean)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1-2s warning (between 2 and 3 SD)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1-3s violation (exceeds +/- 3 SD)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Westgard control rule detects systematic analytical bias (calibration drift or deteriorating reagent) across consecutive QC runs?",
+      "rationale": "Two consecutive control measurements exceeding +2 SD or both exceeding -2 SD on the same side of the mean (2-2s rule) confirms systematic error.",
+      "choices": [
+        {
+          "text": "2-2s rule (two consecutive >2 SD)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1-3s rule (single point >3 SD)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "R-4s rule (range >4 SD across levels)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1-2s rule (single point >2 SD)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do Internal Quality Control (IQC) and External Quality Assessment (EQA) complement each other under ISO 15189?",
+      "rationale": "Daily IQC monitors real-time precision and run stability before releasing patient results, whereas periodic blinded EQA benchmarks accuracy against peer laboratories.",
+      "choices": [
+        {
+          "text": "EQA replaces daily IQC calibration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IQC monitors daily precision; EQA accuracy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both measure only turn-around time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IQC benchmarks peer bias; EQA speed",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines a 'systematic shift' versus a 'gradual trend' on a Levey-Jennings control chart?",
+      "rationale": "A shift is an abrupt sustained displacement of control values to one side of the mean (e.g., new reagent lot), whereas a trend is a progressive steady drift in one direction.",
+      "choices": [
+        {
+          "text": "Shift: single outlier; trend: random noise",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shift: seasonal rain; trend: power surge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shift: abrupt jump; trend: gradual drift",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shift: low CV%; trend: zero standard dev",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under ISO 15189, what are the three phases of the Total Testing Process (TTP), and which phase accounts for the majority of laboratory errors?",
+      "rationale": "The TTP spans Pre-analytical, Analytical, and Post-analytical phases; ~60–70% of errors occur in the Pre-analytical phase (ordering, patient ID, collection, transport).",
+      "choices": [
+        {
+          "text": "Post-analytical LIS print (~60%)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Analytical instrument phase (~65%)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "External proficiency audit (~70%)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pre-analytical phase (~60-70% errors)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of Corrective and Preventive Action (CAPA) following a non-conforming event or failed EQA survey?",
+      "rationale": "CAPA investigates root causes, corrects the immediate error, implements systemic safeguards to prevent recurrence, and verifies effectiveness.",
+      "choices": [
+        {
+          "text": "Eliminates root cause & prevents repeat",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Deletes out-of-range patient logs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hides failed EQA scores from auditors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Punishes bench staff with pay cuts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before placing a newly purchased automated chemistry analyzer into routine patient service, what ISO 15189 verification is mandatory?",
+      "rationale": "Perform method verification assessing precision (repeatability/reproducibility), trueness/bias, reportable linearity range, and reference interval transferability.",
+      "choices": [
+        {
+          "text": "Copy brochure specs without testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verify precision, trueness & linearity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Run one patient sample and launch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skip calibration until first EQA",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does an EQA Z-score (Standard Deviation Index, SDI) of +2.8 on a proficiency testing challenge indicate?",
+      "rationale": "An SDI between 2.0 and 3.0 flags a warning of substantial positive bias relative to the peer group mean, requiring investigation before it exceeds +/- 3.0.",
+      "choices": [
+        {
+          "text": "Acceptable negative random noise",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Optimal performance on peer mean",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Warning of positive bias vs peers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Instrument shut-down electrical fault",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must every laboratory SOP carry document-control metadata (version number, effective date, author, and laboratory director approval)?",
+      "rationale": "Document control prevents staff from using obsolete procedures and ensures all bench stations follow current validated protocols.",
+      "choices": [
+        {
+          "text": "Replaces annual staff competency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases reagent vendor discounts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exempts lab from safety inspections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents use of obsolete procedures",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does delta-checking in the Laboratory Information System (LIS) catch pre-analytical sample mislabeling?",
+      "rationale": "Comparing a patient's current result against their recent prior result flags implausible sudden jumps (e.g., MCV jumping 72 to 96 fL overnight) indicating a wrong-patient tube.",
+      "choices": [
+        {
+          "text": "Flags implausible change vs prior lab",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Balances centrifuge rotor weights",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checks reagent expiration dates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates daily Westgard R-4s rule",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-315": [
+    {
+      "text": "According to WHO/ADA diagnostic criteria, which fasting plasma glucose (FPG) and HbA1c thresholds diagnose diabetes mellitus?",
+      "rationale": "Fasting plasma glucose >=7.0 mmol/L (126 mg/dL) or HbA1c >=6.5% (48 mmol/mol)—confirmed on repeat testing in asymptomatic individuals—establishes diabetes.",
+      "choices": [
+        {
+          "text": "FPG >=7.0 mmol/L or HbA1c >=6.5%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "FPG >=11.1 mmol/L or HbA1c >=8.0%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "FPG >=6.1 mmol/L or HbA1c >=6.0%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "FPG >=5.6 mmol/L or HbA1c >=5.7%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How is a standard 75 g Oral Glucose Tolerance Test (OGTT) performed and interpreted at 2 hours post-load?",
+      "rationale": "After an 8–14 hour overnight fast and baseline sample, the adult drinks 75 g anhydrous glucose in 250–300 mL water; a 2-hour plasma glucose >=11.1 mmol/L (200 mg/dL) diagnoses diabetes.",
+      "choices": [
+        {
+          "text": "50 g glucose; 1-h >=7.8 mmol/L = DM",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "75 g glucose; 2-h >=11.1 mmol/L = DM",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "75 g glucose; 2-h >=7.0 mmol/L = DM",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100 g glucose; 3-h >=6.5 mmol/L = DM",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which enzymatic assay sequence measures serum urea specifically via urease and glutamate dehydrogenase (GLDH)?",
+      "rationale": "Urease hydrolyzes urea into NH4+ and CO2; GLDH couples NH4+ with alpha-ketoglutarate and NADH, measuring the rate of NADH absorbance decrease at 340 nm.",
+      "choices": [
+        {
+          "text": "Cholesterol esterase + oxidase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alkaline picrate red chromogen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urease + GLDH (NADH drop at 340 nm)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hexokinase + G6PD (NADPH rise)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are enzymatic creatinine assays (creatininase-sarcosine oxidase) preferred over the traditional Jaffe picrate method in pediatrics and icteric samples?",
+      "rationale": "Enzymatic assays eliminate interference from bilirubin, ketones, cephalosporins, and endogenous chromogens that distort low pediatric creatinine values.",
+      "choices": [
+        {
+          "text": "Requires no calibration standards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Costs ten times less than picrate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Works on uncentrifuged whole blood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoids bilirubin & ketone interference",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which protein measurement principle underlies the Biuret total serum protein method?",
+      "rationale": "Cupric ions (Cu2+) in alkaline tartrate solution complex with peptide bonds (>=2 peptide links) to produce a violet chelate measured at 540 nm.",
+      "choices": [
+        {
+          "text": "Cu2+ complexing peptide bonds (540 nm)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sulfosalicylic acid turbidity scatter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ninhydrin reaction with free ammonia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bromocresol green binding at pH 4.2",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a BUN/Urea-to-Creatinine ratio markedly above normal (>20:1 in mg/dL) suggest clinically?",
+      "rationale": "Reduced renal tubular flow in prerenal dehydration, heart failure, or upper GI protein load increases passive urea reabsorption relative to creatinine.",
+      "choices": [
+        {
+          "text": "Intrinsic acute tubular necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prerenal azotemia or upper GI bleed",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low-protein vegetarian malnutrition",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe chronic hepatic failure",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which urinary biomarker detects early diabetic nephropathy years before standard urine dipstick proteinuria turns positive?",
+      "rationale": "Urine albumin-to-creatinine ratio (uACR) between 30–300 mg/g (moderately increased albuminuria / microalbuminuria) flags early glomerular barrier injury.",
+      "choices": [
+        {
+          "text": "Qualitative urinary ketone strip",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urine specific gravity refractometry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urine albumin-to-creatinine ratio",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "24-hour urinary uric acid crystal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is the CKD-EPI (or MDRD) estimated GFR (eGFR) equation superior to serum creatinine alone for staging chronic kidney disease?",
+      "rationale": "eGFR adjusts serum creatinine for age and sex (accounting for muscle-mass variation), uncovering early renal decline when creatinine still appears 'normal'.",
+      "choices": [
+        {
+          "text": "Replaces urinalysis microscopy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for blood sampling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures tubular glucose threshold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adjusts creatinine for age & sex",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In hyperuricemia and gout workups, how does the uricase enzymatic assay quantify serum uric acid?",
+      "rationale": "Uricase oxidizes uric acid to allantoin and H2O2; peroxidase couples H2O2 with a chromogen (or measures UV drop at 293 nm) proportionally.",
+      "choices": [
+        {
+          "text": "Uricase -> allantoin + H2O2 chromogen",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Jaffe picrate kinetic absorbance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phosphotungstate alkaline reduction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diacetyl monoxime acid heating",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When calculating total serum globulin from routine chemistry results, which simple formula is used?",
+      "rationale": "Serum Globulin (g/L) = Total Serum Protein (g/L) minus Serum Albumin (g/L), giving the Albumin-to-Globulin (A/G) ratio.",
+      "choices": [
+        {
+          "text": "Albumin divided by Transferrin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total Protein minus Albumin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Albumin minus Prealbumin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total Protein plus Fibrinogen",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-316": [
+    {
+      "text": "How does a 'Sandwich' ELISA detect and quantify a polyvalent viral antigen or hormone (such as HBsAg or TSH)?",
+      "rationale": "Capture antibody coated on the microwell binds the antigen, and an enzyme-labeled detection antibody binds a second epitope, producing color proportional to antigen concentration.",
+      "choices": [
+        {
+          "text": "Antigen coated + Patient Ab + Anti-IgG",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capture Ab + Antigen + Enzyme Ab",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Labeled Ag competes with sample Ag",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complement lyses sensitized sheep RBC",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does a 'Competitive' immunoassay produce an INVERSE relationship between signal intensity and patient analyte concentration?",
+      "rationale": "Unlabeled patient analyte competes with enzyme- or chemiluminescent-labeled analyte for limited antibody binding sites, so higher patient analyte leaves less bound label.",
+      "choices": [
+        {
+          "text": "Capture wells saturate below 1 pg/mL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excess conjugate washes off plate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sample & labeled Ag compete for Ab",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Substrate inhibits enzyme at high Ag",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of thorough microwell washing cycles between incubation steps in heterogeneous ELISA assays?",
+      "rationale": "Washing removes unbound sample antibodies and excess enzyme conjugate that would otherwise cause high background absorbance and false-positive results.",
+      "choices": [
+        {
+          "text": "Activates horseradish peroxidase dye",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stops sulfuric acid color reaction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coats plastic wells with antigen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes unbound enzyme conjugate",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Direct vs Indirect Immunofluorescence (IFA), which method offers higher signal amplification when detecting antinuclear antibodies (ANA)?",
+      "rationale": "Indirect IFA uses unlabeled patient primary autoantibody bound by multiple fluorochrome-labeled anti-human IgG secondary antibodies, amplifying fluorescence.",
+      "choices": [
+        {
+          "text": "Indirect IFA (multiple secondary Ab)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Neither uses fluorescence filters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both yield identical single fluor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Direct IFA (single labeled primary)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'high-dose hook effect' in one-step sandwich immunoassays (such as beta-hCG or ferritin), and how do you resolve it?",
+      "rationale": "Extreme antigen excess saturates both capture and detection antibodies separately, preventing sandwich formation and giving falsely low readings—resolved by diluting serum 1:10 or 1:100.",
+      "choices": [
+        {
+          "text": "Low Ag causes false high; concentrate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excess Ag blocks sandwich; dilute serum",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hemolysis quenches light; centrifuge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Heterophile Ab cross-links; heat serum",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does passive latex agglutination detect rheumatoid factor (RF) or C-reactive protein (CRP) visually?",
+      "rationale": "Polystyrene latex beads coated with human IgG or anti-CRP antibodies cross-link into visible clumps when mixed with positive patient serum.",
+      "choices": [
+        {
+          "text": "Fluorescent bands migrate on gel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Red cells lyse via complement MAC",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antibody-coated latex beads clump",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chemiluminescent photons flash once",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do human heterophile antibodies (such as HAMA—human anti-mouse antibodies) interfere with two-site mouse monoclonal sandwich assays?",
+      "rationale": "Heterophile antibodies bridge the mouse capture and detection antibodies even when no target antigen is present, producing false-positive elevations.",
+      "choices": [
+        {
+          "text": "Blocks substrate acid acidification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroys sample antigen completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Precipitates magnetic microparticles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bridges capture & detection Ab (false +)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do modern chemiluminescent microparticle immunoassays (CMIA / ECLIA) achieve wider dynamic range and lower detection limits than colorimetric ELISA?",
+      "rationale": "Photomultiplier counters detect single photon flashes from enzymatic or electrochemiluminescent labels across 5–6 orders of magnitude without optical absorbance saturation.",
+      "choices": [
+        {
+          "text": "Single-photon counting across wide range",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Requires no wash separation steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates all antibody specificity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uses naked-eye color chart matching",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the 'Cut-off Index' (S/CO ratio) represent in qualitative infectious-disease ELISA screening (e.g., HIV or HBsAg)?",
+      "rationale": "Dividing sample absorbance (S) by the run's calculated cut-off threshold (CO) normalizes inter-run variation; S/CO >=1.0 is reactive.",
+      "choices": [
+        {
+          "text": "Sensitivity % / specificity % ratio",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sample absorbance / cut-off threshold",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blank absorbance / positive control",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wash buffer volume / sample volume",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which confirmatory immunoblotting pattern (Western blot or line immunoassay) confirms true HIV-1 antibody reactivity?",
+      "rationale": "Reactivity against viral envelope glycoproteins (gp160, gp120, or gp41) plus core/polymerase bands (p24 or p31) per WHO/CDC criteria confirms infection.",
+      "choices": [
+        {
+          "text": "Non-specific background smear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blank strip with control dot only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Envelope (gp160/120/41) + p24/p31",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated weak p17 band alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-317": [
+    {
+      "text": "How do Phase I and Phase II hepatic biotransformation reactions convert lipophilic drugs into excretable metabolites?",
+      "rationale": "Phase I (cytochrome P450 oxidation, reduction, hydrolysis) introduces/exposes polar groups, while Phase II (glucuronidation, sulfation, glutathione) conjugates large water-soluble moieties.",
+      "choices": [
+        {
+          "text": "Phase I: glucuronide; II: CYP450 oxidation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phase I: renal filtration; II: absorption",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phase I: CYP450 functional; II: conjugate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Phase I: albumin binding; II: bile storage",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In acute paracetamol (acetaminophen) overdose, depletion of which hepatic tripeptide allows toxic NAPQI metabolite to cause centrilobular necrosis?",
+      "rationale": "CYP2E1 generates reactive N-acetyl-p-benzoquinone imine (NAPQI); once hepatic glutathione (GSH) is depleted, NAPQI binds hepatocyte proteins.",
+      "choices": [
+        {
+          "text": "Serum transferrin protein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Biliary bilirubin diglucuronide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pancreatic amylase zymogen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatic glutathione (GSH)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When collecting blood for Therapeutic Drug Monitoring (TDM) of vancomycin, gentamicin, or phenytoin, when is a 'trough' specimen drawn?",
+      "rationale": "Draw the trough sample immediately (within 30 minutes) before the next scheduled dose once steady-state (~4–5 half-lives) has been reached.",
+      "choices": [
+        {
+          "text": "Just before next dose at steady state",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Immediately after first loading pill",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "24 hours after stopping all therapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "15 minutes after starting IV infusion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do clinical laboratories monitor serum digoxin, lithium, phenytoin, and aminoglycosides closely via TDM?",
+      "rationale": "These drugs exhibit a narrow therapeutic index with steep dose-toxicity curves and wide inter-individual pharmacokinetic variability.",
+      "choices": [
+        {
+          "text": "Identical clearance in every adult",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Narrow therapeutic index & toxicity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Zero renal or hepatic elimination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inability to measure by immunoassay",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which laboratory combination supports acute methanol or ethylene glycol poisoning in a patient with severe high-anion-gap metabolic acidosis?",
+      "rationale": "An elevated serum osmolal gap (>10 mOsm/kg) early on, progressing to severe high-anion-gap acidosis as alcohol dehydrogenase forms formic or oxalic acid.",
+      "choices": [
+        {
+          "text": "Normal anion gap + severe hyperkalemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated hypoglycemia + normal pH",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High osmolal gap + high-AG acidosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low osmolal gap + respiratory alkalosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does acute lead toxicity produce microcytic anemia with coarse basophilic stippling on a peripheral blood smear?",
+      "rationale": "Lead inhibits delta-aminolevulinic acid dehydratase (ALAD) and ferrochelatase in heme synthesis plus pyrimidine 5'-nucleotidase, leaving undegraded rRNA aggregates.",
+      "choices": [
+        {
+          "text": "Blocks intestinal vitamin B12 uptake",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Activates erythropoietin receptors fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroys mature neutrophils in spleen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inhibits heme enzymes & 5'-nucleotidase",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is red blood cell acetylcholinesterase (or plasma butyrylcholinesterase) activity measured in suspected organophosphate pesticide poisoning?",
+      "rationale": "Organophosphates irreversibly phosphorylate cholinesterase active sites, depressing enzyme activity markedly and confirming exposure severity.",
+      "choices": [
+        {
+          "text": "Markedly depressed enzyme activity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Elevated plasma carboxyhemoglobin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ten-fold surge in enzyme activity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete disappearance of serum albumin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is urine the preferred matrix over blood for routine qualitative drugs-of-abuse immunoassay screening (cannabinoids, opioids, amphetamines)?",
+      "rationale": "Drugs and conjugated metabolites concentrate in urine and remain detectable for days rather than hours, with non-invasive collection.",
+      "choices": [
+        {
+          "text": "Reflects exact real-time impairment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Concentrates metabolites over days",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Requires no adulteration checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates GC-MS confirmation need",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In workplace or forensic toxicology, why must every presumptive positive urine immunoassay screen be confirmed by GC-MS or LC-MS/MS?",
+      "rationale": "Immunoassays can cross-react with structurally similar over-the-counter drugs; mass spectrometry provides definitive molecular-structure identification.",
+      "choices": [
+        {
+          "text": "GC-MS is cheaper than dipsticks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immunoassays miss all positive drugs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mass spec gives definitive ID",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Urine pH invalidates mass spectra",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does elevated carboxyhemoglobin (COHb) from generator or charcoal smoke cause severe tissue hypoxia despite a normal PaO2 on arterial blood gas?",
+      "rationale": "Carbon monoxide binds hemoglobin with ~200x higher affinity than O2 and shifts the oxyhemoglobin dissociation curve left, blocking O2 unloading to tissues.",
+      "choices": [
+        {
+          "text": "Converts Fe2+ into ferric methemoglobin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paralyzes pulmonary alveoli directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroys dissolved plasma O2 gas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "200x Hb affinity & left-shifted O2 curve",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-318": [
+    {
+      "text": "During integrated hospital rotation, a single patient's chemistry sample shows K+ 9.4 mmol/L, Ca2+ 0.35 mmol/L, and ALP 18 U/L with clear non-hemolyzed plasma. Cause?",
+      "rationale": "Classic potassium-EDTA contamination—either drawn in the wrong order of draw or poured from a lavender CBC tube into a chemistry tube.",
+      "choices": [
+        {
+          "text": "Acute tumor lysis syndrome surge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prolonged tourniquet venous stasis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe primary hyperparathyroidism",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Potassium-EDTA tube contamination",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A single patient's CSF arrives for chemistry (glucose/protein), microbiology (Gram stain/culture), and cell count in 3 numbered tubes. Which tube goes to Microbiology?",
+      "rationale": "Tube 1 often contains skin-plug contaminants from needle entry; Tube 2 goes to Microbiology (sterile), Tube 3 to Hematology cell count (least traumatic blood), and Tube 1/4 to Chemistry.",
+      "choices": [
+        {
+          "text": "Tube 2 (avoids skin plug flora)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pool all tubes before cell count",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tube 1 (highest skin flora risk)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discard all and redraw lumbar CSF",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On morning bench setup, you notice the blood-bank refrigerator temperature chart reads +11.5 C with an audible alarm. Immediate action?",
+      "rationale": "Transfer red-cell units immediately to a validated backup +1 to +6 C blood refrigerator, quarantine affected units for quality review, and log/report the compressor fault.",
+      "choices": [
+        {
+          "text": "Silence alarm and check next morning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Move units to backup fridge & quarantine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Transfuse warmest units first fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Place bags of ice directly on RBCs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When releasing an urgent positive malaria thick film (P. falciparum 4+ / 180,000 parasites/uL) from a febrile child, what communication standard applies?",
+      "rationale": "High-parasitemia P. falciparum is a critical clinical alert; phone the attending ward clinician immediately alongside urgent LIS entry so parenteral artesunate starts without delay.",
+      "choices": [
+        {
+          "text": "Batch with routine 4 PM OPD printouts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hand slip to cleaner for ward delivery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate phone alert + urgent report",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wait until thin film species review tomorrow",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which daily start-of-shift verification connects reagent management with analytical quality across Chemistry and Hematology benches?",
+      "rationale": "Check reagent onboard volumes, lot/expiry dates, distilled water supply, waste containers, and calibration status BEFORE running daily IQC.",
+      "choices": [
+        {
+          "text": "Skip prime cycles to save reagent cost",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Run patient samples before IQC finishes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Top up old reagent bottles with new lots",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verify reagent lots, expiry & calibration",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "While crossmatching blood for an obstetric hemorrhage patient, the ward calls urgently before IAT finishes. What safe emergency option exists?",
+      "rationale": "Issue uncrossmatched Group O Rh-negative (or ABO/Rh type-specific once ABO/Rh is verified) emergency RBCs per blood-bank emergency release policy while completing the crossmatch.",
+      "choices": [
+        {
+          "text": "Issue emergency O-neg / type-specific",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Release ungrouped random AB+ units",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skip post-issue compatibility checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refuse release for 90 minutes strict",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you prevent cross-contamination when subculturing positive blood-culture bottles onto blood, chocolate, and MacConkey agar plates?",
+      "rationale": "Work inside a Biosafety Cabinet, disinfect the bottle rubber septum with 70% alcohol, use a sterile venting needle/syringe, and flame/dispose loops properly.",
+      "choices": [
+        {
+          "text": "Pop bottle cap open on open bench",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "BSC, disinfect septum, sterile needle",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pour broth directly over open plates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Use one pipette across three bottles",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What documentation is required when a clinician cancels an ordered test after specimen collection has already reached reception?",
+      "rationale": "Record cancellation time, canceling clinician's name, and reason in the LIS audit log while retaining the specimen per retention policy in case of add-on requests.",
+      "choices": [
+        {
+          "text": "Report blank zeros on all analytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discard specimen immediately in sink",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Log time, clinician & reason in LIS",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delete order completely without trace",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hand-hygiene moments are mandatory for laboratory staff moving between specimen processing and clean administrative areas?",
+      "rationale": "Remove gloves, wash hands with soap and water (or alcohol handrub if unsoiled) after handling specimens, after doffing PPE, before eating, and upon leaving the lab.",
+      "choices": [
+        {
+          "text": "Over gloved hands between patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only at the end of Friday afternoon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Solely after visible blood splashes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "After specimens, doffing PPE & exit",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does integrating results across departments (e.g., correlating low Hb, spherocytes, high indirect bilirubin, and positive DAT) strengthen patient care?",
+      "rationale": "Cross-departmental correlation links hematology, chemistry, and immunohematology clues into a coherent diagnostic picture (autoimmune hemolytic anemia) for the clinician.",
+      "choices": [
+        {
+          "text": "Unifies clues into clear clinical picture",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delays reporting across three benches",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces physician clinical examination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for reference ranges",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
