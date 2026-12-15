@@ -1,0 +1,2360 @@
+{
+  "HIM-219": [
+    {
+      "text": "How does risk pooling protect households in a social health insurance scheme?",
+      "rationale": "Risk pooling collects contributions from healthy and sick members alike so high catastrophic care costs are shared rather than borne by one household.",
+      "choices": [
+        {
+          "text": "Eliminates the need for hospital accounting units",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees equal salaries for all clinic workers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spreads high illness costs across all members",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forces sick patients to pay full surgical bills",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under capitation payment, how is a primary care facility typically reimbursed?",
+      "rationale": "Capitation pays providers a fixed prospective sum per registered member for a set period, independent of how many individual visits occur.",
+      "choices": [
+        {
+          "text": "Hourly stipend paid strictly for night shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Separate bill for every bandage and pill used",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Percentage share of annual hospital profits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fixed fee per enrolled patient per period",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What main provider incentive risk is associated with pure fee-for-service payment?",
+      "rationale": "Because every extra test or visit generates additional revenue, fee-for-service can encourage supplier-induced demand and unnecessary procedures.",
+      "choices": [
+        {
+          "text": "Supplier-induced overuse of tests and visits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Complete refusal to accept emergency referrals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fixed monthly deficit regardless of workload",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Under-delivery of necessary diagnostic panels",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Ghana-Diagnostic Related Group (G-DRG) payment reimburse inpatient care?",
+      "rationale": "G-DRG bundles services for clinically similar diagnoses and procedures into a standardized flat tariff per admission or episode.",
+      "choices": [
+        {
+          "text": "Direct cash payment collected at triage desks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bundled flat tariff tied to diagnosis group",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Open-ended bill based on every syringe opened",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Equal annual block grant sent to every clinic",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What phenomenon occurs when mainly sick or high-risk people choose to enroll in voluntary insurance?",
+      "rationale": "Adverse selection disproportionately draws higher-risk enrollees into a pool, raising average claims and threatening financial sustainability.",
+      "choices": [
+        {
+          "text": "Cream skimming by competing drug suppliers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cost sharing through fixed pharmacy co-pays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adverse selection skewing the risk pool",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Moral hazard raising routine clinic visits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In health insurance economics, what defines consumer moral hazard?",
+      "rationale": "Insured individuals face lower out-of-pocket prices at the point of care, which can encourage higher utilization of services than if paying full price.",
+      "choices": [
+        {
+          "text": "Failing to renew an expired membership card",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delaying clinic claims submission past due",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withholding treatment from uninsured minors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Higher service use after getting coverage",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is Ghana's National Health Insurance Scheme (NHIS) considered more equitable than 'Cash and Carry' user fees?",
+      "rationale": "Prepayment and risk pooling shield households from sudden point-of-care charges, preventing delays in seeking essential care.",
+      "choices": [
+        {
+          "text": "Reduces catastrophic point-of-care payments",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts clinic care to formal salaried staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates tax funding from public budgets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Charges higher flat fees for rural patients",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary purpose of co-payments or deductibles in private insurance design?",
+      "rationale": "Modest cost-sharing keeps enrollees price-aware, sharing expenses and curbing low-value or unnecessary utilization.",
+      "choices": [
+        {
+          "text": "Replaces clinical guidelines for drug dosing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shares cost and tempers unnecessary demand",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees free elective overseas referrals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates administrative claims processing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do out-of-pocket payments represent the most regressive health financing mechanism?",
+      "rationale": "Because fixed service fees consume a much higher percentage of income for low-income families than for wealthier households.",
+      "choices": [
+        {
+          "text": "Charges salaried earners far higher shares",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Collects funds strictly from export tariffs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Takes larger income share from poor homes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Distributes premiums evenly across tax bands",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a major operational cause of NHIS claim rejections in Ghanaian hospitals?",
+      "rationale": "Missing clinician signatures, incompatible diagnosis-drug pairings, and incomplete coding frequently trigger audit deductions or rejections.",
+      "choices": [
+        {
+          "text": "Assigning valid unique unit folder numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeping active credentials on file annually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-checking tariffs prior to submission",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coding mismatches and missing documentation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-220": [
+    {
+      "text": "What is the main difference between a compiler and an interpreter?",
+      "rationale": "A compiler translates the whole source program into executable code before running, whereas an interpreter translates and executes line by line.",
+      "choices": [
+        {
+          "text": "Compiler skips syntax; interpreter skips bugs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compiler runs loops; interpreter saves files",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compiler edits text; interpreter draws menus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compiler translates all code before running",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which control structure repeats a block of code while a condition remains true?",
+      "rationale": "A while loop evaluates its boolean condition before each iteration and repeats execution until the condition evaluates to False.",
+      "choices": [
+        {
+          "text": "A while loop",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A comment statement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A single if branch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A constant declaration",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a syntax error mean when running a Python health data script?",
+      "rationale": "Syntax errors occur when code breaks the programming language's structural grammar (e.g., missing colon or unmatched parenthesis).",
+      "choices": [
+        {
+          "text": "Formula returns the wrong clinical average",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Code violates the language grammar rules",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "User typed an incorrect password on login",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Server disk ran out of free backup storage",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which variable data type best stores whether a patient is currently pregnant (True or False)?",
+      "rationale": "Boolean variables represent binary logical states (True/False), keeping conditional checks clear and compact.",
+      "choices": [
+        {
+          "text": "Character array",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Integer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boolean",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Floating-point",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a logic error differ from a runtime error in data-processing software?",
+      "rationale": "Logic errors let a program finish without crashing but yield incorrect output, whereas runtime errors halt execution mid-run.",
+      "choices": [
+        {
+          "text": "Prevents code from saving onto the drive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Crashes immediately while opening the file",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flags misspelled keywords before execution",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Runs smoothly yet produces wrong results",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do programmers store reusable calculations inside named functions?",
+      "rationale": "Encapsulating logic in functions eliminates copy-pasted code, improves readability, and allows targeted testing and reuse.",
+      "choices": [
+        {
+          "text": "Avoids duplicate code and eases testing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces database tables with plain loops",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deletes unused variables from memory disks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forces scripts to execute strictly offline",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Python, what is the value of 10 % 3 (modulus operator)?",
+      "rationale": "The modulus operator (%) returns the remainder after integer division: 10 divided by 3 equals 3 with a remainder of 1.",
+      "choices": [
+        {
+          "text": "3.33",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "3",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of drafting pseudocode before writing actual program code?",
+      "rationale": "Pseudocode outlines step-by-step program logic in plain structured language so designers can refine algorithms before worrying about syntax.",
+      "choices": [
+        {
+          "text": "Installs missing software driver packages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypts patient identifiers on networks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maps logic clearly without syntax clutter",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Compiles source scripts into binary apps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a while loop update its controlling condition variable inside the loop body?",
+      "rationale": "If the condition never changes toward False, execution repeats indefinitely in an infinite loop until terminated.",
+      "choices": [
+        {
+          "text": "Clears all compiled memory buffers early",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Closes open spreadsheet workbooks cleanly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts integers automatically into text",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents an unintended infinite loop",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What role does version control (such as Git) play in health software development?",
+      "rationale": "Version control tracks line-by-line history, lets teams collaborate safely on branches, and enables rolling back broken changes.",
+      "choices": [
+        {
+          "text": "Tracks code history and eases teamwork",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates all user acceptance testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces database backup tape schedules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speeds up wireless hospital LAN routers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-225": [
+    {
+      "text": "Place the classic System Development Life Cycle (SDLC) phases in standard order.",
+      "rationale": "Standard SDLC flows from planning and requirements analysis into design, implementation/building, testing, and ongoing maintenance.",
+      "choices": [
+        {
+          "text": "Plan, analyze, design, build, test, maintain",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Design, build, plan, maintain, analyze, test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Analyze, test, plan, maintain, design, build",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Build, test, design, analyze, maintain, plan",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During systems analysis, how does a functional requirement differ from a non-functional requirement?",
+      "rationale": "Functional requirements specify exact tasks the system must perform (e.g., register patient), while non-functional requirements govern quality attributes (speed, uptime, security).",
+      "choices": [
+        {
+          "text": "Lists server cables vs printed manuals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Defines what it does vs quality limits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Covers hardware costs vs staff schedules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Applies to interns vs senior managers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What do the four core symbols represent in a standard Data Flow Diagram (DFD)?",
+      "rationale": "DFDs depict external entities sending/receiving data, processes transforming it, data stores holding it, and data flows connecting them.",
+      "choices": [
+        {
+          "text": "Class, attribute, method, inheritance line",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Router, switch, firewall, wireless access",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Process, data store, flow, external entity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Table, index, trigger, foreign constraint",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which UML diagram best depicts how hospital staff roles interact with system features?",
+      "rationale": "Use-case diagrams map actors (e.g., clerk, doctor, cashier) against system functions (e.g., register visit, view lab result).",
+      "choices": [
+        {
+          "text": "Network subnet diagram",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Component wiring map",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Memory allocation chart",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Use-case diagram",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a rapid prototype built early when designing a new outpatient LHIMS module?",
+      "rationale": "Interactive mockups let clerks and clinicians test screens and catch missing fields early when changes are still inexpensive.",
+      "choices": [
+        {
+          "text": "Gathers early user feedback before coding",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skips database normalization completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates post-launch user help desks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces full security penetration audits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which feasibility check asks whether hospital staff have the skills to run a new system?",
+      "rationale": "Operational feasibility assesses organizational readiness, workflow fit, user acceptance, and staff capacity to sustain the system.",
+      "choices": [
+        {
+          "text": "Economic feasibility",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Operational feasibility",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Technical hardware sizing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Statutory legal compliance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key benefit of running old and new systems in parallel during cutover?",
+      "rationale": "Parallel conversion duplicates work temporarily but guarantees uninterrupted care and immediate fallback if defects appear in the new platform.",
+      "choices": [
+        {
+          "text": "Eliminates the need for staff orientation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Halves staff data-entry work immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Safe fallback if the new system fails",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces server hardware cost by fifty pct",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Agile development differ from the traditional Waterfall model?",
+      "rationale": "Agile delivers small tested increments in iterative sprints with frequent user review, whereas Waterfall completes fixed sequential phases.",
+      "choices": [
+        {
+          "text": "Avoids user testing until final launch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prohibits updating scope after kickoff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Freezes all requirements before starting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ships small slices in iterative sprints",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which requirements-gathering method best uncovers unspoken steps clerks actually take at triage?",
+      "rationale": "Direct workplace observation reveals real workarounds, bottlenecks, and informal steps that people often omit during interviews.",
+      "choices": [
+        {
+          "text": "Direct workflow observation on site",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reading outdated vendor sales brochures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sending anonymous public opinion surveys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking hospital electricity usage logs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the main goal of a Joint Application Development (JAD) workshop?",
+      "rationale": "Facilitated JAD sessions bring end-users, managers, and developers into one room to resolve workflow conflicts and finalize requirements faster.",
+      "choices": [
+        {
+          "text": "Trains security guards on visitor logbooks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aligns users and builders on requirements",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Evaluates supplier warranty bid contracts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tests backup server failover recovery speed",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-226": [
+    {
+      "text": "In an Entity-Relationship (ER) diagram, what do rectangles and diamonds conventionally represent?",
+      "rationale": "In classic Chen ER notation, rectangles represent entities (e.g., Patient, Ward) and diamonds denote the relationships linking them.",
+      "choices": [
+        {
+          "text": "Indexes and foreign triggers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Entities and relationships",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "SQL queries and result views",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Attributes and primary keys",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How is a many-to-many (M:N) relationship (e.g., patients and diagnoses) implemented relationally?",
+      "rationale": "Relational databases resolve M:N links using an associative/junction table storing foreign keys pointing to both parent entities.",
+      "choices": [
+        {
+          "text": "Repeating diagnosis columns one to twenty",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Comma-separated list inside Patients row",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Junction table holding both foreign keys",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting duplicate patients every Friday",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What extra dependency must be removed to satisfy Second Normal Form (2NF) after 1NF?",
+      "rationale": "2NF removes partial dependencies so every non-key attribute depends on the entire composite primary key, not just part of it.",
+      "choices": [
+        {
+          "text": "Duplicate rows stored inside backup drives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All foreign keys pointing to parent tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transitive link between two non-key fields",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Partial dependency on a composite key",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which redundancy problem is removed when normalizing a table from 2NF to Third Normal Form (3NF)?",
+      "rationale": "3NF eliminates transitive dependencies where one non-key column determines another non-key column.",
+      "choices": [
+        {
+          "text": "Transitive non-key dependencies",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Atomic single-value field limits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Automated daily backup schedules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Required integer primary-key rules",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In database transactions, what does the 'A' (Atomicity) in ACID guarantee?",
+      "rationale": "Atomicity treats a transaction as an indivisible all-or-nothing unit: if one step fails, prior steps roll back completely.",
+      "choices": [
+        {
+          "text": "Queries run automatically across servers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All steps commit or entire unit rolls back",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Backup files compress into smaller archives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "User passwords expire every thirty days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which database anomaly occurs when inserting a new drug fails because no patient has received it yet?",
+      "rationale": "An insertion anomaly arises in unnormalized tables when independent facts cannot be recorded without attaching unrelated entity data.",
+      "choices": [
+        {
+          "text": "Deletion anomaly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Referential cascade",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Insertion anomaly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Modification anomaly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a database VIEW differ from a physical base table?",
+      "rationale": "A standard VIEW stores only a named SQL query definition, computing current rows dynamically without duplicating physical table storage.",
+      "choices": [
+        {
+          "text": "Unindexed text file exported every month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Permanent disk copy refreshed manually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hidden backup folder on external storage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Virtual saved query, no duplicate rows",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a differential backup differ from an incremental backup?",
+      "rationale": "Differential backups save everything changed since the last full backup, while incremental backups save only changes since the most recent backup of any type.",
+      "choices": [
+        {
+          "text": "Copies all changes since last full backup",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Copies only user login audit log records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copies only changes since last daily backup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copies the entire database every single run",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the SQL command ROLLBACK accomplish inside an uncommitted transaction?",
+      "rationale": "ROLLBACK reverses all pending inserts, updates, or deletes made since the transaction started, restoring the previous consistent state.",
+      "choices": [
+        {
+          "text": "Saves all pending updates onto disk permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Undoes pending changes back to safe state",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Drops the entire table schema from memory",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grants read permission to reporting clerks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a composite primary key sometimes used in a Ward_Allocations junction table?",
+      "rationale": "Combining two columns (e.g., patient_id and bed_date or admission_id) uniquely identifies each row when neither column is unique alone.",
+      "choices": [
+        {
+          "text": "SQL rejects single-column keys on views",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Foreign keys forbid indexing single IDs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Two columns jointly identify each row",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Single integer keys cannot store dates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-227": [
+    {
+      "text": "Which network device forwards packets between different IP subnets (e.g., clinic LAN and internet)?",
+      "rationale": "Routers operate at Layer 3 using IP routing tables to forward packets across separate networks and subnets.",
+      "choices": [
+        {
+          "text": "Signal repeater",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unmanaged hub",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Router",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Passive patch panel",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a managed network switch improve over an old Ethernet hub?",
+      "rationale": "Switches learn device MAC addresses and forward frames strictly to the destination port, reducing collisions and unnecessary traffic.",
+      "choices": [
+        {
+          "text": "Filters web ads using DNS block lists",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigns public IP addresses worldwide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Broadcasts every packet to all cables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sends frames only to target MAC port",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the difference between network bandwidth and actual throughput?",
+      "rationale": "Bandwidth is the link's theoretical maximum transfer capacity, whereas throughput measures the actual successful data rate delivered.",
+      "choices": [
+        {
+          "text": "Max link capacity vs real data rate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "IP version count vs port number range",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Router RAM size vs power consumption",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cable length limit vs Wi-Fi frequency",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which metric measures the round-trip time delay for a packet traveling to the EHR server and back?",
+      "rationale": "Latency measures packet transmission delay (commonly in milliseconds), distinct from bulk bandwidth capacity.",
+      "choices": [
+        {
+          "text": "Throughput",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Latency",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bandwidth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Attenuation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which TCP/IP protocol automatically assigns IP addresses, subnet masks, and gateways to clinic PCs?",
+      "rationale": "Dynamic Host Configuration Protocol (DHCP) leases IP settings automatically to connecting devices, avoiding manual conflicts.",
+      "choices": [
+        {
+          "text": "SNMP",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SMTP",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DHCP",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "HTTPS",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does DNS matter when hospital staff open a web-based DHIMS2 portal URL?",
+      "rationale": "The Domain Name System resolves human-readable hostnames into numerical IP addresses that routers use to locate the server.",
+      "choices": [
+        {
+          "text": "Blocks phishing emails before delivery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boosts wireless signal across thick walls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypts passwords during browser logins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Translates domain names to IP addresses",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does TCP differ from UDP when transmitting clinical lab results across a network?",
+      "rationale": "TCP is connection-oriented with acknowledgments, ordering, and retransmission; UDP sends datagrams faster with minimal overhead and no guarantee.",
+      "choices": [
+        {
+          "text": "TCP verifies delivery; UDP skips acks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "TCP ignores order; UDP guarantees order",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "TCP requires Wi-Fi; UDP runs on copper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "TCP replaces HTTP; UDP encrypts logins",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary role of a network firewall at a district hospital gateway?",
+      "rationale": "Firewalls enforce access-control rules inspecting inbound and outbound traffic to block unauthorized ports and external threats.",
+      "choices": [
+        {
+          "text": "Assigns static cables to ward printers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Filters traffic using security rules",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stores daily copies of imaging folders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts digital audio to analog waves",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should hospital Wi-Fi networks run WPA3 or WPA2-Enterprise instead of open access?",
+      "rationale": "Strong wireless security encrypts over-the-air frames and authenticates authorized staff/devices, protecting patient traffic from eavesdropping.",
+      "choices": [
+        {
+          "text": "Doubles internet fiber uplink capacity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes the need for network switches",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypts Wi-Fi and verifies devices",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents physical Ethernet cable bends",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A clinic PC cannot reach the EHR server by name or IP; ping 127.0.0.1 succeeds. What did that test verify?",
+      "rationale": "Pinging the loopback address (127.0.0.1) confirms the host's internal TCP/IP stack works, narrowing the fault to cabling, NIC, switch, or routing.",
+      "choices": [
+        {
+          "text": "DHCP lease server is powered on locally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "EHR database service is accepting logins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "External ISP fiber line has no faults",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Local PC TCP/IP stack is functioning",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-228": [
+    {
+      "text": "Which core mechanism distinguishes reversible cellular injury (e.g., swelling) from necrosis?",
+      "rationale": "Cells recover if the stressor clears before severe membrane rupture and irreversible mitochondrial failure trigger lytic death.",
+      "choices": [
+        {
+          "text": "Mitochondria irreversibly lose all ATP",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nuclear DNA fragments into dead debris",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enzymes leak out triggering tissue rot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cell membrane survives prior to lysis",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which five cardinal signs characterize classic acute inflammation?",
+      "rationale": "Acute inflammation manifests with heat (calor), redness (rubor), swelling (tumor), pain (dolor), and loss of function (functio laesa).",
+      "choices": [
+        {
+          "text": "Heat, redness, swelling, pain, dysfunction",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cyanosis, tremor, nausea, vertigo, alopecia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pallor, chills, bruising, pruritus, fatigue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Jaundice, thirst, cough, rash, paresthesia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does apoptosis differ from coagulative necrosis in tissue pathology?",
+      "rationale": "Apoptosis is energy-dependent programmed cell death without membrane leakage or surrounding inflammation, unlike messy necrotic cell lysis.",
+      "choices": [
+        {
+          "text": "Sudden rupture causing heavy inflammation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ordered cell death, no inflammation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Random lysis driven by external trauma",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uncontrolled mitosis forming a solid mass",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core defect drives clinical manifestations in Type 1 diabetes mellitus?",
+      "rationale": "Type 1 diabetes results from autoimmune destruction of insulin-producing pancreatic beta cells, causing absolute insulin deficiency.",
+      "choices": [
+        {
+          "text": "Overproduction of adrenal cortisol hormone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduced skeletal muscle insulin receptors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Autoimmune loss of pancreatic beta cells",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excess renal excretion of active insulin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does systolic heart failure differ pathophysiologically from diastolic heart failure?",
+      "rationale": "Systolic failure (HFrEF) impairs ventricular pumping/ejection fraction; diastolic failure (HFpEF) stiffens the myocardium, impairing filling.",
+      "choices": [
+        {
+          "text": "Valve narrowing vs rapid atrial flutter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pulmonary clot vs pericardial tamponade",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low heart rate vs elevated arterial load",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weak ejection vs stiff wall filling",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which primary airway change triggers wheezing and air trapping during an acute asthma attack?",
+      "rationale": "Asthma causes reversible airway hyperresponsiveness with bronchoconstriction, mucosal edema, and thick mucus plugging.",
+      "choices": [
+        {
+          "text": "Reversible airway spasm and swelling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fibrous stiffening of pleural membranes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Permanent alveolar septum destruction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete obstruction of pulmonary veins",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is an accurate understanding of hypertension pathophysiology useful during ICD coding?",
+      "rationale": "ICD combination rules depend on documented causal links between hypertension and target-organ complications (e.g., heart failure, CKD).",
+      "choices": [
+        {
+          "text": "Replaces blood pressure cuff calibration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Links related heart or kidney complications",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates the need for physician discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows coders to prescribe antihypertensives",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does prerenal acute kidney injury differ from intrinsic acute tubular necrosis?",
+      "rationale": "Prerenal AKI stems from reduced renal perfusion (e.g., hypovolemia) before cell death, whereas intrinsic ATN directly damages tubular epithelium.",
+      "choices": [
+        {
+          "text": "Autoimmune nephritis vs polycystic genes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High urine output vs chronic renal scars",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low perfusion vs direct tubule injury",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ureteral stone block vs bladder infection",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What characterizes the pathogenesis of ischemic stroke compared to hemorrhagic stroke?",
+      "rationale": "Ischemic stroke blocks cerebral blood supply via thrombus or embolus, whereas hemorrhagic stroke results from bleeding after vessel rupture.",
+      "choices": [
+        {
+          "text": "Demyelination vs peripheral nerve crush",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cortical seizure vs brainstem hematoma",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Viral meningitis vs epidural disk slip",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vessel occlusion vs vessel wall rupture",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does prolonged immobility raise the risk of pulmonary embolism in hospitalized patients?",
+      "rationale": "Immobility reduces skeletal muscle pumping, causing venous stasis (part of Virchow's triad) that fosters deep vein thrombi that can embolize.",
+      "choices": [
+        {
+          "text": "Venous stasis promotes deep vein clots",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low activity triggers excess mucus plugs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bone density loss weakens lung bronchi",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduced fluid intake inflames pericardium",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-229": [
+    {
+      "text": "In object-oriented programming (OOP), what does encapsulation achieve?",
+      "rationale": "Encapsulation groups attributes and methods inside a class and restricts direct external access to internal state via defined interfaces.",
+      "choices": [
+        {
+          "text": "Bundles data and methods, hides internals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Runs multiple loops across remote servers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows child classes to drop parent fields",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts objects into raw bitmap images",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does inheritance support maintainable hospital software design?",
+      "rationale": "Inheritance lets specialized subclasses (e.g., InpatientEncounter) reuse and extend attributes/methods from a base class without duplication.",
+      "choices": [
+        {
+          "text": "Locks user interfaces to one screen size",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Child classes reuse shared parent traits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces unit testing during code reviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deletes unused database records overnight",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does polymorphism allow when calling a .generate_report() method on different document classes?",
+      "rationale": "Polymorphism lets distinct classes share the same method interface while executing class-specific implementations dynamically.",
+      "choices": [
+        {
+          "text": "Blocks external modules from reading JSON",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forces every class to share identical output",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Same call triggers class-specific logic",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents subclasses from adding new fields",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which HTTP method is conventionally used by a REST API to retrieve a patient record without modifying it?",
+      "rationale": "GET is a safe, read-only HTTP request intended strictly for fetching resources; POST, PATCH, and DELETE modify state.",
+      "choices": [
+        {
+          "text": "PATCH",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "POST",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DELETE",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GET",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a REST API response, what does HTTP status code 404 Not Found tell the client app?",
+      "rationale": "Status 404 indicates the server is reachable, but the requested endpoint or specific resource identifier does not exist.",
+      "choices": [
+        {
+          "text": "Requested resource does not exist",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Client session token is newly minted",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "User succeeded in saving the new row",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Server database crashed unexpectedly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should web forms validate patient input both in the browser and on the server?",
+      "rationale": "Client-side checks give users instant guidance, while server-side validation enforces security because browser rules can be bypassed.",
+      "choices": [
+        {
+          "text": "Dual checks remove need for database keys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Browser aids speed; server ensures safety",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Browser scripts cannot be bypassed ever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Server checks cannot catch missing digits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do parameterized SQL queries prevent SQL injection attacks on login forms?",
+      "rationale": "Parameter binding treats user-supplied text strictly as literal values rather than executable SQL commands.",
+      "choices": [
+        {
+          "text": "Disables error logging on failed requests",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compresses passwords to reduce table size",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Separates SQL code from input values",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forces users to log in using numeric PINs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do applications use try / except (exception handling) around external API or file calls?",
+      "rationale": "Exception blocks catch expected failures (timeouts, missing files) gracefully so the app logs details and informs users instead of crashing.",
+      "choices": [
+        {
+          "text": "Replaces automated unit regression testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypts outgoing JSON response payloads",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees remote servers never go offline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Handles failures without abrupt crashes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the difference between unit testing and integration testing?",
+      "rationale": "Unit tests verify individual functions in isolation, whereas integration tests confirm combined components (e.g., API + database) work together.",
+      "choices": [
+        {
+          "text": "Single parts vs interacting modules",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Runs only at launch vs runs before coding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checks backup tapes vs checks staff roles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tests screen colors vs server power cords",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is JSON preferred over plain unstructured text for exchanging data across web APIs?",
+      "rationale": "JSON uses standardized key-value objects and arrays that nearly every modern language parses quickly and reliably.",
+      "choices": [
+        {
+          "text": "Requires proprietary desktop licenses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structured, lightweight, easy to parse",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Encrypts every key without using HTTPS",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stores relational tables as video clips",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-230": [
+    {
+      "text": "What does the Swiss Cheese Model of medical error illustrate in patient safety?",
+      "rationale": "Reason's model shows every safeguard layer has holes; serious harm occurs when system gaps align simultaneously, not solely from one individual.",
+      "choices": [
+        {
+          "text": "Checklists guarantee zero adverse outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Errors slip when multiple defenses align",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Punitive fines remove all system failures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single tired staff cause every harm event",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'near miss' differ from an adverse event in incident reporting?",
+      "rationale": "A near miss is an error intercepted (or harmlessly avoided) before reaching the patient, giving teams a free chance to fix weaknesses.",
+      "choices": [
+        {
+          "text": "Expected drug side effect noted on chart",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serious harm requiring surgical repair",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Error caught before reaching the patient",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Scheduled audit performed every quarter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the core aim of a 'just culture' in hospital safety reporting?",
+      "rationale": "Just culture distinguishes honest human slips and system flaws (coached/fixed) from reckless behavior (held accountable), encouraging reporting.",
+      "choices": [
+        {
+          "text": "Ignores willful breaches of safety rules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fires staff after any first minor slip",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hides serious errors from leadership logs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Balances learning from errors with duty",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which structured communication tool standardizes urgent clinical handovers (Situation, Background, Assessment, Recommendation)?",
+      "rationale": "SBAR ensures concise, predictable escalation of patient status across nurses, doctors, and shift handovers.",
+      "choices": [
+        {
+          "text": "SBAR framework",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "SMART goal matrix",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PDCA cycle sheet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SWOT grid analysis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Failure Mode and Effects Analysis (FMEA) differ from Root Cause Analysis (RCA)?",
+      "rationale": "FMEA proactively maps where a process might fail before harm happens; RCA investigates retrospectively after an incident has occurred.",
+      "choices": [
+        {
+          "text": "FMEA tracks billing; RCA counts ward beds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "FMEA is proactive; RCA reviews past harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "FMEA runs yearly; RCA checks room lights",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "FMEA assigns blame; RCA writes job specs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Place the four iterative stages of the Deming/PDSA quality improvement cycle in order.",
+      "rationale": "Teams Plan a change, Do a small-scale test, Study the resulting data, and Act to adopt, adapt, or abandon it.",
+      "choices": [
+        {
+          "text": "Act, Study, Do, Plan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Do, Act, Plan, Study",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plan, Do, Study, Act",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Study, Plan, Act, Do",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice defines a 'sentinel event' (or 'never event') requiring immediate investigation?",
+      "rationale": "Preventable, catastrophic occurrences such as wrong-site surgery or retained foreign objects signal serious safety-system breakdowns.",
+      "choices": [
+        {
+          "text": "Ten-minute delay at outpatient pharmacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Duplicate appointment reminder SMS text",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minor ink smudge on a triage tally pad",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wrong-site surgery or fatal mix-up",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Donabedian's quality framework, what do structure, process, and outcome measure respectively?",
+      "rationale": "Structure assesses resources/settings, process evaluates care actions delivered, and outcome tracks actual patient health results.",
+      "choices": [
+        {
+          "text": "Inputs, care steps, patient results",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Drug prices, lab brands, and roof repairs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Staff ages, shift hours, and fuel budgets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Visitor counts, meals, and parking spaces",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a surgical safety checklist read aloud across team members before skin incision?",
+      "rationale": "WHO's time-out verifies patient identity, exact procedure/site, allergies, and critical equipment aloud across the full team.",
+      "choices": [
+        {
+          "text": "Calculates anesthesia billing tariffs early",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirms patient, site, risks, equipment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Schedules post-op discharge transport van",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documents visiting hours for family kin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does hospital accreditation differ from basic minimum facility licensing?",
+      "rationale": "Licensing verifies mandatory baseline safety thresholds to operate legally; accreditation assesses higher continuous-improvement standards.",
+      "choices": [
+        {
+          "text": "Replaces statutory health ministry laws",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates routine patient safety audits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tests higher voluntary quality standards",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Applies strictly to rural drug dispensaries",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-231": [
+    {
+      "text": "What does the 'value proposition' section of a health startup business model clarify?",
+      "rationale": "The value proposition specifies the exact pain point solved and why target customers would pick the solution over alternatives.",
+      "choices": [
+        {
+          "text": "Bank account branch routing numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Annual staff leave rotation calendar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Core problem solved for target users",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exact paint color of the clinic lobby",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a SWOT analysis of a new digital health record service, how is a strong local competitor classified?",
+      "rationale": "Competitors lie outside the venture's direct internal control and threaten market share, placing them under External Threats.",
+      "choices": [
+        {
+          "text": "Internal weakness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "External opportunity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Internal strength",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "External threat",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A health IT service has fixed monthly costs of GHS 2,000, charges GHS 50 per clinic, with GHS 30 variable cost. What is break-even volume?",
+      "rationale": "Contribution margin = GHS 50 - GHS 30 = GHS 20/clinic. Break-even = GHS 2,000 / GHS 20 = 100 clinics monthly.",
+      "choices": [
+        {
+          "text": "100 clinics monthly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "67 clinics monthly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "250 clinics monthly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "40 clinics monthly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a founder draft a cash-flow projection separately from a profit-and-loss statement?",
+      "rationale": "A profitable venture can still fail if incoming payments arrive late while rent and payroll come due—cash-flow statements track actual liquidity timing.",
+      "choices": [
+        {
+          "text": "Eliminates unpaid customer invoices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracks timing of real cash in and out",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces mandatory tax filing receipts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees instant bank loan approval",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the main purpose of building a Minimum Viable Product (MVP) before full launch?",
+      "rationale": "An MVP ships the core solving feature early to validate real user adoption and collect feedback before heavy investment.",
+      "choices": [
+        {
+          "text": "Blocks competitors from copying ideas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces legal business registration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tests core demand cheaply with users",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Spends full budget on glossy marketing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ethical practice is essential when pitching a health-data product to Ghanaian clinics?",
+      "rationale": "Transparency on pricing, tested capabilities, and strict compliance with Ghana's Data Protection Act (Act 843) builds sustainable institutional trust.",
+      "choices": [
+        {
+          "text": "Hiding recurring software license fees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Promising zero errors without testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing client lists without approval",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Honest claims and privacy compliance",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does equity financing differ from debt financing for a small startup?",
+      "rationale": "Equity raises cash in exchange for ownership stakes without fixed repayment schedules, whereas debt requires scheduled principal-plus-interest repayments.",
+      "choices": [
+        {
+          "text": "Sells ownership share; no fixed loan",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Borrows funds with scheduled interest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Charges staff fees to join the team",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relies solely on free donor vouchers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes a mission statement from a vision statement in business planning?",
+      "rationale": "A mission explains why the organization exists and serves customers today; a vision describes the long-term future impact it aspires to reach.",
+      "choices": [
+        {
+          "text": "Staff phone list vs office floor map",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Current purpose vs future aspiration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Monthly tax rate vs bank overdraft fee",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supplier invoice vs customer receipt",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a formal customer discovery interview stronger than asking friends if they like an idea?",
+      "rationale": "Neutral interviews explore past behaviors, pain points, and willingness to pay rather than gathering polite encouragement.",
+      "choices": [
+        {
+          "text": "Replaces all product pricing math later",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees polite praise for the founder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tests real habits and willingness to pay",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Avoids hearing flaws in early concepts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which business-plan section summarizes key points of the venture on one to two pages for investors?",
+      "rationale": "The executive summary distills the problem, solution, market, team, and funding request so readers quickly assess feasibility.",
+      "choices": [
+        {
+          "text": "Supplier contract log",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Balance sheet ledger",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Technical appendix",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Executive summary",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

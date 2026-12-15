@@ -1,0 +1,2360 @@
+{
+  "HIM-112": [
+    {
+      "text": "Which hardware component executes program instructions and arithmetic calculations inside a clinic desktop?",
+      "rationale": "The Central Processing Unit (CPU) fetches, decodes, and executes instructions and performs arithmetic/logic operations.",
+      "choices": [
+        {
+          "text": "Central Processing Unit (CPU)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Uninterruptible Power Unit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Solid-State Storage Drive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Random Access Memory module",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary role of an operating system on a hospital records workstation?",
+      "rationale": "An operating system coordinates processor, memory, storage, and peripheral resources while providing the platform for applications.",
+      "choices": [
+        {
+          "text": "Replaces physical network Ethernet cables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Manages hardware resources and runs apps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Generates national NHIS tariff schedules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnoses patient laboratory blood samples",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should hospital workstations run behind an Uninterruptible Power Supply (UPS)?",
+      "rationale": "A UPS bridges brief power outages and voltage dips so staff can save open records cleanly without database corruption.",
+      "choices": [
+        {
+          "text": "Eliminates the need for antivirus updates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces regular offsite database backups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents abrupt shutdowns and file corruption",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Doubles internet download speed on wards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which file format preserves exact document layout across different devices without accidental edits?",
+      "rationale": "PDF locks fonts, pagination, and layout across operating systems and discourages casual modification of issued reports.",
+      "choices": [
+        {
+          "text": "Unformatted plain text (.txt)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Comma-separated values (.csv)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Temporary swap file (.tmp)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Portable Document Format (PDF)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does ransomware threaten a district hospital's electronic patient records?",
+      "rationale": "Ransomware encrypts accessible files and network shares, blocking clinical access unless a decryption ransom is paid.",
+      "choices": [
+        {
+          "text": "Encrypts files and demands payment for keys",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cleans temporary cache folders automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speeds up printer spooling at triage desks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts spreadsheets into relational tables",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which keyboard shortcut locks a Windows workstation immediately when a clerk steps away?",
+      "rationale": "Pressing Windows key + L locks the active session immediately so unauthorized passersby cannot view open patient screens.",
+      "choices": [
+        {
+          "text": "Ctrl + Shift + S",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Windows key + L",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ctrl + Alt + P",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alt + Shift + F",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes system software from application software in a health records office?",
+      "rationale": "System software (OS and drivers) runs the computer hardware, whereas application software performs specific user tasks like word processing.",
+      "choices": [
+        {
+          "text": "System needs internet; apps work only offline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "System edits letters; apps cool the processor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "System runs hardware; apps perform user tasks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "System is freeware; apps never require setup",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is storing patient spreadsheets on an unencrypted personal USB flash drive risky?",
+      "rationale": "Portable USB drives are easily lost or stolen, exposing unencrypted personal health records to anyone who plugs them in.",
+      "choices": [
+        {
+          "text": "Windows blocks opening files from USB ports",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "USB drives erase Excel formulas automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flash storage corrupts dates after one week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lost drives expose confidential data easily",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which productivity tool feature quickly summarizes thousands of outpatient visits by ward and sex?",
+      "rationale": "PivotTables group, count, and cross-tabulate large raw spreadsheets dynamically without manually writing complex formulas.",
+      "choices": [
+        {
+          "text": "Spreadsheet PivotTable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Desktop screen snipping",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Word mail-merge wizard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slide master animation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What security benefit do regular operating system updates provide on clinic computers?",
+      "rationale": "Security patches close newly discovered flaws that malware and network attackers exploit to compromise systems.",
+      "choices": [
+        {
+          "text": "Increases physical hard drive disk capacity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patches known software vulnerabilities promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Converts older monitors into touchscreens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes the need for staff login passwords",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-113": [
+    {
+      "text": "In Ghana's health sector, how does the Ministry of Health (MOH) differ from the Ghana Health Service (GHS)?",
+      "rationale": "MOH formulates national health policy, mobilizes resources, and oversees agencies, while GHS is the public service delivery agency.",
+      "choices": [
+        {
+          "text": "MOH funds private labs; GHS regulates drugs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MOH sets policy; GHS delivers public services",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "MOH runs clinics; GHS writes parliamentary acts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MOH trains doctors; GHS audits all universities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which level represents the foundational community-based primary care unit in Ghana's GHS structure?",
+      "rationale": "Community-based Health Planning and Services (CHPS) brings essential preventive and basic curative care directly to rural and urban zones.",
+      "choices": [
+        {
+          "text": "Quaternary specialist unit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Regional medical store",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CHPS compound and zone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Teaching referral hospital",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What role does the Christian Health Association of Ghana (CHAG) play in Ghana's healthcare delivery?",
+      "rationale": "CHAG is a major faith-based network of mission hospitals and clinics partnering with MOH to deliver care, especially in underserved districts.",
+      "choices": [
+        {
+          "text": "National regulator approving imported vaccines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Statutory body licensing medical laboratory staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Private insurer covering only civil servants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Faith-based network delivering partner care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's three-tier referral system, where does a district hospital sit?",
+      "rationale": "District hospitals act as the first referral level supporting sub-district health centres and CHPS zones with inpatient and surgical care.",
+      "choices": [
+        {
+          "text": "First referral level above sub-district care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Household outreach post staffed by volunteers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sole regulator of regional health directorates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National apex center for organ transplantation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which agency manages Ghana's National Health Insurance Scheme (NHIS) operations and claims?",
+      "rationale": "The National Health Insurance Authority (NHIA) administers NHIS enrollment, provider credentialing, tariffs, and claims reimbursement.",
+      "choices": [
+        {
+          "text": "Food and Drugs Authority of Ghana (FDA)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National Health Insurance Authority (NHIA)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Medical and Dental Council of Ghana (MDC)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Health Facilities Regulatory Agency (HeFRA)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statutory body inspects and licenses both public and private healthcare facilities in Ghana?",
+      "rationale": "HeFRA (under Act 829) regulates, inspects, and licenses health facilities across Ghana to enforce minimum infrastructure and safety standards.",
+      "choices": [
+        {
+          "text": "Pharmacy Council of Ghana Inspectorate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National Ambulance Service Directorate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Health Facilities Regulatory Agency (HeFRA)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ghana College of Physicians and Surgeons",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary clinical function of Teaching Hospitals such as Korle Bu or Komfo Anokye?",
+      "rationale": "Teaching hospitals sit at the tertiary apex, providing complex specialist referrals, clinical training, and health research.",
+      "choices": [
+        {
+          "text": "Routine community immunization home visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Licensing community pharmacies and drug shops",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Issuing district birth and death certificates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tertiary specialist care, training, research",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does an active NHIS membership card affect care at credentialed Ghanaian facilities?",
+      "rationale": "Active NHIS status entitles members to services within the approved NHIS benefit package without out-of-pocket point-of-care fees.",
+      "choices": [
+        {
+          "text": "Covers approved benefit-package services",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Covers international air ambulance evacuation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates patient registration at records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees free elective cosmetic surgery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Who leads clinical and public health coordination across all sub-districts within a Ghanaian district?",
+      "rationale": "The District Director of Health Services heads the District Health Management Team overseeing public health and sub-district facilities.",
+      "choices": [
+        {
+          "text": "Registrar of Allied Health Professions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "District Director of Health Services",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Regional Minister's Chief Budget Officer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chief Executive Officer of Teaching Hospital",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a formal referral letter essential when transferring a patient from a health centre to a regional hospital?",
+      "rationale": "A structured referral note communicates prior findings, treatments given, and reason for transfer so higher-level clinicians avoid delays.",
+      "choices": [
+        {
+          "text": "Waives all laboratory fees automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Authorizes immediate surgical discharge home",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shares clinical findings and ensures continuity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces the patient's permanent record number",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-124": [
+    {
+      "text": "Why is the combining vowel 'o' dropped in the term 'gastritis' but kept in 'gastroenterology'?",
+      "rationale": "The combining vowel drops before a suffix starting with a vowel (-itis) but stays between two roots (gastr/o + enter/o).",
+      "choices": [
+        {
+          "text": "Dropped in acute disease; kept in chronic care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dropped for Latin roots; kept for Greek roots",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dropped before vowel suffix; kept before root",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dropped in outpatient notes; kept in discharge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the medical term 'hepatomegaly' mean when decoding a clinical diagnosis?",
+      "rationale": "Hepat/o means liver and -megaly means abnormal enlargement, so hepatomegaly denotes an enlarged liver.",
+      "choices": [
+        {
+          "text": "Surgical removal of the gallbladder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic inflammation of the spleen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Malignant tumor of the pancreas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abnormal enlargement of the liver",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pair of prefixes expresses opposite meanings in clinical documentation?",
+      "rationale": "Brady- means slow (as in bradycardia) while tachy- means fast (as in tachycardia).",
+      "choices": [
+        {
+          "text": "Brady- (slow) and tachy- (fast)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hyper- (above) and supra- (over)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Endo- (within) and intra- (inside)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dys- (painful) and mal- (poor)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In surgical coding, how does a '-stomy' procedure differ from an '-ectomy' procedure?",
+      "rationale": "The suffix -stomy indicates creating a surgical opening (e.g., colostomy), whereas -ectomy indicates surgical excision/removal.",
+      "choices": [
+        {
+          "text": "-stomy sutures tissue; -ectomy punctures fluid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "-stomy creates an opening; -ectomy excises",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "-stomy repairs a hernia; -ectomy crushes stones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "-stomy views a cavity; -ectomy records waves",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What clinical finding is documented by the term 'dyspnea'?",
+      "rationale": "Dys- means difficult or labored and -pnea refers to breathing, making dyspnea shortness of breath or labored respiration.",
+      "choices": [
+        {
+          "text": "Rapid irregular heartbeat at rest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Painful or difficult swallowing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Difficult or labored breathing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reduced urine output over 24 hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which body plane divides the human body into anterior (front) and posterior (back) portions?",
+      "rationale": "The frontal (coronal) plane runs vertically from side to side, separating anterior and posterior aspects.",
+      "choices": [
+        {
+          "text": "Transverse horizontal plane",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Midsagittal median plane",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oblique diagonal section",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Frontal (coronal) plane",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the root 'nephr/o' refer to in terms like nephrolithiasis and nephropathy?",
+      "rationale": "Nephr/o is the Greek combining form for kidney (parallel to the Latin root ren/o).",
+      "choices": [
+        {
+          "text": "Kidney",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bladder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nerve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Liver",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do hospital safety policies place abbreviations like 'U' (for units) or 'QD' on a Do-Not-Use list?",
+      "rationale": "Handwritten 'U' can be misread as '0' or '4' (causing tenfold overdoses) and 'QD' as 'QID', risking medication harm.",
+      "choices": [
+        {
+          "text": "Take too much ink when printed on ward charts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Easily misread, causing severe dosing errors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Apply exclusively to veterinary prescriptions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Are prohibited under ICD-10 mortality rules",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should an unfamiliar decodable medical term be analyzed using standard decoding steps?",
+      "rationale": "Decoding starts with the suffix (procedure/condition), moves to the prefix (modifier), and finishes with the root(s).",
+      "choices": [
+        {
+          "text": "Ignore suffixes and code only the first root",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Read prefix first, then suffix, then vowels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Read suffix first, then prefix, then root",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Translate root letters alphabetically by row",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the term 'subcutaneous' indicate about a medication injection route?",
+      "rationale": "Sub- means beneath and cutane/o means skin, so subcutaneous injections enter the tissue layer just under the skin.",
+      "choices": [
+        {
+          "text": "Placed under the tongue to dissolve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Infused inside the spinal canal space",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Injected directly into a major artery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Administered beneath the skin layer",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-125": [
+    {
+      "text": "Which five core components together make up a complete Health Information System?",
+      "rationale": "A working information system combines hardware, software, structured data, trained people, and standardized processes.",
+      "choices": [
+        {
+          "text": "Doctors, nurses, pharmacists, drivers, guards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wards, pharmacies, theaters, labs, mortuary",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printers, scanners, routers, cables, modems",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hardware, software, data, people, processes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the first verification step when a returning outpatient arrives at the LHIMS registration desk?",
+      "rationale": "Searching the Master Patient Index using multiple identifiers confirms prior registration and prevents creating duplicate MRNs.",
+      "choices": [
+        {
+          "text": "Search MPI by name, birth date, and phone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Send the patient straight to the pharmacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Issue a brand-new folder number immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Archive all previous consultation records first",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Place the four core stages of the health data life cycle in proper operational sequence.",
+      "rationale": "Health records move sequentially from point-of-care capture to secure storage, analytical use, and compliant retention/disposal.",
+      "choices": [
+        {
+          "text": "Disposal, analysis, capture, storage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capture, storage, analysis, disposal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Storage, disposal, capture, analysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Analysis, disposal, storage, capture",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is capturing accurate patient demographics at initial registration critical downstream?",
+      "rationale": "Clean demographic capture prevents duplicate records, misfiled results, and rejected insurance claims across every subsequent unit.",
+      "choices": [
+        {
+          "text": "Replaces signed surgical consent forms later",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates the need for clinical vital signs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents duplicate records and billing errors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees immediate laboratory test results",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do operational transaction systems (like ADT) differ from executive management dashboards?",
+      "rationale": "Transaction systems record individual real-time events (admissions/visits), whereas dashboards aggregate trends for decision-making.",
+      "choices": [
+        {
+          "text": "ADT computes national budgets; dashboards register",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ADT works only annually; dashboards track beds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ADT stores X-ray films; dashboards print labels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ADT logs daily events; dashboards summarize KPIs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What happens when two separate Medical Record Numbers are accidentally created for one patient?",
+      "rationale": "Splitting encounters across duplicate records hides allergies, prior labs, and diagnoses from treating clinicians.",
+      "choices": [
+        {
+          "text": "Clinical history splits, risking unsafe care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both folders merge automatically overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Outpatient waiting time drops by half daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The patient receives double NHIS drug cover",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which workflow occurs during inpatient Admission, Discharge, and Transfer (ADT) tracking?",
+      "rationale": "ADT modules log patient arrivals, bed transfers, and discharges in real time so bed availability and census counts stay accurate.",
+      "choices": [
+        {
+          "text": "Approves national medical school curricula",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Updates real-time ward bed census and movement",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Calibrates hematology analyzers every morning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audits community pharmacy retail drug prices",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are structured dropdown menus preferred over free-text boxes for fields like sex or district?",
+      "rationale": "Controlled value lists eliminate spelling variants and typos, allowing reliable grouping and reporting in LHIMS and DHIMS2.",
+      "choices": [
+        {
+          "text": "Allows clerks to write long clinical essays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes the need for database primary keys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Standardizes entries for reliable aggregation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hides patient identity from attending doctors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does user-centered workflow analysis improve a new clinic registration system?",
+      "rationale": "Mapping actual patient queues and clerk tasks before configuration prevents bottlenecks and awkward screen navigation.",
+      "choices": [
+        {
+          "text": "Replaces trained records officers with kiosks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forces patients to fill ten extra paper forms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes all validation checks to speed typing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aligns screens with real staff tasks and queues",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a hospital retires a legacy patient database, what must govern archival or destruction?",
+      "rationale": "Data migration and decommissioning must obey national retention laws, preserve readable archives, and securely wipe decommissioned disks.",
+      "choices": [
+        {
+          "text": "Statutory retention rules and secure wiping",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Selling old hard drives at local tech markets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing every table onto loose scrap paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting all files once the server disk fills",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-126": [
+    {
+      "text": "Which sequence lists the four classic functions of management in logical order?",
+      "rationale": "Managers first plan goals, organize resources, lead/motivate staff, and control performance against standards.",
+      "choices": [
+        {
+          "text": "Planning, organizing, leading, controlling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Controlling, leading, planning, organizing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Organizing, controlling, planning, leading",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leading, planning, controlling, organizing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a health records unit, what does the management function of 'controlling' involve?",
+      "rationale": "Controlling compares actual outputs (e.g., coding turnaround or report timeliness) against targets and corrects gaps.",
+      "choices": [
+        {
+          "text": "Recruiting new graduate health record officers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monitoring KPIs and correcting deviations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Drafting five-year national health policies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Designing ergonomic shelving for archive rooms",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does Henri Fayol's principle of 'unity of command' require in hospital administration?",
+      "rationale": "Unity of command states that each staff member should receive orders from and report to one direct supervisor to avoid conflicting instructions.",
+      "choices": [
+        {
+          "text": "Decisions require unanimous patient approval",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One manager supervises five hundred staff alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Each employee reports to one direct supervisor",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Every clerk takes orders from all ward nurses",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a SMART operational objective improve records department planning?",
+      "rationale": "Specific, Measurable, Achievable, Relevant, and Time-bound targets make progress easy to track and evaluate objectively.",
+      "choices": [
+        {
+          "text": "Eliminates staff involvement in daily targets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces monthly budget reviews with guesses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "States broad wishes without fixed deadlines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sets specific, measurable, time-bound targets",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What happens when a manager delegates a task without granting matching authority?",
+      "rationale": "Staff held responsible for outcomes without authority to access records or coordinate peers become stalled and frustrated.",
+      "choices": [
+        {
+          "text": "Staff face accountability without power to act",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The manager loses all ultimate responsibility",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Written standard procedures become unnecessary",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Department productivity doubles within a week",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Douglas McGregor's Theory Y, how does a supervisor view health records staff?",
+      "rationale": "Theory Y assumes workers enjoy meaningful work, exercise self-direction, and contribute ideas when given supportive conditions.",
+      "choices": [
+        {
+          "text": "Naturally lazy and requiring constant threats",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Self-motivated and capable of responsibility",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unfit to suggest workflow improvements ever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Motivated solely by fear of sudden dismissal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does transformational leadership differ from purely transactional leadership?",
+      "rationale": "Transformational leaders inspire shared purpose and professional development, whereas transactional leadership relies mainly on rewards and compliance.",
+      "choices": [
+        {
+          "text": "Relies strictly on routine pay and penalties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignores long-term quality improvement goals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inspires shared vision and staff growth",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Avoids mentoring junior records technicians",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is span of control an important factor when structuring a large outpatient records unit?",
+      "rationale": "Span of control defines how many subordinates one supervisor can oversee effectively without communication bottlenecks.",
+      "choices": [
+        {
+          "text": "Eliminates the need for shift duty rosters completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows clerks to approve their own annual leave",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ensures one supervisor manages every hospital ward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Limits direct reports so supervision stays effective",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Herzberg's two-factor theory, which element acts as a true motivator rather than just a hygiene factor?",
+      "rationale": "Hygiene factors (pay, lighting, policies) prevent dissatisfaction, while achievement, recognition, and growth actively motivate performance.",
+      "choices": [
+        {
+          "text": "Meaningful achievement and recognition",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Routine monthly salary payment timing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Basic office lighting and ventilation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Written attendance punctuality policies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the main purpose of Standard Operating Procedures (SOPs) in a records department?",
+      "rationale": "Written SOPs standardize routine workflows across shifts so every clerk follows the same accurate, compliant steps.",
+      "choices": [
+        {
+          "text": "Replaces formal orientation for new hires",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ensures consistent, compliant task execution",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Limits supervisor reviews to once every decade",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents staff from reporting system errors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-127": [
+    {
+      "text": "On the NOIR measurement scale, how is blood group (A, B, AB, O) classified?",
+      "rationale": "Blood groups are mutually exclusive named categories with no inherent rank order, placing them on the Nominal scale.",
+      "choices": [
+        {
+          "text": "Interval scale",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nominal scale",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ratio scale",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ordinal scale",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is triage severity (Mild, Moderate, Severe) classified as an ordinal variable?",
+      "rationale": "Ordinal categories follow a clear rank order from mild to severe, but the intervals between levels are not mathematically equal.",
+      "choices": [
+        {
+          "text": "Categories represent arbitrary labels with no order",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measurements can take infinite decimal fractions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Categories have rank order without equal gaps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Values possess a true mathematical zero point",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which measure of central tendency is preferred for skewed hospital length-of-stay data?",
+      "rationale": "A few unusually long admissions pull the mean upward, whereas the median resists extreme outliers and reflects the typical stay.",
+      "choices": [
+        {
+          "text": "Geometric sum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arithmetic mean",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Midrange",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Median",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "For the dataset 4, 6, 6, 8, 16, what are the mean and median respectively?",
+      "rationale": "Mean = (4 + 6 + 6 + 8 + 16) / 5 = 40 / 5 = 8; the middle ordered value (3rd of 5) is 6.",
+      "choices": [
+        {
+          "text": "Mean 8 and median 6",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mean 8 and median 8",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mean 7 and median 6",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mean 6 and median 8",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pair pairs each central tendency measure with its matching dispersion measure?",
+      "rationale": "Parametric summaries pair mean with standard deviation (SD), while non-parametric summaries pair median with interquartile range (IQR).",
+      "choices": [
+        {
+          "text": "Median with variance; mode with SD",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mean with SD; median with IQR",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Range with proportion; mean with rank",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mean with mode; median with count",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is the Coefficient of Variation (CV) useful when comparing dispersion across two datasets?",
+      "rationale": "Because CV = (SD / Mean) x 100 is unit-free, it compares relative variability between variables with different units or scales.",
+      "choices": [
+        {
+          "text": "Eliminates the need to calculate the sample mean",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces confidence intervals in clinical trials",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compares relative spread across different units",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees that both datasets follow normal curves",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a symmetric normal distribution, approximately what percentage of values lie within ±1 SD of the mean?",
+      "rationale": "By the empirical rule, roughly 68% of observations fall within 1 SD, 95% within 2 SD, and 99.7% within 3 SD.",
+      "choices": [
+        {
+          "text": "99%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "95%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "50%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "68%",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a continuous variable differ from a discrete variable in hospital records?",
+      "rationale": "Continuous measurements (weight, temperature) can take fractional values on a continuum, whereas discrete variables (admissions) are whole counts.",
+      "choices": [
+        {
+          "text": "Continuous takes fractional values; discrete counts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Continuous uses text labels; discrete uses codes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Continuous has no units; discrete uses percentages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Continuous counts patients; discrete measures weight",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does an incidence rate differ from prevalence in district disease surveillance?",
+      "rationale": "Incidence captures newly diagnosed cases arising over a defined time period, while prevalence counts all existing cases at a given point.",
+      "choices": [
+        {
+          "text": "Incidence uses percentages; prevalence counts beds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Incidence counts new cases; prevalence all active",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Incidence counts deaths; prevalence counts births",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Incidence covers one day; prevalence covers years",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which chart best displays the distribution of a continuous variable such as patient age?",
+      "rationale": "A histogram groups continuous measurements into contiguous intervals with touching bars to show shape, center, and spread.",
+      "choices": [
+        {
+          "text": "Map showing regional boundaries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pie chart with exploded slices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Histogram with adjacent bars",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Scatter plot of two categories",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-216": [
+    {
+      "text": "Which laboratory marker reflects average blood glucose control over the preceding 2 to 3 months?",
+      "rationale": "Glucose binds non-enzymatically to hemoglobin inside red blood cells (lifespan ~120 days), making HbA1c a 2-3 month glycemic index.",
+      "choices": [
+        {
+          "text": "Random urine specific gravity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum alkaline phosphatase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glycated hemoglobin (HbA1c)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fasting serum triglycerides",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Markedly elevated serum ALT and AST levels primarily point a coder toward injury in which organ?",
+      "rationale": "Alanine aminotransferase (ALT) and aspartate aminotransferase (AST) are released into blood when liver hepatocytes are damaged.",
+      "choices": [
+        {
+          "text": "Thyroid (hormone synthesis)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pancreas (exocrine secretion)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kidney (glomerular filtration)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Liver (hepatocellular injury)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which circulating biomarker rises early and specifically following acute myocardial infarction?",
+      "rationale": "Cardiac-specific troponins (cTnI and cTnT) are released from injured heart muscle and serve as the gold-standard MI biomarker.",
+      "choices": [
+        {
+          "text": "Cardiac troponin I or T",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Plasma ceruloplasmin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum uric acid level",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total serum bilirubin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is serum creatinine preferred over blood urea alone when assessing glomerular filtration?",
+      "rationale": "Urea rises with dehydration or high protein intake, whereas creatinine is produced steadily by muscle and filtered reliably by glomeruli.",
+      "choices": [
+        {
+          "text": "Excreted entirely through biliary secretions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Less affected by diet and hydration changes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Produced exclusively inside liver hepatocytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rises only during acute bacterial pneumonia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do enzymes accelerate biochemical reactions inside human cells?",
+      "rationale": "Enzymes are biological catalysts that stabilize the transition state, lowering activation energy without being permanently altered.",
+      "choices": [
+        {
+          "text": "Provide permanent structural support to bone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Raise body temperature above forty degrees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lower activation energy without being consumed",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Supply genetic blueprints for cell division",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A diabetic patient presents with hyperglycemia, ketonemia, and arterial pH 7.18. Which diagnosis is supported?",
+      "rationale": "High glucose, circulating ketone bodies, and acidemia (pH < 7.35) characterize diabetic ketoacidosis (DKA).",
+      "choices": [
+        {
+          "text": "Primary respiratory alkalosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple impaired fasting glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compensated metabolic alkalosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diabetic ketoacidosis (DKA)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pair of plasma proteins serves as the primary structural building blocks and oncotic regulators?",
+      "rationale": "Proteins are polymers of amino acids; plasma albumin maintains colloid osmotic pressure and transports hormones and drugs.",
+      "choices": [
+        {
+          "text": "Amino-acid polymers like albumin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Glycogen and dietary cellulose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triglycerides and free fatty acids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deoxyribonucleic acid strands",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must HIM coders query the clinician before coding an isolated abnormal lab result like hypokalemia?",
+      "rationale": "Coding standards prohibit assigning diagnoses solely from raw lab flags without explicit physician clinical interpretation.",
+      "choices": [
+        {
+          "text": "Abnormal potassium always indicates sepsis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coders cannot diagnose from lab values alone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory machines never require calibration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Electrolyte disorders carry no ICD-10 codes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Elevated conjugated (direct) bilirubin with pale stools and dark urine suggests which mechanism?",
+      "rationale": "Conjugated bilirubin backs up into blood and urine while failing to reach the gut when bile flow is obstructed post-hepatically.",
+      "choices": [
+        {
+          "text": "Purely physiological newborn jaundice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iron-deficiency microcytic anemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Obstructive (post-hepatic) cholestasis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Uncomplicated viral upper pharyngitis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which lipoprotein fraction is inversely associated with cardiovascular risk when elevated?",
+      "rationale": "High-density lipoprotein (HDL) mediates reverse cholesterol transport from peripheral arteries back to the liver.",
+      "choices": [
+        {
+          "text": "Chylomicron remnant particles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Very-low-density lipoprotein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oxidized low-density lipoprotein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-density lipoprotein (HDL)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-217": [
+    {
+      "text": "Which data structure processes outpatient walk-in registrations strictly in First-In, First-Out (FIFO) order?",
+      "rationale": "A Queue enqueues arrivals at the rear and dequeues them from the front in strict FIFO sequence.",
+      "choices": [
+        {
+          "text": "Heap",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Graph",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stack",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Queue",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a Stack structure process elements when tracking browser navigation or undo actions?",
+      "rationale": "Stacks push and pop items from one end only, following Last-In, First-Out (LIFO) ordering.",
+      "choices": [
+        {
+          "text": "Last-In, First-Out (LIFO)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Alphabetical key sorting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "First-In, First-Out (FIFO)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Random hash bucket access",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is binary search dramatically faster than linear search on a sorted 100,000-patient index?",
+      "rationale": "Binary search compares the middle key and discards half the remaining candidates per step—taking at most ~17 checks instead of 100,000.",
+      "choices": [
+        {
+          "text": "Copies the entire table into printer memory",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Halves the remaining search space each step",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignores alphabetical order during comparisons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inspects every record sequentially from row one",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do database B-tree indexes accelerate patient lookups by Medical Record Number?",
+      "rationale": "Balanced B-tree indexes keep sorted keys in shallow tree levels so the database locates target rows in just a few disk reads.",
+      "choices": [
+        {
+          "text": "Delete inactive patient rows automatically daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replace foreign-key constraints across all tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Navigate balanced key pointers in few disk reads",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Compress scanned radiology images by ninety percent",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the main performance trade-off of adding too many indexes to a busy clinical encounters table?",
+      "rationale": "Every INSERT, UPDATE, or DELETE must also update each index structure, slowing write-heavy clinical workflows.",
+      "choices": [
+        {
+          "text": "Queries fail whenever two users log in together",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary keys lose their uniqueness enforcement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Backup files stop recording table column names",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reads speed up, but inserts and updates slow",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which structure models hierarchical medical classifications like ICD-10 chapters, blocks, and codes?",
+      "rationale": "A Tree represents parent-child hierarchies naturally from root chapter down to leaf diagnostic codes.",
+      "choices": [
+        {
+          "text": "Tree structure",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hash collision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Circular queue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Linear array",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What happens when two different patient IDs map to the same slot in a hash table?",
+      "rationale": "A hash collision occurs and is handled cleanly via bucket chaining or open-addressing probing without losing either key.",
+      "choices": [
+        {
+          "text": "Automatic deletion of the older patient file",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hash collision resolved by chaining or probing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Conversion of numeric IDs into text strings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Database shutdown triggered by syntax error",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a contiguous Array differ from a Linked List in memory management?",
+      "rationale": "Arrays store elements in contiguous memory for instant O(1) index lookup, while linked lists link nodes via pointers for easy insertion.",
+      "choices": [
+        {
+          "text": "Arrays store text only; lists store numbers only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arrays grow infinitely; lists forbid any deletion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arrays allow O(1) index access; lists ease inserts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Arrays require pointers; lists need fixed blocks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are JSON and XML widely used for exchanging structured patient summaries between health apps?",
+      "rationale": "Both use self-describing nested key-value or tag hierarchies that different programming languages parse reliably.",
+      "choices": [
+        {
+          "text": "Require identical operating systems on both ends",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Store data strictly as unsearchable bitmap images",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Work only over local serial printer connections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Self-describing hierarchical key-value tags",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which algorithm complexity class represents constant-time lookup regardless of patient table size?",
+      "rationale": "O(1) operations execute in the same fixed number of steps whether a table holds 100 or 10,000,000 records.",
+      "choices": [
+        {
+          "text": "O(1)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "O(n2)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "O(log n)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "O(n)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "HIM-218": [
+    {
+      "text": "Which core data quality dimension checks whether submitted monthly figures agree with ward tally registers?",
+      "rationale": "Accuracy measures how faithfully reported numbers reflect the true clinical events recorded in primary source registers.",
+      "choices": [
+        {
+          "text": "Accuracy (concordance with source)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Portability (exporting to CSV files)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accessibility (user portal login speed)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Timeliness (meeting submission dates)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A hospital submits 98% of expected monthly forms, but every report arrives three weeks past deadline. Which dimension fails?",
+      "rationale": "Completeness is high (98%), but late arrival violates timeliness—delaying district outbreak detection and planning.",
+      "choices": [
+        {
+          "text": "Granularity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Timeliness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Completeness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Precision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a monthly DHIMS2 review, outpatient malaria cases total 420, while malaria tests performed equal 110. What check catches this?",
+      "rationale": "Internal consistency validation rules flag logical impossibilities where confirmed diagnoses exceed tests conducted.",
+      "choices": [
+        {
+          "text": "Annual pharmacy stock expiry inspection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hardware disk fragmentation benchmark",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Internal consistency / validation rule",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Staff biometric attendance verification",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary purpose of Lot Quality Assurance Sampling (LQAS) in district health data audits?",
+      "rationale": "LQAS uses small random samples to classify individual facilities or registers as meeting or falling below a set quality benchmark.",
+      "choices": [
+        {
+          "text": "Audits hospital ambulance fuel receipts only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all routine monthly DHIMS2 reporting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates national census population growth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identifies sub-units failing quality thresholds",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does WHO's Routine Data Quality Assessment (RDQA) tool verify reported facility indicators?",
+      "rationale": "RDQA recounts selected indicators directly from primary source registers and divides recounted totals by reported figures to get a verification factor.",
+      "choices": [
+        {
+          "text": "Recounts source registers and computes verification",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Estimates disease counts from national projections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deletes outliers that exceed last quarter's mean",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Surveys patients by phone about clinic cleanliness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a validation meeting uncovers a mismatch between LHIMS and a ward register, what is the proper fix?",
+      "rationale": "Verify against the primary patient records, correct the erroneous figure, and document the adjustment in the validation minutes/audit trail.",
+      "choices": [
+        {
+          "text": "Average the two numbers and submit quietly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trace source records and correct with audit log",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leave the discrepancy unedited until next year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alter the register to match the typed screen",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which error occurs when two clerks interpret 'new antenatal registrant' differently across clinics?",
+      "rationale": "When staff apply inconsistent indicator definitions, reported counts lose reliability and comparability across facilities.",
+      "choices": [
+        {
+          "text": "Encrypted VPN tunnel packet fragmentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Server motherboard voltage fluctuation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Definition or reliability inconsistency",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Automated backup tape cartridge saturation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is Root Cause Analysis (RCA) applied after repeated monthly reporting errors in one unit?",
+      "rationale": "RCA looks past surface typos to fix systemic causes such as unclear register columns, staffing gaps, or missing validation checks.",
+      "choices": [
+        {
+          "text": "Eliminates the need for future data validation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hides late submissions from district supervisors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assigns public blame to individual data clerks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fixes underlying workflow or training gaps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes 'data completeness' from 'indicator completeness' in DHIMS2?",
+      "rationale": "Report/form completeness tracks the share of expected reports submitted, whereas data/indicator completeness checks populated non-blank fields.",
+      "choices": [
+        {
+          "text": "Report submission rate vs populated data fields",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Public clinics vs private mission facilities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Daily tally sheets vs annual budget summaries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Outpatient visits vs inpatient ward discharges",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should feedback charts be shared directly with frontline nurses and clinicians after data validation?",
+      "rationale": "Showing clinicians how their register entries drive resource allocation and clinical trends motivates complete, accurate bedside charting.",
+      "choices": [
+        {
+          "text": "Replaces clinical supervision on maternity wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Builds ownership and improves source charting",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allows staff to skip recording negative tests",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shifts all DHIMS2 data entry onto ward nurses",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
