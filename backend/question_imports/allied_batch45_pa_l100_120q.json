@@ -1,0 +1,3146 @@
+{
+  "PA-111": [
+    {
+      "text": "How does a reversible competitive enzyme inhibitor alter Michaelis-Menten kinetics?",
+      "rationale": "Competitive inhibitors bind the active site and can be overcome by excess substrate, raising apparent Km while leaving Vmax unchanged.",
+      "choices": [
+        {
+          "text": "Increases apparent Km with Vmax unchanged",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lowers both Km and Vmax proportionally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Binds irreversibly to allosteric centers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Decreases Vmax with apparent Km unchanged",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which mechanism generates the majority of cellular ATP during aerobic respiration?",
+      "rationale": "Electron transport establishes a proton gradient across the inner mitochondrial membrane that drives oxidative phosphorylation via ATP synthase.",
+      "choices": [
+        {
+          "text": "Passive proton diffusion through porins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oxidative phosphorylation via ATP synthase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Substrate-level glycolysis in cytosol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Direct lactic acid fermentation pathways",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What ion stoichiometry does the Na+/K+-ATPase pump move per ATP molecule hydrolyzed?",
+      "rationale": "Each cycle of the sodium-potassium pump exports 3 Na+ ions out of the cell and imports 2 K+ ions against their concentration gradients.",
+      "choices": [
+        {
+          "text": "Moves equal sodium and potassium ions out",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transports 3 K+ out and 2 Na+ inside",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pumps 3 Na+ out and 2 K+ into the cell",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pumps 2 Na+ out and 3 K+ into the cell",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do Ghanaian patients with G6PD deficiency develop acute hemolysis after taking primaquine?",
+      "rationale": "G6PD deficiency impairs NADPH regeneration, leaving red blood cells unable to neutralize reactive oxygen species triggered by oxidant drugs.",
+      "choices": [
+        {
+          "text": "Excessive dietary intake of complex starches",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High altitude hypoxia during air travel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prolonged fasting without oral fluid intake",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oxidative stress from antimalarials or fava",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which organelle modifies, sorts, and packages newly synthesized secretory proteins into vesicles?",
+      "rationale": "Proteins leave the rough ER and traverse the cis-to-trans Golgi apparatus for glycosylation, sorting, and vesicular dispatch.",
+      "choices": [
+        {
+          "text": "Golgi apparatus cis-to-trans cisternae",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Smooth endoplasmic reticulum lipid tubules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free cytosolic polyribosome complexes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peroxisomal catalase oxidative vesicles",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Mendelian inheritance pattern explains sickle cell anemia (HbSS) in Ghanaian families?",
+      "rationale": "Sickle cell disease follows autosomal recessive inheritance requiring two mutated beta-globin alleles (one from each carrier parent).",
+      "choices": [
+        {
+          "text": "X-linked dominant alpha-globin deletion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Autosomal recessive beta-globin mutation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Autosomal dominant gamma-chain excess",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mitochondrial maternal enzyme deficiency",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does insulin stimulate glucose uptake into skeletal muscle and adipose tissue?",
+      "rationale": "Insulin signaling triggers translocation of intracellular GLUT4 vesicles to the plasma membrane, accelerating facilitated diffusion down its gradient.",
+      "choices": [
+        {
+          "text": "Pumps glucose against gradient using ATP",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hydrolyzes glycogen directly into pyruvate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Moves glucose down gradient after insulin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Co-transports glucose with luminal sodium",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "To which International Union of Biochemistry enzyme class do serum ALT and AST belong?",
+      "rationale": "Aminotransferases transfer an amino group from an amino acid to a keto acid, classifying them as transferases.",
+      "choices": [
+        {
+          "text": "Hydrolases cleaving bonds using water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lyases forming double bonds without water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isomerases rearranging intramolecular atoms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transferases (e.g., aminotransferases)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which enzyme elongates the new complementary DNA strand in the 5'-to-3' direction during replication?",
+      "rationale": "DNA polymerase III adds deoxyribonucleotides sequentially to a free 3'-hydroxyl primer end while proofreading base pairing.",
+      "choices": [
+        {
+          "text": "DNA polymerase III",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Topoisomerase II unit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RNA primase complex",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DNA ligase I enzyme",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which physiological buffer system provides the primary immediate defense of extracellular blood pH?",
+      "rationale": "The carbonic acid-bicarbonate (H2CO3/HCO3-) pair works alongside rapid pulmonary CO2 control and renal H+/HCO3- regulation to hold blood pH near 7.40.",
+      "choices": [
+        {
+          "text": "Urinary ammonia excretion buffer pathway",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carbonic acid-bicarbonate buffer system",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bone calcium carbonate mineral reserve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intracellular hemoglobin histidine buffer",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-112": [
+    {
+      "text": "Which chest-wall landmark is standard for emergency needle decompression of a tension pneumothorax?",
+      "rationale": "Inserting a large-bore cannula at the second intercostal space in the midclavicular line (or 4th/5th anterior axillary line) avoids internal thoracic vessels.",
+      "choices": [
+        {
+          "text": "First intercostal space posterior triangle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Second intercostal space midclavicular line",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fifth intercostal space parasternal border",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Seventh intercostal space scapular angle",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "The sternal angle of Louis (manubriosternal junction) lies horizontally opposite which vertebral level?",
+      "rationale": "The sternal angle marks the second costal cartilage anteriorly and aligns posteriorly with the T4-T5 intervertebral disc and tracheal bifurcation.",
+      "choices": [
+        {
+          "text": "T1-T2 thoracic inlet plane",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "T12 aortic hiatus opening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "T4-T5 intervertebral disc level",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "T8 caval hiatus diaphragm",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient presents with wrist drop and weak finger extension after a mid-shaft humeral fracture. Which nerve is injured?",
+      "rationale": "The radial nerve runs directly in the radial (spiral) groove along the posterior humeral shaft and innervates wrist and finger extensors.",
+      "choices": [
+        {
+          "text": "Axillary nerve at surgical neck",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ulnar nerve behind epicondyle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Median nerve at carpal tunnel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Radial nerve in spiral groove",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Where is McBurney's point located on the anterior abdominal wall during acute appendicitis examination?",
+      "rationale": "McBurney's point sits one-third of the distance along a line drawn from the right anterior superior iliac spine (ASIS) to the umbilicus.",
+      "choices": [
+        {
+          "text": "One-third from ASIS toward umbilicus",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Midway between xiphoid and umbilicus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Directly over pubic symphysis crest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Two-thirds below left costal margin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which structures traverse the muscular diaphragm through the esophageal hiatus at the T10 vertebral level?",
+      "rationale": "The esophagus and anterior/posterior vagal trunks pass through the right crus hiatus at T10 (caval opening is T8; aortic hiatus is T12).",
+      "choices": [
+        {
+          "text": "Inferior vena cava and phrenic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Esophagus and vagal nerve trunks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sympathetic trunk and splanchnic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thoracic aorta and azygos vein",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which nerve is compressed inside the carpal tunnel causing nocturnal hand paresthesia and thenar atrophy?",
+      "rationale": "Compression of the median nerve deep to the flexor retinaculum spares the palmar cutaneous branch while impairing thumb opposition and lateral-3.5-digit sensation.",
+      "choices": [
+        {
+          "text": "Ulnar nerve inside Guyon's canal space",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Musculocutaneous nerve in cubital fossa",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Median nerve beneath flexor retinaculum",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Superficial radial branch over snuffbox",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Where should a thoracentesis needle enter an intercostal space to avoid injuring the intercostal neurovascular bundle?",
+      "rationale": "Because the vein, artery, and nerve run along the costal groove beneath each rib, advancing just above the superior border of the lower rib protects them.",
+      "choices": [
+        {
+          "text": "Midpoint of the intercostal muscle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inferior border of the upper rib",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Directly through costal cartilage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Superior border of the lower rib",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which anatomical landmark distinguishes a direct from an indirect inguinal hernia?",
+      "rationale": "Indirect hernias enter the deep inguinal ring lateral to the inferior epigastric vessels; direct hernias protrude through Hesselbach's triangle medial to them.",
+      "choices": [
+        {
+          "text": "Inferior epigastric artery and vein",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Deep external pudendal venous trunk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Superficial circumflex iliac artery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lateral border of rectus abdominis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Loss of sensation over the lateral 'regimental badge' skin of the shoulder indicates injury to which nerve?",
+      "rationale": "The axillary nerve winds around the surgical neck of the humerus, supplying deltoid, teres minor, and skin over the lower deltoid.",
+      "choices": [
+        {
+          "text": "Median nerve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Axillary nerve",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Radial nerve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ulnar nerve",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Occlusion of which coronary artery branch most commonly causes anterior wall myocardial infarction?",
+      "rationale": "The left anterior descending (LAD) branch of the left coronary artery perfuses the anterior left ventricular wall and anterior interventricular septum.",
+      "choices": [
+        {
+          "text": "Left circumflex obtuse marginal branch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Right marginal coronary artery branch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Left anterior descending (LAD) artery",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Posterior interventricular PDA branch",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-113": [
+    {
+      "text": "Which ion channel opening drives Phase 0 rapid depolarization in ventricular cardiac myocytes?",
+      "rationale": "Opening of fast voltage-gated Na+ channels triggers rapid sodium influx, shifting membrane potential sharply positive before plateau calcium entry.",
+      "choices": [
+        {
+          "text": "Hyperpolarization funny pacemaker flow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Outward delayed rectifier K+ channels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fast voltage-gated sodium (Na+) channels",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Slow L-type calcium (Ca2+) channels",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to the Frank-Starling mechanism, what primarily increases cardiac stroke volume?",
+      "rationale": "Greater venous return stretches ventricular sarcomeres at end-diastole, optimizing actin-myosin overlap and calcium sensitivity for stronger contraction.",
+      "choices": [
+        {
+          "text": "Systemic arteriolar capillary density",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coronary sinus venous oxygen content",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Resting heart rate during quiet sleep",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "End-diastolic ventricular fiber stretch",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which physiological change in metabolically active tissue shifts the oxyhemoglobin curve right to unload oxygen?",
+      "rationale": "Increased temperature, higher PCO2, lower pH (Bohr effect), and elevated 2,3-BPG reduce hemoglobin's oxygen affinity, enhancing tissue O2 delivery.",
+      "choices": [
+        {
+          "text": "Elevated temperature, CO2, and 2,3-BPG",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acute hypothermia and low PCO2 levels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Decreased hydrogen ions and alkalosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fetal hemoglobin persistence in adults",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cardiac conduction structure possesses the fastest intrinsic depolarization rate to set normal sinus rhythm?",
+      "rationale": "Sinoatrial (SA) nodal pacemaker cells depolarize spontaneously at ~60-100 beats/min, overdriving slower latent AV node and Purkinje pacemakers.",
+      "choices": [
+        {
+          "text": "Subendocardial Purkinje fiber network",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sinoatrial (SA) node in right atrium",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Atrioventricular (AV) junctional node",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bundle of His interventricular trunk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which step of skeletal neuromuscular transmission is blocked by botulinum neurotoxin?",
+      "rationale": "Botulinum toxin cleaves SNARE proteins inside motor nerve terminals, preventing calcium-triggered exocytosis of acetylcholine vesicles.",
+      "choices": [
+        {
+          "text": "Sarcoplasmic reticulum calcium reuptake",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blocks postsynaptic receptor activation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blocks presynaptic ACh vesicle release",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Myosin head ATPase cross-bridge cycling",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hormone rises in response to renal hypoxia to stimulate red blood cell production?",
+      "rationale": "Peritubular interstitial cells in the renal cortex secrete erythropoietin (EPO), stimulating bone marrow CFU-E erythroid proliferation.",
+      "choices": [
+        {
+          "text": "Hepatic thrombopoietin platelet factor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adrenal cortical aldosterone hormone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anterior pituitary growth hormone axis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Renal peritubular erythropoietin (EPO)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which lung volume cannot be exhaled even after maximal forced expiration and keeps alveoli open?",
+      "rationale": "Residual volume (~1,200 mL) remains in the lungs after maximal expiration, preventing alveolar collapse and maintaining continuous gas exchange.",
+      "choices": [
+        {
+          "text": "Residual volume (RV)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inspiratory reserve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tidal volume (TV)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vital capacity (VC)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In what chemical form is approximately 70% of carbon dioxide transported in venous blood?",
+      "rationale": "Red blood cell carbonic anhydrase hydrates CO2 into H2CO3, which dissociates into HCO3- ions carried in plasma via the chloride shift.",
+      "choices": [
+        {
+          "text": "Carbonic anhydrase bound to neutrophils",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dissolved plasma bicarbonate (HCO3-) ions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Physically dissolved CO2 gas in plasma",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carbaminohemoglobin bound to iron heme",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the carotid sinus baroreceptor reflex respond immediately to acute hemorrhage?",
+      "rationale": "Reduced arterial stretch lowers baroreceptor firing to the medulla, boosting sympathetic vasoconstriction and heart rate while inhibiting vagal tone.",
+      "choices": [
+        {
+          "text": "Increased vagal parasympathetic outflow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Systemic arteriolar smooth muscle dilation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increased sympathetic tone and heart rate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Suppression of renin-angiotensin release",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does pulmonary surfactant prevent alveolar collapse (atelectasis) at end-expiration?",
+      "rationale": "Dipalmitoylphosphatidylcholine disrupts water surface tension at the air-liquid interface, equalizing collapsing pressures across small and large alveoli.",
+      "choices": [
+        {
+          "text": "Diffuses oxygen directly into lymphatics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases airway smooth muscle resistance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stimulates bronchial goblet mucus plugs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lowers surface tension to prevent collapse",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-114": [
+    {
+      "text": "Which bed position best eases breathing and reduces venous return in acute pulmonary edema?",
+      "rationale": "High Fowler's position (60-90 degrees upright) lets gravity pool blood in dependent extremities and allows maximal diaphragmatic excursion.",
+      "choices": [
+        {
+          "text": "Flat prone position with arms extended",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Left lateral Sims recovery placement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trendelenburg head-down supine posture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High Fowler's upright sitting position",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which temperature site best reflects core body temperature in a patient with rigors and cold skin?",
+      "rationale": "Peripheral vasoconstriction cools skin and axillae during rigors, whereas tympanic or rectal measurements track core temperature far more reliably.",
+      "choices": [
+        {
+          "text": "Tympanic or rectal thermometer reading",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Axillary skin fold measurement alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forehead palpation with bare dorsum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral reading right after hot tea intake",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What cuff-sizing principle prevents falsely elevated blood pressure readings in adult patients?",
+      "rationale": "The inflatable bladder width should span roughly 40% of mid-upper arm circumference (length ~80%); an overly narrow cuff overestimates BP.",
+      "choices": [
+        {
+          "text": "Bladder width ~80% of upper arm length",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bladder width ~40% of arm circumference",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cuff wrapped loosely over thick sleeves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Narrow pediatric cuff used for obese arms",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does medical asepsis (clean technique) differ from surgical asepsis (sterile technique)?",
+      "rationale": "Medical asepsis reduces pathogen numbers and transmission, whereas surgical asepsis eliminates all microorganisms including bacterial spores.",
+      "choices": [
+        {
+          "text": "Requires gloves vs needs no barrier gear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Used in theatre vs used in routine handwash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces pathogens vs eliminates all microbes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Kills spores vs merely removes visible dust",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How often should an immobile bedridden patient be repositioned to prevent pressure injuries?",
+      "rationale": "Turning at least every 2 hours relieves sustained capillary compression over bony prominences like the sacrum and heels.",
+      "choices": [
+        {
+          "text": "Once every 8 hours during shift handover",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Twice daily after morning and evening baths",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only when erythema appears over sacrum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At least every 2 hours around the clock",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the mandatory first step before opening sterile gloves for a wound dressing?",
+      "rationale": "Performing thorough hand hygiene and drying hands completely prevents contaminating the sterile glove package and inner cuff.",
+      "choices": [
+        {
+          "text": "Perform thorough hand hygiene and dry hands",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wipe wounds first with non-sterile gauze",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Open sterile drape onto a wet bedside table",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Touch outer glove cuff with bare fingers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which resting respiratory rate range is documented as normal for a healthy adult at rest?",
+      "rationale": "Normal adult eupnea is 12-20 breaths/min; sustained rates above 20 indicate tachypnea and often provide an early sign of clinical deterioration.",
+      "choices": [
+        {
+          "text": "6 to 10 breaths per minute",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "12 to 20 breaths per minute",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "30 to 45 breaths per minute",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "24 to 34 breaths per minute",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which body-mechanics principle protects a clinician's spine when assisting a patient to stand?",
+      "rationale": "Keeping a wide base of support, bending at the hips and knees, keeping the back neutral, and holding the load close minimizes lumbar torque.",
+      "choices": [
+        {
+          "text": "Pull patient solely by the axillae upward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keep feet together and lean far forward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bend knees, keep back straight, hold close",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Twist lumbar spine while lifting with arms",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How long should alcohol-based hand rub be rubbed across all hand surfaces when hands are visibly clean?",
+      "rationale": "WHO guidelines specify 20-30 seconds of thorough friction covering palms, dorsa, interdigital webs, thumbs, and fingertips until dry.",
+      "choices": [
+        {
+          "text": "2 full minutes with cold tap water rinse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10 seconds wiping onto clean uniform coat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3 to 5 seconds on palms and fingertips",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20 to 30 seconds covering all surfaces",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient's radial pulse feels irregular during routine triage. What is the immediate nursing action?",
+      "rationale": "Auscultate the apical heartbeat at the fifth left intercostal midclavicular line for a full 60 seconds to count true ventricular rate and rhythm.",
+      "choices": [
+        {
+          "text": "Auscultate apical pulse for 1 full minute",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Re-check blood pressure on the same wrist",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Record resting rate as normal 72 bpm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Multiply 10-second radial count by six",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-115": [
+    {
+      "text": "Which statutory regulatory body registers and licenses Physician Assistants in Ghana under Act 857?",
+      "rationale": "Part II of the Health Professions Regulatory Bodies Act, 2013 (Act 857) mandates the Medical and Dental Council (MDC) to regulate doctors and PAs.",
+      "choices": [
+        {
+          "text": "Medical and Dental Council (MDC) Ghana",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pharmacy Council Inspectorate Board",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allied Health Professions Council Ghana",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nursing and Midwifery Council Ghana",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core bioethical principle requires clinicians to act actively for the patient's clinical welfare?",
+      "rationale": "Beneficence obligates health professionals to promote patient well-being, relieve suffering, and weigh benefits above burdens.",
+      "choices": [
+        {
+          "text": "Justice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Beneficence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Autonomy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-maleficence",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What duty does the ethical principle of non-maleficence ('primum non nocere') impose on practitioners?",
+      "rationale": "Non-maleficence requires clinicians to refrain from inflicting intentional, reckless, or avoidable harm through inappropriate interventions.",
+      "choices": [
+        {
+          "text": "Share resources equally across districts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disclose diagnoses to employers promptly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Above all, avoid causing preventable harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Always follow family wishes over patient",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under which legal circumstance may a PA treat an unconscious trauma patient without prior signed consent?",
+      "rationale": "In true life- or limb-threatening emergencies where the patient lacks decision-making capacity and no surrogate is available, emergency implied consent applies.",
+      "choices": [
+        {
+          "text": "Routine elective hernia repair in adults",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-urgent screening blood draw in clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Outpatient cosmetic skin lesion excision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Implied consent when patient lacks capacity",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ancient Greek physician is celebrated for separating medicine from superstition and inspiring the medical oath?",
+      "rationale": "Hippocrates of Kos grounded diagnosis in clinical observation and prognosis and articulated foundational duties of confidentiality and patient welfare.",
+      "choices": [
+        {
+          "text": "Hippocrates of Kos",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Claudius Galen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "William Harvey",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Andreas Vesalius",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four legal elements must a claimant establish to prove professional medical negligence?",
+      "rationale": "Civil malpractice requires proving a duty of care existed, that duty was breached against professional standards, and the breach directly caused quantifiable harm.",
+      "choices": [
+        {
+          "text": "Diagnosis, prescription, bill, and audit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Duty, breach, causation, and actual harm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Error, apology, witness, and insurance fee",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delay, complaint, fine, and license loss",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A mentally competent adult refuses a recommended blood transfusion after full explanation. Which principle governs?",
+      "rationale": "Respect for autonomy entitles a capacitated adult to accept or decline any medical treatment, even if refusal carries serious clinical risk.",
+      "choices": [
+        {
+          "text": "Utilitarian maximization of bed turnover",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medical paternalism over personal choice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient autonomy and self-determination",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Distributive justice across blood banks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the legal consequence if a Ghanaian Physician Assistant practices clinically with an expired MDC PIN?",
+      "rationale": "Practicing without active registration and annual retention violates Act 857, exposing the practitioner to disciplinary sanctions, fines, and liability.",
+      "choices": [
+        {
+          "text": "Permissible for six months grace period",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Valid if supervised by any ward nurse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exempt inside rural CHPS compounds only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unlawful practice subject to sanctions",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which landmark 1947 ethical code established voluntary informed consent as the first rule of human experimentation?",
+      "rationale": "Formulated after the Doctors' Trial, the Nuremberg Code mandated voluntary consent, favorable risk-benefit balance, and the right to withdraw.",
+      "choices": [
+        {
+          "text": "Nuremberg Code of 1947",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Flexner Report 1910",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Declaration of Alma-Ata",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ottawa Health Charter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A PA discovers they prescribed double the intended pediatric paracetamol dose. What is the ethical response?",
+      "rationale": "Disclose the error transparently to the family/supervisor, assess and manage the child promptly, and file a factual incident report.",
+      "choices": [
+        {
+          "text": "Alter chart timestamps silently overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disclose honestly, assess patient, report",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hide incident from supervising doctor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blame pharmacy staff on progress notes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-116": [
+    {
+      "text": "In Talcott Parsons' sick role model, which obligation rests on an ill patient?",
+      "rationale": "Alongside temporary exemption from normal duties, the sick person is expected to want to recover and seek technically competent medical help.",
+      "choices": [
+        {
+          "text": "Seek care and try to get well",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Refuse clinic advice until elders agree",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnose family members at home routinely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Resume full manual work while acutely ill",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Health Belief Model, what prompts a patient to finally attend screening?",
+      "rationale": "Internal symptoms or external reminders (radio campaigns, peer advice, nurse calls) act as cues to action converting readiness into behavior.",
+      "choices": [
+        {
+          "text": "High weekly spending on transport fares",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lower clinic staff overtime allowances",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict curfew rules in nearby markets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A clear cue to action trigger",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'illness' differ from 'disease' in medical sociology?",
+      "rationale": "Disease refers to objective biological pathology identified clinically; illness reflects the patient's lived, subjective experience of feeling unwell.",
+      "choices": [
+        {
+          "text": "Acute bacterial fever vs chronic heart failure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Subjective feel vs objective pathology",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rich urban clinics vs rural primary centers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital ward care vs home herbal therapy use",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which factor counts as an upstream social determinant of health in Ghana?",
+      "rationale": "Non-medical living conditions—income, schooling, sanitation, and housing—shape disease exposure and clinic access far upstream of lab values.",
+      "choices": [
+        {
+          "text": "Patient ABO blood group genotype profile",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Daily clinic paracetamol tablet stockout",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Income, education, and housing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Resting blood glucose test result alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which doctor-patient model fits shared decision-making in chronic hypertension?",
+      "rationale": "Szasz and Hollender's mutual participation model suits chronic conditions where both clinician and patient actively manage lifestyle and adherence.",
+      "choices": [
+        {
+          "text": "Mutual participation model",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Strict guidance-cooperation parent model",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Activity-passivity emergency coma model",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unilateral paternalistic decree approach",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do Ghanaian patients with epilepsy often delay biomedical clinic visits?",
+      "rationale": "Deeply rooted social stigma and spiritual attributions often lead families toward prayer camps or shrines before seeking anti-seizure therapy.",
+      "choices": [
+        {
+          "text": "Lack of any national health insurance act",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete absence of oral anti-seizure drugs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mandatory surgical brain scans at entry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stigma and spiritual beliefs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does Erving Goffman mean by a 'spoiled identity' in chronic disease?",
+      "rationale": "When a visible or labeled condition triggers social devaluation (e.g., HIV, leprosy, mental illness), stigma overrides the person's wider identity.",
+      "choices": [
+        {
+          "text": "Misspelled patient name on OPD card folder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Social stigma attached to illness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Expired hospital NHIS insurance card status",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Permanent loss of red blood cell hemoglobin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In medical pluralism across Ghana, how do patients commonly combine care?",
+      "rationale": "Many patients navigate pluralistic options simultaneously—visiting clinics/hospitals alongside herbalists, chemists, or faith-based healing centers.",
+      "choices": [
+        {
+          "text": "Attend only tertiary teaching wards for colds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stop prescribed therapy after one single dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Use clinics plus herbal or faith care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Avoid both pharmacies and traditional healers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which term describes unpaid caregiving shouldered largely by female relatives?",
+      "rationale": "Informal lay care encompasses unpaid daily nursing, feeding, and escorting delivered inside households, disproportionately by women and daughters.",
+      "choices": [
+        {
+          "text": "Informal lay care burden",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tertiary specialist inpatient ward care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mandatory community service tax payment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Public health surveillance audit roster",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a PA explore a patient's explanatory model during consultation?",
+      "rationale": "Understanding what the patient thinks caused their illness and expects from care prevents clashes and supports realistic, adherent treatment plans.",
+      "choices": [
+        {
+          "text": "Shortens ward rounds by skipping history",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates written informed consent forms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces laboratory blood culture testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aligns advice with patient beliefs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-121": [
+    {
+      "text": "What does the final 'S' in the SOCRATES pain-history framework assess?",
+      "rationale": "SOCRATES stands for Site, Onset, Character, Radiation, Associations, Time course, Exacerbating/relieving factors, and Severity.",
+      "choices": [
+        {
+          "text": "Site of maximum pain tenderness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severity (e.g., 0-10 pain score)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Suddenness of initial pain onset",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Systemic fever and night sweats",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which questioning technique is best at the start of an OPD consultation to let the patient explain their illness?",
+      "rationale": "Open-ended questions ('Tell me what brought you in today') avoid leading bias and let patients describe priorities in their own narrative.",
+      "choices": [
+        {
+          "text": "Rapid checklist of twenty yes/no queries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leading question suggesting malaria fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Open-ended prompt inviting patient story",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate demand for old lab receipts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the clinical purpose of conducting a systematic Review of Systems (ROS) during history taking?",
+      "rationale": "ROS asks targeted screening questions across major organ systems to uncover associated symptoms the patient forgot or thought unrelated.",
+      "choices": [
+        {
+          "text": "Records family members' birth dates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces physical chest auscultation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lists all previous surgical admissions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screens unmentioned symptoms across systems",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Asking 'Does the epigastric pain travel through to your back?' explores which SOCRATES element?",
+      "rationale": "Tracking whether pain spreads from its primary site to secondary anatomical regions characterizes Radiation (e.g., pancreatitis radiating to back).",
+      "choices": [
+        {
+          "text": "Radiation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exacerbating",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Character",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Timing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should clinicians document the Presenting Complaint in the patient's own words rather than diagnostic labels?",
+      "rationale": "Recording symptoms verbatim avoids premature diagnostic closure and preserves the patient's exact reason for seeking care.",
+      "choices": [
+        {
+          "text": "Translates complaints into ICD-10 codes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Captures true reason for visit accurately",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skips documenting duration of symptoms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces full past medical history notes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which medication history question is vital in Ghanaian outpatient clinics beyond prescribed hospital drugs?",
+      "rationale": "Many patients self-medicate with pharmacy antibiotics, NSAIDs, or traditional herbal remedies that mask symptoms or cause hepatorenal toxicity.",
+      "choices": [
+        {
+          "text": "Exact chemical molecular weights of pills",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National drug regulatory act section codes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Herbal preparations and OTC self-medication",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital pharmacy wholesale supplier names",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which social-history inquiry adds highest diagnostic value in an adult presenting with 4 weeks of cough and weight loss?",
+      "rationale": "Asking about tobacco use, indoor biomass cooking smoke, and close household tuberculosis contacts directly shapes TB and COPD probability.",
+      "choices": [
+        {
+          "text": "Favorite weekend radio music station",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bank branch savings account balances",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary school examination grade scores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Smoking, biomass smoke, and TB contact",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a clinician briefly summarize the history back to the patient before starting physical examination?",
+      "rationale": "A structured recap confirms mutual understanding, demonstrates active listening, and prompts the patient to add omitted details.",
+      "choices": [
+        {
+          "text": "Verifies accuracy and invites missed details",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proves the clinician memorized textbook lists",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoids writing structured progress notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ends the consultation before vital signs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How are biological sexes represented when sketching a three-generation family medical pedigree?",
+      "rationale": "Standard pedigree convention draws squares for males, circles for females, diamonds for unknown sex, and shaded symbols for affected individuals.",
+      "choices": [
+        {
+          "text": "Shaded squares for healthy relatives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Squares for males, circles for females",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Circles for males, triangles for females",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diamonds for adults, stars for children",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How is obstetric history recorded for a woman currently in her third pregnancy after two prior term deliveries?",
+      "rationale": "Gravidity counts total pregnancies including the current one (G3); parity counts deliveries reaching viability (P2), giving G3P2.",
+      "choices": [
+        {
+          "text": "Gravida 5, Para 2 (G5P2)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gravida 2, Para 3 (G2P3)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gravida 3, Para 2 (G3P2)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Gravida 3, Para 3 (G3P3)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-122": [
+    {
+      "text": "Interpret these arterial blood gas results: pH 7.24, PaCO2 28 mmHg, HCO3- 12 mEq/L.",
+      "rationale": "Low pH (acidemia) with low HCO3- indicates primary metabolic acidosis; low PaCO2 reflects appropriate hyperventilatory respiratory compensation.",
+      "choices": [
+        {
+          "text": "Uncompensated acute respiratory alkalosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Respiratory acidosis with renal compensation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Metabolic acidosis with respiratory compensation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Metabolic alkalosis with hypoventilation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hepatic pathways maintain blood glucose and brain fuel supply during a 24-hour fast?",
+      "rationale": "Once liver glycogen depletes (~12-18 hours), hepatic gluconeogenesis synthesizes glucose from lactate/alanine/glycerol while ketogenesis supplies ketones.",
+      "choices": [
+        {
+          "text": "Pentose phosphate pathway nucleotide surge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glycogen synthesis and lipogenesis storage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intestinal chylomicron triglyceride assembly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gluconeogenesis and hepatic ketogenesis",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In which human organ does the urea cycle detoxify neurotoxic ammonia into urea for renal excretion?",
+      "rationale": "Only liver hepatocytes express all five enzymes of the ornithine-urea cycle (CPS-I through arginase) to convert NH4+ into urea.",
+      "choices": [
+        {
+          "text": "Liver hepatocytes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Splenic red pulp macro",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skeletal muscle fibers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Renal proximal tubules",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Deficiency of which hepatic enzyme causes classic phenylketonuria (PKU)?",
+      "rationale": "Lack of phenylalanine hydroxylase blocks conversion of phenylalanine to tyrosine, causing neurotoxic phenylketone accumulation if untreated.",
+      "choices": [
+        {
+          "text": "Branched-chain ketoacidase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phenylalanine hydroxylase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tyrosinase melanin enzyme",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Homogentisate oxidase unit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which enzyme serves as the major rate-limiting committed step of glycolysis?",
+      "rationale": "Phosphofructokinase-1 (PFK-1) catalyzes fructose-6-phosphate phosphorylation and is allosterically inhibited by high ATP/citrate and activated by AMP/F-2,6-BP.",
+      "choices": [
+        {
+          "text": "Lactate dehydrogenase isozyme",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hexokinase isozyme IV liver",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phosphofructokinase-1 (PFK-1)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pyruvate dehydrogenase complex",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which serum enzyme offers greater specificity and longer elevation than amylase in acute pancreatitis?",
+      "rationale": "Pancreatic serum lipase rises within 4-8 hours of acute pancreatitis onset and stays elevated for 8-14 days without salivary elevation.",
+      "choices": [
+        {
+          "text": "Ceruloplasmin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acid phosphatase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Creatine kinase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum lipase",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which B-vitamin derivative acts as the essential coenzyme for ALT and AST transamination reactions?",
+      "rationale": "Pyridoxal phosphate (PLP), derived from Vitamin B6 (pyridoxine), forms a Schiff-base intermediate transferring amino groups.",
+      "choices": [
+        {
+          "text": "Vitamin B6 (pyridoxine)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin B12 (cobalamin)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin B1 (thiamine)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin C (ascorbic acid)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which clinical conditions classically produce a high anion-gap metabolic acidosis (MUDPILES)?",
+      "rationale": "Unmeasured organic or inorganic anions accumulate in lactic acidosis, diabetic ketoacidosis, uremic renal failure, and salicylate or methanol toxicity.",
+      "choices": [
+        {
+          "text": "Severe prolonged watery diarrhea loss",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lactic acidosis, DKA, or renal failure",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hyperventilation from acute panic attack",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proximal renal tubular bicarbonate waste",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Classic galactosemia presents in neonates after breast- or formula-feeding due to deficiency of which enzyme?",
+      "rationale": "Deficiency of galactose-1-phosphate uridyltransferase (GALT) traps toxic galactose-1-phosphate in liver, kidney, brain, and lens.",
+      "choices": [
+        {
+          "text": "Intestinal brush-border sucrase absence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glucose-6-phosphatase hepatic deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Galactose-1-phosphate uridyltransferase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pancreatic alpha-amylase gene deletion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does intensely contracting skeletal muscle regenerate NAD+ to keep glycolysis running under anaerobic hypoxia?",
+      "rationale": "Lactate dehydrogenase reduces pyruvate to lactate while oxidizing NADH back to NAD+, allowing glyceraldehyde-3-phosphate dehydrogenase to continue.",
+      "choices": [
+        {
+          "text": "Direct conversion into free fatty acids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oxidative decarboxylation to acetyl-CoA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carboxylation to oxaloacetate in cytosol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduction to lactate regenerating NAD+",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-123": [
+    {
+      "text": "Which gluteal anatomical zone is safest for deep intramuscular injections to avoid sciatic nerve injury?",
+      "rationale": "Injecting into the upper outer quadrant (superolateral to a line from PSIS to greater trochanter) targets gluteus medius safely away from the sciatic nerve.",
+      "choices": [
+        {
+          "text": "Mid-posterior gluteal fold crease line",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lower inner quadrant near natal cleft",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inferomedial margin over sciatic trunk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Upper outer quadrant (gluteus medius)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A trauma patient develops foot drop and loss of dorsiflexion after a fracture at the neck of the fibula. Which nerve was injured?",
+      "rationale": "The common fibular (peroneal) nerve winds superficially around the fibular neck before dividing into deep and superficial branches to anterior/lateral leg muscles.",
+      "choices": [
+        {
+          "text": "Common fibular (peroneal) nerve",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tibial nerve behind medial malleolus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Obturator nerve in medial thigh canal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Femoral nerve beneath inguinal band",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cranial nerve is tested when asking a patient to close eyes tightly, puff out cheeks, and smile?",
+      "rationale": "The facial nerve (CN VII) innervates all muscles of facial expression; unilateral lower-motor-neuron palsy flattens the nasolabial fold and forehead.",
+      "choices": [
+        {
+          "text": "Hypoglossal nerve (CN XII)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Facial nerve (CN VII)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Trigeminal nerve (CN V)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glossopharyngeal (CN IX)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A blow to the temple (pterion) fractures thin bone and causes a lucid interval followed by rapid coma. Which vessel tore?",
+      "rationale": "The anterior branch of the middle meningeal artery runs directly beneath the pterion; arterial bleeding strips dura from skull to form an epidural hematoma.",
+      "choices": [
+        {
+          "text": "Bridging cortical veins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Posterior cerebral artery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Middle meningeal artery",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Superficial temporal vein",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At which vertebral interspace is an adult lumbar puncture safely performed below the conus medullaris?",
+      "rationale": "Because the adult spinal cord ends near L1-L2, entering at L3-L4 or L4-L5 (aligned with the supracristal iliac line) samples CSF in the cauda equina safely.",
+      "choices": [
+        {
+          "text": "C7-T1 cervicothoracic spine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "T12-L1 thoracolumbar junction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "L1-L2 upper conus medullaris",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "L3-L4 or L4-L5 interspinous space",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Using the 'NAVEL' mnemonic from lateral to medial in the femoral triangle, where lies the femoral vein?",
+      "rationale": "Lateral-to-medial order is Nerve, Artery, Vein, Empty space, Lymphatics—placing the femoral vein immediately medial to the palpable femoral pulse.",
+      "choices": [
+        {
+          "text": "Femoral vein (medial to femoral artery)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Popliteal artery behind knee joint",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deep femoral nerve lateral to sheath",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Great saphenous vein at lateral ankle",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a patient protrudes their tongue and it deviates sharply to the left, which nerve is damaged?",
+      "rationale": "Genioglossus pushes the tongue forward and contralaterally; left hypoglossal nerve (CN XII) palsy leaves unopposed right genioglossus pushing the tongue left.",
+      "choices": [
+        {
+          "text": "Accessory nerve (CN XI) trunk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypoglossal nerve (CN XII)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vagus nerve (CN X) branch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trochlear nerve (CN IV) fiber",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Pelvic drop toward the unsupported left leg while standing on the right leg indicates injury to which nerve?",
+      "rationale": "The right superior gluteal nerve supplies gluteus medius and minimus; weakness fails to stabilize the pelvis during single-leg stance (Trendelenburg sign).",
+      "choices": [
+        {
+          "text": "Loss of patellar knee-jerk reflex",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inability to flex great toe downward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Positive Trendelenburg pelvic drop",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Absent ankle Achilles tendon jerk",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Squeezing furuncles on the upper lip or nose risks septic thrombosis in which intracranial dural sinus?",
+      "rationale": "Valveless facial and ophthalmic veins communicate directly with the cavernous sinus, risking cranial nerve palsies and life-threatening sinus thrombosis.",
+      "choices": [
+        {
+          "text": "Superior sagittal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transverse sinus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Straight sinus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cavernous sinus",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which nerve is infiltrated transvaginally near the ischial spine for perineal anesthesia during delivery?",
+      "rationale": "A pudendal nerve block anesthetizes the perineum, vulva, and lower vagina without blocking uterine contractions.",
+      "choices": [
+        {
+          "text": "Pudendal nerve near ischial spine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sciatic nerve in posterior thigh",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Femoral nerve inside femoral canal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iliohypogastric nerve above crest",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-124": [
+    {
+      "text": "Which nephron segment reabsorbs roughly 65% of filtered sodium and water and 100% of filtered glucose?",
+      "rationale": "Abundant brush-border microvilli and basolateral Na+/K+-ATPase pumps in the proximal convoluted tubule drive bulk iso-osmotic reabsorption.",
+      "choices": [
+        {
+          "text": "Proximal convoluted tubule (PCT)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Thin ascending limb of Henle loop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cortical collecting duct system",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distal convoluted macula densa",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does antidiuretic hormone (ADH) conserve free water during dehydration?",
+      "rationale": "ADH binds V2 receptors on principal cells of the collecting duct, inserting aquaporin-2 water channels into the apical membrane.",
+      "choices": [
+        {
+          "text": "Adrenal aldosterone mineralocorticoid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antidiuretic hormone (ADH / vasopressin)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Atrial natriuretic peptide hormone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Parathyroid hormone calcium regulator",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which gastric mucosal cells secrete intrinsic factor required for terminal ileal Vitamin B12 absorption?",
+      "rationale": "Gastric parietal (oxyntic) cells secrete both hydrochloric acid (via H+/K+-ATPase) and intrinsic factor.",
+      "choices": [
+        {
+          "text": "Chief (zymogenic) cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Duodenal Brunner glands",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Parietal (oxyntic) cells",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Enterochromaffin cells",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do rising serum free T3 and T4 levels regulate anterior pituitary TSH secretion?",
+      "rationale": "Elevated thyroid hormones exert classic negative feedback on thyrotrophs and TRH neurons, lowering TSH to maintain euthyroid homeostasis.",
+      "choices": [
+        {
+          "text": "Renal clearance of bound thyroxine globulin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Positive feedback surge from thyroid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Direct neural inhibition via vagus nerve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Negative feedback on pituitary axis",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which acute mid-cycle pituitary hormone surge triggers follicular rupture and ovulation?",
+      "rationale": "Sustained high late-follicular estradiol switches feedback positively, triggering an abrupt LH surge that induces ovulation ~24-36 hours later.",
+      "choices": [
+        {
+          "text": "Luteinizing hormone (LH) surge",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prolactin lactogenic rise",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inhibin B follicular drop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oxytocin uterine spike",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which motor triad characterizes unilateral cerebellar hemisphere damage on neurological exam?",
+      "rationale": "Cerebellar lesions impair motor coordination ipsilaterally, producing intention tremor, dysmetria (past-pointing), and gait/limb ataxia.",
+      "choices": [
+        {
+          "text": "Contralateral spastic hemiplegia alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intention tremor, dysmetria, and ataxia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Resting pill-rolling tremor and rigidity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Expressive Broca non-fluent aphasia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which physical force provides the primary outward driving pressure for Glomerular Filtration Rate (GFR)?",
+      "rationale": "Glomerular capillary hydrostatic pressure (~55 mmHg) opposes Bowman's capsule pressure and plasma oncotic pressure to drive ultrafiltration.",
+      "choices": [
+        {
+          "text": "Active ATP-driven tubular solute pumping",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sympathetic renal arteriolar dilation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Net Starling hydrostatic pressure gradient",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Countercurrent medullary urea recycling",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which trophoblast hormone rescues the corpus luteum to sustain progesterone output in the first trimester?",
+      "rationale": "Syncytiotrophoblast cells secrete human chorionic gonadotropin (hCG), binding LH receptors on the corpus luteum until placental steroidogenesis takes over.",
+      "choices": [
+        {
+          "text": "Maternal adrenal corticotropin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Follicle-stimulating hormone FSH",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Placental human lactogen alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Human chorionic gonadotropin hCG",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Degeneration of dopaminergic neurons in the substantia nigra pars compacta causes which movement disorder?",
+      "rationale": "Loss of nigrostriatal dopamine disrupts basal ganglia direct/indirect pathway balance, producing Parkinsonian bradykinesia, rigidity, and resting tremor.",
+      "choices": [
+        {
+          "text": "Dopamine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Glycine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Histamine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serotonin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pancreatic islet hormone opposes insulin by stimulating hepatic glycogenolysis during fasting?",
+      "rationale": "Pancreatic alpha cells secrete glucagon when blood glucose falls, activating hepatic glycogen breakdown and gluconeogenesis.",
+      "choices": [
+        {
+          "text": "Gastrin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glucagon",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Insulin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Somatostatin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-125": [
+    {
+      "text": "At what angle relative to the skin should a needle be inserted for an intradermal tuberculin (Mantoux) test?",
+      "rationale": "Inserting a fine-gauge needle bevel-up at 10-15 degrees places the antigen just beneath the epidermis to raise a distinct 6-10 mm wheal.",
+      "choices": [
+        {
+          "text": "45 degrees deep into subcutaneous fat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10 to 15 degrees nearly flat to skin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "90 degrees perpendicular into muscle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "60 degrees into brachial arterial wall",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An IV cannula site becomes cool, pale, swollen, and painful with slowed drip flow. What is the immediate action?",
+      "rationale": "These signs indicate IV infiltration/extravasation into surrounding tissue; stop the infusion immediately and remove the cannula.",
+      "choices": [
+        {
+          "text": "Flush line forcefully with normal saline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Apply tight elastic tourniquet proximal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stop infusion and remove cannula promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Increase drip rate to clear vein spasm",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What safety verification is essential immediately after inflating a Foley catheter retention balloon?",
+      "rationale": "Confirming clear urine drainage and absence of pain ensures the balloon sits inside the bladder rather than trapped inside the urethra.",
+      "choices": [
+        {
+          "text": "Instill 50 mL air to check balloon volume",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pull catheter forcefully to test resistance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clamp drainage bag tubing for four hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirm free urine flow and zero pain",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In which direction should a clean, closed linear surgical wound be swabbed during aseptic dressing?",
+      "rationale": "Cleaning from the cleanest area (incision center) outward toward surrounding skin prevents dragging skin flora into the healing wound.",
+      "choices": [
+        {
+          "text": "From center of wound outward to periphery",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "From surrounding skin inward toward suture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Back and forth with one single gauze pad",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Circular scrubbing from dirty edges inward",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which airway-opening maneuver is indicated in an unresponsive trauma patient with suspected cervical spine injury?",
+      "rationale": "The jaw-thrust lifts the mandible forward without flexing or extending the cervical spine, protecting an unstable neck.",
+      "choices": [
+        {
+          "text": "Blind finger sweep deep into hypopharynx",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Jaw-thrust maneuver without neck extension",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Head-tilt chin-lift with full hyperextension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate Trendelenburg foot-up tilting",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is the Z-track intramuscular injection technique used when administering iron dextran?",
+      "rationale": "Pulling skin laterally before injection creates a zig-zag tissue path that seals irritating medication deep in muscle and prevents skin staining.",
+      "choices": [
+        {
+          "text": "Speeds absorption into superficial dermis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows injecting 10 mL into deltoid muscle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Seals medication deep and prevents staining",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates skin disinfection before needle",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the standard chest-compression-to-ventilation ratio in single-rescuer adult Basic Life Support (BLS)?",
+      "rationale": "Deliver cycles of 30 high-quality chest compressions (5-6 cm depth at 100-120/min) followed by 2 rescue breaths.",
+      "choices": [
+        {
+          "text": "15 compressions to 2 rescue breaths",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5 compressions to 1 rescue breath",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "50 compressions to 5 rescue breaths",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "30 compressions to 2 rescue breaths",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How must a used venipuncture needle be disposed of immediately after blood collection?",
+      "rationale": "Drop the needle uncapped straight into a puncture-resistant sharps container at point of care—two-handed recapping is a top cause of needlestick injury.",
+      "choices": [
+        {
+          "text": "Drop uncapped into sharps box at bedside",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Recap needle using two hands before walking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bend needle tip manually before discarding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Place used needle inside general bin bag",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bedside or radiographic check reliably confirms nasogastric (NG) tube tip position before feeding?",
+      "rationale": "Testing gastric aspirate pH (5.5 or lower) or obtaining a chest/abdominal X-ray confirms gastric placement; air auscultation is unreliable.",
+      "choices": [
+        {
+          "text": "Bubbling observed in bedside water cup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aspirate pH 5.5 or under, or X-ray",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patient speaking clearly without coughing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Injecting 50 mL water before checking site",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which peripheral vein site is preferred first for routine adult IV cannulation?",
+      "rationale": "Starting distally in non-dominant forearm veins (cephalic or basilic) preserves proximal veins if re-siting becomes necessary.",
+      "choices": [
+        {
+          "text": "Inner wrist volar vein over radial artery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dorsal foot vein in mobile diabetic adult",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distal forearm cephalic or basilic vein",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sclerosed thrombosed antecubital cord",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-126": [
+    {
+      "text": "What is the core educational aim of Community-Based Education and Service (COBES) for Level 100 PA students?",
+      "rationale": "COBES immerses students early in rural and peri-urban communities so basic clinical skills integrate with real social and environmental health needs.",
+      "choices": [
+        {
+          "text": "Replaces hospital final licensure exams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focuses solely on laboratory bench research",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Links early clinical skills to community needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Trains students strictly in tertiary ICUs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the mandatory community-entry protocol when a COBES student team arrives in a Ghanaian district?",
+      "rationale": "Paying a formal courtesy call on traditional chiefs, elders, assembly members, and local health leads builds trust and legitimacy before fieldwork.",
+      "choices": [
+        {
+          "text": "Take blood samples at the market square",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post clinic critique flyers on trees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distribute survey sheets house to house",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pay courtesy call on chiefs and elders",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What practical insight does conducting a structured community 'transect walk' yield during COBES?",
+      "rationale": "Walking systematically across community zones lets students observe water sources, refuse dumps, housing, and vector breeding sites firsthand.",
+      "choices": [
+        {
+          "text": "Maps water, sanitation, and local hazards",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measures student running fitness speeds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audits pharmacy wholesale drug invoices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counts regional hospital inpatient beds",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which professional boundary applies when Level 100 students observe OPD consultations during skills-lab attachments?",
+      "rationale": "Everything seen or heard during clinical observation is strictly confidential and must never be discussed in hostels, buses, or social media.",
+      "choices": [
+        {
+          "text": "Share neighbor diagnoses with hostel mates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maintain strict confidentiality outside unit",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Discuss interesting cases on student buses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Take ward photos for personal social media",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In what sequence should a student prepare a sterile dressing trolley in the clinical skills lab?",
+      "rationale": "Clean and dry the trolley surface first, inspect sterile packs for intact seals and expiry dates, then open outer wrappers without touching inner sterile fields.",
+      "choices": [
+        {
+          "text": "Don sterile gloves before gathering packs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Open packs first, then wipe trolley top",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clean trolley, check packs, open sterilely",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Place wet swabs directly on sterile field",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a student begin measuring blood pressure on an anxious first-time clinic patient?",
+      "rationale": "Greeting the patient warmly, explaining the procedure in plain language, and obtaining verbal consent reduces anxiety and white-coat elevation.",
+      "choices": [
+        {
+          "text": "Quote complex medical terms to impress kin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Record reading silently and walk away fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wrap cuff tightly without greeting first",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Greet, explain step, and obtain consent",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which local informants offer critical perspective on household child-feeding and care-seeking habits during COBES?",
+      "rationale": "Queen mothers, assembly members, and community-based surveillance volunteers understand household norms and trust barriers deeply.",
+      "choices": [
+        {
+          "text": "Queen mothers, assembly members, volunteers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "External foreign hospital equipment vendors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Regional highway toll-booth attendants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urban commercial bank branch credit officers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dual-identifier safety habit must students practice before every clinical skills procedure?",
+      "rationale": "Verifying at least two independent identifiers (full name and date of birth or MRN) prevents wrong-patient errors from day one of training.",
+      "choices": [
+        {
+          "text": "Guess identity from familiar surname alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verify full name and birth date/ID band",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Check bed number alone before procedures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask roommate to confirm patient identity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What culminating group output synthesizes findings at the end of a COBES community posting?",
+      "rationale": "Teams present a structured community diagnosis prioritizing key health problems alongside feasible, locally owned intervention plans.",
+      "choices": [
+        {
+          "text": "National pharmaceutical tariff price list",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individual surgical operation logbook",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Community diagnosis and action report",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital network maintenance blueprint",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do COBES postings combine basic vital-sign clinics with household environmental assessments?",
+      "rationale": "Observing poor drainage, smoke exposure, or unsafe water alongside clinic cases shows students how upstream determinants drive outpatient morbidity.",
+      "choices": [
+        {
+          "text": "Replaces district health directorate staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Limits care to water-testing tasks only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for physical examination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Links home exposures to clinic illness",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

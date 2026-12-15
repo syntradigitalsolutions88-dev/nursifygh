@@ -1,0 +1,3408 @@
+{
+  "PA-211": [
+    {
+      "text": "Which type of necrosis occurs classically in acute ischemic infarction of solid organs except the brain?",
+      "rationale": "Denaturation of structural proteins and enzymes preserves cellular outlines temporarily in coagulative necrosis (e.g., heart, kidney), unlike liquefactive brain necrosis.",
+      "choices": [
+        {
+          "text": "Coagulative necrosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Caseous necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Liquefactive necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fibrinoid necrosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Microscopy of a cervical lymph node shows epithelioid macrophages, Langhans giant cells, and central cheese-like debris. Diagnosis?",
+      "rationale": "Caseating granulomas featuring epithelioid histiocytes and horseshoe-shaped Langhans multinucleated giant cells typify Mycobacterium tuberculosis infection.",
+      "choices": [
+        {
+          "text": "Amyloid light-chain deposit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Caseous granulomatous TB",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acute suppurative abscess",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fat necrosis saponification",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cellular adaptation describes disordered maturation and loss of architectural uniformity prior to carcinoma in situ?",
+      "rationale": "Dysplasia shows pleomorphism, hyperchromatic nuclei, and disorganized epithelial layers; unlike carcinoma, it has not yet breached the basement membrane.",
+      "choices": [
+        {
+          "text": "Metaplasia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypertrophy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dysplasia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hyperplasia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which component is scored in the CURB-65 tool for community-acquired pneumonia severity?",
+      "rationale": "CURB-65 awards 1 point each for Confusion, Urea above 7 mmol/L, Respiratory rate 30/min or more, BP under 90/60 mmHg, and Age 65 or older.",
+      "choices": [
+        {
+          "text": "Platelets under 100,000/uL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "White cell count over 20,000",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum sodium under 130 mEq/L",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urea > 7 mmol/L and RR >= 30",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which three factors constitute Virchow's triad predisposing a hospitalized patient to deep vein thrombosis?",
+      "rationale": "Endothelial injury, venous blood stasis (immobility), and hypercoagulability jointly drive pathologic intravascular thrombus formation.",
+      "choices": [
+        {
+          "text": "Stasis, injury, hypercoagulability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hypotension, sepsis, alkalosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spasm, hypoxia, platelet lysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Edema, fever, capillary leak",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A tuberculin (Mantoux) induration appearing 48–72 hours after intradermal injection represents which hypersensitivity type?",
+      "rationale": "Delayed-type hypersensitivity (Type IV) relies on sensitized CD4+ T lymphocytes releasing cytokines rather than antibodies.",
+      "choices": [
+        {
+          "text": "Type II cytotoxic IgG",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type IV T-cell mediated",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Type III immune complex",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type I IgE mast-cell",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which laboratory pattern characterizes iron-deficiency anemia before iron stores drop completely?",
+      "rationale": "Low serum ferritin reflects depleted stores first, followed by falling MCV (below 80 fL, microcytic) and low MCH (hypochromic) red cells.",
+      "choices": [
+        {
+          "text": "Elevated ferritin with Heinz bodies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Macrocytic, megaloblastic, high MCV",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Microcytic, hypochromic, low ferritin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normocytic with elevated reticulocytes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which mediator primarily drives immediate arteriolar vasodilation and increased venular permeability in acute inflammation?",
+      "rationale": "Mast-cell histamine release opens inter-endothelial gaps within minutes, driving redness, warmth, and protein-rich interstitial edema.",
+      "choices": [
+        {
+          "text": "Immunoglobulin A mucosal coat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Collagen fibroblast cross-links",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complement C3b opsonization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Histamine from mast cells",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pleural fluid finding distinguishes an exudate from a transudate using Light's criteria?",
+      "rationale": "Exudates reflect local pleural inflammation or malignancy raising capillary leak, producing a pleural/serum protein ratio above 0.5.",
+      "choices": [
+        {
+          "text": "Pleural/serum protein > 0.5",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low pleural LDH ratio < 0.4",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bilateral symmetric heart failure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear watery serum protein < 10",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hallmark feature reliably differentiates malignant neoplasms from benign tumors?",
+      "rationale": "Local tissue invasion past the basement membrane and capacity for distant metastasis uniquely define malignancy over benign growth.",
+      "choices": [
+        {
+          "text": "Uniform slow mitotic index",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Invasion and distant metastasis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pure expansion without spread",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Presence of a fibrous capsule",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-212": [
+    {
+      "text": "Why must auscultation precede percussion and palpation during a structured abdominal exam?",
+      "rationale": "Deep palpation or percussion stimulates peristalsis artificially and alters true baseline bowel sounds, so inspect then auscultate first.",
+      "choices": [
+        {
+          "text": "Makes shifting dullness clearer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoids altering bowel sounds",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces risk of splenic rupture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents guarding over McBurney",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Chest exam reveals tracheal deviation away from the affected side, absent breath sounds, and stony dull percussion. Cause?",
+      "rationale": "Large unilateral pleural effusions dampen sound transmission completely (stony dullness) and push mediastinal structures contralaterally.",
+      "choices": [
+        {
+          "text": "Lobar consolidation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Asthma exacerbation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Large pleural effusion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tension pneumothorax",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which chest auscultation sign strongly supports lobar pneumonia consolidation?",
+      "rationale": "Consolidated lung conducts sound frequencies better than air, producing bronchial breath sounds, dullness, and whispered pectoriloquy.",
+      "choices": [
+        {
+          "text": "Bilateral basal fine crackles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pleural friction rub alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hyperresonance with wheezing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bronchial sounds and dullness",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Where on the precordium is the mitral valve auscultated most clearly in a normal adult?",
+      "rationale": "Mitral sound transmits best to the cardiac apex at the fifth left intercostal space along the midclavicular line.",
+      "choices": [
+        {
+          "text": "5th left ICS, midclavicular line",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "4th left ICS, lower sternal edge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2nd right ICS, sternal border",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2nd left ICS, sternal border",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A systolic blood pressure fall greater than 10 mmHg during quiet inspiration (pulsus paradoxus) points strongly to:",
+      "rationale": "Impaired ventricular filling in cardiac tamponade or severe acute asthma exaggerates inspiratory drops in left ventricular stroke volume.",
+      "choices": [
+        {
+          "text": "Uncomplicated essential hypertension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cardiac tamponade or severe asthma",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated first-degree heart block",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic compensated aortic stenosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Inspiratory arrest triggered during deep right upper quadrant palpation below the costal margin describes:",
+      "rationale": "Murphy's sign is classically elicited when the inflamed gallbladder descends during inspiration and strikes the examiner's fingers.",
+      "choices": [
+        {
+          "text": "Cullen's sign (pancreatitis)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rovsing's sign (appendicitis)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Murphy's sign (cholecystitis)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Grey Turner flank ecchymosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Deep, rapid, labored sighing respirations seen in diabetic ketoacidosis represent which breathing pattern?",
+      "rationale": "Kussmaul breathing blows off excess CO2 to partially buffer severe metabolic acidosis via hyperventilation.",
+      "choices": [
+        {
+          "text": "Cheyne-Stokes pattern",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Biot ataxic breathing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stridor inspiratory crow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kussmaul respiration",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Dorsiflexion of the great toe with fanning of the other toes upon stroking the lateral sole indicates:",
+      "rationale": "A positive Babinski (extensor plantar) response signals upper motor neuron (corticospinal tract) dysfunction in adults.",
+      "choices": [
+        {
+          "text": "Upper motor neuron lesion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated cerebellar hemiparesis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lower motor neuron neuropathy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Benign peripheral nerve crush",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bedside percussion maneuver confirms moderate free fluid (ascites) inside the peritoneal cavity?",
+      "rationale": "Percussing flank dullness that shifts when the patient rolls onto their side distinguishes free mobile ascitic fluid from fat or masses.",
+      "choices": [
+        {
+          "text": "Costovertebral angle punch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shifting dullness on rolling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Direct rebound at McBurney's",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ballottement of liver edge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "With the patient reclining at 45 degrees, a JVP measured above 4 cm vertical height above the sternal angle signifies:",
+      "rationale": "Internal jugular vein distension reflects elevated right atrial venous pressure—most often right-sided heart failure or fluid overload.",
+      "choices": [
+        {
+          "text": "Left calf superficial phlebitis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal supine athlete baseline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elevated right atrial pressure",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mild oral dehydration status",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-214": [
+    {
+      "text": "Why do Gram-positive bacteria retain crystal violet stain after alcohol decolorization?",
+      "rationale": "A thick, cross-linked peptidoglycan wall shrinks under alcohol and traps the dye-iodine complex, whereas thin Gram-negative walls lose it.",
+      "choices": [
+        {
+          "text": "Flagellar basal ring proteins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lipopolysaccharide outer coat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thick peptidoglycan cell wall",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mycolic acid waxy capsule",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What structural component makes Mycobacterium tuberculosis stain pink/red on Ziehl-Neelsen acid-fast microscopy?",
+      "rationale": "High mycolic-acid lipid content binds carbolfuchsin tightly and resists acid-alcohol decolorization, appearing bright red on blue counterstain.",
+      "choices": [
+        {
+          "text": "Thick chitin fungal wall",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Polysaccharide slime coat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peptidoglycan spore cortex",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Waxy mycolic acid layer",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which standard steam-autoclave setting reliably destroys bacterial endospores on surgical instruments?",
+      "rationale": "Pressurized saturated steam at 121 degrees Celsius (15 psi) for 15–20 minutes achieves full sterilization including heat-resistant spores.",
+      "choices": [
+        {
+          "text": "121 C at 15 psi, 15–20 min",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "70 C dry oven, 10 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "60 C detergent soak, 30 min",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100 C boiling water, 5 min",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When should blood cultures ideally be drawn in a patient with suspected bacterial sepsis?",
+      "rationale": "Drawing two sets aseptically before the first empiric antibiotic dose prevents false-negative cultures without delaying urgent therapy.",
+      "choices": [
+        {
+          "text": "Using single non-sterile draw",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Before first antibiotic dose",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only during afebrile troughs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "24 hours after ceftriaxone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which genetic change confers methicillin resistance in MRSA isolates?",
+      "rationale": "Acquisition of the mecA gene produces altered penicillin-binding protein PBP2a, blocking beta-lactam antibiotic binding to the cell wall.",
+      "choices": [
+        {
+          "text": "Ribosomal 50S methylation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Beta-lactamase efflux pumps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Altered PBP2a via mecA gene",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "DNA gyrase point mutations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are non-enveloped viruses like rotavirus harder to kill with alcohol hand rub than HIV or influenza?",
+      "rationale": "Without a fragile lipid envelope, bare protein capsids resist drying and alcohol disruption, making soap-and-water washing essential.",
+      "choices": [
+        {
+          "text": "Possess thick cell-wall spores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replicate inside skin sweat pores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hide inside waxy fungal hyphae",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lack a fragile lipid envelope",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In an HIV-positive adult with headache and neck stiffness, India ink stain reveals encapsulated budding yeasts. Organism?",
+      "rationale": "Cryptococcus neoformans produces a thick polysaccharide capsule clearly haloed on India ink and confirmed by CSF cryptococcal antigen (CrAg).",
+      "choices": [
+        {
+          "text": "Cryptococcus neoformans",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pneumocystis jirovecii cyst",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Candida albicans hyphae",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aspergillus fumigatus mold",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which moment is included inside WHO's Five Moments for Hand Hygiene?",
+      "rationale": "WHO targets hand hygiene before touching a patient, before clean/aseptic tasks, after body-fluid risk, after touching a patient, and after surroundings.",
+      "choices": [
+        {
+          "text": "Only at start of morning shift",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Before clean or aseptic task",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Strictly after visible blood soil",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only when leaving hospital gate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What colony count in a clean-catch midstream urine culture classically confirms significant bacteriuria?",
+      "rationale": "Finding at least 100,000 CFU/mL of a single uropathogen distinguishes true urinary tract infection from low-count periurethral contamination.",
+      "choices": [
+        {
+          "text": "Over 50 epithelial cells per HPF",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Any single colony on MacConkey",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": ">= 10^5 CFU/mL single organism",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": ">= 10^2 mixed skin flora",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "After an accidental hollow-bore needlestick from an HIV-positive patient, what immediate local step comes first?",
+      "rationale": "Wash gently with soap and running water immediately—never squeeze or scrub—then report urgently to initiate PEP within 72 hours.",
+      "choices": [
+        {
+          "text": "Pour pure bleach onto open wound",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Squeeze site hard to push blood out",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait until next morning's shift",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wash with soap and running water",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-215": [
+    {
+      "text": "In a structured SOAP progress note, which entry belongs specifically inside the 'O' (Objective) section?",
+      "rationale": "Objective records measurable, verifiable data—vital signs, exam findings, lab values, and imaging—separate from patient quotes or plans.",
+      "choices": [
+        {
+          "text": "Start oral amoxicillin 500 mg TID",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Likely community-acquired pneumonia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient reports two days of cough",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "BP 150/92 mmHg, crackles left base",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a clinical 'sign' differ from a clinical 'symptom'?",
+      "rationale": "Symptoms are subjective experiences reported by the patient (nausea, dizziness); signs are objective abnormalities observed or elicited on exam.",
+      "choices": [
+        {
+          "text": "Objective finding vs subjective report",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory test vs physical palpation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic illness vs acute onset fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ward admission vs outpatient discharge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bedside test checks for digital clubbing by looking for a diamond-shaped gap between apposed fingernails?",
+      "rationale": "Obliteration of Schamroth's window (loss of the normal nail-fold diamond) confirms clubbing linked to chronic hypoxia, lung, or heart disease.",
+      "choices": [
+        {
+          "text": "Rinne tuning fork test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Schamroth window test",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tinel carpal percussion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allen wrist artery test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do clinicians distinguish central cyanosis from peripheral cyanosis at the bedside?",
+      "rationale": "Central cyanosis discolors warm mucous membranes (tongue and oral mucosa), signaling arterial hypoxemia rather than cold peripheral vasoconstriction.",
+      "choices": [
+        {
+          "text": "Cold bluish fingertips alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pale conjunctiva on traction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tongue and oral mucosa tint",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Duskiness over lower ankles",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Where should you press firmly for 5–15 seconds to elicit dependent pitting edema in a walking adult?",
+      "rationale": "Compressing soft tissue directly against bone over the medial malleolus or distal anterior tibia reveals indentation depth and height clearly.",
+      "choices": [
+        {
+          "text": "Directly over patellar tendon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lightly on upper anterior thigh",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Along soft posterior calf belly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Over medial malleolus or tibia",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When should a clinician switch from the stethoscope diaphragm to the lightly applied bell?",
+      "rationale": "The taut diaphragm captures high-pitched sounds (S1, S2, lung wheeze); the bell lightly touching skin detects low-pitched murmurs and gallops (S3, S4).",
+      "choices": [
+        {
+          "text": "Low-pitched S3/S4 or murmurs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High-pitched bronchial wheezing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal crisp S1 and S2 clicks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Loud bowel peristaltic rushes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is documenting the exact reaction beside a reported drug allergy (e.g., penicillin) essential?",
+      "rationale": "Separating life-threatening IgE anaphylaxis or urticaria from mild GI upset avoids unnecessarily withholding safe first-line antibiotics.",
+      "choices": [
+        {
+          "text": "Replaces verifying patient weight daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distinguishes true anaphylaxis vs upset",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Satisfies hospital NHIS drug pricing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates monitoring vital signs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What do the letters 'ICE' represent in patient-centered consultation skills?",
+      "rationale": "Eliciting the patient's Ideas, Concerns, and Expectations uncovers fears (e.g., cancer worry) and aligns explanations with what they actually need.",
+      "choices": [
+        {
+          "text": "Inspection, Chest, Extremities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Injury, Consent, Ethics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ideas, Concerns, Expectations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Infection, Culture, Empiric",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four domains establish full orientation when assessing a patient's alertness during general survey?",
+      "rationale": "Confirming awareness of person, place, time, and situation distinguishes mild confusion from intact cognitive orientation.",
+      "choices": [
+        {
+          "text": "Name, tribe, age, occupation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pulse, BP, temp, respiratory rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Site, onset, timing, severity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Person, place, time, situation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When examining an anxious child's abdomen, which practical technique yields the most reliable palpation?",
+      "rationale": "Warming hands, starting away from the tender quadrant, distracting the child, and watching facial expression detects guarding accurately.",
+      "choices": [
+        {
+          "text": "Start furthest from tender area",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rush deep palpation while crying",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask parent to step outside door",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Press cold hands deep in pain site",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-216": [
+    {
+      "text": "In a child aged 6–59 months, which MUAC reading diagnoses Severe Acute Malnutrition (SAM)?",
+      "rationale": "WHO and GHS CMAM protocols classify MUAC under 11.5 cm (red band) or bilateral pitting edema as Severe Acute Malnutrition requiring urgent care.",
+      "choices": [
+        {
+          "text": "MUAC below 11.5 cm (red)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "MUAC 11.5 to 12.4 cm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MUAC above 14.0 cm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MUAC 12.5 to 13.4 cm",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hallmark bedside sign separates kwashiorkor from marasmus in undernourished toddlers?",
+      "rationale": "Kwashiorkor presents with bilateral pitting edema, moon face, hepatomegaly, and flaky-paint skin/hair changes; marasmus causes severe wasting without edema.",
+      "choices": [
+        {
+          "text": "Extreme fat and muscle wasting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bilateral pitting edema present",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pure visual night blindness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Markedly elevated fever spikes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dangerous electrolyte drop characterizes refeeding syndrome in severely malnourished patients?",
+      "rationale": "Rapid insulin surges drive electrolytes intracellularly after abrupt feeding, causing precipitous hypophosphatemia, hypokalemia, and arrhythmias.",
+      "choices": [
+        {
+          "text": "Severe acute hypercalcemia surge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Marked drop in serum sodium only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute drop in serum phosphate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sharp rise in serum potassium",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "White foamy conjunctival plaques (Bitot spots) and night blindness indicate deficiency of which vitamin?",
+      "rationale": "Vitamin A deficiency damages retinal rhodopsin and epithelial integrity, progressing from night blindness to Bitot spots and corneal ulceration.",
+      "choices": [
+        {
+          "text": "Vitamin K deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin C deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin B6 deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin A deficiency",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which clinical triad in a malnourished child signifies vitamin D deficiency rickets?",
+      "rationale": "Impaired mineralization of osteoid produces bowed legs, widened metaphyseal wrists, rachitic rosary beading, and delayed fontanelle closure.",
+      "choices": [
+        {
+          "text": "Bowed legs and widened wrists",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Swollen bleeding spongy gums",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spastic wrist-drop paralysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Macrocytic megaloblastic tongue",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before administering IV dextrose to a confused, malnourished patient with alcohol use disorder, give:",
+      "rationale": "Thiamine (Vitamin B1) must precede or accompany IV glucose to prevent precipitating acute Wernicke encephalopathy.",
+      "choices": [
+        {
+          "text": "IM vitamin K injection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV thiamine (Vitamin B1)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral folic acid tablet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV calcium gluconate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is F-75 therapeutic milk used before F-100 during inpatient SAM management?",
+      "rationale": "F-75 provides cautious lower protein and energy during stabilization so fragile hepatic, cardiac, and renal organs are not overloaded early.",
+      "choices": [
+        {
+          "text": "Higher fat speeds immediate catch-up",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all oral antibiotic doses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lower load stabilizes organs safely",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Contains double iron for rapid Hb",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which everyday dietary pairing significantly boosts non-heme iron absorption from leafy greens or beans?",
+      "rationale": "Ascorbic acid (Vitamin C) reduces ferric iron to the absorbable ferrous form inside the duodenum, countering plant phytates.",
+      "choices": [
+        {
+          "text": "High-calcium milk drank immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strong black tea taken with meals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antacid tablets chewed post-dinner",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin C rich citrus or tomatoes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which key dietary adjustment slows hyperkalemia and bone mineral disease in Stage 4 chronic kidney disease?",
+      "rationale": "Limiting dietary potassium, phosphorus, and excess sodium (plus tailored protein intake) reduces dangerous arrhythmias and mineral retention.",
+      "choices": [
+        {
+          "text": "Limit sodium, K+, and phosphorus",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Load high potassium plantain diets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Add extra table salt for taste",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double daily red meat portions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What core eating pattern defines the DASH diet recommended for hypertensive Ghanaian adults?",
+      "rationale": "DASH emphasizes vegetables, fruits, whole grains, legumes, low-fat dairy, and sharp sodium reduction to lower systolic BP substantially.",
+      "choices": [
+        {
+          "text": "High red meat and salted fish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low sodium, high produce/grains",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Zero carbohydrate keto fasting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Liquid fruit juices exclusively",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-217": [
+    {
+      "text": "In operant conditioning, how does negative reinforcement influence a clinic behavior?",
+      "rationale": "Negative reinforcement removes an aversive stimulus (e.g., pain or alarm noise) after an action, increasing the likelihood that behavior repeats.",
+      "choices": [
+        {
+          "text": "Adds punishment to stop behavior",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes discomfort to boost behavior",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pairs neutral bell with reflex salivation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Extinguishes memory after sleep loss",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which step comes inside the 'E' of the SPIKES protocol for breaking bad clinical news?",
+      "rationale": "Setting, Perception, Invitation, Knowledge, Emotions/Empathy, and Strategy/Summary—pausing to respond empathetically to shock or tears.",
+      "choices": [
+        {
+          "text": "Explaining drug prices immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ending discussion before questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Responding to Emotions with empathy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Evaluating hospital billing balance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "After a bitter ward disagreement, a stressed staff member snaps angrily at a polite outpatient. Defense mechanism?",
+      "rationale": "Displacement redirects blocked emotional energy or anger away from a threatening source onto a safer, unrelated target.",
+      "choices": [
+        {
+          "text": "Repression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sublimation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rationalization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Displacement",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What duration threshold separates Acute Stress Disorder from Post-Traumatic Stress Disorder (PTSD)?",
+      "rationale": "Intrusive trauma symptoms persisting 3 days to 1 month represent Acute Stress Disorder; beyond 1 month meets PTSD duration criteria.",
+      "choices": [
+        {
+          "text": "Persisting longer than 1 month",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fading within 24 hours of event",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Appearing 10 years post-injury",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lasting strictly 7 full days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Motivational Interviewing skill helps an ambivalent smoker voice their own reasons to quit?",
+      "rationale": "OARS uses Open questions, Affirmations, Reflective listening, and Summarizing to explore ambivalence rather than lecturing.",
+      "choices": [
+        {
+          "text": "Threatening clinic discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Open questions and reflections",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Firm scolding about lung cancer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giving written rules silently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What psychological term describes a patient unconsciously projecting feelings for a strict father onto their clinician?",
+      "rationale": "Transference directs unresolved feelings from past significant relationships onto the clinician; clinician feelings toward the patient are countertransference.",
+      "choices": [
+        {
+          "text": "Learned helplessness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Countertransference",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transference",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cognitive dissonance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When is emotion-focused coping generally more helpful than problem-focused coping?",
+      "rationale": "When a stressor cannot be altered directly (e.g., terminal diagnosis or sudden bereavement), regulating distress and seeking support fits best.",
+      "choices": [
+        {
+          "text": "Simple appointment date clash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fixable medication supply gap",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Correctable lab billing error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unchangeable loss or illness",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cognitive distortion occurs when a newly diabetic patient thinks 'One missed walk ruins my whole life'?",
+      "rationale": "All-or-nothing (black-and-white) thinking and catastrophizing magnify isolated slips into total failure, fueling anxiety and non-adherence.",
+      "choices": [
+        {
+          "text": "Catastrophizing / black-white",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Realistic problem reframing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Objective cost-benefit weighing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Healthy metacognitive insight",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which communication response is most therapeutic when a patient cries softly after learning a new HIV diagnosis?",
+      "rationale": "Sitting quietly, offering tissues, acknowledging the shock warmly, and letting the patient lead pace conveys respect without hollow reassurance.",
+      "choices": [
+        {
+          "text": "Say 'Don't cry, many live fine'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pause, acknowledge, offer silence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Check phone notifications briefly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rush straight into ART dosing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which key principle characterizes Elisabeth Kübler-Ross's five stages of grief in clinical practice?",
+      "rationale": "Patients do not necessarily pass through denial, anger, bargaining, depression, and acceptance in rigid order; stages overlap and recur.",
+      "choices": [
+        {
+          "text": "Requires drug sedation in anger",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict one-week step sequence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-linear; people revisit stages",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Applies solely to sudden deaths",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-218": [
+    {
+      "text": "What is the primary goal of Ghana's CHPS (Community-based Health Planning and Services) strategy?",
+      "rationale": "CHPS brings essential doorstep primary health care, maternal-child services, and community mobilization directly to rural zones via CHOs and volunteers.",
+      "choices": [
+        {
+          "text": "Centralizes surgery inside capitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Privatizes all rural water systems",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Brings primary care to doorsteps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces district referral hospitals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Cervical visual inspection (VIA) or blood-pressure screening in asymptomatic adults exemplifies which prevention level?",
+      "rationale": "Secondary prevention detects disease early in latent or asymptomatic stages so prompt treatment halts progression and complications.",
+      "choices": [
+        {
+          "text": "Tertiary prevention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary prevention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quaternary harm care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secondary prevention",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which five diseases are covered by Ghana's Pentavalent EPI vaccine given at 6, 10, and 14 weeks?",
+      "rationale": "Pentavalent combines Diphtheria, Pertussis, Tetanus, Hepatitis B, and Haemophilus influenzae type b (Hib) into one intramuscular dose.",
+      "choices": [
+        {
+          "text": "DPT, Hep B, and Hib",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Polio, BCG, yellow fever, Hep B",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rotavirus, PCV, cholera, typhoid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measles, mumps, rubella, Hib",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which temperature range must standard clinic EPI cold-chain refrigerators maintain continuously?",
+      "rationale": "Most routine liquid vaccines must remain between +2 °C and +8 °C; freezing damages aluminium-adjuvanted vaccines like Pentavalent and TT.",
+      "choices": [
+        {
+          "text": "Ambient shaded room temp",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "+2 C to +8 C continuously",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "-20 C deep freeze always",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "+10 C to +18 C cool room",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Checking a Vaccine Vial Monitor (VVM), which visual pattern confirms the vial remains safe from heat damage?",
+      "rationale": "A VVM inner square distinctly lighter than its surrounding circle shows acceptable heat exposure; equal or darker squares mean discard.",
+      "choices": [
+        {
+          "text": "Label faded completely white",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inner square matches circle shade",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inner square lighter than circle",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inner square darker than circle",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does oral rehydration solution (ORS) successfully treat watery diarrhea even when intestines actively secrete fluid?",
+      "rationale": "Coupled sodium-glucose cotransport (SGLT1) across small-bowel villi stays intact during cholera/rotavirus diarrhea, pulling water osmotically.",
+      "choices": [
+        {
+          "text": "Antibacterial killing of vibrios",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Direct paralysis of gut peristalsis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Closure of gastric acid pumps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intact Na+-glucose absorption",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "For the first 6 months of life, WHO and Ghana Health Service recommend feeding healthy infants:",
+      "rationale": "Exclusive breastfeeding—no water, herbal teas, or solid foods—delivers optimal nutrients and maternal IgA antibodies against diarrhea and pneumonia.",
+      "choices": [
+        {
+          "text": "Exclusive breastmilk only",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Breastmilk plus boiled water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Formula alternating with tea",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diluted corn porridge daily",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How many minimum antenatal care (ANC) contacts does WHO's updated positive-pregnancy model recommend?",
+      "rationale": "Shifting from 4 basic visits to 8 structured contacts expands third-trimester surveillance to cut stillbirths and detect pre-eclampsia earlier.",
+      "choices": [
+        {
+          "text": "Monthly visits only post-36 wk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At least 8 ANC contacts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exactly 2 ANC visits total",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At most 4 ANC visits total",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'Community-Led Total Sanitation' (CLTS) aim to achieve in rural Ghanaian villages?",
+      "rationale": "CLTS mobilizes community self-reflection to eliminate open defecation permanently through locally built, sustained latrines.",
+      "choices": [
+        {
+          "text": "Install piped sewers overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ban borehole drilling near homes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminate open defecation locally",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Supply bottled water free yearly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does high measles vaccination coverage protect a newborn too young to receive the vaccine yet?",
+      "rationale": "Herd immunity reduces circulating virus chains inside the community, sharply lowering the chance an unvaccinated infant gets exposed.",
+      "choices": [
+        {
+          "text": "Passes adult IgG across breastmilk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sterilizes indoor dust particles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates nutrition needs early",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Interrupts community spread chains",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-221": [
+    {
+      "text": "Per Ghana STG, which drug classes are preferred first-line for uncomplicated essential hypertension in Black adults?",
+      "rationale": "Calcium channel blockers (e.g., amlodipine/nifedipine) or thiazide diuretics show stronger BP lowering than ACEi/ARB monotherapy absent CKD/DM.",
+      "choices": [
+        {
+          "text": "Loop diuretic monotherapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Short-acting beta-blocker",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ACE inhibitor monotherapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CCB or thiazide diuretic",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What urgent bedside sign during an acute asthma attack warns of life-threatening fatigue and impending arrest?",
+      "rationale": "A 'silent chest' means airflow is too severely obstructed to even produce wheezes—requiring immediate nebulized therapy, steroids, and escalation.",
+      "choices": [
+        {
+          "text": "Silent chest with drowsiness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Peak flow 75% of personal best",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild dry nocturnal cough only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Loud diffuse expiratory wheeze",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the immediate priority in an adult arriving with massive hematemesis, BP 82/50 mmHg, and pulse 128 bpm?",
+      "rationale": "Secure airway/breathing and establish two large-bore IV lines for rapid crystalloid resuscitation plus group and crossmatch before endoscopy.",
+      "choices": [
+        {
+          "text": "Immediate elective barium meal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Two large-bore IVs and fluids",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral omeprazole capsule alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discharge on ferrous sulfate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which triple-therapy regimen eradicates Helicobacter pylori in confirmed peptic ulcer disease?",
+      "rationale": "Standard first-line therapy combines a proton pump inhibitor (e.g., omeprazole) with two antibiotics (e.g., amoxicillin + clarithromycin or metronidazole).",
+      "choices": [
+        {
+          "text": "Two antacids plus oral sucralfate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PPI monotherapy for four weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PPI plus two targeted antibiotics",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose NSAID plus paracetamol",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In cirrhotic ascites with fever and abdominal tenderness, what ascitic fluid count confirms spontaneous bacterial peritonitis?",
+      "rationale": "Neutrophil (PMN) count of 250 cells/mm3 or higher warrants immediate empiric IV third-generation cephalosporin (e.g., ceftriaxone).",
+      "choices": [
+        {
+          "text": "Ascitic glucose above 10 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear yellow fluid with zero cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum albumin above 4.0 g/dL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ascitic PMN >= 250 cells/mm3",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which initial medication should be chewed immediately in suspected acute ST-elevation myocardial infarction?",
+      "rationale": "Chewable aspirin 300 mg rapidly blocks platelet thromboxane A2 aggregation, reducing mortality alongside urgent reperfusion transfer.",
+      "choices": [
+        {
+          "text": "Chewable aspirin 300 mg",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "IM diclofenac analgesia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral paracetamol 1 gram",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral nifedipine capsule",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bedside finding distinguishes left-sided heart failure from isolated right-sided failure?",
+      "rationale": "Pulmonary venous congestion from left ventricular failure produces orthopnea, PND, and bibasal crackles; right failure causes JVP rise and ankle edema.",
+      "choices": [
+        {
+          "text": "Elevated JVP and ankle edema",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Orthopnea and basal crackles",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prominent sacrum pitting alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tender pulsatile liver edge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which laxative is first-line to lower intestinal ammonia absorption in cirrhotic hepatic encephalopathy?",
+      "rationale": "Lactulose acidifies colonic contents, converting absorbable NH3 into trapped NH4+ while accelerating bowel clearance (target 2–3 soft stools/day).",
+      "choices": [
+        {
+          "text": "Heavy mineral oil enema",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral codeine phosphate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral or rectal lactulose",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Loperamide anti-motility",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In acute cardiogenic pulmonary edema with SpO2 88%, which medication pair gives fastest relief of congestion?",
+      "rationale": "Oxygen to correct hypoxia plus IV loop diuretic (furosemide) and upright positioning rapidly offloads preload and eases dyspnea.",
+      "choices": [
+        {
+          "text": "Nebulized normal saline mist",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV normal saline 2-liter bolus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral beta-blocker loading dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV furosemide and oxygen",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "First-line outpatient oral antibiotic under Ghana STG for mild uncomplicated community-acquired pneumonia in healthy adults:",
+      "rationale": "High-dose oral amoxicillin (e.g., 500 mg–1 g TDS) targets Streptococcus pneumoniae reliably without prematurely exhausting broad-spectrum drugs.",
+      "choices": [
+        {
+          "text": "Oral amoxicillin course",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral ciprofloxacin alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV meropenem infusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral vancomycin syrup",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-222": [
+    {
+      "text": "Which cardiac valve is most frequently damaged by chronic rheumatic heart disease following Strep pharyngitis?",
+      "rationale": "Autoimmune cross-reactivity scars the mitral valve most commonly, producing leaflet fusion and classic 'fish-mouth' mitral stenosis.",
+      "choices": [
+        {
+          "text": "Mitral valve",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tricuspid valve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pulmonary valve",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coronary ostium",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What microscopic change defines Barrett's esophagus, a risk factor for esophageal adenocarcinoma?",
+      "rationale": "Chronic acid reflux replaces normal stratified squamous lining with intestinal-type columnar epithelium containing goblet cells.",
+      "choices": [
+        {
+          "text": "Smooth muscle amyloid plaques",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intestinal columnar metaplasia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Thick keratinizing squamous warts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Granulomatous mucosal ulceration",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which syndrome features proteinuria above 3.5 g/day, hypoalbuminemia, generalized edema, and hyperlipidemia?",
+      "rationale": "Damage to the glomerular charge/size barrier in nephrotic syndrome leaks massive albumin into urine, dropping plasma oncotic pressure.",
+      "choices": [
+        {
+          "text": "Renal papillary necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nephritic syndrome",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nephrotic syndrome",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acute interstitial cystitis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the earliest grossly visible lesion of atherosclerosis inside elastic and muscular arteries?",
+      "rationale": "Lipid-laden macrophages ('foam cells') accumulate beneath the intima to form flat yellow fatty streaks, even in adolescents.",
+      "choices": [
+        {
+          "text": "Calcified ulcerated plaque",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Saccular aortic aneurysm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thrombotic luminal rupture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intimal fatty streak",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which CSF profile best distinguishes acute bacterial meningitis from viral meningitis?",
+      "rationale": "Bacteria consume CSF glucose (low) and trigger exuberant neutrophil recruitment and blood-brain barrier protein leakage.",
+      "choices": [
+        {
+          "text": "High PMNs, high protein, low glu",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clear fluid with xanthochromia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal cells with low opening P",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lymphocytes with normal glucose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Autoantibodies stimulating which receptor cause diffuse thyroid hyperplasia in Graves' disease?",
+      "rationale": "IgG thyroid-stimulating immunoglobulins mimic TSH at follicular receptors, driving excess T3/T4 release independently of pituitary control.",
+      "choices": [
+        {
+          "text": "TRH hypothalamic destruction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "TSH receptor stimulation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Peroxidase enzyme block",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thyroglobulin lysis only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Binucleated giant 'owl-eye' Reed-Sternberg cells on lymph-node biopsy are diagnostic of:",
+      "rationale": "Classic Hodgkin lymphoma features rare Reed-Sternberg cells surrounded by a rich inflammatory background of lymphocytes and eosinophils.",
+      "choices": [
+        {
+          "text": "Multiple myeloma",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Burkitt lymphoma",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hodgkin lymphoma",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic myeloid leukemia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which histologic glomerular lesion is virtually pathognomonic for advanced diabetic nephropathy?",
+      "rationale": "Kimmelstiel-Wilson nodules are acellular eosinophilic mesangial matrix balls within glomeruli, driving progressive proteinuria.",
+      "choices": [
+        {
+          "text": "Linear IgG basement stain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Crescentic fibrin halos",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Granulomatous giant cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kimmelstiel-Wilson nodules",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does emphysema destroy pulmonary gas-exchange efficiency differently from chronic bronchitis?",
+      "rationale": "Emphysema permanently destroys alveolar septa and elastic recoil (air trapping, pink puffer), whereas bronchitis causes airway mucus gland hypertrophy.",
+      "choices": [
+        {
+          "text": "Destroys alveolar walls/recoil",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forms dense fibrotic granulomas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypertrophies bronchial glands",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calcifies pulmonary capillaries",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Fragmented helmet-shaped red cells (schistocytes) on peripheral blood film indicate:",
+      "rationale": "Mechanical shearing across fibrin strands inside small vessels causes microangiopathic hemolytic anemia (e.g., DIC, TTP, severe preeclampsia).",
+      "choices": [
+        {
+          "text": "Chronic anemia of disease",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Microangiopathic hemolysis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin B12 malabsorption",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple dietary iron deficit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-224": [
+    {
+      "text": "Per Ghana STG, what is the first-line parenteral treatment for severe Plasmodium falciparum malaria?",
+      "rationale": "IV artesunate (2.4 mg/kg; 3.0 mg/kg under 20 kg) at 0, 12, and 24 hours cuts mortality significantly over quinine; follow with a full 3-day ACT.",
+      "choices": [
+        {
+          "text": "Oral artemether-lumefantrine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV artesunate then full ACT",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "IM chloroquine base injection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV ceftriaxone monotherapy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which life-cycle stage of Plasmodium is injected into human skin by an infected female Anopheles mosquito?",
+      "rationale": "Motile sporozoites travel rapidly to hepatocytes for exo-erythrocytic schizogony before releasing merozoites to invade red cells.",
+      "choices": [
+        {
+          "text": "Merozoite",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gametocyte",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sporozoite",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Trophozoite",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A Ghanaian schoolboy presents with painless terminal hematuria after swimming in a freshwater stream. Classic egg finding?",
+      "rationale": "Schistosoma haematobium eggs lodge in the bladder venous plexus and display a characteristic sharp terminal spine on urine microscopy.",
+      "choices": [
+        {
+          "text": "Operculated liver fluke ovum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Barrel-shaped Trichuris ovum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lateral-spined S. mansoni egg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Terminal-spined S. haematobium",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which insect vector transmits Onchocerca volvulus (river blindness) in endemic Ghanaian river basins?",
+      "rationale": "Simulium blackflies breed in fast-flowing oxygenated rivers; annual ivermectin mass administration suppresses microfilarial burden.",
+      "choices": [
+        {
+          "text": "Simulium blackfly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Phlebotomus sandfly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aedes aegypti mosquito",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glossina tsetse fly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Heavy intestinal hookworm (Necator americanus) infection most commonly leads to which complication?",
+      "rationale": "Adult worms attach to duodenal mucosa and feed on capillary blood, causing chronic iron-deficiency anemia, especially in children and pregnancy.",
+      "choices": [
+        {
+          "text": "Painful terminal bladder clot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic iron-deficiency anemia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Obstructive biliary cirrhosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute bloody hepatic abscess",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is the Widal serologic test discouraged as a standalone diagnostic for typhoid fever in Ghana?",
+      "rationale": "Background antibody titers and cross-reactivity inflate false-positives; blood culture (week 1) remains the confirmatory gold standard.",
+      "choices": [
+        {
+          "text": "Requires invasive liver biopsy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Misses Salmonella forever post-day1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High false-positives in endemics",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Detects only viral RNA genomes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core action defines 'de-escalation' inside hospital antimicrobial stewardship programs?",
+      "rationale": "Narrowing broad empiric IV therapy to the targeted drug once culture and susceptibility results return curbs resistance and toxicity.",
+      "choices": [
+        {
+          "text": "Keep IV therapy past safe switch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double antibiotic dose after day 3",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Start carbapenems for viral colds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Narrow drug once culture returns",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must clinicians test fever with an RDT or microscopy before prescribing ACTs for malaria?",
+      "rationale": "Parasitological confirmation spares ACT stocks, slows artemisinin resistance, and stops clinicians missing true bacterial sepsis or meningitis.",
+      "choices": [
+        {
+          "text": "Confirms malaria; avoids missed sepsis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proves viral rash immunity status",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases clinic antimalarial revenue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces taking patient temperature",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which intestinal protozoan produces bulky, foul, greasy stools (steatorrhea) without blood after contaminated water intake?",
+      "rationale": "Giardia lamblia trophozoites blanket duodenal brush borders causing fat malabsorption and bloating, unlike bloody dysentery from Entamoeba.",
+      "choices": [
+        {
+          "text": "Entamoeba histolytica",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Giardia lamblia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ascaris lumbricoides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Taenia solium",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which first-line oral ACT combination is widely stocked under Ghana's national uncomplicated malaria guideline?",
+      "rationale": "Artemether-lumefantrine (AL), taken with fatty food for optimal lumefantrine absorption, or artesunate-amodiaquine (AA) remain core STG choices.",
+      "choices": [
+        {
+          "text": "Chloroquine phosphate weekly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Doxycycline single stat dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Artemether-lumefantrine (AL)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sulfadoxine-pyrimethamine solo",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-225": [
+    {
+      "text": "Calling every febrile adult 'malaria' despite neck stiffness and photophobia exemplifies which reasoning error?",
+      "rationale": "Premature closure stops further data gathering once an initial familiar label is adopted, risking missed fatal alternatives like meningitis.",
+      "choices": [
+        {
+          "text": "Hindsight recall bias",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lead-time screening bias",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Premature closure bias",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hawthorne observer bias",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the SBAR communication mnemonic ensure during urgent phone escalation of an unstable ward patient?",
+      "rationale": "Situation, Background, Assessment, and Recommendation structures crisp, unambiguous handover so the senior responds fast.",
+      "choices": [
+        {
+          "text": "Site, Billing, Admission, Referral",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Symptoms, Bloods, Allergy, Rx plan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screen, Biopsy, Audit, Discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Situation, Background, Assessment, Rec",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What mnemonic prompts clinicians to generate broad differential diagnoses across nine etiologic categories?",
+      "rationale": "VINDICATE spans Vascular, Infectious, Neoplastic, Degenerative, Iatrogenic, Congenital, Autoimmune, Traumatic, and Endocrine causes.",
+      "choices": [
+        {
+          "text": "VINDICATE",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "SAMPLE",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SOCRATES",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CURB-65",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a test with 99% sensitivity excel at when the result returns negative (SnNout)?",
+      "rationale": "Extremely low false-negative rates mean a negative highly sensitive test effectively rules OUT the target condition.",
+      "choices": [
+        {
+          "text": "Lowering lab reagent expenses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ruling OUT disease if negative",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing clinical history skills",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ruling IN disease if positive",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before performing a lumbar puncture in an adult with headache and fever, which red flag requires CT imaging first?",
+      "rationale": "Focal neurologic deficits, papilledema, altered consciousness, or new seizure signal raised ICP and risk fatal brain herniation during LP.",
+      "choices": [
+        {
+          "text": "Low-grade fever for 24 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild bilateral sinus headache",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Papilledema or focal deficit",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normal fundoscopy and awake",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which constellation in acute low back pain demands emergency surgical referral for cauda equina syndrome?",
+      "rationale": "Saddle anesthesia, urinary retention or overflow incontinence, and bilateral leg weakness threaten irreversible nerve damage.",
+      "choices": [
+        {
+          "text": "Unilateral buttock stiffness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pain relieved by lying flat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild ache after heavy lifting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Saddle numbness and retention",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In formal sensitivity math, sensitivity equals:",
+      "rationale": "Sensitivity = True Positives divided by all people who truly have disease (True Positives + False Negatives).",
+      "choices": [
+        {
+          "text": "TP / (TP + FN)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "TP / (TP + FP)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "TN / (TN + FN)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "TN / (TN + FP)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should every outpatient working diagnosis include explicit 'safety-netting' advice?",
+      "rationale": "Naming specific warning signs, expected improvement timelines, and exact return instructions protects patients when early illness evolves.",
+      "choices": [
+        {
+          "text": "Replaces signed consent forms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tells patient when to return fast",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Avoids explaining side effects",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Substitutes for accurate drug dose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes 'anchoring bias' from general diagnostic uncertainty?",
+      "rationale": "Anchoring fixates stubbornly on the first early clue (e.g., triage note) and fails to adjust probability when contradictory results arrive.",
+      "choices": [
+        {
+          "text": "Lists five rare zebras early",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Changes diagnosis every minute",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fixates on first clue rigidly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Orders zero baseline lab tests",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an oral ward-round presentation, where should the clinician state the working diagnosis and prioritized DDx?",
+      "rationale": "After concise ID, history, key vitals, and focused exam findings, synthesize a crisp one-line summary statement followed by top differentials and plan.",
+      "choices": [
+        {
+          "text": "Hidden inside social history",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "After listing pharmacy fees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Before stating patient age/sex",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Right after summary statement",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-227": [
+    {
+      "text": "In the occupational hygiene hierarchy of controls, which layer is most effective and which is least protective?",
+      "rationale": "Removing the hazard completely (elimination) protects everyone reliably; Personal Protective Equipment (PPE) sits lowest because it relies on user compliance.",
+      "choices": [
+        {
+          "text": "Posters top; engineering low",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Admin rules top; design low",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PPE top; elimination lowest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elimination top; PPE lowest",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a mass-casualty bus crash, which START triage tag assigns immediate life-saving resuscitation priority?",
+      "rationale": "Red tags denote critical, salvageable threats (e.g., airway compromise, tension pneumothorax, shock) needing instant stabilization.",
+      "choices": [
+        {
+          "text": "Red (immediate)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Black (expectant)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Green (minor)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Yellow (delayed)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "After a wedding meal, 40 of 160 guests who ate waakye develop acute vomiting. What is the food-specific attack rate?",
+      "rationale": "Attack rate = (New cases among exposed / Total exposed) x 100 = (40 / 160) x 100 = 25%.",
+      "choices": [
+        {
+          "text": "16%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "25%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "50%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "40%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What epidemic curve shape suggests a single common contaminated food or water exposure?",
+      "rationale": "A point-source outbreak shows a sharp abrupt rise and rapid decline clustered within roughly one incubation period.",
+      "choices": [
+        {
+          "text": "Flat steady line across years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delayed seasonal trough",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharp single peak, one period",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Progressively taller waves",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's IDSR guidelines, how fast must a single suspected cholera or measles case be reported?",
+      "rationale": "Immediately notifiable epidemic-prone diseases require notification within 24 hours (phone/SMS/line-list) to launch rapid investigation.",
+      "choices": [
+        {
+          "text": "Annual hospital yearbook report",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quarterly regional review board",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inside monthly DHIMS2 summary",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediately (within 24 hours)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the Ottawa Charter, how does health promotion go beyond traditional health education?",
+      "rationale": "Health education shares information; health promotion adds healthy public policy, supportive environments, and community empowerment.",
+      "choices": [
+        {
+          "text": "Adds policy and supportive systems",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces immunization schedules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prints twice as many flyers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Targets only hospital inpatients",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which key respiratory hazard faces artisanal underground gold miners lacking wet-drilling dust suppression?",
+      "rationale": "Chronic crystalline silica inhalation drives irreversible silicosis and markedly elevates active pulmonary tuberculosis risk.",
+      "choices": [
+        {
+          "text": "Isolated vocal cord polyps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Silicosis and elevated TB risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simple transient common cold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute seasonal allergic asthma",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What core coordinating role does the District Health Management Team (DHMT) perform in Ghana?",
+      "rationale": "The DHMT plans district public health programs, supervises CHPS/health centers, monitors IDSR outbreaks, and validates DHIMS2 indicators.",
+      "choices": [
+        {
+          "text": "Runs tertiary neurosurgery wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Licenses national drug factories",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oversees CHPS, EPI, IDSR, plans",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Passes parliamentary health acts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Following acute flash flooding displacing a rural town, which public health priority prevents the largest secondary surge?",
+      "rationale": "Providing safe chlorinated drinking water, sanitation, and diarrheal/measles surveillance curbs deadly post-disaster outbreaks fast.",
+      "choices": [
+        {
+          "text": "Chronic cholesterol screening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elective dental scaling clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-urgent cataract camp drives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Safe water, sanitation, surveillance",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to Wilson and Jungner criteria, a population screening program is justified only when:",
+      "rationale": "Early detection in a recognizable latent phase must connect to effective, accessible treatment that genuinely improves outcomes.",
+      "choices": [
+        {
+          "text": "Effective early treatment exists",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Disease is extremely rare always",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "No confirmatory test exists",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Test yields many false positives",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-228": [
+    {
+      "text": "During a supervised pediatric OPD posting, which assessment pairs naturally with weighing every child under 5?",
+      "rationale": "Plotting weight on the Road-to-Health growth chart and checking the EPI immunization card catches faltering growth and missed vaccines early.",
+      "choices": [
+        {
+          "text": "Growth chart and vaccine card",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adult CURB-65 pneumonia score",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Resting fasting lipid profile",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine prostate PSA blood test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which criteria guide teams prioritizing one community problem over another during a COBES health diagnosis?",
+      "rationale": "Evaluate problem magnitude, severity/mortality, local feasibility/cost, and expressed community priority before designing action.",
+      "choices": [
+        {
+          "text": "Ease of writing short slides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Magnitude, severity, feasibility",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Number of external consultants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alphabetical order of villages",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Two consecutive weights plot flat/horizontal on a toddler's Road-to-Health chart despite looking lively. Interpretation?",
+      "rationale": "A flat or downward curve flags early growth faltering—demanding feeding counseling, illness screening, and closer follow-up before severe wasting.",
+      "choices": [
+        {
+          "text": "Calibrated scale battery fault",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero need for dietary inquiry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Early growth faltering warning",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normal expected toddler growth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does active community surveillance during COBES differ from passive facility surveillance?",
+      "rationale": "Active surveillance sends teams door-to-door or to schools searching for unreported cases (e.g., acute flaccid paralysis), rather than waiting for visits.",
+      "choices": [
+        {
+          "text": "Reads old hospital bills only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Waits silently for OPD visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deletes negative weekly zeros",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Searches community for cases",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A spot map shows 18 acute diarrhea cases clustered tightly beside one unlined borehole. Best next public health step?",
+      "rationale": "Investigate and test that water point immediately, initiate safe point-of-use chlorination/boiling advisories, and report to the DHMT.",
+      "choices": [
+        {
+          "text": "Test water and advise boiling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Give prophylactic antibiotics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Close all district CHPS zones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Redraw map in smaller scale",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A neighbor asks a Level 200 COBES student privately to prescribe antibiotics for a child's ear pain. Correct response?",
+      "rationale": "Politely explain student scope limits and assist the family in reaching the licensed CHO, PA, or health center promptly.",
+      "choices": [
+        {
+          "text": "Sell pharmacy strips privately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Explain limits and refer safely",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribe leftover capsule pack",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tell them ear pain never heals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When escalating a patient's sudden SpO2 drop from 96% to 88% to your ward supervisor, which approach is safest?",
+      "rationale": "State exact patient identity, current and trended vitals, focused respiratory findings, and request immediate bedside review via SBAR.",
+      "choices": [
+        {
+          "text": "Send casual chat text silently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait until morning ward round",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Report exact vitals via SBAR",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Record value and leave shift",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which entry belongs inside a student's verified clinical logbook after assisting an uncomplicated wound suture?",
+      "rationale": "Record date, anonymized case summary, procedure, supervision level (observed/assisted/performed), and supervisor signature—zero patient identifiers.",
+      "choices": [
+        {
+          "text": "Copy of clinic cash receipt slip",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blank unverified future entries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient name, phone, and photo",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Date, role, anonymized sign-off",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a COBES team share its final findings back with the host village before departing?",
+      "rationale": "Organize a community feedback durbar translating key findings into plain local language so chiefs, volunteers, and residents own next steps.",
+      "choices": [
+        {
+          "text": "Hold plain-language durbar brief",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leave silently without debrief",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post unredacted patient surveys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Email raw SPSS files to chief",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ethical practice is mandatory before administering household health questionnaires during COBES fieldwork?",
+      "rationale": "Introduce the team, state purpose and confidentiality clearly, and obtain voluntary verbal consent in a language the household understands.",
+      "choices": [
+        {
+          "text": "Skip consent for elderly elders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain explanation and consent",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Photograph inside bedrooms first",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Threaten NHIS loss if declined",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
