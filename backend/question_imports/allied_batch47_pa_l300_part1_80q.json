@@ -1,0 +1,2098 @@
+{
+  "PA-311": [
+    {
+      "text": "In Diabetic Ketoacidosis (DKA), which step must occur before starting IV insulin to prevent fatal arrhythmias?",
+      "rationale": "Insulin drives potassium intracellularly; confirm serum K+ first (and replace if below 3.3–3.5 mmol/L) before infusing insulin.",
+      "choices": [
+        {
+          "text": "Check serum potassium first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Administer IV mannitol immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give oral sulfonylurea tablet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Infuse sodium bicarbonate bolus",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which electrolyte abnormality classically causes tall peaked T waves followed by widened QRS complexes on ECG?",
+      "rationale": "Elevated extracellular potassium speeds repolarization initially (peaked T waves) before impairing conduction and risking ventricular fibrillation.",
+      "choices": [
+        {
+          "text": "Chronic hyponatremia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe hyperkalemia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Moderate hypokalemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe hypercalcemia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An AKI patient shows oliguria, muddy brown granular casts, and fractional sodium excretion above 2%. Most likely cause?",
+      "rationale": "Tubular epithelial sloughing from ischemia or nephrotoxins creates muddy brown casts and impairs sodium reabsorption (FENa > 2%).",
+      "choices": [
+        {
+          "text": "Acute allergic nephritis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Postrenal bladder outlet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute tubular necrosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prerenal volume depletion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In suspected acute bacterial meningitis, which action must NOT be delayed while awaiting head CT or lumbar puncture?",
+      "rationale": "Delaying empiric IV antibiotics raises mortality sharply; draw blood cultures if immediate and start broad-spectrum therapy (plus dexamethasone) right away.",
+      "choices": [
+        {
+          "text": "Routine chest X-ray film",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elective EEG wave tracing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral antipyretic syrups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Empiric IV antibiotics",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which first-line drug terminates active convulsive status epilepticus lasting longer than 5 minutes?",
+      "rationale": "Fast-acting benzodiazepines (IV/rectal diazepam, lorazepam, or IM/buccal midazolam) arrest seizures rapidly to prevent hypoxic brain injury.",
+      "choices": [
+        {
+          "text": "IV or rectal diazepam",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "IM haloperidol injection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral phenytoin capsule",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral carbamazepine tab",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which fasting plasma glucose threshold confirms diabetes mellitus on repeat standard testing?",
+      "rationale": "Diabetes is diagnosed at fasting plasma glucose >= 7.0 mmol/L (126 mg/dL), 2-hour OGTT >= 11.1 mmol/L, or HbA1c >= 6.5% (repeat if asymptomatic).",
+      "choices": [
+        {
+          "text": ">= 11.1 mmol/L (200 mg/dL)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": ">= 7.0 mmol/L (126 mg/dL)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": ">= 6.1 mmol/L (110 mg/dL)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": ">= 5.6 mmol/L (100 mg/dL)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An adult arrives 90 minutes after sudden right hemiparesis and aphasia. Which test must precede aspirin or thrombolysis?",
+      "rationale": "Urgent non-contrast head CT distinguishes ischemic stroke from intracranial hemorrhage immediately; aspirin or tPA is catastrophic in hemorrhagic stroke.",
+      "choices": [
+        {
+          "text": "Lumbar puncture CSF test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carotid artery ultrasound",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-contrast head CT",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fasting lipid blood panel",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bedside clinical feature differentiates thyroid storm from uncomplicated Graves' hyperthyroidism?",
+      "rationale": "Thyroid storm represents life-threatening decompensation marked by hyperpyrexia, severe tachycardia, heart failure, and delirium or coma.",
+      "choices": [
+        {
+          "text": "Diffuse painless goiter mass",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Persistent heat intolerance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild resting hand tremor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High fever and delirium",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A CKD Stage 5 patient develops sudden weakness and peaked T waves. Which IV medication stabilizes cardiac membranes fastest?",
+      "rationale": "IV calcium gluconate raises the threshold potential within minutes to shield myocardium from arrest, though it does not lower serum potassium.",
+      "choices": [
+        {
+          "text": "IV calcium gluconate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral sodium polystyrene",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV regular insulin drip",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV furosemide bolus dose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which classic clinical triad characterizes acute bacterial meningitis in adults?",
+      "rationale": "Fever, neck stiffness (meningismus), and altered mental status are the classic triad, though absence of one feature never excludes meningitis.",
+      "choices": [
+        {
+          "text": "Cough, sweats, slow weight loss",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fever, neck stiffness, confusion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fever, rash, bloody diarrhea",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Polyuria, thirst, blurred vision",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-312": [
+    {
+      "text": "Which maternal antenatal finding requires urgent hospital evaluation for pre-eclampsia?",
+      "rationale": "New-onset hypertension (>= 140/90 mmHg) after 20 weeks with significant proteinuria or end-organ signs defines pre-eclampsia.",
+      "choices": [
+        {
+          "text": "Trace pedal swelling in heat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "BP 150/100 with proteinuria",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "BP 110/70 with mild nausea",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Heartburn after evening meal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the standard first-line uterotonic in Active Management of the Third Stage of Labour (AMTSL)?",
+      "rationale": "WHO and GHS recommend 10 IU IM/IV oxytocin within 1 minute of birth to sustain uterine contraction and prevent postpartum hemorrhage.",
+      "choices": [
+        {
+          "text": "IM dexamethasone 6 mg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV magnesium sulfate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IM oxytocin 10 IU",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral nifedipine 20 mg",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cervical dilation defines entry into active first-stage labour under WHO's updated 2018 Labour Care Guide?",
+      "rationale": "WHO shifted active phase onset from 4 cm to 5 cm regular-contraction dilation to curb unnecessary early labour interventions.",
+      "choices": [
+        {
+          "text": "Complete 10 cm dilation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1 cm cervical dilation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2 cm latent effacement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5 cm cervical dilation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which first-line anticonvulsant prevents and controls recurrent seizures in severe pre-eclampsia and eclampsia?",
+      "rationale": "Magnesium sulfate (Pritchard or Zuspan regimen) cuts eclamptic seizure recurrence and maternal death far more effectively than diazepam or phenytoin.",
+      "choices": [
+        {
+          "text": "Magnesium sulfate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Intravenous phenytoin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intramuscular diazepam",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral sodium valproate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 26-year-old presents with 7 weeks amenorrhea, unilateral iliac pain, and referred shoulder-tip pain. Diagnosis?",
+      "rationale": "Hemoperitoneum irritates the diaphragm via the phrenic nerve (C3–C5), causing shoulder-tip pain classic for ruptured ectopic pregnancy.",
+      "choices": [
+        {
+          "text": "Simple follicular cyst rupture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ruptured ectopic pregnancy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Uncomplicated urinary tract",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Threatened first miscarriage",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bedside clinical sign disappears earliest during worsening magnesium sulfate toxicity?",
+      "rationale": "Deep tendon (patellar) reflexes vanish first around 4–5 mmol/L, well before respiratory depression or cardiac arrest ensues.",
+      "choices": [
+        {
+          "text": "Uterine fundal contour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Systolic blood pressure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patellar tendon reflex",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Baseline maternal pulse",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which specific antidote rapidly reverses respiratory arrest from magnesium sulfate toxicity?",
+      "rationale": "Administer 1 g (10 mL of 10%) IV calcium gluconate slowly over 3–10 minutes to antagonize neuromuscular blockade.",
+      "choices": [
+        {
+          "text": "IV naloxone hydrochloride",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV protamine sulfate vial",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV flumazenil infusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV calcium gluconate 1 g",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Alongside single-dose IM ceftriaxone for outpatient PID, which oral pair covers chlamydia and anaerobes?",
+      "rationale": "Standard Ghana STG / syndromic PID therapy adds 14 days of oral doxycycline (chlamydia) plus metronidazole (anaerobes).",
+      "choices": [
+        {
+          "text": "Doxycycline and metronidazole",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Amoxicillin and cotrimoxazole",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nitrofurantoin and cloxacillin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fluconazole and azithromycin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under WHO MEC criteria, which contraceptive is safe immediately for an exclusively breastfeeding mother at 3 weeks postpartum?",
+      "rationale": "Estrogen impairs breast milk supply and raises postpartum VTE risk, whereas progestin-only options do not suppress lactation.",
+      "choices": [
+        {
+          "text": "Combined estrogen pill",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Progestin-only method",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Combined monthly patch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combined vaginal ring",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which routine antenatal prophylaxis is given in Ghana from 16 weeks (or quickening) to prevent malaria in pregnancy?",
+      "rationale": "Intermittent Preventive Treatment in pregnancy (IPTp) uses monthly sulfadoxine-pyrimethamine (SP) under directly observed therapy.",
+      "choices": [
+        {
+          "text": "Weekly chloroquine dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Daily proguanil capsules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IPTp with SP (Fansidar)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Monthly oral artesunate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-313": [
+    {
+      "text": "Under IMCI criteria, which respiratory rate threshold defines 'fast breathing' in a 10-month-old infant?",
+      "rationale": "IMCI cutoffs are >= 60/min (under 2 months), >= 50/min (2 to 11 months), and >= 40/min (12 months to 5 years).",
+      "choices": [
+        {
+          "text": ">= 60 breaths/min",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": ">= 40 breaths/min",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": ">= 50 breaths/min",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": ">= 30 breaths/min",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the immediate first resuscitation action for a newborn who is limp, apneic, and not crying at delivery?",
+      "rationale": "Following Helping Babies Breathe ('Golden Minute'), dry thoroughly, keep warm, clear airway if obstructed, and stimulate before bagging if still apneic.",
+      "choices": [
+        {
+          "text": "Give chest compressions fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Administer IV epinephrine stat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inject IM vitamin K right away",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dry, warm, clear, stimulate",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under IMCI guidelines, which signs classify acute diarrhea as 'Severe Dehydration' (Plan C)?",
+      "rationale": "Two or more of lethargy/unconsciousness, sunken eyes, inability to drink, or very slow skin pinch (> 2 seconds) define Plan C.",
+      "choices": [
+        {
+          "text": "Lethargic, slow skin pinch",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Restless and eagerly drinks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal tears and pink mucosa",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alert with instant skin recoil",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Alongside low-osmolarity ORS, which 10–14 day oral supplement reduces childhood diarrhea duration and recurrence?",
+      "rationale": "Daily oral zinc (10 mg under 6 mo; 20 mg for 6 mo+) restores mucosal integrity and lowers subsequent diarrheal episodes for 2–3 months.",
+      "choices": [
+        {
+          "text": "Oral vitamin C drop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral zinc sulfate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral iron dextran",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral folic acid tab",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What initial IV bolus treats hypovolemic shock in a well-nourished child without severe acute malnutrition?",
+      "rationale": "Give 20 mL/kg isotonic crystalloid (Ringer's lactate or 0.9% NaCl) over 15–20 minutes and reassess perfusion closely; avoid overload in SAM.",
+      "choices": [
+        {
+          "text": "100 mL/kg plain dextrose water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "50 mL/kg hypotonic 0.18% NaCl",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20 mL/kg isotonic crystalloid",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "5 mL/kg oral glucose solution",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which IMCI 'General Danger Sign' warrants immediate pre-referral management and urgent hospital transfer?",
+      "rationale": "General danger signs include inability to drink/breastfeed, vomiting everything, convulsions, or lethargy/unconsciousness.",
+      "choices": [
+        {
+          "text": "Ear wax seen on otoscopy exam",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single loose stool yesterday",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild runny nose for two days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cannot drink or breastfeed",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At what age is the first dose of measles-rubella (MR1) vaccine given under Ghana's routine EPI schedule?",
+      "rationale": "Ghana administers MR1 at 9 months (and MR2 at 18 months) alongside yellow fever at 9 months once maternal antibodies wane.",
+      "choices": [
+        {
+          "text": "9 months of age",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "24 months of age",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "14 weeks of age",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6 weeks of age",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Visible scleral and palm jaundice appearing within the first 24 hours of birth indicates:",
+      "rationale": "Any jaundice in the first 24 hours is pathologic until proven otherwise (e.g., ABO/Rh hemolysis, sepsis, G6PD deficiency) and needs urgent workup.",
+      "choices": [
+        {
+          "text": "Physiologic jaundice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pathologic jaundice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Transient milia rash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Breast-milk jaundice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which topical cord-care agent is promoted in Ghana newborn programs to prevent omphalitis and neonatal sepsis?",
+      "rationale": "Applying 7.1% chlorhexidine digluconate gel (delivering 4% free chlorhexidine) reduces cord infection and neonatal mortality.",
+      "choices": [
+        {
+          "text": "Unboiled cow dung poultice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Local herbal ash paste mix",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chlorhexidine digluconate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Strong concentrated bleach",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 1-year-old arrives with a barking seal-like cough, inspiratory stridor at rest, and chest retractions. Diagnosis?",
+      "rationale": "Acute viral laryngotracheobronchitis (croup) causes subglottic narrowing; stridor at rest signals moderate-to-severe disease needing dexamethasone and nebulized adrenaline.",
+      "choices": [
+        {
+          "text": "Lobar bacterial abscess",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild allergic rhinitis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple bronchiolitis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe viral croup",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-314": [
+    {
+      "text": "Under the Parkland formula, what total 24-hour Ringer's lactate volume estimates adult burn resuscitation?",
+      "rationale": "Total 24-hour fluid = 4 mL x body weight (kg) x %TBSA (partial/full-thickness burns); give half over the first 8 hours from time of burn.",
+      "choices": [
+        {
+          "text": "2 mL x kg x %TBSA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "8 mL x kg x %TBSA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1 mL x kg x %TBSA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4 mL x kg x %TBSA",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which IV fluid is preferred first-line for acute hemorrhagic shock resuscitation in the surgical bay?",
+      "rationale": "Warm balanced crystalloids (Ringer's lactate or 0.9% NaCl) restore intravascular volume effectively without free-water cerebral dilution.",
+      "choices": [
+        {
+          "text": "Ringer's lactate or NS",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "10% dextrose bolus bag",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5% dextrose in water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.45% hypotonic saline",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which upright chest X-ray finding reliably confirms a perforated peptic ulcer?",
+      "rationale": "Pneumoperitoneum appears as a crescent of free radiolucent air trapped beneath the right hemidiaphragm in an upright film.",
+      "choices": [
+        {
+          "text": "Right upper lobe cavity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free air under diaphragm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blunted costophrenic angle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enlarged globular heart",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which shock class classically presents early with warm flushed skin, bounding pulses, and low blood pressure?",
+      "rationale": "Peripheral vasodilation in distributive shock (early sepsis, anaphylaxis) keeps extremities warm initially, unlike cold clammy hemorrhagic shock.",
+      "choices": [
+        {
+          "text": "Obstructive tamponade shock",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cardiogenic pump failure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distributive shock",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Class III hemorrhagic shock",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which phase of normal wound healing spans roughly days 4 to 21 with fibroblast collagen deposition and angiogenesis?",
+      "rationale": "The proliferative phase rebuilds granulation tissue, capillary beds, and epithelial coverage between inflammation and long-term remodeling.",
+      "choices": [
+        {
+          "text": "Acute hemostasis phase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maturation remodeling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inflammatory exudation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proliferative phase",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which abdominal exam finding strongly signals generalized peritonitis requiring urgent surgical review?",
+      "rationale": "Involuntary guarding and board-like abdominal rigidity indicate parietal peritoneal irritation from perforation or intra-abdominal sepsis.",
+      "choices": [
+        {
+          "text": "Board-like rigid abdomen",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Soft non-tender abdomen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild pain eased by antacid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Active normal bowel sounds",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which wound-closure strategy minimizes deep abscess risk in a heavily contaminated traumatic laceration?",
+      "rationale": "Delayed primary closure leaves contaminated wounds open for debridement, antibiotics, and dressing for 3–5 days before closing cleanly.",
+      "choices": [
+        {
+          "text": "Routine stapled closure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delayed primary closure",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skin glue sealed at once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tight silk primary suture",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which triad defines Beck's triad in acute cardiac tamponade following chest trauma?",
+      "rationale": "Fluid trapping inside the pericardial sac compresses chambers, yielding hypotension, distended neck veins (elevated JVP), and muffled heart sounds.",
+      "choices": [
+        {
+          "text": "Wheeze, hives, throat stridor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High BP, slow pulse, irregular",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low BP, high JVP, muffled S1/S2",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fever, jaundice, RUQ tenderness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What hourly urine output confirms adequate burn-resuscitation perfusion in an adult without renal failure?",
+      "rationale": "Titrate Ringer's lactate to maintain adult urine output around 0.5 mL/kg/hour (roughly 30–50 mL/hr); higher for electrical burns or young children.",
+      "choices": [
+        {
+          "text": "2.5 mL/kg/hour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.1 mL/kg/hour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5.0 mL/kg/hour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.5 mL/kg/hour",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under standard pre-operative fasting rules for healthy adults, how long before elective anesthesia must solid food stop?",
+      "rationale": "Clear liquids stop 2 hours prior, light solid meals 6 hours prior, and heavy fatty meals 8 hours prior to curb aspiration risk.",
+      "choices": [
+        {
+          "text": "At least 6 hours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "At least 30 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At least 1 hour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At least 24 hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-315": [
+    {
+      "text": "Why can an HRP2-based malaria RDT remain positive for weeks after successful artemisinin-combination therapy?",
+      "rationale": "Histidine-rich protein 2 antigen clears slowly from circulation for 2–4 weeks post-cure; confirm suspected treatment failure with microscopy.",
+      "choices": [
+        {
+          "text": "Persistent HRP2 antigen",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Expired buffer test tube",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low patient room lighting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Live drug-resistant forms",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which blood smear offers higher sensitivity for detecting low-density malaria parasites on microscopy?",
+      "rationale": "Thick films lyse red cells across concentrated layers (~20–30x higher sensitivity); thin films preserve RBC shape to identify exact species.",
+      "choices": [
+        {
+          "text": "Thin blood film",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thick blood film",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wet saline mount",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gram-stained slide",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under WHO thresholds, which hemoglobin concentration defines anemia in a non-pregnant adult female?",
+      "rationale": "WHO defines anemia below 12.0 g/dL in non-pregnant women, below 11.0 g/dL in pregnancy, and below 13.0 g/dL in adult men.",
+      "choices": [
+        {
+          "text": "Below 10.0 g/dL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Below 15.5 g/dL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Below 12.0 g/dL",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Below 14.5 g/dL",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On urine dipstick analysis, which paired positive findings strongly predict bacterial urinary tract infection?",
+      "rationale": "Gram-negative uropathogens reduce urinary nitrate to nitrite while host neutrophils release leukocyte esterase.",
+      "choices": [
+        {
+          "text": "Trace protein + ketones only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urobilinogen + normal pH 6.0",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specific gravity 1.015 alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nitrite + leukocyte esterase",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which vacutainer cap color is standard for routine Complete Blood Count (CBC/FBC) collection?",
+      "rationale": "Purple/lavender-top tubes contain EDTA anticoagulant, preserving red, white, and platelet morphology without clotting.",
+      "choices": [
+        {
+          "text": "Purple (EDTA)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Red (plain tube)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blue (citrate)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grey (fluoride)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which stool exam reliably detects motile Entamoeba histolytica trophozoites containing ingested red blood cells?",
+      "rationale": "Examine fresh unrefrigerated dysenteric stool within 30 minutes on a warm saline wet mount before trophozoites lose motility and lyse.",
+      "choices": [
+        {
+          "text": "Acid-fast Ziehl-Neelsen rub",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fresh warm saline wet mount",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dry air-fixed Giemsa slide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delayed chilled overnight cup",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which blood collection tube prevents falsely low plasma glucose results from ongoing red-cell glycolysis?",
+      "rationale": "Grey-top sodium fluoride/potassium oxalate tubes inhibit enolase, stopping RBC glucose consumption during transport delays.",
+      "choices": [
+        {
+          "text": "Blue sodium citrate vial",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Purple potassium EDTA tube",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grey sodium fluoride tube",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Plain serum red-top tube",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which peripheral blood smear combination supports homozygous sickle cell disease (HbSS) with hyposplenism?",
+      "rationale": "Deoxygenated polymerization forms crescentic sickle cells, while functional asplenia leaves nuclear Howell-Jolly body remnants inside RBCs.",
+      "choices": [
+        {
+          "text": "Large teardrop blast clusters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uniform microcytic pale rings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypersegmented neutrophil rods",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sickle cells and Howell-Jolly",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What lab error occurs when venous blood is drawn proximal to an active 5% dextrose IV infusion?",
+      "rationale": "Direct dextrose contamination artificially spikes measured glucose while diluting hematocrit, potassium, and other solutes.",
+      "choices": [
+        {
+          "text": "Falsely high glucose",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Falsely high Hb reading",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spurious raised platelets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "False high serum calcium",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On a urine hCG pregnancy strip, a faint test line appears with NO visible control line. Correct interpretation?",
+      "rationale": "An absent control line proves reagent or capillary migration failure; discard the strip and repeat with a new cassette.",
+      "choices": [
+        {
+          "text": "Negative ruling out hCG",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Invalid — repeat test",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Positive early pregnancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirms ectopic gestation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-316": [
+    {
+      "text": "Which statutory body executes public clinical health service delivery across regions and districts in Ghana?",
+      "rationale": "Under Act 525, the Ministry of Health sets national policy and oversight while the Ghana Health Service (GHS) implements public service delivery.",
+      "choices": [
+        {
+          "text": "Pharmacy Council Inspectorate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ghana Health Service (GHS)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "National Accreditation Board",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food and Drugs Authority",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which component completes WHO's six Health System Building Blocks alongside financing, workforce, services, products, and information?",
+      "rationale": "WHO places Leadership and Governance as the stewardship pillar coordinating the other five system building blocks.",
+      "choices": [
+        {
+          "text": "Academic journal indexing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Private ambulance leasing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leadership and governance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital canteen catering",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'span of control' describe inside a district hospital's organizational hierarchy?",
+      "rationale": "Span of control counts how many direct-report staff one supervisor manages effectively without creating bottlenecks.",
+      "choices": [
+        {
+          "text": "Annual NHIS budget allowance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Years spent before promotion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total floor space of OPD hall",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Staff directly under one lead",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which HR document clearly defines duties, core qualifications, and reporting lines for a Physician Assistant post?",
+      "rationale": "A written job description anchors recruitment, performance appraisals, task boundaries, and accountability.",
+      "choices": [
+        {
+          "text": "Written job description",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Annual financial audit log",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Daily ward attendance sheet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Facility drug formulary list",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Within Ghana's three-tier public referral system, where is a District Hospital classified?",
+      "rationale": "District Hospitals provide secondary (Level C) comprehensive care and receive referrals from primary CHPS compounds and health centers.",
+      "choices": [
+        {
+          "text": "Primary CHPS doorstep zone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secondary referral tier",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tertiary teaching apex hub",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Regional pharmaceutical hub",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does delegating a task never eliminate a clinic manager's ultimate accountability?",
+      "rationale": "Authority to execute tasks can be delegated to qualified staff, yet final accountability for unit safety and outcomes remains with the manager.",
+      "choices": [
+        {
+          "text": "Policy overrides written duties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nurses lack annual job reviews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accountability stays with lead",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Clerks cannot read SOP guides",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which leadership style fits an acute cholera surge triage demanding rapid clear role assignments?",
+      "rationale": "Directive crisis leadership gives unambiguous task orders and tight coordination until acute emergency pressure stabilizes.",
+      "choices": [
+        {
+          "text": "Slow consensus voting panels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Purely informal peer chatter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laissez-faire hands-off rule",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Directive crisis leadership",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core principle defines Universal Health Coverage (UHC)?",
+      "rationale": "UHC seeks equitable access to quality essential health services for all people without exposing households to catastrophic financial hardship.",
+      "choices": [
+        {
+          "text": "Care access without hardship",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Equal fee tiers for tourists",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Private clinics replacing GHS",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free tertiary care for elites",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which attributes define a well-written 'SMART' annual hospital quality objective?",
+      "rationale": "SMART stands for Specific, Measurable, Achievable, Relevant, and Time-bound so teams can track progress objectively.",
+      "choices": [
+        {
+          "text": "Static, modest, anonymous",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specific, measurable, due",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Swift, massive, ambitious",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple, monthly, adaptable",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which faith-based coalition delivers a substantial share of rural hospital care in Ghana alongside GHS?",
+      "rationale": "The Christian Health Association of Ghana (CHAG) operates major mission hospitals and clinics integrated into MOH/NHIS public service delivery.",
+      "choices": [
+        {
+          "text": "West African Exams Council Hub",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "World Bank Infrastructure Fund",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Christian Health Assoc (CHAG)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ghana Maritime Safety Agency",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-321": [
+    {
+      "text": "A trauma patient opens eyes only to pain (E2), speaks inappropriate words (V3), and withdraws from pain (M4). Total GCS?",
+      "rationale": "Add the three sub-scores: E2 + V3 + M4 = 9/15 (moderate head injury: 9–12; severe: 8 or below; mild: 13–15).",
+      "choices": [
+        {
+          "text": "GCS 8/15 (severe)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GCS 7/15 (severe)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GCS 9/15 (moderate)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "GCS 11/15 (moderate)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At or below which Glasgow Coma Scale score is endotracheal intubation traditionally indicated for airway protection?",
+      "rationale": "'GCS 8, intubate' reflects loss of protective gag and airway reflexes, risking aspiration and hypoxia in severe head injury.",
+      "choices": [
+        {
+          "text": "GCS 10 or below",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GCS 12 or below",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GCS 14 or below",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GCS 8 or below",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the ATLS ABCDE primary survey, what pairs immediately with Airway management in blunt trauma?",
+      "rationale": "Always apply manual in-line cervical spine immobilization/motion restriction simultaneously until unstable neck injury is cleared.",
+      "choices": [
+        {
+          "text": "Cervical spine restriction",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Antibiotic loading infusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Abdominal CT scan booking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ankle splinting with gauze",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which chest emergency requires immediate needle decompression BEFORE obtaining a chest radiograph?",
+      "rationale": "Tension pneumothorax is a clinical diagnosis (hypotension, distended neck veins, unilateral absent breath sounds, tracheal shift) needing instant relief.",
+      "choices": [
+        {
+          "text": "Uncomplicated pneumonia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tension pneumothorax",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mild pleural scarring",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple two-rib fracture",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "First-line intramuscular drug and adult dose for acute anaphylaxis with stridor and hypotension:",
+      "rationale": "Immediate 0.5 mg (0.5 mL of 1:1,000) IM adrenaline into the mid-outer thigh reverses bronchospasm and vasodilation; antihistamines and steroids are adjuncts only.",
+      "choices": [
+        {
+          "text": "Oral cetirizine 10 mg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV hydrocortisone 200 mg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IM adrenaline 0.5 mg",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "IM promethazine 25 mg",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which clinical profile characterizes Class III hemorrhagic shock (roughly 30–40% acute blood loss)?",
+      "rationale": "Compensatory limits fail past ~30% loss, yielding tachycardia (>120 bpm), tachypnea, falling systolic BP, oliguria, and anxiety/confusion.",
+      "choices": [
+        {
+          "text": "HR 55, high BP, slow breath",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Warm skin, normal UO, alert",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HR 78, normal BP, mild fear",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HR >120, low BP, confusion",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What compression depth and rate define high-quality adult cardiopulmonary resuscitation (CPR)?",
+      "rationale": "Push hard and fast at 5–6 cm depth and 100–120 compressions/min with full chest recoil and minimal pauses.",
+      "choices": [
+        {
+          "text": "5–6 cm at 100–120/min",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "4 cm at 80–90/min",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "8–10 cm at 140–160/min",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2–3 cm at 60–80/min",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which antidote rapidly reverses acute opioid overdose presenting with pinpoint pupils and respiratory rate of 5/min?",
+      "rationale": "Titrated IV/IM/intranasal naloxone competitively displaces opioids from mu receptors, restoring ventilation within minutes.",
+      "choices": [
+        {
+          "text": "IV atropine sulfate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV or IM naloxone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "IV flumazenil dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV N-acetylcysteine",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A trauma victim arrives with a knife blade still embedded in the anterior chest wall. Immediate action?",
+      "rationale": "Never remove an impaled object outside the operating room—it may be tamponading a severed great vessel; stabilize it firmly in place and transfer urgently.",
+      "choices": [
+        {
+          "text": "Push blade inward deeper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cut blade flat with pliers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stabilize blade in place",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pull blade out firmly stat",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which reversible cause of cardiac arrest ('4Hs and 4Ts') is checked immediately using continuous pulse oximetry?",
+      "rationale": "The 4Hs are Hypoxia, Hypovolemia, Hypo-/Hyperkalemia (metabolic), and Hypothermia; reversing hypoxia is an immediate resuscitation priority.",
+      "choices": [
+        {
+          "text": "Benign sinus arrhythmia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Subacute skin abscess",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iron deficiency state",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypoxia (low SpO2)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-322": [
+    {
+      "text": "Which core personnel work together at a functional Ghanaian CHPS compound?",
+      "rationale": "Community Health Officers (CHOs) partner directly with trained Community Health Volunteers (CHVs) for doorstep delivery and mobilization.",
+      "choices": [
+        {
+          "text": "Pathologists and radiographers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anesthetists and dental techs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neurosurgeons and cardiologists",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CHOs and community volunteers",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What primary function does the Community Health Management Committee (CHMC) fulfill at a CHPS zone?",
+      "rationale": "The CHMC provides community ownership, local oversight, resource mobilization, and feedback linking villages to the CHO team.",
+      "choices": [
+        {
+          "text": "Mobilizes local support & oversight",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Approves national NHIS medicine prices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Signs physician hospital prescriptions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conducts district surgical ward audits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which document must accompany a high-risk obstetric patient transferred from a CHPS zone to a District Hospital?",
+      "rationale": "A completed GHS referral form recording vitals, treatments given, time of dispatch, and clinical reason enables seamless receiving-team handover.",
+      "choices": [
+        {
+          "text": "Unlabeled photocopy of cash bill",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structured GHS referral form",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blank annual census tally sheet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verbal message via taxi driver",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A sub-district gave 200 Penta 1 doses and 170 Penta 3 doses in a quarter. What is the Penta 1–3 dropout rate?",
+      "rationale": "Dropout rate = ((Penta 1 - Penta 3) / Penta 1) x 100 = (30 / 200) x 100 = 15%.",
+      "choices": [
+        {
+          "text": "10% dropout rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "30% dropout rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "15% dropout rate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "85% dropout rate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Above which threshold does a Penta 1-to-Penta 3 dropout rate flag weak retention or utilization problems?",
+      "rationale": "WHO and GHS treat a dropout rate exceeding 10% as a warning sign requiring defaulter tracing, counseling, and outreach fixes.",
+      "choices": [
+        {
+          "text": "Above 60%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Above 2%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Above 40%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Above 10%",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which outreach model improves vaccination coverage in remote rural settlements far from fixed CHPS zones?",
+      "rationale": "Predictable scheduled mobile outreach points remove travel-distance and transport-cost barriers for caregivers.",
+      "choices": [
+        {
+          "text": "Scheduled mobile outreach clinics",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Waiting strictly for walk-in moms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requiring taxi vouchers at borders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Closing clinics during harvest days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which CHPS follow-up activity sustains recovery after an infant or maternal hospital discharge back home?",
+      "rationale": "Post-discharge home visits allow CHOs to check danger signs, medication adherence, feeding, and linkage back into routine clinics.",
+      "choices": [
+        {
+          "text": "Deleting patient ID from registers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Follow-up home visits by CHO",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Canceling maternal record booklets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Halting routine immunization calls",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'integrated outreach' improve rural efficiency over single-disease vertical campaigns?",
+      "rationale": "Delivering ANC, EPI, family planning, vitamin A, and growth monitoring together reduces repeat trips for mothers and cuts fuel costs.",
+      "choices": [
+        {
+          "text": "Separates visits into five days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skips growth chart measurements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bundles ANC, EPI, FP, nutrition",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delivers only polio drops yearly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which denominator is used in district micro-planning to calculate annual target infants for BCG vaccination?",
+      "rationale": "BCG is a birth dose, so annual target estimates draw directly from projected live births across the catchment population.",
+      "choices": [
+        {
+          "text": "Total adult women aged 15–49",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total children aged under five",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total hospital bed admissions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Estimated total live births",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which village-level actor detects and notifies unusual fever clusters, AFP, or maternal deaths early?",
+      "rationale": "Community-Based Surveillance Volunteers (CBSVs) live within communities and report priority events promptly to health zones under IDSR.",
+      "choices": [
+        {
+          "text": "Community surveillance volunteer",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pharmaceutical wholesale manager",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Regional financial audit officer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tertiary hospital lab technician",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

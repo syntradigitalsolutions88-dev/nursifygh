@@ -1,0 +1,2098 @@
+{
+  "PA-323": [
+    {
+      "text": "Which element makes a clinical clerkship logbook entry defensible during MDC or academic audit?",
+      "rationale": "Recording the encounter date, student role (observed/assisted/performed), de-identified case summary, and supervisor signature authenticates completed competencies while safeguarding privacy.",
+      "choices": [
+        {
+          "text": "Case date, role, anonymized ID, sign-off",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ward selfie taken beside the bedside chart",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Handwritten note without supervisor stamp",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Full patient name and home telephone number",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a PA student document a clerkship case where they observed rather than performed a lumbar puncture?",
+      "rationale": "Logbooks must distinguish supervision levels honestly; marking 'Observed' accurately reflects clinical exposure without overstating procedural competence.",
+      "choices": [
+        {
+          "text": "Omit the procedure from the logbook sheet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mark 'Observed' clearly with date and lead",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Record as 'Performed solo' for portfolio",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Log as 'Assisted' without supervisor input",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which confidentiality rule applies when adding an ECG or chest X-ray image to a rotation portfolio?",
+      "rationale": "All names, MRNs, birth dates, and facility ID numbers must be completely cropped or redacted before storing clinical images inside academic portfolios.",
+      "choices": [
+        {
+          "text": "Blur only the radiologist's typed name",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Attach original unredacted ward printout",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Crop and black out all patient identifiers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Keep the hospital MRN and surname visible",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which reflective framework guides students through Description, Feelings, Evaluation, Analysis, Conclusion, and Action Plan?",
+      "rationale": "Gibbs' reflective cycle structures clinical debriefs from describing what happened through analyzing decisions and planning specific improvements.",
+      "choices": [
+        {
+          "text": "Maslow's hierarchy list",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tuckman's team sequence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kubler-Ross grief steps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gibbs' reflective cycle",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an O&G clerkship, a student assists five normal deliveries. Which step validates those entries before rotation end?",
+      "rationale": "Contemporaneous countersignatures by the supervising midwife or medical officer confirm each delivery genuinely occurred under direct observation.",
+      "choices": [
+        {
+          "text": "Obtain midwife or MO signature per entry",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Attach blank delivery register photocopies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask another PA classmate to initial rows",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Self-sign all five rows at semester close",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes an analytical clinical reflection from a simple diary summary in a rotation portfolio?",
+      "rationale": "True reflection evaluates decisions against clinical guidelines (such as Ghana STG), examines missteps honestly, and defines concrete changes for future care.",
+      "choices": [
+        {
+          "text": "Lists every lunch break and commute hour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Links clinical error to evidence and change",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Records bedside vital signs in raw columns",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copies textbook paragraphs word for word",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A student misses two days of surgical ward posting due to acute fever. How should the portfolio reflect this?",
+      "rationale": "Documenting medical clearance transparently and scheduling verified make-up hours maintains attendance integrity and fulfills rotation completion requirements.",
+      "choices": [
+        {
+          "text": "Leave blank lines with zero explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copy a partner's operative note summary",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "File sick note and log approved make-up",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Backdate two attendance signatures quietly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which clinical case-presentation section best demonstrates a PA student's readiness for safe prescribing?",
+      "rationale": "Synthesizing a prioritized differential diagnosis alongside weight- or organ-adjusted STG doses and clear return precautions shows safe clinical reasoning.",
+      "choices": [
+        {
+          "text": "Detailed history of childhood vaccinations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "General review of hospital admission fees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verbatim list of routine normal lab values",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Justified differential, doses, safety-net",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should students collect a brief written preceptor feedback form midway through each 4-week ward rotation?",
+      "rationale": "Mid-rotation formative feedback flags specific examination or communication gaps early enough for focused practice before final grading.",
+      "choices": [
+        {
+          "text": "Targets skill gaps before final grading",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Waives signing of remaining case logs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces the final OSCE clinical station",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shortens total mandatory ward duty hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which artifact proves longitudinal continuity of care in an outpatient internal medicine clerkship portfolio?",
+      "rationale": "Sequential SOAP progress notes tracking blood pressure, adherence, or lab trends across repeat clinic visits show follow-through beyond single triage encounters.",
+      "choices": [
+        {
+          "text": "Alphabetical list of drug brand synonyms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Follow-up SOAP notes on the same patient",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Printed hospital outpatient parking pass",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single triage blood pressure sticker slip",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-324": [
+    {
+      "text": "What is the standard definition of primary postpartum hemorrhage (PPH) following a normal vaginal delivery?",
+      "rationale": "Primary PPH is estimated blood loss of 500 mL or more after vaginal birth (1,000 mL or more after cesarean delivery) within the first 24 hours.",
+      "choices": [
+        {
+          "text": "Blood loss >= 1000 mL after 48 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blood loss >= 500 mL within 24 hours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Any spotting persisting past 7 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blood loss >= 150 mL within 6 hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which mnemonic summarizes the four primary etiologies of postpartum hemorrhage (around 70% caused by the first)?",
+      "rationale": "The 4 Ts cover uterine atony (Tone), genital tract lacerations (Trauma), retained products (Tissue), and coagulopathy (Thrombin).",
+      "choices": [
+        {
+          "text": "4 Hs: Hypoxia, Heat, Hemolysis, Heme",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4 Ds: Delay, Drug, Diet, Dehydration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4 Ts: Tone, Trauma, Tissue, Thrombin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "4 Ps: Power, Passenger, Pelvis, Psyche",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under WHO and Ghana STG guidelines, which antifibrinolytic is given IV within 3 hours for established PPH?",
+      "rationale": "Administering 1 g IV tranexamic acid over 10 minutes within 3 hours of birth significantly lowers bleeding-related maternal mortality.",
+      "choices": [
+        {
+          "text": "IV vitamin K 10 mg intramuscularly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral ferrous sulfate 200 mg tablet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV protamine sulfate 50 mg slowly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV tranexamic acid 1 g over 10 min",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which painless third-trimester vaginal bleeding presentation strongly suggests placenta previa over placental abruption?",
+      "rationale": "Placenta previa classically presents with bright-red painless bleeding and a soft non-tender uterus; abruption causes painful bleeding with a firm/rigid uterus.",
+      "choices": [
+        {
+          "text": "Soft non-tender uterus, bright bleeding",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Late second-stage uterine scar rupture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absent fetal heart with rigid abdomen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Board-hard painful uterus, dark clots",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is digital vaginal examination strictly contraindicated in suspected placenta previa prior to ultrasound?",
+      "rationale": "Inserting fingers into the cervical canal can disrupt low-lying placental vessels and trigger catastrophic, life-threatening antepartum hemorrhage.",
+      "choices": [
+        {
+          "text": "Causes immediate maternal hypertension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Risks torrential placental hemorrhage",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delays spontaneous onset of true labor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Induces acute fetal brachial palsy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Pritchard regimen for eclampsia, how is the initial 14 g loading dose of magnesium sulfate administered?",
+      "rationale": "Give 4 g IV slowly (over at least 5 minutes) followed immediately by 10 g deep IM divided as 5 g into each buttock (alternating 5 g IM every 4 hours).",
+      "choices": [
+        {
+          "text": "10 g IM deltoid plus 4 g subcutaneous",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "14 g rapid IV push within 60 seconds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4 g slow IV plus 5 g IM each buttock",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "2 g orally plus 12 g into one thigh",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which uterine evacuation method is preferred under WHO/GHS Comprehensive Abortion Care under 12 to 14 weeks gestation?",
+      "rationale": "Manual vacuum aspiration (MVA) has lower perforation, infection, and blood-loss rates than sharp metal curettage and can run safely under local block.",
+      "choices": [
+        {
+          "text": "Emergency open laparotomy wash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharp metal dilation curettage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose oxytocin drip alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Manual vacuum aspiration (MVA)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A woman at 32 weeks shows BP 170/115 mmHg, epigastric pain, platelets 68,000, AST 180, and hemolysis. Diagnosis?",
+      "rationale": "HELLP syndrome (Hemolysis, Elevated Liver enzymes, Low Platelets) is a life-threatening severe pre-eclampsia variant requiring stabilization and urgent delivery.",
+      "choices": [
+        {
+          "text": "HELLP syndrome (severe variant)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Benign cholestasis of pregnancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute uncomplicated viral fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gestational diabetes mellitus",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's cervical cancer screening program, which test detects acetowhite precancerous lesions at district clinics?",
+      "rationale": "Visual Inspection with Acetic Acid (VIA) highlights abnormal dysplastic epithelium as distinct acetowhite patches on the transformation zone without lab delay.",
+      "choices": [
+        {
+          "text": "Random serum CA-125 blood titer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Visual inspection with acetic acid",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Transvaginal pelvic Doppler scan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine urine dipstick protein test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In shoulder dystocia after the fetal head delivers, what is the immediate first bedside maneuver?",
+      "rationale": "Hyperflexing the maternal hips sharply toward the abdomen (McRoberts maneuver) paired with suprapubic pressure rotates the impacted anterior shoulder free.",
+      "choices": [
+        {
+          "text": "Firm continuous fundal pressure upward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate high oxytocin infusion surge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "McRoberts maneuver and suprapubic press",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Forceful downward traction on fetal neck",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-325": [
+    {
+      "text": "A 6-year-old with HbSS presents with acute fever, cough, tachypnea, SpO2 88%, and a new lung infiltrate. Diagnosis?",
+      "rationale": "Acute chest syndrome is a leading cause of death in sickle cell disease and needs urgent oxygen, IV antibiotics, cautious fluids, and transfusion review.",
+      "choices": [
+        {
+          "text": "Benign nocturnal growing pains",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uncomplicated viral pharyngitis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute chest syndrome emergency",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simple iron-deficiency fatigue",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which daily oral prophylaxis protects children under 5 with sickle cell disease from invasive pneumococcal sepsis?",
+      "rationale": "Functional asplenia impairs clearance of encapsulated bacteria; daily oral penicillin V (alongside pneumococcal vaccines) sharply cuts sepsis mortality.",
+      "choices": [
+        {
+          "text": "Daily oral ciprofloxacin syrup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monthly intramuscular iron shot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weekly chloroquine base tablet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Daily penicillin V prophylaxis",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A child with HbSS suddenly develops pallor, massive tender splenomegaly, and Hb dropping 3 g/dL acutely. Diagnosis?",
+      "rationale": "Acute splenic sequestration traps red cells inside the spleen, causing rapid hypovolemic shock that demands cautious fluids and urgent packed-cell transfusion.",
+      "choices": [
+        {
+          "text": "Splenic sequestration crisis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Uncomplicated pain dactylitis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic aplastic bone crisis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated hemolytic jaundice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which congenital cyanotic heart defect produces a 'boot-shaped heart' on chest X-ray and tet spells on crying?",
+      "rationale": "Tetralogy of Fallot combines VSD, overriding aorta, right ventricular hypertrophy (boot apex), and pulmonary outflow obstruction causing right-to-left shunting.",
+      "choices": [
+        {
+          "text": "Coarctation of the aorta",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tetralogy of Fallot (TOF)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ventricular septal defect",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patent ductus arteriosus",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which immediate soothing position increases systemic resistance to relieve an acute hypoxic 'tet spell' in TOF?",
+      "rationale": "Drawing the child's knees tightly to the chest (or squatting in older children) raises systemic vascular resistance, reversing right-to-left shunting into the lungs.",
+      "choices": [
+        {
+          "text": "Upright running across hallway",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supine Trendelenburg tilted flat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Knee-to-chest squatting position",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prone abdominal extension hold",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Two weeks after streptococcal sore throat, a 7-year-old has cola-colored urine, periorbital edema, and BP 132/88. Likely diagnosis?",
+      "rationale": "Acute post-streptococcal glomerulonephritis is a Type III immune-complex nephritic syndrome featuring hematuria, oliguria, hypertension, and facial puffiness.",
+      "choices": [
+        {
+          "text": "Uncomplicated acute bladder cystitis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minimal change nephrotic syndrome",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wilms unilateral renal blastoma",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post-streptococcal glomerulonephritis",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the standard first-line empiric medical therapy for childhood minimal-change nephrotic syndrome?",
+      "rationale": "Most pediatric minimal-change cases respond rapidly to a structured oral prednisolone course, reducing massive glomerular protein leak into remission.",
+      "choices": [
+        {
+          "text": "Oral prednisolone taper",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral furosemide alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV cyclophosphamide pulse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV ceftriaxone 14 days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana malaria/SCD practice, which daily supplement supports erythropoiesis during chronic hemolysis in HbSS?",
+      "rationale": "Accelerated red-cell turnover rapidly depletes folate stores; daily folic acid supports marrow production, whereas routine iron risks iron overload.",
+      "choices": [
+        {
+          "text": "Weekly vitamin A dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Daily oral folic acid",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose oral iron",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Daily vitamin K drops",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which feature defines a 'simple' febrile seizure in a child aged 6 months to 5 years?",
+      "rationale": "Simple febrile seizures are generalized, last under 15 minutes, occur once in 24 hours, and carry no CNS infection or focal deficit.",
+      "choices": [
+        {
+          "text": "Focal jerking lasting 35 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Three recurrences within 4 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Generalized, <15 min, once in 24h",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Occurs with stiff neck and coma",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bedside acute pain management principle helps pediatric vaso-occlusive sickle cell crises recover quickly?",
+      "rationale": "Early warm compresses, steady oral/IV hydration, oxygen if hypoxic, and scheduled multimodal analgesia shorten crisis duration and prevent complications.",
+      "choices": [
+        {
+          "text": "Immediate high-dose oral aspirin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ice packs and strict fluid limits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine withholding of strong meds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prompt hydration, warmth, analgesia",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-326": [
+    {
+      "text": "Which groin hernia carries the highest lifetime risk of bowel strangulation due to a narrow rigid neck?",
+      "rationale": "Femoral hernias exit beneath the inguinal ligament through the tight femoral ring, making incarceration and strangulation far more frequent than inguinal types.",
+      "choices": [
+        {
+          "text": "Small reducible umbilical hernia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Direct inguinal hernia in adults",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Indirect inguinal hernia in boys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Femoral hernia below inguinal band",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 15-year-old boy presents with sudden severe unilateral scrotal pain, high-riding testis, and absent cremasteric reflex. Action?",
+      "rationale": "Testicular torsion is a time-critical vascular emergency; detorsion and orchidopexy within 6 hours maximize testicular salvage.",
+      "choices": [
+        {
+          "text": "Urgent surgical exploration (<6h)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hot compress with scrotal needle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral antibiotics and bed rest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reassure and review in two weeks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the adult Rule of Nines, what %TBSA is involved in burns covering the entire anterior trunk and one entire arm?",
+      "rationale": "Anterior trunk = 18% and one entire upper limb = 9%, yielding 27% total body surface area for Parkland fluid calculations.",
+      "choices": [
+        {
+          "text": "18% TBSA (9% + 9%)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "27% TBSA (18% + 9%)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "36% TBSA (18% + 18%)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "22.5% TBSA (18% + 4.5%)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which clinical feature of a solitary breast lump raises highest suspicion for invasive carcinoma over fibroadenoma?",
+      "rationale": "Irregular hard texture, tethering to skin or chest wall, dimpling, or nipple retraction points strongly toward malignancy rather than mobile benign lumps.",
+      "choices": [
+        {
+          "text": "Fluctuant warm red lactating swelling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tender cyclic premenstrual fullness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hard, fixed, skin dimpling, irregular",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Smooth, mobile, rubbery 'breast mouse'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which three elements form the 'triple assessment' gold standard for evaluating a palpable adult breast mass?",
+      "rationale": "Combining structured clinical exam, breast imaging (ultrasound or mammography by age), and tissue biopsy/FNAC yields high diagnostic sensitivity.",
+      "choices": [
+        {
+          "text": "Ultrasound, urine dipstick, PET scan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CBC, chest X-ray, open excisional cut",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mammogram, tumor marker, antibiotic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinical exam, imaging, biopsy/FNAC",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What acute complication threatens life within hours if a neck hematoma forms after thyroidectomy?",
+      "rationale": "Expanding blood beneath strap muscles compresses the trachea rapidly; immediately cut skin and deep sutures at bedside to decompress before theatre return.",
+      "choices": [
+        {
+          "text": "Airway compression - open sutures",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mild scar keloid ridge thickening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slow chronic hypothyroidism drop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transient dry skin over clavicle",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which emergency orthopedic sign is the earliest reliable symptom of acute compartment syndrome in a casted tibia?",
+      "rationale": "Disproportionate pain worsened by passive stretching of toes precedes late ischemic signs like pallor, paresthesia, paralysis, or pulselessness; split the cast down to skin.",
+      "choices": [
+        {
+          "text": "Absent distal dorsalis pedis pulse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe pain on passive toe stretch",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Complete flaccid foot paralysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cool pale toes with slow refill",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines an 'irreducible' vs a 'strangulated' inguinal hernia on surgical examination?",
+      "rationale": "Irreducible (incarcerated) contents cannot be pushed back into the abdomen; strangulation adds compromised blood flow causing ischemia, severe pain, and gangrene.",
+      "choices": [
+        {
+          "text": "Strangulated reduces when lying",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Irreducible causes dark gangrene",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strangulated impairs blood supply",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Irreducible always ruptures skin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In benign prostatic hyperplasia (BPH) causing acute urinary retention with a palpable tender bladder, immediate bedside action?",
+      "rationale": "Urgent gentle urethral catheterization (or suprapubic catheter if blocked) decompresses the bladder safely and protects against post-renal AKI.",
+      "choices": [
+        {
+          "text": "High-dose loop diuretic IV push",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral alpha-blocker tablet alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Send home for warm bath tonight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gentle urethral catheterization",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In an open (compound) tibial fracture, which early bundle reduces osteomyelitis and gas-gangrene risk?",
+      "rationale": "Immediate empiric IV antibiotics, tetanus prophylaxis, sterile dressing, splinting, and urgent operative debridement/washout prevent deep bone sepsis.",
+      "choices": [
+        {
+          "text": "IV antibiotics, tetanus, washout",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tight sealed plaster cast alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary skin suture before wash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral analgesic and outpatient wait",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-327": [
+    {
+      "text": "In Prochaska's Transtheoretical Model, which stage describes a smoker actively planning to quit within the next 30 days?",
+      "rationale": "Preparation sits between Contemplation (considering change within 6 months) and Action (actively modifying behavior).",
+      "choices": [
+        {
+          "text": "Preparation stage",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Precontemplation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contemplation stage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maintenance stage",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which '4 Ps' form the classic commercial framework adapted into public health social marketing campaigns?",
+      "rationale": "Product (healthy behavior/tool), Price (monetary or social barrier), Place (access channel), and Promotion (persuasive messaging) drive uptake together.",
+      "choices": [
+        {
+          "text": "Pill, Poster, Clinic, Pharmacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Product, Price, Place, Promotion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "People, Policy, Paper, Practice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevention, Plan, Audit, Pilot",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a condom-promotion social marketing campaign, what represents a non-monetary 'Price' barrier?",
+      "rationale": "Beyond cash cost, embarrassment, fear of judgment, inconvenience, or partner friction raise the perceived personal cost of adopting the behavior.",
+      "choices": [
+        {
+          "text": "Radio broadcast airtime contract",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "District clinic signboard paint",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stigma, embarrassment, or effort",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total factory latex shipping fee",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does brief '5 As' clinic counseling structure tobacco or harmful-alcohol cessation support?",
+      "rationale": "Ask about use, Advise quitting clearly, Assess readiness, Assist with practical tools, and Arrange scheduled follow-up.",
+      "choices": [
+        {
+          "text": "Allow, Accept, Agree, Adjust, Assert",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alert, Arrest, Admit, Analyze, Avoid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audit, Act, Apply, Approve, Archive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask, Advise, Assess, Assist, Arrange",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Health Belief Model construct captures a patient's confidence in their own ability to cut daily salt intake?",
+      "rationale": "Self-efficacy reflects personal belief in succeeding at a specific behavior change despite household or social obstacles.",
+      "choices": [
+        {
+          "text": "Self-efficacy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Perceived severity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cue to action sign",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perceived threat",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which counseling rule reduces resistance when educating a newly diagnosed hypertensive adult on salt and exercise?",
+      "rationale": "Co-designing one or two realistic changes builds early momentum and confidence, whereas overwhelming demands drive clinic drop-off.",
+      "choices": [
+        {
+          "text": "Demand eight major changes today",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focus on 1-2 realistic habits first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Warn sharply about instant stroke",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hand a dense English leaflet silently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key advantage of 'audience segmentation' before launching a Ghanaian NCD radio campaign?",
+      "rationale": "Grouping listeners by age, language, urban/rural habits, and media use lets teams craft resonant messages aired where each group actually listens.",
+      "choices": [
+        {
+          "text": "Saves airtime by removing feedback",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Broadcasts one English script to all",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tailors message, language, channel",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skips pretesting with rural listeners",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to WHO, which four modifiable behavioral risks drive the majority of global NCD deaths?",
+      "rationale": "Tobacco use, harmful alcohol intake, unhealthy diet, and physical inactivity fuel cardiovascular disease, diabetes, cancer, and chronic respiratory illness.",
+      "choices": [
+        {
+          "text": "Poor sleep, cold weather, stress, noise",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mosquitoes, floodwater, dust, trauma",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low vaccines, worms, caries, myopia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tobacco, alcohol, poor diet, inactivity",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should health promotion flyers and posters be pretested with a small local sample before mass printing?",
+      "rationale": "Pretesting exposes misread icons, awkward translations, or cultural blind spots before committing campaign budgets to full print runs.",
+      "choices": [
+        {
+          "text": "Catches confusing images or wording",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces formal radio campaign plans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proves long-term mortality decline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees zero print vendor charges",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which upstream public health measure yields broader population BP reduction than individual diet talks alone?",
+      "rationale": "Population-wide policy tools like salt-content caps and clear food labeling lower hidden sodium exposure across everyone effortlessly.",
+      "choices": [
+        {
+          "text": "Adding extra clinic waiting chairs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mandatory processed-food salt caps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Printing larger hospital BP charts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distributing solo pill reminder apps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-328": [
+    {
+      "text": "In Avedis Donabedian's quality framework, which category measures hand-hygiene compliance or door-to-antibiotic time?",
+      "rationale": "Structure covers inputs (staff, equipment), Process tracks care steps delivered (hygiene, timing), and Outcome captures patient health results.",
+      "choices": [
+        {
+          "text": "Outcome metric",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Process indicator",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Structure element",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capital input",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary cultural aim of a blame-free Maternal and Perinatal Death Surveillance and Response (MPDSR) audit?",
+      "rationale": "Confidential, non-punitive reviews uncover modifiable delays (Three Delays) and logistics bottlenecks so facilities prevent future tragedies rather than silencing staff.",
+      "choices": [
+        {
+          "text": "Publish staff names in district media",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discipline and fine the attending nurse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fix system gaps to stop future deaths",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Close rural maternity units permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Plan-Do-Study-Act (PDSA) quality improvement, what happens during the 'Study' step?",
+      "rationale": "Teams examine measured data from their small-scale test against predictions to decide whether to adopt, adapt, or abandon the change.",
+      "choices": [
+        {
+          "text": "Write initial charter before baseline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Roll out unverified change hospital-wide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assign permanent disciplinary warnings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compare run-chart data to target goal",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the WHO Surgical Safety Checklist, which critical pause occurs immediately BEFORE skin incision?",
+      "rationale": "Time Out confirms patient identity, exact procedure and site, antibiotic prophylaxis, imaging availability, and anticipated critical events across the team.",
+      "choices": [
+        {
+          "text": "Time Out (identity, site, antibiotics)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Discharge summary coding next morning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sign In prior to anesthesia induction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sign Out after wound closure sponge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines a 'near miss' in hospital patient safety incident reporting?",
+      "rationale": "A near miss is an unsafe event or error intercepted by luck or a safety barrier before harming the patient; logging it lets teams fix weak spots proactively.",
+      "choices": [
+        {
+          "text": "Minor bruise after difficult IV draw",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Error caught before reaching patient",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fatal complication during emergency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Expected drug side effect post-dose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which root-cause analysis diagram organizes contributing failures into People, Process, Equipment, and Environment?",
+      "rationale": "The fishbone (Ishikawa) cause-and-effect diagram visually maps systematic contributors behind an adverse event or chronic service delay.",
+      "choices": [
+        {
+          "text": "Receiver operating curve (ROC)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Box-and-whisker quartile plot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fishbone (Ishikawa) diagram",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Kaplan-Meier survival curve",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In clinical audit cycles, what immediately follows measuring baseline practice and identifying a gap against standards?",
+      "rationale": "Closing the audit loop requires rolling out targeted interventions and re-auditing performance to verify genuine sustained improvement.",
+      "choices": [
+        {
+          "text": "Stop audit permanently and archive data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blame night shift staff on noticeboard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Raise patient OPD consultation charges",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Implement targeted change, then re-audit",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which 'Swiss cheese' principle explains how serious medical errors actually slip past hospital wards?",
+      "rationale": "James Reason's model shows major harm occurs when latent holes across multiple defense layers align simultaneously rather than from one person alone.",
+      "choices": [
+        {
+          "text": "Aligned gaps across multiple defenses",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "One careless intern working alone once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Too many checklists slowing emergency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lack of brand-new painted ward walls",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are written Standard Operating Procedures (SOPs) reviewed and updated on a fixed schedule?",
+      "rationale": "Periodic revision keeps clinic steps aligned with updated Ghana STGs, equipment, and evidence so frontline care never relies on obsolete habits.",
+      "choices": [
+        {
+          "text": "Eliminate clinical judgment completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keep care aligned with latest guidelines",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Increase binder thickness for audits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restrict junior staff from reading rules",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which 'Five Rights' medication-safety check occurs directly at the patient's bedside before giving any drug?",
+      "rationale": "Confirming right patient, right drug, right dose, right route, and right time prevents the vast majority of bedside medication administration errors.",
+      "choices": [
+        {
+          "text": "Ward, bed, price, brand, and receipt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Form, code, insurer, stamp, and pen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient, drug, dose, route, and time",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nurse, shift, color, batch, and box",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-329": [
+    {
+      "text": "In pharmacy storekeeping, what does the 'FEFO' stock-rotation rule guarantee?",
+      "rationale": "First-Expired, First-Out issues batches closest to expiration before newer stock regardless of delivery date, minimizing costly medicine waste.",
+      "choices": [
+        {
+          "text": "Fast-Entry, Fixed-Outlay procurement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "First-Entered, First-Ordered annually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "First-Expired, First-Out dispensing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Free-Essential, Fee-Option inventory",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What critical risk occurs when a district store places emergency drug orders without checking 'minimum stock level'?",
+      "rationale": "Ignoring reorder/minimum levels lets buffer stocks deplete before resupply arrives, causing dangerous stockouts of life-saving medicines.",
+      "choices": [
+        {
+          "text": "Elimination of cold-chain monitoring",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lower monthly warehouse power bills",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Faster national DHIMS2 submission",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Frequent stockouts of essential drugs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Ghana's public pharmaceutical supply chain, which system manages electronic stock requisitions from facilities to RMS?",
+      "rationale": "GhiLMIS (Ghana Integrated Logistics Management Information System) tracks real-time stock balances, expiries, and facility requisitions nationwide.",
+      "choices": [
+        {
+          "text": "GhiLMIS logistics info platform",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "HRH biometric staff payroll app",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "NHIS electronic claims tracker",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DHIMS2 aggregate disease portal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which is a leading documentation error triggering Ghana NHIS claims deductions during clinical audit?",
+      "rationale": "Billing medicines or G-DRG procedures unsupported by recorded history, exam, or matching diagnosis leads directly to NHIA audit disallowances.",
+      "choices": [
+        {
+          "text": "Stapling outpatient slips horizontally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnosis unlinked to treatment/notes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using blue ink on internal cover page",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Printing claim summaries double-sided",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which HR process identifies training gaps and sets next year's goals objectively through two-way review?",
+      "rationale": "Structured performance appraisal links clear job objectives with coaching feedback, CPD needs, and fair promotion decisions.",
+      "choices": [
+        {
+          "text": "Silent payroll increment freeze",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Informal verbal ward complaint",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Annual performance appraisal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Random surprise attendance fine",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What practical problem arises if a facility submits its monthly DHIMS2 morbidity report late after the deadline?",
+      "rationale": "Missing or tardy reports distort district incidence totals, mask emerging outbreaks, and skew next-quarter vaccine and drug allocations.",
+      "choices": [
+        {
+          "text": "Blocks OPD clinicians from ordering labs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Auto-deletes prior year census tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient NHIS cards expire immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "District metrics understate true burden",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does ABC inventory analysis help a hospital pharmacist prioritize limited procurement funds?",
+      "rationale": "Category A captures the small subset of items driving most expenditure, guiding strict forecasting and stock audits (often paired with VEN clinical criticality).",
+      "choices": [
+        {
+          "text": "Focuses tight control on high-cost items",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Orders equal cartons of every drug SKU",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alphabetizes store shelves from A to Z",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drops life-saving cheap ORS from stock",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What core protection does a 'segregation of duties' rule enforce inside hospital procurement?",
+      "rationale": "Splitting requisition, approval, receipt verification, and payment across separate officers prevents unilateral fraud and hidden inventory loss.",
+      "choices": [
+        {
+          "text": "Skips competitive bids below ceiling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Separates requester, approver, receiver",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stores cash receipts inside drug bins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lets one officer buy, pay, and sign",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which internal pharmacy document verifies exact items, batch numbers, and expiry dates received from a regional store?",
+      "rationale": "Signing a Goods Received Note (GRN) after physical count and batch/expiry check reconciles actual stock entering the store against dispatch invoices.",
+      "choices": [
+        {
+          "text": "Monthly mortality audit minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient informed consent binder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Goods Received Note (GRN) check",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Outpatient daily tally register",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Ghana's district hospitals, which fund source comes from user fees and NHIS reimbursements retained locally?",
+      "rationale": "Internally Generated Funds (IGF) cover recurring operational needs such as medicines, utilities, reagents, and minor repairs alongside central budgets.",
+      "choices": [
+        {
+          "text": "Private staff welfare dues pool",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National parliamentary debt bond",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "External bilateral donor grants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Internally Generated Funds (IGF)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-330": [
+    {
+      "text": "Which ward-round step ensures seamless safe care when handing off an unstable patient at the end of a clinical shift?",
+      "rationale": "Structured SBAR bedside handover aligns outgoing and incoming teams on active diagnoses, recent vitals, pending labs, and urgent contingencies.",
+      "choices": [
+        {
+          "text": "Brief chat while walking off ward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving blank sticky note on desk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Texting nickname without bed number",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Structured SBAR bedside handover",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A PA student rotating in Labour Ward spots late decelerations on fetal heart auscultation. Immediate bedside action?",
+      "rationale": "Late decelerations signal uteroplacental insufficiency: reposition left lateral, stop oxytocin if running, give IV fluids/oxygen as indicated, and summon the MO immediately.",
+      "choices": [
+        {
+          "text": "Left lateral, O2, fluids, alert MO",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Increase oxytocin infusion rate fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-check heart tones in two hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encourage flat supine pushing early",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During surgical ward rounds on Day 3 post-laparotomy, fever spikes with wound redness and purulent ooze. First step?",
+      "rationale": "Inspect the wound carefully, obtain pus swab/cultures if indicated, assess for systemic sepsis, and escalate promptly to the supervising surgeon.",
+      "choices": [
+        {
+          "text": "Ignore unless pain exceeds 9 of 10",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inspect wound, swab, notify senior",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Give oral antipyretic and leave home",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Seal wound tight with extra tape",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When documenting a ward admission clerking note, what guarantees medico-legal accountability?",
+      "rationale": "Recording date, exact time, full printed name, designation, and signature links every observation and clinical order unambiguously to its author.",
+      "choices": [
+        {
+          "text": "Initials written at bottom margin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unsigned draft copied from triage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Date, time, name, designation, sign",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Typed summary with no author line",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practical step prepares an unstable pediatric sepsis patient BEFORE ambulance transfer to a tertiary hospital?",
+      "rationale": "Resuscitate airway/breathing/circulation, secure IV/IO access, give first-dose pre-referral antibiotics, and send a full transfer note with vitals trends.",
+      "choices": [
+        {
+          "text": "Send child with no accompanying notes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Load immediately with zero IV line",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hold antibiotics until tertiary arrival",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stabilize ABC, IV access, pre-referral",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On an adult medical ward, a patient suddenly becomes unresponsive with a weak thready pulse and SpO2 79%. Priority?",
+      "rationale": "Calling for emergency help immediately and launching structured ABCDE assessment/resuscitation prevents rapid progression to full cardiac arrest.",
+      "choices": [
+        {
+          "text": "Call help, start ABCDE resuscitation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Order routine fasting lipid bloods",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Finish writing yesterday's SOAP note",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait for senior consultant ward round",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which daily bedside chart check catches early acute kidney injury on an inpatient medical ward?",
+      "rationale": "Tracking accurate 24-hour fluid input and hourly urine output identifies oliguria (<0.5 mL/kg/hr) before serum creatinine rises markedly.",
+      "choices": [
+        {
+          "text": "Single admission height entry line",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict fluid input-output balance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Visitor sign-in security logbook",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weekly hair and nail hygiene note",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a rotation across medicine, surgery, paeds, and O&G, what must precede every bedside invasive procedure?",
+      "rationale": "Confirming two patient identifiers, explaining risks/benefits in plain language, and obtaining valid consent upholds patient safety and autonomy.",
+      "choices": [
+        {
+          "text": "Gather tray quietly without talking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Start procedure then explain afterward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verify ID, explain, gain consent",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ask ward cleaner to hold patient arm",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "After witnessing an unexpected patient death during a ward posting, which learning forum reviews care constructively?",
+      "rationale": "Structured Morbidity and Mortality (M&M) conferences analyze timelines, diagnostic steps, and system delays confidentially to strengthen future care.",
+      "choices": [
+        {
+          "text": "Deleting admission notes post-death",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Informal social media case thread",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Private hostel debate without facts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Morbidity and mortality (M&M) review",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which habit protects both the patient and supervising PA when a student feels uncertain about a complex drug dose?",
+      "rationale": "Cross-checking official references (Ghana STG or BNF) and verifying calculations with the supervising clinician eliminates preventable dosing errors.",
+      "choices": [
+        {
+          "text": "Check STG/BNF and verify with lead",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Administer first then ask tomorrow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guess adult dose halved for children",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copy dose from unrelated bed chart",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
