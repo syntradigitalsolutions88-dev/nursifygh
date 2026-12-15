@@ -1,0 +1,2622 @@
+{
+  "PA-411": [
+    {
+      "text": "A 62-year-old presents with severe unilateral eye pain, colored halos, vomiting, and a fixed mid-dilated pupil. Immediate drug step?",
+      "rationale": "Acute angle-closure glaucoma is an ocular emergency; lower intraocular pressure promptly with acetazolamide and topical agents (e.g., timolol/pilocarpine), avoid mydriatics, and refer urgently.",
+      "choices": [
+        {
+          "text": "IV acetazolamide, timolol drops",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Warm wet compress and analgesia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Topical atropine mydriatic drop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral antibiotic eye ointment",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Severe pain elicited by tugging the pinna or pressing the tragus in a swimmer points strongly to which diagnosis?",
+      "rationale": "Tragal and pinna traction tenderness localizes inflammation to the external auditory canal (acute otitis externa), distinguishing it from middle-ear otitis media.",
+      "choices": [
+        {
+          "text": "Otomycosis ear wax",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute otitis externa",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acute otitis media",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mastoiditis abscess",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the mandatory FIRST step for a factory worker arriving with an alkali chemical splash in both eyes?",
+      "rationale": "Alkali burns penetrate rapidly; irrigate continuously with normal saline or clean water for 15-30 minutes immediately before checking visual acuity or slit-lamp exam.",
+      "choices": [
+        {
+          "text": "Instill antibiotic ointment first",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urgent dilated fundoscopy exam",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Continuous water flush 15-30 min",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate Snellen acuity check",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which first-aid maneuver controls routine anterior epistaxis originating from Kiesselbach's plexus (Little's area)?",
+      "rationale": "Pinching the soft lower cartilaginous nose firmly for 10-15 minutes while leaning slightly forward applies direct pressure and prevents blood swallowing or aspiration.",
+      "choices": [
+        {
+          "text": "Tilt head far back, apply ice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pinch nasal bridge, lean back",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pack cotton deep into pharynx",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pinch soft nose, lean forward",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An annular, itchy scaly plaque with a raised active border and central clearing on the forearm (tinea corporis) should receive:",
+      "rationale": "Dermatophyte ringworm clears with topical antifungals like clotrimazole or miconazole; applying topical steroids alone masks inflammation and worsens spread (tinea incognito).",
+      "choices": [
+        {
+          "text": "Topical clotrimazole antifungal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral ferrous sulfate supplement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral acyclovir antiviral course",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Potent topical steroid ointment",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Grouped painful vesicles on the forehead extending down to the tip of the nose (Hutchinson's sign) require:",
+      "rationale": "Lesions on the nasal tip reflect nasociliary nerve involvement in herpes zoster ophthalmicus, warning of corneal damage; start systemic acyclovir and refer urgently to ophthalmology.",
+      "choices": [
+        {
+          "text": "Wait seven days to see if clears",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral acyclovir and eye referral",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Warm compress and oral analgesia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Topical steroid drops alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A young adult has unilateral severe sore throat, trismus, muffled 'hot potato' voice, and uvular deviation away from the swelling. Diagnosis?",
+      "rationale": "Classic features indicate a peritonsillar abscess (quinsy) pushing the uvula contralaterally; urgent ENT needle aspiration/drainage and IV antibiotics protect the airway.",
+      "choices": [
+        {
+          "text": "Mild allergic seasonal rhinitis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uncomplicated viral pharyngitis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peritonsillar abscess (quinsy)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simple infectious mononucleosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before prescribing topical steroid eye drops for a painful red eye with photophobia, which bedside test MUST exclude corneal ulceration?",
+      "rationale": "Fluorescein staining highlights dendritic herpes or bacterial epithelial defects that deteriorate catastrophically under unmonitored topical corticosteroids.",
+      "choices": [
+        {
+          "text": "Immediate steroid drop course",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine oral antihistamine tab",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Firm pressure patch over eyelid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fluorescein corneal stain exam",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Honey-colored golden crusts clustering around a child's nose and mouth with intact general wellness suggest:",
+      "rationale": "Superficial Staph aureus or Strep pyogenes impetigo produces classic stuck-on yellow crusts and responds well to topical mupirocin (or oral flucloxacillin if widespread).",
+      "choices": [
+        {
+          "text": "Topical mupirocin (impetigo)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Topical ketoconazole shampoo",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral acyclovir for 10 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral griseofulvin for 6 weeks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 4-year-old pushes a dried bean deep into the right ear canal. Which approach is safest?",
+      "rationale": "Never irrigate organic vegetable foreign bodies with water because moisture swells the seed tight against the canal; use dry instrumentation or ENT referral.",
+      "choices": [
+        {
+          "text": "Warm syringe water irrigation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dry mechanical ENT removal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Instill warm olive oil nightly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cotton bud pushed gently deeper",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-412": [
+    {
+      "text": "When must distal neurovascular status (pulses, cap refill, motor, sensory) be documented in a displaced forearm fracture?",
+      "rationale": "Documenting neurovascular checks both before and after manipulation/splinting distinguishes injury-caused ischemia from reduction-induced entrapment.",
+      "choices": [
+        {
+          "text": "Only if patient reports pain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Before and after reduction",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only after plaster sets hard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only inside operating theatre",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Forty-eight hours after a femoral shaft fracture, a patient develops acute hypoxia, confusion, and axillary petechiae. Likely diagnosis?",
+      "rationale": "Long-bone fractures release marrow fat globules causing the classic triad of respiratory distress, neurologic change, and petechial rash seen in fat embolism syndrome.",
+      "choices": [
+        {
+          "text": "Acute septic osteomyelitis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute tension pneumothorax",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fat embolism syndrome",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simple deep vein thrombosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A febrile boy holds his right knee rigidly flexed with severe pain on minimal passive movement and warmth. Priority action?",
+      "rationale": "Septic arthritis destroys articular cartilage rapidly; urgent diagnostic arthrocentesis (Gram stain/culture) followed by empiric IV antibiotics preserves the joint.",
+      "choices": [
+        {
+          "text": "Warm massage and review monthly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral NSAIDs and home rest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plaster backslab for 3 weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urgent aspiration + IV abx",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the standard Ghana STG first-line duration for new drug-susceptible pulmonary tuberculosis (2RHZE/4RH)?",
+      "rationale": "Treat 2 months intensive phase with rifampicin, isoniazid, pyrazinamide, and ethambutol, followed by 4 months continuation with rifampicin and isoniazid.",
+      "choices": [
+        {
+          "text": "2 months RHZE, 4 months RH",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "4 months RHZE, 2 months RH",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6 months isoniazid alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3 months ethambutol daily",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which first-line anti-TB medicine turns urine/tears orange-red and strongly induces hepatic CYP450 enzymes?",
+      "rationale": "Rifampicin causes harmless orange-red body-fluid staining (warn patients ahead) and accelerates breakdown of warfarin, oral contraceptives, and select antiretrovirals.",
+      "choices": [
+        {
+          "text": "Ethambutol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rifampicin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pyrazinamide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isoniazid",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which vitamin supplement prevents isoniazid-induced peripheral neuropathy in pregnant, diabetic, or HIV-positive TB patients?",
+      "rationale": "Isoniazid accelerates urinary excretion of pyridoxal phosphate; daily oral pyridoxine (Vitamin B6) protects peripheral nerves without reducing TB efficacy.",
+      "choices": [
+        {
+          "text": "Thiamine (vitamin B1)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ascorbic acid (vit C)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pyridoxine (vitamin B6)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cyanocobalamin (B12)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 3-year-old with confirmed severe falciparum malaria becomes abruptly unresponsive in the ward. Check immediately for:",
+      "rationale": "Hypoglycemia (blood glucose under 2.2 mmol/L; <3.0 mmol/L in sick children) is a common reversible cause of coma and convulsions in severe malaria alongside IV artesunate.",
+      "choices": [
+        {
+          "text": "Acute iron overload crisis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe hypercalcemia (>3.0)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild benign sinus tachycardia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe hypoglycemia (<2.2)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During week 3 of untreated typhoid fever, a patient develops sudden peritonism and free air under the diaphragm. Complication?",
+      "rationale": "Necrosis of inflamed Peyer's patches in the terminal ileum causes typhoid ileal perforation, requiring prompt resuscitation, broad antibiotics, and surgical repair.",
+      "choices": [
+        {
+          "text": "Ileal typhoid perforation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simple viral gastroenteritis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic peptic ulcer relapse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uncomplicated amebic colitis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which daily oral prophylaxis protects people living with HIV in Ghana against Pneumocystis pneumonia, toxoplasmosis, and malaria?",
+      "rationale": "Cotrimoxazole Preventive Therapy (CPT) sharply cuts opportunistic morbidity and mortality across low-CD4 and WHO Stage 3/4 HIV patients.",
+      "choices": [
+        {
+          "text": "Isoniazid monotherapy daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cotrimoxazole prophylaxis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral fluconazole 200 mg daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monthly sulfadoxine-pyrimeth.",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "After falling on an outstretched hand, a patient has anatomical snuffbox tenderness despite a normal initial X-ray. Best action?",
+      "rationale": "Non-displaced scaphoid waist fractures often stay occult initially and risk avascular necrosis; apply a thumb spica splint and repeat imaging in 10-14 days.",
+      "choices": [
+        {
+          "text": "Reassure, resume sports fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elastic bandage, discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thumb spica, repeat X-ray",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wait six months before review",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-413": [
+    {
+      "text": "Which prescribing habit directly improves patient safety and reduces medication costs under WHO rational-prescribing indicators?",
+      "rationale": "Prescribing by International Nonproprietary Name (generic) lowers out-of-pocket/NHIS spend and reduces brand-confusion duplication errors.",
+      "choices": [
+        {
+          "text": "Use brand trade names always",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give broad antibiotics routinely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribe generic INN names",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Add IV injections for placebo",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary purpose of Ghana's Standard Treatment Guidelines (STG) and Essential Medicines List (EML)?",
+      "rationale": "STG/EML harmonize evidence-based, cost-effective diagnosis and prescribing aligned with local resistance trends and NHIS tariff coverage.",
+      "choices": [
+        {
+          "text": "Unregulated herbal drug dosing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Brand-only pharmacy marketing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Private hospital profit plans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Evidence-based standard care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dose-writing convention prevents catastrophic tenfold decimal errors on handwritten inpatient prescriptions?",
+      "rationale": "Always include a leading zero before decimals (0.5 mg) and avoid trailing zeros (5 mg, not 5.0 mg), plus spell out 'units' instead of 'U'.",
+      "choices": [
+        {
+          "text": "Write 0.5 mg and 5 mg",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Use U for insulin units",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Write QD for once daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Write .5 mg and 5.0 mg",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under which circumstance is a Physician Assistant legally permitted to disclose confidential patient records without consent?",
+      "rationale": "Disclosure exceptions cover valid court orders, statutory IDSR notifiable-disease reporting, or imminent serious danger to identifiable third parties.",
+      "choices": [
+        {
+          "text": "Curious neighbor verbal request",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Statutory public-health report",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Employer routine sick-note ask",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Local media crime story inquiry",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which antihypertensive class is strictly contraindicated throughout pregnancy due to fetal renal malformation and oligohydramnios?",
+      "rationale": "ACE inhibitors and ARBs are fetotoxic/teratogenic; Ghana STG favors methyldopa, labetalol, or extended-release nifedipine in pregnancy hypertension.",
+      "choices": [
+        {
+          "text": "Oral labetalol (safe option)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral methyldopa (first-line)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ACE inhibitors (fetotoxic)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral nifedipine (safe class)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Accepting cash sponsorships from a pharmaceutical rep in exchange for prescribing only their branded antibiotic represents:",
+      "rationale": "Commercial incentives linked to prescribing compromise independent clinical judgment and breach ethical conflict-of-interest standards.",
+      "choices": [
+        {
+          "text": "Valid informed consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Standard generic audit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Beneficent clinical care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conflict of interest bias",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 72-year-old patient's eGFR falls to 26 mL/min/1.73m2. Which prescribing adjustment is critical for patient safety?",
+      "rationale": "Metformin accumulates below eGFR 30 mL/min raising lactic acidosis risk; avoid metformin and adjust renally cleared doses like aminoglycosides.",
+      "choices": [
+        {
+          "text": "Avoid metformin (lactic risk)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Add daily high-dose ibuprofen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double metformin dose safely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give IM gentamicin full dose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Beyond obtaining a patient's signature, which core elements establish legally valid informed consent?",
+      "rationale": "True informed consent requires adequate disclosure of risks/benefits/alternatives, decision-making capacity, comprehension, and voluntary choice.",
+      "choices": [
+        {
+          "text": "Signature obtained while sedated",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disclosure, capacity, voluntary",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Family consent over alert adult",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verbal agreement under threat",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Health Professions Regulatory Bodies Act, 2013 (Act 857), which body licenses and regulates Physician Assistants?",
+      "rationale": "The Medical and Dental Council (MDC) regulates doctors, dentists, and Physician Assistants (separate from AHPC, FDA, and Pharmacy Council).",
+      "choices": [
+        {
+          "text": "Allied Health Council (AHPC)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food and Drugs Authority (FDA)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medical and Dental Council",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pharmacy Council of Ghana",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a safe pediatric oral amoxicillin dose be calculated for a febrile 11 kg toddler?",
+      "rationale": "Always calculate pediatric doses strictly from current measured weight in mg/kg/day without exceeding maximum adult ceiling doses.",
+      "choices": [
+        {
+          "text": "Parent estimate of pill size",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Age-only rounded spoonfuls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Half of standard adult tablet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weight-based mg/kg/day dose",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-414": [
+    {
+      "text": "Which observational study design follows exposed and unexposed groups forward in time to calculate incidence and Relative Risk?",
+      "rationale": "Cohort studies track disease-free participants longitudinally to measure new-case incidence, directly computing Relative Risk (RR), unlike cross-sectional surveys.",
+      "choices": [
+        {
+          "text": "Cross-section yields incidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both assign exposure randomly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cohort measures only prevalence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cohort yields incidence / RR",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which primary measure of association is directly estimated from a retrospective case-control study of a rare cancer?",
+      "rationale": "Case-control studies sample by disease status rather than total population at risk, so they compute Odds Ratio (OR) rather than true incidence.",
+      "choices": [
+        {
+          "text": "Odds Ratio (OR) estimate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Attributable Risk Percent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cumulative Incidence Rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Person-Year Hazard Density",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes a true confounding variable when designing a clinical research proposal?",
+      "rationale": "A confounder is independently associated with both exposure and outcome without lying on the causal pathway between them, distorting observed effects.",
+      "choices": [
+        {
+          "text": "Only occurs in case reports",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Linked to exposure & outcome",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sits midway on causal path",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Caused purely by entry typos",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What two biases are primarily prevented by double-blinding both clinicians and outcome assessors in a randomized trial?",
+      "rationale": "Blinding prevents differential care/expectations (performance bias) and biased outcome judgment (detection/ascertainment bias).",
+      "choices": [
+        {
+          "text": "Confounding at enrollment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Attrition loss-to-followup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Performance & detection bias",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Publication file-drawer bias",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When calculating sample size for a clinical trial, which change INCREASES the required number of participants?",
+      "rationale": "Demanding higher statistical power (e.g., 90% vs 80%) or a stricter significance cutoff (alpha 0.01 vs 0.05) requires enrolling more subjects.",
+      "choices": [
+        {
+          "text": "Larger expected effect size",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dropping subgroup variables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Smaller target confidence %",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Higher power or smaller alpha",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which attributes make up the FINER criteria for evaluating a proposed Level 400 clinical research question?",
+      "rationale": "FINER checks whether a study question is Feasible, Interesting, Novel, Ethical, and Relevant before committing proposal resources.",
+      "choices": [
+        {
+          "text": "Feasible, Interesting, Novel...",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Formal, Indexed, National...",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Final, Internal, Numeric...",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fast, Inexpensive, Neutral...",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the null hypothesis (H0) assert in a comparative hypertension clinic trial?",
+      "rationale": "H0 formally assumes no true difference or association exists between treatment arms in the target population until data refute it.",
+      "choices": [
+        {
+          "text": "Clear causal hazard increase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "No difference or association",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Large protective drug benefit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Significant p-value under .05",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which three ethical principles from the Belmont Report guide IRBs such as GHS-ERC when reviewing human-subject proposals?",
+      "rationale": "Respect for Persons (autonomy/consent), Beneficence (maximize benefit/minimize harm), and Justice (fair selection and burden sharing).",
+      "choices": [
+        {
+          "text": "Scope, Budget, Time, Talent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cost, Speed, Profit, Control",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Respect, Beneficence, Justice",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Privacy, Audit, Tariff, Fee",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What unique internal-validity advantage does random allocation confer in a randomized controlled trial (RCT)?",
+      "rationale": "Randomizing enrolled participants into intervention vs control arms balances both measured and unmeasured baseline confounders on average.",
+      "choices": [
+        {
+          "text": "Guarantees exact target sample",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces written ethics board",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates participant consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Balances known/unknown groups",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a proposal write an explicit 'operational definition' for variables such as controlled blood pressure?",
+      "rationale": "Defining exact instruments, units, and cutoffs ensures multiple field data collectors classify every participant identically and reproducibly.",
+      "choices": [
+        {
+          "text": "Exact measure, unit, cutoff",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Broad abstract concept word",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Final chapter recommendation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alphabetical glossary entry",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-415": [
+    {
+      "text": "In chronic severe hyponatremia (Na+ 114 mmol/L over >48 hours), why is correction capped at <=6-8 mmol/L per 24 hours?",
+      "rationale": "Raising serum sodium too rapidly shifts water abruptly out of adapted brain cells, risking irreversible osmotic demyelination syndrome.",
+      "choices": [
+        {
+          "text": "Osmotic demyelination risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatic encephalopathy flare",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe rebound hypoglycemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute pulmonary edema surge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which lab parameter monitors outpatient warfarin therapy for DVT, and which agent reverses major bleeding alongside PCC/FFP?",
+      "rationale": "Target INR is typically 2.0-3.0 for venous thromboembolism; IV Vitamin K restores hepatic clotting factor synthesis alongside rapid PCC/FFP reversal.",
+      "choices": [
+        {
+          "text": "aPTT 80 sec; reverse naloxone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "INR 2.0-3.0; reverse vit K",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bleeding time; give aspirin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Platelets; give oral folate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A chemotherapy patient develops fever 38.6 C with ANC 0.2 x 10^9/L (febrile neutropenia). Immediate management priority?",
+      "rationale": "Draw blood cultures without delay and start empiric IV antipseudomonal beta-lactam within 1 hour to prevent rapid septic shock death.",
+      "choices": [
+        {
+          "text": "Discharge on paracetamol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral amoxicillin at clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Empiric IV beta-lactam <1h",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wait 48h for culture growth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which synovial-fluid crystal appearance under polarized microscopy confirms acute gout over pseudogout?",
+      "rationale": "Monosodium urate (MSU) crystals in gout appear needle-shaped and negatively birefringent; calcium pyrophosphate (CPPD) crystals are rhomboid and positively birefringent.",
+      "choices": [
+        {
+          "text": "Normal joint fluid cell count",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rhomboid positive birefringent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pure uric acid >10 required",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Needle negatively birefringent",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An inpatient enters acute decompensated pulmonary edema with cold extremities. What is the key beta-blocker rule?",
+      "rationale": "Do not initiate or acutely up-titrate beta-blockers during acute low-output congestion; offload with diuretics/O2 first, continuing cautiously once euvolemic.",
+      "choices": [
+        {
+          "text": "Diuretics/O2 before beta-block",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stop oxygen to raise CO2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid 2 L saline challenge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High beta-blocker bolus stat",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Beyond resuscitation and urgent endoscopy, which drug pair is added immediately for suspected cirrhotic variceal bleeding?",
+      "rationale": "IV splanchnic vasoconstrictor (octreotide/terlipressin) lowers portal pressure while short-course IV ceftriaxone cuts SBP infection and mortality.",
+      "choices": [
+        {
+          "text": "Oral antacids + home rest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Octreotide + ceftriaxone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Aggressive 6-unit blood load",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aspirin 300 mg + heparin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A firm, painless enlarged left supraclavicular lymph node (Troisier's sign) on ward clerking raises strong suspicion for:",
+      "rationale": "Thoracic duct drainage empties GI and thoracic lymph into the left venous angle, making Virchow's node classic for occult gastric or abdominal malignancy.",
+      "choices": [
+        {
+          "text": "Submental anterior chin node",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bilateral epitrochlear nodes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Left supraclavicular (Virchow)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Right posterior auricular node",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which preventive order lowers hospital-acquired venous thromboembolism in an acutely immobile medical inpatient without bleeding?",
+      "rationale": "Pharmacologic prophylaxis with low-molecular-weight heparin (e.g., enoxaparin) cuts inpatient DVT and fatal PE sharply once bleeding risk is cleared.",
+      "choices": [
+        {
+          "text": "Oral vitamin K 10 mg nightly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose aspirin 600 mg TID",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict bed rest without meds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prophylactic LMWH (enoxaparin)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which inpatient precaution prevents contrast-associated lactic acidosis in a diabetic patient with impaired eGFR undergoing CT contrast?",
+      "rationale": "Hold metformin at the time of iodinated contrast and recheck renal function after ~48 hours before restarting safely.",
+      "choices": [
+        {
+          "text": "Hold metformin if renal risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stop insulin 48 hours prior",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double metformin pre-CT scan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give IV potassium bolus stat",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which structured discharge process catches omitted insulin or duplicate antihypertensives when patients leave the medical ward?",
+      "rationale": "Formal medication reconciliation compares pre-admission, inpatient, and discharge lists side-by-side before counseling the patient and family.",
+      "choices": [
+        {
+          "text": "Duplicate brand prescriptions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medication reconciliation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skip discharge drug review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Repeat full admission exam",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-416": [
+    {
+      "text": "During newborn resuscitation for apnea, what bag-mask ventilation rate and initial oxygen are used in a term infant?",
+      "rationale": "Deliver 40-60 gentle breaths/min in room air (21% O2) initially while checking chest rise and heart rate within 30 seconds.",
+      "choices": [
+        {
+          "text": "15/min with chest compress",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "40-60/min in room air (21%)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "100/min with 100% O2 always",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20/min via mouth-to-mouth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A lethargic newborn has capillary blood glucose of 1.8 mmol/L. Which urgent IV bolus treats neonatal hypoglycemia safely?",
+      "rationale": "Give 2 mL/kg of 10% dextrose (D10W) slowly IV followed by maintenance dextrose infusion; never push hypertonic 50% dextrose directly into neonates.",
+      "choices": [
+        {
+          "text": "10 mL/kg isotonic saline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5 mL/kg of 50% dextrose IV",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2 mL/kg of 10% dextrose IV",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "20 mL/kg plain water orally",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which evidence-based NICU/postnatal practice stabilizes low-birth-weight babies thermally while boosting breastfeeding and survival?",
+      "rationale": "Continuous skin-to-skin Kangaroo Mother Care (KMC) prevents hypothermia, steadies breathing, and lowers neonatal sepsis compared to intermittent care.",
+      "choices": [
+        {
+          "text": "Immediate infant formula use",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Separate nursery isolation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine cold-water sponging",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kangaroo Mother Care (KMC)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Using the Holliday-Segar 4-2-1 rule, calculate the hourly maintenance IV fluid rate for a 15 kg child.",
+      "rationale": "First 10 kg x 4 mL/hr (40 mL/hr) + next 5 kg x 2 mL/hr (10 mL/hr) = 50 mL/hr (1,250 mL/24 hr).",
+      "choices": [
+        {
+          "text": "50 mL/hour (4-2-1 rule)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "75 mL/hour (5-2-1 rule)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "30 mL/hour (flat rule)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100 mL/hour (fixed rate)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which routine childhood vaccine is contraindicated in severe symptomatic HIV immunosuppression (e.g., CD4 <15%)?",
+      "rationale": "Live attenuated BCG carries risk of disseminated mycobacterial disease in severely immunocompromised infants, unlike inactivated/toxoid vaccines.",
+      "choices": [
+        {
+          "text": "Toxoid tetanus shot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Live BCG vaccine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inactivated Hep B",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Subunit PCV-13 shot",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An 8-month-old has episodic screaming, drawing knees up, vomiting, and 'red currant jelly' stools with a sausage-shaped abdominal mass. Diagnosis?",
+      "rationale": "Telescoping of bowel (intussusception) threatens ischemia and perforation; stabilize with IV fluids/NG decompression and refer urgently for reduction/surgery.",
+      "choices": [
+        {
+          "text": "Viral gastroenter.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple colic gas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intussusception",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pyloric stenosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A newborn stays cyanotic (SpO2 72%) despite 10 minutes of 100% oxygen on a failed hyperoxia test. Most likely cause?",
+      "rationale": "Failure to raise PaO2/SpO2 on 100% oxygen strongly points to fixed right-to-left shunting from cyanotic congenital heart disease rather than lung disease.",
+      "choices": [
+        {
+          "text": "Primary lung hypoxia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild newborn jaundice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal birth acrocyan.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cyanotic heart shunt",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "First-line empiric IV antibiotic combination under WHO/Ghana STG for suspected early-onset neonatal sepsis (<72 hours):",
+      "rationale": "IV ampicillin (or benzylpenicillin) paired with IV gentamicin reliably covers Group B Streptococcus, Listeria, and Gram-negative enteric pathogens.",
+      "choices": [
+        {
+          "text": "IV ampicillin + gentamicin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral amoxicillin syrup solo",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral chloramphenicol drops",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IV vancomycin + meropenem",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core management plan is evidence-based for uncomplicated viral acute bronchiolitis in a 6-month-old infant?",
+      "rationale": "Supportive care—gentle nasal suction, hydration/small feeds, and oxygen if SpO2 <90-92%—is mainstay; routine steroids, antibiotics, and bronchodilators fail.",
+      "choices": [
+        {
+          "text": "Daily nebulized adrenaline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supportive O2 & hydration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Routine oral prednisolone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Empiric IV ceftriaxone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which finding on a toddler developmental check is an urgent red flag demanding specialist referral?",
+      "rationale": "Loss or regression of previously acquired motor, speech, or social skills always signals potential underlying neurologic or metabolic disease.",
+      "choices": [
+        {
+          "text": "Crawling backward briefly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sleeping 12 hours nightly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skill regression / loss",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Preferring solid porridge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-417": [
+    {
+      "text": "A patient scheduled for elective hernia repair has well-controlled essential hypertension on amlodipine alone. Which ASA class fits?",
+      "rationale": "ASA II denotes mild systemic disease without substantive functional limitation (e.g., controlled HTN, mild asthma, well-controlled DM).",
+      "choices": [
+        {
+          "text": "ASA IV (constant life risk)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ASA III (severe functional)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ASA II (mild systemic disease)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "ASA I (completely healthy)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the surgical '5 Ws' post-op fever mnemonic, which cause peaks earliest on Post-Operative Days 1 to 2?",
+      "rationale": "Wind (atelectasis) typically accounts for very early post-op low-grade fever, followed by Water (UTI, days 3-5), Wound (SSI, days 4-7), and Walking (DVT/PE).",
+      "choices": [
+        {
+          "text": "Wound (abscess, days 1-2)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Walking (PE/DVT, day 1)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water (urinary, days 1-2)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wind (atelectasis, days 1-2)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When must single-dose IV prophylactic antibiotic be administered to minimize Surgical Site Infection (SSI) effectively?",
+      "rationale": "Administering prophylaxis within 60 minutes prior to skin incision ensures bactericidal tissue levels exactly when the surgical barrier opens.",
+      "choices": [
+        {
+          "text": "Within 60 min pre-incision",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "24 hours after skin closure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Three days before admission",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only after wound turns red",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which classic adult inguinal hernia repair reinforces the posterior inguinal wall tension-free using synthetic polypropylene mesh?",
+      "rationale": "The Lichtenstein open mesh repair avoids high suture-line tension and achieves lower recurrence rates than traditional tissue-only techniques.",
+      "choices": [
+        {
+          "text": "Billroth II gastrectomy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lichtenstein mesh repair",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hartmann end colostomy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Open Whipple resection",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which auscultation finding supports mechanical small-bowel obstruction over post-operative paralytic ileus?",
+      "rationale": "High-pitched tinkling/borborygmi coinciding with colicky pain reflect hyperactive peristalsis fighting a physical block, unlike silent ileus.",
+      "choices": [
+        {
+          "text": "Absent silent abdomen early",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pain eased by spicy meals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-pitched tinkling sounds",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normal colonic haustra seen",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient presents with Charcot's triad (fever with rigors, RUQ pain, and jaundice). Which surgical emergency is suspected?",
+      "rationale": "Obstructed, infected bile ducts produce acute ascending cholangitis requiring urgent IV antibiotics and biliary decompression (Reynolds' pentad adds shock/confusion).",
+      "choices": [
+        {
+          "text": "Chronic hepatic cirrhosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple acute biliary colic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uncomplicated pancreatitis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute ascending cholangitis",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient presents with sudden '6 Ps' acute limb ischemia (pain, pallor, pulseless, paresthesia, paralysis, cold). Immediate plan?",
+      "rationale": "Acute arterial occlusion threatens irreversible muscle loss within 6 hours; start immediate IV unfractionated heparin and call vascular surgery urgently.",
+      "choices": [
+        {
+          "text": "IV heparin + urgent surgery",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral aspirin and outpatient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elastic compression stocking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Warm water soak for 2 days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On Day 6 after colon resection, fever, tachycardia, abdominal guarding, and enteric fluid appear in the drain. First step?",
+      "rationale": "Suspect an anastomotic leak; keep NPO, resuscitate with IV fluids/broad antibiotics, and alert the senior surgeon immediately for imaging or re-laparotomy.",
+      "choices": [
+        {
+          "text": "Give solid meal and laxative",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urgent leak assessment / NPO",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Remove skin staples early",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reassure as normal mild gas",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which anatomical site defines the 'triangle of safety' for inserting an adult chest tube (tube thoracostomy)?",
+      "rationale": "Entering at the 5th ICS anterior/mid-axillary line between pectoralis major and latissimus dorsi avoids long thoracic nerve, breast tissue, and diaphragm.",
+      "choices": [
+        {
+          "text": "Anterior sternum mid-plane",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "7th ICS paraspinal border",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5th ICS triangle of safety",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "2nd ICS midclavicular line",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which operating-theatre safety step prevents flash fires when combining alcohol-based skin prep with monopolar diathermy?",
+      "rationale": "Pooling alcohol ignites instantly on spark; let prep evaporate and dry completely with no wet drapes before activating electrosurgery.",
+      "choices": [
+        {
+          "text": "Activate sparks on wet skin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Place ground pad on metal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tape pad loosely over hair",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Let alcohol prep dry fully",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-418": [
+    {
+      "text": "On a WHO partograph, cervical dilation crossing to the RIGHT of the Alert Line during active labour indicates:",
+      "rationale": "Progress slower than 1 cm/hr signals potential dystocia; reassess contractions, presentation, and maternal-fetal status, and prepare transfer/escalation.",
+      "choices": [
+        {
+          "text": "Baseline latent phase mark",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal descent target zone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete 10 cm exit point",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alert line (reassess/refer)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines the normal baseline fetal heart rate range on intermittent auscultation or CTG in term labour?",
+      "rationale": "Normal baseline sits at 110-160 bpm; sustained bradycardia (<110) or tachycardia (>160) warrants urgent fetal-distress and maternal-fever evaluation.",
+      "choices": [
+        {
+          "text": "110 to 160 beats/min",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "90 to 120 beats/min",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "130 to 180 beats/min",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "80 to 140 beats/min",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four sequential abdominal palpation steps determine fetal lie, presentation, back side, and engagement during ANC?",
+      "rationale": "Leopold's four maneuvers systematically identify fundal contents, fetal back position, presenting part mobility, and descent into the pelvis.",
+      "choices": [
+        {
+          "text": "Woods corkscrew method",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leopold's four maneuvers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ritgen perineal hold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "McRoberts hip maneuver",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A labouring mother ruptures membranes and a pulsating umbilical cord prolapses with a live fetus. Immediate bedside action?",
+      "rationale": "Keep a sterile gloved hand vaginally pushing the presenting part off the cord continuously, place knee-chest/left-lateral, and transfer for emergency caesarean.",
+      "choices": [
+        {
+          "text": "Increase oxytocin drip fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Await spontaneous delivery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elevate part, emergency CS",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Push cord firmly up cervix",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On Day 4 postpartum, a mother has fever 38.9 C, foul-smelling lochia, and a soft tender subinvoluted uterus. Diagnosis?",
+      "rationale": "Postpartum endometritis/puerperal sepsis requires immediate broad IV antibiotics (ampicillin + gentamicin + metronidazole) and ultrasound check for retained tissue.",
+      "choices": [
+        {
+          "text": "Mild urinary stress leak",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transient breast engorge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal postpartum lochia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Endometritis / sepsis tx",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A pre-induction Bishop score of 3 indicates which clinical necessity before starting an oxytocin infusion?",
+      "rationale": "A score below 6 reflects an unripe, unfavorable cervix; ripen first with prostaglandins (e.g., misoprostol) or a mechanical Foley balloon to cut CS risk.",
+      "choices": [
+        {
+          "text": "Cervical ripening needed",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proceed straight to CS",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rupture membranes fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate forceps arrest",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An RhD-negative, unsensitized mother delivers an RhD-positive infant. What prophylaxis prevents hemolytic disease in future babies?",
+      "rationale": "Administer anti-D immunoglobulin within 72 hours postpartum (and after any sensitizing bleeding/miscarriage) to clear fetal Rh+ RBCs before sensitization.",
+      "choices": [
+        {
+          "text": "IM oxytocin 20 units stat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anti-D IgG within 72 hours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Urgent maternal transfusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral ferrous sulfate daily",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which causes account most commonly for SECONDARY postpartum hemorrhage occurring 24 hours to 6 weeks after delivery?",
+      "rationale": "Late bleeding stems primarily from retained placental fragments preventing involution and/or postpartum endometritis infection, unlike acute primary atony.",
+      "choices": [
+        {
+          "text": "Acute cervical tear alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "First-stage obstruction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Retained tissue / infection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate uterine atony",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Upon discovering an acute postpartum uterine inversion protruding into the vagina, what is the immediate priority alongside resuscitation?",
+      "rationale": "Replace the fundus manually (Johnson maneuver) immediately before cervical ring constriction sets in, pausing oxytocin briefly until reverted.",
+      "choices": [
+        {
+          "text": "High-dose oxytocin bolus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Firm pulling on the cord",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pack vagina and discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prompt manual replacement",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under WHO MEC criteria, which condition is an absolute contraindication (Category 4) to combined estrogen-progestin pills?",
+      "rationale": "Migraine with focal aura carries sharply elevated ischemic stroke risk on exogenous estrogen; offer progestin-only or non-hormonal options instead.",
+      "choices": [
+        {
+          "text": "Migraine with focal aura",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prior normal term birth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uncomplicated eczema rash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild iron-deficiency Hb",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-419": [
+    {
+      "text": "Under Ghana's Mental Health Act, 2012 (Act 846), involuntary psychiatric admission requires confirmed severe mental disorder plus:",
+      "rationale": "Involuntary care is strictly limited to least-restrictive statutory safeguards when serious danger to self/others or severe self-neglect exists.",
+      "choices": [
+        {
+          "text": "Risk of harm + Act 846",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Family dislike of behavior",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unpaid hospital ward bill",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild transient sadness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On a Mental Status Exam, how does a hallucination differ from an illusion or fixed delusion?",
+      "rationale": "Hallucinations are sensory perceptions occurring in the complete absence of any real external stimulus; illusions misinterpret real objects.",
+      "choices": [
+        {
+          "text": "Misread real dark shadow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perception, no stimulus",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Slow flight of speech",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fixed false belief held",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bedside feature most reliably separates acute delirium (a medical emergency) from chronic dementia?",
+      "rationale": "Delirium erupts abruptly over hours to days with fluctuating consciousness and impaired attention, demanding urgent search for infection or metabolic cause.",
+      "choices": [
+        {
+          "text": "Clear intact alertness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slow 5-year memory drop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute fluctuating onset",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stable benign baseline",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Two days after starting IM haloperidol, a patient develops upward fixed eye gaze (oculogyric crisis) and stiff neck spasm. Give:",
+      "rationale": "Acute extrapyramidal dystonia responds dramatically within minutes to parenteral anticholinergics (biperiden, benztropine, or diphenhydramine).",
+      "choices": [
+        {
+          "text": "Administer IV naloxone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double haloperidol IM dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Start oral fluoxetine tab",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IM biperiden / benztropine",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A patient on antipsychotics develops high fever, lead-pipe rigidity, fluctuating BP, confusion, and markedly raised CK. Emergency?",
+      "rationale": "Neuroleptic Malignant Syndrome (NMS) is life-threatening; stop the antipsychotic immediately and provide aggressive cooling, hydration, and ICU support.",
+      "choices": [
+        {
+          "text": "Neuroleptic malignant synd.",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simple viral throat fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute lithium mild nausea",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild anxiety panic episode",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What minimum continuous symptom duration is required to diagnose a Major Depressive Episode under DSM-5/ICD-11 criteria?",
+      "rationale": "At least five depressive symptoms including depressed mood or anhedonia must persist nearly every day for at least 2 consecutive weeks.",
+      "choices": [
+        {
+          "text": "At least 3 full days total",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At least 2 weeks duration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "At least 24 hours duration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At least 6 months duration",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does asking a severely depressed patient directly about suicidal thoughts, plan, and lethal means affect clinical safety?",
+      "rationale": "Direct empathic inquiry never plants suicidal intent; instead, it builds rapport and detects acute risk requiring urgent safety planning or protection.",
+      "choices": [
+        {
+          "text": "Illegal under Ghana Act 846",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Worsens active hallucinations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assesses true risk safely",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Plants dangerous ideas fast",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which first-line pharmacologic pair treats acute alcohol withdrawal delirium tremens peaking 48-96 hours after stopping alcohol?",
+      "rationale": "Symptom-triggered benzodiazepines curb autonomic surges and withdrawal seizures; pair with IV thiamine before glucose to prevent Wernicke encephalopathy.",
+      "choices": [
+        {
+          "text": "Glucose IV push alone stat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Haloperidol monotherapy IM",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral disulfiram loading tab",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Benzodiazepines + thiamine",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which everyday exposure reliably precipitates toxic serum lithium levels in bipolar patients on maintenance therapy?",
+      "rationale": "Lithium clears renally like sodium; NSAIDs, thiazide diuretics, ACE inhibitors, and dehydration impair excretion and provoke coarse tremor/ataxia/coma.",
+      "choices": [
+        {
+          "text": "NSAIDs and dehydration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High oral water intake",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low-fat vegetable diet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Moderate daily walking",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Rapidly shifting speech jumping across understandable rhyming or semantic links in an excited manic patient is called:",
+      "rationale": "Flight of ideas retains loose topical/pun connections during mania, unlike completely disconnected derailment/word salad in schizophrenia.",
+      "choices": [
+        {
+          "text": "Echolalia word repeating",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flight of ideas (mania)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Poverty of speech output",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Word salad gibberish mix",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "PA-421": [
+    {
+      "text": "Why should clinicians avoid diagnosing cardiomegaly solely from a supine AP portable chest radiograph?",
+      "rationale": "X-ray beam divergence in AP projection artificially magnifies anterior cardiac silhouette size; confirm cardiothoracic ratio >0.5 on an upright PA film.",
+      "choices": [
+        {
+          "text": "Hides pleural effusions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes rib fractures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Magnifies heart shadow",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shrinks lung field size",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How many posterior ribs visible above the right hemidiaphragm indicate adequate deep inspiration on an adult chest X-ray?",
+      "rationale": "A properly inspired film displays 9-10 posterior ribs (or 5-7 anterior ribs); poor inspiration crowds vessels and mimics bibasal pneumonia.",
+      "choices": [
+        {
+          "text": "4 to 5 posterior ribs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2 to 3 posterior ribs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "14 to 16 posterior ribs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "9 to 10 posterior ribs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What primary acute pathology does a bedside trauma FAST ultrasound scan check across four views?",
+      "rationale": "FAST inspects Morison's pouch, splenorenal recess, pelvis, and pericardium rapidly for free intraperitoneal blood or pericardial tamponade.",
+      "choices": [
+        {
+          "text": "Free fluid / tamponade",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Brain ischemic infarct",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bone mineral density",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Liver cirrhosis grade",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A well patient shows Hb 11.4 g/dL, MCV 66 fL, high RBC count (5.8 million/uL), and normal ferritin (Mentzer index <13). Likely?",
+      "rationale": "Elevated RBC count with very low MCV and normal iron stores (MCV/RBC <13) favors thalassemia trait over iron-deficiency anemia (>13).",
+      "choices": [
+        {
+          "text": "Severe iron deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thalassemia trait likely",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin B12 deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hemolytic sickle crisis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An adult's LFTs show ALT 920 U/L, AST 780 U/L, and mildly raised ALP 135 U/L. Which injury pattern does this represent?",
+      "rationale": "Disproportionate transaminase elevation (>5x upper limit) defines hepatocellular injury (viral hepatitis, paracetamol/herbal toxicity, ischemia).",
+      "choices": [
+        {
+          "text": "Cholestatic obstruction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic renal failure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatocellular injury",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acute bone metastasis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which kidney pattern is supported by a markedly elevated serum Urea:Creatinine (BUN:Cr) ratio above 20:1?",
+      "rationale": "Enhanced tubular urea reabsorption during low renal perfusion points toward prerenal dehydration/heart failure (or upper GI blood meal) over ATN.",
+      "choices": [
+        {
+          "text": "Normal hydrated baseline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic post-renal stone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intrinsic tubular necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prerenal azotemia / bleed",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Interpret this ABG from a tachypneic anxious patient: pH 7.50, PaCO2 26 mmHg, HCO3- 21 mEq/L.",
+      "rationale": "Alkalemia (pH >7.45) driven by low PaCO2 (<35 mmHg) with near-normal HCO3- represents uncompensated acute respiratory alkalosis.",
+      "choices": [
+        {
+          "text": "Acute respiratory alkalosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acute respiratory acidosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary metabolic alkalosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic metabolic acidosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An elderly constipated adult's supine abdominal X-ray shows a massive 'coffee-bean' gas loop rising toward the RUQ. Diagnosis?",
+      "rationale": "Twisting of the redundant sigmoid colon on its mesentery creates a closed-loop 'coffee-bean' appearance classic for sigmoid volvulus.",
+      "choices": [
+        {
+          "text": "Paralytic small ileus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sigmoid volvulus twist",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acute gastric distension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple renal calculi gas",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When assessing chest X-ray technical rotation (RIPE), what landmark confirms the patient stood centered?",
+      "rationale": "The medial clavicular heads should sit equidistant from the central thoracic spinous process on a non-rotated film.",
+      "choices": [
+        {
+          "text": "Diaphragm flat horizontally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharp bilateral angle tips",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clavicles equidistant",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Scapulae across lung zones",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An isolated prolonged PT/INR with a completely normal aPTT points toward abnormality in which coagulation pathway?",
+      "rationale": "PT tracks the extrinsic pathway (Factor VII), classically prolonged early in warfarin therapy, mild vitamin K deficiency, or early liver disease.",
+      "choices": [
+        {
+          "text": "Von Willebrand deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Platelet plug dysfunction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intrinsic (hemophilia A)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Extrinsic (warfarin / VII)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
