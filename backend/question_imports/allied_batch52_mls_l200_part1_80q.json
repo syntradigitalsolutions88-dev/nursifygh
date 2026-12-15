@@ -1,0 +1,2098 @@
+{
+  "MLS-211": [
+    {
+      "text": "Calculate the Mean Corpuscular Volume (MCV) for a patient with Hematocrit (PCV) 0.36 L/L and RBC count 4.5 x 10^12/L.",
+      "rationale": "MCV (fL) = (Hct [L/L] / RBC [x10^12/L]) x 1000 = (0.36 / 4.5) x 1000 = 80.0 fL (normocytic).",
+      "choices": [
+        {
+          "text": "80.0 fL",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "30.0 fL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "26.7 fL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "125.0 fL",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which red-cell index combination characterizes classic iron-deficiency anemia on an automated CBC?",
+      "rationale": "Impaired hemoglobin synthesis produces small, pale red cells: low MCV (<80 fL), low MCH (<27 pg), low MCHC (<32 g/dL), and elevated RDW.",
+      "choices": [
+        {
+          "text": "High MCV, high MCH, normal RDW",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low MCV, low MCH, high RDW",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Normal MCV, high MCHC, low RDW",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High MCV, low MCH, low RDW",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On a Wright-Giemsa peripheral blood film, hypersegmented neutrophils (>=6 nuclear lobes) alongside macro-ovalocytes point toward:",
+      "rationale": "Impaired DNA synthesis in vitamin B12 or folate deficiency delays nuclear maturation relative to cytoplasm, producing megaloblastic macro-ovalocytes and hypersegmented neutrophils.",
+      "choices": [
+        {
+          "text": "Hereditary spherocytosis trait",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute iron-deficiency anemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Megaloblastic B12/folate anemia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acute blood loss hemorrhage",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which red-cell inclusion consists of precipitated denatured hemoglobin clumps seen on supravital crystal violet stain in G6PD deficiency?",
+      "rationale": "Oxidative stress denatures hemoglobin into membrane-bound Heinz bodies, which splenic macrophages pit out to form 'bite cells'.",
+      "choices": [
+        {
+          "text": "Howell-Jolly bodies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Basophilic stippling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cabot ring loops",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Heinz bodies",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a corrected reticulocyte count (or Reticulocyte Production Index) distinguish marrow hypo-proliferation from hemolytic anemia?",
+      "rationale": "An intact bone marrow responds to peripheral hemolysis or acute bleeding with brisk reticulocytosis, whereas aplastic or infiltrative marrow failure yields inappropriately low reticulocytes.",
+      "choices": [
+        {
+          "text": "High in hemolysis; low in aplasia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low in hemolysis; high in aplasia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elevated only in iron deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero in both hemolytic and aplasia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which peripheral smear red-cell morphology (schistocytes / helmet cells) indicates mechanical intravascular red-cell fragmentation?",
+      "rationale": "Fibrin strands in DIC, TTP/HUS, or prosthetic heart valves shear passing erythrocytes into fragmented schistocytes.",
+      "choices": [
+        {
+          "text": "Pencil poikilocytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Schistocytes (fragmented RBCs)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rouleaux coin stacks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Target cells (codocytes)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must automated WBC counts be corrected when numerous nucleated red blood cells (nRBCs) appear on the blood film?",
+      "rationale": "Impedance and optical WBC channels count nRBC nuclei alongside leukocytes, falsely inflating total WBC unless corrected via formula: WBC x 100 / (100 + nRBCs).",
+      "choices": [
+        {
+          "text": "nRBCs lower hemoglobin reading",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "nRBCs lyse all mature neutrophils",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "nRBCs falsely inflate WBC count",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "nRBCs block platelet impedance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pre-analytical EDTA artifact causes pseudothrombocytopenia on an automated analyzer despite normal bleeding risk?",
+      "rationale": "EDTA-dependent antibodies clump platelets in vitro; inspecting the feathered edge for platelet aggregates and redrawing into sodium citrate resolves the false low count.",
+      "choices": [
+        {
+          "text": "Excessive heparin dilution error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cold agglutinin red-cell lysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High serum bilirubin turbidity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "EDTA platelet clumping on film",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a marked 'left shift' with toxic granulation and Dohle bodies on a manual differential indicate?",
+      "rationale": "Accelerated bone-marrow release of band neutrophils and metamyelocytes reflects acute severe bacterial infection or systemic inflammation.",
+      "choices": [
+        {
+          "text": "Acute bacterial infection / sepsis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stable allergic rhinitis flare",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pure iron-deficiency anemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic vitamin B12 deficiency",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which stain demonstrates residual ribosomal RNA networks in reticulocytes during bone-marrow erythropoietic assessment?",
+      "rationale": "Supravital staining of unfixed blood with New Methylene Blue or Brilliant Cresyl Blue precipitates reticular RNA filaments.",
+      "choices": [
+        {
+          "text": "Perls' Prussian blue iron",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "New Methylene Blue supravital",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Periodic Acid-Schiff (PAS)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ziehl-Neelsen carbol fuchsin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-212": [
+    {
+      "text": "Why must grey-top sodium fluoride/potassium oxalate tubes be used when plasma glucose testing is delayed beyond 30 minutes?",
+      "rationale": "Without fluoride inhibiting enolase in glycolysis, red and white blood cells consume glucose at roughly 5–7% per hour at room temperature.",
+      "choices": [
+        {
+          "text": "Fluoride stabilizes serum potassium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fluoride inhibits RBC glycolysis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fluoride activates hexokinase fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oxalate prevents lipid turbidity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Jaffe colorimetric creatinine reaction, which endogenous interferent produces a positive bias in diabetic ketoacidosis?",
+      "rationale": "Acetoacetate and other non-creatinine chromogens react with alkaline picrate to falsely elevate Jaffe creatinine measurements.",
+      "choices": [
+        {
+          "text": "Unconjugated bilirubin (high)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal plasma sodium ions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acetoacetate ketones (positive)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low serum albumin (negative)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which enzymatic glucose method uses glucose oxidase and peroxidase (GOD-POD) to generate a colored quinoneimine dye?",
+      "rationale": "Glucose oxidase oxidizes beta-D-glucose to gluconic acid and H2O2; peroxidase couples H2O2 with 4-aminophenazone and phenol to yield measurable color.",
+      "choices": [
+        {
+          "text": "Biuret copper peptide complex",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urease-glutamate dehydrogenase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bromocresol green dye binding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glucose oxidase-peroxidase",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Calculate the anion gap for a patient with Na+ 140 mmol/L, K+ 4.0 mmol/L, Cl- 102 mmol/L, and HCO3- 14 mmol/L (without K+).",
+      "rationale": "Anion Gap = Na+ - (Cl- + HCO3-) = 140 - (102 + 14) = 140 - 116 = 24 mmol/L (elevated high-anion-gap metabolic acidosis).",
+      "choices": [
+        {
+          "text": "24 mmol/L (elevated AG)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "10 mmol/L (low AG)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "28 mmol/L (with K+ formula)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "12 mmol/L (normal AG)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which calculated serum osmolality formula estimates plasma tonicity from Na+, glucose, and urea in SI units (mmol/L)?",
+      "rationale": "Calculated Osmolality = 2[Na+] + [Glucose] + [Urea] (all in mmol/L); a measured-minus-calculated gap >10 mOsm/kg suggests toxic alcohols.",
+      "choices": [
+        {
+          "text": "[Glucose] x 18 + [Urea]",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2[Na+] + [Glucose] + [Urea]",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "2[Cl-] + [HCO3-] + [Alb]",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "[Na+] + [K+] - [Cl-]",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is serum creatinine a more reliable index of glomerular filtration rate (GFR) than serum urea (BUN)?",
+      "rationale": "Unlike urea—which rises with high protein intake, GI bleeding, or dehydration—creatinine derives steadily from muscle mass and is minimally reabsorbed.",
+      "choices": [
+        {
+          "text": "Cleared purely by hepatic bile flow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unaffected by severe muscle wasting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Steady muscle output, no reabsorption",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Secreted 100% by distal tubules",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What volume of 20.0 mmol/L glucose standard and saline diluent prepares 10.0 mL of a 5.0 mmol/L working calibrator?",
+      "rationale": "C1V1 = C2V2 -> V1 = (5.0 x 10.0) / 20.0 = 2.5 mL stock standard plus 7.5 mL saline diluent.",
+      "choices": [
+        {
+          "text": "7.5 mL standard + 2.5 mL saline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5.0 mL standard + 5.0 mL saline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.0 mL standard + 8.0 mL saline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.5 mL standard + 7.5 mL saline",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which electrolyte abnormality is most characteristic of severe primary adrenal insufficiency (Addison's disease)?",
+      "rationale": "Aldosterone deficiency impairs distal renal sodium retention and potassium/hydrogen excretion, causing hyponatremia with hyperkalemia.",
+      "choices": [
+        {
+          "text": "Hyponatremia & hyperkalemia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hypernatremia & hypokalemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hyponatremia & alkalosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypercalcemia & hypokalemia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does marked lipemia (triglycerides >1,000 mg/dL) cause 'pseudohyponatremia' on indirect ion-selective electrodes (ISE)?",
+      "rationale": "Lipid droplets displace aqueous plasma volume; pre-diluting whole plasma in indirect ISE underestimates water-phase sodium concentration.",
+      "choices": [
+        {
+          "text": "Excessive renal sodium excretion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Volume displacement in indirect ISE",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chelation of Na+ by triglycerides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Direct binding of sodium to chylos",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dye-binding reagent is standard on automated chemistry analyzers to quantify serum albumin specifically?",
+      "rationale": "Bromocresol green (BCG) or bromocresol purple (BCP) binds albumin specifically at acidic pH to shift absorbance proportionally.",
+      "choices": [
+        {
+          "text": "o-Cresolphthalein dye",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Jaffe alkaline picrate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bromocresol green (BCG)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Erhlich diazo reagent",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-213": [
+    {
+      "text": "What distinct diagnostic roles do thick and thin Giemsa blood films serve in malaria microscopy?",
+      "rationale": "The lysed thick film concentrates parasites ~20–30x for high-sensitivity detection, while the fixed thin film preserves RBC morphology for species identification and % parasitemia.",
+      "choices": [
+        {
+          "text": "Both require methanol fixation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thin lyses red cells completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thick detects; thin species/count",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Thick species; thin screens fast",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Plasmodium falciparum microscopic features on a thin Giemsa film distinguish it from P. vivax or P. malariae?",
+      "rationale": "Delicate small ring trophozoites with double chromatin dots, multiple rings per normal-sized RBC (accole forms), and banana/crescent-shaped gametocytes.",
+      "choices": [
+        {
+          "text": "Daisy-head 8-merozoite schizonts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enlarged RBCs with Schuffner dots",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Band-form trophozoites in small RBC",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delicate rings & crescent gametocytes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which urine collection timing and technique maximizes recovery of terminal-spined Schistosoma haematobium eggs?",
+      "rationale": "Collect mid-day terminal urine (between 10:00 AM and 2:00 PM after brief exercise) and examine centrifuged sediment or polycarbonate membrane filtrate.",
+      "choices": [
+        {
+          "text": "Mid-day terminal urine sediment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "24-hour acidified urine collection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Suprapubic catheter tip swab",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "First-morning fasting midstream",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary diagnostic advantage of the Formalin-Ether (or Ethyl Acetate) Concentration Technique on stool specimens?",
+      "rationale": "Formalin fixes protozoan cysts and helminth eggs while ethyl acetate dissolves fats and debris, sedimenting low-density ova cleanly for microscopy.",
+      "choices": [
+        {
+          "text": "Preserves motile trophozoite forms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Concentrates low-burden cysts/ova",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cultures enteric Salmonella rods",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stains acid-fast Cryptosporidium",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which modified stain identifies acid-fast oocysts of Cryptosporidium parvum and Cyclospora in watery HIV-related diarrhea?",
+      "rationale": "Modified Ziehl-Neelsen (Kinyoun) acid-fast staining turns Cryptosporidium oocysts (4–6 um) bright pink-red against a blue or green background.",
+      "choices": [
+        {
+          "text": "India ink negative capsule dye",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lugol's iodine wet preparation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Modified Ziehl-Neelsen acid-fast",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wright-Giemsa blood film stain",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 10–20% Potassium Hydroxide (KOH) prepare skin scrapings or nail clippings for dermatophyte microscopy?",
+      "rationale": "KOH dissolves host keratin epithelial cells without digesting chitinous fungal walls, revealing branching septate hyphae and arthroconidia.",
+      "choices": [
+        {
+          "text": "Inhibits bacterial spore growth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stains yeast capsules bright red",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fixes viral inclusions on glass",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Digests keratin to reveal hyphae",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which rapid phenotypic test presumptively identifies Candida albicans within 2–3 hours of incubation in human serum at 37 C?",
+      "rationale": "Candida albicans (and C. dubliniensis) sprouts true germ tubes lacking a constriction at the mother-cell junction after 2–3 hours at 37 C.",
+      "choices": [
+        {
+          "text": "Germ tube test in serum at 37 C",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Catalase slide bubble reaction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urease slant at 25 C for 5 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Optochin disk susceptibility",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which India ink or cryptococcal antigen (CrAg) finding on CSF confirms Cryptococcus neoformans meningitis?",
+      "rationale": "Encapsulated budding yeasts (5–10 um) surrounded by a wide clear unstained polysaccharide halo against dark India ink background.",
+      "choices": [
+        {
+          "text": "Intracellular Gram-negative diplo",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Budding yeast with clear halo",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Motile flagellated trophozoites",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Branching septate 45-deg hyphae",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must freshly passed liquid diarrheic stool be examined within 30 minutes via saline wet mount?",
+      "rationale": "Fragile Entamoeba histolytica and Giardia lamblia trophozoites lose motility and disintegrate rapidly outside the body before encysting.",
+      "choices": [
+        {
+          "text": "Iodine evaporates within minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fecal bacteria digest plastic cups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trophozoites lose motility & lyse",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Helminth eggs hatch into larvae",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which selective mycological medium with low pH (~5.6) and chloramphenicol/cycloheximide isolates dermatophytes from contaminated skin?",
+      "rationale": "Sabouraud Dextrose Agar (SDA) supplemented with antibiotics suppresses bacterial and saprophytic mold overgrowth.",
+      "choices": [
+        {
+          "text": "MacConkey lactose bile agar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mannitol Salt 7.5% NaCl agar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thiosulfate Citrate Bile Sucrose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sabouraud Dextrose Agar (SDA)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-214": [
+    {
+      "text": "What core enzymatic roles do DNA helicase, primase, DNA polymerase III, and DNA ligase perform at the replication fork?",
+      "rationale": "Helicase unwinds dsDNA, primase lays short RNA primers, DNA Pol III synthesizes new strands 5'->3', and DNA ligase seals Okazaki phosphodiester nicks.",
+      "choices": [
+        {
+          "text": "Cleave introns and add poly-A",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Extend 3'->5', methylate, splice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Translate mRNA into polypeptides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unwind, prime, extend 5'->3', seal",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is lagging-strand DNA synthesis discontinuous via Okazaki fragments during chromosomal replication?",
+      "rationale": "DNA polymerases only add nucleotides to a free 3'-OH group (5'->3' direction), forcing antiparallel lagging-strand synthesis away from the moving fork.",
+      "choices": [
+        {
+          "text": "Polymerase extends strictly 5'->3'",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Helicase moves 3'->5' on both",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leading strand lacks RNA primers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ligase cannot join leading bases",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does negative feedback regulation operate in the bacterial lac operon when glucose is absent and lactose is present?",
+      "rationale": "Allolactose inactivates the LacI repressor while high cAMP-CAP activates RNA polymerase binding, maximizing beta-galactosidase transcription.",
+      "choices": [
+        {
+          "text": "Glucose activates LacI repressor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allolactose frees operator; cAMP high",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tryptophan binds attenuator loop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High ATP blocks RNA polymerase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which blotting technique transfers size-separated DNA fragments onto a nylon membrane for labeled probe hybridization?",
+      "rationale": "Southern blotting detects specific DNA sequences, Northern blotting detects RNA, and Western blotting detects proteins via antibodies.",
+      "choices": [
+        {
+          "text": "Western blot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Northern blot",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Southern blot",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eastern blot",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is thermostable Taq DNA polymerase (from Thermus aquaticus) indispensable for automated PCR thermal cycling?",
+      "rationale": "Taq polymerase survives repeated 94–95 C DNA denaturation cycles without denaturing, eliminating manual enzyme re-addition every cycle.",
+      "choices": [
+        {
+          "text": "Possesses 3'->5' proofreading exonuc.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Digests methylated host templates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transcribes RNA directly from DNA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withstands 95 C denaturation steps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What happens during the three sequential temperature steps of a standard PCR cycle?",
+      "rationale": "Denaturation (~95 C) separates dsDNA strands, Annealing (~55–65 C) binds forward/reverse primers, and Extension (~72 C) elongates complementary DNA.",
+      "choices": [
+        {
+          "text": "Denature 95 C, Anneal ~60 C, Extend 72 C",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Anneal 95 C, Extend 60 C, Denature 72 C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ligate 37 C, Digest 65 C, Elute 95 C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Extend 95 C, Denature 60 C, Anneal 72 C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does reverse-transcription PCR (RT-PCR) detect RNA viruses such as HIV, HCV, or SARS-CoV-2?",
+      "rationale": "Reverse transcriptase first converts viral single-stranded RNA into complementary DNA (cDNA), which Taq polymerase then amplifies.",
+      "choices": [
+        {
+          "text": "Translates viral capsid proteins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts viral RNA into cDNA first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cleaves viral genome with EcoRI",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Amplifies single-stranded RNA raw",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What role do Type II restriction endonucleases play in molecular cloning and RFLP genotyping?",
+      "rationale": "They recognize specific short palindromic DNA sequences (4–8 bp) and cleave both strands reproducibly at defined sites.",
+      "choices": [
+        {
+          "text": "Synthesize primers de novo",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Degrade single-stranded RNA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cleave specific palindromic DNA",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reverse-transcribe viral mRNA",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which genetic code property explains why a third-base codon mutation often leaves the encoded amino acid unchanged?",
+      "rationale": "Code degeneracy ('wobble' pairing at the 3' codon position) allows multiple synonymous codons to specify the same amino acid.",
+      "choices": [
+        {
+          "text": "Mitochondrial intron splicing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overlapping triplet reading frame",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ambisense reverse translation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Codon degeneracy (wobble base)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does an A260/A280 spectrophotometric absorbance ratio of ~1.8–2.0 indicate for extracted genomic DNA?",
+      "rationale": "Pure nucleic acids peak at 260 nm while aromatic protein amino acids absorb at 280 nm; a ratio near 1.8 confirms clean protein-free DNA.",
+      "choices": [
+        {
+          "text": "High DNA purity, low protein",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Heavy phenol or protein carryover",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive EDTA salt precipitate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete DNA degradation loss",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-215": [
+    {
+      "text": "Which morphologic type of necrosis is characteristic of Mycobacterium tuberculosis granulomas on gross and histologic pathology?",
+      "rationale": "Caseous ('cheese-like') necrosis destroys cellular architecture into amorphous granular eosinophilic debris surrounded by epithelioid macrophages and Langhans giant cells.",
+      "choices": [
+        {
+          "text": "Caseous necrosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Enzymatic fat necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Liquefactive necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coagulative necrosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which necrosis pattern typifies acute myocardial infarction or renal wedge infarction where tissue architecture stays briefly preserved?",
+      "rationale": "Ischemic protein denaturation preserves basic cell outlines temporarily in coagulative necrosis (except in brain, which undergoes liquefactive necrosis).",
+      "choices": [
+        {
+          "text": "Caseous necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coagulative necrosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fibrinoid necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gangrenous fat lysis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does apoptosis differ morphologically and biochemically from accidental cell necrosis?",
+      "rationale": "Apoptosis is ATP-dependent caspase-mediated programmed cell shrinkage and DNA laddering without plasma membrane rupture or surrounding acute inflammation.",
+      "choices": [
+        {
+          "text": "Cell swelling, lysis, neutrophil flood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Random membrane rupture leak",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Caspase-driven, no inflammation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Always caused by severe hypoxia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cellular adaptation replaces sensitive ciliated columnar bronchial epithelium with stratified squamous epithelium in chronic smokers?",
+      "rationale": "Metaplasia is a reversible substitution of one mature adult cell type by another better able to withstand chronic irritation.",
+      "choices": [
+        {
+          "text": "Endometrial hyperplasia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disuse muscle atrophy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Myocardial hypertrophy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Squamous metaplasia",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which three vascular and hemodynamic factors constitute Virchow's triad predisposing to venous thrombosis?",
+      "rationale": "Endothelial injury, abnormal blood flow (stasis or turbulence), and hypercoagulability drive pathologic thrombus formation.",
+      "choices": [
+        {
+          "text": "Endothelial injury, stasis, hypercoag.",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Atrophy, dysplasia, and necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypoxia, fever, and leukocytosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vasodilation, edema, and exudate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does an inflammatory exudate differ in laboratory composition from a hydrostatic transudate pleural effusion?",
+      "rationale": "Increased vascular permeability leaks plasma proteins and leukocytes into exudates (protein >30 g/L, LDH >0.6 serum ULN, specific gravity >1.020).",
+      "choices": [
+        {
+          "text": "Zero leukocytes & low gravity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High protein (>30 g/L) & high LDH",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low protein (<15 g/L) & clear fluid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pure chylomicron triglyceride fat",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which vascular event occurs first within seconds during acute inflammation following tissue injury?",
+      "rationale": "Transient arteriolar vasoconstriction is followed rapidly by histamine- and nitric-oxide-mediated vasodilation (rubor/calor) and increased vascular permeability (tumor).",
+      "choices": [
+        {
+          "text": "Lymphatic vessel obliteration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate fibroblast collagen scar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Brief vasoconstriction then dilation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Granuloma giant-cell fusion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which microscopic features reliably distinguish a malignant carcinoma from a benign adenoma?",
+      "rationale": "Local basement-membrane invasion, distant metastasis, cellular pleomorphism, high nuclear-cytoplasmic ratio, and atypical mitotic figures define malignancy.",
+      "choices": [
+        {
+          "text": "Thick intact fibrous capsule",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slow expansive non-invasive growth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uniform well-differentiated cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Basement invasion & metastasis",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What characterizes the reversible cellular change 'hydropic degeneration' (cloudy swelling) in early hypoxic hepatocyte injury?",
+      "rationale": "ATP depletion impairs Na+/K+-ATPase pumps, causing intracellular sodium and water accumulation that swells mitochondria and endoplasmic reticulum.",
+      "choices": [
+        {
+          "text": "Na+/K+ pump failure & water influx",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Irreversible lysosomal autolysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nuclear karyorrhexis fragmentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Extracellular dystrophic calcium",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which granulation tissue components drive wound healing by secondary intention during the proliferative phase?",
+      "rationale": "Proliferating capillary buds (angiogenesis) and myofibroblasts depositing Type III then Type I collagen fill the tissue defect.",
+      "choices": [
+        {
+          "text": "Calcified osteoid trabeculae",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Angiogenesis & collagen fibroblasts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mature avascular keratin scales",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dense neutrophil pus & fibrin clot",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-216": [
+    {
+      "text": "Which immunoglobulin isotype crosses the human placenta via FcRn receptors to provide passive immunity to the newborn?",
+      "rationale": "IgG is the only monomeric antibody class transported across syncytiotrophoblasts during pregnancy, peaking in the third trimester.",
+      "choices": [
+        {
+          "text": "IgE",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IgG",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "IgA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IgM",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which antibody class is secreted first in a primary immune response and activates the classical complement pathway most potently?",
+      "rationale": "Pentameric IgM possesses ten antigen-binding sites and fixes C1q with highest avidity during early acute infection.",
+      "choices": [
+        {
+          "text": "Secretory IgA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reaginic IgE",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pentameric IgM",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Monomeric IgD",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do MHC Class I and MHC Class II molecules differ in the antigens they present and the T-cell subsets they engage?",
+      "rationale": "MHC Class I (on all nucleated cells) presents endogenous cytosolic peptides to CD8+ cytotoxic T cells; MHC Class II (on APCs) presents exogenous peptides to CD4+ helper T cells.",
+      "choices": [
+        {
+          "text": "MHC-II sits on mature red cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MHC-I -> CD4+; MHC-II -> CD8+",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both present solely to B cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MHC-I -> CD8+; MHC-II -> CD4+",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hypersensitivity mechanism mediates acute anaphylaxis, allergic asthma, and positive skin-prick wheal-and-flare reactions?",
+      "rationale": "Type I immediate hypersensitivity occurs when allergen cross-links mast-cell/basophil-bound IgE, triggering rapid histamine and leukotriene degranulation.",
+      "choices": [
+        {
+          "text": "Type I IgE mast-cell degranulation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Type III immune-complex vasculitis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type II IgG cytotoxic lysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type IV T-cell delayed granuloma",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Coombs-positive hemolytic transfusion reaction or autoimmune hemolytic anemia represents Type II hypersensitivity?",
+      "rationale": "Type II cytotoxic hypersensitivity involves IgG or IgM binding directly to cell-surface antigens, triggering complement lysis or Fc-mediated phagocytosis.",
+      "choices": [
+        {
+          "text": "Type III serum sickness complex",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type II antibody-mediated cytotoxic",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Type IV tuberculin skin test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type I IgE histamine release",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is the Mantoux tuberculin skin test (PPD) read 48–72 hours after intradermal injection?",
+      "rationale": "PPD elicits a Type IV cell-mediated delayed hypersensitivity response driven by sensitized Th1 lymphocytes recruiting macrophages over 48–72 hours.",
+      "choices": [
+        {
+          "text": "Type I immediate IgE mast burst",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type III Arthus neutrophil peak",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type IV T-cell delayed reaction",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Type II complement RBC lysis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which central complement component sits at the convergence of classical, lectin, and alternative pathways to generate C3b opsonin and MAC?",
+      "rationale": "Cleavage of C3 by C3 convertases yields C3b (which opsonizes microbes for phagocytosis) and C3a anaphylatoxin, proceeding to C5b-9 Membrane Attack Complex.",
+      "choices": [
+        {
+          "text": "Mannose-binding lectin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complement factor C1q",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Properdin factor P",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complement component C3",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which innate pattern-recognition receptors on macrophages detect bacterial lipopolysaccharide (LPS) and viral nucleic acids?",
+      "rationale": "Toll-like receptors (TLRs, such as TLR4 for Gram-negative LPS) recognize conserved pathogen-associated molecular patterns (PAMPs) to trigger cytokine release.",
+      "choices": [
+        {
+          "text": "Toll-like receptors (TLRs)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Somatic hypermutated BCRs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clonal rearranged TCRs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Erythrocyte RhD antigens",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which secretory antibody dimer protected by secretory component defends respiratory and gastrointestinal mucosal surfaces?",
+      "rationale": "Dimeric secretory IgA (sIgA) resists luminal proteases and blocks pathogen adherence across mucosal epithelia and breastmilk.",
+      "choices": [
+        {
+          "text": "Placental subclass IgG1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dimeric secretory IgA (sIgA)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Basophil-bound IgE",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pentameric serum IgM",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes a hapten (such as penicillin) from a complete immunogen?",
+      "rationale": "A hapten is a low-molecular-weight molecule that binds antibodies (antigenicity) but cannot trigger an immune response alone unless covalently conjugated to a larger carrier protein.",
+      "choices": [
+        {
+          "text": "Consists of pentameric Fc chains",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Activates C1q without antibody",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Needs carrier protein to immunize",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Triggers massive T-cell burst solo",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-217": [
+    {
+      "text": "Which allosteric enzyme catalyzes the committed rate-limiting step of glycolysis and is strongly inhibited by high ATP and citrate?",
+      "rationale": "Phosphofructokinase-1 (PFK-1) converts fructose-6-phosphate to fructose-1,6-bisphosphate, activated by AMP and fructose-2,6-bisphosphate.",
+      "choices": [
+        {
+          "text": "Pyruvate kinase M1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lactate dehydrogenase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phosphofructokinase-1 (PFK-1)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hexokinase isozyme IV",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How many net ATP molecules are generated per molecule of glucose metabolized anaerobically to lactate in mature red blood cells?",
+      "rationale": "Mature erythrocytes lack mitochondria; substrate-level phosphorylation in glycolysis yields 4 gross ATP minus 2 invested = 2 net ATP per glucose.",
+      "choices": [
+        {
+          "text": "0 net ATP per glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "38 net ATP per glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "32 net ATP per glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2 net ATP per glucose",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does hereditary deficiency of glucose-6-phosphate dehydrogenase (G6PD) cause acute hemolytic anemia after fava beans or primaquine?",
+      "rationale": "G6PD is the rate-limiting enzyme of the pentose phosphate pathway supplying NADPH needed to keep red-cell glutathione reduced against oxidative peroxides.",
+      "choices": [
+        {
+          "text": "Low NADPH & oxidized glutathione",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Defective heme ferrochelatase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blocked mitochondrial Krebs cycle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive hepatic glycogen storage",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Where inside eukaryotic cells do the citric acid (Krebs) cycle and fatty-acid beta-oxidation take place?",
+      "rationale": "Both acetyl-CoA oxidation in the TCA cycle and beta-oxidation of acyl-CoA occur inside the mitochondrial matrix (except succinate dehydrogenase on inner membrane).",
+      "choices": [
+        {
+          "text": "Cytosolic free ribosomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mitochondrial matrix",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lysosomal acid lumen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rough endoplasmic reticulum",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the biochemical role of the carnitine shuttle (CPT-I / CPT-II) during prolonged fasting?",
+      "rationale": "Carnitine transports long-chain fatty acyl groups across the impermeable inner mitochondrial membrane into the matrix for beta-oxidation.",
+      "choices": [
+        {
+          "text": "Carries urea from muscle to liver",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Synthesizes cholesterol in cytosol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shuttles long-chain acyl into mito",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exports glucose out of hepatocytes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the hepatic urea cycle detoxify neurotoxic ammonia generated from amino-acid deamination?",
+      "rationale": "Liver mitochondria and cytosol combine NH4+ and HCO3- via carbamoyl phosphate synthetase I into water-soluble urea for renal excretion.",
+      "choices": [
+        {
+          "text": "Stores ammonia inside adipocytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oxidizes ammonia to nitric acid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excretes free NH3 via sweat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts ammonia into urea",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which enzyme deficiency causes classic phenylketonuria (PKU), leading to elevated blood phenylalanine and intellectual disability if untreated?",
+      "rationale": "Deficiency of hepatic phenylalanine hydroxylase (or its BH4 cofactor) blocks conversion of phenylalanine to tyrosine.",
+      "choices": [
+        {
+          "text": "Phenylalanine hydroxylase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Homogentisate oxidase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Branched-chain ketoacid DH",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Galactose-1-P uridylyltransf.",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can mammals NOT synthesize net glucose from even-chain fatty acids?",
+      "rationale": "Pyruvate dehydrogenase is irreversible, and the two carbons entering the Krebs cycle as acetyl-CoA are lost as two CO2 molecules before oxaloacetate regenerates.",
+      "choices": [
+        {
+          "text": "Fatty acids cannot form acetyl-CoA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PDH is irreversible; 2 CO2 lost",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adipocytes lack mitochondrial ATP",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Insulin degrades all oxaloacetate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which compound inhibits Complex IV (cytochrome c oxidase) of the electron transport chain, causing rapid histotoxic hypoxia?",
+      "rationale": "Cyanide (and carbon monoxide) binds Fe3+/heme a3 in Complex IV, halting oxygen reduction, proton pumping, and oxidative ATP synthesis.",
+      "choices": [
+        {
+          "text": "Rotenone (blocks Complex I)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Malonate (blocks Complex II)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cyanide (blocks Complex IV)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oligomycin (blocks ATP synthase)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the metabolic function of the Cori cycle between exercising skeletal muscle and the liver?",
+      "rationale": "Muscle exports anaerobic lactate via blood to the liver, which reconverts lactate into glucose via gluconeogenesis and returns it to muscle.",
+      "choices": [
+        {
+          "text": "Synthesizes heme from glycine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts liver glycogen to ketones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transports alanine to kidney cortex",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recycles muscle lactate to glucose",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-218": [
+    {
+      "text": "On bench rotation, an automated chemistry analyzer prints a critical serum potassium of 6.8 mmol/L on a non-hemolyzed ward sample. Mandatory first step?",
+      "rationale": "Verify specimen integrity (no EDTA carryover or hemolysis) and telephone the critical panic value immediately to the attending clinician, logging name, time, and read-back.",
+      "choices": [
+        {
+          "text": "Delete outlier and request tomorrow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dilute serum 1:10 and average values",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hold result until morning ward round",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verify integrity & call critical value",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before running morning patient samples on a bench hematology analyzer, internal quality control (IQC) violates a 1-3s Westgard rule. Action?",
+      "rationale": "Stop patient testing immediately, troubleshoot reagent/calibrator/instrument error, repeat QC until in control, and document corrective action before releasing results.",
+      "choices": [
+        {
+          "text": "Halt testing, troubleshoot & rerun QC",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Release results with 'QC high' note",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Turn off QC alarm and proceed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Average yesterday's QC with today",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During your hospital lab attachment, a ward doctor phones asking verbally for a patient's HIV status without patient identifier verification. Response?",
+      "rationale": "Protect patient confidentiality and prevent misidentification by verifying caller authorization and full patient identifiers—never disclose sensitive HIV results casually over unverified calls.",
+      "choices": [
+        {
+          "text": "Text result to doctor's WhatsApp",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verify authorization & identifiers first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Read HIV result immediately aloud",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post HIV log on reception notice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must every manual bench entry in the blood bank or microbiology register include date, time, reagent lot/expiry, and technician initials?",
+      "rationale": "Complete audit-trail traceability allows root-cause investigation of discrepant results, reagent recalls, and ISO 15189 competency verification.",
+      "choices": [
+        {
+          "text": "Increases reagent shelf life",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces automated LIS backups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Provides full ISO 15189 traceability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates supervisor sign-off",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A sputum specimen for GeneXpert MTB/RIF arrives leaking inside a soiled plastic bag with blood smeared across the paper request form. Action?",
+      "rationale": "Reject the leaking hazardous specimen per biosafety protocol, decontaminate the bench area, notify the clinic immediately, and request a fresh properly sealed sample.",
+      "choices": [
+        {
+          "text": "Transfer sputum to clean cup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Run test and ignore contamination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wipe bag bare-handed and process",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reject leaking sample & notify ward",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does participating in External Quality Assessment (EQA / proficiency testing) panels validate a hospital laboratory's bench performance?",
+      "rationale": "Analyzing blinded EQA samples identically to routine patient specimens benchmarks accuracy against peer laboratories and detects systematic calibration bias.",
+      "choices": [
+        {
+          "text": "Benchmarks accuracy vs peer labs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces daily internal controls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Certifies individual student grades",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calibrates pipettes automatically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which turnaround-time (TAT) practice prevents delayed emergency decisions for STAT troponin or CSF Gram-stain requests?",
+      "rationale": "Log receipt timestamp immediately, flag STAT priority on reception, process ahead of routine batches, and alert clinicians upon completion.",
+      "choices": [
+        {
+          "text": "File paper printouts in tray",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Timestamp, prioritize STAT, alert",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wait until evening shift handover",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Batch STAT tubes with afternoon OPD",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When preparing 0.5% sodium hypochlorite working disinfectant fresh each morning from 5.0% household bleach stock, what ratio is used?",
+      "rationale": "Dilute 1 part 5.0% stock bleach with 9 parts clean water (1:10 dilution) daily because diluted hypochlorite loses potency rapidly.",
+      "choices": [
+        {
+          "text": "1 part 5% bleach + 99 parts water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Undiluted 5% stock straight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1 part 5% bleach + 9 parts water",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1 part 5% bleach + 1 part water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ergonomic and biosafety habit prevents repetitive-strain injury and cross-contamination during high-volume micropipetting?",
+      "rationale": "Use an ergonomic neutral wrist posture, eject disposable filter tips directly into a bench biohazard bin after each sample, and never lay used pipettes flat.",
+      "choices": [
+        {
+          "text": "Lay loaded pipettes flat on bench",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aspirate rapidly with snap release",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reuse tips across same-ward patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eject tips into bin & stand pipette",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should a student intern record in their clinical laboratory rotation logbook after performing an ABO/Rh grouping under supervision?",
+      "rationale": "Log date, de-identified case/sample ID, procedure performed, role level (observed/assisted/performed), key QC/interpretation notes, and preceptor signature.",
+      "choices": [
+        {
+          "text": "Date, de-ID case, role & sign-off",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blank checkboxes signed at term end",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copied textbook procedure text",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient full name, phone & address",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2098 @@
+{
+  "MLS-219": [
+    {
+      "text": "What is the lateral-to-medial anatomical order of structures inside the cubital fossa ('TAN') during brachial venipuncture?",
+      "rationale": "From lateral to medial, the biceps Tendon, brachial Artery, and median Nerve run across the cubital fossa—explaining why deep medial probing risks arterial or nerve injury.",
+      "choices": [
+        {
+          "text": "Biceps tendon, artery, median nerve",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Brachial artery, ulnar nerve, tendon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Median nerve, brachial artery, tendon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Radial nerve, basilic vein, biceps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which deep neurovascular structures lie directly beneath the basilic vein in the medial antecubital fossa?",
+      "rationale": "The basilic vein sits close to the brachial artery and medial cutaneous nerve of the forearm, making it a second-choice venipuncture site after the median cubital vein.",
+      "choices": [
+        {
+          "text": "Posterior humeral olecranon tip",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Brachial artery & median nerve",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Superficial radial styloid bone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lateral cephalic deltoid groove",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which lumbar vertebral interspace on Tuffier's supracristal line is entered safely during adult diagnostic lumbar puncture?",
+      "rationale": "Because the adult spinal cord ends at L1/L2 (conus medullaris), entering the L3-L4 or L4-L5 interspace accesses the cauda equina subarachnoid cistern safely.",
+      "choices": [
+        {
+          "text": "C7-T1 cervicothoracic spine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "T12-L1 thoracolumbar junction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "L3-L4 or L4-L5 interspace",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "S2-S3 sacral foramen canal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In what anatomical order does a lumbar puncture needle traverse deep ligaments and meninges to reach cerebrospinal fluid?",
+      "rationale": "After skin and subcutaneous fat, the needle passes the supraspinous ligament, interspinous ligament, ligamentum flavum, epidural space, dura mater, and arachnoid mater.",
+      "choices": [
+        {
+          "text": "Periosteum, annulus fibrosus, pia mater",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dura mater, arachnoid, ligamentum flavum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anterior longitudinal, pia, flavum, dura",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supraspinous, interspinous, flavum, dura",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which palpable pelvic bony landmark is standard for adult bone marrow trephine biopsy and aspiration?",
+      "rationale": "The posterior superior iliac spine (PSIS) offers a thick, accessible cancellous marrow cavity away from major pelvic vessels and viscera.",
+      "choices": [
+        {
+          "text": "Posterior superior iliac spine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inferior angle of lateral scapula",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anterior inferior pubic symphysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proximal medial tibial tuberosity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which two veins unite posterior to the neck of the pancreas to form the hepatic portal vein?",
+      "rationale": "The splenic vein and superior mesenteric vein join to deliver nutrient-rich gastrointestinal blood to hepatic sinusoids for first-pass metabolism.",
+      "choices": [
+        {
+          "text": "Azygos & hemiazygos thoracic veins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Splenic & superior mesenteric veins",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Left renal & internal iliac veins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Right hepatic & inferior phrenic veins",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Where do the common bile duct and main pancreatic duct unite before opening into the descending (second) duodenum?",
+      "rationale": "Both ducts merge at the hepatopancreatic ampulla of Vater guarded by the sphincter of Oddi on the major duodenal papilla.",
+      "choices": [
+        {
+          "text": "Cystic duct spiral valve (Heister)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lesser omentum epiploic foramen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatopancreatic ampulla (Vater)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Falciform ligament round cord",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Where does the thoracic duct empty chyle and lower-body lymph back into the systemic venous circulation?",
+      "rationale": "Ascending through the posterior mediastinum, the thoracic duct drains into the left venous angle at the junction of the left internal jugular and subclavian veins.",
+      "choices": [
+        {
+          "text": "Right lymphatic duct at jugular bulb",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Azygos arch over right main bronchus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cisterna chyli at aortic hiatus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thoracic duct at left venous angle",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which peripheral artery is punctured first for arterial blood gas (ABG) sampling after verifying ulnar collateral flow via modified Allen test?",
+      "rationale": "The radial artery at the distal ventral wrist is superficial, easily compressible against the radius, and protected by palmar arch collateral circulation.",
+      "choices": [
+        {
+          "text": "Radial artery at distal wrist",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "External jugular vein on neck",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Femoral vein below inguinal band",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dorsalis pedis arch on midfoot",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which nephron structure performs plasma ultrafiltration across fenestrated endothelium, glomerular basement membrane, and podocyte slits?",
+      "rationale": "The renal corpuscle (glomerulus enclosed within Bowman's capsule) filters water and small solutes while retaining albumin and blood cells.",
+      "choices": [
+        {
+          "text": "Renal pelvis minor calyx",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Renal corpuscle (glomerulus)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Distal convoluted tubule",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medullary collecting duct",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-220": [
+    {
+      "text": "Which exogenous polysaccharide is freely filtered at the glomerulus without tubular secretion or reabsorption, serving as the gold-standard GFR marker?",
+      "rationale": "Inulin clearance equals true glomerular filtration rate because nephron tubules neither secrete nor reabsorb it.",
+      "choices": [
+        {
+          "text": "Para-aminohippurate (PAH)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inulin polysaccharide",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Uric acid crystal solute",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urea nitrogen filtrate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Antidiuretic Hormone (ADH / vasopressin) regulate urine concentration in renal collecting duct principal cells?",
+      "rationale": "Binding V2 receptors raises intracellular cAMP, triggering insertion of aquaporin-2 water channels into the apical membrane to reabsorb free water.",
+      "choices": [
+        {
+          "text": "Inhibits thick ascending NKCC2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secretes potassium via ROMK pores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inserts aquaporin-2 water channels",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blocks proximal Na+/H+ antiporter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which physiological stimuli trigger renin secretion from renal juxtaglomerular granular cells?",
+      "rationale": "Reduced afferent arteriolar pressure, decreased NaCl delivery sensed by macula densa cells, and beta-1 sympathetic activation stimulate renin release.",
+      "choices": [
+        {
+          "text": "High atrial stretch & high plasma Na+",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Suppressed renal sympathetic tone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elevated arterial pressure & volume",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low renal perfusion & low macula NaCl",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which anterior pituitary trophic hormone stimulates cortisol synthesis in the adrenal zona fasciculata with a diurnal morning peak?",
+      "rationale": "Adrenocorticotropic hormone (ACTH) follows a circadian rhythm peaking around 6:00-8:00 AM and falling to a midnight nadir.",
+      "choices": [
+        {
+          "text": "Adrenocorticotropic hormone (ACTH)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Luteinizing hormone surge (LH)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thyroid-stimulating hormone (TSH)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Follicle-stimulating hormone (FSH)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pancreatic islet hormone opposes insulin during fasting by activating hepatic glycogenolysis and gluconeogenesis?",
+      "rationale": "Pancreatic alpha cells secrete glucagon when blood glucose falls, raising hepatic cAMP to mobilize glucose into circulation.",
+      "choices": [
+        {
+          "text": "Amylin hormone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glucagon",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Somatostatin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pancreatic peptide",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which duodenal hormone is released in response to dietary fatty acids and amino acids to contract the gallbladder and stimulate pancreatic enzyme secretion?",
+      "rationale": "Cholecystokinin (CCK) from duodenal I-cells coordinates bile ejection and pancreatic zymogen release while slowing gastric emptying.",
+      "choices": [
+        {
+          "text": "Vasoactive intestinal peptide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Motilin migrating peptide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cholecystokinin (CCK)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Gastric inhibitory peptide",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Intrinsic factor secreted by gastric parietal cells is mandatory for receptor-mediated absorption of which micronutrient in the terminal ileum?",
+      "rationale": "Cubilin receptors in the terminal ileum endocytose the Vitamin B12-intrinsic factor complex; parietal cell loss causes pernicious anemia.",
+      "choices": [
+        {
+          "text": "Vitamin C (ascorbic acid)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin B1 (thiamine)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin B6 (pyridoxine)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin B12 (cobalamin)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pituitary gonadotropin surge triggers mature Graafian follicle rupture and ovulation roughly 24-36 hours later?",
+      "rationale": "Sustained high late-follicular estradiol switches feedback to positive, provoking the mid-cycle Luteinizing Hormone (LH) surge.",
+      "choices": [
+        {
+          "text": "Luteinizing hormone (LH) surge",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Progesterone luteal plateau",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inhibin B follicular rise",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prolactin nocturnal peak",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which structural barrier restricts hydrophilic plasma drugs, proteins, and pathogens from entering brain interstitial fluid and CSF?",
+      "rationale": "Non-fenestrated brain capillary endothelial tight junctions reinforced by astrocyte foot processes form the blood-brain barrier.",
+      "choices": [
+        {
+          "text": "Discontinuous splenic venous cords",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capillary endothelial tight junctions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Parietal pleural mesothelial pores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fenestrated renal glomerular loops",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which kidney cell population senses local tissue hypoxia via HIF-2 alpha and secretes erythropoietin (EPO)?",
+      "rationale": "Renal peritubular interstitial fibroblasts synthesize ~90% of adult erythropoietin, explaining normocytic anemia in chronic kidney disease.",
+      "choices": [
+        {
+          "text": "Pulmonary alveolar type II pneumocytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bone marrow megakaryocyte precursors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Renal peritubular interstitial cells",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Splenic red-pulp sinusoidal macrophages",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-221": [
+    {
+      "text": "On ABO grouping, a patient's red cells react with anti-A and anti-B while their serum agglutinates A1 reagent cells only. Most likely explanation?",
+      "rationale": "Roughly 1-8% of A2B individuals produce naturally occurring anti-A1 alloantibodies reactive at room temperature against A1 cells.",
+      "choices": [
+        {
+          "text": "Acquired B phenomenon in group O",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cold autoantibody panagglutination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Group A2B with anti-A1 antibody",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bombay Oh phenotype missing H gene",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which red-cell units can safely transfuse a patient with the rare Bombay (hh) phenotype who lacks H antigen and carries potent anti-H?",
+      "rationale": "Because standard group O red cells express abundant H antigen, Bombay patients suffer fatal acute hemolysis unless given autologous or Bombay (hh) units.",
+      "choices": [
+        {
+          "text": "Any standard group O Rh-negative",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Group A2 crossmatch-compatible",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Group AB washed leukocyte-poor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only Bombay (hh) donor red cells",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a positive Direct Antiglobulin Test (DAT / Direct Coombs) demonstrate on washed patient red blood cells?",
+      "rationale": "Polyspecific or monospecific anti-human globulin (AHG) cross-links IgG antibodies or C3d complement bound to erythrocytes in vivo.",
+      "choices": [
+        {
+          "text": "Detects in vivo IgG/C3d on patient RBCs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Quantifies fetal hemoglobin F cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures serum complement C3 levels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screens donor plasma for free anti-D",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which routine blood-bank procedures rely on the Indirect Antiglobulin Test (IAT / Indirect Coombs) to detect free serum IgG alloantibodies?",
+      "rationale": "IAT incubates patient serum with reagent red cells at 37 C followed by AHG wash for antibody screening, crossmatching, and weak-D testing.",
+      "choices": [
+        {
+          "text": "Hemolytic disease of newborn cord RBC",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antibody screen, crossmatch & Du test",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Autoimmune hemolytic anemia RBC wash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drug-induced immune hemolysis RBCs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the leading root cause of fatal intravascular Acute Hemolytic Transfusion Reactions (AHTR) in hospital practice?",
+      "rationale": "Clerical misidentification—drawing blood from the wrong patient or hanging an ABO-incompatible unit at the bedside—triggers complement-mediated hemolysis.",
+      "choices": [
+        {
+          "text": "Delayed Kidd antibody anamnestic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild febrile non-hemolytic cytokines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ABO incompatibility clerical error",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allergic urticarial plasma proteins",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A ward patient develops fever, chills, lumbar pain, and hypotension 10 minutes after starting packed RBCs. Immediate bedside and lab protocol?",
+      "rationale": "Stop the transfusion immediately, keep the IV line open with 0.9% normal saline, verify patient/unit labels, and send post-transfusion blood and urine with the bag to blood bank.",
+      "choices": [
+        {
+          "text": "Flush blood tubing with dextrose 5%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slow drip rate and give antihistamine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Finish unit and draw morning CBC",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stop transfusion, keep IV line, check ID",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the Kleihauer-Betke acid-elution stain (or fetal-cell flow cytometry) measure on postpartum Rh-negative maternal blood?",
+      "rationale": "Acid buffer elutes adult HbA while leaving fetal HbF pink, quantifying fetomaternal hemorrhage volume to calculate extra Rh immune globulin (RhIG) vials.",
+      "choices": [
+        {
+          "text": "Fetomaternal hemorrhage volume for RhIG",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Neonatal direct bilirubin conjugation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maternal anti-Kell IgM antibody titer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cord blood reticulocyte hemoglobin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the mandatory storage temperature and shelf life for CPDA-1 preserved whole blood and packed red blood cells?",
+      "rationale": "CPDA-1 units are stored continuously at +1 C to +6 C (monitored blood-bank fridge) for up to 35 days.",
+      "choices": [
+        {
+          "text": "-20 C frozen solid for 12 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "+1 C to +6 C for up to 35 days",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "+10 C to +15 C for up to 14 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "+20 C to +24 C with agitation 5d",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must random-donor or apheresis platelet concentrates be stored at +20 C to +24 C under continuous gentle agitation?",
+      "rationale": "Cold temperatures irreversibly deform platelet microtubules, while continuous agitation promotes gas exchange to prevent anaerobic lactic acidosis (pH <6.2).",
+      "choices": [
+        {
+          "text": "Activate factor VIII cryoprecipitate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sterilize bacterial skin contaminants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maintain pH >6.2 & platelet function",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prevent red-cell cold agglutination",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which concentrated coagulation proteins are recovered in Cryoprecipitate thawed from fresh frozen plasma at 1-6 C?",
+      "rationale": "Cryoprecipitate concentrates Fibrinogen, Factor VIII, von Willebrand factor (vWF), Factor XIII, and fibronectin for DIC or hypofibrinogenemia.",
+      "choices": [
+        {
+          "text": "Factors II, VII, IX, and Protein C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plasminogen, Factor XI, Factor XII",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antithrombin III, albumin, IgG",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fibrinogen, Factor VIII, vWF, XIII",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-222": [
+    {
+      "text": "How does the acetone-alcohol decolorizer differentiate Gram-positive from Gram-negative bacteria during Gram staining?",
+      "rationale": "Solvent dissolves the lipid-rich Gram-negative outer membrane and washes crystal violet-iodine out of thin peptidoglycan, whereas dehydrated thick Gram-positive walls retain purple dye.",
+      "choices": [
+        {
+          "text": "Safranin stains thick peptidoglycan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gram's iodine dissolves thin cell wall",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Crystal violet binds lipopolysaccharide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acetone-alcohol washes out outer LPS",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does MacConkey agar act as both a selective and differential medium for enteric stool or urine cultures?",
+      "rationale": "Bile salts and crystal violet inhibit Gram-positive cocci, while neutral red turns lactose-fermenting colonies (E. coli, Klebsiella) pink-red.",
+      "choices": [
+        {
+          "text": "Bile salts inhibit G+; lactose -> pink",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tellurite turns Corynebacterium black",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alkaline pH selects Vibrio sucrose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High NaCl selects S. aureus yellow",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which standard bench test combination distinguishes Staphylococcus aureus from coagulase-negative staphylococci (CoNS)?",
+      "rationale": "S. aureus produces bound/free coagulase (clotting rabbit plasma) and thermostable deoxyribonuclease (DNase), unlike S. epidermidis or S. saprophyticus.",
+      "choices": [
+        {
+          "text": "Catalase negative & optochin sensitive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tube/slide coagulase & DNase positive",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bile esculin black & 6.5% NaCl growth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oxidase positive & indole negative",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which standardized agar medium, agar depth, and inoculum turbidity are required for CLSI/EUCAST Kirby-Bauer disk diffusion AST?",
+      "rationale": "Inoculating a 0.5 McFarland suspension onto Mueller-Hinton agar poured to 4 mm depth ensures reproducible antibiotic diffusion zones.",
+      "choices": [
+        {
+          "text": "MacConkey agar, 6 mm, 1.0 McFarland",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sabouraud agar, 4 mm, 0.5 McFarland",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mueller-Hinton agar, 4 mm, 0.5 McFarland",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blood agar plate, 2 mm, 2.0 McFarland",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which disk-diffusion synergy test confirms Extended-Spectrum Beta-Lactamase (ESBL) production in E. coli or Klebsiella pneumoniae?",
+      "rationale": "A >=5 mm zone expansion around ceftazidime or cefotaxime combined with clavulanic acid compared to the cephalosporin alone confirms ESBL.",
+      "choices": [
+        {
+          "text": "Novobiocin resistance on blood agar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Optochin and bacitracin disk rings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cefoxitin 30 ug disk zone diameter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ceftazidime/cefotaxime +/- clavulanate",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which antibiotic disk is used as the CLSI phenotypic surrogate to detect mecA-mediated Methicillin-Resistant Staphylococcus aureus (MRSA)?",
+      "rationale": "Cefoxitin (30 ug) induces mecA/PBP2a expression more reliably than oxacillin disks; a zone <=21 mm predicts MRSA.",
+      "choices": [
+        {
+          "text": "Cefoxitin 30 ug disk diffusion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Penicillin 10 U disk diffusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bacitracin 0.04 U disk placement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vancomycin 30 ug disk diffusion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What classic reaction pattern does Salmonella enterica serovar Typhi produce on Triple Sugar Iron (TSI) agar after 18-24 hours?",
+      "rationale": "Fermenting glucose only produces an alkaline red slant over an acid yellow butt (K/A) with a small delicate H2S blackening and no gas.",
+      "choices": [
+        {
+          "text": "Acid/alkaline (A/K) with heavy gas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alkaline/acid (K/A), weak H2S, no gas",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Alkaline/alkaline (K/K), no H2S",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acid/acid (A/A) with abundant gas",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which alpha-hemolytic lancet-shaped diplococcus is inhibited by an optochin (P) disk (>=14 mm) and lysed by sodium deoxycholate (bile soluble)?",
+      "rationale": "Streptococcus pneumoniae is optochin-sensitive and bile-soluble, distinguishing it from resistant viridans streptococci.",
+      "choices": [
+        {
+          "text": "Enterococcus faecalis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Streptococcus agalactiae",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Streptococcus pneumoniae",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Streptococcus pyogenes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does flattening ('D-shape') of the clindamycin inhibition zone adjacent to an erythromycin disk indicate in Staphylococcus aureus?",
+      "rationale": "A positive D-zone test reveals inducible erm-mediated macrolide-lincosamide-streptogramin B (iMLSB) resistance, meaning clindamycin can fail clinically.",
+      "choices": [
+        {
+          "text": "Identifies Panton-Valentine toxin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screens beta-lactamase penicillinase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirms vancomycin MIC resistance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Detects inducible erm clindamycin R",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Large yellow sucrose-fermenting colonies on TCBS agar that test strongly cytochrome-oxidase positive presumptively identify:",
+      "rationale": "Vibrio cholerae ferments sucrose on alkaline Thiosulfate Citrate Bile Salts Sucrose agar and is oxidase-positive (unlike oxidase-negative Enterobacterales).",
+      "choices": [
+        {
+          "text": "Vibrio cholerae",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proteus mirabilis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Salmonella Typhi",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shigella sonnei",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-223": [
+    {
+      "text": "What is the standard routine histological fixative and minimum fixative-to-tissue volume ratio for surgical biopsies?",
+      "rationale": "10% neutral buffered formalin (4% formaldehyde at pH 7.0) at a minimum 10:1 to 20:1 fluid-to-tissue ratio prevents autolysis and acid formalin pigment.",
+      "choices": [
+        {
+          "text": "10% neutral buffered formalin, 10:1",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "70% isopropyl alcohol, 2:1 volume",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absolute glacial acetic acid, 1:1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.9% physiological saline, 5:1",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In what exact sequence does routine paraffin tissue processing prepare fixed biopsies for embedding?",
+      "rationale": "Graded ethanol removes water (dehydration), xylene replaces ethanol (clearing), and molten paraffin wax penetrates tissue spaces (infiltration).",
+      "choices": [
+        {
+          "text": "Clearing, dehydration, infiltration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dehydration, clearing, infiltration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Infiltration, clearing, dehydration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Staining, embedding, decalcification",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a clearing reagent such as xylene required between 100% ethanol dehydration and molten paraffin infiltration?",
+      "rationale": "Ethanol and paraffin wax are immiscible; xylene is miscible with both and renders tissue translucent before wax impregnation.",
+      "choices": [
+        {
+          "text": "Cross-links nuclear histone proteins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dissolves calcium hydroxyapatite bone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Miscible with both ethanol & paraffin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stains collagen fibers bright eosin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At what section thickness are routine paraffin blocks cut on a rotary microtome for standard H&E microscopy?",
+      "rationale": "Sections cut at 3-5 um allow single-cell-layer light transmission and crisp nuclear chromatin resolution without overlapping nuclei.",
+      "choices": [
+        {
+          "text": "50 to 100 micrometers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.05 to 0.1 micrometers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "25 to 40 micrometers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3 to 5 micrometers (um)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do Hematoxylin and Eosin stain tissue structures differentially in routine histopathology?",
+      "rationale": "Basic hematein-mordant complexes bind negatively charged nuclear DNA/RNA blue-purple, while acidic eosin stains basic cytoplasmic proteins and collagen pink.",
+      "choices": [
+        {
+          "text": "Hematoxylin -> blue nuclei; eosin -> pink",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eosin -> purple DNA; hematoxylin -> yellow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eosin -> blue nuclei; hematoxylin -> pink",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hematoxylin -> red collagen; eosin -> black",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What technical fault produces alternating thick and thin horizontal bands ('chatter' / venetian-blind artifact) during microtomy?",
+      "rationale": "Vibration from a loose knife clamp/block holder, dull blade edge, or overly hard/calcified tissue causes rhythmic chatter.",
+      "choices": [
+        {
+          "text": "Excessive eosin staining duration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Loose knife/block or overly hard tissue",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cold water bath below 20 degrees C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Incomplete hematoxylin bluing wash",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must calcified bone biopsies undergo acid or EDTA decalcification prior to paraffin sectioning?",
+      "rationale": "Hard calcium hydroxyapatite crystals chip microtome steel blades and shred soft marrow architecture during ribbon cutting.",
+      "choices": [
+        {
+          "text": "Calcium turns hematoxylin bright green",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bone floats out of molten paraffin wax",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calcium salts nick blade & tear tissue",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Calcium prevents formalin cross-linking",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the chemical purpose of rinsing sections in alkaline tap water or Scott's solution ('bluing') after hematoxylin staining?",
+      "rationale": "Raising pH converts the soluble reddish-purple aluminum-hematein lake into an insoluble deep blue-black nuclear complex.",
+      "choices": [
+        {
+          "text": "Dehydrates sections before coverslip",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes excess background eosin dye",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Digests cytoplasmic glycogen granules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts reddish alum-hematoxylin blue",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What causes dark brown-black birefringent acid hematin granules ('formalin pigment') across bloody tissues like spleen?",
+      "rationale": "Unbuffered acidic formalin (pH <6.0) reacts with hemoglobin to precipitate acid hematin, preventable by using neutral buffered formalin.",
+      "choices": [
+        {
+          "text": "Acidic unbuffered formalin reacting heme",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Overheated paraffin embedding oven",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using tap water instead of ethanol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive xylene clearing overnight",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do surgeons request intraoperative cryostat frozen sections (-20 C) during cancer resections?",
+      "rationale": "Rapid freezing and H&E staining deliver a preliminary diagnosis and surgical margin check within 15-20 minutes while the patient remains under anesthesia.",
+      "choices": [
+        {
+          "text": "Eliminates all freezing ice artifacts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Provides rapid 15-min margin diagnosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces formalin for permanent blocks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserves ultrastructural lipid detail",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-224": [
+    {
+      "text": "During which phase of the bacterial batch growth curve are cells dividing at maximum constant rate and most vulnerable to beta-lactams?",
+      "rationale": "In the exponential (log) phase, rapid peptidoglycan synthesis makes bacteria maximally susceptible to cell-wall-active antibiotics.",
+      "choices": [
+        {
+          "text": "Decline / death phase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Log (exponential) phase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stationary plateau phase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lag adaptation phase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which standard moist-heat autoclave cycle sterilizes microbiological media and biohazardous waste by killing heat-resistant endospores?",
+      "rationale": "Saturated steam under pressure at 121 C (15 psi / 103 kPa) for 15-20 minutes denatures spore proteins and nucleic acids reliably.",
+      "choices": [
+        {
+          "text": "100 C boiling water for 10 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "160 C dry oven for 5 minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "121 C at 15 psi for 15-20 minutes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "63 C pasteurization for 30 minutes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How are heat-labile solutions such as serum, urea broth supplements, and antibiotic stock solutions sterilized without degradation?",
+      "rationale": "Passing liquids through a sterile 0.22-micrometer membrane filter physically retains bacteria and fungal spores without heat damage.",
+      "choices": [
+        {
+          "text": "Direct Bunsen flame boiling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Autoclaving at 134 C steam",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hot-air oven at 180 C dry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.22 um membrane filtration",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which horizontal gene transfer process occurs when a bacteriophage transfers chromosomal or plasmid DNA from one bacterium to another?",
+      "rationale": "Generalized or specialized transduction uses viral phage capsids as vectors to move bacterial resistance or toxin genes.",
+      "choices": [
+        {
+          "text": "Transduction",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Conjugation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transposition",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transformation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do bacterial beta-lactamase enzymes (such as TEM-1 or blaZ) inactivate penicillins and cephalosporins?",
+      "rationale": "Beta-lactamases cleave the amide bond of the four-membered beta-lactam ring, preventing binding to penicillin-binding proteins (PBPs).",
+      "choices": [
+        {
+          "text": "Methylates 23S rRNA macrolide target",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hydrolyzes four-membered beta-lactam ring",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mutates DNA gyrase gyrA quinolone pocket",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alters ribosomal 30S streptomycin site",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which incubation setup is mandatory to recover strict obligate anaerobes such as Bacteroides fragilis from deep abscess pus?",
+      "rationale": "An anaerobic jar or chamber using a palladium catalyst and gas-generating sachet removes all oxygen, verified by a methylene-blue/resazurin strip.",
+      "choices": [
+        {
+          "text": "Candle jar with 3-5% CO2 enrichment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ambient room air incubator at 37 C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oxygen-free jar with catalyst & indicator",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Microaerophilic 5% O2 Campylobacter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does isolation of >=10^5 CFU/mL of a pure uropathogen from a freshly voided midstream urine specimen signify?",
+      "rationale": "Kass's quantitative threshold (>=10^5 CFU/mL of a single species) strongly distinguishes true urinary tract infection from distal urethral contamination.",
+      "choices": [
+        {
+          "text": "Normal urethral skin flora colonization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Probable specimen transport overgrowth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sterile pyuria requiring viral culture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Significant bacteriuria supporting UTI",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which rapid biochemical feature separates Pseudomonas aeruginosa from all members of the order Enterobacterales?",
+      "rationale": "Pseudomonas aeruginosa possesses cytochrome c oxidase (oxidase-positive), oxidizes glucose rather than fermenting it, and often produces blue-green pyocyanin.",
+      "choices": [
+        {
+          "text": "Cytochrome oxidase positive, non-fermenter",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Indole positive, urease rapid positive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "H2S positive on TSI slant, non-motile",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oxidase negative, anaerobic glucose acid",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How is the Minimum Inhibitory Concentration (MIC) defined in quantitative broth microdilution antimicrobial susceptibility testing?",
+      "rationale": "The MIC is the lowest antimicrobial concentration (in ug/mL) that completely inhibits visible bacterial growth after standardized overnight incubation.",
+      "choices": [
+        {
+          "text": "Disk zone diameter in millimeters at 24 h",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lowest drug concentration halting growth",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Highest serum drug level safely tolerated",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lowest concentration killing 99.9% inoculum",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must Lowenstein-Jensen (LJ) slopes be incubated up to 6-8 weeks before reporting a negative Mycobacterium tuberculosis culture?",
+      "rationale": "Complex mycolic-acid cell walls slow nutrient uptake, giving M. tuberculosis an 18-24 hour generation time versus 20 minutes for E. coli.",
+      "choices": [
+        {
+          "text": "Malachite green inhibits growth for 30 d",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Obligate anaerobic adaptation takes weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slow 18-24 h generation time due to lipids",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Spore germination requires 4 weeks cold",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-225": [
+    {
+      "text": "Which epithelial lining characterizes the renal proximal convoluted tubule to maximize isotonic water and solute reabsorption?",
+      "rationale": "Simple cuboidal cells topped with a dense apical microvillous brush border and abundant basal mitochondria drive active transport.",
+      "choices": [
+        {
+          "text": "Transitional urothelial umbrella",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stratified squamous non-keratinized",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple cuboidal with dense microvilli",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pseudostratified ciliated columnar",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In which direction does mixed portal-venous and hepatic-arterial blood flow across the classic hexagonal hepatic lobule?",
+      "rationale": "Blood enters at peripheral portal triads, percolates centripetally through fenestrated sinusoids past hepatocyte plates, and drains into the central vein.",
+      "choices": [
+        {
+          "text": "Subcapsular lymphatics -> hepatic artery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bile canaliculi -> hepatic artery branch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Central vein sinusoids -> portal triad",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Portal triad sinusoids -> central vein",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How are B and T lymphocytes compartmentalized histologically inside a reactive lymph node?",
+      "rationale": "B cells proliferate within outer cortical lymphoid follicles and germinal centers, whereas T cells populate the deep cortex (paracortex).",
+      "choices": [
+        {
+          "text": "Outer cortex follicles (B); paracortex (T)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Paracortex (B); subcapsular sinus (T)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Splenic red pulp (B); periarteriolar (T)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medullary cords (T); outer capsule (B)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which alveolar epithelial cell secretes dipalmitoylphosphatidylcholine surfactant and divides to regenerate damaged alveolar lining?",
+      "rationale": "Cuboidal Type II pneumocytes contain lamellar bodies that release surfactant, lowering alveolar surface tension to prevent collapse.",
+      "choices": [
+        {
+          "text": "Type I squamous gas-exchange cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type II pneumocytes (septal cells)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Alveolar dust-cell macrophages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bronchiolar ciliated goblet cells",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which histological feature in the tunica media distinguishes elastic conducting arteries (aorta) from muscular arteries?",
+      "rationale": "Concentric fenestrated sheets of elastin lamellae smooth pulsatile systolic pressure surges into continuous diastolic blood flow.",
+      "choices": [
+        {
+          "text": "Absence of internal elastic lamina",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thick smooth muscle with thin intima",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fenestrated elastic lamellae in media",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prominent bicuspid luminal valves",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which three structural specializations amplify absorptive surface area roughly 600-fold in the small intestine?",
+      "rationale": "Macroscopic plicae circulares (valves of Kerckring), mucosal finger-like villi, and enterocyte apical microvilli (brush border) maximize nutrient uptake.",
+      "choices": [
+        {
+          "text": "Deep gastric pits with parietal cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stratified squamous papillae ridges",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Taeniae coli bands with straight crypts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plicae circulares, villi, microvilli",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do endocrine and exocrine pancreas compartments differ on routine H&E histological sections?",
+      "rationale": "Pale vascular clusters of Islets of Langerhans sit scattered among dark basophilic zymogen-rich serous exocrine acini.",
+      "choices": [
+        {
+          "text": "Pale Islets of Langerhans vs dark acini",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Colloid-filled follicles vs C-cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zona glomerulosa vs chromaffin medulla",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hassall corpuscles vs cortical thymocytes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which specialized stratified epithelium lines the renal pelvis, ureters, and urinary bladder to accommodate distension safely?",
+      "rationale": "Transitional epithelium (urothelium) features superficial dome-shaped umbrella cells with uroplakin plaques that stretch without urine leakage.",
+      "choices": [
+        {
+          "text": "Keratinized stratified squamous",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transitional epithelium (urothelium)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simple squamous mesothelial lining",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple columnar with goblet cells",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which histological changes characterize a hyperactive thyroid follicle actively mobilizing thyroxine under TSH stimulation?",
+      "rationale": "Follicular cells hypertrophy from flat/cuboidal to tall columnar with pale colloid showing peripheral resorption vacuoles ('scalloping').",
+      "choices": [
+        {
+          "text": "Multinucleated giant cells & fibrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stratified keratin pearls & calcified",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cuboidal/columnar cells & scalloped edge",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Flattened squamous cells & dense colloid",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Using the standard '100 minus age' hematopathology rule, what is the expected normal marrow cellularity on a trephine biopsy from a 50-year-old adult?",
+      "rationale": "Normal marrow cellularity declines linearly with age (~100% at birth, ~50% at age 50, ~30% at age 70), balanced by marrow adipocytes.",
+      "choices": [
+        {
+          "text": "~10% hematopoietic cells, 90% adipose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "~80% osteoid trabeculae, 20% marrow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "~95% hematopoietic cells at all ages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "~50% hematopoietic cells (100 - age)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-226": [
+    {
+      "text": "Interpret this arterial blood gas result: pH 7.24 (low), PaCO2 26 mmHg (low), and HCO3- 11 mmol/L (low).",
+      "rationale": "Primary fall in bicarbonate lowers pH (metabolic acidosis), while hyperventilation lowers PaCO2 appropriately as respiratory compensation.",
+      "choices": [
+        {
+          "text": "Metabolic alkalosis with hypoventilation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Respiratory alkalosis without renal comp",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Respiratory acidosis with renal comp.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Metabolic acidosis with respiratory comp.",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does even mild in vitro hemolysis invalidate serum Lactate Dehydrogenase (LD) and AST enzyme assays?",
+      "rationale": "Erythrocytes contain roughly 100-fold higher LD and AST concentrations than plasma, causing severe false elevations upon red-cell lysis.",
+      "choices": [
+        {
+          "text": "RBCs hold 100x higher LD/AST than plasma",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Free hemoglobin chelates NAD+ cofactor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hemolysis dilutes enzyme substrate pH",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Platelets secrete inhibitory LD blockers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do cardiac troponin I/T (cTnI/cTnT) and CK-MB differ in diagnostic window following acute myocardial infarction?",
+      "rationale": "Both rise within 3-6 hours, but CK-MB normalizes within 48-72 hours (useful for detecting re-infarction), whereas troponin stays elevated 7-10 days.",
+      "choices": [
+        {
+          "text": "CK-MB is absent from skeletal muscle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Troponin stays elevated 7-10d; CK-MB 48h",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "CK-MB stays elevated 14d; troponin 12h",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both return to baseline within 6 hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What covalent reaction produces Glycated Hemoglobin (HbA1c) proportional to mean plasma glucose over the prior 8-12 weeks?",
+      "rationale": "Glucose condenses non-enzymatically with the N-terminal valine of hemoglobin beta-chains to form a stable ketoamine adduct.",
+      "choices": [
+        {
+          "text": "Renal tubular glucose threshold spill",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatic enzymatic phosphorylation rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-enzymatic glucose-valine N-terminal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acute 24-hour postprandial insulin peak",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can HbA1c underestimate true average blood glucose in a patient with homozygous sickle cell disease (HbSS) or chronic hemolytic anemia?",
+      "rationale": "Accelerated red-cell destruction shortens erythrocyte lifespan well below 120 days, leaving less time for hemoglobin glycation (use fructosamine instead).",
+      "choices": [
+        {
+          "text": "HbS binds glucose 5x faster than HbA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reticulocytes lack cytoplasmic hexokinase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High bilirubin inhibits HPLC absorbance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shortened RBC lifespan cuts glycation time",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a sharp, narrow monoclonal peak ('M-spike') in the gamma region on serum protein electrophoresis (SPEP) indicate?",
+      "rationale": "Clonal proliferation of a single plasma-cell line secreting homogeneous immunoglobulin—classic for multiple myeloma or MGUS.",
+      "choices": [
+        {
+          "text": "Monoclonal gammopathy (multiple myeloma)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatic cirrhosis beta-gamma bridging",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute-phase polyclonal bacterial sepsis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nephrotic syndrome alpha-2 elevation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Deficiency of which enzyme causes classic neonatal galactosemia, presenting with jaundice, hepatomegaly, cataracts, and non-glucose reducing substances in urine?",
+      "rationale": "Galactose-1-phosphate uridylyltransferase (GALT) deficiency accumulates toxic galactose-1-phosphate and galactitol once milk feeding begins.",
+      "choices": [
+        {
+          "text": "Pyruvate kinase erythrocyte isoform",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Galactose-1-phosphate uridylyltransferase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Glucose-6-phosphatase hepatic enzyme",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aldolase B hepatic fructose cleavage",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which serum enzyme elevation (>3x upper limit of normal) provides superior diagnostic specificity and duration over amylase in acute pancreatitis?",
+      "rationale": "Serum lipase originates almost exclusively from pancreatic acinar cells and remains elevated 7-14 days, avoiding salivary or gynecologic false positives.",
+      "choices": [
+        {
+          "text": "Serum acid phosphatase elevation alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated alkaline phosphatase >3x ULN",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum lipase >3x ULN (more specific)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Plasma cholinesterase 50% elevation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which acid-base and electrolyte disturbance results from protracted vomiting of HCl-rich gastric juice?",
+      "rationale": "Loss of gastric H+ and Cl- plus aldosterone-driven renal K+ and H+ wasting produces hypochloremic, hypokalemic metabolic alkalosis.",
+      "choices": [
+        {
+          "text": "Hyperchloremic normal-AG met. acidosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute uncompensated respiratory acidosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-anion-gap lactic metabolic acidosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypochloremic hypokalemic met. alkalosis",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is STAT plasma ammonia measured on an iced EDTA/heparin tube in a cirrhotic patient with acute asterixis and confusion?",
+      "rationale": "Failing hepatocellular urea synthesis allows neurotoxic ammonia to cross the blood-brain barrier, precipitating hepatic encephalopathy.",
+      "choices": [
+        {
+          "text": "Supports hepatic encephalopathy diagnosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Screens acute myocardial wall necrosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quantifies renal glomerular filtration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monitors warfarin anticoagulant therapy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

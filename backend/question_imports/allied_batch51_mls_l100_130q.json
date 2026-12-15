@@ -1,0 +1,3408 @@
+{
+  "MLS-111": [
+    {
+      "text": "What mass of anhydrous NaCl (MW = 58.44 g/mol) is required to prepare 500 mL of a 0.20 M physiological solution?",
+      "rationale": "Mass = Molarity x Volume (L) x Molar mass = 0.20 mol/L x 0.500 L x 58.44 g/mol = 5.84 g.",
+      "choices": [
+        {
+          "text": "5.84 g of NaCl",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "11.69 g of NaCl",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.58 g of NaCl",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.92 g of NaCl",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A bench technician adds 20 mL of patient serum to 180 mL of isotonic saline. What is the final dilution factor?",
+      "rationale": "Total volume = 20 + 180 = 200 mL; dilution factor = 20 / 200 = 1/10 (a 1:10 dilution).",
+      "choices": [
+        {
+          "text": "1:180 dilution",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1:10 dilution",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1:9 dilution",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1:20 dilution",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which normality corresponds to a 1.5 M solution of sulfuric acid (H2SO4) in complete acid-base neutralization?",
+      "rationale": "Because H2SO4 donates 2 protons (n = 2 equivalents/mol), Normality = Molarity x 2 = 1.5 x 2 = 3.0 N.",
+      "choices": [
+        {
+          "text": "1.5 N H2SO4",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6.0 N H2SO4",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3.0 N H2SO4",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "0.75 N H2SO4",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How many grams of dextrose powder are dissolved in 250 mL of a 5% (w/v) aqueous glucose reagent?",
+      "rationale": "A 5% (w/v) solution contains 5 g solute per 100 mL; for 250 mL, mass = 5 g x 2.5 = 12.5 g.",
+      "choices": [
+        {
+          "text": "25.0 g dextrose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5.0 g dextrose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1.25 g dextrose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "12.5 g dextrose",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What volume of 10.0 M stock HCl is needed to prepare 250 mL of 0.40 M working HCl acid?",
+      "rationale": "Using C1V1 = C2V2: V1 = (0.40 M x 250 mL) / 10.0 M = 100 / 10 = 10.0 mL (always add acid slowly into water).",
+      "choices": [
+        {
+          "text": "10.0 mL stock HCl",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "40.0 mL stock HCl",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4.0 mL stock HCl",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "25.0 mL stock HCl",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Convert a fasting plasma glucose of 126 mg/dL into SI units (mmol/L; glucose MW = 180 g/mol).",
+      "rationale": "Multiply mg/dL by 10 to get mg/L (1,260 mg/L), then divide by 180 g/mol (or divide mg/dL by 18) = 7.0 mmol/L.",
+      "choices": [
+        {
+          "text": "3.5 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "7.0 mmol/L",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "22.7 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "12.6 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Calculate the pH of a dilute strong acid reagent whose hydrogen ion concentration [H+] is 1.0 x 10^-4 mol/L.",
+      "rationale": "pH = -log10[H+] = -log10(1.0 x 10^-4) = 4.00.",
+      "choices": [
+        {
+          "text": "pH 0.0001",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "pH 10.00",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "pH 4.00",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "pH 1.40",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A serial 1:2 dilution is carried out across 4 consecutive tubes starting from undiluted serum. What is the dilution in Tube 4?",
+      "rationale": "Each step halves concentration: (1/2)^4 = 1/16 (a 1:16 dilution).",
+      "choices": [
+        {
+          "text": "1:4 dilution",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1:8 dilution",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1:32 dilution",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1:16 dilution",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How many microliters (uL) equal 0.045 milliliters (mL) when setting a micropipette?",
+      "rationale": "Because 1 mL = 1,000 uL, multiply 0.045 mL x 1,000 = 45 uL.",
+      "choices": [
+        {
+          "text": "45 uL",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "450 uL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4.5 uL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.45 uL",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which glassware piece delivers the highest volumetric precision when preparing a primary standard solution?",
+      "rationale": "Class A volumetric flasks are calibrated to contain (TC) one exact volume at 20 C with minimal tolerance error.",
+      "choices": [
+        {
+          "text": "Plastic specimen cup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Class A volumetric flask",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Erlenmeyer conical flask",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Graduated glass beaker",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-112": [
+    {
+      "text": "Which Biosafety Level (BSL) containment is required when propagating Mycobacterium tuberculosis cultures in a reference lab?",
+      "rationale": "Airborne agents capable of causing serious or lethal inhalation infection (such as M. tuberculosis) require BSL-3 negative-pressure facilities and certified BSCs.",
+      "choices": [
+        {
+          "text": "Biosafety Level 2 (BSL-2)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Biosafety Level 3 (BSL-3)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Open bench without hood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Biosafety Level 1 (BSL-1)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana Health Service healthcare waste segregation rules, which bin color receives infectious blood-soaked swabs?",
+      "rationale": "Infectious clinical and laboratory waste goes into yellow leak-proof biohazard bags/bins, whereas general non-infectious waste uses black bins.",
+      "choices": [
+        {
+          "text": "Black general waste bin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Green kitchen food bin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Yellow biohazard bin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blue paper recycling bin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which laboratory procedure generates the highest risk of infectious aerosol exposure if performed on an open bench?",
+      "rationale": "Vortexing, sonicating, vigorous pipetting, and opening unsealed centrifuge buckets release respirable infectious aerosols unless contained inside a Biosafety Cabinet.",
+      "choices": [
+        {
+          "text": "Reading dry stained slides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Labeling empty barcode tubes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Logging results into LIS PC",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vortexing & open centrifuging",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the immediate sequence when a liquid HIV/HBV-positive serum sample spills across a stainless-steel benchtop?",
+      "rationale": "Alert nearby staff, don PPE, cover spill with absorbent paper towels, flood gently with freshly diluted sodium hypochlorite (0.5% / 5,000 ppm), wait 10-20 min contact time, then clear into biohazard waste.",
+      "choices": [
+        {
+          "text": "Cover, flood 0.5% bleach, wait",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rinse directly down hand sink",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wipe fast with bare dry tissue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spray 70% alcohol and fan dry",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a Class II Biosafety Cabinet (BSC) protect both laboratory personnel and sterile cell/microbiology cultures?",
+      "rationale": "Inward front-grille airflow protects the worker, downward HEPA-filtered laminar flow keeps the work surface sterile, and HEPA exhaust protects the room.",
+      "choices": [
+        {
+          "text": "UV lamp running while working",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HEPA inward & laminar flow",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Positive air blowing outward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Charcoal odor filter only",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At what fill level must puncture-resistant sharps safety boxes be sealed and replaced in a phlebotomy bay?",
+      "rationale": "Sealing at the three-quarters (75%) fill line prevents protruding needles from piercing hands during disposal.",
+      "choices": [
+        {
+          "text": "Once every calendar year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At ten percent bottom layer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At three-quarters (75%) full",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "When completely overflowing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 70% ethanol more bactericidal on clean bench surfaces than 95% or 100% absolute alcohol?",
+      "rationale": "Water is essential for protein denaturation; 70% alcohol penetrates bacterial cell walls efficiently without instantly coagulating surface proteins into a protective crust.",
+      "choices": [
+        {
+          "text": "Absolute alcohol freezes cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "95% alcohol leaves sticky sugar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "70% alcohol dissolves glass tubes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water aids protein denaturation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What document provides chemical hazard classifications, safe handling, PPE, and first-aid steps for every lab reagent?",
+      "rationale": "Safety Data Sheets (SDS, formerly MSDS) accompany all hazardous chemicals and must remain accessible to bench staff at all times.",
+      "choices": [
+        {
+          "text": "Safety Data Sheet (SDS)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Equipment warranty card",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patient consent register",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Daily QC Levey-Jennings log",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is mouth pipetting strictly prohibited across all clinical and teaching laboratories?",
+      "rationale": "Mouth pipetting risks direct ingestion of infectious pathogens, inhalation of toxic vapors, and chemical burns; always use mechanical pipette aids.",
+      "choices": [
+        {
+          "text": "Slows down reagent throughput",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents pathogen/toxin intake",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dilutes calibration standards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Breaks glass serological tips",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In what sequence should contaminated laboratory PPE be removed (doffed) to avoid self-contamination?",
+      "rationale": "Remove heavily soiled gloves first, perform hand hygiene, remove goggles/face shield, untie gown from clean inside/back, remove mask by straps, and wash hands.",
+      "choices": [
+        {
+          "text": "Gown over gloved bloody hands",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mask first, then dirty gloves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gloves first, handwash, gown/mask",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Keep gloves on until outside",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-113": [
+    {
+      "text": "During which phase of the eukaryotic cell cycle does semi-conservative nuclear DNA replication occur?",
+      "rationale": "Chromosomal DNA duplicates strictly during S (Synthesis) phase between G1 growth and G2 pre-mitotic preparation.",
+      "choices": [
+        {
+          "text": "G0 resting phase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "G1 (Gap 1) phase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "S (Synthesis) phase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "M (Mitosis) phase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which meiotic error produces the extra chromosome 21 (47,XX,+21) responsible for most cases of Down syndrome?",
+      "rationale": "Failure of homologous chromosomes or sister chromatids to separate properly (meiotic nondisjunction) yields trisomic gametes.",
+      "choices": [
+        {
+          "text": "Telomeric repeat shortening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Silent point substitution",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Balanced reciprocal shift",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Meiotic nondisjunction",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "If both parents are sickle cell trait carriers (HbAS x HbAS), what is the probability each pregnancy yields an affected HbSS child?",
+      "rationale": "Standard Mendelian monohybrid segregation yields 25% HbAA (normal), 50% HbAS (carrier), and 25% HbSS (sickle cell anemia).",
+      "choices": [
+        {
+          "text": "25% probability (1 in 4)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "50% probability (1 in 2)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100% probability (all kids)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "75% probability (3 in 4)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which mitochondrial function explains why mitochondrial DNA disorders exhibit strictly maternal inheritance?",
+      "rationale": "Sperm mitochondria are excluded/degraded at fertilization, so zygotes inherit mitochondrial DNA (encoding oxidative phosphorylation subunits) solely from the oocyte.",
+      "choices": [
+        {
+          "text": "Ribosomes replicate free mtDNA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oocyte supplies all zygote mtDNA",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nuclear pores export mtDNA out",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paternal Y carries ATP genes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cellular organelle houses acid hydrolases at pH ~4.8 to digest worn organelles and phagocytosed bacteria?",
+      "rationale": "Lysosomes fuse with phagosomes and autophagosomes to degrade macromolecules via acidic hydrolytic enzymes.",
+      "choices": [
+        {
+          "text": "Peroxisomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Centrosomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lysosomes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Smooth ER",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which karyotype abnormality characterizes Turner syndrome in phenotypic females?",
+      "rationale": "Monosomy X (45,X) causes short stature, webbed neck, streak ovaries, and primary amenorrhea.",
+      "choices": [
+        {
+          "text": "47,XX,+13 (Patau)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "47,XXY (Klinefelter)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "47,XY,+18 (Edwards)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "45,X (monosomy X)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'nonsense' point mutation alter protein translation compared to a 'missense' mutation?",
+      "rationale": "A nonsense mutation converts an amino-acid codon into a premature stop codon (UAA, UAG, UGA), truncating the polypeptide.",
+      "choices": [
+        {
+          "text": "Creates premature stop codon",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Swaps one amino acid for other",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaves amino acid unchanged",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deletes entire chromosome arm",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which phase of mitosis aligns condensed sister chromatids along the equatorial plate for karyotype metaphase spreads?",
+      "rationale": "Colchicine arrests dividing lymphocytes in metaphase when chromosomes are maximally condensed and aligned at the spindle equator.",
+      "choices": [
+        {
+          "text": "Anaphase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Metaphase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prophase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Telophase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do males express X-linked recessive disorders such as G6PD deficiency or hemophilia A far more frequently than females?",
+      "rationale": "Males are hemizygous (XY) with only one X chromosome, so a single mutant allele expresses clinically without a second normal X copy.",
+      "choices": [
+        {
+          "text": "Y chromosome activates mutant X",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fathers pass X to all sons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Males have only one X copy (XY)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Females inactivate both X copies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cytoskeletal fibers form the mitotic spindle apparatus that pulls sister chromatids toward opposite poles?",
+      "rationale": "Hollow alpha/beta-tubulin microtubules assemble from centrosomes into kinetochore and polar spindle fibers.",
+      "choices": [
+        {
+          "text": "Keratin intermediate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Actin microfilaments",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Collagen triple helix",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tubulin microtubules",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-114": [
+    {
+      "text": "According to the Henderson-Hasselbalch equation, within what range around its pKa does a weak acid provide maximal buffering?",
+      "rationale": "A conjugate acid-base pair buffers pH most effectively within +/- 1.0 pH unit of its pKa, peaking when [A-] equals [HA] (pH = pKa).",
+      "choices": [
+        {
+          "text": "At pH equal to 14.0 minus pKa",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At least 4 units above pKa",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only below pH 1.0 strong acid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Within pKa +/- 1.0 pH unit",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which covalent bond links individual alpha-amino acids together to form the primary structure of a protein?",
+      "rationale": "Condensation between the alpha-carboxyl group of one amino acid and the alpha-amino group of the next forms a planar amide (peptide) bond.",
+      "choices": [
+        {
+          "text": "Peptide (amide) covalent bond",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Disulfide thiol cross-bridge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glycosidic acetal ether link",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phosphodiester 3'-5' bridge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which non-covalent interaction primarily stabilizes alpha-helices and beta-pleated sheets in protein secondary structure?",
+      "rationale": "Regular hydrogen bonding between backbone carbonyl oxygen (C=O) and amide hydrogen (N-H) atoms locks local folding motifs.",
+      "choices": [
+        {
+          "text": "Hydrophobic heme rings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Backbone hydrogen bonds",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ionic salt-bridge chains",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Covalent ester crosslinks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does an enzyme accelerate a biochemical reaction inside a clinical chemistry assay?",
+      "rationale": "Enzymes stabilize the transition state to lower activation energy (Ea), speeding equilibrium attainment without altering overall delta-G.",
+      "choices": [
+        {
+          "text": "Shifts equilibrium toward A",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases overall free energy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lowers activation energy (Ea)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Consumes itself in products",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which disaccharide composed of glucose and galactose is non-reducing or reducing—and which sugar is non-reducing?",
+      "rationale": "Sucrose (glucose + fructose linked via both anomeric carbons) lacks a free hemiacetal/hemiketal group and gives a negative Benedict's reducing test.",
+      "choices": [
+        {
+          "text": "Lactose (galactose-glucose)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maltose (glucose-glucose)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free D-glucose monosaccharide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sucrose (non-reducing sugar)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do biological plasma membranes form stable lipid bilayers spontaneously in aqueous body fluids?",
+      "rationale": "Amphipathic phospholipids orient hydrophilic polar heads toward water while sequestering hydrophobic fatty-acyl tails inward via the hydrophobic effect.",
+      "choices": [
+        {
+          "text": "Amphipathic phospholipid polarity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Covalent bonding between tails",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High intracellular sodium pumps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rigid cholesterol crystal sheets",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which amino acid carries a sulfhydryl (-SH) side chain capable of oxidizing to form covalent disulfide bonds in antibodies?",
+      "rationale": "Two cysteine residues oxidize to form a stabilizing cystine disulfide bridge essential for extracellular protein and immunoglobulin structure.",
+      "choices": [
+        {
+          "text": "Methionine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cysteine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Alanine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serine",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What happens to a serum enzyme's catalytic activity when heated sharply to 75 C before substrate addition?",
+      "rationale": "Excess heat disrupts weak hydrogen and hydrophobic bonds, denaturing the 3D active-site conformation and causing irreversible loss of activity.",
+      "choices": [
+        {
+          "text": "Lowering of substrate Km value",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Permanent doubling of Vmax rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thermal denaturation of active site",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Conversion into stable coenzyme",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which storage polysaccharide in human liver and skeletal muscle features alpha-1,4 chains with frequent alpha-1,6 branches?",
+      "rationale": "Glycogen's dense alpha-1,6 branching every 8–12 residues creates many non-reducing ends for rapid glucose mobilization.",
+      "choices": [
+        {
+          "text": "Cellulose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chitin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Amylose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glycogen",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Michaelis-Menten enzyme kinetics, what does Km physically represent?",
+      "rationale": "Km is the substrate concentration at which initial reaction velocity (v0) reaches exactly half of maximal velocity (0.5 Vmax), reflecting inverse affinity.",
+      "choices": [
+        {
+          "text": "Substrate concentration at 1/2 Vmax",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inhibitor dissociation constant",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total enzyme concentration used",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maximal velocity at infinite S",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-115": [
+    {
+      "text": "How is total magnification calculated on a compound brightfield microscope?",
+      "rationale": "Multiply the ocular eyepiece magnification (typically 10x) by the selected objective lens magnification (e.g., 10x x 100x oil = 1,000x).",
+      "choices": [
+        {
+          "text": "Ocular x objective magnification",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Condenser height x lamp watts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ocular + objective magnification",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Objective / numerical aperture",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is immersion oil (refractive index ~1.515) placed between the glass slide and the 100x objective lens?",
+      "rationale": "Matching the refractive index of glass prevents light rays from refracting away at the air-glass interface, preserving numerical aperture and resolution.",
+      "choices": [
+        {
+          "text": "Stains bacterial capsules purple",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Matches glass RI to stop refraction",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cools hot halogen lamp filaments",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Magnifies image an extra 50x",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a clinical centrifuge, how does Relative Centrifugal Force (RCF, in g) scale with rotor speed (RPM) at fixed radius?",
+      "rationale": "RCF = 1.118 x 10^-5 x r x (RPM)^2; doubling rotor RPM quadruples the centrifugal g-force exerted on blood tubes.",
+      "choices": [
+        {
+          "text": "Inversely proportional to RPM",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Independent of rotor radius",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proportional to square of RPM",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Linearly proportional to RPM",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What physical wave property limits the maximum resolving power (~0.2 um) of a conventional light microscope?",
+      "rationale": "Diffraction of visible light wavelengths (400–700 nm) restricts resolution (d = 0.61 lambda / NA); shorter electron wavelengths resolve nanometers.",
+      "choices": [
+        {
+          "text": "Color of stainless benchtop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Voltage of wall power outlet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thickness of glass microscope slide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diffraction & wavelength of light",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ionizing radiation type carries the highest linear energy transfer (LET) and internal biological hazard if inhaled or ingested?",
+      "rationale": "Heavy doubly charged alpha particles (2 protons, 2 neutrons) deposit dense ionization over microns—stopped by paper externally but severe internally.",
+      "choices": [
+        {
+          "text": "Alpha particles",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Gamma ray photons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnostic X-rays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Visible UV light",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to Ohm's Law (V = IR), what current flows through a 240-ohm electrophoresis heater connected across 120 volts?",
+      "rationale": "Current I = V / R = 120 V / 240 ohms = 0.50 amperes.",
+      "choices": [
+        {
+          "text": "2.00 A",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.50 A",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "120.0 A",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "28,800 A",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must opposing buckets in a swing-out clinical centrifuge always be balanced by mass rather than visual volume alone?",
+      "rationale": "Unbalanced rotor loads generate destructive radial vibrations at high RPM that can shear rotor spindles and shatter biohazardous tubes.",
+      "choices": [
+        {
+          "text": "Lowers serum potassium readings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speeds up fibrin clot formation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents rotor vibration & breakage",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Improves lamp light intensity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In blood vessels, how does Poiseuille's law relate laminar volume flow rate (Q) to vessel internal radius (r)?",
+      "rationale": "Flow rate is proportional to the fourth power of radius (r^4), so halving an arteriole's radius reduces blood flow sixteen-fold.",
+      "choices": [
+        {
+          "text": "Independent of blood viscosity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inversely proportional to r^2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Linearly proportional to radius",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proportional to r^4 (fourth power)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which step establishes proper Koehler illumination on a diagnostic microscope before reading blood films?",
+      "rationale": "Focus specimen, close field diaphragm, center condenser screws, adjust condenser height until field iris edges are sharp, then open iris just past field of view.",
+      "choices": [
+        {
+          "text": "Center & focus field diaphragm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Remove condenser lens completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Close aperture diaphragm shut",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Turn lamp brightness to minimum",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to the inverse-square law of radiation safety, tripling your distance from an unshielded gamma source reduces exposure to:",
+      "rationale": "Intensity falls as 1/d^2; tripling distance (3x) lowers radiation dose rate to 1/(3^2) = 1/9th (~11%).",
+      "choices": [
+        {
+          "text": "One-half (1/2) of original dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One-ninth (1/9) of original dose",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Three times the original dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One-third (1/3) of original dose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-116": [
+    {
+      "text": "Which structural feature reliably distinguishes prokaryotic bacterial cells from eukaryotic fungal or protozoan cells?",
+      "rationale": "Prokaryotes lack a membrane-bound nucleus and membrane-bound organelles, possessing 70S ribosomes and circular chromosomal DNA in a nucleoid.",
+      "choices": [
+        {
+          "text": "Linear chromosomes in nucleolus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "No membrane-bound nucleus; 70S",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chitin cell wall with Golgi",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "80S ribosomes with mitochondria",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In binomial nomenclature, how is the causative agent of falciparum malaria written correctly?",
+      "rationale": "Genus is capitalized, species is lowercase, and both are italicized (or underlined when handwritten): Plasmodium falciparum.",
+      "choices": [
+        {
+          "text": "Plasmodium Falciparum (plain)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PLASMODIUM FALCIPARUM (caps)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plasmodium falciparum (italic)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "plasmodium Falciparum (bold)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which structural polymer reinforces the rigid cell walls of medically important fungi such as Candida and Aspergillus?",
+      "rationale": "Fungal cell walls contain chitin (N-acetylglucosamine polymer) and beta-glucans, unlike bacterial peptidoglycan or plant cellulose.",
+      "choices": [
+        {
+          "text": "Cross-linked peptidoglycan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lignified plant cellulose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mycolic acid wax alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chitin and beta-glucans",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are viruses classified as obligate intracellular parasites rather than free-living cellular organisms?",
+      "rationale": "Viruses lack ribosomes, ATP-generating machinery, and metabolic enzymes, relying entirely on host cell machinery to replicate.",
+      "choices": [
+        {
+          "text": "Lack ribosomes & energy enzymes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Divide by binary fission in broth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contain both DNA and RNA always",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Possess dual circular nuclei",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Arrange standard Linnaean taxonomic ranks from broadest to most specific.",
+      "rationale": "Kingdom, Phylum, Class, Order, Family, Genus, Species narrows biological classification progressively.",
+      "choices": [
+        {
+          "text": "Kingdom, Class, Phylum, Family...",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kingdom, Phylum, Class, Order...",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Genus, Family, Order, Class...",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phylum, Kingdom, Order, Class...",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which eukaryotic kingdom includes single-celled motile parasites such as Giardia, Trichomonas, and Plasmodium?",
+      "rationale": "Protozoa are unicellular heterotrophic eukaryotes traditionally grouped under Kingdom Protista.",
+      "choices": [
+        {
+          "text": "Fungi (yeasts/molds)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plantae (autotrophs)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protista (protozoa)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Monera (prokaryotes)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do helminths (nematodes, cestodes, trematodes) differ fundamentally from protozoa in medical parasitology?",
+      "rationale": "Helminths are multicellular macroscopic worms with differentiated organ systems, whereas protozoa are single-celled microscopic eukaryotes.",
+      "choices": [
+        {
+          "text": "Photosynthetic algae vs yeasts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prokaryotic rods vs viral capsids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acellular prions vs bacteria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Multicellular worms vs single-cell",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What biological process enables certain Gram-positive genera (Bacillus, Clostridium) to survive boiling and desiccation?",
+      "rationale": "Endospore formation encases DNA inside a dehydrated dipicolinic-acid cortex resistant to heat, drying, and routine disinfectants.",
+      "choices": [
+        {
+          "text": "Dormant endospore formation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid binary fission budding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conjugative plasmid transfer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Capsular slime secretion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which organelle in eukaryotic cells performs aerobic ATP synthesis and carries its own circular DNA?",
+      "rationale": "Mitochondria generate ATP via oxidative phosphorylation and reflect endosymbiotic bacterial ancestry.",
+      "choices": [
+        {
+          "text": "Rough ER sac",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mitochondrion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Golgi complex",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peroxisome",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which shared molecular feature supports common evolutionary ancestry across all cellular life forms?",
+      "rationale": "All cellular organisms use the nearly universal triplet genetic code translating DNA/RNA into L-amino-acid proteins via ribosomes.",
+      "choices": [
+        {
+          "text": "Equal diploid chromosome count",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identical rigid chitin walls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Universal triplet genetic code",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Presence of chloroplasts in all",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-117": [
+    {
+      "text": "Solve for concentration x in the Beer-Lambert linear calibration equation: 0.48 = 0.06x + 0.03.",
+      "rationale": "Subtract 0.03 from both sides (0.45 = 0.06x), then divide 0.45 / 0.06 = 7.5 mmol/L.",
+      "choices": [
+        {
+          "text": "x = 0.027",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "x = 8.5",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "x = 7.5",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "x = 4.5",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Using logarithm laws, simplify log10(10^5 / 10^2) when computing optical density ratios.",
+      "rationale": "By quotient and power rules, log10(10^(5-2)) = log10(10^3) = 3.",
+      "choices": [
+        {
+          "text": "1000",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "7",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.5",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In spectrophotometry, absorbance A relates to percent transmittance (%T) by A = 2 - log10(%T). Find A when %T = 10%.",
+      "rationale": "A = 2 - log10(10) = 2 - 1 = 1.00 absorbance unit.",
+      "choices": [
+        {
+          "text": "A = 1.00",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A = 0.50",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A = 2.00",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A = 0.10",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A bacterial culture doubles every 30 minutes starting from 500 CFU/mL. How many CFU/mL are present after 2 hours?",
+      "rationale": "Two hours equals 4 generations (120 / 30 = 4); N = 500 x 2^4 = 500 x 16 = 8,000 CFU/mL.",
+      "choices": [
+        {
+          "text": "4,000 CFU/mL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "8,000 CFU/mL",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "2,000 CFU/mL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "16,000 CFU/mL",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which concentration gives the exact midpoint (mean) of 20 daily glucose QC runs summing to 110.0 mmol/L?",
+      "rationale": "Mean = Sum / n = 110.0 / 20 = 5.50 mmol/L.",
+      "choices": [
+        {
+          "text": "5.00 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6.00 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5.50 mmol/L",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "2.20 mmol/L",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "If a creatinine assay calibration line has slope 0.004 abs/(umol/L) and y-intercept 0.020, find absorbance at 150 umol/L.",
+      "rationale": "y = mx + c = (0.004 x 150) + 0.020 = 0.600 + 0.020 = 0.620.",
+      "choices": [
+        {
+          "text": "0.600",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.080",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1.520",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.620",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Express 2.5 x 10^-6 moles per liter in standard micromolar (uM) units.",
+      "rationale": "Because 1 uM = 10^-6 M, 2.5 x 10^-6 M = 2.5 uM.",
+      "choices": [
+        {
+          "text": "2.5 uM",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "0.025 uM",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "25 uM",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "250 uM",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A stock disinfectant must be diluted 1 part bleach to 9 parts water. How much bleach is needed to make 2.0 liters total?",
+      "rationale": "Total parts = 1 + 9 = 10 parts; 1/10 of 2,000 mL = 200 mL bleach + 1,800 mL water.",
+      "choices": [
+        {
+          "text": "180 mL bleach",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "200 mL bleach",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "222 mL bleach",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20 mL bleach",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Simplify the algebraic expression (3x^2 * y^3) / (6x * y) for non-zero variables.",
+      "rationale": "Divide coefficients (3/6 = 1/2) and subtract exponents: x^(2-1) y^(3-1) = (x * y^2) / 2.",
+      "choices": [
+        {
+          "text": "(x^2 * y^2) / 2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2 * x * y^2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "(x * y^2) / 2",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "x * y^3 / 3",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which coefficient of variation (%CV) applies when a quality-control serum has mean 100 mg/dL and SD 2.5 mg/dL?",
+      "rationale": "%CV = (SD / Mean) x 100 = (2.5 / 100) x 100 = 2.5%.",
+      "choices": [
+        {
+          "text": "0.025%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "40.0%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "25.0%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.5%",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-121": [
+    {
+      "text": "What is the correct CLSI venipuncture Order of Draw when collecting blood culture, coagulation, serum, and CBC tubes?",
+      "rationale": "CLSI sequence prevents additive carryover: Blood culture -> Light-blue citrate -> Red/SST serum -> Green heparin -> Lavender EDTA -> Grey fluoride.",
+      "choices": [
+        {
+          "text": "Lavender, blue, red/SST, culture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Red/SST, lavender, blue, culture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blue, lavender, culture, red/SST",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Culture, blue, red/SST, lavender",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a lavender EDTA tube NEVER be drawn before a red-top serum or green heparin chemistry tube?",
+      "rationale": "Potassium-EDTA carryover falsely elevates serum potassium markedly while chelating calcium and magnesium to near-zero artifacts.",
+      "choices": [
+        {
+          "text": "Causes false high K+ & low Ca2+",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents blood from clotting fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Turns plasma bright dark green",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dilutes hemoglobin by fifty pct",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a light-blue 3.2% sodium citrate coagulation tube be filled completely to its etched fill line?",
+      "rationale": "Citrate binds calcium in a strict 9:1 blood-to-anticoagulant ratio; underfilling leaves excess citrate that falsely prolongs PT and aPTT.",
+      "choices": [
+        {
+          "text": "Preserves blood glucose levels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maintains 9:1 blood-citrate ratio",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents red cell osmotic lysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Activates platelets for aggregation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which pre-analytical phlebotomy mistake causes the highest rate of spurious hyperkalemia and red serum hemolysis?",
+      "rationale": "Leaving a tourniquet tight over 1 minute, vigorous tube shaking, or pulling blood forcefully through a narrow needle shears RBCs and releases intracellular K+.",
+      "choices": [
+        {
+          "text": "Drawing from median cubital vein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing alcohol prep to air dry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prolonged tourniquet & shaking",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Gentle 8-time tube inversion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which antecubital vein is preferred first for routine adult venipuncture due to size, stability, and low nerve risk?",
+      "rationale": "The median cubital vein is well-anchored, large, superficial, and sits safely away from the brachial artery and median nerve.",
+      "choices": [
+        {
+          "text": "Dorsal palmar wrist vein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anterior ankle saphenous",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Basilic vein over artery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Median cubital vein",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A ward nurse delivers an unlabeled EDTA blood tube accompanied by a signed request form. Mandatory laboratory action?",
+      "rationale": "Strict pre-analytical zero-tolerance policy rejects unlabeled or mislabeled specimens immediately; never relabel at reception—request a freshly drawn labeled sample.",
+      "choices": [
+        {
+          "text": "Reject and request fresh sample",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Guess identity from ward bed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Run CBC and add warning note",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Write patient name from form",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should an evacuated lavender EDTA tube be mixed immediately after venipuncture to prevent microclots?",
+      "rationale": "Gently invert the tube 8–10 full times immediately; vigorous shaking causes mechanical hemolysis, while omitting inversion leaves platelet clumps.",
+      "choices": [
+        {
+          "text": "Centrifuge before mixing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gentle 8-10 full inversions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leave upright without mixing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vigorous shaking for 30 sec",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When using a winged butterfly set with tubing to draw ONLY a light-blue citrate coagulation tube, what extra step is needed?",
+      "rationale": "Draw and discard a plain non-additive 'discard tube' first to purge dead-space air from the butterfly tubing so the citrate tube fills to 9:1.",
+      "choices": [
+        {
+          "text": "Shake butterfly line briskly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fill citrate tube halfway only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Draw discard tube to purge air",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skip tourniquet application",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dual patient-identification check must a phlebotomist perform BEFORE puncturing a conscious inpatient's arm?",
+      "rationale": "Ask the patient to state their full name and date of birth (or check wristband against request form) rather than asking 'Are you Kwame Mensah?'",
+      "choices": [
+        {
+          "text": "Read surname off side locker",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask visitor in corridor only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Check wall bed number sign",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask patient full name & DOB",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which capillary puncture site is safest for collecting newborn heel-prick blood without risking calcaneus osteomyelitis?",
+      "rationale": "Puncture the medial or lateral plantar heel surface (<2.0 mm depth), avoiding the central arch and posterior curvature where bone lies shallow.",
+      "choices": [
+        {
+          "text": "Medial or lateral plantar heel",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Infant index fingertip pad",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Central plantar arch mid-sole",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Posterior heel curve tip",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-122": [
+    {
+      "text": "What gravimetric method calibrates variable-volume air-displacement micropipettes accurately in a clinical lab?",
+      "rationale": "Dispensing distilled water onto an analytical balance and converting weighed mass to volume via temperature-specific water density verifies accuracy and precision.",
+      "choices": [
+        {
+          "text": "Weighing distilled water dispensed",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measuring drop width on filter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking plunger click sound",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Comparing against plastic ruler",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which daily preventive maintenance check protects centrifuge rotors and staff before starting morning runs?",
+      "rationale": "Inspect rotor buckets and O-rings for cracks or corrosion, clean spills with neutral detergent, and verify balanced opposite loads before locking lid.",
+      "choices": [
+        {
+          "text": "Open lid while rotor spins down",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inspect rotor cracks & balance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oil rotor spindle with engine oil",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bleach aluminum buckets daily",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you clean immersion oil off a 100x microscope objective at the end of a bench shift?",
+      "rationale": "Wipe gently with dry lens tissue (or lens paper slightly moistened with manufacturer-approved cleaner)—never use harsh xylene or rough paper towels.",
+      "choices": [
+        {
+          "text": "Cotton swab dipped in bleach",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pure acetone or xylene soak",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Soft lens tissue (no xylene)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dry rough brown paper towel",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What component inside a UV-Vis spectrophotometer isolates one narrow wavelength band from the light source?",
+      "rationale": "The monochromator (diffraction grating or prism paired with exit slit) selects the target analytical wavelength passing through the cuvette.",
+      "choices": [
+        {
+          "text": "Photomultiplier tube detector",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quartz sample cuvette holder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Digital LCD absorbance screen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monochromator (grating/prism)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must quartz cuvettes replace standard polystyrene plastic cuvettes when measuring absorbance in the UV range (<340 nm)?",
+      "rationale": "Plastic and ordinary glass absorb UV light strongly below 340 nm, whereas fused quartz transmits UV cleanly down to ~190 nm.",
+      "choices": [
+        {
+          "text": "Quartz transmits UV <340 nm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Plastic dissolves in distilled H2O",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glass turns purple under UV",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quartz magnifies sample volume",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How is proper steam penetration and sterilization verified inside every autoclave load?",
+      "rationale": "Combine chemical indicator tape/strips in every pack with weekly biological spore indicators (Geobacillus stearothermophilus) incubated post-cycle.",
+      "choices": [
+        {
+          "text": "Timing 5 minutes at boiling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chemical strips + spore vials",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Smelling steam exhaust vent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking outside paint warmth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which daily log verifies that blood bank and reagent refrigerators maintain +2 C to +8 C continuously?",
+      "rationale": "Recording min/max calibrated digital thermometer readings twice daily onto a temperature log chart flags compressor drift before reagents spoil.",
+      "choices": [
+        {
+          "text": "Touching glass door with palm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking frost on freezer floor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Twice-daily min/max temp log",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Monthly power utility invoice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should pH meter glass electrodes be stored in 3 M KCl storage solution rather than distilled water?",
+      "rationale": "Distilled water leaches ions out of the hydrated glass bulb and reference junction, causing sluggish drift; 3 M KCl keeps the junction hydrated and stable.",
+      "choices": [
+        {
+          "text": "Sterilizes electrode from bacteria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dissolves protein clots instantly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calibrates pH 14.0 automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keeps glass bulb & junction stable",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'zeroing' (blanking) a spectrophotometer with reagent blank accomplish before reading patient samples?",
+      "rationale": "Setting absorbance to 0.000 on the blank cancels background absorbance from cuvette walls, solvent, and colored reagents.",
+      "choices": [
+        {
+          "text": "Subtracts reagent & cuvette color",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cleans optical diffraction slit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Doubles lamp bulb brightness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts transmittance to %CV",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which precaution ensures accurate readings on a four-decimal analytical balance?",
+      "rationale": "Level the bubble spirit, close draft-shield glass doors, tare the weigh boat, and handle containers with forceps rather than warm moist fingers.",
+      "choices": [
+        {
+          "text": "Leave side glass doors wide open",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Level balance & close draft doors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Weigh hot flasks straight off oven",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lean elbows onto bench surface",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-123": [
+    {
+      "text": "Which rate-limiting enzyme regulates cholesterol biosynthesis and is competitively inhibited by statin drugs?",
+      "rationale": "HMG-CoA reductase converts HMG-CoA to mevalonate; statins block it, upregulating hepatic LDL receptors to clear plasma LDL-cholesterol.",
+      "choices": [
+        {
+          "text": "Acetyl-CoA carboxylase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HMG-CoA reductase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lipoprotein lipase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "LCAT plasma enzyme",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which plasma lipoprotein class transports dietary triglycerides from intestinal enterocytes into lymph and blood?",
+      "rationale": "Chylomicrons assemble apoB-48 with absorbed dietary lipids, giving postprandial serum a creamy lipemic turbidity.",
+      "choices": [
+        {
+          "text": "LDL particles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Albumin-FFA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chylomicrons",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "HDL particles",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which vitamin-derived coenzyme is essential for pyruvate dehydrogenase and alpha-ketoglutarate dehydrogenase complexes?",
+      "rationale": "Thiamine pyrophosphate (TPP, Vitamin B1) catalyzes oxidative decarboxylation of alpha-keto acids; deficiency impairs ATP production and causes beriberi/Wernicke.",
+      "choices": [
+        {
+          "text": "Phylloquinone (Vitamin K)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Retinoic acid (Vitamin A)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Biotin carboxylase (B7)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thiamine pyrophosphate (B1)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which laboratory pattern distinguishes primary hypothyroidism from secondary pituitary hypothyroidism?",
+      "rationale": "Primary thyroid gland failure lowers free T4 while removing negative feedback, causing markedly elevated anterior pituitary TSH.",
+      "choices": [
+        {
+          "text": "Low free T4 with high TSH",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low free T4 with low TSH",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High free T4 with low TSH",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High free T4 with high TSH",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In heme catabolism, how is lipid-soluble unconjugated bilirubin made water-soluble for biliary excretion?",
+      "rationale": "Hepatocyte UDP-glucuronosyltransferase (UGT1A1) conjugates bilirubin with glucuronic acid to form water-soluble bilirubin diglucuronide.",
+      "choices": [
+        {
+          "text": "Renal tubular oxidation step",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatic glucuronide conjugation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Intestinal iron chelation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Splenic albumin cleavage",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hormone secreted by adrenal zona glomerulosa increases renal distal Na+ reabsorption and K+/H+ excretion?",
+      "rationale": "Aldosterone binds mineralocorticoid receptors in principal and intercalated cells to expand extracellular volume and regulate potassium.",
+      "choices": [
+        {
+          "text": "Epinephrine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cortisol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aldosterone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Calcitonin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which nucleotide base-pairing rule maintains uniform double-helix diameter in Watson-Crick DNA?",
+      "rationale": "Purine-pyrimidine complementary hydrogen bonding pairs Adenine with Thymine (2 H-bonds) and Guanine with Cytosine (3 H-bonds).",
+      "choices": [
+        {
+          "text": "A-U (3 bonds) and G-C (2 bonds)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A-G (2 bonds) and C-T (3 bonds)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A-C (2 bonds) and G-T (3 bonds)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A-T (2 bonds) and G-C (3 bonds)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hormone promotes glycogen synthesis, glycolysis, and lipogenesis in the well-fed postprandial state?",
+      "rationale": "Pancreatic beta-cell insulin activates protein phosphatases that dephosphorylate and activate glycogen synthase and acetyl-CoA carboxylase.",
+      "choices": [
+        {
+          "text": "Insulin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Epinephrine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cortisol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glucagon",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which vitamin deficiency impairs gamma-carboxylation of clotting factors II, VII, IX, and X, prolonging PT/INR?",
+      "rationale": "Vitamin K acts as cofactor for hepatic gamma-glutamyl carboxylase needed to add calcium-binding Gla residues onto clotting factors.",
+      "choices": [
+        {
+          "text": "Vitamin E",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin K",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin B12",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin D",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hepatic pathway converts excess acetyl-CoA into water-soluble fuel molecules (acetoacetate, beta-hydroxybutyrate) during starvation or DKA?",
+      "rationale": "Hepatic mitochondrial ketogenesis exports ketone bodies to brain and muscle when oxaloacetate is diverted into gluconeogenesis.",
+      "choices": [
+        {
+          "text": "Pentose phosphate shunt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urea ornithine cycle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatic ketogenesis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cori lactate cycle",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-124": [
+    {
+      "text": "Which organic functional group defines carboxylic acids such as acetic acid and lactic acid?",
+      "rationale": "A carbonyl group bonded directly to a hydroxyl group (-COOH) confers weak acidity via resonance stabilization of the carboxylate anion.",
+      "choices": [
+        {
+          "text": "Aldehyde group (-CHO)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ketone carbonyl (-CO-)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carboxyl group (-COOH)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Primary amine (-NH2)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What structural requirement creates chiral enantiomers (non-superimposable mirror images) in L-amino acids and D-glucose?",
+      "rationale": "An sp3-hybridized tetrahedral carbon bonded to four different substituent groups forms an asymmetric stereocenter.",
+      "choices": [
+        {
+          "text": "Linear alkane hydrocarbon chain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Planar benzene aromatic ring",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double bond with identical ends",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carbon with 4 distinct groups",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which simple chemical reagent distinguishes an aldehyde from a ketone via formation of a shiny silver mirror?",
+      "rationale": "Tollens' reagent (ammoniacal silver nitrate) oxidizes aldehydes to carboxylates while reducing Ag+ to metallic silver; ketones do not react.",
+      "choices": [
+        {
+          "text": "Tollens' silver mirror test",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Litmus paper color check",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lucas zinc chloride test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bromine water decolorization",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In liquid-liquid organic extraction using a separatory funnel, why must you vent the stopcock frequently after gentle inversion?",
+      "rationale": "Volatile organic solvents (like diethyl ether or dichloromethane) build vapor pressure rapidly that can blow out the glass stopper.",
+      "choices": [
+        {
+          "text": "Mixes layers into permanent foam",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Releases volatile vapor pressure",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cools aqueous layer to freeze",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adds oxygen to oxidize solute",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Thin-Layer Chromatography (TLC) calculate the Retention Factor (Rf) of an unknown compound?",
+      "rationale": "Rf = Distance traveled by compound spot center divided by distance traveled by solvent front from the origin baseline (always 0 < Rf < 1).",
+      "choices": [
+        {
+          "text": "Total run time / spot diameter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Solvent distance / spot distance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spot distance / solvent distance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Spot width x plate thickness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a sharp narrow melting-point range (within 1-2 C) characterize a synthesized organic compound?",
+      "rationale": "Pure crystalline organic solids melt sharply over 1-2 C, whereas impurities broaden and depress the observed melting range.",
+      "choices": [
+        {
+          "text": "Rapid decomposition error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Heavy water contamination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Racemic mixture impurity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High chemical purity",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which reaction forms an ester (such as ethyl acetate) when a carboxylic acid reacts with an alcohol under acid catalysis?",
+      "rationale": "Fischer esterification condenses a carboxylic acid and an alcohol with loss of water to yield an ester linkage (-COOR).",
+      "choices": [
+        {
+          "text": "Fischer esterification",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Aldol addition reaction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Saponification hydrolysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free-radical halogenation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is adding a boiling chip (antibumping granule) essential before heating organic solvents in a distillation flask?",
+      "rationale": "Porous boiling chips provide nucleation sites for smooth bubble formation, preventing violent superheated bumping.",
+      "choices": [
+        {
+          "text": "Raises solvent boiling point 50 C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents violent superheated bumping",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Absorbs colored organic impurities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neutralizes acidic distillate vapors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which orbital hybridization gives the six carbons of benzene their flat hexagonal aromatic ring geometry?",
+      "rationale": "Each carbon in benzene is sp2-hybridized with 120-degree bond angles and a delocalized pi-electron cloud above and below the ring.",
+      "choices": [
+        {
+          "text": "sp linear geometry (180 deg)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "d2sp3 octahedral (90 deg)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "sp2 hybridization (120 deg)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "sp3 tetrahedral (109.5 deg)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which separation technique purifies a solid organic product by dissolving it in minimum hot solvent and cooling slowly?",
+      "rationale": "Recrystallization exploits temperature-dependent solubility differences so pure crystals form while soluble impurities remain in mother liquor.",
+      "choices": [
+        {
+          "text": "Centrifugation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple filtration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sublimation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recrystallization",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-125": [
+    {
+      "text": "According to the Beer-Lambert law (A = e * b * c), when does calibration linearity fail at very high analyte concentration?",
+      "rationale": "At high concentration, solute-solute interactions, refractive index shifts, and stray light cause absorbance to plateau below the straight line.",
+      "choices": [
+        {
+          "text": "Measuring at absorption peak",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zeroing with reagent blank",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using clean matched cuvettes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High concentration / stray light",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What physical principle enables pulse oximeters to estimate arterial oxygen saturation (SpO2) non-invasively?",
+      "rationale": "Oxyhemoglobin and deoxyhemoglobin absorb red (660 nm) and infrared (940 nm) light differently; pulsatile arterial ratios compute SpO2.",
+      "choices": [
+        {
+          "text": "Dual-wavelength red/IR absorption",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Thermal infrared heat emission",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ultrasonic Doppler blood velocity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Direct skin surface pH electrodes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do ion-selective electrodes (ISE) in clinical chemistry analyzers measure plasma Na+, K+, and Cl-?",
+      "rationale": "A selective membrane generates an electrical potential proportional to the logarithm of specific ion activity per the Nernst equation.",
+      "choices": [
+        {
+          "text": "Turbidimetric light scattering",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nernst membrane potential shift",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Colorimetric azo-dye absorbance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flame atomic emission intensity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In diagnostic medical ultrasound, how does increasing transducer frequency (e.g., 12 MHz vs 3.5 MHz) affect imaging?",
+      "rationale": "Higher frequency improves axial spatial resolution for superficial structures (thyroid, vessels) but attenuates faster, reducing tissue penetration depth.",
+      "choices": [
+        {
+          "text": "Produces ionizing X-ray scatter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates acoustic gel requirement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sharper resolution, shallower depth",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Deeper penetration, blurry image",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which physical transport process moves water across semipermeable red-cell membranes toward higher solute osmolarity?",
+      "rationale": "Osmosis is net passive diffusion of solvent water down its chemical potential gradient (from low to high effective solute concentration).",
+      "choices": [
+        {
+          "text": "Primary ATP-driven active pump",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bulk arterial hydrostatic push",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Facilitated glucose channel flow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Osmosis across semipermeable wall",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does blood behave as a non-Newtonian fluid whose apparent viscosity rises sharply at very low flow speeds?",
+      "rationale": "At low shear rates in small venules, red blood cells aggregate into stacked rouleaux, increasing flow resistance.",
+      "choices": [
+        {
+          "text": "Low-shear red cell rouleaux",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High arterial oxygen pressure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Constant plasma water density",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absence of plasma fibrinogen",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does nephelometry differ optically from turbidimetry when measuring serum immunoglobulins or CRP?",
+      "rationale": "Turbidimetry measures decreased transmitted light straight ahead (180 deg), whereas nephelometry measures light scattered at an angle (e.g., 70-90 deg) for higher sensitivity.",
+      "choices": [
+        {
+          "text": "Uses radioactive gamma counters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures scattered light at angle",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Separates bands by gel voltage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures straight transmitted beam",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In gel electrophoresis, which two factors primarily govern the migration velocity of DNA or SDS-coated proteins?",
+      "rationale": "Net electrical charge and molecular size/shape (against gel pore sieving and buffer viscosity) determine migration distance per volt.",
+      "choices": [
+        {
+          "text": "Sample color and tube brand",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cuvette optical path length",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Net charge and molecular size",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ambient room humidity level",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What biophysical mechanism underlies the resting membrane potential (approx. -70 mV) of excitable human cells?",
+      "rationale": "High resting potassium permeability lets K+ diffuse outward down its gradient until balanced by electrical attraction (Nernst equilibrium), maintained by Na+/K+-ATPase.",
+      "choices": [
+        {
+          "text": "Equal Cl- and Ca2+ permeability",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Passive ATP diffusion outward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Massive resting Na+ influx surge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "K+ efflux down gradient & pump",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which component inside a modern automated hematology analyzer sizes and counts blood cells via electrical impedance (Coulter principle)?",
+      "rationale": "As each poorly conductive blood cell passes through a tiny micro-aperture between electrodes, it displaces conductive electrolyte and generates a voltage pulse proportional to cell volume.",
+      "choices": [
+        {
+          "text": "Aperture electrical impedance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Flame photometer burner head",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "pH glass reference bulb",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ultrasound Doppler echo probe",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "MLS-126": [
+    {
+      "text": "Which cytological stain is the international gold standard for screening cervical Pap smears for squamous intraepithelial lesions?",
+      "rationale": "The Papanicolaou (Pap) stain provides crisp nuclear chromatin detail alongside cytoplasmic keratinization colors (orange G, eosin, light green).",
+      "choices": [
+        {
+          "text": "Papanicolaou (Pap) stain",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sudan Black B lipid dye",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ziehl-Neelsen acid-fast",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "India ink capsule halo",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must cervical cytology slides be sprayed or immersed in 95% ethanol fixative within seconds of smearing?",
+      "rationale": "Air-drying artifact swells nuclei, blurs chromatin texture, and mimics atypical enlargement, ruining diagnostic accuracy.",
+      "choices": [
+        {
+          "text": "Lyses all squamous epithelial cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents air-drying nuclear blur",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dissolves endocervical mucus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stains cytoplasm bright purple",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the central dogma of molecular biology, what enzyme synthesizes messenger RNA (mRNA) from a DNA template?",
+      "rationale": "RNA polymerase II transcribes protein-coding eukaryotic genes into pre-mRNA using complementary ribonucleotides (with U replacing T).",
+      "choices": [
+        {
+          "text": "DNA polymerase I",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aminoacyl synthetase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RNA polymerase II",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reverse transcriptase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What cellular features identify a normal inactivated X chromosome (Barr body) in a buccal mucosal smear from a 46,XX female?",
+      "rationale": "One X chromosome condenses into a dark, drumstick/plano-convex chromatin mass pressed tightly against the inner nuclear membrane.",
+      "choices": [
+        {
+          "text": "Extracellular cytoplasmic vacuole",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eosinophilic red granule cluster",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Twin nucleoli inside red cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Condensed chromatin on nuclear rim",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which three post-transcriptional modifications convert eukaryotic pre-mRNA into mature cytoplasmic mRNA?",
+      "rationale": "Addition of a 5' 7-methylguanosine cap, removal of non-coding introns via spliceosome splicing, and addition of a 3' poly-A tail.",
+      "choices": [
+        {
+          "text": "5' cap, intron splicing, poly-A",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Signal peptide cleavage & folding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DNA methylation, histone acetylation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Okazaki ligation & telomere add",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cytologic features distinguish malignant epithelial cells from benign reactive cells on fine-needle aspiration?",
+      "rationale": "High nuclear-to-cytoplasmic (N:C) ratio, hyperchromasia, irregular nuclear membranes, prominent nucleoli, and atypical mitoses point to malignancy.",
+      "choices": [
+        {
+          "text": "Smooth regular nuclear borders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High N:C ratio & irregular nuclei",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Abundant glycogenated cytoplasm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uniform small round pale nuclei",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'frameshift' insertion or deletion mutation disrupt protein synthesis more severely than a silent substitution?",
+      "rationale": "Adding or deleting nucleotides not divisible by three shifts the entire downstream triplet reading frame, scrambling amino acids and creating premature stops.",
+      "choices": [
+        {
+          "text": "Changes only one wobble base",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stabilizes mRNA poly-A tails",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shifts downstream triplet reading",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Increases promoter transcription",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which stain is paired with Pap stain on air-dried fine-needle aspiration (FNA) smears to highlight stromal matrix and cytoplasmic granules?",
+      "rationale": "Romanowsky-type stains (Diff-Quik / Giemsa) on air-dried smears complement alcohol-fixed Pap smears by emphasizing background mucin, colloid, and metachromatic stroma.",
+      "choices": [
+        {
+          "text": "Perls' Prussian blue iron",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Congo red amyloid birefring.",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alcian blue mucin stain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Romanowsky (Diff-Quik / Giemsa)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which genetic testing technique rapidly amplifies a targeted patient DNA exon millions of times for mutation screening?",
+      "rationale": "Polymerase Chain Reaction (PCR) uses heat-stable Taq polymerase and flanking primers across thermal cycles to amplify specific DNA sequences.",
+      "choices": [
+        {
+          "text": "Polymerase Chain Reaction (PCR)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Flow cytometry cell sorting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Karyotype Giemsa banding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Western protein immunoblot",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Hardy-Weinberg population genetics (p^2 + 2pq + q^2 = 1), if sickle allele frequency q = 0.10 in a population, what fraction are HbAS carriers?",
+      "rationale": "With q = 0.10, p = 1 - 0.10 = 0.90; carrier frequency 2pq = 2 x 0.90 x 0.10 = 0.18 (18%).",
+      "choices": [
+        {
+          "text": "81% (p^2 = 0.81)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "18% (2pq = 0.18)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1% (q^2 = 0.01)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10% (q = 0.10)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
