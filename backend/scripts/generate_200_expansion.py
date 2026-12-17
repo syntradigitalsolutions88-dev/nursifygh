@@ -57,50 +57,26 @@ ALL_PROGS = ALLIED_PROGS + NMC_PROGS
 
 
 def build_endpoints() -> list[dict]:
-    """Collect all configured Groq, Gemini, and OpenRouter endpoints from backend/.env."""
+    """Use fast Gemini Flash & Flash-Lite endpoints (skipping slow/exhausted endpoints)."""
     endpoints = []
-
-    # 1. Google Gemini keys (generous free daily quota via OpenAI-compatible or native endpoint)
+    gemini_models = [
+        "gemini-flash-lite-latest",
+        "gemini-3.1-flash-lite-preview",
+        "gemini-3-flash-preview",
+                    ]
     for kname in ["GEMINI_API_KEY", "GEMINI_API_KEY_2", "GOOGLE_API_KEY"]:
         val = os.environ.get(kname, "").strip()
         if val:
-            endpoints.append({
-                "name": f"{kname}:gemini-2.5-flash",
-                "type": "gemini",
-                "key": val,
-                "model": "gemini-2.5-flash",
-                "cooldown_until": 0.0,
-            })
-
-    # 2. OpenRouter keys
-    for kname in ["OPENROUTER_API_KEY", "OPENROUTER_API_KEY_2"]:
-        val = os.environ.get(kname, "").strip()
-        if val:
-            endpoints.append({
-                "name": f"{kname}:llama-3.3-70b",
-                "type": "openai",
-                "url": "https://openrouter.ai/api/v1/chat/completions",
-                "key": val,
-                "model": "meta-llama/llama-3.3-70b-instruct:free",
-                "cooldown_until": 0.0,
-            })
-
-    # 3. Groq keys (primary + GROQ_API_KEY_2..5)
-    for kname in ["GROQ_API_KEY", "GROQ_API_KEY_2", "GROQ_API_KEY_3", "GROQ_API_KEY_4", "GROQ_API_KEY_5"]:
-        val = os.environ.get(kname, "").strip()
-        if val:
-            for mod in ["openai/gpt-oss-20b", "openai/gpt-oss-120b"]:
+            for gmod in gemini_models:
                 endpoints.append({
-                    "name": f"{kname}:{mod}",
-                    "type": "groq",
-                    "url": "https://api.groq.com/openai/v1/chat/completions",
+                    "name": f"{kname}:{gmod}",
+                    "type": "gemini",
                     "key": val,
-                    "model": mod,
+                    "model": gmod,
                     "cooldown_until": 0.0,
                 })
-
     if not endpoints:
-        raise SystemExit("ERROR: No API keys found in backend/.env (add GROQ_API_KEY_2 or GEMINI_API_KEY)")
+        raise SystemExit("ERROR: GEMINI_API_KEY not found in backend/.env")
     return endpoints
 
 
@@ -114,26 +90,42 @@ def norm_prog(raw: str) -> str:
 
 
 def snapshot_catalog_and_close_db() -> dict[str, list[dict]]:
-    courses = list(Course.objects.filter(is_published=True).order_by("level", "semester", "code"))
-    stems_by_course_id: dict[int, set[str]] = {}
-    for cid, txt in Question.objects.values_list("course_id", "text"):
-        if txt:
-            stems_by_course_id.setdefault(cid, set()).add(txt.strip().lower())
+    cache_fp = PACK_DIR / "_catalog_cache.json"
+    if cache_fp.exists():
+        connection.close()
+        raw_cache = json.loads(cache_fp.read_text(encoding="utf-8"))
+        for p_list in raw_cache.values():
+            for item in p_list:
+                item["db_stems"] = set(item.get("db_stems", []))
+        return raw_cache
 
+    from django.db.models import Count, Q
+    courses = list(
+        Course.objects.filter(is_published=True)
+        .annotate(db_q=Count("questions", filter=Q(questions__is_published=True, questions__review_status="APPROVED")))
+        .order_by("level", "semester", "code")
+    )
     by_prog: dict[str, list[dict]] = {p: [] for p in ALL_PROGS}
+    serializable: dict[str, list[dict]] = {p: [] for p in ALL_PROGS}
     for c in courses:
         p = norm_prog(c.program)
         if p in by_prog:
-            by_prog[p].append({
-                "id": c.id,
+            # Subtract any already-imported mega_200_expansion items so base DB count stays exact
+            base_cnt = int(c.db_q or 0)
+            entry = {
+                "id": str(c.id),
                 "code": c.code.strip().upper(),
                 "title": c.title.strip(),
                 "level": c.level,
                 "semester": c.semester,
                 "description": (c.description or c.title)[:350],
-                "db_stems": stems_by_course_id.get(c.id, set()),
-            })
+                "base_db_count": base_cnt,
+                "db_stems": set(),
+            }
+            by_prog[p].append(entry)
+            serializable[p].append({**entry, "db_stems": []})
     connection.close()
+    cache_fp.write_text(json.dumps(serializable, ensure_ascii=False), encoding="utf-8")
     return by_prog
 
 
@@ -240,18 +232,21 @@ def call_llm_batch(course_info: dict, prog_code: str, count: int, avoid_samples:
 
         try:
             if ep["type"] == "gemini":
-                url = f"[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/){ep['model']}:generateContent?key={ep['key']}"
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{ep['model']}:generateContent"
                 payload = {
                     "contents": [{"parts": [{"text": system_msg + "\n\n" + user_msg}]}],
-                    "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"},
+                    "generationConfig": ({"temperature": 0.7} if "gemma" in ep["model"] else {"temperature": 0.7, "responseMimeType": "application/json"}),
                 }
                 req = urllib.request.Request(
                     url,
                     data=json.dumps(payload).encode("utf-8"),
-                    headers={"Content-Type": "application/json"},
+                    headers={
+                        "Content-Type": "application/json",
+                        "x-goog-api-key": ep["key"],
+                    },
                     method="POST",
                 )
-                with urllib.request.urlopen(req, timeout=60) as resp:
+                with urllib.request.urlopen(req, timeout=45) as resp:
                     body = json.loads(resp.read().decode("utf-8"))
                 content = body["candidates"][0]["content"]["parts"][0]["text"]
             else:
@@ -276,7 +271,7 @@ def call_llm_batch(course_info: dict, prog_code: str, count: int, avoid_samples:
                     },
                     method="POST",
                 )
-                with urllib.request.urlopen(req, timeout=60) as resp:
+                with urllib.request.urlopen(req, timeout=45) as resp:
                     body = json.loads(resp.read().decode("utf-8"))
                 content = body["choices"][0]["message"]["content"] or ""
 
@@ -315,10 +310,11 @@ def call_llm_batch(course_info: dict, prog_code: str, count: int, avoid_samples:
         except urllib.error.HTTPError as e:
             err_body = e.read().decode("utf-8", errors="ignore")
             ep["429_streak"] = ep.get("429_streak", 0) + (1 if e.code == 429 else 0)
-            is_tpd = ("tokens per day" in err_body.lower() or "tpd" in err_body.lower() or ep["429_streak"] >= 2)
+            is_tpd = (e.code == 404 or "tokens per day" in err_body.lower() or "tpd" in err_body.lower() or ep["429_streak"] >= 2)
             cd = 3600 if is_tpd else (25 if e.code == 429 else 15)
             ep["cooldown_until"] = time.time() + cd
-            print(f"    [{ep['name']}] HTTP {e.code} ({'quota exhausted -> parked 1h' if is_tpd else f'cooldown {cd}s'})")
+            short_err = err_body[:120].replace("\n", " ")
+            print(f"    [{ep['name']}] HTTP {e.code} ({short_err}) -> {'parked 1h' if is_tpd else f'cooldown {cd}s'}")
         except Exception as e:
             ep["cooldown_until"] = time.time() + 10
             print(f"    [{ep['name']}] Error ({e}); cooldown 10s")
@@ -336,15 +332,17 @@ def run_for_program(prog: str, prog_courses: list[dict], target_per_course: int 
         for p_item in pack_items:
             seen_stems.add(p_item["text"].strip().lower())
 
-        current_total = len(seen_stems)
+        # If pack_items already exist, they were generated on top of the initial 10-69 base DB count
+        base_offset = max(0, int(c_info.get("base_db_count", 0)) - len(pack_items)) if pack_items else int(c_info.get("base_db_count", 0))
+        current_total = base_offset + len(seen_stems)
         if current_total >= target_per_course:
             print(f"[{idx}/{len(prog_courses)}] {code}: OK ({current_total}/{target_per_course})")
             continue
 
         print(f"[{idx}/{len(prog_courses)}] {code} ({c_info['title'][:40]}): {current_total}/{target_per_course} -> need +{target_per_course - current_total}")
         stagnant_rounds = 0
-        while len(seen_stems) < target_per_course and stagnant_rounds < 5:
-            need = min(batch_size, target_per_course - len(seen_stems))
+        while (base_offset + len(seen_stems)) < target_per_course and stagnant_rounds < 5:
+            need = min(batch_size, target_per_course - (base_offset + len(seen_stems)))
             ask = min(batch_size + 2, need + 2)
             sample_stems = [x["text"] for x in pack_items[-10:]]
             new_batch = call_llm_batch(c_info, prog, ask, sample_stems)
@@ -356,18 +354,18 @@ def run_for_program(prog: str, prog_courses: list[dict], target_per_course: int 
                     seen_stems.add(key)
                     pack_items.append(rec)
                     accepted.append(rec)
-                    if len(seen_stems) >= target_per_course:
+                    if (base_offset + len(seen_stems)) >= target_per_course:
                         break
 
             if accepted:
                 append_to_pack(prog, accepted)
                 stagnant_rounds = 0
-                print(f"    +{len(accepted)} saved -> {len(seen_stems)}/{target_per_course}")
+                print(f"    +{len(accepted)} saved -> {base_offset + len(seen_stems)}/{target_per_course}")
             else:
                 stagnant_rounds += 1
                 print(f"    0 unique returned (stagnant {stagnant_rounds}/5)")
 
-            time.sleep(2.5)
+            time.sleep(0.8)
 
 
 def main():
