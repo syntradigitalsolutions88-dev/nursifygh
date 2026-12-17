@@ -1,0 +1,2622 @@
+{
+  "DCE-222": [
+    {
+      "text": "Which vaccines are administered at birth under Ghana's Expanded Programme on Immunization (EPI) schedule?",
+      "rationale": "Newborns receive BCG (intradermal right upper arm), Oral Polio Vaccine dose 0 (OPV0), and the monovalent Hepatitis B birth dose within 24 hours of delivery.",
+      "choices": [
+        {
+          "text": "Meningococcal A and Tetanus-Diphtheria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pentavalent 1, PCV1, and Rotavirus 1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "BCG, OPV0, and Hepatitis B birth dose",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measles-Rubella 1 and Yellow Fever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At which scheduled child welfare visits are Measles-Rubella 1 (MR1), Yellow Fever, and Measles-Rubella 2 (MR2) with Meningococcal A (MenA) administered in Ghana?",
+      "rationale": "MR1 and Yellow Fever are given at 9 months of age, while MR2 and MenA conjugate vaccine are administered together at 18 months.",
+      "choices": [
+        {
+          "text": "Yellow Fever at 10 weeks; MenA at 9 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MR1 & MenA at 6 weeks; MR2 & Yellow Fever at 14 weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MR1 at birth; MR2 & Yellow Fever at 6 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MR1 & Yellow Fever at 9 mo; MR2 & MenA at 18 mo",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 7-month-old infant received Pentavalent 1 and PCV1 at 6 weeks but missed all subsequent clinic visits. How should the immunization nurse proceed today?",
+      "rationale": "Never restart an interrupted vaccine series from dose 1; administer Pentavalent 2, PCV2, OPV2, and age-appropriate vaccines today and schedule the remaining doses at 4-week intervals.",
+      "choices": [
+        {
+          "text": "Continue with dose 2 without restarting series",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Defer all vaccines until the child turns two",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restart the entire series from Pentavalent 1",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give double doses of Pentavalent to catch up",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which clinical finding is a TRUE contraindication to administering a subsequent dose of Pentavalent vaccine?",
+      "rationale": "A documented severe anaphylactic reaction to a previous dose or vaccine component is a true contraindication, whereas mild fever, mild diarrhea, or antibiotic therapy are not.",
+      "choices": [
+        {
+          "text": "Current course of oral amoxicillin syrup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe anaphylaxis after a prior vaccine dose",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low-grade fever of 37.8 C with runny nose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild watery diarrhea without dehydration",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A district administered 1,000 doses of Pentavalent 1 and 840 doses of Pentavalent 3 during the year. Calculate the Pentavalent dropout rate and interpret it.",
+      "rationale": "Dropout rate = [(1,000 - 840) / 1,000] x 100 = 16.0%; any dropout rate exceeding 10% signals significant service utilization or defaulter-tracing failure.",
+      "choices": [
+        {
+          "text": "84.0% dropout (indicates ideal retention)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1.6% dropout (within normal acceptable limits)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "16.0% dropout (exceeds 10% action threshold)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "160% dropout (requires vaccine recall)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Within what timeframe must a Serious Adverse Event Following Immunization (AEFI)—such as hospitalization, anaphylaxis, disability, or death—be notified to the district and FDA?",
+      "rationale": "Serious AEFIs require immediate notification within 24 hours of detection followed by formal case investigation using standardized AEFI forms.",
+      "choices": [
+        {
+          "text": "Only if three siblings develop fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At the end of the calendar quarter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "After six months of clinic observation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Within 24 hours of detection",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the five operational components of the WHO/UNICEF 'Reaching Every District' (RED / REC) immunization strategy?",
+      "rationale": "Re-establishing regular outreach services, supportive supervision, community links with service delivery, monitoring and use of data for action, and planning/management of resources.",
+      "choices": [
+        {
+          "text": "Outreach, supervision, community links, data use & planning",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Central warehouses, private clinics, ads & cash fees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quarantine walls, police fines, customs & border bans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital beds, surgery, ICU care, patents & user fees",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are Auto-Disable (AD) syringes mandatory for all routine and campaign injectable vaccinations in Ghana?",
+      "rationale": "AD syringes lock automatically after a single plunger depression, physically preventing syringe reuse and bloodborne transmission of HIV, Hepatitis B, and Hepatitis C.",
+      "choices": [
+        {
+          "text": "Measure automatic weight-based infant doses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lock after one use to prevent bloodborne reuse",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allow nurses to sterilize and reuse barrels safely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminate the need for puncture-proof safety boxes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At what age does Ghana's routine EPI schedule administer the primary doses of the malaria vaccine (RTS,S / R21) in eligible districts?",
+      "rationale": "The first three primary doses start at 5 or 6 months of age at monthly intervals (6, 7, and 9 months), followed by a fourth booster dose at 18 months.",
+      "choices": [
+        {
+          "text": "At 6, 10, and 14 weeks with Pentavalent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only at 5 years before primary school entry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Starting at 6 months (3 primary + 18-mo booster)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "At birth alongside BCG and OPV0",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is the Inactivated Polio Vaccine (IPV) included alongside bivalent Oral Polio Vaccine (bOPV) in Ghana's routine schedule?",
+      "rationale": "bOPV lacks type 2 poliovirus after global type 2 eradication; IPV provides humoral immunity against all three poliovirus serotypes (1, 2, and 3) without any risk of vaccine-associated paralysis.",
+      "choices": [
+        {
+          "text": "Protects infants against bacterial meningitis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cures acute flaccid paralysis after onset",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all oral polio drops across districts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Provides serotype 2 immunity with zero VAPP risk",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-223": [
+    {
+      "text": "Which morphological and behavioral features distinguish adult female Anopheles mosquitoes from Aedes aegypti in field surveys?",
+      "rationale": "Anopheles rests at a 45-degree angle to surfaces, has spotted wings, and bites primarily at night; Aedes aegypti rests parallel, has white lyre thorax markings, and bites during daytime.",
+      "choices": [
+        {
+          "text": "Both species feed exclusively on plant nectar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anopheles has white stripes & bites strictly at noon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aedes rests at 45° & breeds in fast rocky rivers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anopheles rests at 45° & bites at night; Aedes day-bites",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under WHO guidelines, in which ecological setting is Larval Source Management (LSM — larviciding or habitat drainage) most effective for malaria control?",
+      "rationale": "In urban centers, arid zones, or highland valleys where Anopheles breeding sites are relatively 'few, fixed, and findable' rather than dispersed across vast rural floodplains.",
+      "choices": [
+        {
+          "text": "Where breeding sites are few, fixed, and findable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only where mosquitoes are fully resistant to pyrethroids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Across vast flooded rural swamps during peak rain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inside bedroom ceilings where adults rest at night",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which vector transmits Onchocerca volvulus (river blindness) in Ghana, and where do its larvae develop?",
+      "rationale": "Female Simulium damnosum blackflies lay eggs on submerged rocks and vegetation in fast-flowing, highly oxygenated rivers and rapids.",
+      "choices": [
+        {
+          "text": "Anopheles mosquitoes breeding in stagnant puddles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simulium blackflies breeding in fast-flowing rivers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Aedes mosquitoes breeding in discarded car tires",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Culex mosquitoes breeding in polluted pit latrines",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Aedes arbovirus entomological surveillance, what does the 'Breteau Index' (BI) measure?",
+      "rationale": "The number of water-holding containers positive for Aedes larvae or pupae per 100 houses inspected, combining dwelling and container infestation density.",
+      "choices": [
+        {
+          "text": "Percentage of adult mosquitoes carrying dengue",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proportion of households owning treated bed nets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Positive containers per 100 houses inspected",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Number of mosquito bites per person per hour",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a WHO tube bioassay exposing local Anopheles gambiae to 0.05% deltamethrin, 24-hour mortality is 76%. How is this population classified?",
+      "rationale": "Mortality below 90% confirms insecticide resistance (90–97% indicates possible resistance requiring confirmation; >=98% confirms full susceptibility).",
+      "choices": [
+        {
+          "text": "Possible resistance requiring repeat test (90-97%)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Invalid test requiring higher temperature",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Full insecticide susceptibility (>=98% mortality)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirmed insecticide resistance (<90% mortality)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the biological larvicide Bacillus thuringiensis israelensis (Bti) selectively kill mosquito and blackfly larvae without harming fish or mammals?",
+      "rationale": "Bti produces crystal protoxins activated specifically by the alkaline gut pH and receptors of dipteran larvae, perforating midgut cells while remaining non-toxic to vertebrates.",
+      "choices": [
+        {
+          "text": "Protoxins activated solely in alkaline larval midgut",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dissolves dissolved oxygen out of river water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sterilizes adult female mosquitoes upon contact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coats water surfaces with thick petroleum oil",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which entomological sampling method estimates Indoor Resting Density and human blood-feeding index of endophilic malaria vectors?",
+      "rationale": "Pyrethrum Spray Catch (PSC)—spreading white sheets on the floor of closed rooms early in the morning, spraying pyrethrum aerosol, and collecting knocked-down mosquitoes.",
+      "choices": [
+        {
+          "text": "Setting sticky rodent traps inside grain barns",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pyrethrum Spray Catch (PSC) on white floor sheets",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dipping standard ladles into roadside rain puddles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Collecting pupae from discarded coconut shells",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'knockdown resistance' (kdr) mechanism in pyrethroid-resistant Anopheles mosquitoes?",
+      "rationale": "Point mutations in the voltage-gated sodium channel gene reduce pyrethroid and DDT binding affinity in mosquito nerve membranes.",
+      "choices": [
+        {
+          "text": "Behavioral shift to feeding exclusively on cattle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thickened chitin exoskeleton blocking all sprays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sodium channel point mutations reducing drug binding",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Overproduction of cytochrome P450 liver enzymes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do insecticide-impregnated 'Tiny Targets' help eliminate Human African Trypanosomiasis (sleeping sickness)?",
+      "rationale": "Blue-and-black cloth panels attract riverine Glossina tsetse flies visually and kill them on contact with deltamethrin, collapsing vector populations along streams.",
+      "choices": [
+        {
+          "text": "Repel Simulium blackflies from cocoa farms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Filter Schistosoma cercariae from drinking wells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trap nocturnal Anopheles inside bedroom eaves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Attract and kill riverine Glossina tsetse flies",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which environmental safety rule is mandatory when Indoor Residual Spraying (IRS) teams rinse spray pumps at the end of a workday?",
+      "rationale": "Use progressive triple-rinsing, reuse rinse water to mix the next day's insecticide batch, and NEVER discharge insecticide wash water into rivers, streams, or wells.",
+      "choices": [
+        {
+          "text": "Triple-rinse & reuse wash water; never dump in streams",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Burn plastic insecticide sachets inside kitchens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wash spray tanks directly inside community streams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pour leftover insecticide into household wells",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-311": [
+    {
+      "text": "Which six technical modules make up the WHO HEARTS technical package for cardiovascular disease management in primary health care?",
+      "rationale": "Healthy-lifestyle counseling, Evidence-based treatment protocols, Access to essential medicines and technology, Risk-based CVD management, Team-based care, and Systems for monitoring.",
+      "choices": [
+        {
+          "text": "Healthy lifestyle, Evidence protocols, Access, Risk, Team, Systems",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital, Emergency, Audit, Research, Training, Safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hematology, Endocrinology, Anatomy, Radiology, Therapy, Scan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hygiene, Education, Ambulance, Referral, Triage, Surgery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four modifiable behavioral risk factors account for the majority of premature deaths from cardiovascular disease, diabetes, chronic respiratory disease, and cancer?",
+      "rationale": "Tobacco use, harmful use of alcohol, unhealthy diet (high sodium, free sugars, trans fats), and physical inactivity.",
+      "choices": [
+        {
+          "text": "Hospital distance, drug stockouts, noise & radiation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tobacco, harmful alcohol, unhealthy diet & inactivity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Genetic mutations, altitude, cold weather & aging",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mosquito bites, unsafe water, dust & overcrowding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does Geoffrey Rose's 'Prevention Paradox' teach public health planners regarding hypertension and stroke prevention?",
+      "rationale": "A preventive measure that brings large benefits to the population (such as reducing average dietary salt across all foods) offers only a small benefit to each individual, yet prevents far more strokes than targeting only severe hypertensives.",
+      "choices": [
+        {
+          "text": "Low-risk adults never experience cardiovascular events",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treating only severe cases eliminates all strokes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Small population-wide risk shifts prevent most cases",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Individual counseling works faster than food policy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the three sequential data-collection steps of the WHO STEPwise approach to NCD risk factor surveillance (STEPS)?",
+      "rationale": "Step 1 collects demographic and behavioral risk data by questionnaire; Step 2 records physical measurements (BP, height, weight, waist); Step 3 analyzes biochemical blood samples (fasting glucose, cholesterol).",
+      "choices": [
+        {
+          "text": "1: Chest X-ray; 2: ECG tracing; 3: Cardiac catheter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1: Hospital audit; 2: Drug stock; 3: Mortality census",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1: Urine dipstick; 2: Stool smear; 3: Sputum culture",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1: Questionnaire; 2: Physical exams; 3: Blood tests",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do primary and secondary prevention strategies work together to eliminate cervical cancer in Ghana?",
+      "rationale": "Vaccinating girls aged 9–14 years against Human Papillomavirus (HPV) provides primary prevention, while screening adult women via HPV DNA testing or VIA with precancer treatment provides secondary prevention.",
+      "choices": [
+        {
+          "text": "HPV vaccination (primary) & VIA/HPV screening (secondary)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin A drops (primary) & hysterectomy (secondary)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antibiotic therapy (primary) & chemotherapy (secondary)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bed nets (primary) & blood transfusion (secondary)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core clinical interventions reduce early childhood mortality in Sickle Cell Disease (SCD) programs in Ghana?",
+      "rationale": "Newborn heel-prick hemoglobinopathy screening, daily oral penicillin prophylaxis from infancy, pneumococcal/Hib vaccination, folic acid, hydration counseling, and hydroxyurea.",
+      "choices": [
+        {
+          "text": "High-dose aspirin & fluid restriction during crises",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Newborn screening, penicillin prophylaxis, vaccines & hydroxyurea",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lifelong systemic corticosteroids & bed rest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monthly therapeutic phlebotomy & low-iron diets",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the WHO recommended daily dietary salt limit for adults to reduce population hypertension and stroke incidence?",
+      "rationale": "Less than 5 grams of salt per day (equivalent to less than 2 grams of sodium per day, roughly one level teaspoon).",
+      "choices": [
+        {
+          "text": "Between 15 and 20 grams of iodized salt daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete zero-sodium elimination for life",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Less than 5 grams of salt (<2 g sodium) daily",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exactly 10 grams of salt with every meal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which public health interventions are classified as WHO 'Best Buys'—most cost-effective policy actions—to curb NCDs in LMICs?",
+      "rationale": "Increasing excise taxes on tobacco and alcohol, enforcing smoke-free indoor laws, reducing salt in packaged foods, HPV vaccination, and multi-drug therapy for high cardiovascular risk.",
+      "choices": [
+        {
+          "text": "Building robotic cardiac transplant centers in towns",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Annual whole-body MRI scans for healthy youths",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Subsidizing sugary carbonated soft drinks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tobacco/alcohol taxes, smoke-free laws & salt reduction",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before diagnosing an adult with hypertension during a community screening outreach, what confirmation step is required?",
+      "rationale": "Repeat standardized blood pressure measurements after 5 minutes of quiet seated rest on at least two separate clinic visits (unless BP is >=180/110 mmHg with target-organ symptoms).",
+      "choices": [
+        {
+          "text": "Confirm elevated readings across at least two visits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measure blood pressure immediately after running",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnose based solely on morning headache symptoms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Start three antihypertensives after one rushed reading",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'team-based care' in the WHO HEARTS model expand hypertension control in rural districts?",
+      "rationale": "Non-physician health workers (nurses, CHOs, Physician Assistants) measure BP accurately, follow standardized step-up medication algorithms, and coach patients on adherence.",
+      "choices": [
+        {
+          "text": "Replaces antihypertensive drugs with herbal teas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trained nurses & CHOs manage standardized protocols",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Discharges controlled patients without follow-up",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts all BP checks strictly to cardiologists",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-312": [
+    {
+      "text": "Under the WHO International Health Regulations (IHR 2005), within how many hours must a country assess an unusual public health event using Annex 2 and notify WHO if reportable?",
+      "rationale": "Countries must assess potential events within 48 hours and notify WHO via their National IHR Focal Point within 24 hours of completing the assessment.",
+      "choices": [
+        {
+          "text": "Report annually during the World Health Assembly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assess within 48 hours; notify WHO within 24 hours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Notify WHO only after 100 deaths are confirmed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assess within 14 days; notify WHO within 30 days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four diseases ALWAYS require immediate notification to WHO under the IHR (2005) Annex 2 Decision Instrument even for a single case?",
+      "rationale": "Smallpox, poliomyelitis due to wild-type poliovirus, human influenza caused by a new subtype, and Severe Acute Respiratory Syndrome (SARS).",
+      "choices": [
+        {
+          "text": "Rotavirus diarrhea, ringworm, anemia & tetanus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypertension, type 2 diabetes, asthma & arthritis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Smallpox, wild polio, novel human influenza & SARS",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Uncomplicated falciparum malaria, typhoid, scabies & flu",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under updated IHR (2005) provisions, when does a Yellow Fever International Certificate of Vaccination become valid and how long does it remain valid?",
+      "rationale": "It becomes valid 10 days after primary vaccination and remains valid for the entire lifetime of the vaccinated traveler without requiring a 10-year booster.",
+      "choices": [
+        {
+          "text": "Valid 30 days post-shot for 10 years maximum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Valid immediately for exactly 5 years only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Valid only for single-entry airline flights",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Valid 10 days post-vaccination for entire lifetime",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the required vector-free perimeter zone that Port Health authorities must maintain around international airports, seaports, and ground crossings under IHR (2005)?",
+      "rationale": "At least 400 meters around perimeter facilities used by travelers and cargo to prevent Aedes or Anopheles vector breeding and disease exportation/importation.",
+      "choices": [
+        {
+          "text": "At least 400 meters around port facilities",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vector control applies only inside aircraft",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exactly 10 meters from the runway centerline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "50 kilometers surrounding the entire region",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How long is a maritime Ship Sanitation Control Exemption Certificate (SSCEC) or Ship Sanitation Control Certificate (SSCC) valid?",
+      "rationale": "Six months from issuance (with a single 1-month extension permitted if inspection cannot be completed at the current port).",
+      "choices": [
+        {
+          "text": "30 days from departure from home harbor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6 months (with one 1-month extension allowed)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "5 years renewable by the ship's captain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "24 hours per international border crossing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do the International Health Regulations (2005) emphasize avoiding unnecessary blanket travel and trade bans during epidemics?",
+      "rationale": "Punitive bans discourage transparent outbreak reporting, choke vital medical/food supply chains, and drive irregular unmonitored border crossings.",
+      "choices": [
+        {
+          "text": "Trade restrictions eliminate need for surveillance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "International travel never spreads viral diseases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discourages transparent reporting & disrupts supplies",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Airlines possess complete immunity from pathogens",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the core function of a country's designated 'National IHR Focal Point' (NFP)?",
+      "rationale": "A national center accessible 24/7 to communicate urgent event notifications to WHO IHR Contact Points and disseminate WHO alerts to domestic health and border sectors.",
+      "choices": [
+        {
+          "text": "Military unit enforcing martial law curfews",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Commercial travel agency issuing tourist visas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital pharmacy warehouse storing vaccines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "24/7 hub linking national sectors and WHO alerts",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A passenger arrives at Kotoka International Airport from an active Ebola outbreak area with fever (38.9 C) and vomiting. Immediate Port Health action?",
+      "rationale": "Escort the traveler immediately to the airport isolation room using full VHF PPE, assess exposure history, notify the National IHR Focal Point, and transfer via dedicated ambulance.",
+      "choices": [
+        {
+          "text": "Isolate with PPE, notify NFP & transfer by ambulance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Detain all 300 flight passengers in one small room",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give paracetamol and clear through immigration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Advise the passenger to take a public trotro home",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of 'Aircraft Disinsection' required on flights arriving from yellow fever or malaria-endemic zones?",
+      "rationale": "Spraying approved residual or quick-acting insecticide inside aircraft cabins and cargo holds to kill hitchhiking mosquitoes and prevent 'airport malaria' or arbovirus introduction.",
+      "choices": [
+        {
+          "text": "Replaces yellow fever vaccination requirements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kills hitchhiking mosquitoes to prevent importation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Refreshes cabin oxygen levels during long flights",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sterilizes passenger luggage against food bacteria",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the WHO 'Joint External Evaluation' (JEE) assess for Member States under IHR (2005)?",
+      "rationale": "An objective, multisectoral peer assessment measuring national capacities across Prevent, Detect, Respond, Points of Entry, and chemical/radiation hazards.",
+      "choices": [
+        {
+          "text": "Commercial profitability of private airport duty-free shops",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Architectural design of presidential palaces",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Multisectoral national capacities to prevent, detect & respond",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Individual university exam scores of medical students",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-313": [
+    {
+      "text": "Why do Artemisinin-based Combination Therapies (ACTs) pair a fast-acting artemisinin derivative with a slower-eliminated partner drug (such as lumefantrine or amodiaquine)?",
+      "rationale": "Artemisinin rapidly clears >99% of parasites within 3 days for fast symptom relief, while the long-acting partner drug eliminates remaining parasites and protects artemisinin against resistance.",
+      "choices": [
+        {
+          "text": "Partner drug prevents all mosquito bites for months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combination eliminates need for diagnostic testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fast biomass clearance plus residual parasite kill",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Artemisinin eradicates dormant liver hypnozoites",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under current WHO and Ghana Malaria Case Management Guidelines, what is the recommended first-line treatment for uncomplicated Plasmodium falciparum malaria in the FIRST trimester of pregnancy?",
+      "rationale": "Oral Artemether-Lumefantrine (AL) for 3 days is now recommended as first-line treatment across ALL trimesters of pregnancy, including the first trimester.",
+      "choices": [
+        {
+          "text": "Oral doxycycline capsules for 7 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral primaquine monotherapy for 14 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sulfadoxine-pyrimethamine single dose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral Artemether-Lumefantrine (AL) for 3 days",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does parenteral Artesunate dosing for Severe Malaria use 3.0 mg/kg per dose in children weighing under 20 kg compared to 2.4 mg/kg in older children and adults?",
+      "rationale": "Younger children under 20 kg have higher drug clearance and lower systemic exposure at 2.4 mg/kg, so 3.0 mg/kg ensures equivalent therapeutic plasma concentrations.",
+      "choices": [
+        {
+          "text": "Higher clearance in <20 kg requires 3.0 mg/kg",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Higher dose prevents hypoglycemia in infants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adult livers cannot metabolize doses above 2.4 mg/kg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Small children absorb intravenous drugs slower",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 3-year-old child at a remote CHPS compound has prostration, repeated convulsions, and a positive malaria RDT, but the nearest hospital is 2 hours away. Best prereferral step?",
+      "rationale": "Administer a single weight-based dose of Rectal Artesunate suppository (10 mg/kg), manage airway/convulsions, check blood glucose, and refer urgently for parenteral artesunate.",
+      "choices": [
+        {
+          "text": "Administer intramuscular benzathine penicillin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give rectal artesunate (10 mg/kg) & refer urgently",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Give oral amodiaquine tablets while convulsing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Observe overnight at CHPS without referral",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should patients taking Artemether-Lumefantrine (AL) swallow their tablets with milk, groundnuts, or a fatty meal?",
+      "rationale": "Lumefantrine is highly lipophilic; co-administration with dietary fat increases oral absorption up to threefold, preventing sub-therapeutic drug levels and treatment failure.",
+      "choices": [
+        {
+          "text": "Milk neutralizes bitter quinine alkaloids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fat prevents artemisinin from irritating kidneys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dietary fat boosts lumefantrine absorption up to 3x",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Food delays parasite clearance for seven days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a WHO 28-day Therapeutic Efficacy Study (TES), why is PCR genotyping (msp1, msp2, glurp) performed on recurrent parasitemia samples?",
+      "rationale": "PCR distinguishes true treatment failure ('recrudescence' of the original parasite strain) from a brand-new mosquito inoculation ('new reinfection') in high-transmission areas.",
+      "choices": [
+        {
+          "text": "Replaces microscopic parasite density counting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures patient hemoglobin concentration directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Detects mosquito insecticide resistance alleles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Separates true recrudescence from new reinfection",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Mutations in which Plasmodium falciparum gene serve as the primary molecular surveillance marker for artemisinin partial resistance?",
+      "rationale": "Mutations in the Kelch13 (pfk13) propeller domain are strongly associated with delayed ring-stage parasite clearance following artemisinin therapy.",
+      "choices": [
+        {
+          "text": "Kelch13 (pfk13) propeller domain mutations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Human G6PD X-linked enzyme deletions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mycobacterium tuberculosis rpoB gene",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anopheles voltage-gated sodium channel kdr",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is hypoglycemia a frequent, life-threatening complication in children and pregnant women with Severe Malaria?",
+      "rationale": "High parasite glucose consumption, impaired hepatic gluconeogenesis, and quinine-stimulated pancreatic insulin secretion rapidly deplete blood glucose.",
+      "choices": [
+        {
+          "text": "High dietary sugar intake during acute fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Parasite glucose demand & impaired gluconeogenesis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Artesunate stimulation of glucagon release",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive hepatic glycogen breakdown into glucose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When is urgent blood transfusion indicated for severe malarial anemia in children living in high-transmission regions of Ghana?",
+      "rationale": "When hemoglobin falls below 4 g/dL, or below 5 g/dL accompanied by clinical signs of decompensation (respiratory distress, acidosis, impaired consciousness, or hyperparasitemia).",
+      "choices": [
+        {
+          "text": "Any hemoglobin level below 11.5 g/dL in OPD",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whenever a child has mild uncomplicated fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hb <4 g/dL, or <5 g/dL with distress/decompensation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only after completing 14 days of oral primaquine",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of adding a single low dose of Primaquine (0.25 mg/kg) to ACT in low-transmission malaria elimination areas?",
+      "rationale": "It rapidly sterilizes mature Plasmodium falciparum gametocytes, blocking transmission to feeding mosquitoes without requiring prior G6PD testing at that low dose.",
+      "choices": [
+        {
+          "text": "Prevents bacterial co-infection in sepsis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eradicates dormant P. vivax liver hypnozoites",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treats severe cerebral malaria coma directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kills P. falciparum gametocytes to block transmission",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-314": [
+    {
+      "text": "A 6-year-old child with acute watery diarrhea is restless, has sunken eyes, drinks eagerly when offered ORS, and a skin pinch goes back slowly (<2 seconds). Which WHO dehydration plan applies?",
+      "rationale": "Some dehydration (Plan B): administer 75 mL/kg of Low-Osmolarity ORS over the first 4 hours under observation, plus oral zinc and continued feeding.",
+      "choices": [
+        {
+          "text": "Plan C: immediate IV Ringer's lactate 100 mL/kg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plan A: home fluids only without clinic observation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict nil-by-mouth fasting for 24 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plan B: 75 mL/kg Low-Osmolarity ORS over 4 hours",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An adult cholera patient arrives lethargic, with radial pulse barely palpable, sunken eyes, and skin pinch returning very slowly (>2 seconds). Immediate resuscitation?",
+      "rationale": "Severe dehydration (Plan C): start rapid intravenous Ringer's lactate (100 mL/kg total—30 mL/kg over 30 minutes followed by 70 mL/kg over 2.5 hours) and add ORS as soon as the patient can drink.",
+      "choices": [
+        {
+          "text": "Plan C: rapid IV Ringer's lactate 100 mL/kg",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Intramuscular ceftriaxone without IV fluids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plan A: send home with two ORS sachets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral loperamide capsules with plain water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When should single-dose oral antibiotic therapy (e.g., Doxycycline 300 mg or Azithromycin 1 g) be administered in moderate-to-severe cholera?",
+      "rationale": "After initial intravenous/oral rehydration has begun and vomiting has subsided—shortening diarrhea duration, halving stool volume, and curbing Vibrio shedding.",
+      "choices": [
+        {
+          "text": "To all healthy neighbors as mass prophylaxis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "After initial rehydration & vomiting control",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Instead of oral rehydration salts in mild cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Before establishing IV access in shocked patients",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is mass chemoprophylaxis with antibiotics across an entire town during a cholera outbreak discouraged by WHO?",
+      "rationale": "Mass antibiotic prophylaxis fails to halt cholera spread, rapidly selects multidrug-resistant Vibrio cholerae strains, and diverts resources from water chlorination and treatment.",
+      "choices": [
+        {
+          "text": "Deactivates chlorine in municipal water pipes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Violates international trade tariff treaties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fails to stop spread & drives antibiotic resistance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Causes immediate renal failure in healthy adults",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do decentralized community 'Oral Rehydration Points' (ORPs) reduce cholera mortality in dispersed rural villages?",
+      "rationale": "Trained local volunteers initiate immediate ORS rehydration at the first loose stool and arrange rapid transport for severe cases before irreversible hypovolemic shock develops.",
+      "choices": [
+        {
+          "text": "Replace regional hospital laboratory testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quarantine entire villages without medical staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perform abdominal surgery inside village schools",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Start immediate ORS locally & refer severe cases early",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the role of 'Oral Cholera Vaccine' (OCV) during an active cholera outbreak or in endemic hotspots?",
+      "rationale": "OCV provides rapid short-to-medium-term mucosal protection when deployed alongside—never instead of—safe drinking water, sanitation, and hygiene (WASH) interventions.",
+      "choices": [
+        {
+          "text": "Complements WASH & case care in outbreaks/hotspots",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces clean water and latrines permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cures severe cholera dehydration within two hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for cholera treatment centers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does emergency 'bucket chlorination' protect households fetching water from rivers or unprotected wells during a cholera outbreak?",
+      "rationale": "Trained attendants stationed at water points add a measured dose of liquid chlorine directly into each 20-liter jerrycan/bucket, ensuring 30-minute contact time before drinking.",
+      "choices": [
+        {
+          "text": "Distributes unchlorinated plastic bottles daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Doses chlorine directly into household water containers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Filters river water through unwashed cotton cloth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boils river water at the well using firewood",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must Cholera Treatment Centres (CTCs) maintain strict one-way patient/staff flow and separate neutral vs contaminated zones?",
+      "rationale": "Separating clean staff areas from acute cholera wards with 0.05% handwashing stations and 0.2% chlorine disinfection prevents nosocomial cross-infection of staff and visitors.",
+      "choices": [
+        {
+          "text": "Allows relatives to cook meals inside acute wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for patient admission registers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents nosocomial spread between contaminated & clean zones",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces hospital electricity and water consumption",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does effective 'Risk Communication and Community Engagement' (RCCE) support outbreak containment?",
+      "rationale": "Listening empathetically to community rumors, partnering with trusted chiefs/religious leaders, and sharing clear actionable guidance builds trust and early care-seeking.",
+      "choices": [
+        {
+          "text": "Blames affected villages publicly for poor hygiene",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hides case numbers until the outbreak ends",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Issues threatening police broadcasts without explanation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Builds community trust & early care-seeking via dialogue",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is pre-positioning buffer stocks of Ringer's lactate, ORS, IV cannulas, and chlorine before the rainy season essential in cholera-prone districts?",
+      "rationale": "Most cholera deaths occur during the first week of an outbreak before emergency supply deliveries arrive; pre-positioned stocks enable life-saving care from Hour 1.",
+      "choices": [
+        {
+          "text": "Prevents fatal Week-1 deaths before emergency deliveries",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces expiration dates on intravenous fluids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for district disease surveillance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces trained nurses with automated kiosks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-315": [
+    {
+      "text": "A 20-month-old child has a Mid-Upper Arm Circumference (MUAC) of 11.2 cm, no bilateral pitting edema, and passes the RUTF appetite test without medical complications. Best management?",
+      "rationale": "MUAC <11.5 cm indicates Severe Acute Malnutrition (SAM); without medical complications and with good appetite, enroll in the Outpatient Therapeutic Programme (OTP) with weekly Ready-to-Use Therapeutic Food (RUTF).",
+      "choices": [
+        {
+          "text": "Outpatient Therapeutic Programme (OTP) with RUTF",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Discharge home with standard adult family diet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inpatient ICU intravenous total parenteral nutrition",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supplementary feeding with plain maize porridge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 15-month-old child has a MUAC of 12.8 cm (green) but presents with bilateral pitting edema (++) over both feet and ankles. How is this child classified?",
+      "rationale": "Bilateral pitting edema automatically classifies the child as Severe Acute Malnutrition (SAM / kwashiorkor) regardless of MUAC or weight-for-height Z-score.",
+      "choices": [
+        {
+          "text": "Mild seasonal iron-deficiency anemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe Acute Malnutrition (SAM) due to edema",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Moderate Acute Malnutrition (MAM) only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal nutritional status based on green MUAC",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does inpatient management of complicated Severe Acute Malnutrition begin with F-75 starter milk rather than high-protein, energy-dense F-100?",
+      "rationale": "Severely malnourished children have fragile cardiac and hepatic function; low-protein, low-sodium F-75 restores metabolic balance safely without triggering fatal refeeding syndrome or heart failure.",
+      "choices": [
+        {
+          "text": "F-100 causes severe allergic skin rashes in infants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "F-75 contains high doses of intravenous antibiotics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents fatal refeeding syndrome & heart failure",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "F-75 promotes rapid 2 kg/day weight gain in Day 1",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must oral iron supplementation be DELAYED until the rehabilitation phase (typically Week 2) when treating complicated Severe Acute Malnutrition?",
+      "rationale": "In acute SAM, low transferrin leaves supplemental iron unbound, promoting bacterial sepsis and oxidative tissue damage; iron is added once infection is controlled and appetite returns.",
+      "choices": [
+        {
+          "text": "Malnourished children have excessive iron stores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iron causes immediate hypoglycemic coma",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iron blocks intestinal absorption of F-75 milk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unbound iron fuels bacterial sepsis & oxidative harm",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the routine prophylactic Vitamin A supplementation schedule for healthy children aged 6 to 59 months in Ghana?",
+      "rationale": "100,000 IU (blue capsule) once at 6 months of age, followed by 200,000 IU (red capsule) every 6 months from 12 through 59 months.",
+      "choices": [
+        {
+          "text": "100,000 IU at 6 mo; 200,000 IU every 6 mo (12-59 mo)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "50,000 IU once yearly starting at age five",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100,000 IU weekly throughout infancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "200,000 IU daily for thirty days at birth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How is 'Exclusive Breastfeeding' (EBF) defined during the first 6 months (180 days) of an infant's life?",
+      "rationale": "The infant receives ONLY breastmilk—no water, glucose water, herbal teas, or solid/semi-solid foods (except prescribed vitamins, minerals, medicines, or ORS).",
+      "choices": [
+        {
+          "text": "Breastmilk alternating with commercial infant formula",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only breastmilk—no water, teas or foods for 6 months",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Breastmilk plus thin koko porridge from month three",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Breastmilk plus boiled water during hot afternoons",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary public health rationale for Ghana's mandatory Universal Salt Iodization (USI) program?",
+      "rationale": "Preventing Iodine Deficiency Disorders (IDDs)—including goiter, stillbirth, cretinism, and irreversible fetal/childhood cognitive impairment—across the entire population.",
+      "choices": [
+        {
+          "text": "Reduces adult systolic blood pressure directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces dietary iron in pregnant women",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents goiter & irreversible cognitive impairment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents bacterial cholera transmission in wells",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which two criteria must be met for a breastfed infant aged 6–23 months to achieve a 'Minimum Acceptable Diet' (MAD)?",
+      "rationale": "Receiving both Minimum Dietary Diversity (at least 5 of 8 defined food groups daily) AND Minimum Meal Frequency appropriate for age.",
+      "choices": [
+        {
+          "text": "Exclusive breastfeeding until twenty-four months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Daily multivitamin syrup without solid foods",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Three bottles of infant formula plus glucose water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minimum dietary diversity (>=5/8 groups) & meal frequency",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which life-threatening triad must be actively prevented and treated during the first 24–48 hours of inpatient stabilization for Severe Acute Malnutrition?",
+      "rationale": "Hypoglycemia (3-hourly feeding/10% dextrose), Hypothermia (kangaroo care/warming, treating infection), and Dehydration (using ReSoMal rather than standard ORS due to low sodium/high potassium needs).",
+      "choices": [
+        {
+          "text": "Hypoglycemia, Hypothermia, and Dehydration (ReSoMal)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Scurvy, Pellagra, and Dental Fluorosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Obesity, Hypercholesterolemia, and Gout",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypertension, Hyperglycemia, and Hypernatremia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Stunting' (low height-for-age Z-score <-2 SD) differ from 'Wasting' (low weight-for-height Z-score <-2 SD)?",
+      "rationale": "Stunting reflects chronic, cumulative undernutrition and repeated infections over months/years (often in the first 1,000 days), whereas wasting reflects acute recent weight loss or severe illness.",
+      "choices": [
+        {
+          "text": "Both resolve completely within seven days of RUTF",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stunting: chronic cumulative; Wasting: acute weight loss",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stunting occurs only in adults over fifty years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stunting: acute dehydration; Wasting: genetic height",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-316": [
+    {
+      "text": "How does Social and Behaviour Change Communication (SBCC) advance beyond traditional Information, Education, and Communication (IEC)?",
+      "rationale": "While IEC relies largely on one-way posters and pamphlets, SBCC uses research-driven, multi-channel dialogue and community mobilization to shift individual skills, social norms, and enabling environments.",
+      "choices": [
+        {
+          "text": "Forces behavior change through police fines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Addresses norms, dialogue & environment beyond posters",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all clinical services with radio broadcasts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relies solely on printing English hospital leaflets",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Socio-Ecological Model (SEM) of health behavior, why must an SBCC campaign promoting facility delivery engage husbands, mothers-in-law, and traditional birth attendants alongside pregnant women?",
+      "rationale": "Interpersonal family decision-makers and community norms heavily control transport money and birth choices, so targeting women alone overlooks decisive social barriers.",
+      "choices": [
+        {
+          "text": "Pregnant women never attend antenatal clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Husbands are legally barred from clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Family & community norms shape birth decisions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Grandmothers prescribe hospital oxytocin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of conducting a 'Doer / Non-Doer' Barrier Analysis before designing an SBCC intervention?",
+      "rationale": "Comparing community members who already practice the desired behavior ('Doers') with demographically similar neighbors who do not ('Non-Doers') reveals the key actionable determinants separating them.",
+      "choices": [
+        {
+          "text": "Diagnoses clinical malnutrition via arm tape",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces ethical review for clinical drug trials",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates exact district vaccine wastage rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pinpoints decisive factors separating Doers & Non-Doers",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the 'Positive Deviance' approach mobilize communities to solve child undernutrition or sanitation challenges?",
+      "rationale": "Identifying local families who succeed despite sharing the exact same poverty and resources as neighbors, and enabling community members to adopt those proven local practices.",
+      "choices": [
+        {
+          "text": "Scales proven habits of successful low-resource peers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lecturing mothers using university biochemistry",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Imports expensive foreign supplements for villages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Punishes families whose children are underweight",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'pre-testing' draft SBCC visual posters and local-language radio spots with target community members essential before full rollout?",
+      "rationale": "Pre-testing uncovers misunderstood symbols, unintended stigma, dialect mismatches, or confusing messages early while revisions are cheap and easy.",
+      "choices": [
+        {
+          "text": "Replaces post-campaign outcome evaluation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Detects misunderstood visuals & dialect errors early",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees 100% behavior change within one week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for community health workers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Audience Segmentation' in strategic SBCC planning?",
+      "rationale": "Dividing the broader population into distinct subgroups with shared characteristics, barriers, and trusted channels so messages and messengers are tailored precisely to each group.",
+      "choices": [
+        {
+          "text": "Broadcasting one identical technical message to all",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excluding rural communities from health campaigns",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tailoring messages & channels to distinct subgroups",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Restricting health education strictly to clinic staff",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Entertainment-Education' (Edutainment—such as radio drama serials or community forum theater) promote sensitive behaviors like family planning or HIV testing?",
+      "rationale": "Relatable characters facing realistic moral and family dilemmas model positive behaviors emotionally, sparking peer discussion without sounding preachy.",
+      "choices": [
+        {
+          "text": "Avoids discussing any real community barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forces audiences to memorize medical textbooks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all clinical testing with stage plays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relatable stories model behavior & spark dialogue",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When counseling a vaccine-hesitant parent using Motivational Interviewing principles, which approach is most effective?",
+      "rationale": "Listen empathetically to understand their specific concern, affirm their care for their child, ask permission before sharing clear evidence, and respect autonomy.",
+      "choices": [
+        {
+          "text": "Listen empathetically, affirm care & share clear facts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ridicule their fears in front of waiting patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Threaten arrest if they refuse immediate injection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dismiss questions without offering any explanation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Distinguish a 'Process Indicator' from an 'Outcome Indicator' when evaluating a 6-month handwashing SBCC campaign.",
+      "rationale": "Process indicator: proportion of households exposed to community drama/radio messages; Outcome indicator: proportion of households observed washing hands with soap at critical times.",
+      "choices": [
+        {
+          "text": "Both measure strictly clinic staff salaries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Process: message reach; Outcome: observed handwashing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Process: soap sales tax; Outcome: number of posters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Outcome occurs before any campaign activity starts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are Participatory Learning and Action (PLA) women's groups effective at reducing maternal and neonatal mortality in rural communities?",
+      "rationale": "Groups meet regularly to identify local maternal/newborn problems, prioritize feasible community solutions (emergency transport funds, clean birth kits), implement them, and evaluate progress together.",
+      "choices": [
+        {
+          "text": "Distributes free cash without health education",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces hospital emergency obstetric surgery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Communities diagnose barriers & lead local solutions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nurses deliver babies inside group meeting halls",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-321": [
+    {
+      "text": "What is the logical FIRST step when a District Health Directorate prepares to launch a field outbreak investigation?",
+      "rationale": "Prepare for field work—confirm logistics, assemble the multidisciplinary team, gather specimen containers/PPE/forms, review disease literature, and establish clear roles and administrative clearance.",
+      "choices": [
+        {
+          "text": "Close all district markets without collecting data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publish final journal manuscript before visiting site",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prepare for field work, team, supplies & clearance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Destroy baseline surveillance registers immediately",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must investigators 'verify the diagnosis' early in an outbreak investigation?",
+      "rationale": "To confirm that reported cases represent true disease rather than laboratory contamination, diagnostic error, or clinical misinterpretation before deploying costly interventions.",
+      "choices": [
+        {
+          "text": "Eliminates need for an outbreak case definition",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delays treatment until every patient recovers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces descriptive time-place-person analysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rules out lab error or misdiagnosis before action",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four core components must be specified in a working Outbreak Case Definition?",
+      "rationale": "Clinical criteria (signs/symptoms), Time (onset period), Place (geographic area or venue), and Person (affected population group), organized into Suspected, Probable, and Confirmed tiers.",
+      "choices": [
+        {
+          "text": "Clinical criteria, Time, Place, and Person",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mitigation, Preparedness, Response, and Recovery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sensitivity, Specificity, Odds Ratio, and p-value",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Budget, Transport, Staffing, and Pharmacy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "On a point-source epidemic curve of foodborne salmonellosis (incubation 12–36 hours), the earliest case began at 18:00 on Tuesday and the peak occurred at 06:00 on Wednesday. How do investigators estimate the probable meal exposure window?",
+      "rationale": "Subtract the minimum incubation period (12h) from the earliest case (06:00 Tuesday) and the maximum/average incubation period from the peak to bracket the shared exposure time.",
+      "choices": [
+        {
+          "text": "Divide total cases by number of hospital beds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Subtract min/max incubation from earliest & peak cases",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Add 14 days to the very last convalescent case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Multiply case fatality rate by district population",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "At a church harvest dinner attended by 200 people, 60 of 80 people who ate jollof rice developed acute gastroenteritis, compared to 6 of 120 who did NOT eat jollof rice. Calculate the Relative Risk (RR).",
+      "rationale": "Attack rate in exposed = 60/80 = 75%; Attack rate in unexposed = 6/120 = 5%; Relative Risk = 75% / 5% = 15.0.",
+      "choices": [
+        {
+          "text": "RR = 0.07 (5% unexposed vs 75% exposed)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RR = 10.0 (60% exposed vs 6% unexposed)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RR = 15.0 (75% exposed vs 5% unexposed)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "RR = 1.5 (80% exposed vs 53% unexposed)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When should public health control measures be implemented during an active field outbreak investigation?",
+      "rationale": "As soon as sufficient evidence identifies the source or transmission route—often concurrently with ongoing analytical studies—because saving lives takes priority over waiting for final statistical publication.",
+      "choices": [
+        {
+          "text": "Once all statistical regressions reach p < 0.0001",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "After every single resident has been infected",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only after peer-reviewed journal publication months later",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "As early as evidence identifies source/transmission",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a 'Spot Map' valuable when investigating a localized cholera or Legionella outbreak, and what is its key limitation?",
+      "rationale": "Spot maps visually reveal geographic clustering around a contaminated borehole or cooling tower, but they do not adjust for underlying population density (high population areas naturally show more dots).",
+      "choices": [
+        {
+          "text": "Shows spatial clustering but ignores population density",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measures individual genetic susceptibility directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces laboratory culture of stool specimens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates exact relative risks without denominators",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a community-wide outbreak where the total population at risk cannot be enumerated (e.g., illness linked to a busy open market), which analytical study design is most efficient?",
+      "rationale": "A Case-Control Study comparing recent exposures among confirmed cases versus healthy community controls using Odds Ratios.",
+      "choices": [
+        {
+          "text": "Cross-sectional census of national birth registers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Case-Control Study comparing cases & community controls",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Randomized double-blind placebo clinical trial",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ten-year prospective occupational cohort study",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of 'active case finding' during an outbreak investigation?",
+      "rationale": "Proactively searching hospital records, private clinics, pharmacies, schools, and households to uncover mild or unreported cases so the true epidemic curve and transmission chains are complete.",
+      "choices": [
+        {
+          "text": "Replaces laboratory confirmation of index cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts surveillance strictly to ICU fatalities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uncovers unreported cases for complete transmission picture",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces total case counts to make district look good",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must field investigators deliver an immediate oral debriefing to local health and community leaders before leaving the outbreak site?",
+      "rationale": "Timely, plain-language sharing of preliminary findings and recommended control actions empowers local authorities to sustain interventions immediately while the formal written report is finalized.",
+      "choices": [
+        {
+          "text": "Transfers legal liability away from health staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents national authorities from reviewing data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces written documentation in district archives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Empowers immediate local action before formal report",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-322": [
+    {
+      "text": "What are the four continuous, overlapping phases of the comprehensive Disaster Risk Management Cycle?",
+      "rationale": "Mitigation (reducing hazard impact/vulnerability), Preparedness (planning, training, stockpiling, early warning), Response (immediate rescue, triage, emergency care), and Recovery (rehabilitation and resilient rebuilding).",
+      "choices": [
+        {
+          "text": "Alert, Investigation, Quarantine, and Audit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Input, Process, Output, and Impact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screening, Diagnosis, Treatment, and Discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mitigation, Preparedness, Response, and Recovery",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the START Mass Casualty Triage protocol, a road-traffic crash victim has a respiratory rate of 36 breaths/min, radial pulse present, and obeys commands. Which triage tag color is assigned?",
+      "rationale": "Red (Immediate)—respiratory rate exceeding 30 breaths/min indicates critical respiratory distress requiring urgent life-saving stabilization.",
+      "choices": [
+        {
+          "text": "Red (Immediate priority)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Black (Expectant / Deceased)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Green (Minor walking wounded)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Yellow (Delayed observation)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under START triage, an unresponsive adult trauma victim is not breathing; after opening the airway with a jaw thrust, spontaneous breathing does NOT resume. Which category applies?",
+      "rationale": "Black (Deceased / Expectant)—in a mass casualty incident with overwhelmed resources, apnea persisting after basic airway positioning is tagged Black so teams save viable Red casualties.",
+      "choices": [
+        {
+          "text": "Yellow (Delayed observation)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Black (Deceased / Expectant)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Red (Immediate priority)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Green (Minor walking wounded)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Incident Command System (ICS), what is the recommended 'span of control' to maintain effective supervision during a chaotic public health emergency?",
+      "rationale": "One supervisor should directly manage between 3 and 7 subordinates (optimally 5), splitting units into branches/divisions if span exceeds 7.",
+      "choices": [
+        {
+          "text": "Unlimited direct reports without section chiefs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1 subordinate per supervisor across all levels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3 to 7 subordinates per supervisor (optimal 5)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "25 to 40 staff reporting to one single commander",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to Sphere Humanitarian Standards for displacement camps after severe flooding, what is the minimum basic water supply per person per day?",
+      "rationale": "At least 15 liters of safe water per person per day to cover drinking, cooking, and basic personal hygiene.",
+      "choices": [
+        {
+          "text": "0.5 liters per household per week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100 liters per person per hour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exactly 2 liters per person per day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At least 15 liters per person per day",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the '4 S's' of Hospital Surge Capacity required to handle a sudden influx of disaster or epidemic patients?",
+      "rationale": "Staff (redeployed/cross-trained personnel), Stuff (stockpiled drugs, oxygen, PPE, beds), Structure (expandable triage/ward spaces), and Systems (command, triage protocols, referral links).",
+      "choices": [
+        {
+          "text": "Staff, Stuff, Structure, and Systems",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sirens, Stretchers, Splints, and Sedatives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sanitation, Security, Salary, and Software",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screening, Surgery, Sterilization, and Sutures",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which widespread post-disaster myth often causes panic and wasteful resources after floods or earthquakes?",
+      "rationale": "The false belief that unburied corpses from natural trauma cause epidemics—in reality, trauma victims do not harbor epidemic pathogens; outbreaks stem from crowded camps and contaminated water.",
+      "choices": [
+        {
+          "text": "Fact that safe water prevents post-flood cholera",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Myth that trauma corpses automatically spark epidemics",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Need for measles vaccination in crowded camps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Importance of maintaining routine cold chain",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'Tabletop Exercise' differ from a 'Full-Scale Field Exercise' in emergency preparedness?",
+      "rationale": "A tabletop exercise is a low-cost discussion-based walkthrough testing plans and coordination around a table, whereas a full-scale exercise mobilizes real personnel, ambulances, triage, and equipment in real time.",
+      "choices": [
+        {
+          "text": "Both replace written hospital emergency response plans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Full-scale exercises require zero post-drill evaluation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tabletop tests plans by discussion; full-scale deploys field ops",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tabletop uses real casualties; full-scale uses paper maps",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary purpose of conducting a blame-free 'After-Action Review' (AAR) within weeks of a flood or epidemic response?",
+      "rationale": "Comparing planned actions against actual performance to capture lessons learned, update standard operating procedures, and close preparedness gaps before the next emergency.",
+      "choices": [
+        {
+          "text": "Assigns personal blame and fines to frontline staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Archives emergency plans permanently without changes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces district hazard vulnerability assessments",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Captures system lessons to update preparedness plans",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does an 'All-Hazards Approach' strengthen district emergency preparedness compared to writing disconnected plans for every single disease or hazard?",
+      "rationale": "Core capabilities—incident command, rapid triage, risk communication, surge staffing, and logistics—apply across floods, epidemics, fires, and mass crashes, avoiding duplicated effort.",
+      "choices": [
+        {
+          "text": "Builds shared core capabilities adaptable to any hazard",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts preparedness solely to coastal districts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for ambulance maintenance budgets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignores hazard-specific clinical treatment protocols",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

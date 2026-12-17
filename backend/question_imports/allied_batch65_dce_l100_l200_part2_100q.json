@@ -1,0 +1,2622 @@
+{
+  "DCE-126": [
+    {
+      "text": "Why are lysine, methionine, and tryptophan classified as 'essential' amino acids in human nutrition?",
+      "rationale": "Human cells lack the enzymatic pathways to synthesize their carbon skeletons de novo, so they must be supplied regularly through dietary protein.",
+      "choices": [
+        {
+          "text": "Cannot be synthesized de novo by human cells",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Found only in synthetic vitamin supplements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stored permanently inside adipose fat droplets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Used exclusively for anaerobic ATP glycolysis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which biochemical defect distinguishes Kwashiorkor from Marasmus in severe acute childhood malnutrition?",
+      "rationale": "Severe hypoalbuminemia lowers plasma oncotic pressure in Kwashiorkor, causing bilateral pitting edema, hepatomegaly, and skin/hair changes despite adequate carbohydrate calories.",
+      "choices": [
+        {
+          "text": "Uncontrolled insulin hypersecretion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypoalbuminemia causing bilateral pitting edema",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Elevated serum albumin with severe dehydration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive skeletal muscle hypertrophy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does high-dose Vitamin A (retinol) supplementation reduce child mortality from measles and diarrheal infections?",
+      "rationale": "Vitamin A maintains mucosal epithelial integrity across respiratory and gut linings and supports T- and B-lymphocyte immune responses.",
+      "choices": [
+        {
+          "text": "Acts directly as a bactericidal antibiotic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neutralizes bacterial endotoxins in blood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maintains mucosal barriers & T/B-cell immunity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces oral rehydration salts in cholera",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In enzyme kinetics, how does a 'competitive inhibitor' alter the apparent Michaelis constant ($K_m$) and maximum velocity ($V_{max}$)?",
+      "rationale": "By competing reversibly with substrate at the active site, it raises apparent $K_m$ (more substrate needed to reach half-maximal velocity) while $V_{max}$ remains unchanged at saturating substrate.",
+      "choices": [
+        {
+          "text": "Lowers both Km and Vmax permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases Vmax without affecting Km",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroys peptide bonds in the enzyme backbone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases apparent Km while Vmax stays unchanged",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hepatic metabolic pathway maintains blood glucose concentrations during prolonged overnight fasting once liver glycogen stores are depleted?",
+      "rationale": "Gluconeogenesis synthesizes new glucose from non-carbohydrate precursors (lactate, glycerol, and glucogenic amino acids) in liver and renal cortex.",
+      "choices": [
+        {
+          "text": "Hepatic gluconeogenesis from non-sugar precursors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Erythrocyte pentose phosphate shunt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adipose fatty acid beta-oxidation into glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pancreatic glycogenesis from excess glucose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which laboratory iron panel pattern confirms uncomplicated iron-deficiency anemia in a pregnant woman?",
+      "rationale": "Depleted iron stores produce low serum ferritin, low serum iron, low transferrin saturation, and compensatory elevated Total Iron-Binding Capacity (TIBC).",
+      "choices": [
+        {
+          "text": "Macrocytic RBCs with hypersegmented neutrophils",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low ferritin & iron with elevated TIBC",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Elevated transferrin saturation >80%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High serum ferritin with reduced TIBC",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does active Vitamin D (calcitriol / 1,25-dihydroxycholecalciferol) prevent nutritional rickets in growing children?",
+      "rationale": "Calcitriol stimulates intestinal synthesis of calcium-binding proteins to boost dietary calcium and phosphate absorption required for bone mineralization.",
+      "choices": [
+        {
+          "text": "Accelerates renal excretion of serum calcium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts dietary glucose into bone collagen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boosts intestinal calcium & phosphate absorption",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inhibits osteoblast bone matrix deposition",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the vital detoxifying role of the hepatic Urea Cycle during protein catabolism?",
+      "rationale": "Mitochondrial and cytosolic liver enzymes convert neurotoxic ammonia generated from amino acid deamination into water-soluble urea for safe renal excretion.",
+      "choices": [
+        {
+          "text": "Stores dietary nitrogen inside muscle glycogen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Breaks down hemoglobin into unconjugated bilirubin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Synthesizes essential amino acids from urea",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts toxic ammonia into excretable urea",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do cyanide and high-dose carbon monoxide cause rapid cellular hypoxia even when arterial oxygen tension is normal?",
+      "rationale": "Both inhibit Complex IV (cytochrome c oxidase) of the mitochondrial electron transport chain, halting oxidative phosphorylation and ATP production.",
+      "choices": [
+        {
+          "text": "Inhibit mitochondrial Complex IV halting ATP",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Destroy pancreatic insulin secretory granules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Block intestinal absorption of dietary glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accelerate renal excretion of sodium ions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are omega-3 (alpha-linolenic) and omega-6 (linoleic) polyunsaturated fatty acids essential dietary nutrients?",
+      "rationale": "Humans cannot introduce double bonds beyond carbon-9, making these precursors indispensable for cell membrane fluidity, brain development, and eicosanoid signaling.",
+      "choices": [
+        {
+          "text": "Serve as primary fuel for red blood cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Required for membrane fluidity & eicosanoids",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replace dietary protein in muscle synthesis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neutralize gastric hydrochloric acid directly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-211": [
+    {
+      "text": "In Ghana's IDSR reporting calendar, which days define a standard epidemiological week and when must facilities submit weekly reports to the district?",
+      "rationale": "An epidemiological week runs from Monday through Sunday, and health facilities compile and submit weekly tallies to the District Health Directorate every Monday.",
+      "choices": [
+        {
+          "text": "First to tenth of each calendar month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monday-Sunday week, submitted every Monday",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Submitted once every quarter on paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wednesday-Tuesday week, submitted on Fridays",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary analytical purpose of compiling an outbreak 'line list' during a cholera or measles cluster?",
+      "rationale": "Recording individual case details (ID, age, sex, village, symptom onset date, exposure, lab result, outcome) allows rapid analysis by time, place, and person.",
+      "choices": [
+        {
+          "text": "Replaces laboratory confirmation of pathogens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for contact tracing in villages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enables rapid analysis by time, place & person",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates annual hospital electricity tariffs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Event-Based Surveillance' (EBS) complement routine 'Indicator-Based Surveillance' (IBS) in IDSR?",
+      "rationale": "IBS tracks structured weekly facility counts of defined diseases, whereas EBS rapidly captures unstructured signals/rumors from communities, schools, markets, and media before clinic visits occur.",
+      "choices": [
+        {
+          "text": "Replaces all weekly DHIMS2 facility reporting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Operates only inside national reference labs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracks exclusively non-communicable chronic diseases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Captures unstructured real-time community signals",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A district has 25 reporting health facilities. In Epidemiological Week 14, 20 submitted on Monday and 3 submitted late on Thursday. Calculate Timeliness and Completeness.",
+      "rationale": "Timeliness = 20/25 = 80%; Completeness = (20 + 3)/25 = 23/25 = 92%.",
+      "choices": [
+        {
+          "text": "Timeliness 80% and Completeness 92%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Timeliness 75% and Completeness 85%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Timeliness 100% and Completeness 80%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Timeliness 92% and Completeness 80%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An epidemic curve shows a sharp single peak of acute gastroenteritis cases occurring within one incubation period after a community funeral meal, followed by rapid decline. Which outbreak type is this?",
+      "rationale": "A point-source outbreak occurs when a group is exposed simultaneously to the same contaminated vehicle over a brief period.",
+      "choices": [
+        {
+          "text": "Propagated person-to-person outbreak",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Point-source outbreak",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Continuous multi-year industrial exposure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Endemic seasonal baseline fluctuation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which epidemic curve pattern characterizes a 'propagated' outbreak such as measles or Ebola spreading person-to-person?",
+      "rationale": "Successive progressively taller waves/peaks separated by roughly one incubation period as secondary and tertiary generations infect susceptible contacts.",
+      "choices": [
+        {
+          "text": "Immediate drop to zero after first case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flat horizontal line across twelve months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Successive waves separated by one incubation period",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Single sharp spike lasting under six hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Within how many days of paralysis onset must two adequate stool specimens (collected 24–48 hours apart) be obtained from a suspected Acute Flaccid Paralysis (AFP) case?",
+      "rationale": "Collecting two stool specimens at least 24 hours apart within 14 days of paralysis onset maximizes wild or vaccine-derived poliovirus isolation sensitivity.",
+      "choices": [
+        {
+          "text": "Only after six months of physiotherapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single swab collected during annual survey",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Between 30 and 60 days after paralysis onset",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Within 14 days of paralysis onset (24-48h apart)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do District Disease Control Officers review outpatient consulting room registers and lab logs during supervisory visits?",
+      "rationale": "Active record cross-checking uncovers suspected IDSR cases recorded clinically by prescribers that nurses inadvertently omitted from weekly tally sheets.",
+      "choices": [
+        {
+          "text": "Detects suspected cases omitted from tally sheets",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces need for standard case definitions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audits staff personal bank account balances",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces electronic DHIMS2 data entry",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must weekly and monthly IDSR data be disaggregated by age group, sex, and sub-district?",
+      "rationale": "Stratification pinpoints vulnerable pockets (e.g., unvaccinated under-fives in a specific CHPS zone) so teams target outreach and vaccines accurately.",
+      "choices": [
+        {
+          "text": "Increases total number of paper forms printed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pinpoints high-risk age groups & sub-districts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for laboratory specimen testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protects individual patients from clinical exams",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which multisectoral body coordinates district-level outbreak response, logistics, and public communication once an IDSR epidemic threshold is crossed?",
+      "rationale": "The District Public Health Emergency Management Committee (PHEMC), chaired by the DCE/MCE with the District Director of Health Services as technical lead.",
+      "choices": [
+        {
+          "text": "Regional Commercial Bank Credit Board",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital Catering and Laundry Sub-Committee",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "District Public Health Emergency Management Committee",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "National Electoral Commission Polling Panel",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-212": [
+    {
+      "text": "Under Ghana's National Malaria Elimination Programme (NMEP) guidelines, when is Intermittent Preventive Treatment in pregnancy (IPTp-SP) initiated and how often is it dosed?",
+      "rationale": "Sulfadoxine-Pyrimethamine (3 tablets STAT under directly observed therapy) starts at 16 weeks gestation (or quickening) and is repeated at each scheduled ANC visit at least 1 month apart until delivery.",
+      "choices": [
+        {
+          "text": "Weekly throughout the entire postpartum year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "During the first trimester at 6 weeks gestation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "From 16 weeks, at least 1 month apart to delivery",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Single lifetime dose given prior to conception",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which target population receives Seasonal Malaria Chemoprevention (SMC) across northern Ghana during the peak rainy season?",
+      "rationale": "Children aged 3 to 59 months receive monthly 3-day courses of Sulfadoxine-Pyrimethamine plus Amodiaquine (SPAQ) for 4–5 cycles during high seasonal transmission.",
+      "choices": [
+        {
+          "text": "Pregnant women during the first trimester",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All adults over 60 years during dry Harmattan",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Newborn infants under four weeks of age",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Children aged 3-59 months during rainy season",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do the RTS,S/AS01 and R21/Matrix-M malaria vaccines protect Ghanaian children in eligible EPI districts?",
+      "rationale": "They induce antibodies and T-cell responses against the Plasmodium falciparum circumsporozoite protein, blocking sporozoites from infecting liver hepatocytes alongside ITNs and prompt care.",
+      "choices": [
+        {
+          "text": "Target sporozoite protein before liver invasion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminate dormant Plasmodium vivax hypnozoites",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kill adult female Anopheles mosquitoes on contact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replace all insecticide-treated bed nets completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Sub-National Tailoring' (SNT) in modern malaria elimination strategy?",
+      "rationale": "Using local epidemiological, entomological, and climate data to stratify districts and deploy customized combinations of ITNs, IRS, SMC, and vaccines rather than a one-size-fits-all approach.",
+      "choices": [
+        {
+          "text": "Restricting malaria control solely to capital cities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Matching intervention mixes to district risk strata",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stopping surveillance in low-burden districts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Applying identical interventions to every district",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are Piperonyl Butoxide (PBO) or dual-active-ingredient LLINs deployed in districts where Anopheles mosquitoes show pyrethroid resistance?",
+      "rationale": "PBO inhibits mosquito cytochrome P450 metabolic enzymes that break down pyrethroids, restoring mosquito mortality on treated bed nets.",
+      "choices": [
+        {
+          "text": "Repels snakes and rodents from sleeping rooms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need to hang nets over sleeping beds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inhibits mosquito enzymes detoxifying pyrethroids",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Makes bed nets completely waterproof in rain",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What minimum household structure coverage is required for Indoor Residual Spraying (IRS) to achieve effective community-wide mass killing of indoor-resting vectors?",
+      "rationale": "At least 85% of targeted sleeping structures in the operational area must be sprayed uniformly before peak transmission.",
+      "choices": [
+        {
+          "text": "Only hospital wards and school classrooms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exactly 15% of houses near the clinic gate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Randomly selected houses once every five years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At least 85% of targeted sleeping structures",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must IPTp-SP NOT be given to an HIV-positive pregnant woman already taking daily Cotrimoxazole prophylaxis?",
+      "rationale": "Both SP and cotrimoxazole are antifolate sulfonamides; combining them increases risks of severe cutaneous reactions (Stevens-Johnson syndrome) and bone-marrow suppression, while cotrimoxazole already prevents malaria.",
+      "choices": [
+        {
+          "text": "Duplicate antifolates raise severe toxicity risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both drugs neutralize antiretroviral absorption",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SP causes immediate acute fetal hypoglycemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cotrimoxazole deactivates all maternal iron pills",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How is the Entomological Inoculation Rate (EIR) calculated to quantify malaria transmission intensity?",
+      "rationale": "EIR equals the Human Biting Rate (bites per person per night/year) multiplied by the Sporozoite Rate (proportion of dissected mosquitoes carrying infectious sporozoites in salivary glands).",
+      "choices": [
+        {
+          "text": "RDT positivity rate times patient body weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Human biting rate times sporozoite rate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total hospital admissions divided by bed count",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Number of larval ponds divided by rainfall mm",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a 14-day course of Primaquine (after G6PD screening) added to blood-stage treatment for confirmed Plasmodium vivax or Plasmodium ovale malaria?",
+      "rationale": "Primaquine eradicates dormant liver hypnozoites ('radical cure') that otherwise reactivate weeks or months later to cause clinical relapses.",
+      "choices": [
+        {
+          "text": "Treats severe cerebral falciparum coma faster",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents mosquito bites without using bed nets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eradicates dormant liver hypnozoites to stop relapse",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces G6PD enzyme deficiency permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which continuous distribution channels sustain household ITN coverage between triennial mass distribution campaigns in Ghana?",
+      "rationale": "Routine distribution at first Antenatal Care (ANC) visits, Child Welfare Clinics (at measles-rubella vaccination), and targeted primary school distributions.",
+      "choices": [
+        {
+          "text": "Commercial luxury pharmacies in Accra only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital mortuaries and blood banks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Veterinary clinics during cattle vaccination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ANC booking, Child Welfare Clinics & schools",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-213": [
+    {
+      "text": "When summarizing hospital length of stay or malaria parasite density—both heavily right-skewed with extreme outliers—which measures of center and spread are appropriate?",
+      "rationale": "Median and Interquartile Range (IQR) resist distortion from extreme high values, unlike the arithmetic mean and standard deviation.",
+      "choices": [
+        {
+          "text": "Arithmetic Mean and Variance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Geometric Mean and Coefficient of Variation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mode and Total Minimum-Maximum Range",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Median and Interquartile Range (IQR)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In an outbreak study comparing attack rates between well-water drinkers and borehole drinkers, the statistical test yields p = 0.02 at alpha = 0.05. Correct interpretation?",
+      "rationale": "Assuming no true difference exists (null hypothesis), there is only a 2% probability of observing a difference at least this large by chance; reject the null hypothesis.",
+      "choices": [
+        {
+          "text": "Only 2% chance under null; reject null hypothesis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proves well water causes 100% of all illnesses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "98% probability that the null hypothesis is true",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-significant because p-value exceeds 0.01",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'Type II Error' (beta) in epidemiological hypothesis testing, and how do researchers minimize it?",
+      "rationale": "Failing to reject a false null hypothesis (missing a true association/effect); minimized by calculating an adequate sample size to achieve at least 80% statistical power (1 - beta).",
+      "choices": [
+        {
+          "text": "False-positive finding; reduced by lowering alpha",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Missing a true effect; reduced by larger sample size",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Choosing a non-parametric test for skewed data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mislabeling variables during Excel spreadsheet entry",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statistical test compares mean hemoglobin levels across three independent ecological zones (Coastal, Forest, Savannah) assuming normal distribution?",
+      "rationale": "One-Way Analysis of Variance (ANOVA) tests equality of means across three or more independent groups without inflating Type I error from multiple t-tests.",
+      "choices": [
+        {
+          "text": "Simple linear regression slope test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paired two-sample Student t-test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One-Way Analysis of Variance (ANOVA)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "McNemar matched-pairs chi-square test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which hypothesis test evaluates whether there is a statistically significant association between household ITN ownership (Yes/No) and child malaria RDT positivity (Positive/Negative)?",
+      "rationale": "Pearson's Chi-Square test of independence (or Fisher's Exact test if any expected cell count is below 5) compares proportions across categorical variables.",
+      "choices": [
+        {
+          "text": "Paired Student t-test on mean ages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pearson linear correlation coefficient r",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wilcoxon signed-rank median test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pearson Chi-Square test (or Fisher's Exact)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A district survey estimates adult hypertension prevalence at 28.0% (95% CI: 24.5%–31.5%). What does this 95% confidence interval mean?",
+      "rationale": "If identical random surveys were repeated 100 times, approximately 95 of the constructed intervals would contain the true district-wide hypertension prevalence.",
+      "choices": [
+        {
+          "text": "95% of repeated sample intervals capture true value",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only 5% of residents live in rural sub-districts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "95% of surveyed adults had blood pressure in range",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "There is a 95% probability prevalence equals 28.0%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How is the 'Specificity' of a screening test calculated from a standard 2x2 validation table?",
+      "rationale": "Specificity = True Negatives / (True Negatives + False Positives), measuring the test's ability to correctly classify individuals who do NOT have the disease.",
+      "choices": [
+        {
+          "text": "True Negatives / (True Negatives + False Negatives)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "True Negatives / (True Negatives + False Positives)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "True Positives / (True Positives + False Positives)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "True Positives / (True Positives + False Negatives)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does the Positive Predictive Value (PPV) of a malaria RDT drop markedly during the dry low-transmission season compared to peak rainy season?",
+      "rationale": "When true disease prevalence falls, false positives make up a larger share of all positive test results even when test sensitivity and specificity remain unchanged.",
+      "choices": [
+        {
+          "text": "Sensitivity increases to 100% in dry weather",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dry air evaporates buffer solution completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lower prevalence increases proportion of false positives",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "The RDT strip loses all monoclonal antibodies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Across 20 sub-districts, measles immunization coverage and measles incidence show Pearson correlation $r = -0.84$ ($p < 0.001$). What does this indicate?",
+      "rationale": "A strong, statistically significant inverse linear relationship: sub-districts with higher measles vaccination coverage consistently record lower measles incidence.",
+      "choices": [
+        {
+          "text": "Proves vaccination causes eighty-four percent of cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero linear relationship between vaccines and cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weak positive association: higher coverage, more cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strong inverse association: higher coverage, lower cases",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the Standard Error of the Mean ($SE = s / \\sqrt{n}$) differ from the Sample Standard Deviation ($s$)?",
+      "rationale": "Standard deviation describes spread among individual observations in the sample, whereas standard error measures how precisely the sample mean estimates the true population mean.",
+      "choices": [
+        {
+          "text": "SD measures individual spread; SE measures mean precision",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both calculate identical values for every dataset",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SE measures categorical proportions in percentages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SD shrinks as sample size grows; SE stays constant",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-214": [
+    {
+      "text": "At a school boarding house, 54 of 180 students who ate contaminated waakye developed acute vomiting and diarrhea within 4 hours. Calculate the food-specific Attack Rate.",
+      "rationale": "Attack Rate = (New cases among exposed / Total exposed at risk) x 100 = (54 / 180) x 100 = 30.0%.",
+      "choices": [
+        {
+          "text": "30.0% (54 divided by 180)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "54.0% (54 divided by 100)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "18.0% (54 divided by 300)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3.3% (180 divided by 54)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Incidence Rate' (incidence density using person-years) preferred over 'Cumulative Incidence' in a multi-year cohort study with staggered enrollment and loss to follow-up?",
+      "rationale": "Person-time denominators account precisely for the exact duration each participant remained disease-free and under observation before diagnosis, death, or censoring.",
+      "choices": [
+        {
+          "text": "Measures existing chronic cases at one single day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accounts for varying observation times & dropouts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for diagnostic case definitions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires zero follow-up visits after baseline",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a steady-state population where $Prevalence \\approx Incidence \\times Duration$, why can HIV prevalence rise even while annual new HIV incidence declines?",
+      "rationale": "Widespread Antiretroviral Therapy (ART) dramatically extends survival (disease duration $D$), keeping people living healthily in the prevalent pool longer.",
+      "choices": [
+        {
+          "text": "Diagnostic tests falsely classify cured patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lower incidence mathematically increases new infections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ART prolongs survival duration (D), expanding pool",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Migration triples every calendar month",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a Case-Control study use the Odds Ratio ($OR = ad/bc$) rather than calculating Relative Risk ($RR$) directly?",
+      "rationale": "Because investigators select fixed numbers of cases and controls based on outcome status rather than following an exposed/unexposed denominator population at risk.",
+      "choices": [
+        {
+          "text": "Case-control studies never measure past exposures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Odds ratios always equal exactly 1.0 in outbreaks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relative risk cannot be calculated for binary outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Participants are sampled by outcome, not cohort at risk",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do epidemiologists perform 'Direct Age Standardization' when comparing crude cancer or cardiovascular mortality rates between two regions?",
+      "rationale": "Because age strongly drives mortality, applying each region's age-specific rates to a common standard population removes distortion caused by differing age structures.",
+      "choices": [
+        {
+          "text": "Removes distortion from differing population age structures",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates missing death certificates automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts case-control odds ratios into cohort risks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adjusts laboratory reagents for ambient temperature",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Recall Bias' in a retrospective case-control study investigating birth defects?",
+      "rationale": "Mothers of affected infants search their memories far more intensely for pregnancy medications or exposures than mothers of healthy infants, artificially inflating the odds ratio.",
+      "choices": [
+        {
+          "text": "Interviewers forget to record control responses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cases remember past exposures differently than controls",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Participants drop out during a ten-year cohort",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory machines lose calibration over weekends",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'Healthy Worker Effect' in occupational epidemiology?",
+      "rationale": "Actively employed workers exhibit lower overall mortality than the general population because individuals with severe chronic illnesses are excluded from or leave employment.",
+      "choices": [
+        {
+          "text": "General populations have zero chronic illnesses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Factory chemicals cure underlying heart disease",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Employed workers are healthier than general population",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Industrial workers never experience workplace injuries",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Effect Measure Modification' (biological interaction) differ from 'Confounding'?",
+      "rationale": "Confounding is a bias distorted by a third variable that must be removed via adjustment, whereas effect modification is a genuine biological difference in exposure effect across strata (reported separately).",
+      "choices": [
+        {
+          "text": "Effect modification occurs only in cross-sectional polls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both represent random laboratory measurement errors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confounding should be reported without any adjustment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Effect modification is a true biological difference across strata",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Among Sir Austin Bradford Hill's viewpoints for causal inference, which single criterion is an absolute logical requirement for causation?",
+      "rationale": "Temporality—exposure to the suspected cause must precede the onset of disease in time.",
+      "choices": [
+        {
+          "text": "Temporality (exposure precedes disease onset)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Statistical significance at p < 0.0001",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publication in at least ten international journals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Analogy with a completely unrelated animal virus",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key methodological advantage of a 'Nested Case-Control' study built inside an established prospective cohort?",
+      "rationale": "Exposure data and biological samples were collected BEFORE disease onset (eliminating recall bias), while assaying only cases and matched controls saves substantial laboratory cost.",
+      "choices": [
+        {
+          "text": "Replaces ethical review board clearance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserves pre-disease exposure data & cuts lab costs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allows studying diseases in under twenty-four hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for any control comparison group",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-215": [
+    {
+      "text": "In a PubMed search, how do the Boolean operators `AND` and `OR` alter retrieval results?",
+      "rationale": "`AND` narrows the search to articles containing ALL combined terms, whereas `OR` broadens retrieval to include synonyms or related concepts.",
+      "choices": [
+        {
+          "text": "AND broadens results; OR excludes all articles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "AND narrows to intersection; OR broadens synonyms",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both delete non-English articles automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "OR restricts searches strictly to clinical trials",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What do the four components of the 'PICO' framework represent when structuring an evidence-based public health question?",
+      "rationale": "Population/Patient problem, Intervention (or Exposure), Comparison group, and Outcome of interest.",
+      "choices": [
+        {
+          "text": "Prevalence, Incidence, Causation, Observation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protocol, Investigation, Conclusion, Output",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Population, Intervention, Comparison, Outcome",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Policy, Implementation, Cost, Optimization",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does a well-conducted Systematic Review and Meta-Analysis of Randomized Controlled Trials sit at the top of the Evidence Hierarchy?",
+      "rationale": "It exhaustively identifies, appraises, and statistically pools all high-quality experimental trials using transparent protocols, maximizing precision and minimizing bias.",
+      "choices": [
+        {
+          "text": "Excludes any trial with negative or null findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relies on a single expert's personal clinical opinion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires no formal search strategy or appraisal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pools all rigorous RCTs transparently with high precision",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the advantage of searching with Medical Subject Headings (MeSH) in MEDLINE/PubMed alongside free-text keywords?",
+      "rationale": "MeSH indexes articles under standardized concept terms regardless of variant spellings (e.g., `paediatric` vs `pediatric`) or synonyms.",
+      "choices": [
+        {
+          "text": "Captures standardized concepts across spelling variants",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Translates full-text PDFs into local Ghanaian languages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates sample size formulas automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Limits results strictly to open-access newspapers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does placing an asterisk truncation symbol (`immuniz*`) at the root of a search term do in bibliographic databases?",
+      "rationale": "Retrieves all variant word endings sharing that stem (`immunize`, `immunized`, `immunizing`, `immunization`).",
+      "choices": [
+        {
+          "text": "Searches only the reference bibliography section",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Retrieves all variant endings of the root stem",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts search to authors named Immuniz",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excludes every article containing that keyword",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary purpose of including a 'PRISMA Flow Diagram' in a systematic review?",
+      "rationale": "Transparently mapping the exact number of records identified, screened, assessed for eligibility, excluded with documented reasons, and included in final synthesis.",
+      "choices": [
+        {
+          "text": "Lists ethical committee member phone numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plots seasonal rainfall against district malaria cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Documents transparent study screening & selection counts",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Displays raw patient blood pressure distributions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Internal Validity' differ from 'External Validity' (generalizability) when critically appraising an epidemiological study?",
+      "rationale": "Internal validity assesses whether results are free from selection, information, and confounding bias within the study sample; external validity assesses applicability to broader populations.",
+      "choices": [
+        {
+          "text": "Internal: hospital costs; External: donor budgets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Internal: sample size; External: questionnaire font",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both measure strictly laboratory centrifuge speed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Internal: bias-free within study; External: generalizability",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you interpret a Meta-Analysis 'Forest Plot' when the pooled summary diamond for a Relative Risk lies entirely to the left of the vertical line of no effect (1.0)?",
+      "rationale": "The intervention significantly reduces the risk of the adverse outcome across pooled studies, as the 95% confidence interval does not cross 1.0.",
+      "choices": [
+        {
+          "text": "Statistically significant risk reduction (CI < 1.0)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "All included studies had identical sample sizes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intervention significantly increases adverse events",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "No statistically significant effect across trials",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does an asymmetric 'Funnel Plot' in a meta-analysis commonly warn reviewers about?",
+      "rationale": "Publication bias—smaller studies with null or negative results are missing from published literature compared to positive studies.",
+      "choices": [
+        {
+          "text": "Complete absence of statistical heterogeneity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publication bias favoring positive small studies",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Perfect homogeneity across every included trial",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive sample sizes in all rural cohorts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should public health evidence syntheses search 'Grey Literature' (WHO technical reports, GHS annual reports, ministry evaluations, theses) in addition to commercial journals?",
+      "rationale": "Crucial programmatic evaluations, local surveillance analyses, and null findings frequently appear in institutional reports rather than paywalled academic journals.",
+      "choices": [
+        {
+          "text": "Guarantees zero methodological bias in reports",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Avoids reading statistical methods sections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Captures vital local program reports & null findings",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces peer-reviewed clinical trials completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-216": [
+    {
+      "text": "A district with a mid-year population of 50,000 recorded 1,250 live births during the calendar year. Calculate the Crude Birth Rate (CBR).",
+      "rationale": "CBR = (Live births / Mid-year population) x 1,000 = (1,250 / 50,000) x 1,000 = 25.0 live births per 1,000 population.",
+      "choices": [
+        {
+          "text": "12.5 per 1,000 population",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "40.0 per 1,000 population",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "25.0 per 1,000 population",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "2.5 per 1,000 population",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the standard denominator and multiplier for the Maternal Mortality Ratio (MMR)?",
+      "rationale": "Maternal deaths (during pregnancy, childbirth, or within 42 days of termination) per 100,000 live births.",
+      "choices": [
+        {
+          "text": "Per 1,000 hospital inpatient admissions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Per 1,000 total mid-year population",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Per 10,000 women aged 15-49 years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Per 100,000 live births",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the Neonatal Mortality Rate (NMR) differ from the Infant Mortality Rate (IMR)?",
+      "rationale": "NMR measures deaths occurring during the first 28 completed days of life per 1,000 live births, whereas IMR measures all deaths under 1 year (365 days) per 1,000 live births.",
+      "choices": [
+        {
+          "text": "NMR: deaths <28 days; IMR: deaths <1 year per 1,000 live births",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "NMR uses total population; IMR uses adult females",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both measure maternal deaths during pregnancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "NMR: deaths <5 years; IMR: stillbirths after 28 weeks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does a Total Fertility Rate (TFR) of 3.8 children per woman signify demographically?",
+      "rationale": "The average number of children a hypothetical cohort of women would bear over their reproductive lifespan (ages 15–49) if exposed to current age-specific fertility rates.",
+      "choices": [
+        {
+          "text": "Number of live births per 1,000 men in a district",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Average lifetime births per woman at current rates",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Percentage of pregnant women attending four ANC visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ratio of male to female newborns at delivery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What demographic pattern is indicated by a population pyramid with a broad, wide base tapering rapidly to a narrow pointed apex?",
+      "rationale": "High birth rates, high infant/child mortality, a large youthful dependent population, and rapid potential population growth.",
+      "choices": [
+        {
+          "text": "Zero population growth with low dependency ratio",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe baby-boom bulge entering retirement age",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High fertility, youthful age structure & rapid growth",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Aging stationary population with below-replacement birth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the classic Demographic Transition Model, what drives the rapid population explosion characteristic of Stage 2?",
+      "rationale": "Crude death rates fall sharply due to improved sanitation, clean water, immunization, and nutrition while birth rates remain persistently high.",
+      "choices": [
+        {
+          "text": "Simultaneous collapse of both birth and death rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High epidemic mortality exceeding birth rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mandatory emigration of working-age adults",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rapidly falling death rates with persistently high births",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a municipality, 38% of residents are under 15 years, 58% are aged 15–64 years, and 4% are aged 65+ years. Calculate the Age Dependency Ratio.",
+      "rationale": "Dependency Ratio = [(% <15 + % >=65) / % 15-64] x 100 = [(38 + 4) / 58] x 100 = (42 / 58) x 100 = 72.4 dependents per 100 working-age persons.",
+      "choices": [
+        {
+          "text": "72.4 per 100 working-age persons",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "58.0 per 100 working-age persons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "42.0 per 100 working-age persons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "65.5 per 100 working-age persons",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which two components are summed to compute Disability-Adjusted Life Years (DALYs) for a disease?",
+      "rationale": "DALY = YLL (Years of Life Lost due to premature mortality) + YLD (Years Lived with Disability weighted by severity), quantifying total disease burden.",
+      "choices": [
+        {
+          "text": "Sensitivity + Specificity minus prevalence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Years of Life Lost (YLL) + Years Lived with Disability (YLD)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Crude Birth Rate (CBR) + Crude Death Rate (CDR)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inpatient bed days + outpatient clinic visits",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a Lassa fever outbreak, 120 confirmed cases occurred and 24 patients died. Which indicator equals 20.0% (24/120)?",
+      "rationale": "Case Fatality Rate (CFR) divides disease-specific deaths by total diagnosed cases of that disease, measuring acute clinical severity.",
+      "choices": [
+        {
+          "text": "Crude Mortality Rate (CMR)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Age-Specific Fertility Rate (ASFR)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Case Fatality Rate (CFR)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proportional Mortality Ratio (PMR)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is strengthening Civil Registration and Vital Statistics (CRVS) for birth and death certification essential for national health planning?",
+      "rationale": "Continuous, universal legal registration provides accurate population denominators and medically certified causes of death without relying solely on 5-year household surveys.",
+      "choices": [
+        {
+          "text": "Collects taxes from rural subsistence farmers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all hospital clinical patient folders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for disease surveillance officers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Provides continuous denominators & cause-of-death data",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-218": [
+    {
+      "text": "During a routine refrigerator check, a Vaccine Vial Monitor (VVM) shows the inner square has turned the exact same shade as the outer reference circle (Stage 3). Action?",
+      "rationale": "Discard the vial immediately—Stages 3 and 4 indicate cumulative heat exposure has degraded vaccine potency beyond acceptable limits.",
+      "choices": [
+        {
+          "text": "Dilute with double volume of sterile saline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Place vial in freezer overnight to reset square",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Use the vial first before checking expiration date",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discard vial immediately (potency compromised)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which routine EPI vaccines are freeze-sensitive (adjuvanted with aluminum salts) and lose potency permanently if exposed to sub-zero temperatures?",
+      "rationale": "Pentavalent (DTP-HepB-Hib), Pneumococcal Conjugate (PCV), Tetanus-Diphtheria (Td), Hepatitis B, and Inactivated Polio Vaccine (IPV).",
+      "choices": [
+        {
+          "text": "Pentavalent, PCV, Td, Hepatitis B & IPV",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Freeze-dried Measles-Rubella & Yellow Fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sterile water diluents prior to opening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral Polio Vaccine (OPV) & lyophilized BCG",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should vaccines be arranged inside a front-opening clinic refrigerator maintaining +2 C to +8 C?",
+      "rationale": "Keep freeze-sensitive vaccines on middle shelves away from the freezing evaporator plate, place OPV/lyophilized vaccines on upper shelves, store matching diluents cool, and never store food or lab samples inside.",
+      "choices": [
+        {
+          "text": "Pack all vials tightly against the freezer coil",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Freeze-sensitive on middle shelves; zero food/samples",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Store water bottles and lunch boxes on door racks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keep diluents in a warm sunny storage cupboard",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the WHO Multi-Dose Vial Policy (MDVP), which reconstituted vaccines MUST be discarded at the end of the session or within 6 hours, whichever comes first?",
+      "rationale": "Lyophilized vaccines lacking preservatives—BCG, Measles-Rubella (MR), and Yellow Fever—support rapid bacterial growth (risking toxic shock) if kept beyond 6 hours.",
+      "choices": [
+        {
+          "text": "Unopened Inactivated Polio Vaccine (IPV) vials",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unopened Oral Polio Vaccine (OPV) droppers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reconstituted BCG, Measles-Rubella & Yellow Fever",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unopened Pentavalent and Td liquid vials",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you interpret a 'Shake Test' when comparing a suspect Pentavalent vial against a purposefully frozen-and-thawed control vial?",
+      "rationale": "If the suspect vial sediments at the SAME rate as or FASTER than the frozen control vial, freezing damage is confirmed and the batch must be discarded.",
+      "choices": [
+        {
+          "text": "Suspect stays cloudy longer than control: discard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Control vial explodes when shaken vigorously",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both vials remain clear blue after shaking: use",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Suspect settles as fast/faster than control: discard",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When issuing vaccines from a district cold room, how do VVM status and First-Expiry, First-Out (FEFO) interact?",
+      "rationale": "Always issue vials with darkening VVMs (still within Stage 1 or Stage 2) BEFORE lighter VVM vials even if their printed expiry date is later; otherwise follow strict FEFO.",
+      "choices": [
+        {
+          "text": "Darkening usable VVMs go first, then strict FEFO",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Keep oldest vials at the back of shelves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore VVM color until printed expiry year passes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Always issue newest arrivals with latest expiry",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How frequently must health facility staff check and record vaccine refrigerator temperatures?",
+      "rationale": "At least twice daily—every morning and every evening, including weekends and public holidays—using a calibrated continuous temperature monitor (e.g., Fridge-tag).",
+      "choices": [
+        {
+          "text": "Once monthly when submitting DHIMS2 forms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Twice daily (morning & evening) including weekends",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Once every Monday morning before outreach",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only when the electricity power grid fails",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must matching vaccine diluents be cooled to +2 C to +8 C BEFORE reconstituting lyophilized Measles-Rubella, BCG, or Yellow Fever vaccines?",
+      "rationale": "Mixing warm room-temperature diluent with cold live-attenuated vaccine powder causes thermal shock that rapidly kills the weakened vaccine organisms.",
+      "choices": [
+        {
+          "text": "Prevents needle blockage from ice crystals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dissolves glass ampoules faster during clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents thermal shock killing live vaccine microbes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for aseptic skin preparation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A CHPS compound used 200 doses of Measles-Rubella vaccine during an outreach month and immunized 150 eligible infants. Calculate the Vaccine Wastage Rate.",
+      "rationale": "Wastage Rate = [(Doses used - Doses administered) / Doses used] x 100 = [(200 - 150) / 200] x 100 = 25.0%.",
+      "choices": [
+        {
+          "text": "75.0% wastage rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "15.0% wastage rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "50.0% wastage rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "25.0% wastage rate",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How must frozen ice packs be 'conditioned' before placing them inside a vaccine carrier for outreach sessions?",
+      "rationale": "Leave ice packs at room temperature and wipe off frost until liquid water is heard sloshing inside (~0 C), preventing accidental freezing of Pentavalent or PCV vials.",
+      "choices": [
+        {
+          "text": "Thaw until liquid water sloshes inside before packing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pack straight from -20 C deep freezer onto vials",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Place dry ice pellets directly on top of Td vials",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boil ice packs in warm water for ten minutes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-219": [
+    {
+      "text": "How does 'Passive Immunity' (such as Tetanus Immunoglobulin or maternal transplacental antibodies) differ from 'Active Immunity'?",
+      "rationale": "Passive immunity provides immediate protection via pre-formed antibodies without stimulating host memory B/T cells, waning over weeks to months.",
+      "choices": [
+        {
+          "text": "Immediate pre-formed antibodies without host memory",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stimulates innate neutrophil phagocytosis only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Permanent lifelong memory cell proliferation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires four booster doses over five years",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which human immunoglobulin isotype actively crosses the placenta via FcRn receptors during the third trimester to protect newborns in early life?",
+      "rationale": "Immunoglobulin G (IgG) crosses the placenta, whereas pentameric IgM cannot cross (making neonatal IgM diagnostic of congenital infection) and sIgA protects breastmilk.",
+      "choices": [
+        {
+          "text": "Immunoglobulin E (IgE)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immunoglobulin G (IgG)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Immunoglobulin D (IgD)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immunoglobulin M (IgM)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are live-attenuated vaccines (such as BCG, Measles-Rubella, and Yellow Fever) generally contraindicated in pregnancy and severe cellular immunodeficiency?",
+      "rationale": "Although weakened, live-attenuated organisms replicate inside host cells and risk uncontrolled dissemination or fetal infection when cell-mediated immunity is severely impaired.",
+      "choices": [
+        {
+          "text": "They contain high concentrations of toxic mercury",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They block maternal placental blood circulation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Live microbes replicate & risk dissemination in low immunity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They induce immediate IgE anaphylaxis in all adults",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do 'Conjugate Vaccines' (such as PCV13 and MenAfriVac) generate strong, durable immunity in infants under 2 years unlike plain polysaccharide vaccines?",
+      "rationale": "Linking bacterial capsular polysaccharides to an immunogenic carrier protein recruits CD4+ T-helper cells, enabling T-cell-dependent class switching to IgG and memory B-cell formation in infants.",
+      "choices": [
+        {
+          "text": "Polysaccharides dissolve directly into infant DNA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adjuvants sterilize nasal mucosa permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Infants possess hyperactive T-independent B cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carrier protein recruits T-helper cells for memory",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do MHC Class I and MHC Class II molecules divide antigen-presentation duties in adaptive immunity?",
+      "rationale": "MHC Class I on all nucleated cells displays intracellular (viral/tumor) peptides to CD8+ cytotoxic T cells, while MHC Class II on professional APCs displays extracellular peptides to CD4+ helper T cells.",
+      "choices": [
+        {
+          "text": "MHC-I presents intracellular to CD8+; MHC-II to CD4+",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both exist exclusively on mature red blood cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MHC-II destroys bacteria directly without T cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MHC-I presents extracellular to B cells; MHC-II to RBCs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does complement protein C3b and the Membrane Attack Complex (C5b-9) defend against encapsulated bacteria like Neisseria meningitidis?",
+      "rationale": "C3b coats (opsonizes) bacteria to accelerate macrophage/neutrophil phagocytosis, while C5b-9 inserts transmembrane pores that lyse Gram-negative diplococci directly.",
+      "choices": [
+        {
+          "text": "Both inhibit neutrophil migration to infection sites",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "C3b opsonizes for phagocytosis; C5b-9 lyses membranes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "C3b degrades maternal IgG inside the placenta",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "C3b synthesizes antibodies; C5b-9 clots platelets",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which immunological mechanism underlies acute anaphylaxis minutes after an injection, and what is the immediate life-saving drug?",
+      "rationale": "Cross-linking of pre-formed IgE on mast cells and basophils releases massive histamine/leukotrienes causing bronchospasm and vasodilatory shock; treat immediately with intramuscular Epinephrine (adrenaline).",
+      "choices": [
+        {
+          "text": "Complement deficiency; treat with vitamin C tablets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immune-complex deposition; treat with oral iron",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "IgE mast-cell degranulation; treat with IM Epinephrine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delayed T-cell granuloma; treat with oral paracetamol",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the functional purpose of adding an 'adjuvant' (such as aluminum hydroxide) to inactivated or recombinant subunit vaccines?",
+      "rationale": "Adjuvants create a local antigen depot and trigger innate danger signals (inflammasome/dendritic cell activation) to amplify adaptive antibody and T-cell responses.",
+      "choices": [
+        {
+          "text": "Preserves live viruses at room temperature forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents pain and swelling at the injection site",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neutralizes pre-existing maternal IgG antibodies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Amplifies innate & adaptive immune response to antigen",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does secretory IgA (sIgA) in colostrum and breastmilk protect exclusively breastfed infants against diarrhea and respiratory infections?",
+      "rationale": "Dimeric sIgA resists gut proteolysis and coats mucosal surfaces to block pathogen adherence and neutralize toxins without triggering damaging tissue inflammation.",
+      "choices": [
+        {
+          "text": "Blocks mucosal pathogen attachment without inflammation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Crosses gut wall to lyse red blood cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sterilizes infant blood via complement activation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces childhood Pentavalent and PCV vaccines",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the 'Secondary' (anamnestic) antibody response following a booster dose differ from the 'Primary' response to a first vaccine dose?",
+      "rationale": "Memory B cells respond within 1–3 days (shorter lag phase), producing exponentially higher titers of high-affinity class-switched IgG compared to the slower, predominantly IgM primary response.",
+      "choices": [
+        {
+          "text": "Requires ten times larger antigen dose to trigger",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shorter lag, higher IgG titer & stronger affinity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Longer lag phase with lower IgM-only titers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete absence of memory B-cell activation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-221": [
+    {
+      "text": "Which classic clinical signs raise immediate suspicion of acute bacterial meningitis during Harmattan in Ghana's northern meningitis belt?",
+      "rationale": "Sudden high fever, severe headache, neck stiffness (nuchal rigidity), photophobia, vomiting, altered consciousness, and positive Kernig's or Brudzinski's signs.",
+      "choices": [
+        {
+          "text": "Painless watery rice-water stools without fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fever, severe headache, neck stiffness & Kernig sign",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic productive cough with night sweats >3 weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gradual bilateral painless cataracts over years",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bacterial pathogens are the predominant causes of epidemic meningitis across Ghana's northern regions during dry dusty Harmattan months?",
+      "rationale": "Neisseria meningitidis (serogroups A, C, W, X, Y) and Streptococcus pneumoniae.",
+      "choices": [
+        {
+          "text": "Mycobacterium leprae & Treponema pallidum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plasmodium falciparum & Trypanosoma brucei",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neisseria meningitidis & Streptococcus pneumoniae",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vibrio cholerae & Salmonella enterica Typhi",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does dry, dusty Harmattan weather trigger seasonal surges in meningococcal meningitis across the Sahelian meningitis belt?",
+      "rationale": "Low humidity and fine dust abrade nasopharyngeal mucosa, allowing colonizing meningococci to invade the bloodstream and cross the blood-brain barrier.",
+      "choices": [
+        {
+          "text": "Harmattan winds carry mosquito larvae into wells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cold nights cause direct viral brain freezing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dust destroys circulating white blood cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dry dust damages nasopharyngeal mucosa aiding invasion",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the single most critical clinical intervention that reduces Cholera case fatality from >30% to under 1%?",
+      "rationale": "Rapid, aggressive fluid and electrolyte replacement—intravenous Ringer's lactate for severe dehydration/shock and Low-Osmolarity ORS for mild/moderate dehydration.",
+      "choices": [
+        {
+          "text": "Aggressive IV Ringer's lactate & ORS rehydration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Intramuscular benzathine penicillin injections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict fasting from all fluids for twenty-four hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose antimotility loperamide capsules",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a Cholera Treatment Centre (CTC), what are the distinct uses of 0.05%, 0.2%, and 2% chlorine disinfecting solutions?",
+      "rationale": "0.05% is used for washing hands and skin; 0.2% for disinfecting beds, floors, and laundry; and 2% strictly for disinfecting excreta/vomit buckets and corpses.",
+      "choices": [
+        {
+          "text": "2% for drinking water; 0.2% for eye drops; 0.05% floors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.05% hands/skin; 0.2% floors/beds; 2% excreta/corpses",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "All three strengths are mixed into patient ORS",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.05% for corpses; 2% for washing nurses' hands",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which vector transmits Yellow Fever in urban and sylvan cycles in Ghana, and what is the cornerstone of prevention?",
+      "rationale": "Day-biting Aedes aegypti mosquitoes transmit Yellow Fever virus; a single lifetime dose of 17D live-attenuated vaccine plus larval source reduction prevents outbreaks.",
+      "choices": [
+        {
+          "text": "Freshwater Bulinus snails; praziquantel mass therapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Night-biting Anopheles gambiae; oral doxycycline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aedes aegypti mosquitoes; 17D vaccine & source control",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simulium blackflies; annual ivermectin distribution",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do WHO and Ghana Health Service guidelines mandate two doses of high-dose Vitamin A for every child diagnosed with acute Measles?",
+      "rationale": "Measles depletes hepatic Vitamin A stores rapidly, causing xerophthalmia/blindness and severe immune suppression; supplementation cuts measles case fatality by roughly half.",
+      "choices": [
+        {
+          "text": "Replaces isolation precautions in hospital wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents transmission to unvaccinated siblings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cures measles viral replication within six hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents blindness & cuts measles mortality by ~50%",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the natural animal reservoir of Lassa fever virus in West Africa, and how are hospital outbreaks prevented?",
+      "rationale": "Multimammate rats (Mastomys natalensis) shed virus in urine/feces; rodent-proofing grain/food stores, strict contact/droplet PPE for body fluids, and early ribavirin prevent spread.",
+      "choices": [
+        {
+          "text": "Mastomys rats; food protection & strict body-fluid PPE",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Contaminated borehole water; alum flocculation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Domestic cattle; pasteurizing fresh dairy milk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aedes mosquitoes; indoor residual wall spraying",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an Ebola, Marburg, or Mpox outbreak, how long must asymptomatic close contacts be monitored daily after their last exposure to a confirmed case?",
+      "rationale": "For the full maximum incubation period—21 days—with twice-daily temperature and symptom checks so any contact developing fever is isolated immediately before infecting others.",
+      "choices": [
+        {
+          "text": "7 days if the contact feels completely well",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "21 days (full maximum incubation period)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "48 hours after negative baseline blood test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "90 days inside a locked hospital ICU room",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are trained 'Safe and Dignified Burial' (SDB) teams essential during viral hemorrhagic fever and cholera outbreaks?",
+      "rationale": "Bodies of deceased VHF and cholera patients remain highly infectious; trained teams in full PPE disinfect and bury remains safely while engaging families respectfully to prevent funeral super-spreading.",
+      "choices": [
+        {
+          "text": "Replaces laboratory testing of deceased patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for community risk communication",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents super-spreading from highly infectious remains",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allows relatives to wash bodies with bare hands",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

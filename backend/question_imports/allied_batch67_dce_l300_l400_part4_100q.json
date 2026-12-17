@@ -1,0 +1,2622 @@
+{
+  "DCE-323": [
+    {
+      "text": "During a District Field Disease Control Practicum, why must a student intern compare monthly DHIMS2 totals against consulting room, ANC, and EPI tally books ('Data Quality Audit')?",
+      "rationale": "Cross-checking primary registers against electronic DHIMS2 entries detects transcription omissions, double counting, and arithmetic errors before regional submission.",
+      "choices": [
+        {
+          "text": "Detects transcription gaps & arithmetic errors early",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates staff overtime allowances automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all electronic DHIMS2 passwords monthly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for weekly IDSR case definitions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When conducting a supportive supervisory visit to a rural CHPS compound, which behavior distinguishes effective mentorship from fault-finding inspection?",
+      "rationale": "Observing workflows respectfully, praising good practices first, reviewing registers together, and co-developing practical action points with the Community Health Officer.",
+      "choices": [
+        {
+          "text": "Completing checklists from the district office desk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Co-developing practical fixes after praising strengths",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Confiscating tally books without leaving feedback",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shouting at nurses in front of waiting mothers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is mapping hard-to-reach hamlets, nomadic Fulani settlements, and island communities essential when drafting a district micro-plan?",
+      "rationale": "Unmapped remote settlements routinely miss routine EPI outreach and bed-net campaigns, creating immunity gaps that sustain measles, polio, and malaria transmission.",
+      "choices": [
+        {
+          "text": "Reduces fuel allocated to mobile outreach teams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for Community-Based Volunteers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents unreached immunity pockets in remote hamlets",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts clinic services strictly to district capitals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a Field Practicum student organize a community entry meeting with a village chief, elders, and assembly member before launching active case searches?",
+      "rationale": "Observe customary protocol, state the public health purpose transparently in the local language, seek leadership endorsement, and invite local volunteers to guide household visits.",
+      "choices": [
+        {
+          "text": "Enter compounds unannounced without informing elders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Announce confidential patient diagnoses at the palace",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Demand cash contributions from households before screening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Follow customary protocol & invite local volunteer guides",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cold-chain check should a practicum intern perform immediately upon arriving at a sub-district health center?",
+      "rationale": "Inspect the Fridge-tag/thermometer display (+2 C to +8 C), review the twice-daily temperature chart for past alarms, check VVM stages, and verify no food or expired vials are inside.",
+      "choices": [
+        {
+          "text": "Check +2 to +8 C log, Fridge-tag alarms & VVM stages",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Move diluents into the deep freezer compartment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unplug the refrigerator for two hours to save power",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shake all frozen Pentavalent vials and inject fast",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a monthly District Health Management Team (DHMT) review meeting, how can a student present surveillance trends most clearly?",
+      "rationale": "Display labeled weekly/monthly epidemiological curves and sub-district comparison bar charts alongside actionable recommendations rather than reading raw tables of numbers.",
+      "choices": [
+        {
+          "text": "Reading sixty pages of raw patient names aloud",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Labeled trend curves & charts paired with action steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skipping charts to discuss personal travel expenses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hiding sub-districts with zero reporting completeness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a Field Disease Control Practicum logbook record daily activities, challenges encountered, and supervisor sign-off contemporaneously?",
+      "rationale": "Contemporaneous, verified entries demonstrate authentic progressive skill acquisition for academic assessment and Allied Health Professions Council (AHPC) internship readiness.",
+      "choices": [
+        {
+          "text": "Serves solely as a personal travel expense receipt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows students to skip clinical outreach sessions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verifies authentic skill progression for academic & AHPC review",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all official Ghana Health Service registers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a sub-district experiences a sudden drop in Pentavalent 3 coverage over two consecutive months, what is the priority field action?",
+      "rationale": "Extract the defaulter register, analyze which communities missed visits (stockout vs cancelled outreach vs caregiver hesitancy), and dispatch targeted mobile outreach with CBSVs.",
+      "choices": [
+        {
+          "text": "Stop offering Pentavalent 1 to new infants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copy the previous quarter's numbers into DHIMS2",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait six months to see if coverage rises naturally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audit defaulter list, identify root cause & run outreach",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do Community-Based Surveillance Volunteers (CBSVs) sustain early warning between monthly sub-district outreach visits?",
+      "rationale": "CBSVs conduct weekly household/market sweeps using pictorial alert cards and notify the supervising CHO immediately via phone or SMS upon spotting trigger syndromes.",
+      "choices": [
+        {
+          "text": "Weekly community sweeps & prompt phone alerts to CHOs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribing oral antibiotics for febrile convulsions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Performing intravenous rehydration inside homes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Collecting national taxes from market vendors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key objective of a 'Defaulter Tracing' system in tuberculosis and childhood immunization programs?",
+      "rationale": "Identifying patients who miss scheduled doses within 24–48 hours and conducting phone/home follow-up to restore adherence before treatment failure, drug resistance, or outbreaks occur.",
+      "choices": [
+        {
+          "text": "Double medication doses at the next annual visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Re-engage missed clients rapidly to prevent relapse/outbreaks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Report defaulting parents immediately to police courts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delete missed patients permanently from clinic registers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-324": [
+    {
+      "text": "In a municipal surface-water treatment plant, what is the exact sequence of the four core conventional purification stages before distribution?",
+      "rationale": "Coagulation/Flocculation (alum binds fine suspended particles) -> Sedimentation (heavy flocs settle) -> Rapid Sand Filtration (removes remaining particles/cysts) -> Disinfection (chlorination).",
+      "choices": [
+        {
+          "text": "Filtration, distillation, salination, sedimentation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coagulation/flocculation, sedimentation, filtration, disinfection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Disinfection, boiling, fluoridation, aeration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chlorination, coagulation, reverse osmosis, mining",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is free chlorine added as the FINAL step after filtration rather than into raw muddy river water?",
+      "rationale": "Removing turbidity and organic matter first prevents chlorine demand from wasting disinfectant and minimizes formation of carcinogenic disinfection by-products (trihalomethanes).",
+      "choices": [
+        {
+          "text": "Increases water hardness for pipe protection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows alum to dissolve faster inside clear pipes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maximizes disinfection & limits trihalomethane by-products",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents chlorine from evaporating in open sand beds",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which protozoan waterborne pathogen is notoriously resistant to standard chlorine concentrations and requires coagulation plus fine filtration for reliable removal?",
+      "rationale": "Cryptosporidium parvum oocysts possess a thick wall resistant to routine chlorination, making physical filtration and boiling critical.",
+      "choices": [
+        {
+          "text": "Salmonella enterica serovar Typhi",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatitis A non-enveloped virus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vibrio cholerae O1 bacteria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cryptosporidium parvum oocysts",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In food safety hazard analysis (HACCP), what is the 'Temperature Danger Zone' within which pathogenic bacteria multiply rapidly in cooked foods?",
+      "rationale": "Between 5 C and 60 C (41 F to 140 F)—cooked foods must either be kept hot above 60 C or cooled rapidly below 5 C.",
+      "choices": [
+        {
+          "text": "Between 5 C and 60 C",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Above 100 C at vigorous boiling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Below -18 C inside deep freezers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Between 75 C and 95 C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which heat-stable bacterial enterotoxin causes explosive vomiting within 1 to 6 hours after eating unrefrigerated cream pastries, fried rice, or salads handled with bare hands?",
+      "rationale": "Staphylococcus aureus enterotoxin is preformed in warm food and resists reheating, producing rapid-onset emetic food poisoning.",
+      "choices": [
+        {
+          "text": "Taenia solium larval cysticercus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Staphylococcus aureus preformed enterotoxin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mycobacterium bovis slow-growing bacillus",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Schistosoma mansoni freshwater cercaria",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does chronic dietary exposure to Aflatoxin B1 (produced by Aspergillus flavus in poorly dried groundnuts and maize) threaten public health in West Africa?",
+      "rationale": "Aflatoxin B1 is a potent hepatocarcinogen that synergizes with chronic Hepatitis B infection to drive hepatocellular carcinoma (liver cancer) and childhood stunting.",
+      "choices": [
+        {
+          "text": "Triggers immediate anaphylactic bronchospasm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Induces acute urinary bladder schistosomiasis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Potent liver carcinogen synergizing with Hepatitis B",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Causes acute watery cholera-like diarrhea in hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does illegal alluvial gold mining ('galamsey') using elemental mercury poison river ecosystems and downstream communities?",
+      "rationale": "Aquatic bacteria convert inorganic mercury into neurotoxic methylmercury, which bioaccumulates and biomagnifies up the fish food chain, damaging fetal and adult nervous systems.",
+      "choices": [
+        {
+          "text": "Mercury evaporates completely without entering water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fish excrete mercury harmlessly within ten minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mercury neutralizes fecal coliforms in river water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bacteria form methylmercury that biomagnifies in fish",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the seven core principles of the Hazard Analysis and Critical Control Points (HACCP) food safety system?",
+      "rationale": "Conduct hazard analysis, identify Critical Control Points (CCPs), establish critical limits, monitor CCPs, establish corrective actions, verify the system, and maintain records.",
+      "choices": [
+        {
+          "text": "Hazard analysis, CCPs, limits, monitoring, corrective action, verify, records",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Harvesting, cooking, packaging, advertising, pricing, selling, taxing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Washing, peeling, boiling, frying, salting, cooling, serving",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inspection, arrest, closure, fine, demolition, audit, appeal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does high nitrate contamination in shallow wells (from agricultural fertilizer runoff or nearby pit latrines) pose an acute risk to bottle-fed infants?",
+      "rationale": "Gut bacteria reduce nitrate to nitrite, which oxidizes hemoglobin iron ($Fe^{2+}$ to $Fe^{3+}$), causing methemoglobinemia ('blue baby syndrome') with impaired oxygen delivery.",
+      "choices": [
+        {
+          "text": "Causes severe hypercalcemic kidney stones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Causes infant methemoglobinemia ('blue baby syndrome')",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Induces acute skeletal fluorosis within two days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triggers immediate insulin-dependent diabetes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which sanitary engineering feature protects a hand-dug community well from surface rainwater contamination?",
+      "rationale": "A watertight concrete apron sloping away from the wellhead, a raised parapet wall with a lockable cover, a lined upper casing, and a drainage channel carrying runoff away.",
+      "choices": [
+        {
+          "text": "Open dirt rim level with surrounding animal pens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shared rope and bucket resting directly on mud",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sloping concrete apron, raised parapet & drainage channel",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Siting the well ten meters downhill from a pit latrine",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-411": [
+    {
+      "text": "For a variable $Z$ to act as a true CONFOUNDER of the association between exposure $E$ and disease $D$, which three criteria must hold?",
+      "rationale": "$Z$ must be an independent risk factor for $D$, $Z$ must be associated with $E$ in the source population, and $Z$ must NOT lie on the causal pathway between $E$ and $D$.",
+      "choices": [
+        {
+          "text": "Caused directly by E as an intermediate mediator",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measured solely after disease diagnosis occurs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Risk factor for D, linked to E, not on causal pathway",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Completely unrelated to either exposure or disease",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must researchers NEVER statistically adjust for an intermediate variable (mediator) that lies directly on the causal pathway ($E \\rightarrow M \\rightarrow D$)?",
+      "rationale": "Controlling for a causal intermediate blocks part or all of the true effect of $E$ on $D$, causing over-adjustment bias that falsely attenuates the association toward the null.",
+      "choices": [
+        {
+          "text": "Eliminates random sampling variability completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts a cohort study into a case-control design",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Artificially inflates the sample size tenfold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blocks the true causal pathway & biases toward null",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a study of coffee drinking ($E$) and lung cancer ($D$), the crude $OR = 2.4$. When stratified by smoking ($Z$), the stratum-specific ORs are $1.02$ among smokers and $1.01$ among non-smokers. What does this demonstrate?",
+      "rationale": "Complete positive confounding by smoking—the crude association was entirely explained by smokers drinking more coffee, as both stratum-specific ORs collapse to 1.0.",
+      "choices": [
+        {
+          "text": "Positive confounding by smoking (crude effect disappears)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Selection bias due to hospital controls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strong biological effect modification across strata",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protective causal effect of coffee on lung tissue",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In contrast, suppose an occupational dust exposure shows $RR = 1.5$ among non-smokers and $RR = 9.0$ among smokers ($p$-value for interaction $= 0.002$). How should this be analyzed and reported?",
+      "rationale": "This is Effect Measure Modification (synergistic interaction); do NOT pool into a single Mantel-Haenszel summary—report stratum-specific RRs separately for smokers and non-smokers.",
+      "choices": [
+        {
+          "text": "Treat smoking as random laboratory measurement error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Report stratum-specific RRs separately (effect modification)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Discard the smoker subgroup from the analysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pool into one adjusted RR and ignore smoking",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Non-Differential Misclassification' of a binary exposure (equal sensitivity/specificity of measurement in cases and controls) typically bias an Odds Ratio?",
+      "rationale": "Non-differential misclassification blurs the contrast between exposed and unexposed groups, biasing the observed association predictably TOWARD the null ($OR = 1.0$).",
+      "choices": [
+        {
+          "text": "Always creates a massive spurious positive association",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reverses the direction of a true causal effect",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Biases the observed effect estimate toward the null",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Has zero impact on statistical power or p-values",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Lead-Time Bias' when evaluating a new cancer screening test using 5-year survival from diagnosis rather than disease-specific mortality?",
+      "rationale": "Screening detects tumors earlier before symptoms appear, artificially prolonging measured survival time from diagnosis even if the patient dies at the exact same age.",
+      "choices": [
+        {
+          "text": "Diagnostic tests lose sensitivity in older adults",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screening cures slow-growing tumors that never spread",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sickest patients refuse to participate in screening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Earlier diagnosis inflates survival time without delaying death",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Length-Time Bias' in population disease screening?",
+      "rationale": "Periodic screening disproportionately detects slow-growing, indolent cases with long preclinical phases while missing aggressive, rapidly fatal cases that arise and progress between screens.",
+      "choices": [
+        {
+          "text": "Screening preferentially catches slow-growing indolent cases",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patients forget the exact date of their last blood test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory reagents expire before batch analysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screening takes too many minutes per outpatient visit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a Matched Case-Control Study (1:1 individual matching on age and sex), which analytical method must be used to avoid bias?",
+      "rationale": "Matched analysis—such as McNemar's test (using discordant pairs $b/c$) or Conditional Logistic Regression—because unmatched analysis breaks the matching and biases the OR toward 1.0.",
+      "choices": [
+        {
+          "text": "Standard unmatched crude 2x2 table odds ratio",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Conditional logistic regression or McNemar discordant pairs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unpaired two-sample Student t-test on means",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simple Pearson correlation across all rows",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Immortal Time Bias' in pharmacoepidemiology cohort studies?",
+      "rationale": "Misclassifying follow-up time between cohort entry and first drug prescription as 'exposed person-time'—a period during which the patient had to survive to receive the drug, artificially lowering exposed mortality.",
+      "choices": [
+        {
+          "text": "Measuring blood pressure twice on the same arm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excluding patients who die after completing treatment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counting pre-prescription survival period as exposed time",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Using generic rather than brand-name drug labels",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Mendelian Randomization' strengthen causal inference in observational epidemiology?",
+      "rationale": "Using randomly inherited genetic variants that influence an exposure (such as LDL cholesterol or alcohol metabolism) as natural instrumental variables free from reverse causation and lifestyle confounding.",
+      "choices": [
+        {
+          "text": "Replaces all laboratory assays with family questionnaires",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for informed ethical consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Randomly assigns families to move to different cities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uses inherited genetic variants as unconfounded instruments",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-412": [
+    {
+      "text": "How does the Quadripartite (WHO, FAO, WOAH, UNEP) define the 'One Health' approach?",
+      "rationale": "An integrated, unifying approach that sustainably balances and optimizes the health of people, animals (domestic and wildlife), and ecosystems through multisectoral collaboration.",
+      "choices": [
+        {
+          "text": "Treats livestock diseases without human health input",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces wildlife conservation with urban expansion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focuses exclusively on human tertiary hospital surgery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Optimizes human, animal & ecosystem health together",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A farmer is bitten on the calf by an unprovoked stray dog that disappears. What is the immediate WHO Category III Post-Exposure Prophylaxis (PEP) protocol for Rabies?",
+      "rationale": "Thorough immediate 15-minute wound washing with soap and running water, infiltration of Rabies Immunoglobulin (RIG) into/around the wound, plus multi-dose Rabies Vaccine series (Days 0, 3, 7, 14).",
+      "choices": [
+        {
+          "text": "15-min soap wash, wound RIG infiltration & rabies vaccine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Single oral antibiotic tablet without rabies vaccine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Suturing the bite tightly & waiting for dog symptoms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Applying herbal paste & observing for 30 days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is mass dog vaccination (>=70% canine coverage) far more cost-effective for eliminating human rabies deaths than relying solely on human Post-Exposure Prophylaxis?",
+      "rationale": "Interrupting rabies transmission in the domestic dog reservoir eliminates >99% of human exposures at the source, whereas human PEP is costly and often out of stock in rural clinics.",
+      "choices": [
+        {
+          "text": "Canine vaccine transmits immunity via dog bites",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates >99% of human exposures at canine source",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Human rabies is easily cured once hydrophobia starts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dogs never transmit rabies to rural children",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do humans most commonly acquire Brucellosis and Bovine Tuberculosis (Mycobacterium bovis) in pastoral and dairy-consuming communities?",
+      "rationale": "Consuming unpasteurized raw milk or fresh dairy products and direct occupational contact with infected livestock birth fluids/placentas.",
+      "choices": [
+        {
+          "text": "Inhaling dry Harmattan dust in urban offices",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Swimming in chlorinated municipal swimming pools",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unpasteurized milk & contact with animal birth fluids",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Bites from night-biting Anopheles mosquitoes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must carcasses of cattle or goats suspected of dying from Anthrax (Bacillus anthracis) NEVER be opened, butchered, or eaten?",
+      "rationale": "Exposure to air triggers Bacillus anthracis vegetative bacteria to form hardy environmental spores that contaminate soil for decades and cause fatal cutaneous, gastrointestinal, or inhalational anthrax.",
+      "choices": [
+        {
+          "text": "Opening carcasses releases toxic methane explosions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cooking meat converts anthrax into viral hepatitis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spores dissolve into groundwater within two hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Air exposure forms hardy spores causing fatal anthrax",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does agricultural antibiotic overuse in poultry and livestock drive human Antimicrobial Resistance (AMR) under a One Health lens?",
+      "rationale": "Sub-therapeutic antibiotic growth promoters select resistant bacteria and mobile resistance genes (such as ESBL and mcr-1) in animal guts that transfer to humans via food, water, and farm contact.",
+      "choices": [
+        {
+          "text": "Selects resistant microbes & genes entering food/water",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces antibiotic residues in municipal water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sterilizes agricultural soil against fungal blights",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Makes poultry immune to all viral avian influenza",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ecological drivers accelerate zoonotic spillover of novel viruses (such as Ebola, Marburg, Mpox, and coronaviruses) from wildlife to humans?",
+      "rationale": "Deforestation, agricultural encroachment into wildlife habitats, bushmeat hunting/trade, live wildlife markets, and climate-driven shifts in bat and rodent ranges.",
+      "choices": [
+        {
+          "text": "Universal childhood immunization programs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deforestation, habitat encroachment & wildlife trade",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chlorination of municipal piped drinking water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine veterinary deworming of domestic dogs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is joint human-veterinary surveillance of 'sentinel animal events' (such as sudden wild bird die-offs or livestock abortions) vital for early epidemic warning?",
+      "rationale": "Pathogens like Highly Pathogenic Avian Influenza (H5N1), Rift Valley Fever, and Anthrax often cause visible animal mortality weeks before human cases surge.",
+      "choices": [
+        {
+          "text": "Veterinarians treat human ICU patients during outbreaks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Animal vaccines protect humans without human shots",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Animal die-offs signal pathogen circulation before human surge",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all hospital disease surveillance registers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary route of human infection with Leptospirosis after heavy urban flooding in West Africa?",
+      "rationale": "Skin abrasions or mucous membranes coming into contact with floodwater or mud contaminated by urine from infected rats, dogs, or livestock.",
+      "choices": [
+        {
+          "text": "Person-to-person coughing in ventilated classrooms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eating thoroughly boiled white rice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bites from daytime Aedes aegypti mosquitoes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skin/mucosal contact with rodent-urine-contaminated floodwater",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Antimicrobial Stewardship' (AMS) preserve life-saving antibiotics across both human clinics and veterinary practice?",
+      "rationale": "Restricting critically important antimicrobials to confirmed bacterial infections, using targeted narrow-spectrum agents at correct doses/durations, and banning antibiotic growth promoters in livestock.",
+      "choices": [
+        {
+          "text": "Targeted evidence-based prescribing & banning growth promoters",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribing broad-spectrum antibiotics for all viral colds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Selling reserve antibiotics over the counter without scripts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stopping courses early once fever improves",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-413": [
+    {
+      "text": "According to CDC Guidelines for Evaluating Public Health Surveillance Systems, what does the attribute 'Sensitivity' of a surveillance system measure?",
+      "rationale": "The proportion of true cases (or true outbreaks) occurring in the population that are actually detected and captured by the surveillance system.",
+      "choices": [
+        {
+          "text": "Proportion of true population cases detected by system",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ease of filling out paper forms at rural clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Speed of transmitting weekly reports to national level",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proportion of reported cases that are true positives",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In surveillance evaluation, why is there an inherent trade-off between 'Sensitivity' and 'Positive Predictive Value' (PVP) when designing a case definition?",
+      "rationale": "A broad clinical case definition maximizes sensitivity (catching nearly all true cases early) but lowers PVP (including more false-positive non-cases), whereas strict lab criteria raise PVP while lowering sensitivity.",
+      "choices": [
+        {
+          "text": "Higher sensitivity always increases specificity to 100%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Broad definitions catch more true cases but add false positives",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Case definitions have no effect on reported counts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict lab definitions never miss any community cases",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which surveillance system attribute measures the speed between sequential steps—such as symptom onset, diagnosis, district notification, and public health response?",
+      "rationale": "Timeliness—critical for rapidly spreading epidemic diseases like cholera, measles, and viral hemorrhagic fevers where delayed action costs lives.",
+      "choices": [
+        {
+          "text": "Simplicity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Representativeness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Timeliness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stability",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Geographic Information Systems (GIS) mapping enhance district disease control planning beyond tabular spreadsheets?",
+      "rationale": "Overlaying case coordinates with health facility locations, water points, roads, and population density reveals spatial clusters ('hotspots') and geographic access gaps for targeted outreach.",
+      "choices": [
+        {
+          "text": "Replaces laboratory confirmation of blood specimens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates sample size formulas automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for community health workers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reveals spatial disease hotspots & geographic access gaps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'Representativeness' evaluate in a public health surveillance system?",
+      "rationale": "How accurately the surveillance data describe the true occurrence and distribution of a health event by time, place, and person across the entire target population.",
+      "choices": [
+        {
+          "text": "How accurately captured cases reflect true population distribution",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total budget spent on printing surveillance forms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whether the software runs offline without internet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Number of district staff trained in Excel",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Data Triangulation' across outpatient registers, laboratory logs, pharmacy antimalarial consumption, and community alerts valuable?",
+      "rationale": "Comparing independent data streams uncovers reporting blind spots, validates suspected trends, and prevents stockouts when clinical cases rise.",
+      "choices": [
+        {
+          "text": "Reduces need for quality-assured lab reagents",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-validates trends & exposes reporting blind spots",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allows staff to fabricate missing monthly numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces individual patient clinical diagnosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In DHIMS2 data quality management, what does an 'Outlier' check flag during monthly district validation?",
+      "rationale": "A reported value that deviates dramatically from a facility's historical baseline (e.g., 450 pneumonia cases when average is 35), prompting verification of data-entry typos vs a real outbreak.",
+      "choices": [
+        {
+          "text": "Incomplete demographic age categories",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Any facility reporting exactly zero cases of Ebola",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Extreme deviation from baseline signaling typo or outbreak",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Staff logging into DHIMS2 after 5:00 PM",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Syndromic Surveillance' and why is it deployed during mass gatherings (such as national festivals or Hajj)?",
+      "rationale": "Near-real-time tracking of non-specific symptom groupings (acute watery diarrhea, acute febrile rash, influenza-like illness) to detect outbreaks days before laboratory confirmation returns.",
+      "choices": [
+        {
+          "text": "Post-mortem autopsy audit of hospital deaths",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Annual household economic expenditure survey",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Long-term cancer registry tracking over twenty years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Real-time symptom tracking before lab confirmation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes 'Acceptability' from 'Flexibility' in CDC surveillance system evaluation?",
+      "rationale": "Acceptability reflects willingness of clinicians, labs, and communities to participate consistently; flexibility reflects how easily the system adapts to new diseases, case definitions, or reporting technologies.",
+      "choices": [
+        {
+          "text": "Acceptability: stakeholder willingness; Flexibility: ease of adaptation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Flexibility means allowing staff to skip weekly deadlines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acceptability: software cost; Flexibility: internet speed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both measure strictly laboratory reagent shelf-life",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Usefulness' considered the ultimate criterion of any public health surveillance system?",
+      "rationale": "A surveillance system is useful only if its data actually trigger timely public health action—such as outbreak containment, resource reallocation, policy change, or program evaluation.",
+      "choices": [
+        {
+          "text": "Every district submits identical numbers every month",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Data actively drive timely public health action & policy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Software displays colorful 3D pie charts weekly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forms are archived neatly without ever being analyzed",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-414": [
+    {
+      "text": "Which sequence correctly structures a rigorous quantitative Field Epidemiology Research Proposal?",
+      "rationale": "Background/Problem Statement -> Objectives & Research Questions -> Literature Review -> Study Design, Setting, Population, Sample Size, Variables, Data Collection & Analysis Plan -> Ethical Considerations, Budget & Workplan.",
+      "choices": [
+        {
+          "text": "Appendix, References, Literature, Abstract, Conclusion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Problem, Objectives, Literature, Methods, Ethics & Workplan",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Results, Discussion, Conclusion, Title, Abstract, Budget",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Data Collection, Statistical Test, Problem, Ethics, Title",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a 'Specific Objective' in a dissertation proposal be phrased to meet SMART standards?",
+      "rationale": "Using an active measurable verb specifying population, variables, place, and time—e.g., 'To determine the prevalence and household predictors of incomplete Pentavalent vaccination among children aged 12–23 months in District X in 2026.'",
+      "choices": [
+        {
+          "text": "'To read five textbooks on epidemiology methods'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'To understand everything about child health in Ghana'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Action verb with specific outcome, population, place & time",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "'To prove that nurses work very hard every day'",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a research proposal define explicit 'Inclusion' and 'Exclusion' criteria for study participants?",
+      "rationale": "Clear eligibility boundaries ensure reproducibility, protect vulnerable individuals who should not be exposed to study procedures, and prevent arbitrary convenience selection.",
+      "choices": [
+        {
+          "text": "Replaces informed consent signatures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for sample size calculation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows researchers to exclude inconvenient findings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ensures reproducibility, safety & unbiased eligibility",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When calculating sample size for a multi-stage cluster survey (such as EPI vaccination coverage across 30 villages), why must the simple random sample size be multiplied by the 'Design Effect' (DEFF, typically 1.5–2.0)?",
+      "rationale": "Households within the same village tend to share similar exposures and behaviors (intra-cluster correlation), reducing statistical precision compared to simple random sampling.",
+      "choices": [
+        {
+          "text": "Compensates for intra-cluster correlation within villages",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Divides total sample size equally across four seasons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adjusts for laboratory thermometer calibration errors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for random village selection",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Operationalization of Variables' in Chapter Three (Methodology) of a research proposal?",
+      "rationale": "Defining exactly how each abstract concept (such as 'adequate handwashing' or 'household poverty') will be measured, scored, and categorized in the questionnaire or lab protocol.",
+      "choices": [
+        {
+          "text": "Lists the names of software installed on office PCs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Defines exact measurement rules & cutoffs for each variable",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Summarizes results from previous international studies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates travel per diem rates for field enumerators",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is conducting a 'Pretest' (pilot test) of the questionnaire on 5–10% of the sample size in a neighboring non-study sub-district mandatory before main data collection?",
+      "rationale": "Pretesting identifies ambiguous wording, translation errors, skip-pattern flaws, and interview duration issues so instruments can be refined without contaminating the main study sample.",
+      "choices": [
+        {
+          "text": "Eliminates need to train field data collectors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces formal Institutional Review Board approval",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Detects wording & skip-logic flaws without tainting sample",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Includes pilot respondents inside final regression tables",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core elements are legally and ethically mandatory in a Participant Informed Consent Form?",
+      "rationale": "Study purpose, procedures and duration, foreseeable risks/benefits, voluntary participation with right to withdraw anytime without penalty, confidentiality safeguards, and researcher/IRB contact details.",
+      "choices": [
+        {
+          "text": "Guarantee that participant will receive cash bonuses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Waiver of participant's right to ask any questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Agreement to publish participant's full name online",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Purpose, procedures, risks/benefits, voluntariness & privacy",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Cluster Sampling with Probability Proportional to Size' (PPS) ensure every household in a district has an equal chance of selection?",
+      "rationale": "Larger communities have a proportionally higher probability of being selected in Stage 1, balanced by sampling a fixed equal number of households per selected cluster in Stage 2.",
+      "choices": [
+        {
+          "text": "Stage-1 size-weighted village pick + fixed Stage-2 households",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Picking volunteers standing outside the clinic gate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Selecting only the three largest towns in the district",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Interviewing every household near the main highway",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'Dummy Table' (shell table) included in the Data Analysis section of a research proposal?",
+      "rationale": "An empty pre-formatted table showing exact row/column variables, percentages, and statistical test placeholders before data collection—confirming every objective can be answered analytically.",
+      "choices": [
+        {
+          "text": "A summary of hospital furniture inventory",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pre-formatted empty table verifying analysis aligns with aims",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A table filled with fabricated fake survey numbers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A list of excluded participants who refused consent",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a field epidemiology proposal include a realistic Gantt Chart workplan and itemized budget?",
+      "rationale": "Demonstrating that ethics review, enumerator training, fieldwork, lab assays, data cleaning, and defense fit feasibly within available time and funding prevents stalled studies.",
+      "choices": [
+        {
+          "text": "Replaces statistical power and sample size math",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees automatic government grant funding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proves timeline & resource feasibility to reviewers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exempts researchers from reporting study limitations",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-415": [
+    {
+      "text": "In a Monitoring and Evaluation (M&E) Logic Model, classify: (1) Training 60 CBSVs; (2) Number of CBSVs trained; (3) Percentage of cholera alerts investigated within 24h; (4) District cholera mortality reduction.",
+      "rationale": "Training workshops are Activities, trained volunteers are Outputs, timely alert investigation is an Outcome, and reduced population mortality is Impact.",
+      "choices": [
+        {
+          "text": "All four are financial budget inputs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1: Output; 2: Input; 3: Impact; 4: Outcome",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1: Activity; 2: Output; 3: Outcome; 4: Impact",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1: Impact; 2: Outcome; 3: Output; 4: Activity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does routine 'Program Monitoring' differ from periodic 'Program Evaluation'?",
+      "rationale": "Monitoring continuously tracks inputs, activities, and outputs against targets during implementation, whereas evaluation periodically assesses causal effectiveness, relevance, and impact.",
+      "choices": [
+        {
+          "text": "Both focus exclusively on auditing staff bank statements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monitoring occurs once after 5 years; evaluation is daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Evaluation replaces all routine health information systems",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monitoring tracks ongoing delivery; evaluation judges causal impact",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Cost-Effectiveness Analysis' (CEA) differ from 'Cost-Benefit Analysis' (CBA) in health economics?",
+      "rationale": "CEA compares intervention costs against natural health units (such as cost per DALY averted or cost per case cured), whereas CBA converts both costs and health outcomes into monetary terms.",
+      "choices": [
+        {
+          "text": "CEA uses health units (e.g., $/DALY); CBA monetizes both",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both apply strictly to private commercial pharmacies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CEA ignores all costs; CBA ignores all health outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CBA measures outcomes solely in hospital bed days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When comparing two malaria control strategies using an Incremental Cost-Effectiveness Ratio ($ICER = \\Delta Cost / \\Delta DALYs\\ averted$), what does a lower ICER signify?",
+      "rationale": "Each additional Disability-Adjusted Life Year (DALY) averted is achieved at lower incremental cost—meaning higher economic efficiency ('more health per cedi spent').",
+      "choices": [
+        {
+          "text": "Worse value: higher spending with zero health gain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Greater efficiency: lower cost per additional DALY averted",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Complete elimination of malaria without funding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Higher mortality among treated rural children",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a 'Baseline Survey' essential before rolling out a new community tuberculosis active-case-finding program?",
+      "rationale": "Establishing pre-intervention notification rates and diagnostic delays provides the benchmark against which future program progress and impact can be measured.",
+      "choices": [
+        {
+          "text": "Proves causal effect before any intervention starts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces endline evaluation after program finishes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Establishes pre-intervention benchmark to measure change",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for routine monthly TB registers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'Difference-in-Differences' (DiD) quasi-experimental evaluation estimate program impact when randomization is not feasible?",
+      "rationale": "It compares the before-and-after change in the intervention district against the concurrent before-and-after change in a comparable control district, removing background secular trends.",
+      "choices": [
+        {
+          "text": "Eliminates need for any comparison group",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Averages baseline data across ten unrelated countries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures only post-intervention outcomes in one clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compares pre-post change in intervention vs control group",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'Bottleneck Analysis' (Tanahashi framework) in public health service delivery?",
+      "rationale": "Tracing sequential coverage drop-offs across commodity availability, trained staffing, geographic accessibility, initial utilization, adequate coverage, and effective quality coverage to pinpoint the tightest constraint.",
+      "choices": [
+        {
+          "text": "Pinpoints the tightest supply, access, or quality drop-off",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces clinical supervision in district hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counts empty glass bottles stored in pharmacy yards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates exact molecular weight of vaccines",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should M&E frameworks include 'equity-stratified indicators' (by wealth quintile, rural/urban residence, and sex) rather than national averages alone?",
+      "rationale": "High national average coverage can mask severe exclusion among the poorest rural households; equity disaggregation reveals who is being left behind.",
+      "choices": [
+        {
+          "text": "Inflates national coverage figures artificially",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uncovers hidden coverage gaps among poorest/rural groups",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for household survey sampling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts funding strictly to wealthy urban zones",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes 'Formative Evaluation' from 'Summative Evaluation'?",
+      "rationale": "Formative evaluation occurs during program design/early rollout to refine workflows and fix implementation flaws; summative evaluation occurs at program completion to judge overall achievement and scale-up value.",
+      "choices": [
+        {
+          "text": "Formative audits budgets; summative designs questionnaires",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Summative replaces ethical approval for field studies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Formative refines early rollout; summative judges final impact",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both occur before any program idea is conceived",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Participatory Monitoring and Evaluation' (engaging community health committees and service users) valuable for sustaining rural health programs?",
+      "rationale": "Local ownership of scorecards and community durbars builds accountability, flags stockouts or absenteeism rapidly, and sustains behavior changes after external funding ends.",
+      "choices": [
+        {
+          "text": "Eliminates need for national health indicators",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces trained district biostatisticians completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transfers clinical prescribing to village committees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Builds local accountability & sustains gains post-project",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-421": [
+    {
+      "text": "Which six core 'Building Blocks' constitute the WHO Health Systems Framework?",
+      "rationale": "Service delivery; Health workforce; Health information systems; Access to essential medicines/vaccines/technologies; Health financing; and Leadership/governance.",
+      "choices": [
+        {
+          "text": "Surgery, obstetrics, pediatrics, psychiatry, dental, pharmacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Budget, tax, customs, police, courts, military",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Buildings, ambulances, generators, beds, uniforms, fuel",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Service delivery, workforce, info, medicines, financing, governance",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the three core functions of a 'Health Financing' system working toward Universal Health Coverage (UHC)?",
+      "rationale": "Revenue raising (taxes, insurance contributions), Risk pooling (sharing financial risk across healthy and sick via NHIS rather than out-of-pocket fees), and Strategic purchasing of quality services.",
+      "choices": [
+        {
+          "text": "Revenue raising, risk pooling & strategic purchasing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "User-fee cash collection, profit & bed rationing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Donor dependency, printing currency & import tariffs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Private luxury insurance, deductibles & exclusions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Ghana's Community-based Health Planning and Services (CHPS) strategy operationalize Primary Health Care at the community level?",
+      "rationale": "Placing trained Community Health Officers (CHOs) inside demarcated CHPS zones supported by Community Health Management Committees (CHMCs) and volunteers to deliver preventive, promotive, and basic curative care.",
+      "choices": [
+        {
+          "text": "Builds tertiary neurosurgical centers in every village",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deploys CHOs & CHMCs in demarcated zones for PHC",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces district hospitals with private pharmacies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts services strictly to emergency ambulance transport",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'Fiscal Space' and reliable 'Essential Medicines Supply Chain Management' (LMIS, FEFO, buffer stocks) directly determine disease control outcomes?",
+      "rationale": "Even well-trained staff and accurate surveillance cannot save lives if RDTs, ACTs, ORS, or oxytocin suffer chronic stockouts due to delayed procurement or poor inventory tracking.",
+      "choices": [
+        {
+          "text": "Reduces population birth rates automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for clinical diagnosis at OPD",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents stockouts of life-saving RDTs, ACTs & vaccines",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces trained pharmacists with automated vending",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Task Shifting / Task Sharing' in human resources for health, and what safeguards make it safe?",
+      "rationale": "Rational redistribution of specific clinical/public health tasks from scarce specialists to trained middle-level cadres (such as CMHOs, DCOs, CHOs), backed by clear protocols, competency training, and supportive supervision.",
+      "choices": [
+        {
+          "text": "Reducing salaries of all frontline health workers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing untrained clerks to perform complex surgery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating medical officers from district hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protocol-guided redistribution with training & supervision",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Health Service and Teaching Hospitals Act (Act 525), how are policy formulation and service implementation divided between the Ministry of Health (MoH) and Ghana Health Service (GHS)?",
+      "rationale": "The Ministry of Health leads national health policy, resource mobilization, regulation, and sector coordination, while the Ghana Health Service executes public primary and secondary health service delivery.",
+      "choices": [
+        {
+          "text": "MoH leads policy/regulation; GHS executes service delivery",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both agencies manage private commercial banks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GHS writes national laws; MoH runs rural CHPS clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "GHS regulates universities; MoH manufactures drugs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Transformational Leadership' differ from 'Transactional Leadership' during health system reform?",
+      "rationale": "Transformational leaders inspire shared purpose, empower frontline innovation, and build team morale, whereas transactional leaders rely primarily on routine rules, compliance monitoring, and contingent rewards/penalties.",
+      "choices": [
+        {
+          "text": "Avoids setting any measurable service quality targets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inspires shared vision & empowerment vs rule-compliance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delegates all clinical decisions to external donors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uses threats & fines exclusively for daily attendance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Health System Resilience' as demonstrated during epidemics like COVID-19 or cholera outbreaks?",
+      "rationale": "The capacity of health institutions and communities to prepare for, absorb, adapt to, and recover from acute shocks while maintaining essential routine services (ANC, EPI, HIV/TB care).",
+      "choices": [
+        {
+          "text": "Suspends disease surveillance during rainy seasons",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relies 100% on emergency foreign airlifts forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absorbs acute shocks while sustaining routine care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Closes all routine clinics whenever an outbreak starts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Gatekeeper Referral System' enforcement important across CHPS, Health Centres, District Hospitals, and Regional/Teaching Hospitals?",
+      "rationale": "Managing uncomplicated cases at primary level prevents overcrowding of specialist hospitals, lowers household transport costs, and ensures tertiary specialists focus on complex referrals.",
+      "choices": [
+        {
+          "text": "Eliminates need for emergency ambulances",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Denies rural patients access to hospital specialists",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases out-of-pocket fees at CHPS compounds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents tertiary overcrowding & cuts patient costs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Social Accountability' (community scorecards, public budget hearings, health facility committees) improve local health governance?",
+      "rationale": "Empowering citizens to monitor service quality, drug availability, and respectful care alongside facility managers strengthens responsiveness and reduces informal fees.",
+      "choices": [
+        {
+          "text": "Citizens & managers co-monitor quality & accountability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates district health directorate oversight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows community groups to prescribe controlled drugs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces clinical licensure exams for health workers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-422": [
+    {
+      "text": "What does the Basic Reproduction Number ($R_0$) represent in infectious disease transmission dynamics?",
+      "rationale": "The average number of secondary infections generated by one typical infectious case introduced into a completely susceptible population in the absence of control measures.",
+      "choices": [
+        {
+          "text": "Average secondary cases from one case in naive population",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total deaths divided by confirmed cases in an outbreak",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Percentage of vaccinated children in a district",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Number of days between infection and symptom onset",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Given a pathogen with Basic Reproduction Number $R_0 = 5$, what is the minimum Critical Immunization Threshold ($p_c = 1 - 1/R_0$) required to achieve herd immunity?",
+      "rationale": "$p_c = 1 - 1/5 = 1 - 0.20 = 0.80$, meaning at least 80% of the population must be immune to drive the Effective Reproduction Number ($R_t$) below 1.",
+      "choices": [
+        {
+          "text": "95% population immunity (1 - 1/20)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "80% population immunity (1 - 1/5)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "50% population immunity (1 - 1/2)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20% population immunity (1 / 5)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What happens to an epidemic trajectory when public health interventions reduce the Effective Reproduction Number ($R_t$) below 1.0?",
+      "rationale": "Each infectious case generates on average fewer than one new infection, causing daily incidence to decline steadily toward epidemic extinction.",
+      "choices": [
+        {
+          "text": "Pathogen virulence increases tenfold immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cases double exponentially every generation interval",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Incidence declines steadily as transmission chains die out",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Disease prevalence jumps permanently to 100%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What do the four compartments of a classic 'SEIR' compartmental transmission model represent?",
+      "rationale": "Susceptible (S), Exposed (E — infected during latent period, not yet infectious), Infectious (I — capable of transmitting), and Recovered/Removed (R — immune or deceased).",
+      "choices": [
+        {
+          "text": "Screened, Evaluated, Isolated, Released",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Symptomatic, Endemic, Imported, Resistant",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sanitation, Education, Immunization, Response",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Susceptible, Exposed, Infectious, Recovered/Removed",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which three biological/behavioral parameters determine $R_0$ in the classic equation $R_0 = \\beta \\times c \\times D$?",
+      "rationale": "Transmission probability per contact ($\\beta$), average rate of contacts per unit time ($c$), and duration of infectiousness ($D$)",
+      "choices": [
+        {
+          "text": "Transmission probability per contact, contact rate & infectious duration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sample size, confidence level & margin of error",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sensitivity, specificity & positive predictive value",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Birth rate, death rate & net migration rate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is Measles ($R_0 \\approx 12\\text{–}18$) dramatically harder to eliminate than Smallpox ($R_0 \\approx 5\\text{–}7$) or Ebola ($R_0 \\approx 1.5\\text{–}2.5$)?",
+      "rationale": "Measles's airborne aerosol transmission and extremely high $R_0$ require maintaining >=93–95% uniform population immunity via two vaccine doses to prevent explosive outbreaks.",
+      "choices": [
+        {
+          "text": "Measles has no effective vaccine available globally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High R0 requires >=93-95% uniform two-dose immunity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Smallpox had a longer incubation than leprosy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measles spreads exclusively through contaminated wells",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'Serial Interval' (generation time) in outbreak modelling, and why does a short serial interval complicate containment?",
+      "rationale": "The time between symptom onset in a primary case and symptom onset in a secondary case; when the serial interval is very short (e.g., 2–3 days in influenza), outbreaks explode faster than manual contact tracing can keep pace.",
+      "choices": [
+        {
+          "text": "Total duration of hospital isolation in months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Time required for a mosquito egg to become adult",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Time between primary & secondary onset; fast spread outpaces tracing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Interval between two booster doses of tetanus toxoid",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Superspreading' (overdispersion parameter $k < 1$) in respiratory and viral hemorrhagic outbreaks?",
+      "rationale": "A skewed transmission pattern where most infected individuals transmit to zero or one person while a small minority of cases in crowded, poorly ventilated settings generate large clusters.",
+      "choices": [
+        {
+          "text": "Pathogens spread only outdoors in bright sunlight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every single infected person infects exactly two others",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vaccines work exclusively in elderly populations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Small minority of cases/settings drive large clusters",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'Flattening the Epidemic Curve' through social distancing, masks, and ventilation save lives even if total cumulative infections decline gradually?",
+      "rationale": "Spreading cases over a longer period keeps peak daily hospitalizations below ICU, oxygen, and staffing surge capacity, preventing avoidable mortality from overwhelmed hospitals.",
+      "choices": [
+        {
+          "text": "Keeps peak daily cases within hospital surge capacity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shortens the outbreak to twenty-four hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases the basic reproduction number R0 above 10",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for diagnostic testing and vaccines",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do mathematical epidemic models always include sensitivity analyses and uncertainty intervals rather than single exact point predictions?",
+      "rationale": "Early outbreak parameters (reporting fraction, contact rate, asymptomatic share) carry uncertainty; exploring plausible parameter ranges prevents overconfident policy decisions.",
+      "choices": [
+        {
+          "text": "Proves mathematical equations cannot describe biology",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reflects parameter uncertainty to guide robust policy",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for field epidemiological investigations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Models never use real surveillance data inputs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-423": [
+    {
+      "text": "In a Cohort Study of 500 food handlers, 45 of 150 uncertified handlers developed typhoid ($30\\%$) compared to 35 of 350 certified handlers ($10\\%$). Calculate the Relative Risk (RR) and Attributable Risk Percent ($AR\\%$).",
+      "rationale": "$RR = 30\\% / 10\\% = 3.0$; $AR\\% = [(RR - 1) / RR] \\times 100 = [(3.0 - 1) / 3.0] \\times 100 = 66.7\\%$ of typhoid among uncertified handlers is attributable to lack of certification.",
+      "choices": [
+        {
+          "text": "RR = 1.5 and AR% = 50.0%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RR = 3.0 and AR% = 66.7%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "RR = 0.33 and AR% = 20.0%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RR = 20.0 and AR% = 30.0%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In multivariable logistic regression predicting child stunting, 'Untreated drinking water: aOR = 2.45 (95% CI: 1.40–4.28, p = 0.002)'. Correct interpretation?",
+      "rationale": "After adjusting for other covariates in the model, children drinking untreated water had 2.45 times higher odds of stunting, and this finding is statistically significant because the 95% CI does not include 1.0.",
+      "choices": [
+        {
+          "text": "Untreated water reduces stunting odds by 55%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Not statistically significant because p-value is 0.002",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.45x higher adjusted odds; significant (95% CI > 1.0)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "245% prevalence of stunting across the whole district",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do you interpret a Kaplan-Meier survival curve and Log-Rank test ($p = 0.004$) comparing time-to-TB-treatment default between DOT-supported and self-administered patients?",
+      "rationale": "The Kaplan-Meier curve plots cumulative retention probability over follow-up time accounting for right-censored cases, and $p = 0.004$ confirms a statistically significant difference in retention trajectories.",
+      "choices": [
+        {
+          "text": "Tests correlation between two continuous lab assays",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates mean body weight at baseline admission",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proves zero patients were lost to follow-up",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plots retention over time with censoring; significant difference",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must researchers check for 'Multicollinearity' (using Variance Inflation Factor, VIF > 10) before finalizing a multivariable regression model?",
+      "rationale": "Highly correlated predictor variables (e.g., household income and wealth index entered simultaneously) inflate standard errors and make regression coefficients unstable or flip signs.",
+      "choices": [
+        {
+          "text": "Correlated predictors inflate SEs & destabilize coefficients",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "VIF > 10 proves causal mediation between variables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Multicollinearity increases sample size artificially",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Regression cannot run on binary outcome variables",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statistical test is appropriate for comparing paired systolic blood pressure measurements taken BEFORE and AFTER a 3-month salt-reduction intervention in the SAME 80 adults?",
+      "rationale": "Paired Student's t-test (if within-person differences are normally distributed) or non-parametric Wilcoxon Signed-Rank test (if skewed).",
+      "choices": [
+        {
+          "text": "Pearson Chi-Square test of independence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paired t-test (or Wilcoxon Signed-Rank test)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "One-Way Analysis of Variance (ANOVA)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unpaired two-sample independent t-test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'Right Censoring' mean in survival (time-to-event) analysis?",
+      "rationale": "A participant has not yet experienced the event of interest by the time the study ends or when they relocate/are lost to follow-up, so their true survival time is at least as long as observed.",
+      "choices": [
+        {
+          "text": "Data entry clerk deleted abnormal laboratory values",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Variables were removed for violating confidentiality",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Participant remained event-free up to study end/dropout",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Participant experienced the event prior to enrollment",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In linear regression predicting systolic blood pressure ($Y$, in mmHg) from age ($X$, in years), the slope is $b_1 = +0.65$ ($p < 0.001$) and $R^2 = 0.34$. What does $R^2 = 0.34$ indicate?",
+      "rationale": "Age explains 34% of the total observed variance in systolic blood pressure within the study sample (with 66% attributable to other factors and individual variation).",
+      "choices": [
+        {
+          "text": "34% of participants had severe hypertension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The correlation coefficient r equals 0.34",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blood pressure rises by 34 mmHg every single year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "34% of systolic BP variance is explained by age",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is reporting 95% Confidence Intervals alongside $p$-values superior to reporting $p$-values alone in epidemiological results?",
+      "rationale": "Confidence intervals convey both statistical significance AND the magnitude and precision of the effect size (narrow CI = high precision; wide CI = imprecise estimate).",
+      "choices": [
+        {
+          "text": "Shows effect magnitude & precision alongside significance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees zero confounding bias in observational data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for sample size calculations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces multivariable regression modeling",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should 'Missing Data' be handled transparently during quantitative dataset cleaning prior to statistical analysis?",
+      "rationale": "Audit missingness patterns across variables, verify paper forms to recover entry omissions, report exact sample denominators ($n$) per variable, and avoid silent deletion without documenting.",
+      "choices": [
+        {
+          "text": "Delete entire variables with >1% missing values",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audit patterns, verify registers & report exact denominators",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Invent plausible numbers so every table sums to 100%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replace all missing cells with zeros silently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When presenting categorical survey results in Chapter Four tables, why should researchers display BOTH absolute frequencies ($n$) and percentages ($\\%$)—e.g., `42 (28.0%)`?",
+      "rationale": "Showing both $n$ and $\\%$ prevents misleading readers when subgroup denominators are small and allows exact verification of row/column totals.",
+      "choices": [
+        {
+          "text": "Doubles the page count of the dissertation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hides missing data from thesis examiners",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents distortion from small denominators & verifies totals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces need for statistical hypothesis tests",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

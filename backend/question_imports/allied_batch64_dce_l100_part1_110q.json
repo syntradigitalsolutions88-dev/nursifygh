@@ -1,0 +1,2884 @@
+{
+  "DCE-111": [
+    {
+      "text": "In the natural history of an infectious disease, what does the 'incubation period' measure?",
+      "rationale": "The incubation period is the interval between initial entry/infection by an etiologic agent and the first appearance of clinical signs and symptoms.",
+      "choices": [
+        {
+          "text": "Interval from pathogen entry to first symptoms",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Duration from symptom onset to full recovery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Period from hospital discharge to immunity loss",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Time between vector bite and larval hatching",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the 'latent period' differ from the 'incubation period' in infectious disease epidemiology?",
+      "rationale": "The latent period is the time from infection until the host becomes infectious and can transmit the pathogen, which may be shorter than the incubation period (allowing pre-symptomatic spread).",
+      "choices": [
+        {
+          "text": "Total duration of antibiotic hospital therapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Time from infection until host becomes infectious",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Interval after recovery when antibodies vanish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Time required for laboratory culture growth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which epidemiological property describes a pathogen's ability to cause severe clinical disease or death among those who develop overt illness?",
+      "rationale": "Virulence measures the severity of disease produced by an agent (often reflected by case-fatality rate), whereas pathogenicity measures its ability to cause clinically apparent illness among infected hosts.",
+      "choices": [
+        {
+          "text": "Infectivity (ease of host tissue invasion)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antigenicity (antibody-stimulating capacity)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Virulence (severity among symptomatic cases)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Endemicity (constant baseline occurrence)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which epidemiological pattern describes a disease persistently present at a predictable baseline level within a specific geographic area (such as malaria in southern Ghana)?",
+      "rationale": "Endemic occurrence refers to the habitual, constant presence of a disease or infectious agent within a defined population or geographic region.",
+      "choices": [
+        {
+          "text": "Pandemic occurrence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sporadic occurrence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Point-source epidemic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Endemic occurrence",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Chain of Infection model, what is a 'reservoir' of an infectious agent?",
+      "rationale": "Any human, animal, arthropod, soil, or substance in which an infectious agent normally lives, multiplies, and depends primarily for survival so it can be transmitted to a susceptible host.",
+      "choices": [
+        {
+          "text": "Habitat where agent lives, multiplies & persists",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sterile syringe used to administer vaccines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protective antibody produced after recovery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital isolation room for febrile cases",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Administering Oral Polio Vaccine (OPV) and Measles-Rubella vaccine to infants exemplifies which level of disease prevention?",
+      "rationale": "Primary prevention acts before disease onset to reduce susceptibility and prevent infection or pathology from occurring in the first place.",
+      "choices": [
+        {
+          "text": "Tertiary prevention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary prevention",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Quaternary prevention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secondary prevention",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the epidemiological significance of an 'asymptomatic carrier' (such as a chronic Salmonella Typhi gallbladder carrier) in disease control?",
+      "rationale": "Because the person shows no clinical symptoms, they continue normal daily contact and food handling while unknowingly shedding pathogens to susceptible contacts.",
+      "choices": [
+        {
+          "text": "Possesses zero viable organisms in excreta",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Develops severe fever that alerts health staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sheds pathogens unknowingly without clinical signs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cannot transmit bacteria to household contacts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'herd immunity' protect unvaccinated infants or immunocompromised residents in a community?",
+      "rationale": "When a sufficiently high proportion of the population is immune, chains of person-to-person transmission are interrupted, reducing exposure risk for non-immune individuals.",
+      "choices": [
+        {
+          "text": "Unvaccinated infants inherit maternal DNA genes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pathogens lose all virulence inside mosquito vectors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vaccines pass directly through shared drinking water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High population immunity breaks transmission chains",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which term describes a contaminated inanimate object—such as a shared stethoscope, door handle, or unsterilized clipper—that transmits pathogens between hosts?",
+      "rationale": "A fomite is any non-living object or surface capable of carrying infectious organisms from one individual to another via indirect contact.",
+      "choices": [
+        {
+          "text": "Fomite (contaminated inanimate object)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Biological arthropod vector",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Active convalescent human carrier",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zoonotic vertebrate reservoir",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Conducting cervical visual inspection with acetic acid (VIA) to detect and treat precancerous lesions early exemplifies which level of prevention?",
+      "rationale": "Secondary prevention uses screening and early intervention during the asymptomatic preclinical phase to halt progression to invasive disease.",
+      "choices": [
+        {
+          "text": "Tertiary rehabilitation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Secondary prevention",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Primordial prevention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Primary prevention",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-113": [
+    {
+      "text": "In the Health Belief Model (HBM), a community member recognizes cholera is deadly and feels personally vulnerable, yet still drinks untreated stream water because chlorine tablets are unavailable. Which construct is the obstacle?",
+      "rationale": "Perceived barriers represent tangible or psychological obstacles (cost, distance, stockouts, inconvenience) that prevent a person from taking recommended preventive action.",
+      "choices": [
+        {
+          "text": "Cues to action",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perceived barriers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Perceived severity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Perceived susceptibility",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Prochaska and DiClemente's Transtheoretical (Stages of Change) Model, which stage characterizes a smoker who intends to quit within the next 30 days and has already discarded ashtrays?",
+      "rationale": "Preparation is marked by concrete intention to act in the immediate future (typically within 1 month) accompanied by small initial behavioral steps.",
+      "choices": [
+        {
+          "text": "Precontemplation stage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contemplation stage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preparation stage",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Maintenance stage",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'self-efficacy' in Albert Bandura's Social Cognitive Theory, and why is it critical for chronic disease self-management?",
+      "rationale": "Self-efficacy is a person's confidence in their capability to execute a specific behavior successfully despite obstacles; skill mastery and peer modeling build it.",
+      "choices": [
+        {
+          "text": "Genetic resistance to hypertension medications",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fear of hospital medical bills and lab tests",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Knowledge of bacterial Latin scientific names",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidence in ability to perform a specific behavior",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to Icek Ajzen's Theory of Planned Behavior (TPB), which three constructs directly shape a person's behavioral intention?",
+      "rationale": "Attitude toward the behavior, subjective norms (perceived social pressure from valued peers/family), and perceived behavioral control jointly determine intention.",
+      "choices": [
+        {
+          "text": "Attitude, subjective norms & perceived control",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Severity, susceptibility & hospital distance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Host, infectious agent & physical environment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Denial, bargaining & emotional acceptance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Everett Rogers' Diffusion of Innovations theory, which adopter group is respected by peers and crucial for convincing the Early Majority to adopt household water filters?",
+      "rationale": "Early Adopters serve as trusted local opinion leaders whose successful experience legitimizes the innovation for the wider community.",
+      "choices": [
+        {
+          "text": "National customs border inspectors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Early Adopters (local opinion leaders)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Laggards (traditional late skeptics)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated external laboratory researchers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the Health Belief Model, what role does a radio jingle, a neighbor's malaria hospitalization, or an SMS reminder play?",
+      "rationale": "Cues to action are internal or external triggers that prompt an already-ready individual to initiate the recommended health behavior.",
+      "choices": [
+        {
+          "text": "Reciprocal determinism",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Behavioral relapse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cues to action",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Perceived severity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'observational learning' (vicarious modeling) in Social Cognitive Theory help promote exclusive breastfeeding among first-time mothers?",
+      "rationale": "Seeing a relatable peer mother successfully breastfeed and overcome latch challenges builds confidence and demonstrates practical technique.",
+      "choices": [
+        {
+          "text": "Lectures memorize infant gut enzyme structures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Posters threaten fines for buying infant formula",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Doctors forbid grandmothers from clinic visits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peer modeling builds confidence & practical skill",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'reciprocal determinism' in Bandura's Social Cognitive Theory?",
+      "rationale": "The continuous dynamic interaction in which personal cognitive factors, individual behavior, and the surrounding social/physical environment mutually influence one another.",
+      "choices": [
+        {
+          "text": "Mutual interaction of person, behavior & environment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "One-way control of behavior by genetics alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Permanent resistance to any lifestyle change",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Automatic compliance after reading one leaflet",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do fear-only health campaigns ('Smoking will kill you!') often fail unless paired with high-efficacy messages?",
+      "rationale": "High threat without actionable, confidence-building steps triggers defensive avoidance or denial rather than protective behavior change.",
+      "choices": [
+        {
+          "text": "Tobacco contains zero addictive nicotine compounds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High threat without efficacy triggers defensive denial",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adults never notice graphic warning pictures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fear messages violate national broadcasting laws",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which intervention strategy matches a client in the 'Precontemplation' stage of reducing excessive alcohol use?",
+      "rationale": "Raise consciousness non-judgmentally through personalized feedback and open reflection rather than demanding immediate abstinence plans they are not yet considering.",
+      "choices": [
+        {
+          "text": "Discharge from clinic for lack of readiness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intensive relapse-prevention maintenance drills",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-judgmental awareness raising & open reflection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Strict weekly abstinence contract enforcement",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-114": [
+    {
+      "text": "What does the 'social gradient in health' demonstrate across populations?",
+      "rationale": "Health outcomes improve step-by-step with every incremental rise in socioeconomic position (income, education, occupation)—not merely between the poorest and everyone else.",
+      "choices": [
+        {
+          "text": "Wealthy and poor adults share identical mortality",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Genetics fully explains neighborhood life expectancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Health improves stepwise with socioeconomic status",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only extreme poverty affects disease incidence",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'health equity' differ from 'health equality' in public health resource allocation?",
+      "rationale": "Equality gives everyone the exact same uniform input, whereas equity distributes resources according to need and removes unfair structural barriers so everyone can achieve full health.",
+      "choices": [
+        {
+          "text": "Ignores rural transport and poverty barriers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts free services solely to urban hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gives identical clinic budgets to every district",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distributes resources by need to remove unfair gaps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which example illustrates an 'upstream' structural intervention for childhood diarrheal disease rather than a 'downstream' clinical intervention?",
+      "rationale": "Investing in municipal piped water infrastructure, sanitation bylaws, and female education addresses root societal causes rather than treating dehydration at OPD.",
+      "choices": [
+        {
+          "text": "Piped water infrastructure & sanitation bylaws",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Administering intravenous Ringer's lactate in ward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribing oral zinc tablets at outpatient triage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Selling ORS sachets inside hospital pharmacies",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four core pillars anchored the 1978 Alma-Ata Declaration on Primary Health Care (PHC)?",
+      "rationale": "Equitable distribution, community participation, intersectoral coordination, and appropriate technology form the foundational pillars of PHC.",
+      "choices": [
+        {
+          "text": "Tertiary hospitals, imported specialists, patents & user fees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Equity, community participation, intersectoral & appropriate tech",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Vertical disease silos, lab automation, private beds & ads",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quarantine walls, police fines, central budgets & imports",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does maternal education independently reduce under-five child mortality in Ghana even after controlling for household income?",
+      "rationale": "Educated mothers navigate health services earlier, adopt safe hygiene and nutrition practices, complete immunizations, and exercise greater household decision-making agency.",
+      "choices": [
+        {
+          "text": "Replaces childhood vaccines with home remedies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases household exposure to indoor smoke",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boosts timely care-seeking, hygiene & agency",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates all genetic congenital disorders",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'intersectoral collaboration' in public health (Health in All Policies)?",
+      "rationale": "Health authorities partnering systematically with agriculture, education, water/sanitation, transport, and local government assemblies because major health drivers lie outside clinics.",
+      "choices": [
+        {
+          "text": "Doctors working exclusively inside hospital wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricting disease control budgets to lab reagents",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preventing District Assemblies from health planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Health partnering with water, education & agriculture",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do residents of informal urban settlements (slums) face a 'double burden' of communicable and non-communicable diseases?",
+      "rationale": "Overcrowding and poor sanitation drive cholera, TB, and malaria, while unsafe streets, cheap ultra-processed foods, and chronic stress elevate hypertension and diabetes.",
+      "choices": [
+        {
+          "text": "Poor sanitation plus processed diets & chronic stress",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive access to free specialist hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High physical activity in spacious green parks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete absence of vector mosquitoes in cities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'catastrophic health expenditure' and how does Ghana's National Health Insurance Scheme (NHIS) mitigate it?",
+      "rationale": "Out-of-pocket medical payments that consume a large share of household income and push families into poverty; active NHIS enrollment pools risk and covers essential care.",
+      "choices": [
+        {
+          "text": "Donor grants awarded to medical universities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Impoverishing out-of-pocket costs buffered by NHIS",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Routine annual hospital electricity maintenance fees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Government salaries paid to district health staff",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'social capital' (community trust, mutual aid groups, civic associations) protect population health?",
+      "rationale": "Strong social networks provide emotional support, emergency financial/transport help during illness, and collective action for neighborhood sanitation.",
+      "choices": [
+        {
+          "text": "Increases prevalence of untreated hypertension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolates households from neighboring families",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Provides mutual aid, transport & collective action",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all antibiotics and childhood vaccines",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is C.-E. A. Winslow's 1920 definition of Public Health still foundational today?",
+      "rationale": "It defines public health as the science and art of preventing disease, prolonging life, and promoting health through organized community efforts rather than individual clinical care alone.",
+      "choices": [
+        {
+          "text": "Laboratory discovery of synthetic pharmaceutical drugs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Individual curative treatment inside ICU wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exclusive focus on private surgical hospital care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Organized community effort to prevent & promote health",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-115": [
+    {
+      "text": "Under Bradley's classification of water-related infections, which category includes cholera, typhoid fever, and hepatitis A transmitted by ingesting fecally contaminated water?",
+      "rationale": "Waterborne infections occur when pathogens in human/animal excreta are swallowed directly in contaminated drinking water or food washed with it.",
+      "choices": [
+        {
+          "text": "Water-washed infections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water-related insect vector infections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water-based infections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Waterborne infections",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do 'water-based' infections (such as schistosomiasis / bilharzia and dracunculiasis / Guinea worm) differ from waterborne infections?",
+      "rationale": "Water-based pathogens spend an obligatory part of their life cycle inside an aquatic intermediate host (freshwater snails for Schistosoma, Cyclops copepods for Guinea worm).",
+      "choices": [
+        {
+          "text": "Require an aquatic intermediate host in life cycle",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Spread strictly via respiratory coughing droplets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Transmitted exclusively by adult houseflies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevented solely by washing hands with bar soap",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which category of Bradley's classification includes malaria, onchocerciasis (river blindness), and lymphatic filariasis?",
+      "rationale": "Water-related insect vector diseases are transmitted by mosquitoes or blackflies that breed in or bite near water bodies.",
+      "choices": [
+        {
+          "text": "Water-washed skin/eye infections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water-related insect vector diseases",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Waterborne fecal-oral infections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Airborne droplet respiratory infections",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does Community-Led Total Sanitation (CLTS) aim to achieve 'Open Defecation Free' (ODF) status across an entire village rather than subsidizing latrines for only a few homes?",
+      "rationale": "Because flies, rainwater runoff, and bare feet carry fecal pathogens across compound boundaries, even a small minority practicing open defecation keeps the whole community at risk.",
+      "choices": [
+        {
+          "text": "CLTS sells expensive imported ceramic toilets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Latrines work only when built inside clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Partial latrine use leaves entire village exposed",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rainwater sterilizes open feces automatically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the minimum safe horizontal distance required between a pit latrine and a hand-dug drinking water well in permeable soil?",
+      "rationale": "At least 15 to 30 meters (with the latrine sited downhill from the well) prevents fecal microorganisms from percolating into groundwater.",
+      "choices": [
+        {
+          "text": "Exactly 2 meters uphill from the water source",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Directly adjacent to share a concrete wall",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distance has zero effect on groundwater safety",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "At least 15-30 meters downhill from the well",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During household water chlorination, why must a 'free residual chlorine' level of 0.2–0.5 mg/L remain 30 minutes after dosing?",
+      "rationale": "Free residual chlorine confirms that initial chlorine demand from organic matter has been satisfied and active disinfectant remains to protect water against recontamination during storage.",
+      "choices": [
+        {
+          "text": "Confirms disinfection & guards against recontamination",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Removes dissolved heavy metals like lead and mercury",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gives drinking water a strong bleach taste",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neutralizes excess fluoride in borehole water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which waste-management color-coding standard segregates infectious sharps (used needles/lancets) from general non-infectious waste in Ghanaian health facilities?",
+      "rationale": "Used sharps must be placed immediately without recapping into puncture-resistant yellow safety boxes until three-quarters full, separate from black general-waste bins.",
+      "choices": [
+        {
+          "text": "Blue recycling bins for office paper waste",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Puncture-resistant yellow safety boxes without recapping",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Thin black polyethylene bags tied loosely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Open cardboard cartons beside OPD benches",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does indoor air pollution from burning biomass fuels (firewood, charcoal, dung) in poorly ventilated kitchens harm maternal and child health?",
+      "rationale": "High concentrations of fine particulate matter (PM2.5) and carbon monoxide drive acute lower respiratory infections (pneumonia) in children and COPD/low birth weight in women.",
+      "choices": [
+        {
+          "text": "Wood smoke sterilizes household air against TB",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Charcoal fumes boost infant hemoglobin oxygen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "PM2.5 & CO drive childhood pneumonia & adult COPD",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Biomass smoke causes acute cholera diarrhea",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which five critical moments for handwashing with soap and running water break fecal-oral transmission most effectively?",
+      "rationale": "After defecation, after cleaning a child's bottom, before preparing food, before eating, and before feeding a child.",
+      "choices": [
+        {
+          "text": "Only before sleeping and upon waking up",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strictly after visiting a hospital laboratory",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only when hands appear visibly stained with mud",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "After toilet/child care & before food prep/eating",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is turbid (muddy) surface water filtered or settled with alum/cloth BEFORE adding chlorine disinfectant?",
+      "rationale": "Suspended silt shields microorganisms from chlorine and consumes free chlorine rapidly, reducing disinfection efficacy.",
+      "choices": [
+        {
+          "text": "Turbidity shields microbes & consumes free chlorine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Silt increases oxygen levels in boiled water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear water prevents chlorine from dissolving",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alum kills all viruses without needing chlorine",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-116": [
+    {
+      "text": "What is the key operational difference between volatile memory (RAM) and non-volatile storage (SSD/HDD) on a district surveillance laptop?",
+      "rationale": "RAM temporarily holds active programs and unsaved data while powered on (wiping clean upon power loss), whereas SSD/HDD retains saved files permanently when switched off.",
+      "choices": [
+        {
+          "text": "RAM is temporary volatile workspace; SSD/HDD persists",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both erase all patient registers every midnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SSD processes CPU math while RAM displays graphics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RAM stores permanent backups; SSD deletes on reboot",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Ghana's District Health Information Management System (DHIMS2), what is the primary purpose of running 'Validation Rules' before submitting monthly IDSR reports?",
+      "rationale": "Automated validation checks detect impossible entries—such as malaria deaths exceeding total malaria cases or negative counts—before data lock and regional aggregation.",
+      "choices": [
+        {
+          "text": "Encrypts staff passwords for email accounts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Catches impossible counts & inconsistencies early",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Automatically deletes zero-case disease rows",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces supervisor review of paper registers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which spreadsheet function in Excel or LibreOffice Calc counts how many outpatient records in column C (`C2:C500`) have the exact diagnosis `'Malaria'`?",
+      "rationale": "`=COUNTIF(C2:C500, \"Malaria\")` counts cells matching the specified text criterion across the range.",
+      "choices": [
+        {
+          "text": "=SUM(C2:C500)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "=AVERAGE(C2:C500)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "=COUNTIF(C2:C500, \"Malaria\")",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "=VLOOKUP(\"Malaria\", C2:C500, 1)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the '3-2-1 Backup Rule' recommend for protecting irreplaceable district surveillance and research datasets?",
+      "rationale": "Maintain at least 3 copies of data, stored on 2 different media types (e.g., laptop SSD plus external drive), with at least 1 copy kept off-site or in encrypted cloud storage.",
+      "choices": [
+        {
+          "text": "Deleting old backups every 2 months to save space",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3 passwords written on 2 sticky notes on 1 monitor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3 USB sticks kept inside the same laptop bag",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "3 copies, 2 media types & 1 off-site/cloud copy",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cybersecurity attack tricks a health worker via a fake email or SMS link into entering their DHIMS2 or institutional login credentials on a spoofed website?",
+      "rationale": "Phishing uses deceptive messages impersonating trusted IT or Ministry officials to steal passwords or install malware.",
+      "choices": [
+        {
+          "text": "Phishing social-engineering attack",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Optical fiber signal attenuation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uninterruptible power supply surge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hardware thermal processor throttling",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should patient-level line lists exported from DHIMS2 or laboratory databases use unique patient IDs rather than full names when shared for epidemiological analysis?",
+      "rationale": "De-identification protects patient privacy under Ghana's Data Protection Act (Act 843) while preserving the ability to deduplicate repeat visits.",
+      "choices": [
+        {
+          "text": "Prevents Excel from sorting date columns",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protects patient confidentiality under Act 843",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for age and sex variables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces spreadsheet file size by ninety percent",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In relational health databases, what is the role of a 'Primary Key' (such as a unique National Health ID or Specimen Barcode)?",
+      "rationale": "A Primary Key uniquely identifies each individual record in a table, preventing duplicate rows and enabling accurate linking across clinical and lab tables.",
+      "choices": [
+        {
+          "text": "Calculates district population growth rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compresses scanned PDF consent forms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uniquely identifies each record & links tables",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stores long narrative clinical progress notes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the practical difference between a local area network (LAN) and a wide area network (WAN) in health service connectivity?",
+      "rationale": "A LAN connects computers within a single clinic or hospital building, whereas a WAN interconnects facilities across districts and regions over internet/telecom links.",
+      "choices": [
+        {
+          "text": "LAN requires satellites; WAN uses short patch cords",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "LAN stores backups; WAN runs antivirus scans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both operate strictly without IP addressing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "LAN links one facility; WAN spans districts/regions",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is configuring an Uninterruptible Power Supply (UPS) essential for desktop computers running clinic laboratory or records systems?",
+      "rationale": "A UPS provides immediate battery backup during sudden grid outages and stabilizes voltage spikes, preventing data corruption and hardware damage.",
+      "choices": [
+        {
+          "text": "Prevents sudden power-loss data corruption & surges",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prints barcode labels without thermal paper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces antivirus software on Windows PCs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases internet download bandwidth tenfold",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which file format (`CSV` vs proprietary `.xlsx`) is best for long-term archival and importing surveillance datasets across R, Python, SPSS, and DHIMS2?",
+      "rationale": "Plain-text Comma-Separated Values (`.csv`) preserves raw tabular values universally across statistical software without proprietary formatting lock-in.",
+      "choices": [
+        {
+          "text": "Audio MP3 recording of spreadsheet columns",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Plain-text CSV for universal cross-tool portability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unstructured Word document paragraphs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scanned image PDF for direct statistical regression",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-117": [
+    {
+      "text": "In what year did the Organisation of African Unity (OAU) formally transition into the African Union (AU) to deepen economic, political, and health integration?",
+      "rationale": "Launched in July 2002 in Durban, South Africa (following the 1999 Sirte Declaration), the AU replaced the OAU with stronger institutional mandates including peace, development, and public health.",
+      "choices": [
+        {
+          "text": "2015 (with Agenda 2063 adoption)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2002 (launched in Durban, South Africa)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1975 (with the Treaty of Lagos)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1957 (upon Ghana's independence)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which specialized technical institution of the African Union coordinates continental disease surveillance, emergency preparedness, and public health capacity?",
+      "rationale": "Africa Centres for Disease Control and Prevention (Africa CDC), established in 2017 in Addis Ababa, supports Member States' National Public Health Institutes.",
+      "choices": [
+        {
+          "text": "African Court on Human and Peoples' Rights",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pan-African Postal Union Secretariat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Africa CDC (Africa Centres for Disease Control)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "African Development Bank Treasury Unit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which specialized health institution of ECOWAS harmonizes disease surveillance, epidemic response, and health workforce standards across West Africa?",
+      "rationale": "The West African Health Organization (WAHO), headquartered in Bobo-Dioulasso, Burkina Faso, coordinates regional health policy and cross-border epidemic control.",
+      "choices": [
+        {
+          "text": "East African Legislative Assembly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Economic Commission for Latin America",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Southern African Customs Union",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "West African Health Organization (WAHO)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How did Ghana's Independence on 6 March 1957 under Dr. Kwame Nkrumah catalyze wider African decolonization and Pan-Africanism?",
+      "rationale": "As the first sub-Saharan African nation to gain independence from colonial rule, Ghana hosted the 1958 All-African Peoples' Conference and championed continental unity.",
+      "choices": [
+        {
+          "text": "First sub-Saharan independence inspiring continental liberation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Abolished all regional trade and cultural ties",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Created the European Economic Community",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Established colonial direct rule across West Africa",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the African Union's 'Agenda 2063'?",
+      "rationale": "Africa's 50-year strategic socio-economic transformation framework (2013–2063) envisioning an integrated, prosperous, peaceful, healthy, and citizen-driven continent.",
+      "choices": [
+        {
+          "text": "A colonial boundary treaty signed in Berlin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "AU's 50-year strategic development blueprint",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A single-year municipal sanitation budget",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An emergency cholera vaccination schedule",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is cross-border epidemiological collaboration across ECOWAS states essential for controlling meningitis, Lassa fever, cholera, and mpox?",
+      "rationale": "Porous borders, shared trade corridors, and seasonal pastoral migration allow pathogens to cross national lines rapidly, requiring synchronized surveillance and joint vaccination.",
+      "choices": [
+        {
+          "text": "WAHO replaces all national Ministries of Health",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Each West African country faces completely unique diseases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shared trade & migration routes spread pathogens across borders",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pathogens stop automatically at customs checkpoints",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does decentralization through Ghana's District Assemblies (MMDAs) support local public health governance?",
+      "rationale": "MMDAs enact local sanitation bylaws, fund CHPS infrastructure, coordinate District Public Health Emergency Management Committees, and mobilize community participation.",
+      "choices": [
+        {
+          "text": "Conducts international diplomatic treaty negotiations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Manufactures vaccines for the entire African Union",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces the Ministry of Health nationwide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enacts sanitation bylaws, funds CHPS & leads emergencies",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the core objective of the African Continental Free Trade Area (AfCFTA), whose Secretariat is hosted in Accra, Ghana?",
+      "rationale": "Creating a single continental market for goods and services—including local pharmaceutical and medical supply manufacturing—to boost intra-African trade and resilience.",
+      "choices": [
+        {
+          "text": "Single African market boosting trade & local manufacturing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing national currencies with gold bars",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricting movement of health workers across borders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating all public health border screening",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How did traditional pre-colonial Akan and northern Ghanaian governance institutions manage community sanitation and water-source protection?",
+      "rationale": "Chiefs, queen mothers, and earth priests enforced customary taboos protecting sacred river groves, designated separate upstream drinking vs downstream washing zones, and organized communal labor.",
+      "choices": [
+        {
+          "text": "Importing bottled water from European capitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Customary taboos & communal labor protected water sources",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Modern chlorinated piped water networks in every village",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignoring environmental hygiene around settlements",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is strong domestic public health manufacturing (vaccines, diagnostics, essential medicines) a top priority of the African Union's New Public Health Order?",
+      "rationale": "COVID-19 supply-chain disruptions showed that relying on imports for >95% of vaccines and diagnostics leaves African populations vulnerable during global emergencies.",
+      "choices": [
+        {
+          "text": "Eliminates need for regulatory quality testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces primary health clinics with factories",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces import dependency during global emergencies",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stops all international scientific collaboration",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-121": [
+    {
+      "text": "Under Ghana's Public Health Act, 2012 (Act 851), what legal obligation applies to a person suffering from a dangerous infectious disease or aware of a notifiable case?",
+      "rationale": "Act 851 mandates prompt notification to health authorities, isolation/quarantine compliance where ordered, and prohibits knowingly exposing others in public places or transport.",
+      "choices": [
+        {
+          "text": "Right to conceal contagious illness in crowded markets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exemption from all hospital isolation precautions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prompt reporting & avoiding public exposure of others",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Permission to sell contaminated food during outbreaks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Part Five (Environmental Sanitation) of Act 851, what legal instrument does an Environmental Health Officer serve when a property owner fails to abate a statutory nuisance (e.g., overflowing septic tank or mosquito breeding)?",
+      "rationale": "An Abatement Notice specifying the exact nuisance and reasonable compliance timeframe; continued non-compliance empowers prosecution in court and direct abatement at the owner's cost.",
+      "choices": [
+        {
+          "text": "Immediate demolition without prior written notice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confiscation of the owner's national passport",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verbal apology letter signed by the officer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Statutory Abatement Notice followed by court action",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Part of Ghana's Public Health Act, 2012 (Act 851) governs Tobacco Control Measures—including banning smoking in public places, tobacco advertising, and sales to minors?",
+      "rationale": "Part Six (Tobacco Control Measures) prohibits smoking in enclosed public places/workplaces, bans tobacco sponsorship/advertising, mandates graphic health warnings, and bars sales to persons under 18.",
+      "choices": [
+        {
+          "text": "Part Six (Tobacco Control Measures)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Part Eight (Clinical Trials Authorization)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Part One (Communicable Diseases Quarantine)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Part Three (Quarantine of Maritime Vessels)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Act 851 and local MMDA food-hygiene bylaws, what mandatory requirement applies to street food vendors and chop-bar operators?",
+      "rationale": "Possessing a valid medical screening/health certificate (typhoid/infectious screening), maintaining clean covered food stalls, safe water, and hygienic waste disposal.",
+      "choices": [
+        {
+          "text": "Using unwashed bare hands to serve ready meals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Valid food-handler medical certificate & hygienic stall",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exempting mobile vendors from all inspection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Selling uncovered cooked food beside open drains",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which statutory authority established under Part Seven of Act 851 regulates the safety, quality, and registration of food, drugs, cosmetics, and medical devices in Ghana?",
+      "rationale": "The Food and Drugs Authority (FDA) enforces regulatory standards, post-market surveillance, clinical trial oversight, and recalls of unsafe products.",
+      "choices": [
+        {
+          "text": "Ghana Highways Authority (GHA)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National Accreditation Board (GTEC)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food and Drugs Authority (FDA)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mental Health Authority (MHA)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Act 851, how are public health officers legally empowered to prevent cross-border importation of quarantinable diseases at ports of entry (Kotoka Airport, Tema/Takoradi ports, land borders)?",
+      "rationale": "Port Health Officers may inspect vessels/aircraft/vehicles, verify International Certificates of Vaccination (e.g., Yellow Fever), screen symptomatic travelers, and isolate/quarantine suspected cases.",
+      "choices": [
+        {
+          "text": "Issue driver's licenses to commercial bus drivers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Collect customs import tariffs on luxury vehicles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Close all international borders permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inspect conveyances, verify Yellow Fever cards & isolate",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the legal difference between 'Isolation' and 'Quarantine' under public health law?",
+      "rationale": "Isolation separates individuals who are ALREADY sick and contagious from healthy people, whereas quarantine restricts the movement of well individuals who were EXPOSED to a contagious disease during its incubation period.",
+      "choices": [
+        {
+          "text": "Isolation separates the sick; quarantine restricts exposed well",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both lock healthy citizens inside prisons indefinitely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quarantine treats confirmed cases; isolation screens arrivals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolation applies to animals; quarantine applies to plants",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Immunization provisions in Act 851, what duty is placed on parents and guardians regarding childhood vaccination?",
+      "rationale": "Parents/guardians are legally responsible for ensuring children receive prescribed routine immunizations against vaccine-preventable diseases unless medically contraindicated.",
+      "choices": [
+        {
+          "text": "Pay full commercial import fees for every vaccine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ensure children receive prescribed routine vaccines",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Administer injectable vaccines at home themselves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait until age ten before starting any immunization",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must public health enforcement officers balance legal powers (fines, closures) with community health education?",
+      "rationale": "Sustainable compliance in sanitation and food safety requires citizens to understand the disease risk and have feasible infrastructure alongside fair, consistent enforcement.",
+      "choices": [
+        {
+          "text": "Education eliminates need for any sanitation bylaws",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laws work only when enforced by armed soldiers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Understanding & feasible facilities sustain compliance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fines alone solve lack of public refuse containers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Act 851, when a food vendor is diagnosed with active typhoid fever or infectious pulmonary tuberculosis, what public health measure is legally required?",
+      "rationale": "Temporary exclusion from food-handling duties until completion of effective treatment and medical clearance confirming non-infectiousness.",
+      "choices": [
+        {
+          "text": "Permanent lifetime ban from all employment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Publishing the vendor's name on local radio",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allowing continued work while wearing cloth gloves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Temporary exclusion from food handling until cleared",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-122": [
+    {
+      "text": "What is the operational difference between 'Passive Surveillance' and 'Active Surveillance' in Ghana's IDSR system?",
+      "rationale": "In passive surveillance, facilities routinely submit weekly/monthly reports as cases present; in active surveillance, disease control officers proactively visit clinics, labs, and communities to search for missed cases (e.g., AFP/measles).",
+      "choices": [
+        {
+          "text": "Active uses no case definitions; passive uses lab PCR",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Passive occurs only during international pandemics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Passive tracks animals; active tracks hospital budgets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Passive awaits facility reports; active searches proactively",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Zero Reporting' in weekly IDSR surveillance, and why is it mandatory?",
+      "rationale": "Submitting a weekly report explicitly recording '0' when no cases of a priority disease occurred—distinguishing true absence of disease from a silent facility that failed to report.",
+      "choices": [
+        {
+          "text": "Reporting '0' when no cases occur to confirm reporting",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Deleting surveillance forms during quiet weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reporting only when deaths exceed ten patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Submitting blank unsigned forms at year-end",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which diseases in Ghana's IDSR technical guidelines require IMMEDIATE case-based notification (within 24 hours) upon suspicion?",
+      "rationale": "Epidemic-prone and eradication/elimination diseases such as Acute Flaccid Paralysis (polio), Measles, Yellow Fever, Cholera, Meningitis, Viral Hemorrhagic Fevers, Mpox, and Maternal Deaths.",
+      "choices": [
+        {
+          "text": "Chronic osteoarthritis and tension headaches",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "AFP, Measles, Yellow Fever, Cholera, VHF & Meningitis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Uncomplicated mild seasonal allergic rhinitis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Routine dental caries and refractive myopia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does an 'Alert Threshold' differ from an 'Action (Epidemic) Threshold' in IDSR?",
+      "rationale": "An Alert Threshold signals an early unusual rise requiring heightened vigilance, sample verification, and preparedness, whereas an Action Threshold triggers immediate outbreak response (mass vaccination, treatment centers).",
+      "choices": [
+        {
+          "text": "Alert closes all clinics; Action cancels surveillance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Action threshold occurs before any single case appears",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alert triggers vigilance/verification; Action triggers response",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both refer strictly to hospital pharmacy expiration dates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the eight core functions of an Integrated Disease Surveillance and Response (IDSR) system?",
+      "rationale": "Identify cases, Report, Analyze and interpret, Investigate and confirm, Prepare, Respond, Communicate/provide feedback, and Evaluate/improve the system.",
+      "choices": [
+        {
+          "text": "Screen, admit, operate, transfuse, dress, discharge, bill, follow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Print, laminate, post, broadcast, translate, film, store, shred",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Budget, procure, construct, audit, tax, license, insure, archive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identify, report, analyze, investigate, prepare, respond, feedback, evaluate",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does IDSR use tiered 'Standard Case Definitions' (Suspected, Probable, Confirmed) at CHPS/health center vs district hospital levels?",
+      "rationale": "Simple clinical suspected definitions enable early sensitive detection by frontline nurses without labs, while probable/confirmed tiers add epidemiological links and laboratory verification.",
+      "choices": [
+        {
+          "text": "Sensitive clinical detection frontline; lab confirmation higher",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents rural nurses from reporting any cases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all diagnostic microbiology laboratories",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts reporting strictly to tertiary hospitals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Sentinel Surveillance' and when is it preferred over universal population reporting?",
+      "rationale": "Intensive, high-quality monitoring at selected representative sites (e.g., for influenza, rotavirus, or antimicrobial resistance) where collecting detailed lab data nationwide would be too costly.",
+      "choices": [
+        {
+          "text": "Tracking rumors exclusively on social media",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intensive monitoring at selected representative sites",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reporting only fatal cases from private mortuaries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mandatory door-to-door census of every household",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is timely 'feedback' from Regional/District Health Directorates back to reporting health centers crucial for IDSR data quality?",
+      "rationale": "When frontline staff see their weekly numbers analyzed in surveillance bulletins and used to guide drug supply or outbreak support, reporting completeness and motivation improve.",
+      "choices": [
+        {
+          "text": "Eliminates need for laboratory specimen transport",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exposes individual nurse errors publicly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shows local data guide action, sustaining motivation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces need for monthly facility data validation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which two key performance indicators measure the operational quality of weekly IDSR reporting across a district?",
+      "rationale": "Completeness (percentage of expected facility reports actually received) and Timeliness (percentage of reports submitted on or before the designated weekly deadline).",
+      "choices": [
+        {
+          "text": "Total hospital revenue and bed occupancy rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Number of ambulances and fuel liters consumed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Average patient waiting time at pharmacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Completeness and Timeliness of facility reports",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Community-Based Surveillance (CBS) extend IDSR reach below the CHPS compound level?",
+      "rationale": "Trained Community-Based Surveillance Volunteers (CBSVs) use simple lay trigger signals (e.g., sudden floppy limb, clusters of acute watery diarrhea, unusual animal deaths) to alert the nearest CHO immediately.",
+      "choices": [
+        {
+          "text": "Trained volunteers report lay alert signals to CHOs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Villagers self-prescribe intravenous antibiotics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Volunteers perform laboratory PCR testing at home",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all district disease control officers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-123": [
+    {
+      "text": "Under Ghana Standard Treatment Guidelines (STG), what is the mandatory diagnostic step BEFORE prescribing Artemisinin-based Combination Therapy (ACT) for suspected uncomplicated malaria?",
+      "rationale": "Parasitological confirmation via malaria Rapid Diagnostic Test (RDT) or quality-assured microscopy ('Test, Treat, and Track') unless testing is genuinely unavailable in severe danger signs.",
+      "choices": [
+        {
+          "text": "Confirm via malaria RDT or microscopy first",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribe ACT empirically to every febrile patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treat with chloroquine monotherapy first",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give intramuscular artemether for mild fever",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana STG, what is the first-line treatment for an adult or child >5 kg with confirmed uncomplicated Plasmodium falciparum malaria?",
+      "rationale": "Oral Artemether-Lumefantrine (AL) or Artesunate-Amodiaquine (AS-AQ) for 3 days (or Dihydroartemisinin-Piperaquine), paired with paracetamol if febrile.",
+      "choices": [
+        {
+          "text": "Oral sulfadoxine-pyrimethamine monotherapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral Artemether-Lumefantrine or Artesunate-Amodiaquine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Intravenous quinine infusion for seven days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral ciprofloxacin plus metronidazole",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana STG, what is the first-line treatment for Severe Malaria (cerebral malaria, severe anemia, prostration, convulsions) in children and adults?",
+      "rationale": "Parenteral (intravenous or intramuscular) Artesunate for at least 24 hours until the patient can tolerate oral medication, followed by a full 3-day oral ACT course.",
+      "choices": [
+        {
+          "text": "Oral doxycycline monotherapy for 10 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intramuscular benzathine penicillin G",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Parenteral Artesunate followed by 3-day oral ACT",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral artemether-lumefantrine tablets alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In managing acute childhood diarrhea under Ghana STG / IMNCI, why is oral Zinc sulfate (20 mg/day for 10–14 days; 10 mg if <6 months) prescribed alongside Low-Osmolarity ORS?",
+      "rationale": "Zinc reduces stool volume, shortens episode duration, promotes intestinal mucosal repair, and prevents recurrent diarrhea over the next 2–3 months.",
+      "choices": [
+        {
+          "text": "Replaces fluid volume lost in severe shock",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paralyzes bowel peristalsis immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acts as a broad-spectrum bactericidal antibiotic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shortens duration, aids gut repair & cuts recurrence",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which danger signs classify a 14-month-old child with cough and fever as 'Severe Pneumonia or Very Severe Disease' requiring urgent prereferral antibiotics and hospital referral?",
+      "rationale": "Chest indrawing with danger signs—inability to drink/breastfeed, vomiting everything, convulsions, lethargy/unconsciousness, or stridor in a calm child.",
+      "choices": [
+        {
+          "text": "Inability to drink, convulsions, lethargy or stridor",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Occasional dry cough lasting two days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Respiratory rate of 32 breaths/min without indrawing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolated mild nasal congestion with normal feeding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana STG, what is the first-line oral antibiotic for non-severe fast-breathing pneumonia in children aged 2–59 months without danger signs?",
+      "rationale": "Oral Amoxicillin dispersible tablets (40 mg/kg twice daily for 5 days) with caregiver counseling on danger signs and 48-hour review.",
+      "choices": [
+        {
+          "text": "Oral chloramphenicol capsules for 14 days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oral Amoxicillin dispersible tablets for 5 days",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "No antibiotic needed for bacterial pneumonia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intravenous vancomycin plus meropenem",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an acute bacterial meningitis outbreak in northern Ghana, which empiric antibiotic is recommended under Ghana STG for rapid case management?",
+      "rationale": "Intravenous or intramuscular Ceftriaxone (given promptly without delaying for lumbar puncture if signs of raised intracranial pressure or remote setting).",
+      "choices": [
+        {
+          "text": "Oral albendazole single-dose tablet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Topical tetracycline ophthalmic ointment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Parenteral Ceftriaxone given promptly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oral metronidazole suspension alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do Ghana Standard Treatment Guidelines strictly discourage routine antidiarrheal antimotility drugs (like loperamide) in young children with acute infectious diarrhea?",
+      "rationale": "Antimotility agents trap pathogens/toxins inside the bowel lumen, prolonging illness, risking paralytic ileus/toxic megacolon, and distracting from life-saving ORS rehydration.",
+      "choices": [
+        {
+          "text": "Causes severe hypertensive crisis in toddlers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Induces permanent sensorineural hearing loss",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroys circulating red blood cells rapidly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Traps pathogens, risks ileus & distracts from ORS",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the standard treatment regimen for newly diagnosed drug-susceptible pulmonary Tuberculosis (TB) under Ghana's National TB Control Programme / STG?",
+      "rationale": "Six-month daily regimen: 2 months intensive phase of Rifampicin, Isoniazid, Pyrazinamide, and Ethambutol (2RHZE), followed by 4 months continuation phase of Rifampicin and Isoniazid (4RH).",
+      "choices": [
+        {
+          "text": "2 months RHZE followed by 4 months RH (6 months)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "14 days of oral amoxicillin-clavulanate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2 months streptomycin monotherapy alone",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single-dose oral azithromycin 1 gram stat",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which essential practice defines 'Rational Use of Medicines' according to WHO and Ghana STG?",
+      "rationale": "Patients receive medications appropriate to their clinical needs, in doses meeting individual requirements, for an adequate period of time, and at the lowest cost to them and their community.",
+      "choices": [
+        {
+          "text": "Always choosing the most expensive imported brand",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Right drug, right dose, right duration & lowest cost",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribing three antibiotics for every viral cold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stopping antibiotics as soon as fever drops",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-124": [
+    {
+      "text": "How do thick and thin blood films complement each other in Giemsa-stained malaria microscopy?",
+      "rationale": "The thick film concentrates red blood cells (20–30x higher sensitivity) to detect low-level parasitemia and count parasite density, while the thin film preserves RBC morphology to identify the exact Plasmodium species.",
+      "choices": [
+        {
+          "text": "Thick film identifies species; thin film counts WBCs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thick film detects/counts; thin film identifies species",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both require unstained wet mounts of urine sediment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thin film detects viral RNA; thick film measures Hb",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which staining technique is standard for identifying acid-fast bacilli (Mycobacterium tuberculosis) in sputum smears due to their mycolic-acid-rich cell wall?",
+      "rationale": "Ziehl-Neelsen carbol-fuchsin acid-fast stain (or Auramine-O fluorescence microscopy), where mycobacteria retain red carbol-fuchsin despite acid-alcohol decolorization.",
+      "choices": [
+        {
+          "text": "India ink capsule negative stain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Potassium hydroxide (KOH) fungal mount",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ziehl-Neelsen acid-fast stain (or Auramine-O)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Gram crystal-violet iodine stain",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why has GeneXpert MTB/RIF Ultra replaced sputum smear microscopy as the initial WHO-recommended diagnostic test for presumptive Tuberculosis in Ghana?",
+      "rationale": "GeneXpert rapidly detects Mycobacterium tuberculosis DNA with far higher sensitivity than smear microscopy AND simultaneously identifies rifampicin resistance (rpoB mutations) within 2 hours.",
+      "choices": [
+        {
+          "text": "Costs zero electricity and needs no cartridges",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all chest X-rays and clinical exams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnoses malaria, HIV, and cholera on one swab",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Higher sensitivity & simultaneous rifampicin-resistance check",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which transport medium preserves viability of Vibrio cholerae in rectal swabs or stool specimens during transit from an outbreak village to a regional microbiology lab?",
+      "rationale": "Cary-Blair transport medium maintains alkaline pH and low nutrient content so Vibrio cholerae survives without overgrowth by normal fecal flora.",
+      "choices": [
+        {
+          "text": "Cary-Blair transport medium",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "10% neutral buffered formalin fixative",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distilled sterile water in open cups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absolute methanol alcohol fixative",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must blood cultures or cerebrospinal fluid (CSF) specimens for suspected bacterial meningitis be collected BEFORE administering antibiotics whenever safe, and NEVER refrigerated?",
+      "rationale": "Prior antibiotics inhibit bacterial growth, while fastidious organisms like Neisseria meningitidis and Streptococcus pneumoniae die rapidly at refrigerator temperatures (4 C); keep at room/incubator temperature.",
+      "choices": [
+        {
+          "text": "Cold temperatures accelerate bacterial overgrowth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antibiotics inhibit growth & cold kills meningococci",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Antibiotics turn CSF bright purple immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refrigeration causes glass tubes to shatter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which characteristic helminth egg morphology on stool microscopy identifies Schistosoma mansoni versus Schistosoma haematobium in urine?",
+      "rationale": "Schistosoma mansoni eggs in stool possess a prominent lateral spine, whereas Schistosoma haematobium eggs in terminal urine possess a terminal spine.",
+      "choices": [
+        {
+          "text": "S. mansoni has operculated lids; S. haematobium is round",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both are microscopic intracellular protozoa",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "S. mansoni: lateral spine; S. haematobium: terminal spine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both possess bipolar plugs at each end",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What causes a false-positive malaria RDT (HRP2-based) result in a child treated successfully for falciparum malaria 10 days earlier?",
+      "rationale": "Histidine-Rich Protein 2 (HRP2) antigen persists in the bloodstream for 2 to 4 weeks after parasite clearance, making HRP2 RDTs unsuitable for early test-of-cure.",
+      "choices": [
+        {
+          "text": "Excessive capillary finger-prick blood volume",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-reaction with oral paracetamol syrup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate reinfection within twelve hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Persistent circulating HRP2 antigen post-clearance",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Gram staining, why do Gram-positive bacteria (such as Staphylococcus aureus) retain the purple crystal violet-iodine complex while Gram-negative bacteria stain pink?",
+      "rationale": "Gram-positive bacteria possess a thick cross-linked peptidoglycan cell wall that dehydrates and traps the dye complex during alcohol decolorization, whereas thin-walled Gram-negative bacteria lose it and take up safranin.",
+      "choices": [
+        {
+          "text": "Thick peptidoglycan traps crystal violet during wash",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Safranin reacts exclusively with bacterial DNA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gram-positive bacteria contain acid-fast mycolic wax",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gram-negative bacteria lack all cell membranes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'Biosafety Level 2' (BSL-2) containment require in a district hospital clinical microbiology laboratory?",
+      "rationale": "Restricted lab access, biohazard signage, lab coats/gloves, biological safety cabinets for aerosol-generating procedures, eyewash stations, and autoclaving infectious waste.",
+      "choices": [
+        {
+          "text": "Performing sputum smears on open reception desks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricted access, PPE, biosafety cabinet & autoclaving",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Positive-pressure full-body space suits for all staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disposing live bacterial plates in municipal bins",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Triple Packaging' protect couriers and the public when transporting suspected viral hemorrhagic fever or cholera specimens?",
+      "rationale": "A leak-proof primary receptacle wrapped in absorbent material, sealed inside a leak-proof secondary container, placed within a rigid outer protective box with biohazard labeling.",
+      "choices": [
+        {
+          "text": "Unsealed plastic bag transported on public buses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single glass vial carried inside a shirt pocket",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leak-proof primary, absorbent secondary & rigid outer box",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Envelope sealed with standard office tape",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "DCE-125": [
+    {
+      "text": "Under Ghana's Health Professions Regulatory Bodies Act, 2013 (Act 857), what must a graduate Disease Control Officer complete before obtaining full permanent registration to practice independently?",
+      "rationale": "A mandatory 12-month supervised national internship/rotation at an accredited health facility followed by passing the Allied Health Professions Council (AHPC) licensure examination.",
+      "choices": [
+        {
+          "text": "Five years of private pharmacy ownership",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Direct appointment by a District Chief Executive",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "12-month accredited internship & AHPC licensure exam",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Publication of three international textbooks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which ethical principle requires a Disease Control Officer to ensure that outbreak quarantine or free bed-net distributions do not unfairly neglect poor or remote rural hamlets?",
+      "rationale": "Distributive Justice demands fair, equitable allocation of public health benefits and burdens across all population groups regardless of wealth or geography.",
+      "choices": [
+        {
+          "text": "Therapeutic privilege (withholding bad news)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Non-maleficence (avoiding surgical injury)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paternalism (overriding adult preferences)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Justice (fair & equitable resource allocation)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'Least Restrictive Means' principle in public health ethics when enforcing infectious disease control measures?",
+      "rationale": "When multiple interventions can protect public health effectively, authorities must choose the option that infringes least on individual liberty and privacy (e.g., voluntary home isolation before forced detention).",
+      "choices": [
+        {
+          "text": "Choose effective measure least infringing on liberty",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Apply maximum police force for every mild outbreak",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Detain entire districts without epidemiological link",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore public health risk to preserve convenience",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an outbreak contact-tracing interview, a patient asks whether their neighbors will be told who tested positive. Which ethical and legal duty applies?",
+      "rationale": "Maintain strict medical confidentiality—notify exposed contacts of their exposure risk and offer testing/prophylaxis WITHOUT disclosing the index patient's identity.",
+      "choices": [
+        {
+          "text": "Post the patient's house number on clinic noticeboard",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Notify contacts of exposure without naming index case",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Refuse to trace any contacts to protect privacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Announce the index patient's name at community meeting",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Scope of Practice' protect both patients and Allied Health professionals under AHPC regulations?",
+      "rationale": "It defines the specific clinical, surveillance, and public health procedures a practitioner is trained and licensed to perform safely, requiring prompt referral when cases exceed that scope.",
+      "choices": [
+        {
+          "text": "Allows any officer to perform major abdominal surgery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates supervision for newly graduated interns",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Defines licensed competencies & mandates timely referral",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Permits prescribing restricted narcotics without license",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Transparency and Reciprocity' ethically essential when public health authorities ask citizens to quarantine during an epidemic?",
+      "rationale": "Authorities must communicate reasons honestly (transparency) and provide food, water, medical care, and income/job protection (reciprocity) so quarantined families are not unfairly harmed.",
+      "choices": [
+        {
+          "text": "Hiding outbreak facts to prevent media questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fining quarantined workers for missing shifts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Locking doors without providing food or water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Honest communication plus food, care & support",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What constitutes 'Professional Misconduct' under the AHPC Code of Conduct in Ghana?",
+      "rationale": "Falsifying surveillance or immunization records, practicing with an expired license, breaching patient confidentiality, soliciting illegal fees for free public services, or gross negligence.",
+      "choices": [
+        {
+          "text": "Falsifying data, unlicensed practice, extortion or breach",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Completing annual Continuing Professional Development",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Referring a complicated patient to a medical officer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reporting an unusual disease cluster to district staff",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is falsifying immunization coverage numbers ('data cooking') in a sub-district a severe ethical and epidemiological violation?",
+      "rationale": "Inflated coverage hides pockets of susceptible children, leaving communities vulnerable to deadly measles or polio outbreaks and misleading national vaccine forecasting.",
+      "choices": [
+        {
+          "text": "Improves accuracy of national census projections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Masks immunity gaps & triggers preventable outbreaks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Increases vaccine supply sent to rural clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protects unimmunized children automatically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a Disease Control Officer respond when offered a personal cash gift by a private borehole or food contractor awaiting sanitary inspection clearance?",
+      "rationale": "Politely decline the gift immediately, document the inspection objectively against statutory standards, and report any bribery attempt to the supervisor to prevent conflict of interest.",
+      "choices": [
+        {
+          "text": "Delegate inspection to an untrained relative",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Demand a larger payment for expedited clearance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Decline gift, inspect objectively & report attempt",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Accept the cash quietly and sign approval fast",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of 'Continuing Professional Development' (CPD) credits required annually by the Allied Health Professions Council (AHPC)?",
+      "rationale": "Ensuring practitioners continuously update their epidemiological, clinical, and regulatory competencies through accredited workshops, courses, and reflective practice.",
+      "choices": [
+        {
+          "text": "Exempts staff from monthly surveillance reporting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces initial bachelor degree transcripts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Authorizes private sale of public vaccines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maintains up-to-date competence for safe practice",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
