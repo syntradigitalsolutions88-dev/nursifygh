@@ -266,7 +266,7 @@ export default function App() {
 
         <Route path="/pharmacology" element={
           <ProtectedRoute>
-            <ProgramGate allow={hasClinicalPractice} feature="Pharmacology & Drug Calculations">
+            <ProgramGate allow={() => true} feature="Pharmacology & Drug Calculations">
               <PaywallGate feature="Pharmacology & Drug Calculations" description="Nursing drug monographs and deterministic dosage/IV drip calculations.">
               <PharmacologyPage />
             </PaywallGate>

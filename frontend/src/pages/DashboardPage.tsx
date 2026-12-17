@@ -16,7 +16,7 @@ import { loadFlashcardDeck } from "../utils/flashcardDeck"
 import { listOfflinePacks } from "../utils/offlineExamPack"
 import WhatsAppCommunityBanner from "../components/WhatsAppCommunityBanner"
 import StudentNotificationInbox from "../components/StudentNotificationInbox"
-import { getProgramLabel, getProgramShortCode, isAlliedHealthProgram, hasClinicalPractice, isNursingProgram, getRegulatoryCouncilCode } from "../types/api"
+import { getProgramLabel, getProgramShortCode, isAlliedHealthProgram, isNursingProgram, getRegulatoryCouncilCode } from "../types/api"
 import { getSubscriptionStatus } from "../api/payments"
 import { openUpgradeModal } from "../components/UpgradeModal"
 
@@ -192,7 +192,6 @@ export default function DashboardPage() {
     const isStaff = Boolean(user.is_staff || user.is_superuser)
     const isAlliedHealth = isAlliedHealthProgram(user.program)
     const showNursingTools = isStaff || isNursingProgram(user.program)
-    const showClinicalTools = isStaff || hasClinicalPractice(user.program)
 
     const quickTools = [
         isAlliedHealth
@@ -215,6 +214,12 @@ export default function DashboardPage() {
                       img: "/images/features/submissions.svg",
                       bg: "bg-emerald-50/80 border-emerald-200/80",
                   },
+        {
+            label: "Pharmacology",
+            to: "/pharmacology",
+            img: "/images/features/pharmacology.svg",
+            bg: "bg-rose-50/80 border-rose-200/80",
+        },
         isAlliedHealth
             ? {
                   label: "Reference Atlas",
@@ -222,19 +227,12 @@ export default function DashboardPage() {
                   img: "/images/features/library.svg",
                   bg: "bg-teal-50/80 border-teal-200/80",
               }
-            : showClinicalTools
-                ? {
-                      label: "Pharmacology",
-                      to: "/pharmacology",
-                      img: "/images/features/pharmacology.svg",
-                      bg: "bg-rose-50/80 border-rose-200/80",
-                  }
-                : {
-                      label: "Smart Revision",
-                      to: "/revision",
-                      img: "/images/features/revision.svg",
-                      bg: "bg-rose-50/80 border-rose-200/80",
-                  },
+            : {
+                  label: "Smart Revision",
+                  to: "/revision",
+                  img: "/images/features/revision.svg",
+                  bg: "bg-rose-50/80 border-rose-200/80",
+              },
         {
             label: "Analytics",
             to: "/analytics",

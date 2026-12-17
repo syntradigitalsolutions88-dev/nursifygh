@@ -92,7 +92,7 @@ const sidebarGroups: Array<{ title: string; items: NavItem[] }> = [
             { label: "Clinicals Logbook", to: "/clinicals", icon: <ClinicalsIcon />, alliedLabel: "Practicum Logbook" },
             { label: "Care Plans", to: "/careplans", icon: <CarePlansIcon />, visibleFor: isNursingProgram },
             { label: "Master Care Plans", to: "/library", icon: <LibraryIcon />, visibleFor: isNursingProgram },
-            { label: "Pharmacology", to: "/pharmacology", icon: <PharmaIcon />, visibleFor: hasClinicalPractice },
+            { label: "Pharmacology", to: "/pharmacology", icon: <PharmaIcon /> },
         ],
     },
     {

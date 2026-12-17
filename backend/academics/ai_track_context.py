@@ -28,7 +28,7 @@ PLATFORM_KNOWLEDGE_BASE = (
     "  3) If a course is missing from their catalog, students can submit a Request Missing Course form straight to admins.\n"
     "  4) Cross-program courses require admin approval before enrolment.\n"
     "- Dedicated Track Workspaces:\n"
-    "  1) Allied Health Lab (/allied-lab): Discipline-specific interactive calculators and practical tools for HIM, MLS, DCE, NUT, HP, CMH, and PA.\n"
+    "  1) Allied Health Lab (/allied-lab) & Pharmacology Dose Lab (/pharmacology): Discipline-specific calculators, Ghana STG drug monographs, IV drip rates, and paediatric mg/kg dose calculators for HIM, MLS, DCE, NUT, HP, CMH, and PA.\n"
     "  2) Nursing & Midwifery Practical Workbench (/theory-practical, /careplans, /clinicals): NANDA-I/NIC/NOC Care Plan Builder, "
     "10-Minute OSCE Station Timer, Clinical Competency Logbook (PDF export), and WHO Partograph/IV/Paediatric Dose Calculators (/pharmacology).\n"
     "  3) Unfolding Clinical Cases (/cases) & Ward Language Bridge (Twi/Ga/Ewe/Hausa on /dashboard) for clinical programmes.\n"
