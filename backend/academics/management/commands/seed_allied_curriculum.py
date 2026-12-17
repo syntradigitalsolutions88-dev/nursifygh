@@ -57,6 +57,7 @@ ALLIED_COURSES = [
     ("DCE", 400, "S1", "DCE-412", "Molecular Epidemiology & One Health", "EPIDEMIOLOGY", "Zoonoses, AMR surveillance, genomic tracking, and multisectoral response."),
     ("DCE", 400, "S1", "DCE-413", "Programme M&E & DHIMS2 Surveillance", "HEALTH_IT", "Surveillance evaluation, timeliness/completeness KPIs, and data feedback."),
     ("DCE", 400, "S1", "DCE-414", "Research Project I (Proposal Development)", "RESEARCH", "Epidemiologic protocol, sample size calculation, and ethical clearance."),
+    ("DCE", 400, "S1", "DCE-415", "Health Programme Monitoring & Evaluation", "EPIDEMIOLOGY", "Logic models, M&E frameworks, surveillance indicators, data quality audits, and programme evaluation."),
     ("DCE", 400, "S2", "DCE-421", "Health Policy, Ethics & Law (Act 857)", "ETHICS", "Public Health Act 851, AHPC Act 857, quarantine ethics, and rights."),
     ("DCE", 400, "S2", "DCE-422", "Spatial Epidemiology & Outbreak Modelling", "EPIDEMIOLOGY", "R0 estimation, cluster detection, and geospatial disease risk maps."),
     ("DCE", 400, "S2", "DCE-423", "AHPC Licensure Prep Mock (DCE)", "EPIDEMIOLOGY", "Comprehensive Disease Control licensure review."),

@@ -1277,6 +1277,8 @@ class TheoryPracticalActivityAdminView(APIView):
         return Response(
             {
                 "config": cfg.to_dict(),
+                "track_breakdown": {"nmc": nmc_totals, "allied": allied_totals},
+                "program_breakdown": program_breakdown,
                 "stats": {
                     "total_users": User.objects.count(),
                     "total_attempts": total_att,
@@ -1478,17 +1480,102 @@ class SuperAdminCommandCenterView(APIView):
             for t in StudentToolkitActivity.objects.select_related("user")[:40]
         ]
 
+        PROG_META = [
+            ("RGN", "General Nursing (RGN)", "NMC", "N&MC", {"RGN", "GENERAL"}),
+            ("RM", "Midwifery (RM)", "NMC", "N&MC", {"RM", "MIDWIFERY"}),
+            ("RPN", "Psychiatric Nursing (RPN)", "NMC", "N&MC", {"RPN", "PSYCHIATRIC"}),
+            ("CHN", "Community Health Nursing (CHN)", "NMC", "N&MC", {"CHN", "COMMUNITY"}),
+            ("NAC", "Nurse Assistant Clinical (NAC)", "NMC", "N&MC", {"NAC"}),
+            ("NAP", "Nurse Assistant Preventive (NAP)", "NMC", "N&MC", {"NAP"}),
+            ("HIM", "Health Information Management (HIM)", "ALLIED", "AHPC", {"HIM"}),
+            ("DCE", "Disease Control & Epidemiology (DCE)", "ALLIED", "AHPC", {"DCE"}),
+            ("HP", "Health Promotion (HP)", "ALLIED", "AHPC", {"HP", "HEP"}),
+            ("NUT", "Community Health Nutrition (NUT)", "ALLIED", "AHPC", {"NUT"}),
+            ("MLS", "Medical Laboratory Sciences (MLS)", "ALLIED", "AHPC", {"MLS", "MLT"}),
+            ("CMH", "Community Mental Health (CMH)", "ALLIED", "AHPC", {"CMH"}),
+            ("PA", "Physician Assistantship (PA)", "ALLIED", "MDC", {"PA"}),
+        ]
+        ALIAS_TO_CANON = {}
+        for canon_code, _label, _trk, _cnc, aliases in PROG_META:
+            for al in aliases:
+                ALIAS_TO_CANON[al.upper()] = canon_code
+
+        def norm_prog(raw_val):
+            key = str(raw_val or "").strip().upper()
+            return ALIAS_TO_CANON.get(key, key or "RGN")
+
+        course_counts = {m[0]: 0 for m in PROG_META}
+        for row in Course.objects.filter(is_published=True).values("program").annotate(cnt=Count("id")):
+            c_code = norm_prog(row["program"])
+            if c_code in course_counts:
+                course_counts[c_code] += row["cnt"]
+
+        question_counts = {m[0]: 0 for m in PROG_META}
+        for row in (
+            Question.objects.filter(is_published=True, review_status="APPROVED")
+            .values("course__program")
+            .annotate(cnt=Count("id"))
+        ):
+            c_code = norm_prog(row["course__program"])
+            if c_code in question_counts:
+                question_counts[c_code] += row["cnt"]
+
+        user_counts = {m[0]: 0 for m in PROG_META}
+        pro_user_counts = {m[0]: 0 for m in PROG_META}
+        for u_obj in User.objects.only("program", "has_active_subscription", "is_staff"):
+            if getattr(u_obj, "is_staff", False):
+                continue
+            c_code = norm_prog(getattr(u_obj, "program", "RGN"))
+            if c_code in user_counts:
+                user_counts[c_code] += 1
+                if getattr(u_obj, "has_active_subscription", False):
+                    pro_user_counts[c_code] += 1
+
+        attempt_counts = {m[0]: 0 for m in PROG_META}
+        try:
+            for row in QuizAttempt.objects.values("course__program").annotate(cnt=Count("id")):
+                c_code = norm_prog(row["course__program"])
+                if c_code in attempt_counts:
+                    attempt_counts[c_code] += row["cnt"]
+        except Exception:
+            pass
+
+        program_breakdown = []
+        nmc_totals = {"courses": 0, "questions": 0, "users": 0, "active_pro": 0, "quiz_attempts": 0}
+        allied_totals = {"courses": 0, "questions": 0, "users": 0, "active_pro": 0, "quiz_attempts": 0}
+
+        for canon_code, label, trk, cnc, _aliases in PROG_META:
+            item = {
+                "code": canon_code,
+                "name": label,
+                "track": trk,
+                "council": cnc,
+                "courses": course_counts[canon_code],
+                "questions": question_counts[canon_code],
+                "users": user_counts[canon_code],
+                "active_pro": pro_user_counts[canon_code],
+                "quiz_attempts": attempt_counts[canon_code],
+            }
+            program_breakdown.append(item)
+            bucket = nmc_totals if trk == "NMC" else allied_totals
+            bucket["courses"] += item["courses"]
+            bucket["questions"] += item["questions"]
+            bucket["users"] += item["users"]
+            bucket["active_pro"] += item["active_pro"]
+            bucket["quiz_attempts"] += item["quiz_attempts"]
+
         recent_students = [
             {
                 "id": str(u.id),
                 "full_name": getattr(u, "full_name", "") or u.email.split("@")[0],
                 "email": u.email,
-                "program": getattr(u, "program", "RGN"),
+                "program": norm_prog(getattr(u, "program", "RGN")),
+                "track": "ALLIED" if norm_prog(getattr(u, "program", "RGN")) in {"HIM", "DCE", "HP", "NUT", "MLS", "CMH", "PA"} else "NMC",
                 "is_staff": bool(u.is_staff or u.is_superuser),
                 "has_active_subscription": bool(getattr(u, "has_active_subscription", False)),
                 "date_joined": u.date_joined.isoformat() if getattr(u, "date_joined", None) else "",
             }
-            for u in User.objects.order_by("-date_joined")[:30]
+            for u in User.objects.order_by("-date_joined")[:60]
         ]
 
         return Response(

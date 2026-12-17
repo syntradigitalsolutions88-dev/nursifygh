@@ -97,19 +97,43 @@ interface ToolkitLogRow {
     created_at: string
 }
 
+interface TrackMetrics {
+    courses: number
+    questions: number
+    users: number
+    active_pro: number
+    quiz_attempts: number
+}
+
+interface ProgramBreakdownRow {
+    code: string
+    name: string
+    track: "NMC" | "ALLIED"
+    council: string
+    courses: number
+    questions: number
+    users: number
+    active_pro: number
+    quiz_attempts: number
+}
+
 interface StudentRow {
     id: string
     full_name: string
     email: string
     program: string
+    track?: "NMC" | "ALLIED"
     is_staff: boolean
     has_active_subscription: boolean
     date_joined: string
 }
 
-type AdminTab = "switches" | "courses" | "flags" | "blitz" | "audio" | "students"
+type AdminTab = "switches" | "programs" | "courses" | "flags" | "blitz" | "audio" | "students"
+type TrackScope = "all" | "nmc" | "allied"
 
-const ALL_PROGS = ["RGN", "RM", "RPN", "CHN", "NAC", "NAP"]
+const NMC_PROGS = ["RGN", "RM", "RPN", "CHN", "NAC", "NAP"]
+const ALLIED_PROGS = ["HIM", "DCE", "HP", "NUT", "MLS", "CMH", "PA"]
+const ALL_PROGS = [...NMC_PROGS, ...ALLIED_PROGS]
 
 const DEFAULT_CFG: ControlConfig = {
     simulator_enabled: true,
@@ -334,9 +358,13 @@ export default function AdminControlCenterPage() {
     }
 
     const [activeTab, setActiveTab] = useState<AdminTab>("switches")
+    const [trackScope, setTrackScope] = useState<TrackScope>("all")
+    const [studentTrackFilter, setStudentTrackFilter] = useState<"all" | "NMC" | "ALLIED">("all")
     const [triageOpen, setTriageOpen] = useState(true)
     const [cfg, setCfg] = useState<ControlConfig>(DEFAULT_CFG)
     const [summary, setSummary] = useState<SummaryMetrics>(DEFAULT_SUMMARY)
+    const [trackBreakdown, setTrackBreakdown] = useState<{ nmc: TrackMetrics; allied: TrackMetrics } | null>(null)
+    const [programBreakdown, setProgramBreakdown] = useState<ProgramBreakdownRow[]>([])
     const [dbFlags, setDbFlags] = useState<DbFlagRow[]>([])
     const [localFlags, setLocalFlags] = useState<QuestionFlagItem[]>(() => loadQuestionFlags())
     const [blitzAttempts, setBlitzAttempts] = useState<BlitzRow[]>([])
@@ -409,6 +437,8 @@ export default function AdminControlCenterPage() {
     })
 
     const filteredControlStudents = students.filter((s) => {
+        const sTrack = s.track || (ALLIED_PROGS.includes((s.program || "").toUpperCase()) ? "ALLIED" : "NMC")
+        if (studentTrackFilter !== "all" && sTrack !== studentTrackFilter) return false
         if (studentTierFilter === "students" && s.is_staff) return false
         if (studentTierFilter === "staff" && !s.is_staff) return false
         if (studentTierFilter === "pro" && !s.has_active_subscription) return false
@@ -416,7 +446,8 @@ export default function AdminControlCenterPage() {
         if (!qControl) return true
         return (
             (s.full_name || "").toLowerCase().includes(qControl) ||
-            (s.email || "").toLowerCase().includes(qControl)
+            (s.email || "").toLowerCase().includes(qControl) ||
+            (s.program || "").toLowerCase().includes(qControl)
         )
     })
 
@@ -438,6 +469,8 @@ export default function AdminControlCenterPage() {
             const res = await api.get("/academics/admin-command-center/")
             if (res.data?.config) setCfg({ ...DEFAULT_CFG, ...res.data.config })
             if (res.data?.summary) setSummary({ ...DEFAULT_SUMMARY, ...res.data.summary })
+            if (res.data?.track_breakdown) setTrackBreakdown(res.data.track_breakdown)
+            if (Array.isArray(res.data?.program_breakdown)) setProgramBreakdown(res.data.program_breakdown)
             if (Array.isArray(res.data?.flags)) setDbFlags(res.data.flags)
             if (Array.isArray(res.data?.blitz_attempts)) setBlitzAttempts(res.data.blitz_attempts)
             if (Array.isArray(res.data?.college_board)) setCollegeBoard(res.data.college_board)
@@ -710,6 +743,163 @@ export default function AdminControlCenterPage() {
                         </div>
                     </div>
 
+                    {/* Unified + Split Track Dashboard Switcher (Nursing & Midwifery vs. Allied Health & PA) */}
+                    <div className="rounded-2xl border border-white/15 bg-black/30 p-3.5 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
+                                    Dual-Track Oversight Console
+                                </div>
+                                <p className="text-xs text-slate-300">
+                                    Switch between Combined Platform, Nursing &amp; Midwifery (N&amp;MC), and Allied Health &amp; PA (AHPC / MDC).
+                                </p>
+                            </div>
+                            <div className="inline-flex flex-wrap rounded-xl border border-white/15 bg-slate-950/70 p-1 gap-1">
+                                {(
+                                    [
+                                        ["all", "🌐 All Tracks (Unified)"],
+                                        ["nmc", "🩺 Nursing & Midwifery"],
+                                        ["allied", "🔬 Allied Health & PA"],
+                                    ] as const
+                                ).map(([scopeKey, scopeLabel]) => (
+                                    <button
+                                        key={scopeKey}
+                                        type="button"
+                                        onClick={() => {
+                                            setTrackScope(scopeKey)
+                                            setStudentTrackFilter(scopeKey === "all" ? "all" : scopeKey === "nmc" ? "NMC" : "ALLIED")
+                                        }}
+                                        className={`rounded-lg px-3 py-1.5 text-xs font-extrabold transition ${
+                                            trackScope === scopeKey
+                                                ? "bg-emerald-500 text-slate-950 shadow-xs"
+                                                : "text-slate-200 hover:bg-white/10"
+                                        }`}
+                                    >
+                                        {scopeLabel}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                            {(trackScope === "all" || trackScope === "nmc") && (
+                                <div className="rounded-xl border border-emerald-400/30 bg-emerald-950/35 p-3.5 space-y-2.5">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <div>
+                                            <span className="rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] font-extrabold text-emerald-200">
+                                                N&amp;MC GHANA · 6 PROGRAMMES
+                                            </span>
+                                            <h3 className="text-sm font-black text-white mt-1">
+                                                Nursing &amp; Midwifery Dashboard
+                                            </h3>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setTrackScope("nmc")
+                                                setStudentTrackFilter("NMC")
+                                                setActiveTab("programs")
+                                            }}
+                                            className="rounded-lg border border-emerald-300/40 bg-emerald-400/20 hover:bg-emerald-400/30 px-2.5 py-1 text-[11px] font-extrabold text-emerald-100"
+                                        >
+                                            Inspect N&amp;MC →
+                                        </button>
+                                    </div>
+                                    <div className="grid grid-cols-4 gap-2 text-center">
+                                        <div className="rounded-lg bg-black/30 p-2">
+                                            <div className="text-[10px] text-slate-300">Courses</div>
+                                            <div className="text-sm font-black text-white">
+                                                {trackBreakdown ? trackBreakdown.nmc.courses.toLocaleString() : "…"}
+                                            </div>
+                                        </div>
+                                        <div className="rounded-lg bg-black/30 p-2">
+                                            <div className="text-[10px] text-emerald-300">Live MCQs</div>
+                                            <div className="text-sm font-black text-emerald-300">
+                                                {trackBreakdown ? trackBreakdown.nmc.questions.toLocaleString() : "…"}
+                                            </div>
+                                        </div>
+                                        <div className="rounded-lg bg-black/30 p-2">
+                                            <div className="text-[10px] text-slate-300">Students</div>
+                                            <div className="text-sm font-black text-white">
+                                                {trackBreakdown ? trackBreakdown.nmc.users.toLocaleString() : "…"}
+                                            </div>
+                                        </div>
+                                        <div className="rounded-lg bg-black/30 p-2">
+                                            <div className="text-[10px] text-slate-300">Attempts</div>
+                                            <div className="text-sm font-black text-sky-200">
+                                                {trackBreakdown ? trackBreakdown.nmc.quiz_attempts.toLocaleString() : "…"}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-wrap gap-1.5 pt-0.5 text-[11px] font-bold">
+                                        <Link to="/dashboard" className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">Student Home ↗</Link>
+                                        <Link to="/theory-practical" className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">OSCE &amp; Theory ↗</Link>
+                                        <Link to="/careplans" className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">Care Plans ↗</Link>
+                                        <Link to="/pharmacology" className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">Partograph/Dose ↗</Link>
+                                    </div>
+                                </div>
+                            )}
+
+                            {(trackScope === "all" || trackScope === "allied") && (
+                                <div className="rounded-xl border border-sky-400/35 bg-sky-950/35 p-3.5 space-y-2.5">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <div>
+                                            <span className="rounded-full bg-sky-400/20 px-2 py-0.5 text-[10px] font-extrabold text-sky-200">
+                                                AHPC &amp; MDC (ACT 857) · 7 PROGRAMMES
+                                            </span>
+                                            <h3 className="text-sm font-black text-white mt-1">
+                                                Allied Health &amp; PA Dashboard
+                                            </h3>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setTrackScope("allied")
+                                                setStudentTrackFilter("ALLIED")
+                                                setActiveTab("programs")
+                                            }}
+                                            className="rounded-lg border border-sky-300/40 bg-sky-400/20 hover:bg-sky-400/30 px-2.5 py-1 text-[11px] font-extrabold text-sky-100"
+                                        >
+                                            Inspect Allied →
+                                        </button>
+                                    </div>
+                                    <div className="grid grid-cols-4 gap-2 text-center">
+                                        <div className="rounded-lg bg-black/30 p-2">
+                                            <div className="text-[10px] text-slate-300">Courses</div>
+                                            <div className="text-sm font-black text-white">
+                                                {trackBreakdown ? trackBreakdown.allied.courses.toLocaleString() : "…"}
+                                            </div>
+                                        </div>
+                                        <div className="rounded-lg bg-black/30 p-2">
+                                            <div className="text-[10px] text-sky-300">Live MCQs</div>
+                                            <div className="text-sm font-black text-sky-300">
+                                                {trackBreakdown ? trackBreakdown.allied.questions.toLocaleString() : "…"}
+                                            </div>
+                                        </div>
+                                        <div className="rounded-lg bg-black/30 p-2">
+                                            <div className="text-[10px] text-slate-300">Students</div>
+                                            <div className="text-sm font-black text-white">
+                                                {trackBreakdown ? trackBreakdown.allied.users.toLocaleString() : "…"}
+                                            </div>
+                                        </div>
+                                        <div className="rounded-lg bg-black/30 p-2">
+                                            <div className="text-[10px] text-slate-300">Attempts</div>
+                                            <div className="text-sm font-black text-amber-200">
+                                                {trackBreakdown ? trackBreakdown.allied.quiz_attempts.toLocaleString() : "…"}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-wrap gap-1.5 pt-0.5 text-[11px] font-bold">
+                                        <Link to="/allied-lab" className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">Allied Health Lab ↗</Link>
+                                        <Link to="/courses" className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">Allied Courses ↗</Link>
+                                        <Link to="/ai-tutor" className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">AI Tutor &amp; Viva ↗</Link>
+                                        <Link to="/study-pack" className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">Study Pack ↗</Link>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+
                     {/* Single Compact 4-Button Workspace Bar */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         <Link
@@ -903,9 +1093,10 @@ export default function AdminControlCenterPage() {
                 )}
 
                 {/* Clean Tabbed Oversight Navigation */}
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
                     {[
                         { id: "switches" as AdminTab, label: "🎛️ Feature Switches" },
+                        { id: "programs" as AdminTab, label: `📊 Programmes (${programBreakdown.length || 13})` },
                         { id: "courses", label: `Course Requests (${pendingCourseRequests.length})` },
         { id: "flags" as AdminTab, label: `🚩 Flags (${summary.open_flags})` },
                         { id: "blitz" as AdminTab, label: `🏆 Blitz (${summary.blitz_attempts})` },
@@ -924,6 +1115,101 @@ export default function AdminControlCenterPage() {
                         </button>
                     ))}
                 </div>
+
+                {/* TAB 1B: 13-Programme Live Question Bank & Track Audit */}
+                {activeTab === "programs" && (
+                    <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h2 className="text-lg font-black text-slate-900">
+                                    Live Question Bank &amp; Curriculum Audit (All 13 Programmes)
+                                </h2>
+                                <p className="text-sm text-slate-600">
+                                    Exact PostgreSQL counts across Nursing &amp; Midwifery (N&amp;MC) and Allied Health &amp; PA (AHPC / MDC).
+                                </p>
+                            </div>
+                            <div className="flex flex-wrap gap-1.5">
+                                {(
+                                    [
+                                        ["all", "All (13)"],
+                                        ["nmc", "N&MC (6)"],
+                                        ["allied", "Allied Health & PA (7)"],
+                                    ] as const
+                                ).map(([k, lbl]) => (
+                                    <button
+                                        key={k}
+                                        type="button"
+                                        onClick={() => setTrackScope(k)}
+                                        className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                                            trackScope === k
+                                                ? "bg-slate-900 text-white"
+                                                : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                                        }`}
+                                    >
+                                        {lbl}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="overflow-x-auto">
+                            <table className="min-w-full divide-y divide-slate-200 text-sm">
+                                <thead className="bg-slate-50 text-left text-xs font-bold uppercase text-slate-600">
+                                    <tr>
+                                        <th className="px-3 py-2.5">Code</th>
+                                        <th className="px-3 py-2.5">Programme</th>
+                                        <th className="px-3 py-2.5">Track / Council</th>
+                                        <th className="px-3 py-2.5 text-right">Courses</th>
+                                        <th className="px-3 py-2.5 text-right">Live MCQs</th>
+                                        <th className="px-3 py-2.5 text-right">Students</th>
+                                        <th className="px-3 py-2.5 text-right">Active Pro</th>
+                                        <th className="px-3 py-2.5 text-right">Attempts</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-100">
+                                    {programBreakdown
+                                        .filter((row) => {
+                                            if (trackScope === "nmc") return row.track === "NMC"
+                                            if (trackScope === "allied") return row.track === "ALLIED"
+                                            return true
+                                        })
+                                        .map((row) => (
+                                            <tr key={row.code} className="hover:bg-slate-50">
+                                                <td className="px-3 py-2.5 font-black text-slate-900">{row.code}</td>
+                                                <td className="px-3 py-2.5 font-semibold text-slate-800">{row.name}</td>
+                                                <td className="px-3 py-2.5">
+                                                    <span
+                                                        className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                                                            row.track === "NMC"
+                                                                ? "bg-emerald-100 text-emerald-900"
+                                                                : "bg-sky-100 text-sky-900"
+                                                        }`}
+                                                    >
+                                                        {row.council}
+                                                    </span>
+                                                </td>
+                                                <td className="px-3 py-2.5 text-right font-semibold text-slate-700">
+                                                    {row.courses.toLocaleString()}
+                                                </td>
+                                                <td className="px-3 py-2.5 text-right font-black text-emerald-700">
+                                                    {row.questions.toLocaleString()}
+                                                </td>
+                                                <td className="px-3 py-2.5 text-right font-semibold text-slate-700">
+                                                    {row.users.toLocaleString()}
+                                                </td>
+                                                <td className="px-3 py-2.5 text-right font-semibold text-slate-700">
+                                                    {row.active_pro.toLocaleString()}
+                                                </td>
+                                                <td className="px-3 py-2.5 text-right font-semibold text-slate-700">
+                                                    {row.quiz_attempts.toLocaleString()}
+                                                </td>
+                                            </tr>
+                                        ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                )}
 
                 {/* TAB 1: Feature Switches & Timers */}
                 {activeTab === "switches" && (
@@ -1408,6 +1694,26 @@ export default function AdminControlCenterPage() {
                                 <div className="flex flex-wrap items-center gap-1.5">
                                     {(
                                         [
+                                            ["all", "All Tracks"],
+                                            ["NMC", "N&MC"],
+                                            ["ALLIED", "Allied Health"],
+                                        ] as const
+                                    ).map(([tKey, tLabel]) => (
+                                        <button
+                                            key={tKey}
+                                            type="button"
+                                            onClick={() => setStudentTrackFilter(tKey)}
+                                            className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                                                studentTrackFilter === tKey
+                                                    ? "bg-brand-700 text-white"
+                                                    : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                                            }`}
+                                        >
+                                            {tLabel}
+                                        </button>
+                                    ))}
+                                    {(
+                                        [
                                             ["all", "All"],
                                             ["students", "Students"],
                                             ["staff", "Staff"],
@@ -1469,6 +1775,7 @@ export default function AdminControlCenterPage() {
                                     <thead className="bg-slate-50 text-left text-xs font-bold uppercase text-slate-600">
                                         <tr>
                                             <th className="px-3 py-2.5">Name</th>
+                                            <th className="px-3 py-2.5">Programme</th>
                                             <th className="px-3 py-2.5">Email</th>
                                             <th className="px-3 py-2.5">Role</th>
                                             <th className="px-3 py-2.5">Subscription</th>
@@ -1497,6 +1804,11 @@ export default function AdminControlCenterPage() {
                                             filteredControlStudents.map((s) => (
                                                 <tr key={s.id} className="hover:bg-slate-50/70">
                                                     <td className="px-3 py-2.5 font-semibold text-slate-900">{s.full_name}</td>
+                                                    <td className="px-3 py-2.5">
+                                                        <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${ALLIED_PROGS.includes((s.program || "").toUpperCase()) ? "bg-sky-100 text-sky-900" : "bg-emerald-100 text-emerald-900"}`}>
+                                                            {s.program || "RGN"}
+                                                        </span>
+                                                    </td>
                                                     <td className="px-3 py-2.5 text-slate-600">{s.email}</td>
                                                     <td className="px-3 py-2.5">
                                                         <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${s.is_staff ? "bg-purple-100 text-purple-900" : "bg-slate-100 text-slate-700"}`}>
