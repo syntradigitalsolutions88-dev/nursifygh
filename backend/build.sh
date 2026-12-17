@@ -11,3 +11,4 @@ python manage.py seed_him_wave1b
 python manage.py seed_allied_curriculum
 python manage.py seed_ghana_master_curriculum
 python manage.py import_allied_batches
+python manage.py import_200_expansion
