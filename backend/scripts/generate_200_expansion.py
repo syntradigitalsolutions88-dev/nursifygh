@@ -1,6 +1,6 @@
 """
-Resumable, zero-DB-timeout Groq MCQ generator to bring every course across all 13
-NursifyGH programmes up to >= 200 approved questions.
+Resumable, zero-DB-timeout multi-provider MCQ generator (Groq keys + Gemini + OpenRouter)
+to bring every course across all 13 NursifyGH programmes up to >= 200 approved questions.
 """
 
 from __future__ import annotations
@@ -39,17 +39,6 @@ django.setup()
 from django.db import connection
 from academics.models import Course, Question
 
-GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
-if not GROQ_API_KEY:
-    raise SystemExit("ERROR: GROQ_API_KEY not found in backend/.env")
-
-GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-TEXT_MODELS = [
-    "openai/gpt-oss-20b",
-    "openai/gpt-oss-120b",
-]
-_MODEL_IDX = 0
-
 PACK_DIR = BASE_DIR / "question_imports" / "mega_200_expansion"
 PACK_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -67,13 +56,64 @@ NMC_PROGS = ["RGN", "RM", "RPN", "CHN", "NAC", "NAP"]
 ALL_PROGS = ALLIED_PROGS + NMC_PROGS
 
 
+def build_endpoints() -> list[dict]:
+    """Collect all configured Groq, Gemini, and OpenRouter endpoints from backend/.env."""
+    endpoints = []
+
+    # 1. Google Gemini keys (generous free daily quota via OpenAI-compatible or native endpoint)
+    for kname in ["GEMINI_API_KEY", "GEMINI_API_KEY_2", "GOOGLE_API_KEY"]:
+        val = os.environ.get(kname, "").strip()
+        if val:
+            endpoints.append({
+                "name": f"{kname}:gemini-2.5-flash",
+                "type": "gemini",
+                "key": val,
+                "model": "gemini-2.5-flash",
+                "cooldown_until": 0.0,
+            })
+
+    # 2. OpenRouter keys
+    for kname in ["OPENROUTER_API_KEY", "OPENROUTER_API_KEY_2"]:
+        val = os.environ.get(kname, "").strip()
+        if val:
+            endpoints.append({
+                "name": f"{kname}:llama-3.3-70b",
+                "type": "openai",
+                "url": "https://openrouter.ai/api/v1/chat/completions",
+                "key": val,
+                "model": "meta-llama/llama-3.3-70b-instruct:free",
+                "cooldown_until": 0.0,
+            })
+
+    # 3. Groq keys (primary + GROQ_API_KEY_2..5)
+    for kname in ["GROQ_API_KEY", "GROQ_API_KEY_2", "GROQ_API_KEY_3", "GROQ_API_KEY_4", "GROQ_API_KEY_5"]:
+        val = os.environ.get(kname, "").strip()
+        if val:
+            for mod in ["openai/gpt-oss-20b", "openai/gpt-oss-120b"]:
+                endpoints.append({
+                    "name": f"{kname}:{mod}",
+                    "type": "groq",
+                    "url": "https://api.groq.com/openai/v1/chat/completions",
+                    "key": val,
+                    "model": mod,
+                    "cooldown_until": 0.0,
+                })
+
+    if not endpoints:
+        raise SystemExit("ERROR: No API keys found in backend/.env (add GROQ_API_KEY_2 or GEMINI_API_KEY)")
+    return endpoints
+
+
+ENDPOINTS = build_endpoints()
+_EP_IDX = 0
+
+
 def norm_prog(raw: str) -> str:
     up = str(raw or "").strip().upper()
     return ALIAS.get(up, up)
 
 
 def snapshot_catalog_and_close_db() -> dict[str, list[dict]]:
-    """Fetch all published courses and existing stems once, then close DB connection."""
     courses = list(Course.objects.filter(is_published=True).order_by("level", "semester", "code"))
     stems_by_course_id: dict[int, set[str]] = {}
     for cid, txt in Question.objects.values_list("course_id", "text"):
@@ -93,8 +133,6 @@ def snapshot_catalog_and_close_db() -> dict[str, list[dict]]:
                 "description": (c.description or c.title)[:350],
                 "db_stems": stems_by_course_id.get(c.id, set()),
             })
-
-    # Close PostgreSQL connection immediately so long runs never hit idle socket timeouts
     connection.close()
     return by_prog
 
@@ -129,12 +167,10 @@ def append_to_pack(prog: str, records: list[dict]) -> None:
 
 
 def extract_mcq_objects(raw_text: str) -> list[dict]:
-    """Parse JSON cleanly and salvage complete MCQ objects even if output truncates."""
     txt = re.sub(r"<think>[\s\S]*?</think>", "", raw_text).strip()
     if txt.startswith("```"):
         txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt).strip()
 
-    # Fast path: valid full JSON
     try:
         m_obj = re.search(r"\{[\s\S]*\}", txt)
         parsed = json.loads(m_obj.group(0) if m_obj else txt)
@@ -145,7 +181,6 @@ def extract_mcq_objects(raw_text: str) -> list[dict]:
     except Exception:
         pass
 
-    # Salvage path: scan for complete {...} MCQ dictionaries containing "choices"
     decoder = json.JSONDecoder()
     salvaged = []
     idx = 0
@@ -166,8 +201,8 @@ def extract_mcq_objects(raw_text: str) -> list[dict]:
     return salvaged
 
 
-def call_groq_batch(course_info: dict, prog_code: str, count: int, avoid_samples: list[str]) -> list[dict]:
-    global _MODEL_IDX
+def call_llm_batch(course_info: dict, prog_code: str, count: int, avoid_samples: list[str]) -> list[dict]:
+    global _EP_IDX
     avoid_block = ""
     if avoid_samples:
         trimmed = [s[:95].replace('"', "'") for s in avoid_samples[-10:]]
@@ -187,38 +222,65 @@ def call_groq_batch(course_info: dict, prog_code: str, count: int, avoid_samples
         f"Topics: {course_info['description']}.{avoid_block}"
     )
 
-    for attempt in range(1, 6):
-        chosen_model = TEXT_MODELS[_MODEL_IDX % len(TEXT_MODELS)]
-        _MODEL_IDX += 1
+    for attempt in range(1, len(ENDPOINTS) * 2 + 2):
+        now = time.time()
+        ready = [ep for ep in ENDPOINTS if ep["cooldown_until"] <= now]
+        if not ready:
+            soonest = min(ep["cooldown_until"] for ep in ENDPOINTS)
+            wait_s = max(5.0, min(60.0, soonest - now))
+            if wait_s >= 55.0:
+                print("    All configured API keys hit daily/minute quota. Add GEMINI_API_KEY or GROQ_API_KEY_2 to backend/.env or re-run later.")
+                raise SystemExit(2)
+            print(f"    All endpoints cooling down; sleeping {int(wait_s)}s...")
+            time.sleep(wait_s)
+            ready = ENDPOINTS
 
-        payload = {
-            "model": chosen_model,
-            "temperature": 0.7,
-            "max_tokens": 2400,
-            "reasoning_effort": "low",
-            "messages": [
-                {"role": "system", "content": system_msg},
-                {"role": "user", "content": user_msg},
-            ],
-        }
-
-        req = urllib.request.Request(
-            GROQ_URL,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={
-                "Authorization": f"Bearer {GROQ_API_KEY}",
-                "Content-Type": "application/json",
-                "User-Agent": "NursifyGH-ExpansionBuilder/2.0",
-            },
-            method="POST",
-        )
+        ep = ready[_EP_IDX % len(ready)]
+        _EP_IDX += 1
 
         try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
-            content = body["choices"][0]["message"]["content"] or ""
-            raw_list = extract_mcq_objects(content)
+            if ep["type"] == "gemini":
+                url = f"[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/){ep['model']}:generateContent?key={ep['key']}"
+                payload = {
+                    "contents": [{"parts": [{"text": system_msg + "\n\n" + user_msg}]}],
+                    "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"},
+                }
+                req = urllib.request.Request(
+                    url,
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                content = body["candidates"][0]["content"]["parts"][0]["text"]
+            else:
+                payload = {
+                    "model": ep["model"],
+                    "temperature": 0.7,
+                    "max_tokens": 2400,
+                    "messages": [
+                        {"role": "system", "content": system_msg},
+                        {"role": "user", "content": user_msg},
+                    ],
+                }
+                if ep["type"] == "groq":
+                    payload["reasoning_effort"] = "low"
+                req = urllib.request.Request(
+                    ep["url"],
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={
+                        "Authorization": f"Bearer {ep['key']}",
+                        "Content-Type": "application/json",
+                        "User-Agent": "NursifyGH-ExpansionBuilder/3.0",
+                    },
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                content = body["choices"][0]["message"]["content"] or ""
 
+            raw_list = extract_mcq_objects(content)
             valid = []
             for item in raw_list:
                 if not isinstance(item, dict):
@@ -249,20 +311,21 @@ def call_groq_batch(course_info: dict, prog_code: str, count: int, avoid_samples
                     })
             if valid:
                 return valid
-            print(f"    0 valid parsed from {chosen_model} (attempt {attempt}); retrying...")
-            time.sleep(2.5)
+            ep["cooldown_until"] = time.time() + 5
         except urllib.error.HTTPError as e:
-            err_body = e.read().decode("utf-8", errors="ignore")[:140]
-            wait = 15 if e.code == 429 else 4 * attempt
-            print(f"    HTTP {e.code} on {chosen_model} ({err_body}); sleeping {wait}s...")
-            time.sleep(wait)
+            err_body = e.read().decode("utf-8", errors="ignore")
+            ep["429_streak"] = ep.get("429_streak", 0) + (1 if e.code == 429 else 0)
+            is_tpd = ("tokens per day" in err_body.lower() or "tpd" in err_body.lower() or ep["429_streak"] >= 2)
+            cd = 3600 if is_tpd else (25 if e.code == 429 else 15)
+            ep["cooldown_until"] = time.time() + cd
+            print(f"    [{ep['name']}] HTTP {e.code} ({'quota exhausted -> parked 1h' if is_tpd else f'cooldown {cd}s'})")
         except Exception as e:
-            print(f"    Error ({e}) on attempt {attempt}; sleeping 3s...")
-            time.sleep(3)
+            ep["cooldown_until"] = time.time() + 10
+            print(f"    [{ep['name']}] Error ({e}); cooldown 10s")
     return []
 
 
-def run_for_program(prog: str, prog_courses: list[dict], target_per_course: int = 200, batch_size: int = 8) -> None:
+def run_for_program(prog: str, prog_courses: list[dict], target_per_course: int = 200, batch_size: int = 10) -> None:
     pack_data = load_existing_pack(prog)
     print(f"\n==================== {prog} ({len(prog_courses)} courses | target >= {target_per_course}) ====================")
 
@@ -284,7 +347,7 @@ def run_for_program(prog: str, prog_courses: list[dict], target_per_course: int 
             need = min(batch_size, target_per_course - len(seen_stems))
             ask = min(batch_size + 2, need + 2)
             sample_stems = [x["text"] for x in pack_items[-10:]]
-            new_batch = call_groq_batch(c_info, prog, ask, sample_stems)
+            new_batch = call_llm_batch(c_info, prog, ask, sample_stems)
 
             accepted = []
             for rec in new_batch:
@@ -304,7 +367,7 @@ def run_for_program(prog: str, prog_courses: list[dict], target_per_course: int 
                 stagnant_rounds += 1
                 print(f"    0 unique returned (stagnant {stagnant_rounds}/5)")
 
-            time.sleep(3.5)
+            time.sleep(2.5)
 
 
 def main():
@@ -327,6 +390,7 @@ def main():
     else:
         targets = ALLIED_PROGS
 
+    print(f"Loaded {len(ENDPOINTS)} active LLM endpoint(s): {[e['name'] for e in ENDPOINTS]}")
     print("Snapshotting catalog from DB and closing DB connection...")
     catalog = snapshot_catalog_and_close_db()
 
