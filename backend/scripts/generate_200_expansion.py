@@ -1,10 +1,6 @@
 """
-Resumable Groq-powered MCQ generator to bring every course across all 13
+Resumable, zero-DB-timeout Groq MCQ generator to bring every course across all 13
 NursifyGH programmes up to >= 200 approved questions.
-
-Usage:
-  backend/venv/Scripts/python.exe backend/scripts/generate_200_expansion.py --programs HIM PA
-  backend/venv/Scripts/python.exe backend/scripts/generate_200_expansion.py --all
 """
 
 from __future__ import annotations
@@ -24,7 +20,6 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
-# Load backend/.env
 env_path = BASE_DIR / ".env"
 if env_path.exists():
     for raw in env_path.read_text(encoding="utf-8").splitlines():
@@ -34,18 +29,14 @@ if env_path.exists():
         k, v = line.split("=", 1)
         os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "nursify_backend.settings")
-
-# Auto-detect settings module from manage.py if needed
 manage_txt = (BASE_DIR / "manage.py").read_text(encoding="utf-8")
 m_set = re.search(r'DJANGO_SETTINGS_MODULE["\'],\s*["\']([^"\']+)["\']', manage_txt)
-if m_set:
-    os.environ["DJANGO_SETTINGS_MODULE"] = m_set.group(1)
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", m_set.group(1) if m_set else "nursify_backend.settings")
 
 import django
 django.setup()
 
-from django.db.models import Count, Q
+from django.db import connection
 from academics.models import Course, Question
 
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
@@ -53,7 +44,12 @@ if not GROQ_API_KEY:
     raise SystemExit("ERROR: GROQ_API_KEY not found in backend/.env")
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-MODEL = "llama-3.3-70b-versatile"
+TEXT_MODELS = [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b",
+]
+_MODEL_IDX = 0
+
 PACK_DIR = BASE_DIR / "question_imports" / "mega_200_expansion"
 PACK_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -74,6 +70,33 @@ ALL_PROGS = ALLIED_PROGS + NMC_PROGS
 def norm_prog(raw: str) -> str:
     up = str(raw or "").strip().upper()
     return ALIAS.get(up, up)
+
+
+def snapshot_catalog_and_close_db() -> dict[str, list[dict]]:
+    """Fetch all published courses and existing stems once, then close DB connection."""
+    courses = list(Course.objects.filter(is_published=True).order_by("level", "semester", "code"))
+    stems_by_course_id: dict[int, set[str]] = {}
+    for cid, txt in Question.objects.values_list("course_id", "text"):
+        if txt:
+            stems_by_course_id.setdefault(cid, set()).add(txt.strip().lower())
+
+    by_prog: dict[str, list[dict]] = {p: [] for p in ALL_PROGS}
+    for c in courses:
+        p = norm_prog(c.program)
+        if p in by_prog:
+            by_prog[p].append({
+                "id": c.id,
+                "code": c.code.strip().upper(),
+                "title": c.title.strip(),
+                "level": c.level,
+                "semester": c.semester,
+                "description": (c.description or c.title)[:350],
+                "db_stems": stems_by_course_id.get(c.id, set()),
+            })
+
+    # Close PostgreSQL connection immediately so long runs never hit idle socket timeouts
+    connection.close()
+    return by_prog
 
 
 def load_existing_pack(prog: str) -> dict[str, list[dict]]:
@@ -105,63 +128,96 @@ def append_to_pack(prog: str, records: list[dict]) -> None:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
-def call_groq_batch(course: Course, prog_code: str, count: int, avoid_samples: list[str]) -> list[dict]:
+def extract_mcq_objects(raw_text: str) -> list[dict]:
+    """Parse JSON cleanly and salvage complete MCQ objects even if output truncates."""
+    txt = re.sub(r"<think>[\s\S]*?</think>", "", raw_text).strip()
+    if txt.startswith("```"):
+        txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt).strip()
+
+    # Fast path: valid full JSON
+    try:
+        m_obj = re.search(r"\{[\s\S]*\}", txt)
+        parsed = json.loads(m_obj.group(0) if m_obj else txt)
+        if isinstance(parsed, dict) and isinstance(parsed.get("questions"), list):
+            return parsed["questions"]
+        if isinstance(parsed, list):
+            return parsed
+    except Exception:
+        pass
+
+    # Salvage path: scan for complete {...} MCQ dictionaries containing "choices"
+    decoder = json.JSONDecoder()
+    salvaged = []
+    idx = 0
+    n = len(txt)
+    while idx < n:
+        brace = txt.find("{", idx)
+        if brace == -1:
+            break
+        try:
+            obj, end_idx = decoder.raw_decode(txt, brace)
+            if isinstance(obj, dict) and "text" in obj and "choices" in obj:
+                salvaged.append(obj)
+                idx = end_idx
+                continue
+        except Exception:
+            pass
+        idx = brace + 1
+    return salvaged
+
+
+def call_groq_batch(course_info: dict, prog_code: str, count: int, avoid_samples: list[str]) -> list[dict]:
+    global _MODEL_IDX
     avoid_block = ""
     if avoid_samples:
-        trimmed = [s[:110] for s in avoid_samples[-15:]]
-        avoid_block = "\nAvoid repeating or paraphrasing these existing stems:\n- " + "\n- ".join(trimmed)
+        trimmed = [s[:95].replace('"', "'") for s in avoid_samples[-10:]]
+        avoid_block = "\nDo NOT repeat these stems:\n- " + "\n- ".join(trimmed)
 
     system_msg = (
-        "You are a senior Ghanaian health professions licensing & university examiner "
-        "(N&MC Ghana, AHPC Act 857, MDC Ghana, Ghana STG). "
-        "Output ONLY valid JSON with key 'questions' containing an array of MCQ objects. "
-        "Each object must have: "
-        "'text' (realistic Ghanaian hospital/CHPS/lab/community clinical or applied scenario stem), "
-        "'rationale' (concise 1-2 sentence clinical/regulatory explanation citing Ghana STG/Act 857/IDSR/N&MC where relevant), "
-        "and 'choices' (array of 4 objects, each with 'text' and boolean 'is_correct', with EXACTLY ONE true)."
+        "You are a Ghanaian health licensing examiner (N&MC Ghana, AHPC Act 857, MDC, Ghana STG). "
+        "Return ONLY valid JSON: {\"questions\": [{\"text\": \"...\", \"rationale\": \"...\", "
+        "\"choices\": [{\"text\": \"...\", \"is_correct\": true}, {\"text\": \"...\", \"is_correct\": false}, "
+        "{\"text\": \"...\", \"is_correct\": false}, {\"text\": \"...\", \"is_correct\": false}]}]}. "
+        "Keep stems, choices, and 1-sentence rationales concise, clinically accurate for Ghana, and avoid double quotes inside text values."
     )
 
     user_msg = (
-        f"Generate {count} distinct, high-yield, exam-grade 4-option MCQs for:\n"
-        f"- Programme: {prog_code}\n"
-        f"- Level: {course.level} | Semester: {course.semester}\n"
-        f"- Course Code: {course.code}\n"
-        f"- Course Title: {course.title}\n"
-        f"- Syllabus Context: {(course.description or course.title)[:450]}\n"
-        f"Vary the correct option index across 0, 1, 2, and 3 evenly.{avoid_block}"
-    )
-
-    payload = {
-        "model": MODEL,
-        "temperature": 0.72,
-        "max_tokens": 6500,
-        "response_format": {"type": "json_object"},
-        "messages": [
-            {"role": "system", "content": system_msg},
-            {"role": "user", "content": user_msg},
-        ],
-    }
-
-    req = urllib.request.Request(
-        GROQ_URL,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {GROQ_API_KEY}",
-            "Content-Type": "application/json",
-            "User-Agent": "NursifyGH-ExpansionBuilder/1.0",
-        },
-        method="POST",
+        f"Write {count} distinct 4-option MCQs for {prog_code} Level {course_info['level']} {course_info['semester']} "
+        f"({course_info['code']}: {course_info['title']}). "
+        f"Topics: {course_info['description']}.{avoid_block}"
     )
 
     for attempt in range(1, 6):
+        chosen_model = TEXT_MODELS[_MODEL_IDX % len(TEXT_MODELS)]
+        _MODEL_IDX += 1
+
+        payload = {
+            "model": chosen_model,
+            "temperature": 0.7,
+            "max_tokens": 2400,
+            "reasoning_effort": "low",
+            "messages": [
+                {"role": "system", "content": system_msg},
+                {"role": "user", "content": user_msg},
+            ],
+        }
+
+        req = urllib.request.Request(
+            GROQ_URL,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {GROQ_API_KEY}",
+                "Content-Type": "application/json",
+                "User-Agent": "NursifyGH-ExpansionBuilder/2.0",
+            },
+            method="POST",
+        )
+
         try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            with urllib.request.urlopen(req, timeout=60) as resp:
                 body = json.loads(resp.read().decode("utf-8"))
-            content = body["choices"][0]["message"]["content"]
-            parsed = json.loads(content)
-            raw_list = parsed.get("questions") if isinstance(parsed, dict) else parsed
-            if not isinstance(raw_list, list):
-                return []
+            content = body["choices"][0]["message"]["content"] or ""
+            raw_list = extract_mcq_objects(content)
 
             valid = []
             for item in raw_list:
@@ -186,40 +242,34 @@ def call_groq_batch(course: Course, prog_code: str, count: int, avoid_samples: l
                 if len(clean_choices) == 4 and true_cnt == 1:
                     random.shuffle(clean_choices)
                     valid.append({
-                        "course_code": course.code.strip().upper(),
+                        "course_code": course_info["code"],
                         "text": qt,
                         "rationale": rat,
                         "choices": clean_choices,
                     })
-            return valid
+            if valid:
+                return valid
+            print(f"    0 valid parsed from {chosen_model} (attempt {attempt}); retrying...")
+            time.sleep(2.5)
         except urllib.error.HTTPError as e:
-            wait = 12 * attempt if e.code == 429 else 4 * attempt
-            print(f"    HTTP {e.code} on attempt {attempt}; sleeping {wait}s...")
+            err_body = e.read().decode("utf-8", errors="ignore")[:140]
+            wait = 15 if e.code == 429 else 4 * attempt
+            print(f"    HTTP {e.code} on {chosen_model} ({err_body}); sleeping {wait}s...")
             time.sleep(wait)
         except Exception as e:
-            print(f"    Error ({e}) on attempt {attempt}; sleeping {3 * attempt}s...")
-            time.sleep(3 * attempt)
+            print(f"    Error ({e}) on attempt {attempt}; sleeping 3s...")
+            time.sleep(3)
     return []
 
 
-def run_for_program(prog: str, target_per_course: int = 200, batch_size: int = 20) -> None:
-    courses = (
-        Course.objects.filter(is_published=True)
-        .annotate(db_q=Count("questions", filter=Q(questions__is_published=True, questions__review_status="APPROVED")))
-        .order_by("level", "semester", "code")
-    )
-    prog_courses = [c for c in courses if norm_prog(c.program) == prog]
+def run_for_program(prog: str, prog_courses: list[dict], target_per_course: int = 200, batch_size: int = 8) -> None:
     pack_data = load_existing_pack(prog)
-
     print(f"\n==================== {prog} ({len(prog_courses)} courses | target >= {target_per_course}) ====================")
-    for idx, course in enumerate(prog_courses, start=1):
-        code = course.code.strip().upper()
-        db_stems = {
-            t.strip().lower()
-            for t in Question.objects.filter(course=course).values_list("text", flat=True)
-        }
+
+    for idx, c_info in enumerate(prog_courses, start=1):
+        code = c_info["code"]
         pack_items = pack_data.get(code, [])
-        seen_stems = set(db_stems)
+        seen_stems = set(c_info["db_stems"])
         for p_item in pack_items:
             seen_stems.add(p_item["text"].strip().lower())
 
@@ -228,13 +278,13 @@ def run_for_program(prog: str, target_per_course: int = 200, batch_size: int = 2
             print(f"[{idx}/{len(prog_courses)}] {code}: OK ({current_total}/{target_per_course})")
             continue
 
-        print(f"[{idx}/{len(prog_courses)}] {code} ({course.title[:42]}): {current_total}/{target_per_course} -> generating +{target_per_course - current_total}")
+        print(f"[{idx}/{len(prog_courses)}] {code} ({c_info['title'][:40]}): {current_total}/{target_per_course} -> need +{target_per_course - current_total}")
         stagnant_rounds = 0
-        while len(seen_stems) < target_per_course and stagnant_rounds < 4:
+        while len(seen_stems) < target_per_course and stagnant_rounds < 5:
             need = min(batch_size, target_per_course - len(seen_stems))
-            ask = min(batch_size + 4, need + 4)
-            sample_stems = [x["text"] for x in pack_items[-12:]]
-            new_batch = call_groq_batch(course, prog, ask, sample_stems)
+            ask = min(batch_size + 2, need + 2)
+            sample_stems = [x["text"] for x in pack_items[-10:]]
+            new_batch = call_groq_batch(c_info, prog, ask, sample_stems)
 
             accepted = []
             for rec in new_batch:
@@ -252,9 +302,9 @@ def run_for_program(prog: str, target_per_course: int = 200, batch_size: int = 2
                 print(f"    +{len(accepted)} saved -> {len(seen_stems)}/{target_per_course}")
             else:
                 stagnant_rounds += 1
-                print(f"    0 unique returned (stagnant {stagnant_rounds}/4)")
+                print(f"    0 unique returned (stagnant {stagnant_rounds}/5)")
 
-            time.sleep(1.5)
+            time.sleep(3.5)
 
 
 def main():
@@ -277,8 +327,11 @@ def main():
     else:
         targets = ALLIED_PROGS
 
+    print("Snapshotting catalog from DB and closing DB connection...")
+    catalog = snapshot_catalog_and_close_db()
+
     for p in targets:
-        run_for_program(p, target_per_course=args.target)
+        run_for_program(p, catalog.get(p, []), target_per_course=args.target)
 
 
 if __name__ == "__main__":
